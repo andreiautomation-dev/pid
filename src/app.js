@@ -1,0 +1,261 @@
+/* One app, three tabs. This block switches them and carries an object and its settings between the calculator and the sandbox */
+window.pidApp = (() => {
+  const VIEWS = ['tune', 'box', 'ref'],
+    KEY = 'pid-view',
+    root = document.documentElement;
+  const nice = (x) => {
+    const m = 10 ** Math.floor(Math.log10(x)),
+      e = x / m;
+    return +([1, 2, 5].filter((v) => v <= e + 1e-9).pop() * m).toPrecision(6);
+  };
+  const round = (x, d = 5) => +x.toPrecision(d);
+  const copy = (x) => JSON.parse(JSON.stringify(x));
+  const top = (y = 0) => window.scrollTo({ top: y, behavior: 'instant' });
+  const scroll = {};
+  let view = null,
+    source = null; /* source = the sandbox state the calculator was opened from */
+
+  function show(v, hash = true) {
+    if (!VIEWS.includes(v) || v === view) return;
+    const first = !view;
+    if (view) scroll[view] = window.scrollY;
+    view = v;
+    root.dataset.view = v;
+    document.querySelectorAll('main [data-view]').forEach((e) => {
+      e.hidden = e.dataset.view !== v;
+    });
+    document.getElementById('pages').hidden = v === 'box';
+    document.querySelectorAll('[data-tab]').forEach((e) => {
+      if (e.dataset.tab === v) e.setAttribute('aria-current', 'page');
+      else e.removeAttribute('aria-current');
+    });
+    window.pidBox?.sleep(v !== 'box');
+    if (v === 'tune') window.pidTune?.shown(first);
+    else document.getElementById('mbar').hidden = true;
+    top(scroll[v]);
+    try {
+      localStorage.setItem(KEY, v);
+    } catch (e) {}
+    if (hash)
+      try {
+        history.replaceState(null, '', '#' + v);
+      } catch (e) {}
+  }
+  /* Fonts come after the first screen: a canvas does not repaint its text by itself */
+  document.fonts?.addEventListener?.('loadingdone', () => {
+    if (view === 'tune') window.pidTune?.shown();
+    window.pidBox?.redraw();
+  });
+  document.querySelectorAll('[data-tab]').forEach((e) =>
+    e.addEventListener('click', (ev) => {
+      ev.preventDefault();
+      show(e.dataset.tab);
+    }),
+  );
+
+  /* ---------- calculator → sandbox ---------- */
+  /* Typical start values go to the process of the same kind, an identified model becomes an object of its own */
+  const LOOPS = { flow: 'flow', lpress: 'press', gpress: 'press', levelavg: 'tank', level: 'tank', temp: 'temp' };
+  function canTry(r) {
+    if (!r?.m) return false;
+    if (r.m.int) return r.m.k >= 1e-5 && r.m.k <= 100;
+    return r.m.none ? document.getElementById('loopSel').value in LOOPS : !!r.m.hasModel && r.m.K >= 0.01 && r.m.K <= 100;
+  }
+  const ctl = (p, k, n) => ({
+    p: round(p.Kp),
+    i: isFinite(p.Ti) ? round(p.Ti * k) : 0,
+    d: round(p.Td * k),
+    umin: 0,
+    umax: 100,
+    imin: null,
+    imax: null,
+    n,
+    db: 0,
+    aw: true,
+  });
+
+  function typical(r, sec, alt) {
+    const S = SCN.find((s) => s.id === LOOPS[r.loop]).make(),
+      k = sec / (S.unit === 'min' ? 60 : 1);
+    S.A = ctl(r.p, k, r.m.N);
+    S.B = ctl(r.other(alt), k, r.m.N);
+    return S;
+  }
+  /* What the calculator needs to know about the sandbox object. A valve that acts unevenly is taken at its strongest,
+     unequal heating and cooling at the faster of the two: both keep the setting on the safe side */
+  function modelOf(S) {
+    const o = S.obj;
+    if (o.type === 'int') return { type: 'int', kr: o.kr, L: o.L };
+    const x1 = Sim.openFor(S, S.act.sp1),
+      T = Sim.faster(o);
+    return {
+      type: 'self',
+      K: round(Math.max(Sim.gainAt(S, Sim.startOut(S)), x1 === null ? 0 : Sim.gainAt(S, x1))),
+      T,
+      L: round(Math.max(o.L, 0.05 * T)),
+    };
+  }
+  /* The object came from the sandbox: return to the same process, the former setting becomes B */
+  function backHome(obj, unit, A) {
+    const o = source && modelOf(source);
+    if (
+      !o ||
+      source.unit !== unit ||
+      o.type !== obj.type ||
+      ['K', 'T', 'kr', 'L'].some((k) => k in o && Math.abs(o[k] - obj[k]) > 1e-3 * Math.abs(o[k]))
+    )
+      return null;
+    const S = copy(source),
+      was = S.A;
+    S.B = S.form === 'par' ? { ...was, i: was.i > 0 ? round(was.p / was.i, 12) : 0, d: round(was.d / was.p, 12) } : was;
+    S.A = { ...was, p: A.p, i: A.i, d: A.d };
+    S.form = 'isa';
+    return S;
+  }
+  /* A tank: a small setpoint step, then the load jump the user expects */
+  function fromLevel(r, obj, unit, A, B, k) {
+    const inside = (v) => v >= 5 && v <= 85,
+      y0 = inside(r.step.y0) ? r.step.y0 : 50,
+      u0 = inside(r.step.u0) ? r.step.u0 : 50,
+      tau = (r.lam + r.m.L) * k;
+    const dy = Math.max(0.1, nice(Math.min(5, r.m.D, 95 - y0, (95 - u0) / (1.2 * A.p))));
+    return window.pidBox.base({
+      proc: 'tank',
+      unit,
+      obj,
+      A,
+      B,
+      meas: { ts: Math.max(0.001, nice(Math.max(Math.min(obj.L, tau / 10) / 10, tau / 1000))) },
+      act: {
+        sp0: y0,
+        sp1: round(y0 + dy),
+        tsp: 0,
+        u0,
+        um: round(Math.min(100, u0 + 5)),
+        t0: 0,
+        d: -round(Math.min(100, r.m.d), 3),
+        td: round(10 * tau, 3),
+        t1: round(4 * tau, 2),
+        t2: round(6 * tau, 2),
+        dur: Math.max(1, round(20 * tau, 3)),
+      },
+    });
+  }
+  function fromModel(r, obj, unit, A, B) {
+    /* The operating point of the step test is kept when it is in % of scale */
+    const t = r.step,
+      own = r.src === 'step' && r.m.sign > 0 && [t.y0, t.u0].every((v) => v >= 5 && v <= 85),
+      y0 = own ? t.y0 : 40,
+      u0 = own ? t.u0 : 40;
+    /* The step is small enough for the output to stay off its limits, as in the chart of the calculator */
+    const dy = Math.max(0.1, nice(Math.min(10, 95 - y0, (95 - u0) / Math.max(1.3 * A.p, 1.6 / obj.K)))),
+      H = 12 * (obj.L + obj.T);
+    return window.pidBox.base({
+      unit,
+      obj,
+      A,
+      B,
+      meas: { ts: Math.max(0.001, nice(Math.max(Math.min(obj.T, obj.L) / 20, H / 20000))) },
+      act: {
+        sp0: y0,
+        sp1: round(y0 + dy),
+        tsp: 0,
+        u0,
+        um: round(u0 + 10),
+        t0: 0,
+        d: -round(dy / obj.K / 2, 2),
+        td: round(H / 2, 3),
+        t1: round(H / 4, 2),
+        t2: round(H / 2.5, 2),
+        dur: Math.max(1, round(H, 3)),
+      },
+    });
+  }
+  function tryOut(r) {
+    if (!canTry(r)) return;
+    const sec = { s: 1, min: 60, h: 3600 }[r.unit],
+      alt = r.goal === 'fast' ? 'bal' : 'fast';
+    let S,
+      note = '',
+      spd = 0,
+      see = `A: ваш расчёт, цель «${r.goals[r.goal].name}». B: цель «${r.goals[alt].name}» для того же объекта.`;
+    if (r.m.none) {
+      S = typical(r, sec, alt);
+      note = 'Объект типовой, не ваш контур.';
+    } else {
+      const unit = r.unit === 's' ? 's' : 'min',
+        k = sec / (unit === 'min' ? 60 : 1); /* the sandbox counts in seconds or minutes */
+      const obj = r.m.int
+          ? { type: 'int', kr: round(r.m.k / k), L: round(r.m.L * k) }
+          : { type: 'self', K: round(r.m.K), T: round(r.m.T * k), L: round(r.m.L * k) },
+        A = ctl(r.p, k, r.m.N),
+        B = ctl(r.other(alt), k, r.m.N);
+      S = backHome(obj, unit, A);
+      if (S) see = 'A: новый расчёт. B: настройка, которая была в песочнице.';
+      else S = r.m.int ? fromLevel(r, obj, unit, A, B, k) : fromModel(r, obj, unit, A, B);
+      const real = S.act.dur * (unit === 'min' ? 60 : 1);
+      spd = [1, 5, 20].find((v) => real / v <= 60) || 60; /* the whole run takes about a minute */
+      if (r.m.sign < 0) note = 'Объект обратного действия показан зеркально.';
+    }
+    window.pidBox.own({ S, see, note, spd });
+    show('box');
+    top();
+  }
+
+  /* ---------- sandbox → calculator ---------- */
+  function calculate(state) {
+    source = state;
+    const o = modelOf(state),
+      uneven = o.type === 'self' && (state.valve.ch === 'eq' || state.obj.T2 !== null);
+    show('tune');
+    if (o.type === 'int') window.pidTune.setLevel(o.kr, o.L, state.unit);
+    else window.pidTune.setModel(o.K, o.T, o.L, state.unit);
+    if (uneven) window.pidTune.toast('Взяты наибольшее усиление и меньшее T: так надёжнее');
+    document.getElementById('result').scrollIntoView({ block: 'start', behavior: 'instant' });
+  }
+
+  /* ---------- handbook → sandbox ---------- */
+  document.getElementById('toLvl').addEventListener('click', (e) => {
+    e.preventDefault();
+    show('tune');
+    window.pidTune.setSrc('lvl');
+    top();
+  });
+  const LIVE = { valve: 'eqv', highkp: 'calm', strongi: 'level', windup: 'windup', stick: 'stick', noise: 'noise', dead: 'dead' };
+  for (const g in LIVE) {
+    const b = document.createElement('button');
+    b.className = 'btn try';
+    b.type = 'button';
+    b.textContent = 'Показать вживую';
+    b.dataset.live = LIVE[g];
+    b.addEventListener('click', () => {
+      window.pidBox.open(LIVE[g]);
+      show('box');
+      top();
+    });
+    document.querySelector(`.gfx[data-g="${g}"]`).closest('.gcard').append(b);
+  }
+
+  /* A table or a listing wider than the screen can be scrolled from the keyboard */
+  const wide = new ResizeObserver((l) =>
+    l.forEach(({ target: e }) => {
+      if (e.scrollWidth > e.clientWidth + 1) {
+        e.tabIndex = 0;
+        e.setAttribute('role', 'group');
+        e.setAttribute('aria-label', 'Прокручивается вбок');
+      } else for (const a of ['tabindex', 'role', 'aria-label']) e.removeAttribute(a);
+    }),
+  );
+  document.querySelectorAll('.tw, #codeBlock').forEach((e) => wide.observe(e));
+
+  function start() {
+    if (view) return; /* a link to a section has already chosen the tab */
+    let v = location.hash.slice(1);
+    if (!VIEWS.includes(v))
+      try {
+        v = localStorage.getItem(KEY);
+      } catch (e) {}
+    show(VIEWS.includes(v) ? v : 'tune', false);
+  }
+  return { show, start, canTry, tryOut, calculate };
+})();

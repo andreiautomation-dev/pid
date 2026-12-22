@@ -1,0 +1,16 @@
+<div class="newver" id="newVer" role="status" hidden><span>Есть новая версия</span><button class="btn primary" type="button">Обновить</button></div>
+<script>
+/* The site as an installed app: opens without a network, takes a new version in the background */
+if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+  const sw = navigator.serviceWorker, had = !!sw.controller, bar = document.getElementById('newVer');
+  let checked = Date.now();
+  bar.querySelector('button').addEventListener('click', () => location.reload()); /* the inputs are saved, nothing is lost */
+  sw.addEventListener('controllerchange', () => { bar.hidden = !had; });
+  addEventListener('load', async () => {
+    const reg = await sw.register('./sw.js', { updateViaCache: 'none' }).catch(() => null);
+    navigator.storage?.persist?.().catch(() => {}); /* asks the browser not to clear the offline copy when space is short */
+    /* On a phone an app may stay open for days: look for a new version when it comes back, at most once an hour */
+    document.addEventListener('visibilitychange', () => { if (reg && !document.hidden && Date.now() - checked > 36e5) { checked = Date.now(); reg.update().catch(() => {}); } });
+  });
+}
+</script>

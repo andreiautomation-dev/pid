@@ -1,0 +1,47 @@
+<div class="main" id="main">
+  <section class="card coef" aria-label="Коэффициенты">
+    <h2 class="sr">Коэффициенты</h2>
+    <div class="top"><select id="pick" aria-label="Процесс"></select><button class="btn link" type="button" id="back" aria-label="Сбросить: вернуть исходные параметры" hidden>Сбросить</button><button class="btn" type="button" id="cmp" title="Показать вторую настройку на том же объекте">Сравнить</button></div>
+    <div class="k3" id="k3"></div>
+  </section>
+
+  <section class="card chart" aria-label="Процесс и тренд">
+    <div class="mim" id="mim"></div>
+    <canvas id="cv" tabindex="0" role="slider" aria-label="Время на графике" aria-valuemin="0"></canvas>
+    <div class="bar">
+      <button class="btn go" type="button" id="go"><svg viewBox="0 0 14 14" aria-hidden="true"><path id="goI" d="M2 1l11 6-11 6z"/></svg><span id="goT">Пуск</span></button>
+      <button class="btn" type="button" id="again" aria-label="Начать сначала" title="Начать сначала" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10a6 6 0 1 0 2-4.5L4 7.3M4 3v4.3h4.3"/></svg></button>
+      <select id="spd" aria-label="Скорость времени"><option value="1">×1</option><option value="5">×5</option><option value="20">×20</option><option value="60">×60</option><option value="all">Весь график</option></select>
+    </div>
+    <p class="msg" id="err" role="alert" hidden></p>
+    <p class="info" id="info" hidden></p>
+  </section>
+
+  <section class="card pult" id="pult" aria-label="Уставка, возмущение и режим">
+    <div><label for="lv-sp">Уставка, %</label><div class="st"><button type="button" data-lv="sp" data-d="-1" aria-label="Меньше: Уставка, %">−</button><input id="lv-sp" data-lvf="sp" type="text" inputmode="decimal" autocomplete="off"><button type="button" data-lv="sp" data-d="1" aria-label="Больше: Уставка, %">+</button></div><small id="lh-sp"></small></div>
+    <div><label for="lv-d">Возмущение, %</label><div class="st"><button type="button" data-lv="d" data-d="-1" aria-label="Меньше: Возмущение, %">−</button><input id="lv-d" data-lvf="d" type="text" inputmode="decimal" autocomplete="off"><button type="button" data-lv="d" data-d="1" aria-label="Больше: Возмущение, %">+</button></div><small id="lh-d"></small></div>
+    <div class="seg" role="group" aria-label="Режим регулятора" id="lvm"><button type="button" data-v="auto">Автомат</button><button type="button" data-v="man">Ручной</button></div>
+    <div class="st" id="umBox"><button type="button" data-lv="um" data-d="-1" aria-label="Меньше: Выход в ручном, %">−</button><input id="lv-um" data-lvf="um" type="text" inputmode="decimal" autocomplete="off" aria-label="Выход в ручном, %"><button type="button" data-lv="um" data-d="1" aria-label="Больше: Выход в ручном, %">+</button></div>
+  </section>
+
+  <div class="rest">
+    <p class="see" id="see" hidden></p>
+    <button class="btn calc" type="button" id="calc">Рассчитать коэффициенты для этого объекта</button>
+    <details id="g-met"><summary><span><h2>Показатели</h2><small data-sum="met"></small></span></summary><div class="body">
+      <table class="met">
+        <thead><tr><th scope="col"><small>считаются по PV без шума</small></th><th scope="col" id="mhA">A</th><th scope="col" class="ob">B</th></tr></thead>
+        <tbody id="met"></tbody>
+      </table>
+      <table class="read">
+        <thead><tr><th scope="col" id="rT"></th><th scope="col">PV, %</th><th scope="col">Выход, %</th><th scope="col" id="rAct">Клапан, %</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><button class="key" type="button" id="kA" aria-pressed="true" title="Показать или скрыть A"><svg viewBox="0 0 34 12" aria-hidden="true"><path d="M0 6H34" stroke="var(--a)" stroke-width="3"/></svg><span id="kAt">A</span></button></th><td id="rA0"></td><td id="rA1"></td><td id="rA2"></td></tr>
+          <tr class="ob"><th scope="row"><button class="key" type="button" id="kB" aria-pressed="true" title="Показать или скрыть B"><svg viewBox="0 0 34 12" aria-hidden="true"><path d="M0 6H34" stroke="var(--b)" stroke-width="3" stroke-dasharray="8 5"/></svg>B</button></th><td id="rB0"></td><td id="rB1"></td><td id="rB2"></td></tr>
+        </tbody>
+      </table>
+    </div></details>
+    <details id="g-all"><summary><span><h2>Настройки модели</h2><small data-sum="obj"></small></span></summary><div class="body" id="ctl"></div></details>
+    <p class="note">Модель упрощённая. Коэффициенты нельзя переносить на работающий контур без шагового теста на нём. Стартовые значения считает вкладка <a href="#tune" id="toTune">«Настройка»</a>.</p>
+  </div>
+</div>
+<div id="toast" role="status"></div>

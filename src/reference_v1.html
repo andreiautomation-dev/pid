@@ -1,0 +1,1844 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>ПИД-справочник</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<style>
+/* Layout: инженерный справочник — липкая навигация, пошаговая настройка сверху, справочник ниже в раскрывающихся разделах */
+:root {
+  --paper: #f3f6f8;
+  --card: #ffffff;
+  --ink: #142029;
+  --muted: #566573;
+  --line: #d3dce3;
+  --soft: #e7edf2;
+  --accent: #1d5fc2;
+  --accent-ink: #ffffff;
+  --amber: #b86e00;
+  --good: #1f7a4a;
+  --warn: #a86200;
+  --bad: #b3261e;
+  --good-bg: #e2f3e9;
+  --warn-bg: #fbeed8;
+  --bad-bg: #f9e1df;
+  --s1: #1d5fc2; --s2: #c2410c; --s3: #138a72; --s4: #8a3fbf; --s5: #b8860b; --s6: #d0347a;
+  --f-display: "IBM Plex Sans Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
+  --f-body: "IBM Plex Sans", "Segoe UI", Roboto, Arial, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+}
+/* Тёмное оформление по умолчанию, независимо от темы телефона */
+:root, :root[data-theme="light"], :root[data-theme="dark"] {
+  --paper: #0e151a; --card: #151f26; --ink: #e2e9ee; --muted: #94a3af; --line: #2a3742; --soft: #1c2831;
+  --accent: #6ea6ff; --accent-ink: #0b1520; --amber: #f0a640;
+  --good: #5fd39a; --warn: #f2b35b; --bad: #ff8a80;
+  --good-bg: #16342a; --warn-bg: #3a2c14; --bad-bg: #3d1d1b;
+  --s1: #6ea6ff; --s2: #ff8a4c; --s3: #3fd0b0; --s4: #c48cff; --s5: #e8c14a; --s6: #ff79b0;
+  color-scheme: dark;
+}
+/* Светлая тема по выбору пользователя (переключатель в навигации) */
+:root[data-ui="light"], :root[data-ui="light"][data-theme="light"], :root[data-ui="light"][data-theme="dark"] {
+  --paper: #f3f6f8; --card: #ffffff; --ink: #142029; --muted: #566573; --line: #d3dce3; --soft: #e7edf2;
+  --accent: #1d5fc2; --accent-ink: #ffffff; --amber: #b86e00;
+  --good: #1f7a4a; --warn: #a86200; --bad: #b3261e;
+  --good-bg: #e2f3e9; --warn-bg: #fbeed8; --bad-bg: #f9e1df;
+  --s1: #1d5fc2; --s2: #c2410c; --s3: #138a72; --s4: #8a3fbf; --s5: #b8860b; --s6: #d0347a;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { background: var(--paper); color: var(--ink); font-family: var(--f-body); font-size: 15px; line-height: 1.55; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--card); }
+.gutter { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.inner { max-width: 1180px; margin: 0 auto; }
+h1, h2, h3, h4 { font-family: var(--f-display); text-wrap: balance; line-height: 1.2; margin: 0; }
+h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 700; letter-spacing: -0.01em; }
+h2 { font-size: 1.75rem; font-weight: 700; }
+h3 { font-size: 1.2rem; font-weight: 600; }
+h4 { font-size: 1rem; font-weight: 600; }
+p { margin: 0; max-width: 72ch; }
+a { color: var(--accent); }
+code, .mono { font-family: var(--f-mono); font-size: 0.92em; }
+.eyebrow { font-family: var(--f-mono); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Header */
+header.top { background: var(--card); border-bottom: 1px solid var(--line); padding-block: 28px 22px; }
+header.top .inner { display: flex; flex-wrap: wrap; gap: 20px 32px; align-items: flex-end; justify-content: space-between; }
+.head-text { display: grid; gap: 10px; min-width: 0; flex: 1 1 520px; }
+.head-text p { color: var(--muted); }
+.formula-hero { font-family: var(--f-mono); font-size: 0.95rem; background: var(--soft); border: 1px solid var(--line); border-radius: 6px; padding: 8px 12px; overflow-x: auto; white-space: nowrap; max-width: 100%; }
+.mode-switch { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.btn { font: 500 0.9rem var(--f-body); border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 6px; padding: 7px 12px; cursor: pointer; }
+.btn:hover { border-color: var(--accent); }
+.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.btn[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+
+nav.toc { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: color-mix(in srgb, var(--paper) 92%, transparent); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
+nav.toc .inner { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)) auto; align-items: center; gap: 4px; padding-block: 6px; }
+nav.toc a { white-space: nowrap; text-align: center; text-decoration: none; color: var(--muted); font-size: 0.88rem; padding: 6px 2px; border-radius: 6px; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 400px) { nav.toc a { font-size: min(0.88rem, 4.3vw); padding-inline: 0; } }
+nav.toc a:hover { color: var(--ink); background: var(--soft); }
+
+main { padding-block: 28px 64px; }
+main .inner { display: grid; gap: 56px; }
+section { display: grid; gap: 20px; scroll-margin-top: 64px; }
+.sec-head { display: grid; gap: 6px; border-bottom: 2px solid var(--ink); padding-bottom: 10px; }
+.sec-head p { color: var(--muted); }
+
+/* Cards & grids */
+.grid { display: grid; gap: 16px; }
+.g2 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); }
+.g3 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 18px; display: grid; gap: 12px; align-content: start; min-width: 0; }
+.card.key { border-color: var(--accent); box-shadow: inset 0 3px 0 var(--accent); }
+.prose { display: grid; gap: 12px; }
+.prose ul, .prose ol, .card ul, .card ol { margin: 0; padding-left: 1.3em; display: grid; gap: 6px; }
+.note { font-size: 0.88rem; color: var(--muted); }
+.callout { border-left: 3px solid var(--amber); background: var(--warn-bg); padding: 10px 14px; border-radius: 0 6px 6px 0; font-size: 0.93rem; }
+.callout.info { border-left-color: var(--accent); background: var(--soft); }
+
+/* Tables */
+.tw { overflow-x: auto; max-width: 100%; border: 1px solid var(--line); border-radius: 6px; background: var(--card); }
+table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
+th, td { padding: 7px 10px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-family: var(--f-display); font-weight: 600; background: var(--soft); white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+td.num, th.num { text-align: right; font-family: var(--f-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+td.f { font-family: var(--f-mono); font-size: 0.86rem; white-space: nowrap; }
+.up { color: var(--bad); font-weight: 600; }
+.down { color: var(--good); font-weight: 600; }
+
+/* Ordered steps */
+ol.steps { list-style: none; padding: 0; margin: 0; counter-reset: s; display: grid; gap: 10px; }
+ol.steps li { counter-increment: s; display: grid; grid-template-columns: 28px 1fr; gap: 10px; align-items: start; }
+ol.steps li::before { content: counter(s); font-family: var(--f-mono); font-weight: 600; font-size: 0.85rem; width: 24px; height: 24px; border-radius: 50%; background: var(--ink); color: var(--paper); display: grid; place-items: center; margin-top: 1px; }
+
+/* Calculator */
+.calc { display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: 16px; align-items: start; }
+@media (max-width: 860px) { .calc { grid-template-columns: minmax(0, 1fr); } }
+.panel { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 16px; display: grid; gap: 14px; min-width: 0; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; width: 100%; }
+.seg button { flex: 1; font: 500 0.86rem var(--f-body); background: var(--card); color: var(--ink); border: 0; border-right: 1px solid var(--line); padding: 7px 6px; cursor: pointer; }
+.seg button:last-child { border-right: 0; }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(62px, 1fr)); gap: 10px; }
+label.fl { display: grid; grid-template-rows: auto 1fr auto; align-content: stretch; gap: 3px; font-size: 0.8rem; color: var(--muted); }
+label.fl > input { align-self: end; }
+label.fl b { font-family: var(--f-mono); color: var(--ink); font-weight: 600; }
+input[type="number"] { width: 100%; font: 500 0.95rem var(--f-mono); padding: 6px 8px; border: 1px solid var(--line); border-radius: 5px; background: var(--paper); color: var(--ink); font-variant-numeric: tabular-nums; }
+input[type="number"]:disabled { opacity: 0.6; }
+.presets { display: flex; flex-wrap: wrap; gap: 6px; }
+.presets .btn { padding: 4px 9px; font-size: 0.8rem; }
+.diag { font-size: 0.86rem; display: grid; gap: 6px; }
+.pill { display: inline-block; font-family: var(--f-mono); font-size: 0.74rem; font-weight: 600; padding: 1px 7px; border-radius: 99px; white-space: nowrap; }
+.pill.good { background: var(--good-bg); color: var(--good); }
+.pill.warn { background: var(--warn-bg); color: var(--warn); }
+.pill.bad { background: var(--bad-bg); color: var(--bad); }
+.pill.na { background: var(--soft); color: var(--muted); }
+.results { display: grid; gap: 14px; min-width: 0; }
+#tbl tr { cursor: pointer; }
+#tbl tr.sel td { background: color-mix(in srgb, var(--accent) 12%, transparent); }
+#tbl tr.disabled { cursor: default; color: var(--muted); }
+#tbl td.mname { min-width: 190px; }
+#tbl td.mname small { display: block; color: var(--muted); font-size: 0.76rem; }
+.swatch { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: 0; }
+.chartbox { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 12px; display: grid; gap: 8px; }
+.chartbox canvas { width: 100%; height: 360px; display: block; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 0.82rem; color: var(--muted); }
+.conv { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 10px; }
+.conv div { background: var(--soft); border-radius: 6px; padding: 10px 12px; display: grid; gap: 2px; min-width: 0; }
+.conv div span { font-size: 0.78rem; color: var(--muted); }
+.conv div b { font-family: var(--f-mono); font-weight: 500; font-size: 0.88rem; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+
+pre.code { margin: 0; background: var(--soft); border: 1px solid var(--line); border-radius: 6px; padding: 14px; overflow-x: auto; font: 0.82rem/1.5 var(--f-mono); color: var(--ink); }
+.code-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.block-formula { font-family: var(--f-mono); background: var(--soft); border-radius: 6px; padding: 10px 12px; overflow-x: auto; white-space: nowrap; font-size: 0.9rem; }
+.toast { position: fixed; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); right: max(16px, env(safe-area-inset-right, 0px)); background: var(--ink); color: var(--paper); padding: 8px 14px; border-radius: 6px; font-size: 0.88rem; opacity: 0; transition: opacity .2s; pointer-events: none; z-index: 20; }
+.toast.show { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+@media (min-width: 0) { html { scroll-behavior: smooth; } }
+
+.choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 8px; }
+.choice { text-align: left; font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; cursor: pointer; display: grid; gap: 2px; }
+.choice b { font-family: var(--f-display); font-size: 1rem; font-weight: 600; }
+.choice span { font-size: 0.8rem; color: var(--muted); line-height: 1.35; }
+.choice:hover { border-color: var(--accent); }
+.choice[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: color-mix(in srgb, var(--accent) 8%, var(--card)); }
+.wstep { display: grid; gap: 10px; }
+.wstep + .wstep { border-top: 1px solid var(--line); padding-top: 14px; }
+.wstep-h { display: flex; gap: 10px; align-items: center; }
+.wstep-h i { font: normal 600 0.8rem var(--f-mono); width: 24px; height: 24px; border-radius: 50%; background: var(--ink); color: var(--paper); display: grid; place-items: center; flex: none; }
+.wstep-h h3 { font-size: 1.05rem; }
+.hint { font-size: 0.84rem; color: var(--muted); }
+.derived { font: 500 0.86rem var(--f-mono); background: var(--soft); border-radius: 6px; padding: 7px 10px; }
+.result { display: grid; gap: 16px; min-width: 0; }
+.rcard { background: var(--card); border: 1px solid var(--accent); box-shadow: inset 0 3px 0 var(--accent); border-radius: 8px; padding: 18px; display: grid; gap: 14px; min-width: 0; }
+.bignums { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr)); gap: 10px; }
+.bignums div { background: var(--soft); border-radius: 8px; padding: 12px 14px; display: grid; gap: 2px; min-width: 0; }
+.bignums span { font-size: 0.8rem; color: var(--muted); }
+.bignums b { font: 600 clamp(1.5rem, 3vw, 2rem)/1.15 var(--f-mono); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.bignums small { font-size: 0.76rem; color: var(--muted); }
+.verdict { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; font-size: 0.9rem; }
+.next ul { margin: 0; padding-left: 1.2em; display: grid; gap: 4px; font-size: 0.9rem; }
+details.acc { background: var(--card); border: 1px solid var(--line); border-radius: 8px; }
+details.acc > summary { cursor: pointer; list-style: none; padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; gap: 12px; font-family: var(--f-display); font-weight: 600; font-size: 1.1rem; }
+details.acc > summary::-webkit-details-marker { display: none; }
+details.acc > summary::after { content: "+"; font-family: var(--f-mono); font-size: 1.2rem; color: var(--muted); }
+details.acc[open] > summary::after { content: "−"; }
+details.acc > summary small { font-family: var(--f-body); font-weight: 400; font-size: 0.85rem; color: var(--muted); display: block; }
+details.acc > .acc-body { padding: 0 18px 18px; display: grid; gap: 16px; }
+details.mini > summary { cursor: pointer; font-size: 0.86rem; color: var(--accent); }
+details.mini > div { padding-top: 10px; display: grid; gap: 10px; }
+.ppart { display: grid; grid-template-columns: 44px 1fr; gap: 12px; align-items: start; }
+.ppart > b { font: 600 1.3rem var(--f-mono); color: var(--accent); }
+.acc-list { display: grid; gap: 10px; }
+
+.pairs { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 1fr); gap: 8px 10px; align-items: end; }
+.pairs .span2 { grid-column: span 2; }
+.plabel { font-size: 0.86rem; font-weight: 600; padding-bottom: 7px; display: grid; }
+.plabel small { font-weight: 400; color: var(--muted); font-size: 0.76rem; }
+select { width: 100%; font: 500 0.95rem var(--f-body); padding: 7px 8px; border: 1px solid var(--line); border-radius: 5px; background: var(--paper); color: var(--ink); }
+.bignums { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.bignums.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.mbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 8; display: flex; gap: 10px; align-items: center; justify-content: space-between; background: var(--card); border-top: 1px solid var(--line); box-shadow: 0 -4px 16px color-mix(in srgb, var(--ink) 12%, transparent); padding: 10px max(16px, env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); font: 500 0.8rem var(--f-mono); }
+.mbar .btn { text-decoration: none; flex: none; }
+@media (min-width: 861px) { .mbar { display: none !important; } }
+@media (max-width: 560px) { .bignums div { padding: 10px; } .bignums b { font-size: 1.25rem; } .bignums small { font-size: 0.7rem; } .seg button { font-size: 0.8rem; padding: 7px 4px; } }
+
+/* --- narrow-screen fit --- */
+.fl, .choice span, .bignums small, .note, .hint, .plabel small { overflow-wrap: break-word; hyphens: auto; }
+.fl { min-width: 0; }
+.block-formula, .formula-hero { white-space: normal; overflow-wrap: break-word; }
+@media (max-width: 560px) {
+  .bignums, .bignums.two { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .bignums div { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "n v" "h v"; align-items: center; column-gap: 12px; padding: 10px 12px; }
+  .bignums span { grid-area: n; font-size: 0.86rem; color: var(--ink); font-weight: 600; }
+  .bignums small { grid-area: h; }
+  .bignums b { grid-area: v; font-size: 1.35rem; white-space: nowrap; }
+  .pill { white-space: normal; }
+  .verdict { gap: 6px 12px; }
+}
+@media (max-width: 440px) {
+  .choices { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .choice { padding: 8px 12px; }
+  .fields { grid-template-columns: repeat(auto-fit, minmax(78px, 1fr)); }
+}
+
+select.usel { display: inline-block; width: auto; font: 600 0.84rem var(--f-body); padding: 1px 4px; margin: 0 1px; border: 1px solid var(--line); border-radius: 4px; background: var(--card); color: var(--accent); vertical-align: baseline; }
+.derived { display: grid; gap: 6px; font-family: var(--f-body); }
+.derived:has(p) { background: none; padding: 0; }
+.dcap { font-size: 0.78rem; color: var(--muted); }
+.dcells { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.dcells div { display: grid; gap: 1px; min-width: 0; }
+.dcells span { font: 600 0.78rem var(--f-mono); color: var(--muted); }
+.dcells b { font: 600 1rem var(--f-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.photo { border: 1px dashed var(--accent); border-radius: 8px; padding: 12px; display: grid; gap: 10px; background: color-mix(in srgb, var(--accent) 5%, var(--card)); }
+.photo-head { display: grid; gap: 6px; justify-items: start; }
+.photo-res { display: grid; grid-template-columns: minmax(0, 96px) minmax(0, 1fr); gap: 10px; align-items: start; }
+.photo-res img { width: 100%; max-height: 120px; object-fit: contain; border-radius: 6px; background: var(--soft); border: 1px solid var(--line); }
+.photo-status { font-size: 0.86rem; display: grid; gap: 4px; }
+.photo-status ul { margin: 0; padding-left: 1.1em; }
+.action { flex-basis: 100%; display: grid; gap: 3px; font-size: 0.86rem; color: var(--muted); border-left: 3px solid var(--accent); padding-left: 10px; }
+.action b { color: var(--ink); font-weight: 600; }
+.verdict .pill { font-family: var(--f-body); font-size: 0.8rem; padding: 2px 9px; }
+
+.objfig { margin: 0; background: var(--soft); border-radius: 8px; padding: 8px 8px 10px; display: grid; gap: 6px; }
+.objfig svg { width: 100%; height: auto; display: block; overflow: visible; }
+.objfig figcaption { padding-inline: 4px; }
+.of-u { stroke: var(--amber); fill: none; stroke-width: 2; }
+.of-pv { stroke: var(--accent); fill: none; stroke-width: 2.4; stroke-linejoin: round; }
+.of-ax { stroke: var(--line); stroke-width: 1; fill: none; }
+.of-dash { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 4 3; fill: none; }
+.of-lvl { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 2 3; fill: none; }
+.of-br { stroke: var(--ink); stroke-width: 1.3; fill: none; }
+.of-dot { fill: var(--accent); stroke: var(--card); stroke-width: 1.5; }
+.of-t { fill: var(--muted); font: 500 10px var(--f-mono); }
+.of-tb { fill: var(--ink); font: 600 11px var(--f-body); }
+.of-ta { fill: var(--accent); font: 600 10.5px var(--f-mono); }
+.of-tu { fill: var(--amber); font: 600 10.5px var(--f-body); }
+
+.acc-group { font: 600 0.74rem var(--f-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-top: 14px; }
+.acc-group:first-child { margin-top: 0; }
+
+.ggrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 12px; }
+.ggrid.one { grid-template-columns: minmax(0, 440px); }
+.gcard { margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 12px; display: grid; gap: 8px; align-content: start; min-width: 0; }
+.gcard h4 { font-size: 0.98rem; }
+.gcard .gfx { background: var(--soft); border-radius: 6px; padding: 6px 4px 2px; }
+.gcard svg { width: 100%; height: auto; display: block; }
+.gcard figcaption { font-size: 0.86rem; color: var(--muted); }
+.gcard figcaption b { color: var(--ink); font-weight: 600; }
+.glegend { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 0.78rem; color: var(--muted); }
+.glegend span { display: inline-flex; align-items: center; gap: 5px; }
+.sw { display: inline-block; width: 14px; height: 0; border-top: 2.5px solid; }
+.sw-pv { border-color: var(--accent); } .sw-u { border-color: var(--amber); } .sw-c2 { border-color: var(--s2); } .sw-c3 { border-color: var(--s3); }
+.sw-sp { border-top: 1.5px dashed var(--muted); } .sw-faint { border-color: var(--muted); opacity: 0.6; }
+.of-c2 { stroke: var(--s2); fill: none; stroke-width: 2; }
+.of-c3 { stroke: var(--s3); fill: none; stroke-width: 2; }
+.of-faint { stroke: var(--muted); fill: none; stroke-width: 1.6; opacity: 0.55; }
+
+.pidparts { display: grid; gap: 12px; }
+
+.sysmsg { border: 1px solid var(--bad); background: var(--bad-bg); color: var(--ink); border-radius: 8px; padding: 12px 14px; display: grid; gap: 6px; font-size: 0.92rem; }
+.sysmsg code { overflow-wrap: anywhere; font-size: 0.8rem; }
+.js #noJs { display: none; }
+
+.themebtn { width: 36px; height: 36px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); cursor: pointer; padding: 0; }
+.themebtn:hover { border-color: var(--accent); }
+.themebtn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.themebtn .ic-moon { display: none; }
+:root[data-ui="light"] .themebtn .ic-sun { display: none; }
+:root[data-ui="light"] .themebtn .ic-moon { display: block; }
+</style>
+<script>
+try { if (localStorage.getItem('pid-ui-theme') === 'light') document.documentElement.setAttribute('data-ui', 'light'); } catch (e) {}
+</script>
+
+<header class="top gutter" lang="ru">
+  <div class="inner">
+    <div class="head-text">
+      <span class="eyebrow">Настройка ПИД-регулятора</span>
+      <h1>ПИД-регулятор: настройка за три шага</h1>
+      <p>Опишите объект, выберите цель и получите коэффициенты в том виде, в каком их вводят в контроллер.</p>
+    </div>
+  </div>
+</header>
+
+<nav class="toc gutter" aria-label="Разделы">
+  <div class="inner">
+    <a href="#tune">Настройка</a>
+        <a href="#ref">Справочник</a>
+        <button class="themebtn" id="themeBtn" type="button" aria-label="Включить светлую тему" title="Светлая тема">
+          <svg class="ic-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg>
+          <svg class="ic-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+        </button>
+  </div>
+</nav>
+
+<main class="gutter" lang="ru">
+<div class="inner">
+
+<div class="sysmsg" id="noJs" role="alert">
+  <b>Расчёт и графики не работают: программа, в которой открыт файл, не выполняет скрипты страницы.</b>
+  <span>Откройте файл в Chrome: в приложении «Файлы» нажмите на файл и держите → «Открыть с помощью» → Chrome. Или в Chrome: меню ⋮ → «Скачанные файлы» → этот файл.</span>
+</div>
+<div class="sysmsg" id="jsErr" role="alert" hidden>
+  <b>В скрипте страницы произошла ошибка, часть функций может не работать.</b>
+  <span>Пришлите, пожалуйста, скриншот этого сообщения: <code id="jsErrText"></code></span>
+</div>
+<script>
+document.documentElement.classList.add('js');
+window.addEventListener('error', function (e) {
+  var b = document.getElementById('jsErr'), t = document.getElementById('jsErrText');
+  if (!b || !t) return;
+  b.hidden = false;
+  t.textContent = (e.message || 'неизвестная ошибка') + (e.lineno ? ' (строка ' + e.lineno + ')' : '') + ' · ' + navigator.userAgent;
+});
+</script>
+
+<section id="tune">
+  <div class="sec-head">
+    <h2>Настроить регулятор</h2>
+    <p>Сейчас введены данные примера. Замените их своими: страница запомнит их до следующего визита.</p>
+  </div>
+
+  <div class="calc">
+    <div class="panel">
+      <div class="wstep">
+        <div class="wstep-h"><i>1</i><h3>Что вы знаете об объекте?</h3></div>
+        <div class="choices" role="group" aria-label="Исходные данные">
+          <button class="choice" data-src="step" aria-pressed="true"><b>Кривая разгона</b><span>сделал шаговый тест в ручном режиме</span></button>
+          <button class="choice" data-src="model" aria-pressed="false"><b>Модель K, T, L</b><span>параметры объекта уже известны</span></button>
+          <button class="choice" data-src="ult" aria-pressed="false"><b>Колебания</b><span>знаю K<sub>u</sub> и P<sub>u</sub> или делал релейный тест</span></button>
+          <button class="choice" data-src="none" aria-pressed="false"><b>Ничего</b><span>нужны стартовые значения по типу контура</span></button>
+        </div>
+
+        <figure class="objfig" id="objFig">
+          <svg id="objSvg" viewBox="0 0 320 182" role="img" aria-labelledby="objCap"></svg>
+          <figcaption class="note" id="objCap"></figcaption>
+        </figure>
+
+        <div id="srcStep" class="grid" style="gap:10px">
+          <div class="photo" id="photoBox" hidden>
+            <div class="photo-head">
+              <button class="btn primary" id="photoBtn" type="button">Распознать по фото</button>
+              <span class="hint">Сфотографируйте тренд шагового теста: Claude найдёт значения и заполнит поля ниже.</span>
+            </div>
+            <input type="file" id="photoIn" accept="image/*" hidden>
+            <div class="photo-res" id="photoRes" hidden>
+              <img id="photoImg" alt="Фото графика">
+              <div class="grid" style="gap:6px">
+                <div id="photoStatus" class="photo-status" role="status" aria-live="polite"></div>
+                <div><button class="btn" id="photoStop" type="button" hidden>Остановить</button></div>
+              </div>
+            </div>
+            <p class="note">Фото отправляется Claude от вашей учётной записи. Лучше всего распознаётся снимок, где видны обе кривые (выход и PV) и подписи осей.</p>
+          </div>
+          <p class="hint">В ручном режиме измените выход ступенькой на 5–10 % и дождитесь, пока PV установится. Удобнее вводить значения в % шкалы.</p>
+          <div class="pairs">
+            <span class="plabel">Выход</span>
+            <label class="fl" for="u0">было<input type="number" id="u0" value="40" step="1"></label>
+            <label class="fl" for="u1">стало<input type="number" id="u1" value="50" step="1"></label>
+            <span class="plabel">PV</span>
+            <label class="fl" for="y0">было<input type="number" id="y0" value="30" step="1"></label>
+            <label class="fl" for="y1">стало<input type="number" id="y1" value="50" step="1"></label>
+          </div>
+          <p class="hint">Найдите на тренде, через сколько <select class="usel" aria-label="Единицы времени"><option value="s">секунд</option><option value="min">минут</option><option value="h">часов</option></select> после ступеньки PV достигла этих значений:</p>
+          <div class="pairs">
+            <span class="plabel"><b class="mono" id="lvl28">—</b><small>PV на 28 % пути</small></span>
+            <label class="fl span2" for="idT28">через<input type="number" id="idT28" value="5.33" step="0.1" min="0"></label>
+            <span class="plabel"><b class="mono" id="lvl63">—</b><small>PV на 63 % пути</small></span>
+            <label class="fl span2" for="idT63">через<input type="number" id="idT63" value="12" step="0.1" min="0"></label>
+          </div>
+          <div class="derived" id="idOut"></div>
+        </div>
+
+        <div id="srcModel" class="grid" style="gap:10px" hidden>
+          <p class="hint">K — во сколько раз изменение PV больше изменения выхода (со знаком); T — постоянная времени; L — запаздывание, время до начала реакции. Время T и L — в <select class="usel" aria-label="Единицы времени"><option value="s">секундах</option><option value="min">минутах</option><option value="h">часах</option></select>.</p>
+          <div class="fields">
+            <label class="fl" for="inK"><b>K</b>усиление<input type="number" id="inK" value="2" step="0.1"></label>
+            <label class="fl" for="inT"><b>T</b>инерция<input type="number" id="inT" value="10" step="0.5" min="0"></label>
+            <label class="fl" for="inL"><b>L</b>задержка<input type="number" id="inL" value="2" step="0.1" min="0"></label>
+          </div>
+        </div>
+
+        <div id="srcUlt" class="grid" style="gap:10px" hidden>
+          <p class="hint">K<sub>u</sub> — коэффициент P-регулятора, при котором контур колеблется с постоянной амплитудой; P<sub>u</sub> — период этих колебаний, в <select class="usel" aria-label="Единицы времени"><option value="s">секундах</option><option value="min">минутах</option><option value="h">часах</option></select>.</p>
+          <div class="fields">
+            <label class="fl" for="inKu"><b>K<sub>u</sub></b>предельный K<sub>p</sub><input type="number" id="inKu" value="4.25" step="0.1" min="0"></label>
+            <label class="fl" for="inPu"><b>P<sub>u</sub></b>период<input type="number" id="inPu" value="7.44" step="0.1" min="0"></label>
+          </div>
+          <details class="mini">
+            <summary>Посчитать K<sub>u</sub> по релейному тесту</summary>
+            <div>
+              <p class="hint">Реле переключает выход на ±d вокруг рабочей точки; PV колеблется с амплитудой a. K<sub>u</sub> = 4·d / (π·a), P<sub>u</sub> — период колебаний.</p>
+              <div class="fields">
+                <label class="fl" for="rlD"><b>d</b>амплитуда реле<input type="number" id="rlD" value="10" step="1"></label>
+                <label class="fl" for="rlA"><b>a</b>амплитуда PV<input type="number" id="rlA" value="3" step="0.1"></label>
+              </div>
+              <button class="btn" id="rlUse">Подставить K<sub>u</sub></button>
+            </div>
+          </details>
+        </div>
+
+        <div id="srcNone" class="grid" style="gap:10px" hidden>
+          <label class="fl" for="loopSel"><b>Тип контура</b>
+            <select id="loopSel">
+              <option value="flow">Расход жидкости</option>
+              <option value="lpress">Давление жидкости</option>
+              <option value="gpress">Давление газа</option>
+              <option value="levelavg">Уровень, усредняющий (сгладить расход)</option>
+              <option value="level">Уровень, точный</option>
+              <option value="temp">Температура</option>
+              <option value="speed">Скорость двигателя</option>
+            </select>
+          </label>
+          <p class="hint">Время показывать в <select class="usel" aria-label="Единицы времени"><option value="s">секундах</option><option value="min">минутах</option><option value="h">часах</option></select>. Это типовые значения из практики, а не расчёт. Начните с них, а когда будет возможность, сделайте шаговый тест.</p>
+        </div>
+
+      </div>
+
+      <div class="wstep">
+        <div class="wstep-h"><i>2</i><h3>Что важнее?</h3></div>
+        <div class="choices" role="group" aria-label="Цель настройки">
+          <button class="choice" data-goal="smooth" aria-pressed="false"><b>Плавно</b><span>без перерегулирования, с большим запасом</span></button>
+          <button class="choice" data-goal="bal" aria-pressed="true"><b>Сбалансированно</b><span>рекомендуется в большинстве случаев</span></button>
+          <button class="choice" data-goal="fast" aria-pressed="false"><b>Быстро</b><span>максимум скорости, меньше запас</span></button>
+        </div>
+      </div>
+
+      <div class="wstep">
+        <div class="wstep-h"><i>3</i><h3>Тип регулятора</h3></div>
+        <div class="seg" role="group" aria-label="Тип регулятора">
+          <button data-type="auto" aria-pressed="true">Авто выбор</button>
+          <button data-type="PI" aria-pressed="false">PI</button>
+          <button data-type="PID" aria-pressed="false">PID</button>
+        </div>
+        <p class="hint" id="typeWhy"></p>
+        <details class="mini">
+          <summary>Дополнительные параметры</summary>
+          <div class="fields">
+            <label class="fl" for="inN"><b>N</b>фильтр производной<input type="number" id="inN" value="10" step="1" min="1"></label>
+            <label class="fl" for="inUmax"><b>|u| max</b>предел выхода<input type="number" id="inUmax" value="" placeholder="нет" step="0.1" min="0"></label>
+          </div>
+        </details>
+      </div>
+    </div>
+
+    <div class="result">
+      <div class="rcard" id="result">
+        <div class="code-head">
+          <div class="grid" style="gap:2px"><span class="eyebrow">Результат</span><h3>Введите в регулятор</h3></div>
+          <button class="btn" id="copyBtn">Скопировать</button>
+        </div>
+        <div class="grid" style="gap:6px">
+          <span class="hint">Как задаются коэффициенты в вашем контроллере?</span>
+          <div class="seg" role="group" aria-label="Форма записи">
+            <button data-form="isa" aria-pressed="true">K<sub>p</sub>, T<sub>i</sub>, T<sub>d</sub></button>
+            <button data-form="par" aria-pressed="false">K<sub>p</sub>, K<sub>i</sub>, K<sub>d</sub></button>
+            <button data-form="pb" aria-pressed="false">PB %, T в минутах</button>
+          </div>
+        </div>
+        <div class="bignums" id="bignums"></div>
+        <div class="verdict" id="verdict"></div>
+        <p class="note" id="methodLine"></p>
+      </div>
+
+      <div class="chartbox">
+        <div class="code-head"><h4>Как поведёт себя контур</h4><span class="note" id="simNote"></span></div>
+        <canvas id="chart" aria-label="График переходного процесса для трёх вариантов настройки"></canvas>
+        <div class="legend" id="legend"></div>
+      </div>
+
+      <div class="card next">
+        <h4>После включения</h4>
+        <ul>
+          <li>Переключитесь в автомат и измените уставку на небольшую величину. Посмотрите на ответ.</li>
+          <li>Раскачивается быстро — уменьшите K<sub>p</sub> на 30 %. Медленно «плавает» — увеличьте T<sub>i</sub> в 1,5 раза.</li>
+          <li>Слишком вяло — выберите цель «Быстро» или увеличьте K<sub>p</sub> на 20 %.</li>
+          <li>Другие проблемы ищите в таблице <a href="#symptoms">«Если что-то не так»</a> в справочнике.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <details class="acc" id="compare">
+    <summary><span>Сравнить со всеми методами<small>Коэффициенты по 15 классическим методам для того же объекта и типа регулятора, с оценкой каждого</small></span></summary>
+    <div class="acc-body">
+      <p class="hint">M<sub>s</sub> — запас устойчивости: чем меньше, тем надёжнее. До 1,45 — с запасом, 1,45–2 — нормально, больше 2 — контур на грани. Перерегулирование и время установления посчитаны моделированием по введённой модели.</p>
+      <div class="tw"><table id="tbl">
+        <thead><tr>
+          <th>Метод</th><th class="num">K<sub>p</sub></th><th class="num">T<sub>i</sub></th><th class="num">T<sub>d</sub></th>
+          <th class="num">M<sub>s</sub></th><th class="num">Перерег.</th><th class="num">t<sub>уст</sub></th>
+        </tr></thead>
+        <tbody></tbody>
+      </table></div>
+    </div>
+  </details>
+</section>
+
+<section id="ref">
+  <div class="sec-head">
+    <h2>Справочник</h2>
+    <p>21 раздел в четырёх группах, с графиками: от терминов и формул до клапанов, пусконаладки и типичных ошибок. Откройте нужный раздел.</p>
+  </div>
+  <div class="acc-list">
+    <h3 class="acc-group">Основы</h3>
+    <details class="acc"><summary><span>Что делают P, I и D<small>Каждая составляющая регулятора простыми словами</small></span></summary><div class="acc-body">
+<div class="pidparts"><div class="ppart"><b>P</b><p>Реагирует на текущую ошибку. Больше K<sub>p</sub> — быстрее реакция, но сильнее раскачка. Сама по себе P-часть оставляет небольшую постоянную ошибку.</p></div>
+      <div class="ppart"><b>I</b><p>Накапливает ошибку и убирает её до нуля. Меньше T<sub>i</sub> — сильнее интеграл: ошибка уходит быстрее, но появляются медленные колебания.</p></div>
+      <div class="ppart"><b>D</b><p>Смотрит на скорость изменения и «притормаживает» перед целью. Больше T<sub>d</sub> — меньше перерегулирование, но сильнее шум на выходе. Нужна только объектам с заметным запаздыванием.</p></div></div>
+    </div></details>
+    <details class="acc"><summary><span>Глоссарий<small>Термины на русском и английском, как они встречаются в ПЛК и документации</small></span></summary><div class="acc-body">
+
+      <div class="tw"><table>
+        <thead><tr><th>Термин</th><th>Обозначения</th><th>Что означает</th></tr></thead>
+        <tbody>
+          <tr><td>Регулируемая величина</td><td class="f">PV, Process Value, X</td><td>Измеренное значение: температура, давление, уровень</td></tr>
+          <tr><td>Уставка</td><td class="f">SP, Setpoint, W</td><td>Значение, которое регулятор должен поддерживать</td></tr>
+          <tr><td>Выход регулятора</td><td class="f">OP, CV, MV, Y, Output</td><td>Сигнал на исполнительный механизм, обычно 0–100 %</td></tr>
+          <tr><td>Рассогласование</td><td class="f">e, Error, E</td><td>Разница между уставкой и PV</td></tr>
+          <tr><td>Коэффициент усиления</td><td class="f">K<sub>p</sub>, K<sub>c</sub>, Gain, K<sub>R</sub></td><td>Сила пропорциональной части</td></tr>
+          <tr><td>Зона пропорциональности</td><td class="f">PB, Xp</td><td>PB = 100 / K<sub>p</sub>, %: на сколько процентов шкалы должна измениться PV, чтобы выход прошёл весь диапазон</td></tr>
+          <tr><td>Время интегрирования</td><td class="f">T<sub>i</sub>, T<sub>n</sub>, Reset, TI</td><td>Чем меньше, тем сильнее интеграл. T<sub>n</sub> — обозначение в немецкой литературе и у Siemens</td></tr>
+          <tr><td>Интегральный коэффициент</td><td class="f">K<sub>i</sub>, repeats/min</td><td>K<sub>i</sub> = K<sub>p</sub>/T<sub>i</sub>; «повторы в минуту» = 1/T<sub>i</sub>[мин]</td></tr>
+          <tr><td>Время дифференцирования</td><td class="f">T<sub>d</sub>, T<sub>v</sub>, Rate, TD</td><td>Сила производной части; T<sub>v</sub> — немецкое обозначение</td></tr>
+          <tr><td>Запаздывание</td><td class="f">L, θ, τ<sub>d</sub>, Dead time</td><td>Время от изменения выхода до начала реакции PV</td></tr>
+          <tr><td>Постоянная времени</td><td class="f">T, τ, Time constant</td><td>Время от начала реакции до 63 % нового значения</td></tr>
+          <tr><td>Модель FOPDT</td><td class="f">K·e<sup>−Ls</sup>/(Ts+1)</td><td>Апериодическое звено с запаздыванием: основа большинства методов настройки</td></tr>
+          <tr><td>Режимы</td><td class="f">MAN, AUTO, CAS</td><td>Ручной, автоматический, каскадный (уставка приходит от другого регулятора)</td></tr>
+          <tr><td>Интегральное насыщение</td><td class="f">Windup, anti-windup</td><td>Накопление интеграла, когда выход упёрся в предел, и защита от него</td></tr>
+          <tr><td>Безударное переключение</td><td class="f">Bumpless transfer, tracking</td><td>Переход MAN↔AUTO без скачка выхода</td></tr>
+          <tr><td>Зона нечувствительности</td><td class="f">Deadband</td><td>Диапазон ошибки, внутри которого регулятор не реагирует</td></tr>
+          <tr><td>Залипание, люфт</td><td class="f">Stiction, backlash</td><td>Дефекты клапана: шток трогается рывком или с отставанием</td></tr>
+          <tr><td>Чувствительность, запасы</td><td class="f">M<sub>s</sub>, PM, GM</td><td>Показатели робастности контура</td></tr>
+        </tbody>
+      </table></div>
+    </div></details>
+    <details class="acc"><summary><span>Формы регулятора и единицы в ПЛК<small>ISA, параллельная, последовательная; PB, повторы в минуту</small></span></summary><div class="acc-body">
+      
+  <div class="grid g3">
+    <div class="card">
+      <h4>Идеальная / ISA / стандартная</h4>
+      <div class="block-formula">C = K<sub>p</sub>(1 + 1/(T<sub>i</sub>s) + T<sub>d</sub>s)</div>
+      <p class="note">В этой форме даны все формулы справочника. Используется в Siemens PID_Compact, ABB, Rockwell PIDE (Dependent).</p>
+    </div>
+    <div class="card">
+      <h4>Параллельная / независимая</h4>
+      <div class="block-formula">C = K<sub>p</sub> + K<sub>i</sub>/s + K<sub>d</sub>s</div>
+      <p class="note">K<sub>i</sub> = K<sub>p</sub>/T<sub>i</sub>, K<sub>d</sub> = K<sub>p</sub>·T<sub>d</sub>. Встречается в MATLAB, Arduino PID, многих микроконтроллерных библиотеках, Rockwell (Independent).</p>
+    </div>
+    <div class="card">
+      <h4>Последовательная / взаимозависимая</h4>
+      <div class="block-formula">C = K′(1 + 1/(T′<sub>i</sub>s))(1 + T′<sub>d</sub>s)</div>
+      <p class="note">Аналоговые и старые цифровые регуляторы (Foxboro, Honeywell). K<sub>p</sub> = K′(1+T′<sub>d</sub>/T′<sub>i</sub>), T<sub>i</sub> = T′<sub>i</sub>+T′<sub>d</sub>, T<sub>d</sub> = T′<sub>i</sub>T′<sub>d</sub>/(T′<sub>i</sub>+T′<sub>d</sub>).</p>
+    </div>
+  </div>
+  <div class="tw"><table>
+    <thead><tr><th>Параметр в ПЛК</th><th>Как перевести</th><th>Пример</th></tr></thead>
+    <tbody>
+      <tr><td>Зона пропорциональности PB, %</td><td class="f">PB = 100 / K<sub>p</sub></td><td>K<sub>p</sub> = 2 → PB = 50 %</td></tr>
+      <tr><td>T<sub>i</sub> в минутах</td><td class="f">T<sub>i</sub>[мин] = T<sub>i</sub>[с] / 60</td><td>90 с → 1,5 мин</td></tr>
+      <tr><td>Интеграл «повторов в минуту» (repeats/min)</td><td class="f">R = 1 / T<sub>i</sub>[мин]</td><td>T<sub>i</sub> = 2 мин → 0,5 повт./мин</td></tr>
+      <tr><td>K<sub>i</sub> в 1/с при дискретной реализации</td><td class="f">K<sub>i</sub>·T<sub>s</sub> — приращение за такт</td><td>Проверьте, умножает ли библиотека на T<sub>s</sub> сама</td></tr>
+      <tr><td>K<sub>p</sub> в инженерных единицах</td><td class="f">K<sub>p</sub>[%/%] = K<sub>p</sub>[ед.u/ед.y] · диап.y / диап.u</td><td>Пересчитайте, если формулы считали в физических единицах</td></tr>
+    </tbody>
+  </table></div>
+
+    </div></details>
+    <details class="acc"><summary><span>Запас устойчивости: M<sub>s</sub>, PM, GM<small>Как понять, насколько контур надёжен</small></span></summary><div class="acc-body">
+      <p>M<sub>s</sub> показывает, во сколько раз контур может усилить возмущения в худшем случае. Чем ближе к 1, тем спокойнее и надёжнее контур, тем легче он переносит изменение свойств объекта. Запасы по фазе (PM) и амплитуде (GM) говорят о том же: насколько можно «ухудшить» объект, прежде чем контур начнёт раскачиваться.</p>
+      
+      <div class="tw"><table>
+        <thead><tr><th>Показатель</th><th>Робастно</th><th>Обычно</th><th>Агрессивно</th></tr></thead>
+        <tbody>
+          <tr><td>M<sub>s</sub> (макс. чувствительность)</td><td class="num">1,2–1,4</td><td class="num">1,4–1,7</td><td class="num">&gt; 2</td></tr>
+          <tr><td>Запас по фазе PM</td><td class="num">&gt; 60°</td><td class="num">45–60°</td><td class="num">&lt; 30°</td></tr>
+          <tr><td>Запас по амплитуде GM</td><td class="num">&gt; 3 (10 дБ)</td><td class="num">2–3</td><td class="num">&lt; 1,7</td></tr>
+        </tbody>
+      </table></div>
+    </div></details>
+    <details class="acc"><summary><span>Как влияют K<sub>p</sub>, T<sub>i</sub> и T<sub>d</sub>: графики<small>Отклик на ступеньку уставки при изменении одного коэффициента</small></span></summary><div class="acc-body">
+<p>Объект K = 1, T = 10, L = 2; базовая настройка — SIMC PID. На каждом графике меняется только один коэффициент.</p>
+<div class="ggrid"><figure class="gcard"><h4>Коэффициент K<sub>p</sub></h4><div class="gfx" data-g="kp"></div><div class="glegend"><span><i class="sw sw-c3"></i>K<sub>p</sub> × 0,5</span><span><i class="sw sw-pv"></i>базовый</span><span><i class="sw sw-c2"></i>K<sub>p</sub> × 2</span><span><i class="sw sw-sp"></i>уставка</span></div><figcaption>Больше K<sub>p</sub> — быстрее подъём, но сильнее перерегулирование и колебания. Меньше — медленно, зато спокойно.</figcaption></figure><figure class="gcard"><h4>Время интегрирования T<sub>i</sub></h4><div class="gfx" data-g="ti"></div><div class="glegend"><span><i class="sw sw-c3"></i>T<sub>i</sub> × 2</span><span><i class="sw sw-pv"></i>базовый</span><span><i class="sw sw-c2"></i>T<sub>i</sub> × 0,35</span><span><i class="sw sw-sp"></i>уставка</span></div><figcaption>Меньше T<sub>i</sub> — интеграл сильнее: ошибка уходит быстрее, но растут перерегулирование и колебания. Слишком большой T<sub>i</sub> оставляет долгий «хвост».</figcaption></figure><figure class="gcard"><h4>Время дифференцирования T<sub>d</sub></h4><div class="gfx" data-g="td"></div><div class="glegend"><span><i class="sw sw-c3"></i>без D</span><span><i class="sw sw-pv"></i>базовый</span><span><i class="sw sw-c2"></i>T<sub>d</sub> × 4</span><span><i class="sw sw-sp"></i>уставка</span></div><figcaption>Умеренная производная гасит перерегулирование. Слишком большая делает ответ «ступенчатым» и чувствительным к шуму.</figcaption></figure></div>
+    </div></details>
+    <h3 class="acc-group">Модель и настройка</h3>
+    <details class="acc"><summary><span>Как получить модель объекта<small>Метод двух точек, касательная, интегрирующие объекты, упрощение сложных объектов</small></span></summary><div class="acc-body">
+<h4>Как реагируют разные объекты на ступеньку выхода</h4>
+<div class="ggrid"><figure class="gcard"><h4>Самовыравнивающийся</h4><div class="gfx" data-g="fopdt"></div><div class="glegend"><span><i class="sw sw-pv"></i>PV</span><span><i class="sw sw-u"></i>выход</span></div><figcaption>PV выходит на новое значение. Самый частый случай: температура, расход, давление жидкости. Модель K, T, L.</figcaption></figure><figure class="gcard"><h4>Высокого порядка</h4><div class="gfx" data-g="order2"></div><div class="glegend"><span><i class="sw sw-pv"></i>PV</span><span><i class="sw sw-u"></i>выход</span></div><figcaption>S-образная кривая: реакция начинается плавно. Модель FOPDT подходит, если считать начальный пологий участок частью запаздывания.</figcaption></figure><figure class="gcard"><h4>Интегрирующий</h4><div class="gfx" data-g="integ"></div><div class="glegend"><span><i class="sw sw-pv"></i>PV</span><span><i class="sw sw-u"></i>выход</span></div><figcaption>PV не останавливается, а растёт с постоянной скоростью: уровень, положение. Нужны свои формулы — см. раздел «Интегрирующие объекты».</figcaption></figure><figure class="gcard"><h4>С большим запаздыванием</h4><div class="gfx" data-g="dead"></div><div class="glegend"><span><i class="sw sw-pv"></i>PV</span><span><i class="sw sw-u"></i>выход</span></div><figcaption>Долго ничего не происходит, затем относительно быстрая реакция (L &gt; T). Только PI с осторожной настройкой или предиктор Смита.</figcaption></figure></div>
+      <div class="block-formula">K = Δy/Δu · T = 1,5·(t<sub>63</sub> − t<sub>28</sub>) · L = t<sub>63</sub> − T</div>
+      <div class="grid g3">
+    <div class="card">
+      <h4>Метод касательной</h4>
+      <p>Проведите касательную в точке перегиба кривой разгона. Её пересечение с начальным уровнем даёт L, а с конечным — L + T. Метод классический, но чувствителен к шуму и обычно переоценивает T.</p>
+    </div>
+    <div class="card">
+      <h4>Объект высокого порядка → FOPDT</h4>
+      <p>Правило половины (Скогестад): у объекта с постоянными времени T<sub>1</sub> ≥ T<sub>2</sub> ≥ … половина T<sub>2</sub> добавляется к T<sub>1</sub>, вторая половина — к L. Все меньшие постоянные целиком добавляются к L.</p>
+    </div>
+    <div class="card">
+      <h4>Интегрирующий объект</h4>
+      <p>Уровень в баке, положение, температура в печи без потерь: PV растёт с постоянной скоростью. Наклон k′ = (dy/dt)/Δu, а L — время до начала роста. Для таких объектов используйте формулы для интегрирующих объектов, а не FOPDT.</p>
+    </div>
+  </div>
+  <div class="callout">Тест повторяйте в обе стороны и при разных нагрузках. Если K или T заметно различаются, объект нелинейный: настраивайте по наихудшему случаю (наибольшее K/T и L) или применяйте адаптацию по нагрузке (gain scheduling).</div>
+
+    </div></details>
+    <details class="acc"><summary><span>Все методы настройки и формулы<small>Циглер–Никольс, Коэн–Кун, CHR, IMC, SIMC, лямбда, AMIGO, ручная настройка</small></span></summary><div class="acc-body">
+      
+
+  <div class="grid g2">
+    <div class="card">
+      <h3>Циглер–Никольс, кривая разгона (1942)</h3>
+      <div class="tw"><table>
+        <thead><tr><th>Тип</th><th>K<sub>p</sub></th><th>T<sub>i</sub></th><th>T<sub>d</sub></th></tr></thead>
+        <tbody>
+          <tr><td>P</td><td class="f">1/a</td><td>∞</td><td>—</td></tr>
+          <tr><td>PI</td><td class="f">0,9/a</td><td class="f">3,33·L</td><td>—</td></tr>
+          <tr><td>PID</td><td class="f">1,2/a</td><td class="f">2·L</td><td class="f">0,5·L</td></tr>
+        </tbody>
+      </table></div>
+      <p class="note">Цель — затухание ¼. Колебательно, M<sub>s</sub> часто 2–3. При θ &gt; 0,5 работает плохо.</p>
+    </div>
+
+    <div class="card">
+      <h3>Циглер–Никольс, предел устойчивости и варианты</h3>
+      <div class="tw"><table>
+        <thead><tr><th>Правило</th><th>K<sub>p</sub></th><th>T<sub>i</sub></th><th>T<sub>d</sub></th></tr></thead>
+        <tbody>
+          <tr><td>ZN P</td><td class="f">0,5·K<sub>u</sub></td><td>∞</td><td>—</td></tr>
+          <tr><td>ZN PI</td><td class="f">0,45·K<sub>u</sub></td><td class="f">P<sub>u</sub>/1,2</td><td>—</td></tr>
+          <tr><td>ZN PID</td><td class="f">0,6·K<sub>u</sub></td><td class="f">P<sub>u</sub>/2</td><td class="f">P<sub>u</sub>/8</td></tr>
+          <tr><td>Пессен (интегр. правило)</td><td class="f">0,7·K<sub>u</sub></td><td class="f">P<sub>u</sub>/2,5</td><td class="f">0,15·P<sub>u</sub></td></tr>
+          <tr><td>«Небольшое перерегулирование»</td><td class="f">0,33·K<sub>u</sub></td><td class="f">P<sub>u</sub>/2</td><td class="f">P<sub>u</sub>/3</td></tr>
+          <tr><td>«Без перерегулирования»</td><td class="f">0,2·K<sub>u</sub></td><td class="f">P<sub>u</sub>/2</td><td class="f">P<sub>u</sub>/3</td></tr>
+          <tr><td>Тирес–Люйбен PI</td><td class="f">K<sub>u</sub>/3,2</td><td class="f">2,2·P<sub>u</sub></td><td>—</td></tr>
+          <tr><td>Тирес–Люйбен PID</td><td class="f">K<sub>u</sub>/2,2</td><td class="f">2,2·P<sub>u</sub></td><td class="f">P<sub>u</sub>/6,3</td></tr>
+        </tbody>
+      </table></div>
+      <p class="note">K<sub>u</sub> находят, плавно увеличивая K<sub>p</sub> P-регулятора до незатухающих колебаний, или релейным тестом. Тирес–Люйбен заметно надёжнее для химико-технологических объектов.</p>
+    </div>
+
+    <div class="card">
+      <h3>Коэн–Кун (1953)</h3>
+      <div class="tw"><table>
+        <thead><tr><th>Тип</th><th>K<sub>p</sub>·K</th><th>T<sub>i</sub></th><th>T<sub>d</sub></th></tr></thead>
+        <tbody>
+          <tr><td>P</td><td class="f">(1/θ)·(1 + θ/3)</td><td>∞</td><td>—</td></tr>
+          <tr><td>PI</td><td class="f">(1/θ)·(0,9 + θ/12)</td><td class="f">L·(30+3θ)/(9+20θ)</td><td>—</td></tr>
+          <tr><td>PID</td><td class="f">(1/θ)·(4/3 + θ/4)</td><td class="f">L·(32+6θ)/(13+8θ)</td><td class="f">4L/(11+2θ)</td></tr>
+        </tbody>
+      </table></div>
+      <p class="note">Учитывает большее запаздывание, чем ZN, но тоже настроен на затухание ¼, поэтому агрессивен. Подходит при 0,1 &lt; θ &lt; 1.</p>
+    </div>
+
+    <div class="card">
+      <h3>Чин–Хронс–Ресвик (CHR, 1952)</h3>
+      <div class="tw"><table>
+        <thead><tr><th>Цель</th><th>Тип</th><th>K<sub>p</sub></th><th>T<sub>i</sub></th><th>T<sub>d</sub></th></tr></thead>
+        <tbody>
+          <tr><td rowspan="3">Уставка, 0 %</td><td>P</td><td class="f">0,3/a</td><td>∞</td><td>—</td></tr>
+          <tr><td>PI</td><td class="f">0,35/a</td><td class="f">1,2·T</td><td>—</td></tr>
+          <tr><td>PID</td><td class="f">0,6/a</td><td class="f">T</td><td class="f">0,5·L</td></tr>
+          <tr><td rowspan="3">Уставка, 20 %</td><td>P</td><td class="f">0,7/a</td><td>∞</td><td>—</td></tr>
+          <tr><td>PI</td><td class="f">0,6/a</td><td class="f">T</td><td>—</td></tr>
+          <tr><td>PID</td><td class="f">0,95/a</td><td class="f">1,4·T</td><td class="f">0,47·L</td></tr>
+          <tr><td rowspan="3">Возмущение, 0 %</td><td>P</td><td class="f">0,3/a</td><td>∞</td><td>—</td></tr>
+          <tr><td>PI</td><td class="f">0,6/a</td><td class="f">4·L</td><td>—</td></tr>
+          <tr><td>PID</td><td class="f">0,95/a</td><td class="f">2,4·L</td><td class="f">0,42·L</td></tr>
+          <tr><td rowspan="3">Возмущение, 20 %</td><td>P</td><td class="f">0,7/a</td><td>∞</td><td>—</td></tr>
+          <tr><td>PI</td><td class="f">0,7/a</td><td class="f">2,3·L</td><td>—</td></tr>
+          <tr><td>PID</td><td class="f">1,2/a</td><td class="f">2·L</td><td class="f">0,42·L</td></tr>
+        </tbody>
+      </table></div>
+      <p class="note">Позволяет явно выбрать, что важнее — отработка уставки или подавление возмущения — и допустимое перерегулирование.</p>
+    </div>
+
+    <div class="card">
+      <h3>IMC (Ривера–Морари–Скогестад, 1986)</h3>
+      <div class="tw"><table>
+        <thead><tr><th>Тип</th><th>K<sub>p</sub>·K</th><th>T<sub>i</sub></th><th>T<sub>d</sub></th><th>Условие</th></tr></thead>
+        <tbody>
+          <tr><td>PI</td><td class="f">(2T+L)/(2λ)</td><td class="f">T + L/2</td><td>—</td><td class="f">λ &gt; 1,7·L</td></tr>
+          <tr><td>PID</td><td class="f">(2T+L)/(2(λ+L))</td><td class="f">T + L/2</td><td class="f">T·L/(2T+L)</td><td class="f">λ &gt; 0,8·L</td></tr>
+        </tbody>
+      </table></div>
+      <p class="note">Один «ручной» параметр λ — желаемая постоянная времени замкнутого контура. Чем больше λ, тем медленнее и надёжнее. Отрабатывает уставку отлично, а медленные возмущения при T ≫ L — вяло (на это нацелен SIMC).</p>
+    </div>
+
+    <div class="card">
+      <h3>SIMC (Скогестад, 2003) и лямбда-настройка</h3>
+      <div class="tw"><table>
+        <thead><tr><th>Вариант</th><th>K<sub>p</sub>·K</th><th>T<sub>i</sub></th><th>T<sub>d</sub></th></tr></thead>
+        <tbody>
+          <tr><td>SIMC PI</td><td class="f">T/(τ<sub>c</sub>+L)</td><td class="f">min(T, 4(τ<sub>c</sub>+L))</td><td>—</td></tr>
+          <tr><td>SIMC PID*, послед.</td><td class="f">(T+L/3)/(τ<sub>c</sub>+L)</td><td class="f">min(T+L/3, 4(τ<sub>c</sub>+L))</td><td class="f">L/3</td></tr>
+          <tr><td>Интегрирующий PI</td><td class="f">1/(k′(τ<sub>c</sub>+L))</td><td class="f">4(τ<sub>c</sub>+L)</td><td>—</td></tr>
+          <tr><td>Лямбда PI</td><td class="f">T/(λ+L)</td><td class="f">T</td><td>—</td></tr>
+        </tbody>
+      </table></div>
+      <p class="note">τ<sub>c</sub> = L — рекомендованный «быстрый, но надёжный» выбор (M<sub>s</sub> ≈ 1,6–1,7). Ограничение «4(τ<sub>c</sub>+L)» ускоряет подавление возмущений у медленных объектов. * Вариант PID для FOPDT в последовательной форме; калькулятор переводит его в ISA. Лямбда-настройка популярна в ЦБП с λ = 1…3·T и даёт апериодический процесс.</p>
+    </div>
+
+    <div class="card">
+      <h3>AMIGO (Острём–Хэгглунд, 2004)</h3>
+      <div class="tw"><table>
+        <thead><tr><th>Тип</th><th>K<sub>p</sub></th><th>T<sub>i</sub></th><th>T<sub>d</sub></th></tr></thead>
+        <tbody>
+          <tr><td>PI</td><td class="f">0,15/K + (0,35 − LT/(L+T)²)·T/(KL)</td><td class="f">0,35L + 13LT²/(T²+12LT+7L²)</td><td>—</td></tr>
+          <tr><td>PID</td><td class="f">(0,2 + 0,45·T/L)/K</td><td class="f">L·(0,4L+0,8T)/(L+0,1T)</td><td class="f">0,5LT/(0,3L+T)</td></tr>
+        </tbody>
+      </table></div>
+      <p class="note">Получен оптимизацией подавления возмущений при ограничении M<sub>s</sub> = 1,4 на большой выборке объектов. Рекомендуется вес уставки b = 0…1 для снижения перерегулирования. Отличный выбор по умолчанию.</p>
+    </div>
+
+    <div class="card">
+      <h3>Ручная настройка без модели</h3>
+      <ol class="steps">
+        <li><div>Отключите I и D (T<sub>i</sub> = ∞, T<sub>d</sub> = 0).</div></li>
+        <li><div>Увеличивайте K<sub>p</sub>, пока ответ на ступеньку не станет слегка колебательным. Затем уменьшите K<sub>p</sub> в 1,5–2 раза.</div></li>
+        <li><div>Уменьшайте T<sub>i</sub>, пока ошибка не начнёт устраняться быстро без длинных медленных колебаний. Затем увеличьте T<sub>i</sub> в 1,5 раза.</div></li>
+        <li><div>При необходимости добавьте T<sub>d</sub> ≈ T<sub>i</sub>/4…T<sub>i</sub>/6. Если перерегулирование уменьшилось, можно немного поднять K<sub>p</sub>.</div></li>
+        <li><div>Проверьте реакцию и на уставку, и на возмущение, во всём рабочем диапазоне.</div></li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Другие подходы, которые стоит знать</h3>
+    <div class="grid g3">
+      <div class="prose"><h4>Оптимизация интегральных критериев</h4><p>ISE, IAE, ITAE: формулы Ловенда–Лопеса и Ровиры минимизируют выбранный критерий. ITAE даёт хороший компромисс без длинного «хвоста».</p></div>
+      <div class="prose"><h4>Частотные методы</h4><p>Подбор по заданному запасу фазы и амплитуды или по ограничению M<sub>s</sub> (MIGO). Требует частотной характеристики или модели, зато даёт гарантированную робастность.</p></div>
+      <div class="prose"><h4>Автонастройка ПЛК и ПО</h4><p>Siemens PID_Compact (предварительная и точная настройка), Rockwell PIDE Autotune, Honeywell Loop Scout, MATLAB pidtune, Python-control. Почти все основаны на релейном или шаговом тесте и одном из методов выше.</p></div>
+      <div class="prose"><h4>Оптимизация по модели</h4><p>Численная минимизация IAE при M<sub>s</sub> ≤ 1,4…1,6 (scipy, MATLAB). Это лучший результат для конкретного объекта, если модель достоверна.</p></div>
+      <div class="prose"><h4>Адаптивные и самонастраивающиеся</h4><p>MRAC, самонастраивающиеся регуляторы, периодическая автонастройка. Применяются при сильно меняющемся объекте; требуют осторожности и контроля.</p></div>
+      <div class="prose"><h4>Нечёткая подстройка</h4><p>Fuzzy-PID меняет коэффициенты по величине ошибки и её скорости. Полезна при сильной нелинейности, но сложнее в обосновании и сопровождении.</p></div>
+    </div>
+  </div>
+
+    </div></details>
+    <details class="acc"><summary><span>Какой метод выбрать<small>Рекомендации под типовые ситуации</small></span></summary><div class="acc-body">
+      
+  <div class="tw"><table>
+    <thead><tr><th>Ситуация</th><th>Рекомендация</th><th>Почему</th></tr></thead>
+    <tbody>
+      <tr><td>Есть шаговый тест, нужен надёжный PI</td><td><b>SIMC, τ<sub>c</sub> = L</b></td><td>Простые формулы, хорошее подавление возмущений, M<sub>s</sub> ≈ 1,6</td></tr>
+      <tr><td>Нужен PID общего назначения</td><td><b>AMIGO</b> или <b>IMC</b> при λ ≈ L</td><td>Оптимизирован под ограничение робастности</td></tr>
+      <tr><td>Модели нет, есть возможность раскачать контур</td><td><b>Релейный тест + Тирес–Люйбен</b></td><td>Безопасный эксперимент, умеренные коэффициенты</td></tr>
+      <tr><td>Нужна быстрая грубая отправная точка</td><td><b>Циглер–Никольс</b>, затем ослабить K<sub>p</sub> на 30–50 %</td><td>Агрессивен, но даёт порядок величин</td></tr>
+      <tr><td>Важно отсутствие перерегулирования (дозирование, давление)</td><td><b>CHR 0 %</b>, IMC с большим λ, вес уставки b &lt; 1</td><td>Апериодический ответ на уставку</td></tr>
+      <tr><td>Главное — подавление возмущений</td><td><b>CHR «возмущение»</b>, SIMC, AMIGO</td><td>Короче T<sub>i</sub>, сильнее интеграл</td></tr>
+      <tr><td>Большое запаздывание (L &gt; T)</td><td><b>PI по SIMC или IMC</b>, предиктор Смита</td><td>D почти не помогает, ZN и CC неустойчивы</td></tr>
+      <tr><td>Уровень, интегрирующий объект</td><td><b>SIMC для интегрирующих</b>, P/PI с большим T<sub>i</sub> для усредняющего уровня</td><td>Обычные формулы для FOPDT здесь неприменимы</td></tr>
+      <tr><td>Объект сильно меняется по режимам</td><td><b>Адаптация по нагрузке</b> (таблица коэффициентов)</td><td>Одна настройка не годится во всём диапазоне</td></tr>
+    </tbody>
+  </table></div>
+
+    </div></details>
+    <details class="acc"><summary><span>Интегрирующие объекты: уровень и подобные<small>Как распознать, измерить и настроить; усредняющий уровень</small></span></summary><div class="acc-body">
+
+      <p>Интегрирующий объект не имеет собственного равновесия: после ступеньки выхода PV не выходит на новое значение, а растёт или падает с постоянной скоростью. Типичные примеры — уровень в баке с насосом на выходе, положение привода, давление в закрытой ёмкости.</p>
+      <div class="grid g2">
+        <div class="card">
+          <h4>Тест и модель</h4>
+          <ol class="steps">
+            <li><div>В ручном режиме создайте небаланс: измените выход на Δu (3–10 %).</div></li>
+            <li><div>Измерьте наклон PV: скорость изменения ΔPV/Δt.</div></li>
+            <li><div>k′ = (ΔPV/Δt) / Δu — усиление интегрирующего объекта, в 1/с или 1/мин.</div></li>
+            <li><div>L — время от ступеньки до начала изменения наклона.</div></li>
+          </ol>
+        </div>
+        <div class="card">
+          <h4>Настройка (SIMC)</h4>
+          <div class="block-formula">K<sub>p</sub> = 1 / (k′·(τ<sub>c</sub> + L))<br>T<sub>i</sub> = 4·(τ<sub>c</sub> + L)</div>
+          <p><b>Точный уровень:</b> τ<sub>c</sub> = L…3·L.</p>
+          <p><b>Усредняющий уровень</b> (бак сглаживает колебания расхода для следующего аппарата):</p>
+          <div class="block-formula">K<sub>p</sub> = Δu<sub>max</sub> / Δh<sub>max</sub><br>T<sub>i</sub> = 4 / (k′·K<sub>p</sub>)</div>
+          <p class="note">Δu<sub>max</sub> — наибольший ожидаемый скачок расхода в % выхода, Δh<sub>max</sub> — допустимое отклонение уровня в % шкалы.</p>
+        </div>
+      </div>
+      <div class="callout info"><b>Пример.</b> Допустимо отклонение уровня ±20 %, скачки притока до 10 %: K<sub>p</sub> = 10/20 = 0,5. При k′ = 0,01 1/с получаем T<sub>i</sub> = 4/(0,01·0,5) = 800 с ≈ 13 мин.</div>
+      <div class="callout">У интегрирующего объекта нельзя уменьшать T<sub>i</sub> без оглядки на K<sub>p</sub>: при K<sub>p</sub>·T<sub>i</sub> &lt; 4/k′ появляются медленные незатухающие колебания. Если уровень «плавает» с большим периодом, увеличьте T<sub>i</sub> или K<sub>p</sub>. Для усредняющего уровня допустим и чистый P-регулятор: небольшое смещение уровня не важно, а расход на выходе меняется плавнее всего.</div>
+    </div></details>
+    <details class="acc"><summary><span>Типовые контуры и их особенности<small>Расход, давление, уровень, температура, pH, двигатели, анализаторы</small></span></summary><div class="acc-body">
+
+      <div class="tw"><table>
+        <thead><tr><th>Контур</th><th>Динамика</th><th>Особенности</th><th>Рекомендации</th></tr></thead>
+        <tbody>
+          <tr><td><b>Расход</b></td><td>T 1–5 с, L &lt; 1 с</td><td>Быстрый и шумный; главная «инерция» — сам клапан</td><td>PI, K<sub>p</sub> 0,3–0,7, T<sub>i</sub> 3–15 с, без D, фильтр PV 0,5–2 с. Часто внутренний контур каскада</td></tr>
+          <tr><td><b>Давление жидкости</b></td><td>Как у расхода</td><td>Почти безынерционный, чувствителен к гидроударам</td><td>PI с умеренным K<sub>p</sub>, ограничение скорости выхода</td></tr>
+          <tr><td><b>Давление газа</b></td><td>T от секунд до минут</td><td>Ёмкость сглаживает, часто почти интегрирующий</td><td>PI с высоким K<sub>p</sub>; D обычно не нужна</td></tr>
+          <tr><td><b>Уровень</b></td><td>Интегрирующий</td><td>Волны и пена дают шум; два режима — точный и усредняющий</td><td>P или PI, без D, фильтр. Расчёт — в разделе «Интегрирующие объекты»</td></tr>
+          <tr><td><b>Температура</b></td><td>T минуты–часы, заметное L</td><td>Медленный, нагрев и охлаждение часто несимметричны</td><td>PID оправдан, T<sub>d</sub> ≈ L/3…L/2. Каскад «температура → расход теплоносителя» сильно улучшает работу</td></tr>
+          <tr><td><b>pH</b></td><td>Быстрый, но сильно нелинейный</td><td>Усиление около pH 7 в десятки раз выше, чем на краях</td><td>Малый K<sub>p</sub>, адаптация по зоне pH или линеаризация, хорошее перемешивание, дозирование в 2 ступени</td></tr>
+          <tr><td><b>Двигатель: скорость, положение</b></td><td>Миллисекунды</td><td>Контуры вложены: ток → скорость → положение</td><td>Настраивается в приводе, обычно автонастройкой; изнутри наружу</td></tr>
+          <tr><td><b>Анализаторы (состав, концентрация)</b></td><td>Большое L: отбор пробы + цикл анализа</td><td>Новое значение приходит раз в цикл</td><td>Медленный PI, предиктор Смита или регулятор, срабатывающий раз в цикл анализатора</td></tr>
+        </tbody>
+      </table></div>
+    </div></details>
+    <details class="acc"><summary><span>Стартовые значения по типу контура<small>Типовые K<sub>p</sub>, T<sub>i</sub>, T<sub>d</sub> для расхода, давления, уровня, температуры</small></span></summary><div class="acc-body">
+<div class="tw"><table>
+        <thead><tr><th>Контур</th><th>Тип</th><th class="num">K<sub>p</sub></th><th class="num">T<sub>i</sub></th><th class="num">T<sub>d</sub></th></tr></thead>
+        <tbody>
+          <tr><td>Расход жидкости</td><td>PI</td><td class="num">0,3–0,7</td><td class="num">3–15 с</td><td class="num">0</td></tr>
+          <tr><td>Давление жидкости</td><td>PI</td><td class="num">0,5–2</td><td class="num">5–30 с</td><td class="num">0</td></tr>
+          <tr><td>Давление газа</td><td>PI</td><td class="num">2–10</td><td class="num">0,5–5 мин</td><td class="num">0</td></tr>
+          <tr><td>Уровень (усредняющий)</td><td>P/PI</td><td class="num">1–2</td><td class="num">10–60 мин</td><td class="num">0</td></tr>
+          <tr><td>Уровень (жёсткий)</td><td>PI</td><td class="num">2–10</td><td class="num">1–10 мин</td><td class="num">0</td></tr>
+          <tr><td>Температура (теплообм.)</td><td>PID</td><td class="num">0,5–5</td><td class="num">1–10 мин</td><td class="num">T<sub>i</sub>/4…T<sub>i</sub>/6</td></tr>
+          <tr><td>Скорость двигателя</td><td>PI</td><td class="num">0,5–5</td><td class="num">0,05–1 с</td><td class="num">0</td></tr>
+          <tr><td>Положение (сервопривод)</td><td>PD/PID</td><td class="num">высокий</td><td class="num">большой / нет</td><td class="num">есть</td></tr>
+        </tbody>
+      </table></div>
+      <p class="note">Это ориентиры для безразмерного K<sub>p</sub> (% выхода на % шкалы PV). Точные значения зависят от масштабирования, клапана и технологии.</p>
+    </div></details>
+    <h3 class="acc-group">Оборудование и реализация</h3>
+    <details class="acc"><summary><span>Клапан и исполнительный механизм<small>Характеристика, залипание, позиционер, нормально открытый и закрытый</small></span></summary><div class="acc-body">
+
+      <div class="grid g2">
+        <div class="card"><h4>Рабочий диапазон и размер</h4><p>В нормальном режиме клапан должен работать в пределах 10–90 % хода. У краёв управляемость теряется. Завышенный по размеру клапан всё время работает почти закрытым: усиление там большое, а точность низкая.</p></div>
+        <div class="card"><h4>Характеристика</h4><p>Линейная — расход пропорционален ходу. Равнопроцентная — каждый процент хода меняет расход на одинаковую долю, поэтому усиление растёт с открытием. Реальная характеристика зависит от доли перепада на клапане (авторитета). Если усиление сильно меняется по ходу, настраивайте по наибольшему усилению или линеаризуйте выход таблицей.</p></div>
+        <div class="card"><h4>Залипание и люфт</h4><p>Признак залипания — устойчивые автоколебания: выход регулятора медленно «пилит» треугольником, а PV меняется ступеньками. Изменением коэффициентов это не лечится.</p><p><b>Тест:</b> в ручном режиме подавайте шаги выхода по 0,5–1 % вверх, затем вниз. Если на мелкие шаги PV не реагирует, а потом прыгает, клапан залипает. Нужны ремонт, смена набивки или позиционер.</p></div>
+        <div class="card"><h4>Позиционер</h4><p>Позиционер точно ставит шток по сигналу и снижает влияние трения. Проверка: подайте 25, 50 и 75 % — фактическое положение должно совпадать с точностью до 1–2 %. Внутренний контур позиционера должен быть намного быстрее основного контура.</p></div>
+        <div class="card"><h4>Нормально открытый и закрытый</h4><p>Положение при потере сигнала или воздуха (НО/НЗ, fail-open/fail-closed) выбирают по безопасности процесса. Если у клапана «сигнал ↑ → закрытие», знак объекта для регулятора меняется: учитывайте это при выборе инверсии или инвертируйте выход.</p></div>
+        <div class="card"><h4>Частотный привод вместо клапана</h4><p>Насос или вентилятор с частотником обычно работает быстрее и почти без люфта. Но у центробежного насоса расход и напор нелинейно зависят от частоты, а ниже 20–30 % частоты подача может прекратиться.</p></div>
+      </div>
+    <div class="ggrid one"><figure class="gcard"><h4>Характеристики регулирующего клапана</h4><div class="gfx" data-g="valve"></div><div class="glegend"><span><i class="sw sw-c3"></i>равнопроцентная</span><span><i class="sw sw-pv"></i>линейная</span><span><i class="sw sw-c2"></i>быстрого открытия</span></div><figcaption>Линейная: расход пропорционален ходу. Равнопроцентная (R = 50): усиление растёт с открытием, на малых открытиях клапан работает мягко. Быстрого открытия: основной расход в первых 30–40 % хода, для регулирования подходит плохо.</figcaption></figure></div>
+    </div></details>
+    <details class="acc"><summary><span>Фильтрация сигнала и такт опроса<small>Как убрать шум и не раскачать контур</small></span></summary><div class="acc-body">
+
+      <div class="grid g2">
+        <div class="card">
+          <h4>Фильтр PV</h4>
+          <ul>
+            <li>Фильтр первого порядка с постоянной T<sub>f</sub> добавляет к объекту запаздывание примерно T<sub>f</sub>.</li>
+            <li>Правило: T<sub>f</sub> ≤ L/5…L/10 и не больше T<sub>i</sub>/10. Сильнее фильтровать — значит пересчитывать настройку.</li>
+            <li>Против одиночных выбросов лучше работает медианный фильтр на 3–5 точек.</li>
+            <li>Сильный шум сначала ищите в источнике: экранирование, заземление, место установки датчика, турбулентность у отборов.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>Такт вызова регулятора</h4>
+          <ul>
+            <li>T<sub>s</sub> ≤ T/10 и ≤ L/4. Слишком редкий опрос добавляет запаздывание ≈ T<sub>s</sub>/2.</li>
+            <li>Такт должен быть постоянным: вызывайте регулятор в циклическом прерывании (у Siemens — OB30–OB38), а не в основном цикле программы.</li>
+            <li>Аналоговый вход опрашивайте не реже такта регулятора; на модуле включайте встроенный фильтр помех от сети 50 Гц.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="tw"><table>
+        <thead><tr><th>Контур</th><th class="num">Такт регулятора</th><th class="num">Фильтр PV</th></tr></thead>
+        <tbody>
+          <tr><td>Расход, давление жидкости</td><td class="num">0,1–0,5 с</td><td class="num">0,5–2 с</td></tr>
+          <tr><td>Давление газа</td><td class="num">0,5–1 с</td><td class="num">1–3 с</td></tr>
+          <tr><td>Уровень</td><td class="num">1–5 с</td><td class="num">2–10 с</td></tr>
+          <tr><td>Температура</td><td class="num">1–10 с</td><td class="num">1–5 с</td></tr>
+          <tr><td>Анализаторы</td><td class="num">цикл анализатора</td><td class="num">обычно не нужен</td></tr>
+        </tbody>
+      </table></div>
+    </div></details>
+    <details class="acc"><summary><span>Практическая реализация и код на C<small>Anti-windup, фильтр, вес уставки, безударное переключение, такт</small></span></summary><div class="acc-body">
+      
+  <div class="grid g3">
+    <div class="card"><h4>Anti-windup</h4><p>При насыщении выхода интеграл продолжает копиться, и потом выход долго «отлипает» с большим перерегулированием. Есть два решения. <b>Условное интегрирование</b> (clamping): не интегрировать, если выход в пределе и ошибка гонит его дальше. <b>Обратный расчёт</b> (back-calculation): I += (u<sub>огр</sub> − u)·T<sub>s</sub>/T<sub>t</sub>.</p></div>
+    <div class="card"><h4>Фильтр производной</h4><p>Чистая производная усиливает шум без ограничения. Используйте D/(1 + T<sub>d</sub>s/N) с N = 8…20 и, при необходимости, дополнительный фильтр PV первого или второго порядка с постоянной T<sub>f</sub> ≈ T<sub>i</sub>/10…T<sub>d</sub>/2.</p></div>
+    <div class="card"><h4>Двухстепенная структура (2DOF)</h4><p>P-составляющая считается от b·r − y, D-составляющая — от c·r − y (обычно c = 0). При b = 0…0,7 ответ на уставку становится плавным, а подавление возмущений не меняется. Это лучший способ убрать перерегулирование без замедления контура.</p></div>
+    <div class="card"><h4>Безударное переключение</h4><p>При переходе из ручного режима в автоматический или при смене коэффициентов подстройте интеграл так, чтобы выход не скакнул: I = u<sub>ручн</sub> − P − D. Для смены коэффициентов используйте инкрементную (скоростную) форму.</p></div>
+    <div class="card"><h4>Такт дискретизации</h4><p>T<sub>s</sub> ≤ 0,1 от постоянной времени замкнутого контура. Слишком редкий опрос добавляет эффективное запаздывание ≈ T<sub>s</sub>/2. Слишком частый опрос вместе с D даёт шум. Оцифровка производной — обратная разность Эйлера или метод Тастина.</p></div>
+    <div class="card"><h4>Ограничения и зона нечувствительности</h4><p>Ограничивайте выход и скорость его изменения. Небольшая зона нечувствительности по ошибке бережёт исполнительный механизм. Для клапана с люфтом и залипанием не повышайте K<sub>p</sub>: это даёт автоколебания, проблему нужно устранять механически.</p></div>
+  </div>
+
+  <div class="card">
+    <div class="code-head">
+      <h3>Эталонная реализация на C</h3>
+      <button class="btn" id="copyCode">Скопировать код</button>
+    </div>
+    <p class="note">ISA-форма, вес уставки b, D по измерению с фильтром, anti-windup обратным расчётом, безударное включение.</p>
+<pre class="code" id="codeBlock">typedef struct {
+    float Kp, Ti, Td;      /* ISA-форма; Ti &lt;= 0 — без интеграла         */
+    float N, b, Ts;        /* фильтр D (8..20), вес уставки (0..1), такт  */
+    float umin, umax, Tt;  /* пределы выхода, пост. обратного расчёта     */
+    float I, D, y_prev;    /* состояние                                   */
+} pid_ctrl_t;
+
+float pid_step(pid_ctrl_t *c, float r, float y)
+{
+    float P  = c-&gt;Kp * (c-&gt;b * r - y);
+
+    /* D по измерению с фильтром 1-го порядка Tf = Td/N (обратный Эйлер) */
+    float Tf = c-&gt;Td / c-&gt;N;
+    if (c-&gt;Td &gt; 0.0f)
+        c-&gt;D = (Tf / (Tf + c-&gt;Ts)) * c-&gt;D
+             - (c-&gt;Kp * c-&gt;Td / (Tf + c-&gt;Ts)) * (y - c-&gt;y_prev);
+
+    float v = P + c-&gt;I + c-&gt;D;                       /* до ограничения */
+    float u = v &gt; c-&gt;umax ? c-&gt;umax : (v &lt; c-&gt;umin ? c-&gt;umin : v);
+
+    /* интеграл + anti-windup обратным расчётом: Tt ≈ sqrt(Ti*Td) или 0.5*Ti */
+    if (c-&gt;Ti &gt; 0.0f)
+        c-&gt;I += c-&gt;Kp * c-&gt;Ts / c-&gt;Ti * (r - y)
+              + c-&gt;Ts / c-&gt;Tt * (u - v);
+
+    c-&gt;y_prev = y;
+    return u;
+}
+
+/* Безударный переход из ручного режима: вызвать перед первым pid_step */
+void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
+{
+    c-&gt;D = 0.0f;
+    c-&gt;y_prev = y;
+    c-&gt;I = u_manual - c-&gt;Kp * (c-&gt;b * r - y);
+}</pre>
+  </div>
+
+    </div></details>
+    <details class="acc"><summary><span>Сложные схемы регулирования<small>Каскад, упреждение, предиктор Смита, адаптация</small></span></summary><div class="acc-body">
+      
+  <div class="grid g3">
+    <div class="card"><h4>Каскадное</h4><p>Внутренний контур (например, расход пара) подавляет свои возмущения раньше, чем они дойдут до основной величины (температуры). Внутренний контур должен быть в 3–5 раз быстрее. Настройка идёт изнутри наружу; внутренний контур при этом часто P или PI с высоким K<sub>p</sub>.</p></div>
+    <div class="card"><h4>Упреждение (feedforward)</h4><p>Измеряемое возмущение компенсируется до того, как оно повлияет на PV: u<sub>ff</sub> = −(G<sub>d</sub>/G<sub>p</sub>)·d. Обычно достаточно статического коэффициента и звена опережения/запаздывания. ПИД при этом дорабатывает остаток.</p></div>
+    <div class="card"><h4>Предиктор Смита</h4><p>Для объектов с L &gt; T. Модель без запаздывания выносится в обратную связь, и регулятор настраивается как для объекта без запаздывания. Требует точной оценки L: ошибка в 20–30 % уже заметно ухудшает работу.</p></div>
+    <div class="card"><h4>Адаптация по нагрузке</h4><p>Таблица K<sub>p</sub>, T<sub>i</sub>, T<sub>d</sub> по рабочей точке: нагрузке, расходу, положению клапана. Между точками коэффициенты интерполируются. Это классическое решение для нелинейных клапанов и pH.</p></div>
+    <div class="card"><h4>Соотношение и выбор (override)</h4><p>Регулятор соотношения поддерживает пропорцию потоков. Селекторы min/max переключают управление между регуляторами при выходе за ограничения. Каждому регулятору нужен свой anti-windup с внешней обратной связью.</p></div>
+    <div class="card"><h4>Когда ПИД недостаточно</h4><p>Сильная взаимосвязь многих переменных, ограничения и экономическая оптимизация — тогда переходят к MPC (прогнозирующее управление). Но и под MPC почти всегда работают хорошо настроенные ПИД-контуры.</p></div>
+  <div class="card"><h4>Разделённый диапазон (split range)</h4><p>Один выход регулятора управляет двумя исполнительными механизмами: например, 0–50 % открывает охлаждение, 50–100 % — нагрев. Усиление объекта в двух половинах обычно разное, поэтому настраивайте по худшей половине или переключайте коэффициенты. В середине оставляют небольшую мёртвую зону или перекрытие, чтобы клапаны не работали друг против друга.</p></div>
+  </div>
+
+    </div></details>
+    <h3 class="acc-group">На объекте</h3>
+    <details class="acc"><summary><span>Пять правил настройки<small>Короткие правила, которые экономят время на объекте</small></span></summary><div class="acc-body">
+<ol class="steps">
+        <li><div>Меняйте один коэффициент за раз: K<sub>p</sub> шагами по 20–30 %, T<sub>i</sub> — в 1,5 раза.</div></li>
+        <li><div>Проверяйте и смену уставки, и реакцию на возмущение.</div></li>
+        <li><div>Если выход упирается в предел, нужна защита от насыщения интеграла (anti-windup).</div></li>
+        <li><div>Производную берите по измерению, а не по ошибке, и всегда с фильтром.</div></li>
+        <li><div>Прежде чем настраивать, проверьте датчик и клапан: треть проблем — в оборудовании.</div></li>
+      </ol>
+    </div></details>
+    <details class="acc"><summary><span>Как выглядит тренд: типовые картины<small>Узнайте проблему по форме кривых PV и выхода</small></span></summary><div class="acc-body">
+<p>Сверху — PV и уставка, снизу — выход регулятора. Ступенька уставки в начале, на большинстве графиков потом возмущение.</p>
+<div class="ggrid"><figure class="gcard"><h4>Хорошая настройка</h4><div class="gfx" data-g="good"></div><div class="glegend"><span><i class="sw sw-pv"></i>PV</span><span><i class="sw sw-sp"></i>уставка</span><span><i class="sw sw-u"></i>выход OP</span></div><figcaption>PV выходит на уставку быстро, с небольшим перерегулированием или без него. После возмущения быстро возвращается. Выход меняется плавно.</figcaption></figure><figure class="gcard"><h4>Слишком большой K<sub>p</sub></h4><div class="gfx" data-g="highkp"></div><div class="glegend"><span><i class="sw sw-pv"></i>PV</span><span><i class="sw sw-sp"></i>уставка</span><span><i class="sw sw-u"></i>выход OP</span></div><figcaption>Быстрые затухающие колебания с периодом около P<sub>u</sub>, выход «мечется». <b>Что делать:</b> уменьшить K<sub>p</sub> на 30–50 %.</figcaption></figure><figure class="gcard"><h4>Слишком сильный интеграл</h4><div class="gfx" data-g="strongi"></div><div class="glegend"><span><i class="sw sw-pv"></i>PV</span><span><i class="sw sw-sp"></i>уставка</span><span><i class="sw sw-u"></i>выход OP</span></div><figcaption>Медленные плавные колебания с большим периодом, PV и выход сдвинуты по фазе. <b>Что делать:</b> увеличить T<sub>i</sub> в 1,5–2 раза.</figcaption></figure><figure class="gcard"><h4>Вялая настройка</h4><div class="gfx" data-g="slow"></div><div class="glegend"><span><i class="sw sw-pv"></i>PV</span><span><i class="sw sw-sp"></i>уставка</span><span><i class="sw sw-u"></i>выход OP</span></div><figcaption>PV медленно ползёт к уставке, возмущение отрабатывается долго. <b>Что делать:</b> увеличить K<sub>p</sub>, затем уменьшить T<sub>i</sub>.</figcaption></figure><figure class="gcard"><h4>Интегральное насыщение</h4><div class="gfx" data-g="windup"></div><div class="glegend"><span><i class="sw sw-pv"></i>без anti-windup</span><span><i class="sw sw-faint"></i>с anti-windup</span><span><i class="sw sw-u"></i>выход</span></div><figcaption>Выход упёрся в предел, интеграл продолжает копиться — большое перерегулирование и долгий выход из насыщения. Бледные линии — то же с anti-windup. <b>Что делать:</b> включить anti-windup.</figcaption></figure><figure class="gcard"><h4>Залипание клапана</h4><div class="gfx" data-g="stick"></div><div class="glegend"><span><i class="sw sw-pv"></i>PV</span><span><i class="sw sw-u"></i>выход</span><span><i class="sw sw-faint"></i>положение клапана</span></div><figcaption>Контур в установившемся режиме, но не успокаивается: выход регулятора «пилит» треугольником, клапан (бледная линия) двигается рывками, PV колеблется почти прямоугольно. <b>Что делать:</b> проверить клапан, коэффициентами не лечится.</figcaption></figure><figure class="gcard"><h4>Шум и большая производная</h4><div class="gfx" data-g="noise"></div><div class="glegend"><span><i class="sw sw-pv"></i>PV</span><span><i class="sw sw-u"></i>выход с D</span><span><i class="sw sw-faint"></i>выход без D</span></div><figcaption>При шумном измерении большая D превращает выход в «щётку» — клапан изнашивается. Бледная линия — выход PI без D. <b>Что делать:</b> фильтр PV, меньше T<sub>d</sub> или N, либо PI.</figcaption></figure></div>
+    </div></details>
+    <details class="acc" id="symptoms"><summary><span>Если что-то не так: симптом → действие<small>Причины типовых проблем и что с ними делать</small></span></summary><div class="acc-body">
+<div class="tw"><table>
+    <thead><tr><th>Симптом</th><th>Вероятная причина</th><th>Что делать</th></tr></thead>
+    <tbody>
+      <tr><td>Быстрые колебания с периодом около P<sub>u</sub></td><td>Слишком большой K<sub>p</sub> или T<sub>d</sub></td><td>Уменьшить K<sub>p</sub> на 30–50 %</td></tr>
+      <tr><td>Медленные колебания, период в 2–4 раза больше P<sub>u</sub></td><td>Слишком сильный интеграл (мал T<sub>i</sub>)</td><td>Увеличить T<sub>i</sub> в 1,5–2 раза</td></tr>
+      <tr><td>Вялый ответ, ошибка устраняется долго</td><td>Мал K<sub>p</sub> и/или велик T<sub>i</sub></td><td>Поднять K<sub>p</sub>, затем уменьшить T<sub>i</sub></td></tr>
+      <tr><td>Постоянная статическая ошибка</td><td>Нет интеграла или выход в насыщении</td><td>Добавить I; проверить, хватает ли исполнительного механизма</td></tr>
+      <tr><td>Большое перерегулирование после длительного насыщения</td><td>Интегральное насыщение (windup)</td><td>Включить anti-windup</td></tr>
+      <tr><td>Скачок выхода при изменении уставки</td><td>D и P считаются по ошибке</td><td>D по измерению, вес уставки b &lt; 1, ограничение скорости уставки</td></tr>
+      <tr><td>Выход «дрожит», клапан изнашивается</td><td>Шум, усиленный D или высоким K<sub>p</sub></td><td>Фильтр PV, уменьшить N или T<sub>d</sub>, убрать D</td></tr>
+      <tr><td>Пилообразные автоколебания с малой амплитудой</td><td>Залипание или люфт клапана</td><td>Проверить клапан (тест в ручном режиме), позиционер; не повышать K<sub>p</sub></td></tr>
+      <tr><td>Хорошо на одной нагрузке, плохо на другой</td><td>Нелинейность объекта или клапана</td><td>Адаптация по нагрузке, линеаризация характеристики клапана</td></tr>
+      <tr><td>Контур раскачивается вместе с соседним</td><td>Взаимосвязь контуров</td><td>Разнести быстродействие в 3–5 раз, развязка, MPC</td></tr>
+      <tr><td>Регулятор «уходит» в противоположную сторону</td><td>Неверное направление действия</td><td>Переключить прямое/обратное действие</td></tr>
+    </tbody>
+  </table></div>
+  <div class="callout">Прежде чем менять коэффициенты, проверьте, что датчик исправен и правильно масштабирован, клапан двигается без залипания, а такт опроса адекватен. По опыту аудитов, около трети плохо работающих контуров страдают от проблем с оборудованием, а не от настройки.</div>
+    </div></details>
+    <details class="acc"><summary><span>Чек-лист пусконаладки контура<small>Что проверить до и после настройки</small></span></summary><div class="acc-body">
+
+      <ol class="steps">
+        <li><div><b>Датчик:</b> диапазон и масштабирование совпадают в датчике, ПЛК и SCADA; единицы верные; сигнал не «плавает» без причины.</div></li>
+        <li><div><b>Исполнительный механизм:</b> проходит полный ход; позиционер откалиброван; тест на залипание шагами по 1 % пройден.</div></li>
+        <li><div><b>Знак объекта:</b> проверьте, растёт или падает PV при увеличении выхода, и выставьте инверсию в регуляторе.</div></li>
+        <li><div><b>Ограничения:</b> пределы выхода, скорость изменения выхода, безопасное положение при отказе датчика.</div></li>
+        <li><div><b>Программа:</b> постоянный такт вызова, фильтр PV, anti-windup, безударное переключение MAN↔AUTO.</div></li>
+        <li><div><b>Шаговый тест</b> в обе стороны и, по возможности, при разных нагрузках. По нему — модель K, T, L.</div></li>
+        <li><div><b>Настройка:</b> расчёт коэффициентов, ввод, проверка ступенькой уставки и реакцией на возмущение.</div></li>
+        <li><div><b>Документирование:</b> запишите коэффициенты, модель объекта и тренды «до» и «после» в паспорт контура.</div></li>
+      </ol>
+    </div></details>
+    <details class="acc"><summary><span>Оценка качества работы контура<small>Как понять, что контур работает хорошо, и когда перенастраивать</small></span></summary><div class="acc-body">
+
+      <div class="tw"><table>
+        <thead><tr><th>Показатель</th><th>Норма</th><th>О чём говорит отклонение</th></tr></thead>
+        <tbody>
+          <tr><td>Доля времени в автомате</td><td class="num">&gt; 90 %</td><td>Операторы не доверяют контуру и держат его в ручном режиме</td></tr>
+          <tr><td>Доля времени в насыщении выхода</td><td class="num">&lt; 5 %</td><td>Клапан мал, неверный режим или контуру не хватает ресурса</td></tr>
+          <tr><td>Разброс ошибки (σ)</td><td>сравнивать с допуском</td><td>Рост со временем — износ клапана, изменение объекта</td></tr>
+          <tr><td>Регулярные колебания</td><td>отсутствуют</td><td>Период ≈ P<sub>u</sub> — велик K<sub>p</sub>; период намного больше — велик интеграл или залипание клапана</td></tr>
+          <tr><td>Ход клапана за смену</td><td>минимально нужный</td><td>Лишняя «дрожь» выхода — шум, большая D или K<sub>p</sub>; износ сальника и позиционера</td></tr>
+        </tbody>
+      </table></div>
+      <p>Перепроверяйте настройку после ремонта или замены клапана, изменения производительности, смены продукта и после сезонных переходов (зима/лето для теплоснабжения и вентиляции).</p>
+    </div></details>
+    <details class="acc"><summary><span>Типичные ошибки<small>Что чаще всего ломает хорошую настройку</small></span></summary><div class="acc-body">
+
+      <div class="tw"><table>
+        <thead><tr><th>Ошибка</th><th>Чем грозит</th><th>Как избежать</th></tr></thead>
+        <tbody>
+          <tr><td>Коэффициенты одной формы ввели в регулятор другой формы</td><td>Неожиданно сильная или слабая реакция</td><td>Проверьте форму в документации ПЛК; используйте переключатель формы в калькуляторе</td></tr>
+          <tr><td>T<sub>i</sub> в секундах ввели как минуты (или наоборот)</td><td>Интеграл в 60 раз слабее или сильнее</td><td>Сверяйте единицы в описании блока</td></tr>
+          <tr><td>K<sub>i</sub> ввели вместо T<sub>i</sub></td><td>Интеграл совсем не тот</td><td>K<sub>i</sub> = K<sub>p</sub>/T<sub>i</sub>; это разные величины</td></tr>
+          <tr><td>K<sub>p</sub> посчитали в физических единицах, а регулятор работает в %</td><td>Ошибка в разы</td><td>Переведите K в %/% через диапазоны PV и выхода</td></tr>
+          <tr><td>Включили D на шумном расходе или уровне</td><td>Дрожь выхода, износ клапана</td><td>D только при заметном запаздывании и малом шуме</td></tr>
+          <tr><td>Поставили большой фильтр, «чтобы не шумело»</td><td>Добавочное запаздывание, раскачка</td><td>T<sub>f</sub> ≤ L/5; иначе пересчитать настройку</td></tr>
+          <tr><td>Лечат залипание клапана коэффициентами</td><td>Автоколебания остаются</td><td>Тест на залипание, ремонт клапана</td></tr>
+          <tr><td>Настроили на одной нагрузке при нелинейном объекте</td><td>На другой нагрузке колебания или вялость</td><td>Тесты на разных нагрузках, настройка по худшему случаю или адаптация</td></tr>
+          <tr><td>Внешний контур каскада не медленнее внутреннего</td><td>Контуры раскачивают друг друга</td><td>Внешний в 3–5 раз медленнее</td></tr>
+          <tr><td>Меняли несколько параметров сразу</td><td>Непонятно, что помогло</td><td>Один параметр за раз, тренд после каждого изменения</td></tr>
+        </tbody>
+      </table></div>
+    </div></details>
+  </div>
+</section>
+
+</div>
+</main>
+
+<div class="mbar" id="mbar" hidden><span id="mbarTxt"></span><a href="#result" class="btn primary">Результат</a></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function () {
+  const $ = (s) => document.querySelector(s);
+  const $$ = (s) => document.querySelectorAll(s);
+  const INF = Infinity;
+  const state = { src: 'step', goal: 'bal', type: 'auto', form: 'isa', unit: 's' };
+  const UNITS = { s: { n: 'с', sec: 1 }, min: { n: 'мин', sec: 60 }, h: { n: 'ч', sec: 3600 } };
+  const PRESETS = { // время в секундах
+    flow: { name: 'расход жидкости', type: 'PI', Kp: 0.5, Ti: 8, Td: 0 },
+    lpress: { name: 'давление жидкости', type: 'PI', Kp: 1, Ti: 15, Td: 0 },
+    gpress: { name: 'давление газа', type: 'PI', Kp: 4, Ti: 120, Td: 0 },
+    levelavg: { name: 'усредняющий уровень', type: 'PI', Kp: 1.5, Ti: 1200, Td: 0 },
+    level: { name: 'точный уровень', type: 'PI', Kp: 4, Ti: 300, Td: 0 },
+    temp: { name: 'температура', type: 'PID', Kp: 2, Ti: 240, Td: 50 },
+    speed: { name: 'скорость двигателя', type: 'PI', Kp: 1.5, Ti: 0.3, Td: 0 },
+  };
+  const U = () => UNITS[state.unit];
+  const FIELDS = ['#u0', '#u1', '#y0', '#y1', '#idT28', '#idT63', '#inK', '#inT', '#inL', '#inKu', '#inPu', '#rlD', '#rlA', '#inN', '#inUmax', '#loopSel'];
+  const GOALS = {
+    smooth: { name: 'Плавно', mult: 3, color: '--s3' },
+    bal: { name: 'Сбалансированно', mult: 1.5, color: '--s1' },
+    fast: { name: 'Быстро', mult: 0.7, color: '--s2' },
+  };
+
+  /* ---------- helpers ---------- */
+  function fmt(x, d = 3) {
+    if (x === INF) return '∞';
+    if (x === null || x === undefined || !isFinite(x)) return '—';
+    const a = Math.abs(x);
+    let s;
+    if (a === 0) s = '0';
+    else if (a >= 1000) s = x.toFixed(0);
+    else if (a >= 100) s = x.toFixed(1);
+    else if (a >= 10) s = x.toFixed(2);
+    else s = x.toPrecision(d);
+    if (s.includes('.') && !s.includes('e')) s = s.replace(/0+$/, '').replace(/\.$/, '');
+    return s.replace('.', ',');
+  }
+  function toast(msg) {
+    const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+    clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 1800);
+  }
+  async function copyText(txt, okMsg) {
+    try { await navigator.clipboard.writeText(txt); toast(okMsg); }
+    catch (e) { toast('Не удалось скопировать: выделите текст вручную'); }
+  }
+  const num = (id) => parseFloat($(id).value);
+
+  function ultimate(K, T, L) {
+    let lo = 1e-12, hi = Math.PI / L;
+    for (let i = 0; i < 200; i++) {
+      const w = (lo + hi) / 2;
+      if (Math.atan(w * T) + w * L - Math.PI > 0) hi = w; else lo = w;
+    }
+    const w = (lo + hi) / 2;
+    return { Ku: Math.sqrt(1 + (w * T) ** 2) / K, Pu: 2 * Math.PI / w };
+  }
+  const s2i = (Kc, Ti, Td) => ({ Kp: Kc * (1 + Td / Ti), Ti: Ti + Td, Td: Ti * Td / (Ti + Td) });
+  const P0 = (Kp) => ({ Kp, Ti: INF, Td: 0 });
+
+  /* ---------- SIMC (main recommendation) ---------- */
+  function simc(m, type, lam) {
+    if (type === 'PI') return { Kp: m.T / (m.K * (lam + m.L)), Ti: Math.min(m.T, 4 * (lam + m.L)), Td: 0 };
+    return s2i((m.T + m.L / 3) / (m.K * (lam + m.L)), Math.min(m.T + m.L / 3, 4 * (lam + m.L)), m.L / 3);
+  }
+
+  /* ---------- all methods (comparison) ---------- */
+  const METHODS = [
+    { id: 'simc', name: 'SIMC (Скогестад), λ = L', need: 'model',
+      PI: (m) => simc(m, 'PI', m.L), PID: (m) => simc(m, 'PID', m.L) },
+    { id: 'amigo', name: 'AMIGO (Острём–Хэгглунд)', need: 'model',
+      PI: (m) => ({ Kp: 0.15 / m.K + (0.35 - m.L * m.T / (m.L + m.T) ** 2) * m.T / (m.K * m.L),
+                    Ti: 0.35 * m.L + 13 * m.L * m.T * m.T / (m.T * m.T + 12 * m.L * m.T + 7 * m.L * m.L), Td: 0 }),
+      PID: (m) => ({ Kp: (0.2 + 0.45 * m.T / m.L) / m.K, Ti: (0.4 * m.L + 0.8 * m.T) / (m.L + 0.1 * m.T) * m.L,
+                     Td: 0.5 * m.L * m.T / (0.3 * m.L + m.T) }) },
+    { id: 'imc', name: 'IMC (Ривера–Морари)', need: 'model',
+      PI: (m) => { const l = 1.7 * m.L; return { Kp: (2 * m.T + m.L) / (2 * m.K * l), Ti: m.T + m.L / 2, Td: 0 }; },
+      PID: (m) => { const l = m.L; return { Kp: (2 * m.T + m.L) / (2 * m.K * (l + m.L)), Ti: m.T + m.L / 2, Td: m.T * m.L / (2 * m.T + m.L) }; } },
+    { id: 'lambda', name: 'Лямбда-настройка, λ = T', need: 'model',
+      PI: (m) => ({ Kp: m.T / (m.K * (m.T + m.L)), Ti: m.T, Td: 0 }) },
+    { id: 'zn-s', name: 'Циглер–Никольс, кривая разгона', need: 'model',
+      PI: (m) => ({ Kp: 0.9 * m.T / (m.K * m.L), Ti: m.L / 0.3, Td: 0 }),
+      PID: (m) => ({ Kp: 1.2 * m.T / (m.K * m.L), Ti: 2 * m.L, Td: 0.5 * m.L }) },
+    { id: 'zn-u', name: 'Циглер–Никольс, по Ku и Pu', need: 'ult',
+      PI: (m) => ({ Kp: 0.45 * m.Ku, Ti: m.Pu / 1.2, Td: 0 }),
+      PID: (m) => ({ Kp: 0.6 * m.Ku, Ti: m.Pu / 2, Td: m.Pu / 8 }) },
+    { id: 'tl', name: 'Тирес–Люйбен', need: 'ult',
+      PI: (m) => ({ Kp: m.Ku / 3.2, Ti: 2.2 * m.Pu, Td: 0 }),
+      PID: (m) => ({ Kp: m.Ku / 2.2, Ti: 2.2 * m.Pu, Td: m.Pu / 6.3 }) },
+    { id: 'pessen', name: 'Пессен', need: 'ult',
+      PID: (m) => ({ Kp: 0.7 * m.Ku, Ti: m.Pu / 2.5, Td: 0.15 * m.Pu }) },
+    { id: 'so', name: 'ZN «небольшое перерегулирование»', need: 'ult',
+      PID: (m) => ({ Kp: 0.33 * m.Ku, Ti: m.Pu / 2, Td: m.Pu / 3 }) },
+    { id: 'no', name: 'ZN «без перерегулирования»', need: 'ult',
+      PID: (m) => ({ Kp: 0.2 * m.Ku, Ti: m.Pu / 2, Td: m.Pu / 3 }) },
+    { id: 'cc', name: 'Коэн–Кун', need: 'model',
+      PI: (m) => { const r = m.L / m.T; return { Kp: (1 / m.K) * (1 / r) * (0.9 + r / 12), Ti: m.L * (30 + 3 * r) / (9 + 20 * r), Td: 0 }; },
+      PID: (m) => { const r = m.L / m.T; return { Kp: (1 / m.K) * (1 / r) * (4 / 3 + r / 4), Ti: m.L * (32 + 6 * r) / (13 + 8 * r), Td: 4 * m.L / (11 + 2 * r) }; } },
+    { id: 'chr-s0', name: 'CHR: уставка, 0 %', need: 'model',
+      PI: (m) => ({ Kp: 0.35 / m.a, Ti: 1.2 * m.T, Td: 0 }), PID: (m) => ({ Kp: 0.6 / m.a, Ti: m.T, Td: 0.5 * m.L }) },
+    { id: 'chr-s20', name: 'CHR: уставка, 20 %', need: 'model',
+      PI: (m) => ({ Kp: 0.6 / m.a, Ti: m.T, Td: 0 }), PID: (m) => ({ Kp: 0.95 / m.a, Ti: 1.4 * m.T, Td: 0.47 * m.L }) },
+    { id: 'chr-d0', name: 'CHR: возмущение, 0 %', need: 'model',
+      PI: (m) => ({ Kp: 0.6 / m.a, Ti: 4 * m.L, Td: 0 }), PID: (m) => ({ Kp: 0.95 / m.a, Ti: 2.4 * m.L, Td: 0.42 * m.L }) },
+    { id: 'chr-d20', name: 'CHR: возмущение, 20 %', need: 'model',
+      PI: (m) => ({ Kp: 0.7 / m.a, Ti: 2.3 * m.L, Td: 0 }), PID: (m) => ({ Kp: 1.2 / m.a, Ti: 2 * m.L, Td: 0.42 * m.L }) },
+  ];
+
+  /* ---------- analysis ---------- */
+  function maxSens(m, p, N) {
+    let Ms = 0;
+    const w0 = 1e-3 / (m.T + m.L), w1 = 200 / m.L, n = 2500;
+    for (let i = 0; i < n; i++) {
+      const w = w0 * Math.pow(w1 / w0, i / (n - 1));
+      let cr = p.Kp, ci = 0;
+      if (isFinite(p.Ti)) ci -= p.Kp / (w * p.Ti);
+      if (p.Td > 0) { const tf = p.Td / N, den = 1 + w * w * tf * tf; cr += p.Kp * w * w * p.Td * tf / den; ci += p.Kp * w * p.Td / den; }
+      const mag = Math.hypot(cr, ci) * m.K / Math.sqrt(1 + (w * m.T) ** 2);
+      const ph = Math.atan2(ci, cr) - Math.atan(w * m.T) - w * m.L;
+      Ms = Math.max(Ms, 1 / Math.hypot(1 + mag * Math.cos(ph), mag * Math.sin(ph)));
+    }
+    return Ms;
+  }
+  function simulate(m, p, N, umax) {
+    const H = 12 * (m.L + m.T), tDist = H / 2;
+    let dt = Math.min(m.T, m.L) / 60;
+    if (p.Td > 0) dt = Math.min(dt, p.Td / N / 4);
+    dt = Math.max(dt, H / 40000);
+    const steps = Math.ceil(H / dt), nd = Math.max(1, Math.round(m.L / dt));
+    const buf = new Float64Array(nd); let bi = 0;
+    const dmag = -0.5 / m.K, Tf = p.Td / N, every = Math.max(1, Math.floor(steps / 700));
+    let x = 0, I = 0, D = 0, yprev = 0, ymax1 = -INF, lastOut = 0, unstable = false;
+    const T = [], Y = [], U = [];
+    for (let k = 0; k <= steps; k++) {
+      const t = k * dt, y = x, e = 1 - y;
+      if (p.Td > 0) D = (Tf / (Tf + dt)) * D - (p.Kp * p.Td / (Tf + dt)) * (y - yprev);
+      const v = p.Kp * e + I + D;
+      const u = umax > 0 ? Math.max(-umax, Math.min(umax, v)) : v;
+      if (isFinite(p.Ti)) {
+        const inc = p.Kp * dt / p.Ti * e;
+        if (!(umax > 0 && ((v > umax && inc > 0) || (v < -umax && inc < 0)))) I += inc;
+      }
+      yprev = y;
+      const ud = buf[bi]; buf[bi] = u + (t >= tDist ? dmag : 0); bi = (bi + 1) % nd;
+      x += dt * (m.K * ud - x) / m.T;
+      if (t < tDist) { ymax1 = Math.max(ymax1, y); if (Math.abs(y - 1) > 0.02) lastOut = t; }
+      if (k % every === 0) { T.push(t); Y.push(y); U.push(u); }
+      if (!isFinite(x) || Math.abs(x) > 1e4) { unstable = true; break; }
+    }
+    return { T, Y, U, H, tDist, os: Math.max(0, (ymax1 - 1) * 100), ts: !unstable && lastOut < tDist * 0.98 ? lastOut : null, unstable };
+  }
+
+  /* ---------- model from inputs ---------- */
+  function readModel() {
+    const N = Math.max(1, num('#inN') || 10), umaxv = num('#inUmax'), umax = umaxv > 0 ? umaxv : 0;
+    if (state.src === 'none') return { none: true, preset: PRESETS[$('#loopSel').value], N, umax, hasModel: false };
+    if (state.src === 'ult') {
+      const Ku = num('#inKu'), Pu = num('#inPu');
+      if (!(Ku > 0 && Pu > 0)) return { err: 'Введите положительные Ku и Pu.' };
+      return { Ku, Pu, N, umax, hasModel: false };
+    }
+    let K, T, L;
+    if (state.src === 'step') {
+      const y0 = num('#y0'), y1 = num('#y1'), du = num('#u1') - num('#u0'), dy = y1 - y0, t28 = num('#idT28'), t63 = num('#idT63');
+      const ok = isFinite(dy) && dy !== 0;
+      $('#lvl28').textContent = ok ? fmt(y0 + 0.283 * dy) : '—';
+      $('#lvl63').textContent = ok ? fmt(y0 + 0.632 * dy) : '—';
+      if (!(du !== 0 && ok)) return { err: 'Выход и PV должны измениться: проверьте значения «было» и «стало».' };
+      if (!(t63 > t28 && t28 >= 0)) return { err: 'Время для 63 % должно быть больше, чем для 28 %.' };
+      K = dy / du; T = 1.5 * (t63 - t28); L = t63 - T;
+      if (L <= 0.01 * T) L = 0.01 * T;
+    } else {
+      K = num('#inK'); T = num('#inT'); L = num('#inL');
+      if (!(K !== 0 && isFinite(K) && T > 0 && L > 0)) return { err: 'Введите K (не ноль), а также положительные T и L. Если запаздывания почти нет, задайте небольшое L, например 0,05·T.' };
+    }
+    const sign = Math.sign(K); K = Math.abs(K);
+    const u = ultimate(K, T, L);
+    return { K, T, L, sign, a: K * L / T, Ku: u.Ku, Pu: u.Pu, N, umax, hasModel: true };
+  }
+
+  function resolveType(m) {
+    if (state.type !== 'auto') return { type: state.type, why: '' };
+    if (m.none) return { type: m.preset.type, why: 'Для контура «' + m.preset.name + '» обычно используют ' + m.preset.type + '-регулятор.' };
+    if (!m.hasModel) return { type: 'PI', why: 'Без модели безопаснее начать с PI-регулятора.' };
+    const th = m.L / m.T;
+    if (th < 0.1) return { type: 'PI', why: 'Выбран PI: запаздывание мало (L/T = ' + fmt(th) + '), производная почти ничего не даст.' };
+    if (th <= 1) return { type: 'PID', why: 'Выбран PID: заметное запаздывание (L/T = ' + fmt(th) + '), производная ускорит контур.' };
+    return { type: 'PI', why: 'Выбран PI: запаздывание велико (L/T = ' + fmt(th) + '), производная здесь не помогает.' };
+  }
+
+  function recommend(m, type, goal) {
+    if (m.none) {
+      const pr = m.preset, k = goal === 'smooth' ? 0.7 : goal === 'fast' ? 1.3 : 1, sec = U().sec;
+      const Td = type === 'PID' ? (pr.Td || pr.Ti / 5) / sec : 0;
+      return { p: { Kp: pr.Kp * k, Ti: pr.Ti / sec, Td }, method: 'типовые значения для контура «' + pr.name + '»' + (k !== 1 ? ', K<sub>p</sub> ' + (k < 1 ? 'уменьшен' : 'увеличен') + ' на 30 %' : '') };
+    }
+    if (m.hasModel) {
+      const lam = GOALS[goal].mult * m.L;
+      return { p: simc(m, type, lam), method: 'SIMC (Скогестад), желаемая скорость контура λ = ' + fmt(GOALS[goal].mult, 2) + '·L' };
+    }
+    // Ku/Pu only
+    if (type === 'PI') {
+      if (goal === 'fast') return { p: { Kp: 0.45 * m.Ku, Ti: m.Pu / 1.2, Td: 0 }, method: 'Циглер–Никольс по Ku и Pu' };
+      return { p: { Kp: m.Ku / 3.2, Ti: 2.2 * m.Pu, Td: 0 }, method: 'Тирес–Люйбен' + (goal === 'bal' ? '' : ', K_p уменьшен на 25 %'), scale: goal === 'smooth' ? 0.75 : 1 };
+    }
+    if (goal === 'smooth') return { p: { Kp: 0.2 * m.Ku, Ti: m.Pu / 2, Td: m.Pu / 3 }, method: 'Циглер–Никольс «без перерегулирования»' };
+    if (goal === 'bal') return { p: { Kp: m.Ku / 2.2, Ti: 2.2 * m.Pu, Td: m.Pu / 6.3 }, method: 'Тирес–Люйбен' };
+    return { p: { Kp: 0.6 * m.Ku, Ti: m.Pu / 2, Td: m.Pu / 8 }, method: 'Циглер–Никольс по Ku и Pu' };
+  }
+
+
+  /* ---------- object illustration ---------- */
+  function drawObj(m) {
+    const fig = $('#objFig'), svg = $('#objSvg'), cap = $('#objCap');
+    if (m.none || m.err) { fig.hidden = true; return; }
+    fig.hidden = false;
+    const W = 320, X0 = 40, X1 = 308, AX = 160;
+    const parts = [];
+    const P = (d, c) => parts.push('<path class="' + c + '" d="' + d + '"/>');
+    const T_ = (x, y, t, c, a) => parts.push('<text class="' + c + '" x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '"' + (a ? ' text-anchor="' + a + '"' : '') + '>' + t + '</text>');
+    const un = U().n;
+
+    if (!m.hasModel) {
+      // sustained oscillation with period Pu
+      const Pu = m.Pu, tmax = 2.6 * Pu, mid = 100, A = 34;
+      const x = (t) => X0 + t / tmax * (X1 - X0);
+      let d = '';
+      for (let i = 0; i <= 160; i++) { const t = tmax * i / 160; d += (i ? 'L' : 'M') + x(t).toFixed(1) + ' ' + (mid - A * Math.sin(2 * Math.PI * t / Pu)).toFixed(1); }
+      P('M' + X0 + ' ' + AX + 'H' + X1, 'of-ax');
+      P('M' + X0 + ' ' + mid + 'H' + X1, 'of-lvl');
+      P(d, 'of-pv');
+      const p1 = x(Pu / 4), p2 = x(Pu * 5 / 4), yb = mid - A - 10;
+      P('M' + p1 + ' ' + (mid - A) + 'V' + (yb - 4) + 'M' + p2 + ' ' + (mid - A) + 'V' + (yb - 4) + 'M' + p1 + ' ' + yb + 'H' + p2, 'of-br');
+      T_((p1 + p2) / 2, yb - 6, 'Pu = ' + fmt(Pu) + ' ' + un, 'of-ta', 'middle');
+      T_(X0 - 6, mid + 3, 'уст.', 'of-t', 'end');
+      T_(X0 - 6, mid - A + 4, 'PV', 'of-tb', 'end');
+      T_(X1, AX + 14, 'время, ' + un, 'of-t', 'end');
+      T_((X0 + X1) / 2, AX - 6, 'Kp = Ku = ' + fmt(m.Ku) + ': колебания не затухают', 'of-t', 'middle');
+      svg.innerHTML = parts.join('');
+      cap.textContent = 'Ku — наименьший коэффициент P-регулятора, при котором PV колеблется с постоянной амплитудой. Pu — период этих колебаний: время между соседними пиками.';
+      return;
+    }
+
+    const K = m.K, T = m.T, L = m.L;
+    const fromStep = state.src === 'step';
+    let u0 = 0, u1 = 1, y0 = 0, y1 = K * m.sign;
+    if (fromStep) { u0 = num('#u0'); u1 = num('#u1'); y0 = num('#y0'); y1 = num('#y1'); }
+    const H = L + 4 * T, tmin = -0.22 * H, tmax = H;
+    const x = (t) => X0 + (t - tmin) / (tmax - tmin) * (X1 - X0);
+    const uHi = 18, uLo = 42, pvHi = 64, pvLo = 148;
+    const yu = (v) => (u1 >= u0 ? (v === u1 ? uHi : uLo) : (v === u1 ? uLo : uHi));
+    const up = y1 >= y0;
+    const ypv = (f) => up ? pvLo - f * (pvLo - pvHi) : pvHi + f * (pvLo - pvHi); // f: 0..1 of the way
+    const frac = (t) => (t <= L ? 0 : 1 - Math.exp(-(t - L) / T));
+
+    // axes and step marker
+    P('M' + X0 + ' ' + AX + 'H' + X1, 'of-ax');
+    P('M' + x(0) + ' 10V' + AX, 'of-dash');
+    T_(x(0), AX + 13, '0', 'of-t', 'middle');
+    T_(X1, AX + 13, 'время, ' + un, 'of-t', 'end');
+
+    // output step
+    P('M' + x(tmin) + ' ' + yu(u0) + 'H' + x(0) + 'V' + yu(u1) + 'H' + x(tmax), 'of-u');
+    T_(X0 - 6, (uHi + uLo) / 2 + 4, 'выход', 'of-tu', 'end');
+    if (fromStep) {
+      T_(x(tmin) + 2, yu(u0) - 4, fmt(u0), 'of-t');
+      T_(x(0) + 4, yu(u1) + (u1 >= u0 ? -4 : 11), fmt(u1), 'of-t');
+    } else {
+      T_(x(0) + 4, (uHi + uLo) / 2 + 4, 'ступенька Δu', 'of-t');
+    }
+
+    // PV levels
+    const yStart = ypv(0), yEnd = ypv(1);
+    P('M' + x(tmin) + ' ' + yEnd + 'H' + x(tmax), 'of-lvl');
+    T_(X0 - 6, (pvHi + pvLo) / 2 + 4, 'PV', 'of-tb', 'end');
+    T_(x(tmax), yEnd - 5, fromStep ? 'стало ' + fmt(y1) : 'Δy = K·Δu', 'of-t', 'end');
+    T_(x(tmin) + 2, yStart + (up ? 12 : -5), fromStep ? 'было ' + fmt(y0) : '', 'of-t');
+
+    // PV curve
+    let d = '';
+    for (let i = 0; i <= 140; i++) { const t = tmin + (tmax - tmin) * i / 140; d += (i ? 'L' : 'M') + x(t).toFixed(1) + ' ' + ypv(frac(t)).toFixed(1); }
+    P(d, 'of-pv');
+
+    // 28 % and 63 % marks
+    const marks = fromStep ? [[0.283, num('#idT28'), '28 %', 't28'], [0.632, num('#idT63'), '63 %', 't63']] : [[0.632, L + T, '63 %', 'L+T']];
+    marks.forEach(([f, t, lbl, tl], i) => {
+      const xx = x(t), yy = ypv(f);
+      P('M' + x(tmin) + ' ' + yy + 'H' + xx + 'V' + AX, 'of-lvl');
+      parts.push('<circle class="of-dot" cx="' + xx.toFixed(1) + '" cy="' + yy.toFixed(1) + '" r="3.6"/>');
+      T_(x(tmin) + 2, yy + (up ? -3 : 10), lbl, 'of-t');
+      parts.push('<text class="of-ta" x="' + xx.toFixed(1) + '" y="' + (AX + 13) + '" text-anchor="middle">' + (fromStep ? 't<tspan dy="2" font-size="8">' + tl.slice(1) + '</tspan>' : tl) + '</text>');
+    });
+
+    // L and T brackets
+    const yL = up ? yStart - 9 : yStart + 9, tick = up ? 4 : -4;
+    if (x(L) - x(0) > 8) {
+      P('M' + x(0) + ' ' + (yL + tick) + 'V' + yL + 'H' + x(L) + 'V' + (yL + tick), 'of-br');
+      T_((x(0) + x(L)) / 2, yL + (up ? -4 : 12), 'L', 'of-tb', 'middle');
+    }
+    const y63 = ypv(0.632), yT = up ? y63 - 9 : y63 + 9;
+    P('M' + x(L) + ' ' + (yT + tick) + 'V' + yT + 'H' + x(L + T) + 'V' + (yT + tick), 'of-br');
+    T_((x(L) + x(L + T)) / 2, yT + (up ? -4 : 12), 'T', 'of-tb', 'middle');
+
+    svg.innerHTML = parts.join('');
+    cap.textContent = fromStep
+      ? 'Ступенька выхода в момент 0. L — запаздывание до начала реакции PV, T — время от начала реакции до 63 % пути. Сейчас по вашим данным: L = ' + fmt(L) + ' ' + un + ', T = ' + fmt(T) + ' ' + un + '.'
+      : 'K — во сколько раз изменение PV больше ступеньки выхода. L — запаздывание до начала реакции, T — время от начала реакции до 63 % нового значения.';
+  }
+
+  /* ---------- render ---------- */
+  let cur = null;
+  function render() {
+    const m = readModel();
+    drawObj(m);
+    // derived line for step test
+    if (state.src === 'step') $('#idOut').innerHTML = m.err ? '<p class="hint">' + m.err + '</p>'
+      : '<span class="dcap">Модель объекта</span><div class="dcells"><div><span>K</span><b>' + fmt(m.sign * m.K) + '</b></div><div><span>T</span><b>' + fmt(m.T) + ' ' + U().n + '</b></div><div><span>L</span><b>' + fmt(m.L) + ' ' + U().n + '</b></div></div>';
+    if (m.err) {
+      $('#bignums').innerHTML = '<div><span>Нет результата</span><b>—</b><small>' + m.err + '</small></div>';
+      $('#verdict').innerHTML = ''; $('#methodLine').textContent = ''; $('#typeWhy').textContent = '';
+      $('#tbl tbody').innerHTML = ''; cur = null; drawChart(); updBar(); return;
+    }
+    const rt = resolveType(m);
+    $('#typeWhy').textContent = rt.why;
+    const rec = recommend(m, rt.type, state.goal);
+    if (rec.scale) rec.p.Kp *= rec.scale;
+    const curves = [];
+    if (m.hasModel) {
+      for (const g of ['smooth', 'bal', 'fast']) {
+        const r = g === state.goal ? rec : recommend(m, rt.type, g);
+        curves.push({ goal: g, s: simulate(m, r.p, m.N, m.umax) });
+      }
+    }
+    const Ms = m.hasModel ? maxSens(m, rec.p, m.N) : null;
+    cur = { m, type: rt.type, rec, curves, Ms };
+    renderResult(); renderTable(); drawChart(); save();
+  }
+
+  function forms(p) {
+    const hasI = isFinite(p.Ti), u = U().n, toMin = U().sec / 60;
+    return {
+      isa: [['K<sub>p</sub>', fmt(p.Kp), 'усиление'], ['T<sub>i</sub>', hasI ? fmt(p.Ti) + ' ' + u : '∞', 'время интегрирования'], ['T<sub>d</sub>', fmt(p.Td) + ' ' + u, 'время дифференцирования']],
+      par: [['K<sub>p</sub>', fmt(p.Kp), 'усиление'], ['K<sub>i</sub>', hasI ? fmt(p.Kp / p.Ti) : '0', 'K<sub>p</sub>/T<sub>i</sub>, 1/' + u], ['K<sub>d</sub>', fmt(p.Kp * p.Td), 'K<sub>p</sub>·T<sub>d</sub>, ' + u]],
+      pb: [['PB', fmt(100 / p.Kp) + ' %', 'зона пропорциональности'], ['T<sub>i</sub>', hasI ? fmt(p.Ti * toMin) + ' мин' : '∞', hasI ? fmt(1 / (p.Ti * toMin)) + ' повт./мин' : ''], ['T<sub>d</sub>', fmt(p.Td * toMin) + ' мин', 'время дифференцирования']],
+    };
+  }
+
+  function renderResult() {
+    const { m, type, rec, curves, Ms } = cur;
+    let cells = forms(rec.p)[state.form];
+    if (type === 'PI') cells = cells.slice(0, 2);
+    $('#bignums').classList.toggle('two', cells.length === 2);
+    $('#bignums').innerHTML = cells.map(([a, b, c]) => '<div><span>' + a + '</span><b>' + b + '</b><small>' + c + '</small></div>').join('');
+    let v = '<span class="pill na">' + type + '-регулятор</span>';
+    if (m.hasModel) {
+      const s = curves.find((c) => c.goal === state.goal).s;
+      let cls = 'good', txt = 'большой запас устойчивости';
+      if (Ms > 1.45) { cls = 'warn'; txt = 'нормальный запас устойчивости'; }
+      if (Ms > 2 || s.unstable) { cls = 'bad'; txt = 'контур на грани устойчивости'; }
+      v += '<span class="pill ' + cls + '">' + txt + ', M<sub>s</sub> = ' + fmt(Ms) + '</span>';
+      if (!s.unstable) v += '<span>Перерегулирование ≈ <b class="mono">' + fmt(s.os, 2) + ' %</b></span><span>Установление ≈ <b class="mono">' + (s.ts !== null ? fmt(s.ts) + ' ' + U().n : '—') + '</b></span>';
+    } else if (m.none) {
+      v += '<span class="pill warn">ориентир: уточните шаговым тестом</span>';
+    } else {
+      v += '<span class="pill warn">без модели запас устойчивости не оценить</span>';
+    }
+    let act = '';
+    if (m.sign) act = m.sign > 0
+      ? '<b>Объект прямого действия:</b> <span>при увеличении выхода PV растёт (K &gt; 0), как при нагреве.</span> <span>Настройка в ПЛК: Siemens PID_Compact — «Инверсия регулирования» выключена; Rockwell PIDE — ControlAction = «E = SP − PV».</span>'
+      : '<b>Объект обратного действия:</b> <span>при увеличении выхода PV падает (K &lt; 0), как при охлаждении.</span> <span>Настройка в ПЛК: Siemens PID_Compact — «Инверсия регулирования» включена; Rockwell PIDE — ControlAction = «E = PV − SP».</span> <span>Если объект таким не кажется, проверьте значения «было» и «стало» или знак K.</span>';
+    v += act ? '<div class="action">' + act + '</div>' : '';
+    $('#verdict').innerHTML = v;
+    $('#methodLine').innerHTML = 'Как посчитано: ' + rec.method + '.' +
+      (m.hasModel && m.L / m.T < 0.05 ? ' Запаздывание очень мало: реальные шум и такт опроса ограничат K<sub>p</sub>, начните с меньшего значения.' : '');
+    const f = forms(rec.p);
+    const plain = (h) => h.replace(/<[^>]+>/g, '').replace(/&gt;/g, '>').replace(/&lt;/g, '<').replace(/&amp;/g, '&');
+    $('#copyBtn').dataset.copy = type + '-регулятор (' + plain(rec.method) + ')\n' +
+      'Стандартная форма: Kp = ' + f.isa[0][1] + ', Ti = ' + f.isa[1][1] + (type === 'PID' ? ', Td = ' + f.isa[2][1] : '') + '\n' +
+      'Параллельная форма: Kp = ' + f.par[0][1] + ', Ki = ' + f.par[1][1] + ' 1/' + U().n + (type === 'PID' ? ', Kd = ' + f.par[2][1] + ' ' + U().n : '') + '\n' +
+      'PB = ' + f.pb[0][1] + ', Ti = ' + f.pb[1][1] + (type === 'PID' ? ', Td = ' + f.pb[2][1] : '') + (act ? '\n' + plain(act) : '');
+    updBar();
+  }
+
+  function renderTable() {
+    const { m, type } = cur;
+    const lm = Object.assign({}, m);
+    $('#tbl tbody').innerHTML = METHODS.map((meth) => {
+      const fn = meth[type];
+      if (!fn) return '<tr><td>' + meth.name + '</td><td class="num note" colspan="6">нет варианта ' + type + '</td></tr>';
+      if (m.none || (meth.need === 'model' && !m.hasModel)) return '<tr><td>' + meth.name + '</td><td class="num note" colspan="6">нужна модель объекта</td></tr>';
+      const p = fn(lm);
+      let ms = '—', os = '—', ts = '—';
+      if (m.hasModel) {
+        const M = maxSens(m, p, m.N), s = simulate(m, p, m.N, m.umax);
+        const cls = s.unstable || M > 2 ? 'bad' : M > 1.45 ? 'warn' : 'good';
+        ms = '<span class="pill ' + cls + '">' + (s.unstable ? 'неуст.' : fmt(M)) + '</span>';
+        if (!s.unstable) { os = fmt(s.os, 2) + ' %'; ts = s.ts !== null ? fmt(s.ts) : '&gt; ' + fmt(s.tDist); }
+      }
+      return '<tr><td>' + meth.name + '</td><td class="num">' + fmt(p.Kp) + '</td><td class="num">' + fmt(p.Ti) + '</td><td class="num">' + (p.Td > 0 ? fmt(p.Td) : '—') + '</td><td class="num">' + ms + '</td><td class="num">' + os + '</td><td class="num">' + ts + '</td></tr>';
+    }).join('');
+  }
+
+  /* ---------- chart ---------- */
+  function niceTicks(min, max, n) {
+    const span = max - min || 1, step0 = span / n, mag = Math.pow(10, Math.floor(Math.log10(step0)));
+    const err = step0 / mag, step = (err >= 7.5 ? 10 : err >= 3.5 ? 5 : err >= 1.5 ? 2 : 1) * mag;
+    const out = []; for (let v = Math.ceil(min / step) * step; v <= max + 1e-9; v += step) out.push(+v.toFixed(10));
+    return out;
+  }
+  function drawChart() {
+    const cv = $('#chart'), ctx = cv.getContext('2d');
+    const dpr = window.devicePixelRatio || 1, W = cv.clientWidth, Hh = cv.clientHeight;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(Hh * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const cs = getComputedStyle(document.documentElement), col = (v) => cs.getPropertyValue(v).trim();
+    ctx.clearRect(0, 0, W, Hh);
+    ctx.font = '11px ' + col('--f-mono');
+    const legend = $('#legend');
+    if (!cur || !cur.m.hasModel) {
+      ctx.fillStyle = col('--muted'); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(cur ? 'График строится по модели объекта.' : 'Нет данных', W / 2, Hh / 2 - 9);
+      if (cur) ctx.fillText('Сделайте шаговый тест и выберите «Кривая разгона».', W / 2, Hh / 2 + 9);
+      legend.innerHTML = ''; $('#simNote').textContent = ''; return;
+    }
+    const curves = cur.curves.filter((c) => !c.s.unstable);
+    const any = cur.curves[0].s, Hz = any.H;
+    $('#simNote').textContent = 'ступенька уставки, затем возмущение';
+    const padL = 44, padR = 12, padT = 10, gap = 26, padB = 22;
+    const plotW = W - padL - padR, h1 = (Hh - padT - gap - padB) * 0.66, h2 = (Hh - padT - gap - padB) - h1;
+    const y1top = padT, u1top = padT + h1 + gap;
+    let ymin = 0, ymax = 1.2, umin = 0, umax = 1;
+    curves.forEach((c) => { c.s.Y.forEach((v) => { ymin = Math.min(ymin, v); ymax = Math.max(ymax, v); }); c.s.U.forEach((v) => { umin = Math.min(umin, v); umax = Math.max(umax, v); }); });
+    ymax = Math.min(ymax, 3); ymin = Math.max(ymin, -1.5);
+    const us = umax - umin; umax += us * 0.05; umin -= us * 0.05;
+    const X = (t) => padL + t / Hz * plotW;
+    const Yy = (v) => y1top + (1 - (v - ymin) / (ymax - ymin)) * h1;
+    const Yu = (v) => u1top + (1 - (v - umin) / (umax - umin)) * h2;
+    ctx.strokeStyle = col('--line'); ctx.fillStyle = col('--muted'); ctx.lineWidth = 1;
+    ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+    niceTicks(ymin, ymax, 5).forEach((v) => { const yy = Yy(v); ctx.beginPath(); ctx.moveTo(padL, yy); ctx.lineTo(W - padR, yy); ctx.stroke(); ctx.fillText(fmt(v, 2), padL - 6, yy); });
+    niceTicks(umin, umax, 3).forEach((v) => { const yy = Yu(v); if (yy < u1top - 1 || yy > u1top + h2 + 1) return; ctx.beginPath(); ctx.moveTo(padL, yy); ctx.lineTo(W - padR, yy); ctx.stroke(); ctx.fillText(fmt(v, 2), padL - 6, yy); });
+    ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+    niceTicks(0, Hz, Math.max(3, Math.floor(plotW / 80))).forEach((t) => { const xx = X(t); ctx.beginPath(); ctx.moveTo(xx, u1top + h2); ctx.lineTo(xx, u1top + h2 + 4); ctx.stroke(); ctx.fillText(fmt(t, 3), xx, u1top + h2 + 6); });
+    ctx.textAlign = 'right'; ctx.fillText('время, ' + U().n, W - padR, u1top + h2 - 14);
+    ctx.textAlign = 'left'; ctx.fillText('PV (y)', padL + 4, y1top + 2); ctx.fillText('выход (u)', padL + 4, u1top + 2);
+    ctx.setLineDash([5, 4]); ctx.strokeStyle = col('--ink'); ctx.globalAlpha = 0.5;
+    ctx.beginPath(); ctx.moveTo(X(0), Yy(1)); ctx.lineTo(X(Hz), Yy(1)); ctx.stroke();
+    ctx.strokeStyle = col('--amber'); ctx.globalAlpha = 0.8;
+    ctx.beginPath(); ctx.moveTo(X(any.tDist), y1top); ctx.lineTo(X(any.tDist), u1top + h2); ctx.stroke();
+    ctx.setLineDash([]); ctx.globalAlpha = 1;
+    ctx.fillStyle = col('--amber'); ctx.textAlign = 'left'; ctx.fillText('возмущение', X(any.tDist) + 4, y1top + 2);
+    const line = (arrT, arrV, fy, top, h) => {
+      ctx.save(); ctx.beginPath(); ctx.rect(padL, top, plotW, h); ctx.clip();
+      ctx.beginPath(); arrT.forEach((t, i) => { const xx = X(t), yy = fy(arrV[i]); i ? ctx.lineTo(xx, yy) : ctx.moveTo(xx, yy); }); ctx.stroke(); ctx.restore();
+    };
+    const order = curves.slice().sort((a, b) => (a.goal === state.goal) - (b.goal === state.goal));
+    order.forEach((c) => {
+      const chosen = c.goal === state.goal;
+      ctx.strokeStyle = col(GOALS[c.goal].color); ctx.globalAlpha = chosen ? 1 : 0.45;
+      ctx.lineWidth = chosen ? 2.8 : 1.4; line(c.s.T, c.s.Y, Yy, y1top, h1);
+      ctx.lineWidth = chosen ? 2 : 1.1; line(c.s.T, c.s.U, Yu, u1top, h2);
+      ctx.globalAlpha = 1;
+    });
+    legend.innerHTML = cur.curves.map((c) => '<span' + (c.goal === state.goal ? ' style="color:var(--ink);font-weight:600"' : '') + '><span class="swatch" style="background:var(' + GOALS[c.goal].color + ')"></span>' + GOALS[c.goal].name + (c.goal === state.goal ? ' — ваш выбор' : '') + (c.s.unstable ? ' (неустойчиво)' : '') + '</span>').join('') +
+      '<span>пунктир — уставка</span>';
+  }
+
+  /* ---------- events ---------- */
+  function press(sel, attr, val) { $$(sel).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset[attr] === val))); }
+  function setSrc(src) {
+    state.src = src; press('[data-src]', 'src', src);
+    $('#srcStep').hidden = src !== 'step'; $('#srcModel').hidden = src !== 'model'; $('#srcUlt').hidden = src !== 'ult'; $('#srcNone').hidden = src !== 'none';
+    render();
+  }
+  $$('[data-src]').forEach((b) => b.addEventListener('click', () => setSrc(b.dataset.src)));
+  $$('[data-goal]').forEach((b) => b.addEventListener('click', () => { state.goal = b.dataset.goal; press('[data-goal]', 'goal', state.goal); render(); }));
+  $$('[data-type]').forEach((b) => b.addEventListener('click', () => { state.type = b.dataset.type; press('[data-type]', 'type', state.type); render(); }));
+  $$('[data-form]').forEach((b) => b.addEventListener('click', () => { state.form = b.dataset.form; press('[data-form]', 'form', state.form); if (cur) renderResult(); }));
+  FIELDS.forEach((id) => { $(id).addEventListener('input', render); $(id).addEventListener('change', render); });
+  const syncUnits = () => $$('.usel').forEach((x) => { x.value = state.unit; });
+  $$('.usel').forEach((x) => x.addEventListener('change', () => { state.unit = x.value; syncUnits(); render(); }));
+
+  /* ---------- remember inputs ---------- */
+  function save() {
+    try {
+      const v = {}; FIELDS.forEach((id) => { v[id] = $(id).value; });
+      localStorage.setItem('pid-tuner', JSON.stringify({ state, v }));
+    } catch (e) {}
+  }
+  function restore() {
+    try {
+      const d = JSON.parse(localStorage.getItem('pid-tuner') || 'null'); if (!d) return;
+      Object.entries(d.v || {}).forEach(([id, val]) => { const el = $(id); if (el && val !== undefined) el.value = val; });
+      ['goal', 'type', 'form'].forEach((k) => { if (d.state && d.state[k]) { state[k] = d.state[k]; press('[data-' + k + ']', k, state[k]); } });
+      if (d.state && UNITS[d.state.unit]) state.unit = d.state.unit;
+      if (d.state && d.state.src) state.src = d.state.src;
+    } catch (e) {}
+  }
+
+  /* ---------- phone result bar ---------- */
+  let resultVisible = true;
+  function updBar() {
+    const bar = $('#mbar');
+    if (!cur) { bar.hidden = true; return; }
+    const f = forms(cur.rec.p)[state.form], n = cur.type === 'PI' ? 2 : 3;
+    $('#mbarTxt').innerHTML = f.slice(0, n).map((c) => c[0] + ' ' + c[1]).join(' · ');
+    bar.hidden = resultVisible;
+  }
+  try {
+    new IntersectionObserver((es) => { resultVisible = es[0].isIntersecting; updBar(); }).observe($('#result'));
+  } catch (e) {}
+  $('#rlUse').addEventListener('click', () => {
+    const d = num('#rlD'), a = num('#rlA');
+    if (!(d > 0 && a > 0)) { toast('Введите положительные d и a'); return; }
+    $('#inKu').value = +(4 * d / (Math.PI * a)).toFixed(4); render(); toast('Ku подставлен');
+  });
+  $('#copyBtn').addEventListener('click', () => copyText($('#copyBtn').dataset.copy || '', 'Коэффициенты скопированы'));
+  const cc = $('#copyCode'); if (cc) cc.addEventListener('click', () => copyText($('#codeBlock').textContent, 'Код скопирован'));
+
+  let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(drawChart, 120); });
+  try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', drawChart); } catch (e) {}
+  new MutationObserver(drawChart).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'data-ui'] });
+
+
+  /* ---------- photo recognition ---------- */
+  const PHOTO_PROMPT = [
+    'На изображении — фотография или снимок экрана тренда шагового теста объекта регулирования (SCADA, панель оператора, самописец или график).',
+    'Оператор в ручном режиме скачком изменил выход регулятора (OP, CV, MV, выход, %), и технологическая переменная PV плавно перешла к новому значению.',
+    'Определи по графику:',
+    '- u_before и u_after — значение выхода до и после ступеньки (null, если кривой выхода не видно);',
+    '- pv_before — установившееся значение PV до ступеньки, pv_after — новое установившееся значение PV;',
+    '- t28 — сколько времени прошло ОТ МОМЕНТА СТУПЕНЬКИ выхода до момента, когда PV прошла 28,3 % пути от pv_before к pv_after;',
+    '- t63 — то же для 63,2 % пути;',
+    '- time_unit — единица, в которой ты указал t28 и t63: "s", "min" или "h". Если по оси подписано время суток, переведи разницу в секунды или минуты.',
+    'Значения читай по подписям осей и сетке. Если кривых несколько, PV — та, что реагирует на ступеньку плавно и с задержкой.',
+    'Если график не похож на шаговый тест или значения прочитать нельзя, верни ok: false и коротко объясни причину по-русски в reason.',
+    'Ответь только JSON такого вида:',
+    '{"ok": true, "reason": "", "u_before": 40, "u_after": 50, "pv_before": 30, "pv_after": 50, "t28": 5.3, "t63": 12, "time_unit": "s", "confidence": "high", "notes": "2–3 коротких предложения по-русски: какие кривые и шкалы ты использовал и что пришлось оценить на глаз"}',
+    'confidence: "high", если значения хорошо читаются по шкалам; "medium", если часть пришлось оценивать; "low", если график плохо виден.',
+  ].join('\n');
+
+  let photoCtl = null;
+  const photoStatus = (html) => { $('#photoStatus').innerHTML = html; };
+  const esc = (v) => String(v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const numOrNull = (v) => { const n = typeof v === 'string' ? parseFloat(v.replace(',', '.')) : Number(v); return isFinite(n) ? n : null; };
+
+  function applyPhoto(r) {
+    if (!r || typeof r !== 'object' || r.ok === false) {
+      photoStatus('<b>Не удалось распознать график.</b><span>' + esc((r && r.reason) || 'Попробуйте сфотографировать ровнее и крупнее, чтобы были видны подписи осей.') + '</span>');
+      return;
+    }
+    const y0 = numOrNull(r.pv_before), y1 = numOrNull(r.pv_after), t28 = numOrNull(r.t28), t63 = numOrNull(r.t63);
+    const u0 = numOrNull(r.u_before), u1 = numOrNull(r.u_after);
+    if (y0 === null || y1 === null || y0 === y1 || t28 === null || t63 === null || !(t63 > t28 && t28 >= 0)) {
+      photoStatus('<b>Значения прочитались не полностью.</b><span>Проверьте, что на фото видна вся ступенька и установившиеся участки до и после неё.</span>');
+      return;
+    }
+    $('#y0').value = +y0.toFixed(4); $('#y1').value = +y1.toFixed(4);
+    $('#idT28').value = +t28.toFixed(4); $('#idT63').value = +t63.toFixed(4);
+    const outSeen = u0 !== null && u1 !== null && u0 !== u1;
+    if (outSeen) { $('#u0').value = +u0.toFixed(4); $('#u1').value = +u1.toFixed(4); }
+    if (UNITS[r.time_unit]) { state.unit = r.time_unit; syncUnits(); }
+    render();
+    const conf = { high: ['good', 'читается уверенно'], medium: ['warn', 'часть значений оценена на глаз'], low: ['bad', 'график виден плохо'] }[r.confidence] || ['warn', 'точность не указана'];
+    let html = '<span><span class="pill ' + conf[0] + '">' + conf[1] + '</span></span><b>Поля заполнены. Проверьте числа и поправьте, если нужно.</b>';
+    const items = [];
+    if (!outSeen) items.push('Кривая выхода на фото не найдена: введите значения выхода «было» и «стало» вручную.');
+    if (r.notes) items.push(esc(r.notes));
+    if (items.length) html += '<ul><li>' + items.join('</li><li>') + '</li></ul>';
+    photoStatus(html);
+  }
+
+  const PHOTO_ERR = {
+    rate_limited: 'Слишком много запросов. Попробуйте через минуту.',
+    session_expired: 'Войдите в Claude заново и повторите.',
+    image_rejected: 'Этот файл не подходит. Выберите фото в формате JPEG или PNG.',
+    refused: 'Claude не стал анализировать это изображение. Попробуйте другое фото.',
+    invalid_json: 'Не получилось разобрать ответ. Нажмите «Распознать по фото» ещё раз.',
+    empty_completion: 'Ответ пустой. Попробуйте другое, более чёткое фото.',
+  };
+  const PHOTO_OFF = ['not_granted', 'sampling_disabled', 'not_declared', 'capability_disabled', 'capability_removed', 'images_unavailable'];
+
+  (async () => {
+    const c = window.claude;
+    if (!c || typeof c.use !== 'function') return;
+    let sample = null;
+    try { sample = await c.use('sample'); } catch (e) { return; }
+    if (!sample) return;
+    const lim = await sample.limits().catch(() => null);
+    if (!lim || !lim.images) return;
+    const box = $('#photoBox'), inp = $('#photoIn');
+    if (lim.images.mediaTypes && lim.images.mediaTypes.length) inp.accept = lim.images.mediaTypes.join(',');
+    box.hidden = false;
+    $('#photoBtn').addEventListener('click', () => inp.click());
+    $('#photoStop').addEventListener('click', () => { if (photoCtl) photoCtl.abort(); });
+    inp.addEventListener('change', async () => {
+      const file = inp.files && inp.files[0];
+      inp.value = '';
+      if (!file) return;
+      if (lim.images.maxInputBytes && file.size > lim.images.maxInputBytes) { $('#photoRes').hidden = false; photoStatus('Файл слишком большой. Выберите фото поменьше.'); return; }
+      const img = $('#photoImg');
+      if (img.dataset.url) URL.revokeObjectURL(img.dataset.url);
+      img.dataset.url = URL.createObjectURL(file); img.src = img.dataset.url;
+      $('#photoRes').hidden = false;
+      photoStatus('<b>Анализирую график…</b><span class="hint">Обычно это занимает 10–60 секунд.</span>');
+      $('#photoBtn').disabled = true; $('#photoStop').hidden = false;
+      photoCtl = new AbortController();
+      try {
+        const r = await sample.json(PHOTO_PROMPT, { images: [file], signal: photoCtl.signal });
+        applyPhoto(r);
+      } catch (e) {
+        const code = e && e.code;
+        if (code === 'cancelled') photoStatus('Анализ остановлен.');
+        else if (PHOTO_OFF.includes(code)) { photoStatus('Распознавание по фото сейчас недоступно. Введите значения вручную.'); $('#photoBtn').hidden = true; }
+        else photoStatus(PHOTO_ERR[code] || 'Не удалось связаться с Claude. Попробуйте ещё раз чуть позже.');
+      } finally {
+        $('#photoBtn').disabled = false; $('#photoStop').hidden = true; photoCtl = null;
+      }
+    });
+  })();
+
+
+  /* ---------- reference illustrations ---------- */
+  (function gfx() {
+    function rng(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+    // generic loop simulator
+    function sim(o) {
+      const K = o.K ?? 1, T = o.T ?? 10, L = o.L ?? 2, H = o.H ?? 100, N = o.N ?? 10;
+      const dt = o.dt ?? Math.min(T, L) / 40;
+      const nd = Math.max(1, Math.round(L / dt)), buf = new Float64Array(nd).fill(o.u0 ?? 0); let bi = 0;
+      const r = rng(7); let g2 = null;
+      const gauss = () => { if (g2 !== null) { const v = g2; g2 = null; return v; } const a = r() || 1e-9, b = r(); const m = Math.sqrt(-2 * Math.log(a)); g2 = m * Math.sin(2 * Math.PI * b); return m * Math.cos(2 * Math.PI * b); };
+      let x1 = o.x0 ?? 0, x2 = o.x0 ?? 0, I = o.I0 ?? 0, D = 0, ymPrev = null, pos = o.u0 ?? 0;
+      const steps = Math.ceil(H / dt), every = Math.max(1, Math.floor(steps / 360));
+      const out = { t: [], y: [], u: [], sp: [], pos: [] };
+      for (let k = 0; k <= steps; k++) {
+        const t = k * dt, y = o.order === 2 ? x2 : x1;
+        const ym = y + (o.noise ? o.noise * gauss() : 0);
+        const sp = o.spAt ? o.spAt(t) : 0;
+        let u;
+        if (o.open) u = o.uAt(t);
+        else {
+          if (ymPrev === null) ymPrev = ym;
+          const e = sp - ym, Kp = o.Kp, Ti = o.Ti ?? Infinity, Td = o.Td ?? 0;
+          if (Td > 0) { const Tf = Td / N; D = (Tf / (Tf + dt)) * D - (Kp * Td / (Tf + dt)) * (ym - ymPrev); }
+          const v = Kp * e + I + D;
+          u = Math.max(o.umin ?? -Infinity, Math.min(o.umax ?? Infinity, v));
+          if (isFinite(Ti)) {
+            const inc = Kp * dt / Ti * e;
+            const sat = (v > (o.umax ?? Infinity) && inc > 0) || (v < (o.umin ?? -Infinity) && inc < 0);
+            if (!(o.aw !== false && sat)) I += inc;
+          }
+          ymPrev = ym;
+        }
+        if (o.stick) { if (Math.abs(u - pos) > o.stick) pos = u; } else pos = u;
+        const ud = buf[bi]; buf[bi] = pos + (o.dAt ? o.dAt(t) : 0); bi = (bi + 1) % nd;
+        if (o.integ) x1 += dt * K * ud;
+        else if (o.order === 2) { x1 += dt * (K * ud - x1) / T; x2 += dt * (x1 - x2) / T; }
+        else x1 += dt * (K * ud - x1) / T;
+        if (k % every === 0) { out.t.push(t); out.y.push(ym); out.u.push(u); out.sp.push(sp); out.pos.push(pos); }
+      }
+      return out;
+    }
+
+    // small chart: PV pane (+ optional OP pane)
+    function chart(el, o) {
+      const W = 300, top = 8, hasOp = !!(o.op && o.op.length), h1 = hasOp ? 96 : 132, opTop = top + h1 + 14, h2 = 34, AXY = (hasOp ? opTop + h2 : top + h1) + 2;
+      const X0 = 26, X1 = 294, Hh = AXY + 14;
+      const H = o.H;
+      let lo = Infinity, hi = -Infinity;
+      o.pv.forEach((s) => s.y.forEach((v) => { lo = Math.min(lo, v); hi = Math.max(hi, v); }));
+      if (o.sp) o.sp.y.forEach((v) => { lo = Math.min(lo, v); hi = Math.max(hi, v); });
+      if (o.yMin !== undefined) lo = o.yMin; if (o.yMax !== undefined) hi = o.yMax;
+      const pad = (hi - lo) * 0.08 || 0.1; lo -= pad; hi += pad;
+      let ulo = Infinity, uhi = -Infinity;
+      if (hasOp) o.op.forEach((s) => s.y.forEach((v) => { ulo = Math.min(ulo, v); uhi = Math.max(uhi, v); }));
+      const up = (uhi - ulo) * 0.1 || 0.1; ulo -= up; uhi += up;
+      const x = (t) => X0 + t / H * (X1 - X0);
+      const y1 = (v) => top + (1 - (v - lo) / (hi - lo)) * h1;
+      const y2 = (v) => opTop + (1 - (v - ulo) / (uhi - ulo)) * h2;
+      const path = (t, ys, f) => { let d = ''; for (let i = 0; i < t.length; i++) d += (i ? 'L' : 'M') + x(t[i]).toFixed(1) + ' ' + Math.max(-5, Math.min(Hh + 5, f(ys[i]))).toFixed(1); return d; };
+      const parts = [];
+      parts.push('<path class="of-ax" d="M' + X0 + ' ' + AXY + 'H' + X1 + '"/>');
+      if (hasOp) parts.push('<path class="of-ax" d="M' + X0 + ' ' + (opTop - 6) + 'H' + X1 + '"/>');
+      if (o.marks) o.marks.forEach((m) => { parts.push('<path class="of-dash" d="M' + x(m.t) + ' ' + top + 'V' + AXY + '"/>'); parts.push('<text class="of-t" x="' + (x(m.t) + 3) + '" y="' + (top + 9) + '">' + m.label + '</text>'); });
+      if (o.sp) parts.push('<path class="of-lvl" d="' + path(o.sp.t, o.sp.y, y1) + '"/>');
+      parts.push('<g clip-path="url(#' + el.dataset.g + 'c)">');
+      o.pv.forEach((s) => parts.push('<path class="' + (s.cls || 'of-pv') + '" d="' + path(s.t, s.y, y1) + '"/>'));
+      if (hasOp) o.op.forEach((s) => parts.push('<path class="' + (s.cls || 'of-u') + '" d="' + path(s.t, s.y, y2) + '"/>'));
+      parts.push('</g>');
+      if (!o.ticks) parts.push('<text class="of-tb" x="' + (X0 - 4) + '" y="' + (top + h1 / 2 + 4) + '" text-anchor="end">' + (o.pvLabel || 'PV') + '</text>');
+      if (hasOp) parts.push('<text class="of-tu" x="' + (X0 - 4) + '" y="' + (opTop + h2 / 2 + 4) + '" text-anchor="end">' + (o.opLabel || 'OP') + '</text>');
+      if (o.ticks) {
+        [0, 50, 100].forEach((v) => {
+          parts.push('<path class="of-ax" d="M' + X0 + ' ' + y1(v).toFixed(1) + 'H' + X1 + '"/>');
+          parts.push('<text class="of-t" x="' + (X0 - 3) + '" y="' + (y1(v) + 3).toFixed(1) + '" text-anchor="end">' + v + '</text>');
+          if (v !== 50) parts.push('<text class="of-t" x="' + x(v).toFixed(1) + '" y="' + (AXY + 12) + '" text-anchor="' + (v === 0 ? 'start' : 'end') + '">' + v + '</text>');
+        });
+        parts.push('<text class="of-t" x="' + X1 + '" y="' + (top + 9) + '" text-anchor="end">Q — расход, %</text>');
+      }
+      parts.push('<text class="of-t" x="' + (o.ticks ? x(50) : X1) + '" y="' + (AXY + 12) + '" text-anchor="' + (o.ticks ? 'middle' : 'end') + '">' + (o.xLabel || 'время') + '</text>');
+      el.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + Hh + '" role="img" aria-label="' + (o.aria || '') + '"><defs><clipPath id="' + el.dataset.g + 'c"><rect x="' + X0 + '" y="0" width="' + (X1 - X0) + '" height="' + Hh + '"/></clipPath></defs>' + parts.join('') + '</svg>';
+    }
+
+    const s2i = (Kc, Ti, Td) => ({ Kp: Kc * (1 + Td / Ti), Ti: Ti + Td, Td: Ti * Td / (Ti + Td) });
+    const base = s2i((10 + 2 / 3) / 5, 10 + 2 / 3, 2 / 3); // SIMC PID, K=1 T=10 L=2, λ=3
+    const PI = { Kp: 2, Ti: 10 };
+    const step = (t0, v = 1) => (t) => (t >= t0 ? v : 0);
+    const G = {};
+
+    // --- effect of coefficients
+    const fam = (mods, aria) => {
+      const runs = mods.map(([m, cls]) => { const r = sim(Object.assign({ H: 60, spAt: step(3) }, base, m)); return { r, cls }; });
+      return { H: 60, pv: runs.map(({ r, cls }) => ({ t: r.t, y: r.y, cls })), sp: { t: runs[0].r.t, y: runs[0].r.sp }, aria };
+    };
+    G.kp = () => fam([[{ Kp: base.Kp * 0.5 }, 'of-c3'], [{}, 'of-pv'], [{ Kp: base.Kp * 2 }, 'of-c2']], 'Влияние Kp');
+    G.ti = () => fam([[{ Ti: base.Ti * 2 }, 'of-c3'], [{}, 'of-pv'], [{ Ti: base.Ti * 0.35 }, 'of-c2']], 'Влияние Ti');
+    G.td = () => fam([[{ Td: 0 }, 'of-c3'], [{}, 'of-pv'], [{ Td: base.Td * 4 }, 'of-c2']], 'Влияние Td');
+
+    // --- trend patterns (PV + OP)
+    const pat = (o, H, extra) => { const r = sim(Object.assign({ H, spAt: step(4), dAt: step(H * 0.55, -0.4) }, o)); return Object.assign({ H, pv: [{ t: r.t, y: r.y }], sp: { t: r.t, y: r.sp }, op: [{ t: r.t, y: r.u }] }, extra || {}); };
+    G.good = () => pat(base, 90, { marks: [{ t: 90 * 0.55, label: 'возмущение' }] });
+    G.highkp = () => pat({ Kp: 6.2, Ti: 10 }, 200);
+    G.strongi = () => pat({ Kp: 0.55, Ti: 1.1 }, 200);
+    G.slow = () => pat({ Kp: 0.45, Ti: 28 }, 160);
+    G.windup = () => {
+      const H = 90, o = { Kp: 3, Ti: 5, umin: 0, umax: 1.5, H, spAt: step(4), dt: 0.05 };
+      const a = sim(Object.assign({ aw: false }, o)), b = sim(Object.assign({ aw: true }, o));
+      return { H, pv: [{ t: b.t, y: b.y, cls: 'of-faint' }, { t: a.t, y: a.y }], sp: { t: a.t, y: a.sp }, op: [{ t: b.t, y: b.u, cls: 'of-faint' }, { t: a.t, y: a.u }] };
+    };
+    G.stick = () => {
+      const r = sim({ Kp: 2, Ti: 10, stick: 0.12, H: 300, spAt: () => 1, x0: 1, I0: 1, u0: 1, dAt: step(5, 0.03), dt: 0.05 });
+      return { H: 300, pv: [{ t: r.t, y: r.y }], sp: { t: r.t, y: r.sp }, op: [{ t: r.t, y: r.pos, cls: 'of-faint' }, { t: r.t, y: r.u }] };
+    };
+    G.noise = () => {
+      const H = 60, o = { H, spAt: step(4), noise: 0.006, dt: 0.02 };
+      const a = sim(Object.assign({}, o, { Kp: base.Kp, Ti: base.Ti, Td: 2.5, N: 40 })), b = sim(Object.assign({}, o, PI));
+      return { H, pv: [{ t: a.t, y: a.y }], sp: { t: a.t, y: a.sp }, op: [{ t: b.t, y: b.u, cls: 'of-faint' }, { t: a.t, y: a.u }] };
+    };
+
+    // --- object types (open loop)
+    const ol = (o, H) => { const r = sim(Object.assign({ open: true, uAt: step(H * 0.08), H }, o)); return { H, pv: [{ t: r.t, y: r.y }], op: [{ t: r.t, y: r.u }] }; };
+    G.fopdt = () => ol({ K: 1, T: 10, L: 2 }, 60);
+    G.order2 = () => ol({ K: 1, T: 5, L: 1, order: 2 }, 60);
+    G.integ = () => ol({ K: 0.04, L: 3, T: 1, integ: true }, 60);
+    G.dead = () => ol({ K: 1, T: 3, L: 12 }, 60);
+
+    // --- valve characteristics
+    G.valve = () => {
+      const t = [], lin = [], eq = [], qo = [];
+      for (let i = 0; i <= 100; i++) { const v = i / 100; t.push(i); lin.push(v * 100); eq.push(Math.pow(50, v - 1) * 100); qo.push(Math.sqrt(v) * 100); }
+      return { H: 100, yMin: 0, yMax: 100, pv: [{ t, y: qo, cls: 'of-c2' }, { t, y: lin, cls: 'of-pv' }, { t, y: eq, cls: 'of-c3' }], pvLabel: 'Q', xLabel: 'ход клапана, %', ticks: true, aria: 'Характеристики клапана' };
+    };
+
+    function drawAll() {
+      document.querySelectorAll('.gfx[data-g]').forEach((el) => {
+        const f = G[el.dataset.g];
+        if (!f) return;
+        try { chart(el, f()); } catch (e) { el.textContent = ''; }
+      });
+    }
+    drawAll();
+  })();
+
+
+  /* ---------- links into collapsed reference sections ---------- */
+  function openTarget(id) {
+    const el = id && document.getElementById(id);
+    if (!el) return;
+    let d = el.closest('details');
+    while (d) { d.open = true; d = d.parentElement && d.parentElement.closest('details'); }
+    if (el.tagName === 'DETAILS') el.open = true;
+    requestAnimationFrame(() => el.scrollIntoView({ block: 'start' }));
+  }
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a) return;
+    const id = a.getAttribute('href').slice(1);
+    const el = id && document.getElementById(id);
+    if (el && (el.tagName === 'DETAILS' || el.closest('details'))) { e.preventDefault(); openTarget(id); try { history.replaceState(null, '', '#' + id); } catch (err) {} }
+  });
+  if (location.hash) openTarget(location.hash.slice(1));
+
+
+  /* ---------- light / dark switch ---------- */
+  function syncThemeBtn() {
+    const light = document.documentElement.getAttribute('data-ui') === 'light';
+    const b = $('#themeBtn');
+    b.setAttribute('aria-label', light ? 'Включить тёмную тему' : 'Включить светлую тему');
+    b.title = light ? 'Тёмная тема' : 'Светлая тема';
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', light ? '#ffffff' : '#0e151a');
+  }
+  $('#themeBtn').addEventListener('click', () => {
+    const light = document.documentElement.getAttribute('data-ui') !== 'light';
+    if (light) document.documentElement.setAttribute('data-ui', 'light'); else document.documentElement.removeAttribute('data-ui');
+    try { localStorage.setItem('pid-ui-theme', light ? 'light' : 'dark'); } catch (e) {}
+    syncThemeBtn();
+  });
+  syncThemeBtn();
+
+  restore();
+  syncUnits();
+  setSrc(state.src);
+})();
+
+</script>
+
+</body></html>
