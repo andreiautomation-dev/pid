@@ -91,18 +91,18 @@ window.addEventListener('error', function (e) {
           <p class="hint">В ручном режиме измените выход ступенькой на 5–10 % и дождитесь, пока PV установится. Удобнее вводить значения в % шкалы.</p>
           <div class="pairs">
             <span class="plabel">Выход</span>
-            <label class="fl" for="u0">было<input type="number" id="u0" value="40" step="1"></label>
-            <label class="fl" for="u1">стало<input type="number" id="u1" value="50" step="1"></label>
+            <label class="fl" for="u0">было<input type="text" inputmode="decimal" autocomplete="off" id="u0" value="40" data-step="1"></label>
+            <label class="fl" for="u1">стало<input type="text" inputmode="decimal" autocomplete="off" id="u1" value="50" data-step="1"></label>
             <span class="plabel">PV</span>
-            <label class="fl" for="y0">было<input type="number" id="y0" value="30" step="1"></label>
-            <label class="fl" for="y1">стало<input type="number" id="y1" value="50" step="1"></label>
+            <label class="fl" for="y0">было<input type="text" inputmode="decimal" autocomplete="off" id="y0" value="30" data-step="1"></label>
+            <label class="fl" for="y1">стало<input type="text" inputmode="decimal" autocomplete="off" id="y1" value="50" data-step="1"></label>
           </div>
           <p class="hint">Найдите на тренде, через сколько <select class="usel" aria-label="Единицы времени"><option value="s">секунд</option><option value="min">минут</option><option value="h">часов</option></select> после ступеньки PV достигла этих значений:</p>
           <div class="pairs">
             <span class="plabel"><b class="mono" id="lvl28">—</b><small>PV на 28 % пути</small></span>
-            <label class="fl span2" for="idT28">через<input type="number" id="idT28" value="5.33" step="0.1" min="0"></label>
+            <label class="fl span2" for="idT28">через<input type="text" inputmode="decimal" autocomplete="off" id="idT28" value="5,33" data-step="0.1"></label>
             <span class="plabel"><b class="mono" id="lvl63">—</b><small>PV на 63 % пути</small></span>
-            <label class="fl span2" for="idT63">через<input type="number" id="idT63" value="12" step="0.1" min="0"></label>
+            <label class="fl span2" for="idT63">через<input type="text" inputmode="decimal" autocomplete="off" id="idT63" value="12" data-step="0.1"></label>
           </div>
           <div class="derived" id="idOut"></div>
         </div>
@@ -110,9 +110,9 @@ window.addEventListener('error', function (e) {
         <div id="srcModel" class="grid" style="gap:10px" hidden>
           <p class="hint">K — во сколько раз изменение PV больше изменения выхода (со знаком); T — постоянная времени; L — запаздывание, время до начала реакции. Время T и L — в <select class="usel" aria-label="Единицы времени"><option value="s">секундах</option><option value="min">минутах</option><option value="h">часах</option></select>.</p>
           <div class="fields">
-            <label class="fl" for="inK"><b>K</b>усиление<input type="number" id="inK" value="2" step="0.1"></label>
-            <label class="fl" for="inT"><b>T</b>инерция<input type="number" id="inT" value="10" step="0.5" min="0"></label>
-            <label class="fl" for="inL"><b>L</b>задержка<input type="number" id="inL" value="2" step="0.1" min="0"></label>
+            <label class="fl" for="inK"><b>K</b>усиление<input type="text" inputmode="decimal" autocomplete="off" id="inK" value="2" data-step="0.1"></label>
+            <label class="fl" for="inT"><b>T</b>инерция<input type="text" inputmode="decimal" autocomplete="off" id="inT" value="10" data-step="0.5"></label>
+            <label class="fl" for="inL"><b>L</b>задержка<input type="text" inputmode="decimal" autocomplete="off" id="inL" value="2" data-step="0.1"></label>
           </div>
         </div>
 
@@ -120,20 +120,20 @@ window.addEventListener('error', function (e) {
           <p class="hint">Уровень сам не останавливается. В ручном режиме дождитесь, пока он стоит, сместите выход на 5–10 % и засеките, как меняется уровень. Время в <select class="usel" aria-label="Единицы времени"><option value="s">секундах</option><option value="min">минутах</option><option value="h">часах</option></select>.</p>
           <div class="pairs">
             <span class="plabel">Выход, %</span>
-            <label class="fl" for="lvU0">было<input type="number" id="lvU0" value="50" step="1"></label>
-            <label class="fl" for="lvU1">стало<input type="number" id="lvU1" value="55" step="1"></label>
+            <label class="fl" for="lvU0">было<input type="text" inputmode="decimal" autocomplete="off" id="lvU0" value="50" data-step="1"></label>
+            <label class="fl" for="lvU1">стало<input type="text" inputmode="decimal" autocomplete="off" id="lvU1" value="55" data-step="1"></label>
             <span class="plabel">Уровень, %</span>
-            <label class="fl" for="lvY0">было<input type="number" id="lvY0" value="50" step="1"></label>
-            <label class="fl" for="lvY1">стало<input type="number" id="lvY1" value="53" step="1"></label>
+            <label class="fl" for="lvY0">было<input type="text" inputmode="decimal" autocomplete="off" id="lvY0" value="50" data-step="1"></label>
+            <label class="fl" for="lvY1">стало<input type="text" inputmode="decimal" autocomplete="off" id="lvY1" value="53" data-step="1"></label>
             <span class="plabel">Время</span>
-            <label class="fl" for="lvT">изменения<input type="number" id="lvT" value="360" step="10" min="0"></label>
-            <label class="fl" for="lvL">задержка L<input type="number" id="lvL" value="12" step="1" min="0"></label>
+            <label class="fl" for="lvT">изменения<input type="text" inputmode="decimal" autocomplete="off" id="lvT" value="360" data-step="10"></label>
+            <label class="fl" for="lvL">задержка L<input type="text" inputmode="decimal" autocomplete="off" id="lvL" value="12" data-step="1"></label>
           </div>
           <p class="hint">Какой скачок притока или расхода бак должен выдержать и на сколько уровень при этом может уйти:</p>
           <div class="pairs">
             <span class="plabel">Запас</span>
-            <label class="fl" for="lvJump">скачок, % выхода<input type="number" id="lvJump" value="20" step="5" min="0"></label>
-            <label class="fl" for="lvMax">уровень, ±%<input type="number" id="lvMax" value="10" step="1" min="0"></label>
+            <label class="fl" for="lvJump">скачок, % выхода<input type="text" inputmode="decimal" autocomplete="off" id="lvJump" value="20" data-step="5"></label>
+            <label class="fl" for="lvMax">уровень, ±%<input type="text" inputmode="decimal" autocomplete="off" id="lvMax" value="10" data-step="1"></label>
           </div>
           <div class="derived" id="lvOut"></div>
         </div>
@@ -141,16 +141,16 @@ window.addEventListener('error', function (e) {
         <div id="srcUlt" class="grid" style="gap:10px" hidden>
           <p class="hint">K<sub>u</sub> — коэффициент P-регулятора, при котором контур колеблется с постоянной амплитудой; P<sub>u</sub> — период этих колебаний, в <select class="usel" aria-label="Единицы времени"><option value="s">секундах</option><option value="min">минутах</option><option value="h">часах</option></select>.</p>
           <div class="fields">
-            <label class="fl" for="inKu"><b>K<sub>u</sub></b>предельный K<sub>p</sub><input type="number" id="inKu" value="4.25" step="0.1" min="0"></label>
-            <label class="fl" for="inPu"><b>P<sub>u</sub></b>период<input type="number" id="inPu" value="7.44" step="0.1" min="0"></label>
+            <label class="fl" for="inKu"><b>K<sub>u</sub></b>предельный K<sub>p</sub><input type="text" inputmode="decimal" autocomplete="off" id="inKu" value="4,25" data-step="0.1"></label>
+            <label class="fl" for="inPu"><b>P<sub>u</sub></b>период<input type="text" inputmode="decimal" autocomplete="off" id="inPu" value="7,44" data-step="0.1"></label>
           </div>
           <details class="mini">
             <summary>Посчитать K<sub>u</sub> по релейному тесту</summary>
             <div>
               <p class="hint">Реле переключает выход на ±d вокруг рабочей точки; PV колеблется с амплитудой a. K<sub>u</sub> = 4·d / (π·a), P<sub>u</sub> — период колебаний.</p>
               <div class="fields">
-                <label class="fl" for="rlD"><b>d</b>амплитуда реле<input type="number" id="rlD" value="10" step="1"></label>
-                <label class="fl" for="rlA"><b>a</b>амплитуда PV<input type="number" id="rlA" value="3" step="0.1"></label>
+                <label class="fl" for="rlD"><b>d</b>амплитуда реле<input type="text" inputmode="decimal" autocomplete="off" id="rlD" value="10" data-step="1"></label>
+                <label class="fl" for="rlA"><b>a</b>амплитуда PV<input type="text" inputmode="decimal" autocomplete="off" id="rlA" value="3" data-step="0.1"></label>
               </div>
               <button class="btn" id="rlUse">Подставить K<sub>u</sub></button>
             </div>
@@ -194,8 +194,8 @@ window.addEventListener('error', function (e) {
         <details class="mini">
           <summary>Дополнительные параметры</summary>
           <div class="fields">
-            <label class="fl" for="inN"><b>N</b>фильтр производной<input type="number" id="inN" value="10" step="1" min="1"></label>
-            <label class="fl" for="inUmax"><b>|u| max</b>предел выхода<input type="number" id="inUmax" value="" placeholder="нет" step="0.1" min="0"></label>
+            <label class="fl" for="inN"><b>N</b>фильтр производной<input type="text" inputmode="decimal" autocomplete="off" id="inN" value="10" data-step="1"></label>
+            <label class="fl" for="inUmax"><b>|u| max</b>предел выхода<input type="text" inputmode="decimal" autocomplete="off" id="inUmax" value="" placeholder="нет" data-step="0.1"></label>
           </div>
         </details>
         </div></details>

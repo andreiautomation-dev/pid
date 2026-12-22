@@ -549,7 +549,7 @@ label.fl b {
   color: var(--ink);
   font-weight: 600;
 }
-input[type='number'] {
+label.fl input {
   width: 100%;
   font: 500 0.95rem var(--f-mono);
   padding: 6px 8px;
@@ -559,8 +559,11 @@ input[type='number'] {
   color: var(--ink);
   font-variant-numeric: tabular-nums;
 }
-input[type='number']:disabled {
+label.fl input:disabled {
   opacity: 0.6;
+}
+label.fl input[aria-invalid='true'] {
+  border-color: var(--bad);
 }
 .pill {
   display: inline-block;

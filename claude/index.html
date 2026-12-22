@@ -563,7 +563,7 @@ label.fl b {
   color: var(--ink);
   font-weight: 600;
 }
-input[type='number'] {
+label.fl input {
   width: 100%;
   font: 500 0.95rem var(--f-mono);
   padding: 6px 8px;
@@ -573,8 +573,11 @@ input[type='number'] {
   color: var(--ink);
   font-variant-numeric: tabular-nums;
 }
-input[type='number']:disabled {
+label.fl input:disabled {
   opacity: 0.6;
+}
+label.fl input[aria-invalid='true'] {
+  border-color: var(--bad);
 }
 .pill {
   display: inline-block;
@@ -1597,18 +1600,18 @@ window.addEventListener('error', function (e) {
           <p class="hint">В ручном режиме измените выход ступенькой на 5–10 % и дождитесь, пока PV установится. Удобнее вводить значения в % шкалы.</p>
           <div class="pairs">
             <span class="plabel">Выход</span>
-            <label class="fl" for="u0">было<input type="number" id="u0" value="40" step="1"></label>
-            <label class="fl" for="u1">стало<input type="number" id="u1" value="50" step="1"></label>
+            <label class="fl" for="u0">было<input type="text" inputmode="decimal" autocomplete="off" id="u0" value="40" data-step="1"></label>
+            <label class="fl" for="u1">стало<input type="text" inputmode="decimal" autocomplete="off" id="u1" value="50" data-step="1"></label>
             <span class="plabel">PV</span>
-            <label class="fl" for="y0">было<input type="number" id="y0" value="30" step="1"></label>
-            <label class="fl" for="y1">стало<input type="number" id="y1" value="50" step="1"></label>
+            <label class="fl" for="y0">было<input type="text" inputmode="decimal" autocomplete="off" id="y0" value="30" data-step="1"></label>
+            <label class="fl" for="y1">стало<input type="text" inputmode="decimal" autocomplete="off" id="y1" value="50" data-step="1"></label>
           </div>
           <p class="hint">Найдите на тренде, через сколько <select class="usel" aria-label="Единицы времени"><option value="s">секунд</option><option value="min">минут</option><option value="h">часов</option></select> после ступеньки PV достигла этих значений:</p>
           <div class="pairs">
             <span class="plabel"><b class="mono" id="lvl28">—</b><small>PV на 28 % пути</small></span>
-            <label class="fl span2" for="idT28">через<input type="number" id="idT28" value="5.33" step="0.1" min="0"></label>
+            <label class="fl span2" for="idT28">через<input type="text" inputmode="decimal" autocomplete="off" id="idT28" value="5,33" data-step="0.1"></label>
             <span class="plabel"><b class="mono" id="lvl63">—</b><small>PV на 63 % пути</small></span>
-            <label class="fl span2" for="idT63">через<input type="number" id="idT63" value="12" step="0.1" min="0"></label>
+            <label class="fl span2" for="idT63">через<input type="text" inputmode="decimal" autocomplete="off" id="idT63" value="12" data-step="0.1"></label>
           </div>
           <div class="derived" id="idOut"></div>
         </div>
@@ -1616,9 +1619,9 @@ window.addEventListener('error', function (e) {
         <div id="srcModel" class="grid" style="gap:10px" hidden>
           <p class="hint">K — во сколько раз изменение PV больше изменения выхода (со знаком); T — постоянная времени; L — запаздывание, время до начала реакции. Время T и L — в <select class="usel" aria-label="Единицы времени"><option value="s">секундах</option><option value="min">минутах</option><option value="h">часах</option></select>.</p>
           <div class="fields">
-            <label class="fl" for="inK"><b>K</b>усиление<input type="number" id="inK" value="2" step="0.1"></label>
-            <label class="fl" for="inT"><b>T</b>инерция<input type="number" id="inT" value="10" step="0.5" min="0"></label>
-            <label class="fl" for="inL"><b>L</b>задержка<input type="number" id="inL" value="2" step="0.1" min="0"></label>
+            <label class="fl" for="inK"><b>K</b>усиление<input type="text" inputmode="decimal" autocomplete="off" id="inK" value="2" data-step="0.1"></label>
+            <label class="fl" for="inT"><b>T</b>инерция<input type="text" inputmode="decimal" autocomplete="off" id="inT" value="10" data-step="0.5"></label>
+            <label class="fl" for="inL"><b>L</b>задержка<input type="text" inputmode="decimal" autocomplete="off" id="inL" value="2" data-step="0.1"></label>
           </div>
         </div>
 
@@ -1626,20 +1629,20 @@ window.addEventListener('error', function (e) {
           <p class="hint">Уровень сам не останавливается. В ручном режиме дождитесь, пока он стоит, сместите выход на 5–10 % и засеките, как меняется уровень. Время в <select class="usel" aria-label="Единицы времени"><option value="s">секундах</option><option value="min">минутах</option><option value="h">часах</option></select>.</p>
           <div class="pairs">
             <span class="plabel">Выход, %</span>
-            <label class="fl" for="lvU0">было<input type="number" id="lvU0" value="50" step="1"></label>
-            <label class="fl" for="lvU1">стало<input type="number" id="lvU1" value="55" step="1"></label>
+            <label class="fl" for="lvU0">было<input type="text" inputmode="decimal" autocomplete="off" id="lvU0" value="50" data-step="1"></label>
+            <label class="fl" for="lvU1">стало<input type="text" inputmode="decimal" autocomplete="off" id="lvU1" value="55" data-step="1"></label>
             <span class="plabel">Уровень, %</span>
-            <label class="fl" for="lvY0">было<input type="number" id="lvY0" value="50" step="1"></label>
-            <label class="fl" for="lvY1">стало<input type="number" id="lvY1" value="53" step="1"></label>
+            <label class="fl" for="lvY0">было<input type="text" inputmode="decimal" autocomplete="off" id="lvY0" value="50" data-step="1"></label>
+            <label class="fl" for="lvY1">стало<input type="text" inputmode="decimal" autocomplete="off" id="lvY1" value="53" data-step="1"></label>
             <span class="plabel">Время</span>
-            <label class="fl" for="lvT">изменения<input type="number" id="lvT" value="360" step="10" min="0"></label>
-            <label class="fl" for="lvL">задержка L<input type="number" id="lvL" value="12" step="1" min="0"></label>
+            <label class="fl" for="lvT">изменения<input type="text" inputmode="decimal" autocomplete="off" id="lvT" value="360" data-step="10"></label>
+            <label class="fl" for="lvL">задержка L<input type="text" inputmode="decimal" autocomplete="off" id="lvL" value="12" data-step="1"></label>
           </div>
           <p class="hint">Какой скачок притока или расхода бак должен выдержать и на сколько уровень при этом может уйти:</p>
           <div class="pairs">
             <span class="plabel">Запас</span>
-            <label class="fl" for="lvJump">скачок, % выхода<input type="number" id="lvJump" value="20" step="5" min="0"></label>
-            <label class="fl" for="lvMax">уровень, ±%<input type="number" id="lvMax" value="10" step="1" min="0"></label>
+            <label class="fl" for="lvJump">скачок, % выхода<input type="text" inputmode="decimal" autocomplete="off" id="lvJump" value="20" data-step="5"></label>
+            <label class="fl" for="lvMax">уровень, ±%<input type="text" inputmode="decimal" autocomplete="off" id="lvMax" value="10" data-step="1"></label>
           </div>
           <div class="derived" id="lvOut"></div>
         </div>
@@ -1647,16 +1650,16 @@ window.addEventListener('error', function (e) {
         <div id="srcUlt" class="grid" style="gap:10px" hidden>
           <p class="hint">K<sub>u</sub> — коэффициент P-регулятора, при котором контур колеблется с постоянной амплитудой; P<sub>u</sub> — период этих колебаний, в <select class="usel" aria-label="Единицы времени"><option value="s">секундах</option><option value="min">минутах</option><option value="h">часах</option></select>.</p>
           <div class="fields">
-            <label class="fl" for="inKu"><b>K<sub>u</sub></b>предельный K<sub>p</sub><input type="number" id="inKu" value="4.25" step="0.1" min="0"></label>
-            <label class="fl" for="inPu"><b>P<sub>u</sub></b>период<input type="number" id="inPu" value="7.44" step="0.1" min="0"></label>
+            <label class="fl" for="inKu"><b>K<sub>u</sub></b>предельный K<sub>p</sub><input type="text" inputmode="decimal" autocomplete="off" id="inKu" value="4,25" data-step="0.1"></label>
+            <label class="fl" for="inPu"><b>P<sub>u</sub></b>период<input type="text" inputmode="decimal" autocomplete="off" id="inPu" value="7,44" data-step="0.1"></label>
           </div>
           <details class="mini">
             <summary>Посчитать K<sub>u</sub> по релейному тесту</summary>
             <div>
               <p class="hint">Реле переключает выход на ±d вокруг рабочей точки; PV колеблется с амплитудой a. K<sub>u</sub> = 4·d / (π·a), P<sub>u</sub> — период колебаний.</p>
               <div class="fields">
-                <label class="fl" for="rlD"><b>d</b>амплитуда реле<input type="number" id="rlD" value="10" step="1"></label>
-                <label class="fl" for="rlA"><b>a</b>амплитуда PV<input type="number" id="rlA" value="3" step="0.1"></label>
+                <label class="fl" for="rlD"><b>d</b>амплитуда реле<input type="text" inputmode="decimal" autocomplete="off" id="rlD" value="10" data-step="1"></label>
+                <label class="fl" for="rlA"><b>a</b>амплитуда PV<input type="text" inputmode="decimal" autocomplete="off" id="rlA" value="3" data-step="0.1"></label>
               </div>
               <button class="btn" id="rlUse">Подставить K<sub>u</sub></button>
             </div>
@@ -1700,8 +1703,8 @@ window.addEventListener('error', function (e) {
         <details class="mini">
           <summary>Дополнительные параметры</summary>
           <div class="fields">
-            <label class="fl" for="inN"><b>N</b>фильтр производной<input type="number" id="inN" value="10" step="1" min="1"></label>
-            <label class="fl" for="inUmax"><b>|u| max</b>предел выхода<input type="number" id="inUmax" value="" placeholder="нет" step="0.1" min="0"></label>
+            <label class="fl" for="inN"><b>N</b>фильтр производной<input type="text" inputmode="decimal" autocomplete="off" id="inN" value="10" data-step="1"></label>
+            <label class="fl" for="inUmax"><b>|u| max</b>предел выхода<input type="text" inputmode="decimal" autocomplete="off" id="inUmax" value="" placeholder="нет" data-step="0.1"></label>
           </div>
         </details>
         </div></details>
@@ -3218,7 +3221,7 @@ textarea {
       <button class="switch" id="awake" type="button" role="switch" aria-checked="false" aria-labelledby="awakeT"></button>
     </div>
     <div class="m-item m-line">
-      <span>Версия 1.4 от 22.12.2026<small id="updateMsg" role="status"></small></span>
+      <span>Версия 1.5 от 22.12.2026<small id="updateMsg" role="status"></small></span>
       <button class="btn" id="update" type="button" hidden>Проверить</button>
     </div>
     <div class="m-item">
@@ -4120,7 +4123,6 @@ window.pidApp = (() => {
     '#rlA',
     '#inN',
     '#inUmax',
-    '#loopSel',
   ];
   const GOALS = {
     smooth: { name: 'Плавно', mult: 3, color: '--s3' },
@@ -4160,7 +4162,15 @@ window.pidApp = (() => {
       toast('Не удалось скопировать: выделите текст вручную');
     }
   }
-  const num = (id) => parseFloat($(id).value);
+  /* The fields are text: a numeric field of the browser drops the comma when its language is English, 5,5 became 55 */
+  const toNum = (s) => {
+    const t = s.replace(/\s/g, '').replace(',', '.').replace('−', '-');
+    return /^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/i.test(t) ? Number(t) : NaN;
+  };
+  const num = (id) => toNum($(id).value);
+  const put = (id, x) => {
+    $(id).value = String(x).replace('.', ',');
+  };
 
   function ultimate(K, T, L) {
     let lo = 1e-12,
@@ -4644,6 +4654,7 @@ window.pidApp = (() => {
   let cur = null;
   function render() {
     const m = readModel();
+    FIELDS.forEach((id) => $(id).setAttribute('aria-invalid', String($(id).value.trim() !== '' && isNaN(num(id)))));
     drawObj(m);
     // derived line for step test
     if (state.src === 'step')
@@ -4741,9 +4752,9 @@ window.pidApp = (() => {
           s.back === null ? '' : `<span>Вернётся за ≈ <b class="mono">${fmt(s.back)} ${U().n}</b></span>`
         }${over ? '<span class="pill warn">в допуск не укладывается: мешает запаздывание</span>' : ''}`;
       } else if (!s.unstable)
-        v += `<span>Перерегулирование ≈ <b class="mono">${fmt(s.os, 2)} %</b></span><span>Установление ≈ <b class="mono">${
-          s.ts !== null ? `${fmt(s.ts)} ${U().n}` : '—'
-        }</b></span>`;
+        v += `<span>Перерегулирование ≈ <b class="mono">${fmt(s.os, 2)} %</b></span><span>Установление ${
+          s.ts !== null ? '≈' : 'дольше'
+        } <b class="mono">${fmt(s.ts ?? s.tDist)} ${U().n}</b></span>`;
     } else if (m.none) {
       v += '<span class="pill warn">ориентир: уточните шаговым тестом</span>';
     } else {
@@ -5049,10 +5060,21 @@ window.pidApp = (() => {
       if (cur) renderResult();
     }),
   );
-  FIELDS.forEach((id) => {
+  [...FIELDS, '#loopSel'].forEach((id) => {
     $(id).addEventListener('input', render);
     $(id).addEventListener('change', render);
   });
+  FIELDS.forEach((id) =>
+    $(id).addEventListener('keydown', (e) => {
+      const d = { ArrowUp: 1, ArrowDown: -1 }[e.key];
+      if (!d || isNaN(num(id))) return;
+      e.preventDefault();
+      put(id, +(num(id) + d * e.target.dataset.step).toPrecision(9));
+      render();
+    }),
+  );
+  /* The decimal keypad of an iPhone has no minus */
+  if (/iP(hone|ad|od)/.test(navigator.userAgent)) ['#y0', '#y1', '#inK'].forEach((id) => ($(id).inputMode = 'text'));
   const syncUnits = () =>
     $$('.usel').forEach((x) => {
       x.value = state.unit;
@@ -5069,7 +5091,7 @@ window.pidApp = (() => {
   function save() {
     try {
       const v = {};
-      FIELDS.forEach((id) => {
+      [...FIELDS, '#loopSel'].forEach((id) => {
         v[id] = $(id).value;
       });
       localStorage.setItem('pid-tuner', JSON.stringify({ state, v }));
@@ -5081,7 +5103,7 @@ window.pidApp = (() => {
       if (!d) return;
       Object.entries(d.v || {}).forEach(([id, val]) => {
         const el = $(id);
-        if (el && val !== undefined) el.value = val;
+        if (el && val !== undefined) put(id, val);
       });
       /* Only what this version has a button for: a name from another version must not break the page */
       const known = (k) => d.state && [...$$(`[data-${k}]`)].some((b) => b.dataset[k] === d.state[k]);
@@ -5124,7 +5146,7 @@ window.pidApp = (() => {
       toast('Введите положительные d и a');
       return;
     }
-    $('#inKu').value = +((4 * d) / (Math.PI * a)).toFixed(4);
+    put('#inKu', +((4 * d) / (Math.PI * a)).toFixed(4));
     render();
     toast('Ku подставлен');
   });
@@ -5190,14 +5212,14 @@ window.pidApp = (() => {
       );
       return;
     }
-    $('#y0').value = +y0.toFixed(4);
-    $('#y1').value = +y1.toFixed(4);
-    $('#idT28').value = +t28.toFixed(4);
-    $('#idT63').value = +t63.toFixed(4);
+    put('#y0', +y0.toFixed(4));
+    put('#y1', +y1.toFixed(4));
+    put('#idT28', +t28.toFixed(4));
+    put('#idT63', +t63.toFixed(4));
     const outSeen = u0 !== null && u1 !== null && u0 !== u1;
     if (outSeen) {
-      $('#u0').value = +u0.toFixed(4);
-      $('#u1').value = +u1.toFixed(4);
+      put('#u0', +u0.toFixed(4));
+      put('#u1', +u1.toFixed(4));
     }
     if (UNITS[r.time_unit]) {
       state.unit = r.time_unit;
@@ -5593,9 +5615,9 @@ window.pidApp = (() => {
       );
     },
     setModel(K, T, L, unit) {
-      $('#inK').value = K;
-      $('#inT').value = T;
-      $('#inL').value = L;
+      put('#inK', K);
+      put('#inT', T);
+      put('#inL', L);
       state.unit = unit;
       syncUnits();
       setSrc('model');
@@ -5604,7 +5626,7 @@ window.pidApp = (() => {
     setLevel(k, L, unit) {
       const t = +(0.5 / k).toPrecision(2),
         v = { lvU0: 50, lvU1: 60, lvY0: 50, lvY1: +(50 + 10 * k * t).toPrecision(7), lvT: t, lvL: L };
-      for (const id in v) $(`#${id}`).value = v[id];
+      for (const id in v) put(`#${id}`, v[id]);
       state.unit = unit;
       syncUnits();
       setSrc('lvl');

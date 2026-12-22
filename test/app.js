@@ -153,7 +153,12 @@ const n = (s) =>
     const look = (g) =>
       g.evaluate(
         () =>
-          document.getElementById('result').innerText.replace('Проверить в песочнице', '').replace(/\s+/g, ' ').replace('K_p', 'Kp') +
+          document
+            .getElementById('result')
+            .innerText.replace('Проверить в песочнице', '')
+            .replace(/\s+/g, ' ')
+            .replace('K_p', 'Kp')
+            .replace(/Установление дольше [\d,]+ [а-я]+/, 'Установление ≈ —') +
           '|' +
           document.getElementById('compare').textContent.replace(/\s+/g, ' '),
       );
@@ -876,6 +881,62 @@ const n = (s) =>
     return c;
   };
 
+  /* Numbers as people type them. The test browser speaks English, its numeric fields would drop the comma */
+  const input = async () => {
+    const p = await open(TEL);
+    const type = async (id, s) => {
+      await p.evaluate((i) => {
+        for (let d = document.getElementById(i).closest('details'); d; d = d.parentElement.closest('details')) d.open = true;
+      }, id);
+      await p.focus('#' + id);
+      await p.keyboard.press('Control+A');
+      await p.keyboard.type(s);
+      return p.evaluate((i) => {
+        const m = window.pidTune.result()?.m,
+          e = document.getElementById(i);
+        return { L: m && +m.L.toPrecision(6), K: m && m.K * m.sign, N: m?.N, v: e.value, bad: e.getAttribute('aria-invalid') };
+      }, id);
+    };
+    const comma = await type('idT28', '5,5'),
+      point = await type('idT28', '5.5');
+    ok('запятая и точка дают одно число', comma.L === 2.25 && point.L === 2.25 && comma.v === '5,5', JSON.stringify([comma, point]));
+    const bad = await type('idT28', '5,5,5');
+    ok('не число: поле отмечено, результата нет', bad.bad === 'true' && bad.L === undefined, JSON.stringify(bad));
+    await type('idT28', '5,33');
+    const nf = await type('inN', '8,5');
+    ok('дробь в дополнительных параметрах', nf.N === 8.5, nf.N);
+    await p.click('[data-src=model]');
+    const neg = [];
+    for (const s of ['-1,5', '−1,5', '-1.5']) neg.push((await type('inK', s)).K);
+    ok('отрицательное K, минус любой', neg.join() === '-1.5,-1.5,-1.5', neg.join(' '));
+    ok('большое число с пробелом', (await type('inT', '1 200,5')) && (await p.evaluate(() => window.pidTune.result().m.T)) === 1200.5);
+    await type('inT', '10');
+    await type('inL', '1,9');
+    await p.keyboard.press('ArrowUp');
+    await p.keyboard.press('ArrowUp');
+    ok('стрелки меняют на шаг', (await p.inputValue('#inL')) === '2,1', await p.inputValue('#inL'));
+    const kb = await p.evaluate(
+      () => [...document.querySelectorAll('#tune input[type=text]')].filter((e) => e.inputMode !== 'decimal').length,
+    );
+    ok('у всех полей цифровая клавиатура', kb === 0, kb);
+    await type('inL', '20');
+    await p.click('[data-goal=smooth]');
+    ok(
+      'долгое установление названо',
+      /Установление дольше 180 с/.test(await p.textContent('#verdict')),
+      await p.textContent('#verdict').then((s) => s.slice(0, 160)),
+    );
+    /* Saved by the version with numeric fields: a point */
+    await p.evaluate(() => {
+      const d = JSON.parse(localStorage.getItem('pid-tuner'));
+      d.v['#inL'] = '2.5';
+      localStorage.setItem('pid-tuner', JSON.stringify(d));
+    });
+    await p.reload();
+    await p.waitForTimeout(300);
+    ok('прежние данные читаются', (await p.inputValue('#inL')) === '2,5' && (await p.evaluate(() => window.pidTune.result().m.L)) === 2.5);
+  };
+
   const part = process.argv[5],
     use = (n, f) => (!part || part.split(',').includes(n) ? f() : null);
   const [, , , m] = await Promise.all([
@@ -887,6 +948,7 @@ const n = (s) =>
     use('level', level),
     use('search', search),
     use('lazy', lazy),
+    use('input', input),
   ]);
   const ax = async (o, dark) => {
     const p = o || (await open(PC));

@@ -3,7 +3,7 @@ index.html, sw.js and the files next to them: the site (GitHub Pages), an instal
 claude/index.html: one file for a Claude artifact, which can also read a trend from a photo."""
 import base64, hashlib, json, shutil
 from pathlib import Path
-VERSION = '1.4 от 22.12.2026'  # shown in the menu, change with every release
+VERSION = '1.5 от 22.12.2026'  # shown in the menu, change with every release
 root = Path(__file__).parent
 src, pwa = root / 'src', root / 'pwa'
 read = lambda p: p.read_text(encoding='utf-8').rstrip('\n')

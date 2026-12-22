@@ -39,7 +39,6 @@
     '#rlA',
     '#inN',
     '#inUmax',
-    '#loopSel',
   ];
   const GOALS = {
     smooth: { name: 'Плавно', mult: 3, color: '--s3' },
@@ -79,7 +78,15 @@
       toast('Не удалось скопировать: выделите текст вручную');
     }
   }
-  const num = (id) => parseFloat($(id).value);
+  /* The fields are text: a numeric field of the browser drops the comma when its language is English, 5,5 became 55 */
+  const toNum = (s) => {
+    const t = s.replace(/\s/g, '').replace(',', '.').replace('−', '-');
+    return /^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/i.test(t) ? Number(t) : NaN;
+  };
+  const num = (id) => toNum($(id).value);
+  const put = (id, x) => {
+    $(id).value = String(x).replace('.', ',');
+  };
 
   function ultimate(K, T, L) {
     let lo = 1e-12,
@@ -563,6 +570,7 @@
   let cur = null;
   function render() {
     const m = readModel();
+    FIELDS.forEach((id) => $(id).setAttribute('aria-invalid', String($(id).value.trim() !== '' && isNaN(num(id)))));
     drawObj(m);
     // derived line for step test
     if (state.src === 'step')
@@ -660,9 +668,9 @@
           s.back === null ? '' : `<span>Вернётся за ≈ <b class="mono">${fmt(s.back)} ${U().n}</b></span>`
         }${over ? '<span class="pill warn">в допуск не укладывается: мешает запаздывание</span>' : ''}`;
       } else if (!s.unstable)
-        v += `<span>Перерегулирование ≈ <b class="mono">${fmt(s.os, 2)} %</b></span><span>Установление ≈ <b class="mono">${
-          s.ts !== null ? `${fmt(s.ts)} ${U().n}` : '—'
-        }</b></span>`;
+        v += `<span>Перерегулирование ≈ <b class="mono">${fmt(s.os, 2)} %</b></span><span>Установление ${
+          s.ts !== null ? '≈' : 'дольше'
+        } <b class="mono">${fmt(s.ts ?? s.tDist)} ${U().n}</b></span>`;
     } else if (m.none) {
       v += '<span class="pill warn">ориентир: уточните шаговым тестом</span>';
     } else {
@@ -968,10 +976,21 @@
       if (cur) renderResult();
     }),
   );
-  FIELDS.forEach((id) => {
+  [...FIELDS, '#loopSel'].forEach((id) => {
     $(id).addEventListener('input', render);
     $(id).addEventListener('change', render);
   });
+  FIELDS.forEach((id) =>
+    $(id).addEventListener('keydown', (e) => {
+      const d = { ArrowUp: 1, ArrowDown: -1 }[e.key];
+      if (!d || isNaN(num(id))) return;
+      e.preventDefault();
+      put(id, +(num(id) + d * e.target.dataset.step).toPrecision(9));
+      render();
+    }),
+  );
+  /* The decimal keypad of an iPhone has no minus */
+  if (/iP(hone|ad|od)/.test(navigator.userAgent)) ['#y0', '#y1', '#inK'].forEach((id) => ($(id).inputMode = 'text'));
   const syncUnits = () =>
     $$('.usel').forEach((x) => {
       x.value = state.unit;
@@ -988,7 +1007,7 @@
   function save() {
     try {
       const v = {};
-      FIELDS.forEach((id) => {
+      [...FIELDS, '#loopSel'].forEach((id) => {
         v[id] = $(id).value;
       });
       localStorage.setItem('pid-tuner', JSON.stringify({ state, v }));
@@ -1000,7 +1019,7 @@
       if (!d) return;
       Object.entries(d.v || {}).forEach(([id, val]) => {
         const el = $(id);
-        if (el && val !== undefined) el.value = val;
+        if (el && val !== undefined) put(id, val);
       });
       /* Only what this version has a button for: a name from another version must not break the page */
       const known = (k) => d.state && [...$$(`[data-${k}]`)].some((b) => b.dataset[k] === d.state[k]);
@@ -1043,7 +1062,7 @@
       toast('Введите положительные d и a');
       return;
     }
-    $('#inKu').value = +((4 * d) / (Math.PI * a)).toFixed(4);
+    put('#inKu', +((4 * d) / (Math.PI * a)).toFixed(4));
     render();
     toast('Ku подставлен');
   });
@@ -1109,14 +1128,14 @@
       );
       return;
     }
-    $('#y0').value = +y0.toFixed(4);
-    $('#y1').value = +y1.toFixed(4);
-    $('#idT28').value = +t28.toFixed(4);
-    $('#idT63').value = +t63.toFixed(4);
+    put('#y0', +y0.toFixed(4));
+    put('#y1', +y1.toFixed(4));
+    put('#idT28', +t28.toFixed(4));
+    put('#idT63', +t63.toFixed(4));
     const outSeen = u0 !== null && u1 !== null && u0 !== u1;
     if (outSeen) {
-      $('#u0').value = +u0.toFixed(4);
-      $('#u1').value = +u1.toFixed(4);
+      put('#u0', +u0.toFixed(4));
+      put('#u1', +u1.toFixed(4));
     }
     if (UNITS[r.time_unit]) {
       state.unit = r.time_unit;
@@ -1512,9 +1531,9 @@
       );
     },
     setModel(K, T, L, unit) {
-      $('#inK').value = K;
-      $('#inT').value = T;
-      $('#inL').value = L;
+      put('#inK', K);
+      put('#inT', T);
+      put('#inL', L);
       state.unit = unit;
       syncUnits();
       setSrc('model');
@@ -1523,7 +1542,7 @@
     setLevel(k, L, unit) {
       const t = +(0.5 / k).toPrecision(2),
         v = { lvU0: 50, lvU1: 60, lvY0: 50, lvY1: +(50 + 10 * k * t).toPrecision(7), lvT: t, lvL: L };
-      for (const id in v) $(`#${id}`).value = v[id];
+      for (const id in v) put(`#${id}`, v[id]);
       state.unit = unit;
       syncUnits();
       setSrc('lvl');

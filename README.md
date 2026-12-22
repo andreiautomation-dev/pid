@@ -56,7 +56,7 @@ node test/regress.js index.html test/model_v1.js                    # модел
 node test/dump.js index.html dump.json && python3 test/check_model.py dump.json   # независимый расчёт, допуск 0,5 %
 ```
 
-Части `app.js` задаёт четвёртый аргумент: `tabs,same,carry,phone,photo,level,search,lazy`.
+Части `app.js` задаёт четвёртый аргумент: `tabs,same,carry,phone,photo,level,search,lazy,input`.
 
 Форматирование: Prettier, настройки в `.prettierrc`. Значки PNG рисует `pwa/icons.js` из `pwa/icon.svg`.
 
