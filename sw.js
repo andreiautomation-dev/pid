@@ -1,10 +1,11 @@
-/* Offline copy of the app. build.py fills in the list: each file with its hash.
+/* Offline copy of the app. build.py fills in the build and the list: each file with its hash.
    The hash is also the key in the store, so an update downloads only what has changed,
    and an old page from a server cache is not taken for a new one.
    The files are kept in IndexedDB, not in Cache Storage: all sites of one github.io account share an origin,
    and a neighbour that clears the caches it does not know would leave this app without its offline copy. */
-const FILES = {
-  "index.html": "sha256-lCMX743yCpp+80tHoQnaITH4OLg5WXc0u6rM88+HnCY=",
+const BUILD = '17043da5add3',
+  FILES = {
+  "index.html": "sha256-XGDQ09D9hL85MXS3PEKVTI2jz9NyAvzG3Bmjh2NL3IM=",
   "manifest.webmanifest": "sha256-LgvqzlrN/yNb3ouvFDokhxnfp6C8AT5U5iWnjN/WLAY=",
   "icon.svg": "sha256-BSIAozfV7wWektNiHGoj4j9ZyZl5V58JZrUE/Y3vq4U=",
   "icon-192.png": "sha256-39aE6352jJyPUw0H8qUON0Dkfyy4n4Arb5ZTsCHuweE=",
@@ -81,6 +82,8 @@ const clean = () =>
       });
   });
 
+/* The page asks which build the next start will show */
+self.addEventListener('message', (e) => e.ports[0]?.postMessage(BUILD));
 self.addEventListener('install', (e) => e.waitUntil(save().then(() => self.skipWaiting())));
 self.addEventListener('activate', (e) => e.waitUntil(clean().then(() => self.clients.claim())));
 self.addEventListener('fetch', (e) => {

@@ -182,10 +182,21 @@ const ok = (n, c, x = '') => {
   down = true;
   ok('без связи так и написано', await check('нет связи'), await msg());
   down = false;
-  const fresh = (d) => Buffer.from(d.toString().replace('<h1 class="sr">', '<h1 class="sr" data-new>')),
+  const build = /BUILD = '(\w+)'/.exec(fs.readFileSync(path.join(root, 'sw.js'), 'utf8'))[1],
+    fresh = (d) => Buffer.from(d.toString().replace('<h1 class="sr">', '<h1 class="sr" data-new>').replace(build, 'new1')),
     hash = (d) => 'sha256-' + crypto.createHash('sha256').update(d).digest('base64'),
     page = fs.readFileSync(path.join(root, 'index.html'));
-  edit = (f, d) => (f === 'index.html' ? fresh(d) : f === 'sw.js' ? Buffer.from(d.toString().replace(hash(page), hash(fresh(page)))) : d);
+  edit = (f, d) =>
+    f === 'index.html'
+      ? fresh(d)
+      : f === 'sw.js'
+        ? Buffer.from(
+            d
+              .toString()
+              .replace(hash(page), hash(fresh(page)))
+              .replace(build, 'new1'),
+          )
+        : d;
   ok('новая версия найдена', await check('загружена'), await msg());
   ok('кнопка меняется на «Обновить»', (await p.textContent('#update')) === 'Обновить');
   await Promise.all([p.waitForNavigation(), p.tap('#update')]);

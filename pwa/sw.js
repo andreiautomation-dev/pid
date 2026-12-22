@@ -1,9 +1,10 @@
-/* Offline copy of the app. build.py fills in the list: each file with its hash.
+/* Offline copy of the app. build.py fills in the build and the list: each file with its hash.
    The hash is also the key in the store, so an update downloads only what has changed,
    and an old page from a server cache is not taken for a new one.
    The files are kept in IndexedDB, not in Cache Storage: all sites of one github.io account share an origin,
    and a neighbour that clears the caches it does not know would leave this app without its offline copy. */
-const FILES = __FILES__;
+const BUILD = '__BUILD__',
+  FILES = __FILES__;
 const TYPES = {
   html: 'text/html; charset=utf-8',
   svg: 'image/svg+xml',
@@ -58,6 +59,8 @@ const clean = () =>
       });
   });
 
+/* The page asks which build the next start will show */
+self.addEventListener('message', (e) => e.ports[0]?.postMessage(BUILD));
 self.addEventListener('install', (e) => e.waitUntil(save().then(() => self.skipWaiting())));
 self.addEventListener('activate', (e) => e.waitUntil(clean().then(() => self.clients.claim())));
 self.addEventListener('fetch', (e) => {

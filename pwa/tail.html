@@ -2,21 +2,38 @@
 <script>
 /* The site as an installed app: opens without a network, takes a new version in the background */
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-  const sw = navigator.serviceWorker, bar = document.getElementById('newVer');
-  let checked = Date.now(), had = !!sw.controller; /* the first copy is not a new version */
+  const sw = navigator.serviceWorker, bar = document.getElementById('newVer'), build = '__BUILD__';
+  let checked = Date.now();
   bar.querySelector('button').addEventListener('click', () => location.reload()); /* the inputs are saved, nothing is lost */
-  sw.addEventListener('controllerchange', () => { bar.hidden = !had; had = true; });
+  /* The page compares its build with the one that is ready for the next start. The event alone is not enough:
+     a small update can be in place before this script starts to listen */
+  const next = () => new Promise((done) => {
+    const { port1, port2 } = new MessageChannel();
+    port1.onmessage = (e) => done(e.data);
+    setTimeout(done, 5000, build);
+    if (sw.controller) sw.controller.postMessage('build', [port2]);
+    else done(build);
+  });
+  const isNew = async () => {
+    const yes = await next() !== build;
+    if (yes) bar.hidden = false;
+    return yes;
+  };
+  sw.addEventListener('controllerchange', isNew);
+  isNew();
   /* The button in the menu: latest, ready, failed or offline */
   window.pidUpdate = async () => {
-    if (!bar.hidden) return 'ready';
+    if (await isNew()) return 'ready';
     try {
-      const reg = await (await sw.getRegistration()).update(), next = reg.installing || reg.waiting;
-      if (!next) return 'latest';
-      return await new Promise((done) => next.addEventListener('statechange', () => {
-        if (next.state === 'activated') done('ready');
-        if (next.state === 'redundant') done('failed');
-      }));
+      const reg = await (await sw.getRegistration()).update(), w = reg.installing || reg.waiting;
+      const state = w && await new Promise((done) => {
+        const look = () => { if (['activated', 'redundant'].includes(w.state)) done(w.state); };
+        w.addEventListener('statechange', look);
+        look();
+      });
+      if (state === 'redundant') return 'failed';
     } catch (e) { return 'offline'; }
+    return await isNew() ? 'ready' : 'latest';
   };
   addEventListener('load', async () => {
     const reg = await sw.register('./sw.js', { updateViaCache: 'none' }).catch(() => null);

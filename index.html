@@ -1791,7 +1791,7 @@ window.addEventListener('error', function (e) {
     <h2>Справочник</h2>
     <p>21 раздел в четырёх группах, с графиками: от терминов и формул до клапанов, пусконаладки и типичных ошибок. Откройте нужный раздел.</p>
   </div>
-  <div class="find"><label class="sr" for="q">Поиск по справочнику</label><input type="search" id="q" placeholder="Поиск: залипание, PB, такт…" autocomplete="off" enterkeyhint="search"><p class="hint" id="qInfo" role="status"></p></div>
+  <div class="find"><label class="sr" for="q">Поиск по справочнику</label><input type="search" id="q" placeholder="Поиск" autocomplete="off" enterkeyhint="search"><p class="hint" id="qInfo" role="status"></p></div>
   <div class="acc-list">
     <h3 class="acc-group">Основы</h3>
     <details class="acc"><summary><span>Что делают P, I и D<small>Каждая составляющая регулятора простыми словами</small></span></summary><div class="acc-body">
@@ -3243,7 +3243,7 @@ textarea {
       <button class="switch" id="awake" type="button" role="switch" aria-checked="false" aria-labelledby="awakeT"></button>
     </div>
     <div class="m-item m-line">
-      <span>Версия 1.3 от 22.12.2026<small id="updateMsg" role="status"></small></span>
+      <span>Версия 1.4 от 22.12.2026<small id="updateMsg" role="status"></small></span>
       <button class="btn" id="update" type="button" hidden>Проверить</button>
     </div>
     <div class="m-item">
@@ -7309,21 +7309,38 @@ window.pidApp.start();
 <script>
 /* The site as an installed app: opens without a network, takes a new version in the background */
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-  const sw = navigator.serviceWorker, bar = document.getElementById('newVer');
-  let checked = Date.now(), had = !!sw.controller; /* the first copy is not a new version */
+  const sw = navigator.serviceWorker, bar = document.getElementById('newVer'), build = '17043da5add3';
+  let checked = Date.now();
   bar.querySelector('button').addEventListener('click', () => location.reload()); /* the inputs are saved, nothing is lost */
-  sw.addEventListener('controllerchange', () => { bar.hidden = !had; had = true; });
+  /* The page compares its build with the one that is ready for the next start. The event alone is not enough:
+     a small update can be in place before this script starts to listen */
+  const next = () => new Promise((done) => {
+    const { port1, port2 } = new MessageChannel();
+    port1.onmessage = (e) => done(e.data);
+    setTimeout(done, 5000, build);
+    if (sw.controller) sw.controller.postMessage('build', [port2]);
+    else done(build);
+  });
+  const isNew = async () => {
+    const yes = await next() !== build;
+    if (yes) bar.hidden = false;
+    return yes;
+  };
+  sw.addEventListener('controllerchange', isNew);
+  isNew();
   /* The button in the menu: latest, ready, failed or offline */
   window.pidUpdate = async () => {
-    if (!bar.hidden) return 'ready';
+    if (await isNew()) return 'ready';
     try {
-      const reg = await (await sw.getRegistration()).update(), next = reg.installing || reg.waiting;
-      if (!next) return 'latest';
-      return await new Promise((done) => next.addEventListener('statechange', () => {
-        if (next.state === 'activated') done('ready');
-        if (next.state === 'redundant') done('failed');
-      }));
+      const reg = await (await sw.getRegistration()).update(), w = reg.installing || reg.waiting;
+      const state = w && await new Promise((done) => {
+        const look = () => { if (['activated', 'redundant'].includes(w.state)) done(w.state); };
+        w.addEventListener('statechange', look);
+        look();
+      });
+      if (state === 'redundant') return 'failed';
     } catch (e) { return 'offline'; }
+    return await isNew() ? 'ready' : 'latest';
   };
   addEventListener('load', async () => {
     const reg = await sw.register('./sw.js', { updateViaCache: 'none' }).catch(() => null);

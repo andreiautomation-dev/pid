@@ -137,13 +137,19 @@ const TYPE = {
   /* A new version: a broken download changes nothing, a good one offers to restart */
   down = false;
   const mark = 'версия-проверка',
-    fresh = (d) => Buffer.from(d.toString().replace('<h1 class="sr">', `<h1 class="sr" data-v="${mark}">`)),
+    build = /BUILD = '(\w+)'/.exec(fs.readFileSync(path.join(root, 'sw.js'), 'utf8'))[1],
+    fresh = (d) => Buffer.from(d.toString().replace('<h1 class="sr">', `<h1 class="sr" data-v="${mark}">`).replace(build, 'new1')),
     hash = (d) => 'sha256-' + crypto.createHash('sha256').update(d).digest('base64'),
     swap = (f, d) => {
       if (f === 'index.html') return fresh(d);
       if (f !== 'sw.js') return d;
       const page = fs.readFileSync(path.join(root, 'index.html'));
-      return Buffer.from(d.toString().replace(hash(page), hash(fresh(page))));
+      return Buffer.from(
+        d
+          .toString()
+          .replace(hash(page), hash(fresh(page)))
+          .replace(build, 'new1'),
+      );
     };
   edit = swap;
   broken = true;
