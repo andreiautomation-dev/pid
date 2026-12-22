@@ -147,6 +147,121 @@ const n = (s) =>
     );
   };
 
+  /* The Back button of a phone goes to the previous tab, and only from the first one out of the app */
+  const back = async () => {
+    const p = await open(TEL, page + '#tune');
+    const to = async (f) => {
+      await f();
+      await p.waitForTimeout(150);
+      return view(p);
+    };
+    await p.evaluate(() => scrollTo({ top: 300, behavior: 'instant' }));
+    await p.click('[data-tab=box]');
+    await p.click('[data-tab=ref]');
+    const one = await to(() => p.goBack()),
+      two = await to(() => p.goBack());
+    ok('«Назад» возвращает по вкладкам', one.seen === 'box' && one.cur === 'box' && two.seen === 'tune', one.seen + ' ' + two.seen);
+    ok('и на то же место', Math.abs(two.y - 300) < 2, two.y);
+    const fwd = await to(() => p.goForward());
+    ok('«Вперёд» тоже', fwd.seen === 'box', fwd.seen);
+    await p.click('[data-tab=tune]');
+    await p.evaluate(() => document.querySelector('main a[href="#symptoms"]').click());
+    await p.waitForTimeout(150);
+    const link = await view(p),
+      from = await to(() => p.goBack());
+    ok(
+      'из раздела по ссылке обратно в расчёт',
+      link.seen === 'ref' && link.hash === '#symptoms' && from.seen === 'tune',
+      JSON.stringify([link, from]),
+    );
+    await p.evaluate(() => document.getElementById('toBox').click());
+    const again = await to(() => p.goBack());
+    ok('из песочницы обратно в расчёт', again.seen === 'tune', again.seen);
+    const len = await p.evaluate(() => history.length);
+    await p.click('[data-tab=tune]');
+    ok('та же вкладка не добавляет шаг', (await p.evaluate(() => history.length)) === len);
+    const q = await open(TEL, page + '#symptoms');
+    ok(
+      'открытие по ссылке не добавляет шаг',
+      (await q.evaluate(() => history.length)) === 2 && (await view(q)).seen === 'ref',
+      await q.evaluate(() => history.length),
+    );
+  };
+
+  /* The result in the notation of the Siemens blocks */
+  const siemens = async () => {
+    const p = await open(TEL);
+    await p.evaluate(() => document.querySelector('[data-src=model]').click());
+    await set(p, { inK: '-2', inT: '10', inL: '2' });
+    const unit = (u) => p.selectOption('#srcModel .usel', u);
+    await unit('min');
+    const r = await p.evaluate(() => {
+      const x = window.pidTune.result();
+      return { ...x.p, N: x.m.N };
+    });
+    await p.click('main a[href="#siemens"]');
+    await p.waitForTimeout(200);
+    const read = () =>
+      p.evaluate(() => Object.fromEntries([...document.querySelectorAll('#siemens [data-v]')].map((e) => [e.dataset.v, e.textContent])));
+    const ms = (s) => {
+      const k = { d: 864e5, h: 36e5, m: 6e4, s: 1e3, ms: 1 };
+      return s
+        .slice(2)
+        .split('_')
+        .reduce((a, x) => a + parseInt(x) * k[x.replace(/\d+/, '')], 0);
+    };
+    const near = (a, b) => Math.abs(a - b) <= 0.006 * Math.abs(b);
+    const v = await read();
+    ok('ссылка из результата открывает раздел', (await view(p)).seen === 'ref' && (await p.isVisible('#siCode')));
+    ok(
+      'коэффициенты в секундах',
+      near(+v.gain, r.Kp) && near(+v.ti, r.Ti * 60) && near(+v.td, r.Td * 60) && near(+v.lag, (r.Td * 60) / r.N) && near(+v.ratio, 1 / r.N),
+      JSON.stringify(v),
+    );
+    ok(
+      'время в формате TIME',
+      near(ms(v.tiT), r.Ti * 6e4) && near(ms(v.tdT), r.Td * 6e4) && near(ms(v.lagT), (r.Td * 6e4) / r.N),
+      v.tiT + ' ' + v.tdT + ' ' + v.lagT,
+    );
+    ok('обратное действие', v.inv === 'TRUE' && v.neg === '1' && +v.signed === -v.gain);
+    const c = await p.textContent('#siCode');
+    ok(
+      'код с теми же числами',
+      c.includes(`Gain := ${v.gain};`) &&
+        c.includes(`GAIN := ${v.signed},`) &&
+        c.includes(`TI := ${v.tiT},`) &&
+        c.includes(`TM_LAG := ${v.lagT},`),
+    );
+    await p.click('[data-tab=tune]');
+    await set(p, { inK: '2' });
+    await p.evaluate(() => document.querySelector('[data-type=PI]').click());
+    await unit('s');
+    await p.click('[data-tab=ref]');
+    const pi = await read(),
+      c2 = await p.textContent('#siCode');
+    ok(
+      'у PI нет D',
+      pi.dsel === 'FALSE' && pi.tdT === '—' && pi.td === '0.0' && pi.inv === 'FALSE' && !/TM_LAG|TdFilt/.test(c2) && pi.signed === pi.gain,
+      JSON.stringify(pi),
+    );
+    await p.click('[data-tab=tune]');
+    await set(p, { inT: '' });
+    await p.click('[data-tab=ref]');
+    ok(
+      'без расчёта прочерки',
+      Object.values(await read()).every((x) => x === '—') && !(await p.isVisible('#siCode')) && /нет/.test(await p.textContent('#siNote')),
+    );
+    const wide = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+    ok('раздел не шире телефона', wide <= 0, wide);
+    const cut = await p.evaluate(() => [...document.querySelectorAll('#siemens .tw')].filter((e) => e.scrollWidth > e.clientWidth).length);
+    ok('таблицы помещаются без прокрутки вбок', cut === 0, cut);
+    const q = await open(TEL, page + '#siemens');
+    ok(
+      'по ссылке открывается с числами',
+      /\d/.test(await q.textContent('#siemens [data-v=gain]')) && /Gain/.test(await q.textContent('#siCode')),
+    );
+  };
+
   /* The calculator must give what the first version gave */
   const same = async () => {
     const [p, q] = await Promise.all([open(PC), open(PC, orig)]);
@@ -156,6 +271,7 @@ const n = (s) =>
           document
             .getElementById('result')
             .innerText.replace('Проверить в песочнице', '')
+            .replace('Куда вводить в Siemens', '')
             .replace(/\s+/g, ' ')
             .replace('K_p', 'Kp')
             .replace(/Установление дольше [\d,]+ [а-я]+/, 'Установление ≈ —') +
@@ -600,7 +716,7 @@ const n = (s) =>
       b2 = await q('ЗАЛИПАНИЯ');
     ok(
       'поиск находит слово в любой форме',
-      all.t.length === 21 && a.t.length > 3 && a.t.length < 15 && a.t.join() === b2.t.join() && a.m >= a.t.length && a.hl >= a.t.length,
+      all.t.length === 22 && a.t.length > 3 && a.t.length < 15 && a.t.join() === b2.t.join() && a.m >= a.t.length && a.hl >= a.t.length,
       a.t.length + ' разделов, отмечено ' + a.hl,
     );
     const two = await q('уровень усредняющий');
@@ -616,6 +732,31 @@ const n = (s) =>
     const e1 = await q('расчет'),
       e2 = await q('расчёт');
     ok('е и ё равны', e1.t.length > 0 && e1.t.join() === e2.t.join(), e1.t.length);
+    const same = [];
+    for (const g of [
+      ['мёртвая зона', 'мертвую зону', 'зона нечувствительности', 'deadband'],
+      ['самонастройка', 'автонастройки'],
+      ['windup', 'насыщение'],
+      ['уровень', 'уровня'],
+      ['мёртвое время', 'запаздывание', 'dead time'],
+    ]) {
+      const all = [];
+      for (const s of g) all.push((await q(s)).t.join());
+      if (!all[0] || new Set(all).size > 1) same.push(g[0]);
+    }
+    ok('синонимы и формы слов находят одно и то же', !same.length, same.join());
+    const dead = await q('мёртвая зона'),
+      time = await q('мёртвое время');
+    ok('мёртвая зона не путается с мёртвым временем', dead.t.join() !== time.t.join(), dead.t.length + ' и ' + time.t.length);
+    const talk = await q('не держит уставку');
+    ok(
+      'вопрос обычными словами',
+      talk.t.some((x) => /Если что-то не так/.test(x)),
+      talk.t.length,
+    );
+    for (const s of ['CONT_C', 'PID_3Step', 'PCS 7', 'CTRL_PID', 'TM_LAG'])
+      if (!(await q(s)).t.some((x) => /Siemens/.test(x))) same.push(s);
+    ok('блоки Siemens находятся', !same.length, same.join());
     const no = await q('абракадабра');
     ok('нет совпадений: подсказка', !no.t.length && !no.h && /Ничего/.test(no.i));
     const odd = await q('(* [');
@@ -949,6 +1090,8 @@ const n = (s) =>
     use('search', search),
     use('lazy', lazy),
     use('input', input),
+    use('back', back),
+    use('siemens', siemens),
   ]);
   const ax = async (o, dark) => {
     const p = o || (await open(PC));

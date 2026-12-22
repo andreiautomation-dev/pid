@@ -597,6 +597,7 @@
       cur = null;
       drawChart();
       updBar();
+      document.dispatchEvent(new Event('pid-result'));
       return;
     }
     const rt = resolveType(m);
@@ -617,6 +618,7 @@
     if ($('#compare').open) renderTable();
     drawChart();
     save();
+    document.dispatchEvent(new Event('pid-result'));
   }
 
   function forms(p) {
@@ -1473,11 +1475,11 @@
   })();
 
   /* ---------- links into collapsed reference sections ---------- */
-  function openTarget(id) {
+  function openTarget(id, step = false) {
     const el = id && document.getElementById(id),
       view = el && el.closest('[data-view]');
     if (!el) return;
-    if (view) window.pidApp.show(view.dataset.view, false);
+    if (view) window.pidApp.show(view.dataset.view, step);
     if (view && view.id === 'ref' && window.pidFind) window.pidFind.clear();
     let d = el.closest('details');
     while (d) {
@@ -1495,7 +1497,7 @@
     const el = id && document.getElementById(id);
     if (el && (el.tagName === 'DETAILS' || el.closest('details'))) {
       e.preventDefault();
-      openTarget(id);
+      openTarget(id, true);
       try {
         history.replaceState(null, '', `#${id}`);
       } catch (err) {}
@@ -1549,6 +1551,8 @@
     },
     setSrc,
     toast,
+    fmt,
+    copy: (s) => copyText(s, 'Код скопирован'),
   };
   $('#toBox').addEventListener('click', () => window.pidApp.tryOut(window.pidTune.result()));
 

@@ -3,7 +3,7 @@ index.html, sw.js and the files next to them: the site (GitHub Pages), an instal
 claude/index.html: one file for a Claude artifact, which can also read a trend from a photo."""
 import base64, hashlib, json, shutil
 from pathlib import Path
-VERSION = '1.5 от 22.12.2026'  # shown in the menu, change with every release
+VERSION = '1.6 от 22.12.2026'  # shown in the menu, change with every release
 root = Path(__file__).parent
 src, pwa = root / 'src', root / 'pwa'
 read = lambda p: p.read_text(encoding='utf-8').rstrip('\n')
@@ -15,7 +15,7 @@ def fill(page, parts):
     return page
 
 page = fill(read(src / 'app.html') + '\n', {'/*APP_CSS*/': read(src / 'app.css'), '/*CALC_JS*/': read(src / 'calc.js'), '/*SANDBOX_CSS*/': read(src / 'sandbox.css'), '<!--SANDBOX_HTML-->': read(src / 'sandbox.html'), '/*MODEL*/': read(src / 'model.js'),
-    '/*APP_JS*/': read(src / 'app.js'), '/*SANDBOX_JS*/': read(src / 'sandbox.js'), '/*SEARCH_JS*/': read(src / 'search.js'),
+    '/*APP_JS*/': read(src / 'app.js'), '/*SANDBOX_JS*/': read(src / 'sandbox.js'), '/*SEARCH_JS*/': read(src / 'search.js'), '/*SIEMENS_JS*/': read(src / 'siemens.js'),
     '<!--MENU_HTML-->': read(src / 'menu.html'), '/*MENU_JS*/': read(src / 'menu.js')})
 page = fill(page, {'<!--VERSION-->': VERSION})
 

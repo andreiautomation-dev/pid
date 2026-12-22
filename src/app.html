@@ -217,7 +217,7 @@ window.addEventListener('error', function (e) {
           </div>
         </div>
         <div class="bignums" id="bignums"></div>
-        <div class="res-btns"><button class="btn primary" id="toBox" type="button">Проверить в песочнице</button></div>
+        <div class="res-btns"><button class="btn primary" id="toBox" type="button">Проверить в песочнице</button><a href="#siemens">Куда вводить в Siemens</a></div>
         <div class="verdict" id="verdict"></div>
         <p class="note" id="methodLine"></p>
       </div>
@@ -258,7 +258,7 @@ window.addEventListener('error', function (e) {
 <section id="ref" data-view="ref" hidden>
   <div class="sec-head">
     <h2>Справочник</h2>
-    <p>21 раздел в четырёх группах, с графиками: от терминов и формул до клапанов, пусконаладки и типичных ошибок. Откройте нужный раздел.</p>
+    <p>22 раздела в четырёх группах, с графиками: от терминов и формул до клапанов, пусконаладки и типичных ошибок. Откройте нужный раздел.</p>
   </div>
   <div class="find"><label class="sr" for="q">Поиск по справочнику</label><input type="search" id="q" placeholder="Поиск" autocomplete="off" enterkeyhint="search"><p class="hint" id="qInfo" role="status"></p></div>
   <div class="acc-list">
@@ -288,8 +288,9 @@ window.addEventListener('error', function (e) {
           <tr><td>Режимы</td><td class="f">MAN, AUTO, CAS</td><td>Ручной, автоматический, каскадный (уставка приходит от другого регулятора)</td></tr>
           <tr><td>Интегральное насыщение</td><td class="f">Windup, anti-windup</td><td>Накопление интеграла, когда выход упёрся в предел, и защита от него</td></tr>
           <tr><td>Безударное переключение</td><td class="f">Bumpless transfer, tracking</td><td>Переход MAN↔AUTO без скачка выхода</td></tr>
-          <tr><td>Зона нечувствительности</td><td class="f">Deadband</td><td>Диапазон ошибки, внутри которого регулятор не реагирует</td></tr>
+          <tr><td>Зона нечувствительности, мёртвая зона</td><td class="f">Deadband, dead zone</td><td>Диапазон ошибки, внутри которого регулятор не реагирует</td></tr>
           <tr><td>Залипание, люфт</td><td class="f">Stiction, backlash</td><td>Дефекты клапана: шток трогается рывком или с отставанием</td></tr>
+          <tr><td>Автонастройка, самонастройка</td><td class="f">Tuning, pretuning, fine tuning</td><td>Блок сам проверяет объект ступенькой или колебаниями и подбирает коэффициенты</td></tr>
           <tr><td>Чувствительность, запасы</td><td class="f">M<sub>s</sub>, PM, GM</td><td>Показатели робастности контура</td></tr>
         </tbody>
       </table></div>
@@ -324,6 +325,83 @@ window.addEventListener('error', function (e) {
     </tbody>
   </table></div>
 
+    </div></details>
+    <details class="acc" id="siemens"><summary><span>Куда вводить в Siemens<small>PID_Compact, PID_3Step, CONT_C и PCS 7: имена параметров, единицы, ваши числа</small></span></summary><div class="acc-body">
+      <p id="siNote"></p>
+      <div class="card">
+        <h4>PID_Compact и PID_3Step</h4>
+        <p class="note">S7-1200 и S7-1500, версия блока 2 и новее. Время в секундах.</p>
+        <div class="tw"><table class="par"><thead><tr><th>Параметр</th><th>Значение</th><th>Пояснение</th></tr></thead><tbody>
+          <tr><td class="f">Retain.<wbr>CtrlParams.<wbr>Gain</td><td class="f" data-v="gain">—</td><td>K<sub>p</sub>, только положительный</td></tr>
+          <tr><td class="f">Retain.<wbr>CtrlParams.<wbr>Ti</td><td class="f" data-v="ti">—</td><td>T<sub>i</sub>; 0.0 отключает I</td></tr>
+          <tr><td class="f">Retain.<wbr>CtrlParams.<wbr>Td</td><td class="f" data-v="td">—</td><td>T<sub>d</sub>; 0.0 отключает D</td></tr>
+          <tr><td class="f">Retain.<wbr>CtrlParams.<wbr>TdFiltRatio</td><td class="f" data-v="ratio">—</td><td>фильтр D, равен 1/N; по умолчанию 0.2</td></tr>
+          <tr><td class="f">Retain.<wbr>CtrlParams.<wbr>DWeighting</td><td class="f" data-v="dw">—</td><td>0.0: D считается только по PV, как на графиках приложения; по умолчанию 1.0</td></tr>
+          <tr><td class="f">Config.<wbr>InvertControl</td><td class="f" data-v="inv">—</td><td>TRUE для объекта обратного действия</td></tr>
+        </tbody></table></div>
+        <p class="note">Где в TIA Portal: Technology objects → Configuration → Advanced settings → PID Parameters, галочка «Enable manual entry». После ручного ввода блок загружают в контроллер полностью. Из программы эти параметры меняют только в режиме Inactive (State = 0). Для PID_3Step задайте ещё время хода привода Retain.TransitTime.</p>
+      </div>
+      <div class="card">
+        <h4>CONT_C</h4>
+        <p class="note">S7-1500, а на S7-300/400 это FB 41 и SFB 41. Время в формате TIME.</p>
+        <div class="tw"><table class="par"><thead><tr><th>Параметр</th><th>Значение</th><th>Пояснение</th></tr></thead><tbody>
+          <tr><td class="f">GAIN</td><td class="f" data-v="signed">—</td><td>K<sub>p</sub>; для обратного действия со знаком минус</td></tr>
+          <tr><td class="f">TI</td><td class="f" data-v="tiT">—</td><td>T<sub>i</sub>, не меньше CYCLE</td></tr>
+          <tr><td class="f">TD</td><td class="f" data-v="tdT">—</td><td>T<sub>d</sub>, не меньше CYCLE</td></tr>
+          <tr><td class="f">TM_LAG</td><td class="f" data-v="lagT">—</td><td>фильтр D, равен T<sub>d</sub>/N, не меньше CYCLE/2</td></tr>
+          <tr><td class="f">D_SEL</td><td class="f" data-v="dsel">—</td><td>включает D; по умолчанию FALSE</td></tr>
+          <tr><td class="f">MAN_ON</td><td class="f">FALSE</td><td>автомат; по умолчанию TRUE, блок стартует в ручном режиме</td></tr>
+          <tr><td class="f">CYCLE</td><td>период OB</td><td>такт вызова блока, например T#100ms</td></tr>
+        </tbody></table></div>
+        <p class="note">D здесь всегда считается по рассогласованию, поэтому скачок уставки даёт бросок выхода. Меняйте уставку плавно.</p>
+      </div>
+      <div class="card">
+        <h4>PCS 7: PIDConL</h4>
+        <p class="note">Advanced Process Library. Время в секундах.</p>
+        <div class="tw"><table class="par"><thead><tr><th>Параметр</th><th>Значение</th><th>Пояснение</th></tr></thead><tbody>
+          <tr><td class="f">Gain</td><td class="f" data-v="gain">—</td><td>K<sub>p</sub></td></tr>
+          <tr><td class="f">TI</td><td class="f" data-v="ti">—</td><td>T<sub>i</sub>; 0 отключает I</td></tr>
+          <tr><td class="f">TD</td><td class="f" data-v="td">—</td><td>T<sub>d</sub>; 0 отключает D</td></tr>
+          <tr><td class="f">DiffGain</td><td class="f" data-v="dgain">—</td><td>фильтр D, равен N, от 1 до 10; по умолчанию 5</td></tr>
+          <tr><td class="f">NegGain</td><td class="f" data-v="neg">—</td><td>1 для объекта обратного действия</td></tr>
+          <tr><td class="f">DiffToFbk</td><td class="f" data-v="fb">—</td><td>1: D считается только по PV; по умолчанию 0</td></tr>
+        </tbody></table></div>
+      </div>
+      <div class="card">
+        <h4>PCS 7: CTRL_PID</h4>
+        <p class="note">Прежняя PCS 7 Standard Library. Время в секундах.</p>
+        <div class="tw"><table class="par"><thead><tr><th>Параметр</th><th>Значение</th><th>Пояснение</th></tr></thead><tbody>
+          <tr><td class="f">GAIN</td><td class="f" data-v="signed">—</td><td>K<sub>p</sub>; для обратного действия со знаком минус</td></tr>
+          <tr><td class="f">TN</td><td class="f" data-v="ti">—</td><td>T<sub>i</sub>; 0 отключает I</td></tr>
+          <tr><td class="f">TV</td><td class="f" data-v="td">—</td><td>T<sub>d</sub>; 0 отключает D</td></tr>
+          <tr><td class="f">TM_LAG</td><td class="f" data-v="lag">—</td><td>фильтр D, равен T<sub>d</sub>/N, не меньше SAMPLE_T/2</td></tr>
+          <tr><td class="f">DFDB_SEL</td><td class="f" data-v="fb">—</td><td>1: D считается только по PV; по умолчанию 0</td></tr>
+        </tbody></table></div>
+      </div>
+      <div class="card">
+        <h4>Масштаб K<sub>p</sub>: здесь ошибаются чаще всего</h4>
+        <p>Блоки понимают K<sub>p</sub> по-разному. Если PV в «Настройке» введена не в тех единицах, контур будет во много раз резче или вялее расчёта.</p>
+        <div class="tw"><table class="par">
+          <thead><tr><th>Блок</th><th>K<sub>p</sub> в блоке</th><th>Как вводить PV в «Настройку»</th></tr></thead>
+          <tbody>
+            <tr><td>PID_Compact, PID_3Step</td><td>% выхода на единицу PV</td><td>в тех же единицах, что ScaledInput</td></tr>
+            <tr><td>CONT_C</td><td>% выхода на единицу PV</td><td>в тех же единицах, что PV_IN; через PV_PER это % шкалы</td></tr>
+            <tr><td>PIDConL: NormPV и NormMV 0…100, как по умолчанию</td><td>% выхода на единицу PV</td><td>в тех же единицах, что PV блока</td></tr>
+            <tr><td>PIDConL: в NormPV и NormMV настоящие диапазоны</td><td>% на %</td><td>в % шкалы</td></tr>
+            <tr><td>CTRL_PID</td><td>% на %, шкала NM_PVLR…NM_PVHR</td><td>в % шкалы</td></tr>
+          </tbody>
+        </table></div>
+        <div class="block-formula">K<sub>p</sub>[%/%] = K<sub>p</sub>[%/ед.] · (верх шкалы − низ шкалы) / 100</div>
+        <p class="note">Пример: K<sub>p</sub> = 1,5 % на °C, шкала 0…200 °C. Для CTRL_PID нужно ввести 1,5 · 200 / 100 = 3.</p>
+      </div>
+      <div class="card">
+        <div class="code-head">
+          <h4>То же в SCL</h4>
+          <button class="btn" id="siCopy" type="button">Скопировать код</button>
+        </div>
+        <pre class="code" id="siCode"></pre>
+      </div>
+      <p class="note">Сверено с руководствами Siemens: PID control для S7-1200 и S7-1500 (09/2016 и онлайн-справка TIA Portal V21), PCS 7 Advanced Process Library V9.1 (01/2021), PCS 7 Standard Library V7.1 (03/2009).</p>
     </div></details>
     <details class="acc"><summary><span>Запас устойчивости: M<sub>s</sub>, PM, GM<small>Как понять, насколько контур надёжен</small></span></summary><div class="acc-body">
       <p>M<sub>s</sub> показывает, во сколько раз контур может усилить возмущения в худшем случае. Чем ближе к 1, тем спокойнее и надёжнее контур, тем легче он переносит изменение свойств объекта. Запасы по фазе (PM) и амплитуде (GM) говорят о том же: насколько можно «ухудшить» объект, прежде чем контур начнёт раскачиваться.</p>
@@ -792,6 +870,9 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
 </script>
 <script>
 /*SEARCH_JS*/
+</script>
+<script>
+/*SIEMENS_JS*/
 </script>
 <script>
 {

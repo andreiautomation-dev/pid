@@ -10,14 +10,60 @@ window.pidFind = (() => {
       /(иями|ями|ами|ого|его|ому|ему|ыми|ими|ией|иях|ах|ях|ов|ев|ей|ой|ый|ий|ая|яя|ое|ее|ые|ие|ую|юю|ом|ем|ам|ям|ия|ии|ию|[аяоеыиуюьй])$/;
   const low = (s) => s.toLowerCase().replaceAll('ё', 'е'),
     esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  /* Different names of one thing, by the beginnings of the words: any of them finds all */
+  const SAME = [
+    'мертв зон, зон нечувств, deadband, dead band, dead zone, deadzone',
+    'мертв врем, запаздыв, dead time',
+    'автонастр, самонастр, автотюн, autotun, auto-tun, pretuning, fine tuning',
+    'автоколеб, колеб, раскачив, раскачк, hunting, oscillat',
+    'перерегулир, заброс, overshoot',
+    'залипа, stiction',
+    'люфт, backlash',
+    'насыщен, windup, anti-windup',
+    'упрежден, feedforward, feed-forward',
+    'каскад, cascade',
+    'безударн, bumpless',
+    'уставк, уставок, setpoint',
+    'статическ ошибк, не доходит, не держ, не достига, offset',
+    'обратн действ, противоположн сторон, инверси, invert, revers',
+    'настройк, настроек, tuning',
+    'задвижк, задвижек, клапан, valve',
+    'уровен, уровн, level',
+    'температур, temperature',
+    'давлен, pressure',
+    'расход, flow',
+    'шум, noise',
+    'фильтр, filter',
+    'такт, период опрос, дискретизац, sampling',
+    'ручн, manual',
+  ].map((s) => s.split(', ').map((x) => x.split(' ')));
+  const SMALL = /^(а|в|во|и|из|как|на|не|о|об|от|по|при|с|со|у|что|the|a|of|to)$/;
   let index = null,
     timer = 0;
 
   /* A word matches from its beginning, in any grammatical form; one or two Latin letters (Ti, PB) only as a whole */
   function matcher(word) {
-    const base = word.length > 4 ? word.replace(END, '') : word,
+    const base = word.length > 3 ? word.replace(END, '') : word,
       whole = /^[a-z]{1,2}$/.test(word);
     return new RegExp('(?<![\\p{L}\\p{N}])' + esc(base.length < 3 ? word : base) + (whole ? '(?![\\p{L}\\p{N}])' : '[\\p{L}]*'), 'gu');
+  }
+  /* The query as patterns: a known name with all its synonyms is one of them */
+  function patterns(q) {
+    const out = [];
+    for (let i = 0; i < q.length;) {
+      let len = 0,
+        group = null;
+      for (const g of SAME)
+        for (const p of g) if (p.length > len && p.every((w, k) => q[i + k]?.startsWith(w))) [len, group] = [p.length, g];
+      if (group) {
+        out.push(
+          new RegExp(`(?<![\\p{L}\\p{N}])(?:${group.map((p) => p.map((w) => esc(w) + '\\p{L}*').join('[\\s-]+')).join('|')})`, 'gu'),
+        );
+        i += len;
+      } else if (SMALL.test(q[i]) && q.length > 1) i++;
+      else out.push(matcher(q[i++]));
+    }
+    return out;
   }
   /* Text of a section by blocks; a table row is one block. parts keep the way back to the text nodes */
   function build() {
@@ -84,7 +130,7 @@ window.pidFind = (() => {
     const q = low(box.value)
         .split(/[\s,;]+/)
         .filter(Boolean),
-      words = q.map(matcher),
+      words = patterns(q),
       marks = [];
     index ??= build();
     let n = 0;

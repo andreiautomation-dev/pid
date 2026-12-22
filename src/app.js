@@ -13,9 +13,11 @@ window.pidApp = (() => {
   const top = (y = 0) => window.scrollTo({ top: y, behavior: 'instant' });
   const scroll = {};
   let view = null,
+    home = 'tune' /* the tab the app has opened with */,
     source = null; /* source = the sandbox state the calculator was opened from */
 
-  function show(v, hash = true) {
+  /* step: a tab the person has moved to is a new step for the Back button, otherwise the address is only corrected */
+  function show(v, step = true) {
     if (!VIEWS.includes(v) || v === view) return;
     const first = !view;
     if (view) scroll[view] = window.scrollY;
@@ -36,11 +38,18 @@ window.pidApp = (() => {
     try {
       localStorage.setItem(KEY, v);
     } catch (e) {}
-    if (hash)
+    if (step)
       try {
-        history.replaceState(null, '', '#' + v);
+        history.pushState(null, '', '#' + v);
       } catch (e) {}
   }
+  /* Each tab keeps its own place; a reload is left to the browser */
+  history.scrollRestoration = 'manual';
+  addEventListener('pagehide', () => (history.scrollRestoration = 'auto'));
+  addEventListener('popstate', () => {
+    const id = location.hash.slice(1);
+    show(VIEWS.includes(id) ? id : document.getElementById(id)?.closest('[data-view]')?.id || home, false);
+  });
   /* Fonts come after the first screen: a canvas does not repaint its text by itself */
   document.fonts?.addEventListener?.('loadingdone', () => {
     if (view === 'tune') window.pidTune?.shown();
@@ -246,7 +255,7 @@ window.pidApp = (() => {
       } else for (const a of ['tabindex', 'role', 'aria-label']) e.removeAttribute(a);
     }),
   );
-  document.querySelectorAll('.tw, #codeBlock').forEach((e) => wide.observe(e));
+  document.querySelectorAll('.tw, pre.code').forEach((e) => wide.observe(e));
 
   function start() {
     if (view) return; /* a link to a section has already chosen the tab */
@@ -255,7 +264,8 @@ window.pidApp = (() => {
       try {
         v = localStorage.getItem(KEY);
       } catch (e) {}
-    show(VIEWS.includes(v) ? v : 'tune', false);
+    home = VIEWS.includes(v) ? v : 'tune';
+    show(home, false);
   }
   return { show, start, canTry, tryOut, calculate };
 })();

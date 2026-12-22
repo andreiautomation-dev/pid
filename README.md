@@ -26,7 +26,8 @@
 | `src/model.js` | единственная модель контура: `Sim`, процессы `PROC`, сценарии `SCN` |
 | `src/sandbox.{html,css,js}` | песочница, живёт в Shadow DOM элемента `#box`: её стили и id не пересекаются со страницей |
 | `src/app.js` | вкладки и переходы между расчётом и песочницей |
-| `src/search.js` | поиск по справочнику |
+| `src/search.js` | поиск по справочнику, список синонимов `SAME` |
+| `src/siemens.js` | раздел «Куда вводить в Siemens»: последний расчёт в параметрах блоков |
 | `src/menu.html`, `src/menu.js` | меню: тема, экран, обновление, сброс |
 | `src/reference_v1.html` | прежний справочник, образец для сравнения в тестах |
 | `pwa/` | service worker, манифест, шрифты, значки |
@@ -56,7 +57,7 @@ node test/regress.js index.html test/model_v1.js                    # модел
 node test/dump.js index.html dump.json && python3 test/check_model.py dump.json   # независимый расчёт, допуск 0,5 %
 ```
 
-Части `app.js` задаёт четвёртый аргумент: `tabs,same,carry,phone,photo,level,search,lazy,input`.
+Части `app.js` задаёт четвёртый аргумент: `tabs,same,carry,phone,photo,level,search,lazy,input,back,siemens`.
 
 Форматирование: Prettier, настройки в `.prettierrc`. Значки PNG рисует `pwa/icons.js` из `pwa/icon.svg`.
 
