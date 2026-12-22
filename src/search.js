@@ -7,26 +7,26 @@ window.pidFind = (() => {
     list = document.querySelector('#ref .acc-list');
   const BLOCK = 'p,li,td,th,h4,h5,figcaption,.block-formula,pre,summary,div',
     END =
-      /(иями|ями|ами|ого|его|ому|ему|ыми|ими|ией|иях|ах|ях|ов|ев|ей|ой|ый|ий|ая|яя|ое|ее|ые|ие|ую|юю|ом|ем|ам|ям|ия|ии|ию|[аяоеыиуюьй])$/;
+      /(иями|ями|ами|ого|его|ому|ему|ыми|ими|ией|иях|ах|ях|ов|ев|ей|ой|ый|ий|ая|яя|ое|ее|ые|ие|ую|юю|ом|ем|ам|ям|ия|ии|ию|[аяоеыиуюьй]|(?<=[a-z]{3})s)$/;
   const low = (s) => s.toLowerCase().replaceAll('ё', 'е'),
     esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  /* Different names of one thing, by the beginnings of the words: any of them finds all */
+  /* Different names of one thing in both languages, by the beginnings of the words: any of them finds all */
   const SAME = [
     'мертв зон, зон нечувств, deadband, dead band, dead zone, deadzone',
-    'мертв врем, запаздыв, dead time',
+    'мертв врем, запаздыв, dead time, deadtime, delay',
     'автонастр, самонастр, автотюн, autotun, auto-tun, pretuning, fine tuning',
-    'автоколеб, колеб, раскачив, раскачк, hunting, oscillat',
+    'автоколеб, колеб, раскачив, раскачк, hunting, oscillat, cycling, limit cycle',
     'перерегулир, заброс, overshoot',
-    'залипа, stiction',
+    'залипа, stiction, stick',
     'люфт, backlash',
-    'насыщен, windup, anti-windup',
+    'насыщен, windup, anti-windup, saturat',
     'упрежден, feedforward, feed-forward',
     'каскад, cascade',
     'безударн, bumpless',
-    'уставк, уставок, setpoint',
-    'статическ ошибк, не доходит, не держ, не достига, offset',
-    'обратн действ, противоположн сторон, инверси, invert, revers',
-    'настройк, настроек, tuning',
+    'уставк, уставок, setpoint, set point',
+    'статическ ошибк, не доходит, не держ, не достига, offset, steady-state error, constant error',
+    'обратн действ, противоположн сторон, инверси, invert, inversion, revers, opposite direction',
+    'настройк, настроек, tuning, tune',
     'задвижк, задвижек, клапан, valve',
     'уровен, уровн, level',
     'температур, temperature',
@@ -34,10 +34,10 @@ window.pidFind = (() => {
     'расход, flow',
     'шум, noise',
     'фильтр, filter',
-    'такт, период опрос, дискретизац, sampling',
+    'такт, период опрос, дискретизац, sampling, sample time, call interval',
     'ручн, manual',
   ].map((s) => s.split(', ').map((x) => x.split(' ')));
-  const SMALL = /^(а|в|во|и|из|как|на|не|о|об|от|по|при|с|со|у|что|the|a|of|to)$/;
+  const SMALL = /^(а|в|во|и|из|как|на|не|о|об|от|по|при|с|со|у|что|the|a|an|of|to|in|on|for|is|and|or|at|with|by|it|how|what)$/;
   let index = null,
     timer = 0;
 
@@ -163,7 +163,7 @@ window.pidFind = (() => {
       } else if (head && !e.hidden) head.hidden = false;
     }
     if (window.Highlight && CSS.highlights) CSS.highlights.set('found', new Highlight(...marks));
-    const form = n % 10 === 1 && n % 100 !== 11 ? 'разделе' : 'разделах';
+    const form = new Intl.PluralRules(document.documentElement.lang).select(n) === 'one' ? 'разделе' : 'разделах';
     info.textContent = !words.length
       ? ''
       : n

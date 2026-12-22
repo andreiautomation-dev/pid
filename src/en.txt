@@ -1,0 +1,3446 @@
+ПИД-справочник
+PID handbook
+
+Разделы
+Sections
+
+<a href="#tune" data-tab="tune">Настройка</a>
+<a href="#tune" data-tab="tune">Tuning</a>
+
+<a href="#box" data-tab="box">Песочница</a>
+<a href="#box" data-tab="box">Sandbox</a>
+
+<a href="#ref" data-tab="ref">Справочник</a>
+<a href="#ref" data-tab="ref">Handbook</a>
+
+Меню
+Menu
+
+ПИД-справочник: настройка, песочница и методы
+PID handbook: tuning, sandbox and methods
+
+<b>Расчёт и графики не работают: программа, в которой открыт файл, не выполняет скрипты страницы.</b>
+<b>The calculation and the charts do not work: the program that shows this file does not run page scripts.</b>
+
+Откройте файл в Chrome: в приложении «Файлы» нажмите на файл и держите → «Открыть с помощью» → Chrome. Или в Chrome: меню ⋮ → «Скачанные файлы» → этот файл.
+Open the file in Chrome: in the Files app press and hold the file → “Open with” → Chrome. Or in Chrome: menu ⋮ → “Downloads” → this file.
+
+<b>В скрипте страницы произошла ошибка, часть функций может не работать.</b>
+<b>The page script has failed, some functions may not work.</b>
+
+Пришлите, пожалуйста, скриншот этого сообщения: <code id="jsErrText"></code>
+Please send a screenshot of this message: <code id="jsErrText"></code>
+
+неизвестная ошибка
+unknown error
+
+(строка
+(line
+
+Настройка за три шага
+Tuning in three steps
+
+Сначала здесь пример. Замените его своими данными, страница их запомнит.
+This is an example. Replace it with your own data, the page will remember it.
+
+Что вы знаете об объекте?
+What do you know about the process?
+
+Исходные данные
+Input data
+
+<b>Кривая разгона</b>
+<b>Step response</b>
+
+сделал шаговый тест в ручном режиме
+I made a step test in manual mode
+
+<b>Модель K, T, L</b>
+<b>Model K, T, L</b>
+
+параметры объекта уже известны
+the process parameters are known
+
+<b>Уровень</b>
+<b>Level</b>
+
+знаю, как быстро он растёт или падает
+I know how fast it rises or falls
+
+<b>Колебания</b>
+<b>Oscillations</b>
+
+знаю K<sub>u</sub> и P<sub>u</sub> или делал релейный тест
+I know K<sub>u</sub> and P<sub>u</sub> or made a relay test
+
+<b>Ничего</b>
+<b>Nothing</b>
+
+нужны стартовые значения по типу контура
+I need starting values by loop type
+
+Как это выглядит на тренде
+How it looks on a trend
+
+Распознать по фото
+Read from a photo
+
+Сфотографируйте тренд шагового теста: Claude найдёт значения и заполнит поля ниже.
+Take a photo of the step test trend: Claude will find the values and fill in the fields below.
+
+Фото графика
+Photo of the trend
+
+Остановить
+Stop
+
+Фото отправляется Claude от вашей учётной записи. Лучше всего распознаётся снимок, где видны обе кривые (выход и PV) и подписи осей.
+The photo is sent to Claude from your account. A picture that shows both curves (output and PV) and the axis labels works best.
+
+В ручном режиме измените выход ступенькой на 5–10 % и дождитесь, пока PV установится. Удобнее вводить значения в % шкалы.
+In manual mode change the output in one step by 5–10 % and wait until PV settles. It is easier to enter the values in % of the scale.
+
+Выход
+Output
+
+было
+before
+
+стало
+after
+
+Найдите на тренде, через сколько
+Read from the trend how many
+
+Единицы времени
+Time units
+
+секунд
+seconds
+
+минут
+minutes
+
+часов
+hours
+
+после ступеньки PV достигла этих значений:
+after the step PV reached these values:
+
+PV на 28 % пути
+PV at 28 % of the way
+
+через
+after
+
+PV на 63 % пути
+PV at 63 % of the way
+
+K — во сколько раз изменение PV больше изменения выхода (со знаком); T — постоянная времени; L — запаздывание, время до начала реакции. Время T и L — в
+K is how many times the change of PV is larger than the change of the output (with its sign); T is the time constant; L is the dead time, before the response starts. T and L are in
+
+секундах
+seconds
+
+минутах
+minutes
+
+часах
+hours
+
+<b>K</b>усиление
+<b>K</b>gain
+
+<b>T</b>инерция
+<b>T</b>time constant
+
+<b>L</b>задержка
+<b>L</b>dead time
+
+Уровень сам не останавливается. В ручном режиме дождитесь, пока он стоит, сместите выход на 5–10 % и засеките, как меняется уровень. Время в
+The level does not stop by itself. In manual mode wait until it stands still, move the output by 5–10 % and time how the level changes. Time is in
+
+Выход, %
+Output, %
+
+Уровень, %
+Level, %
+
+Время
+Time
+
+изменения
+of the change
+
+задержка L
+dead time L
+
+Какой скачок притока или расхода бак должен выдержать и на сколько уровень при этом может уйти:
+What step of the inflow or outflow the tank must withstand, and how far the level may move:
+
+Запас
+Margin
+
+скачок, % выхода
+step, % of output
+
+уровень, ±%
+level, ±%
+
+K<sub>u</sub> — коэффициент P-регулятора, при котором контур колеблется с постоянной амплитудой; P<sub>u</sub> — период этих колебаний, в
+K<sub>u</sub> is the gain of a P controller at which the loop oscillates with a constant amplitude; P<sub>u</sub> is the period of these oscillations, in
+
+<b>K<sub>u</sub></b>предельный K<sub>p</sub>
+<b>K<sub>u</sub></b>ultimate gain
+
+<b>P<sub>u</sub></b>период
+<b>P<sub>u</sub></b>period
+
+Посчитать K<sub>u</sub> по релейному тесту
+Find K<sub>u</sub> from a relay test
+
+Реле переключает выход на ±d вокруг рабочей точки; PV колеблется с амплитудой a. K<sub>u</sub> = 4·d / (π·a), P<sub>u</sub> — период колебаний.
+The relay switches the output by ±d around the operating point; PV oscillates with the amplitude a. K<sub>u</sub> = 4·d / (π·a), P<sub>u</sub> is the period of the oscillations.
+
+<b>d</b>амплитуда реле
+<b>d</b>relay amplitude
+
+<b>a</b>амплитуда PV
+<b>a</b>PV amplitude
+
+Подставить K<sub>u</sub>
+Use this K<sub>u</sub>
+
+<b>Тип контура</b>
+<b>Loop type</b>
+
+Расход жидкости
+Liquid flow
+
+Давление жидкости
+Liquid pressure
+
+Давление газа
+Gas pressure
+
+Уровень, усредняющий (сгладить расход)
+Level, averaging (smooths the flow)
+
+Уровень, точный
+Level, tight
+
+Температура
+Temperature
+
+Скорость двигателя
+Motor speed
+
+Время показывать в
+Show time in
+
+. Это типовые значения из практики, а не расчёт. Начните с них, а когда будет возможность, сделайте шаговый тест.
+. These are typical values from practice, not a calculation. Start with them and make a step test when you can.
+
+Что важнее?
+What matters more?
+
+Цель настройки
+Tuning goal
+
+<b>Плавно</b>
+<b>Smooth</b>
+
+без перерегулирования, с большим запасом
+no overshoot, a large margin
+
+Сбалансированно
+Balanced
+
+Баланс
+Balance
+
+рекомендуется в большинстве случаев
+recommended in most cases
+
+<b>Быстро</b>
+<b>Fast</b>
+
+максимум скорости, меньше запас
+the highest speed, a smaller margin
+
+Тип регулятора
+Controller type
+
+Авто выбор
+Auto
+
+Дополнительные параметры
+More parameters
+
+<b>N</b>фильтр производной
+<b>N</b>derivative filter
+
+<b>|u| max</b>предел выхода
+<b>|u| max</b>output limit
+
+нет
+none
+
+Результат
+Result
+
+Введите в регулятор
+Enter in the controller
+
+Скопировать
+Copy
+
+Как задаются коэффициенты в вашем контроллере?
+How does your controller take the parameters?
+
+Форма записи
+Notation
+
+PB %, T в минутах
+PB %, T in minutes
+
+Проверить в песочнице
+Try in the sandbox
+
+<a href="#siemens">Куда вводить в Siemens</a>
+<a href="#siemens">Where to enter in Siemens</a>
+
+Как поведёт себя контур
+How the loop will behave
+
+График переходного процесса для трёх вариантов настройки
+Closed-loop response for the three tuning goals
+
+После включения
+After switching on
+
+Переключитесь в автомат и измените уставку на небольшую величину. Посмотрите на ответ.
+Switch to automatic and change the setpoint by a small amount. Watch the response.
+
+Раскачивается быстро — уменьшите K<sub>p</sub> на 30 %. Медленно «плавает» — увеличьте T<sub>i</sub> в 1,5 раза.
+Fast oscillations: reduce K<sub>p</sub> by 30 %. Slow cycling: increase T<sub>i</sub> 1.5 times.
+
+Слишком вяло — выберите цель «Быстро» или увеличьте K<sub>p</sub> на 20 %.
+Too sluggish: choose the goal “Fast” or increase K<sub>p</sub> by 20 %.
+
+Другие проблемы ищите в таблице <a href="#symptoms">«Если что-то не так»</a> в справочнике.
+For other problems see the table <a href="#symptoms">“If something is wrong”</a> in the handbook.
+
+Сравнить со всеми методами
+Compare all methods
+
+Коэффициенты по 15 классическим методам для того же объекта и типа регулятора, с оценкой каждого
+Parameters by 15 classic methods for the same process and controller type, each with a rating
+
+M<sub>s</sub> — запас устойчивости: чем меньше, тем надёжнее. До 1,45 — с запасом, 1,45–2 — нормально, больше 2 — контур на грани.
+M<sub>s</sub> is the stability margin: the lower, the safer. Up to 1.45 is a large margin, 1.45–2 is normal, above 2 the loop is on the edge.
+
+Метод
+Method
+
+Перерег.
+Overshoot
+
+t<sub>уст</sub>
+t<sub>s</sub>
+
+Справочник
+Handbook
+
+22 раздела в четырёх группах, с графиками: от терминов и формул до клапанов, пусконаладки и типичных ошибок. Откройте нужный раздел.
+22 sections in four groups, with charts: from terms and formulas to valves, commissioning and common mistakes. Open the section you need.
+
+Поиск по справочнику
+Search the handbook
+
+Поиск
+Search
+
+Основы
+Basics
+
+Что делают P, I и D
+What P, I and D do
+
+Каждая составляющая регулятора простыми словами
+Each part of the controller in plain words
+
+Реагирует на текущую ошибку. Больше K<sub>p</sub> — быстрее реакция, но сильнее раскачка. Сама по себе P-часть оставляет небольшую постоянную ошибку.
+Responds to the present error. A larger K<sub>p</sub> gives a faster response but more oscillation. On its own the P part leaves a small constant error.
+
+Накапливает ошибку и убирает её до нуля. Меньше T<sub>i</sub> — сильнее интеграл: ошибка уходит быстрее, но появляются медленные колебания.
+Accumulates the error and removes it completely. A smaller T<sub>i</sub> makes the integral stronger: the error goes away faster, but slow oscillations appear.
+
+Смотрит на скорость изменения и «притормаживает» перед целью. Больше T<sub>d</sub> — меньше перерегулирование, но сильнее шум на выходе. Нужна только объектам с заметным запаздыванием.
+Looks at the rate of change and brakes before the target. A larger T<sub>d</sub> gives less overshoot but more noise on the output. Only processes with a noticeable dead time need it.
+
+Глоссарий
+Glossary
+
+Термины на русском и английском, как они встречаются в ПЛК и документации
+Terms and symbols as they appear in PLCs and documentation
+
+Термин
+Term
+
+Обозначения
+Symbols
+
+Что означает
+Meaning
+
+Регулируемая величина
+Process variable
+
+Измеренное значение: температура, давление, уровень
+The measured value: temperature, pressure, level
+
+Уставка
+Setpoint
+
+Значение, которое регулятор должен поддерживать
+The value that the controller must hold
+
+Выход регулятора
+Controller output
+
+Сигнал на исполнительный механизм, обычно 0–100 %
+The signal to the actuator, usually 0–100 %
+
+Рассогласование
+Error
+
+Разница между уставкой и PV
+The difference between the setpoint and PV
+
+Коэффициент усиления
+Proportional gain
+
+Сила пропорциональной части
+The strength of the proportional part
+
+Зона пропорциональности
+Proportional band
+
+PB = 100 / K<sub>p</sub>, %: на сколько процентов шкалы должна измениться PV, чтобы выход прошёл весь диапазон
+PB = 100 / K<sub>p</sub>, %: how many percent of the scale PV must change for the output to go through its whole range
+
+Время интегрирования
+Integral time
+
+Чем меньше, тем сильнее интеграл. T<sub>n</sub> — обозначение в немецкой литературе и у Siemens
+The smaller it is, the stronger the integral. T<sub>n</sub> is the symbol in German literature and at Siemens
+
+Интегральный коэффициент
+Integral gain
+
+K<sub>i</sub> = K<sub>p</sub>/T<sub>i</sub>; «повторы в минуту» = 1/T<sub>i</sub>[мин]
+K<sub>i</sub> = K<sub>p</sub>/T<sub>i</sub>; “repeats per minute” = 1/T<sub>i</sub>[min]
+
+Время дифференцирования
+Derivative time
+
+Сила производной части; T<sub>v</sub> — немецкое обозначение
+The strength of the derivative part; T<sub>v</sub> is the German symbol
+
+Запаздывание
+Dead time
+
+Время от изменения выхода до начала реакции PV
+The time from a change of the output to the start of the PV response
+
+Постоянная времени
+Time constant
+
+Время от начала реакции до 63 % нового значения
+The time from the start of the response to 63 % of the new value
+
+Модель FOPDT
+FOPDT model
+
+Апериодическое звено с запаздыванием: основа большинства методов настройки
+First order plus dead time: the basis of most tuning methods
+
+Режимы
+Modes
+
+Ручной, автоматический, каскадный (уставка приходит от другого регулятора)
+Manual, automatic, cascade (the setpoint comes from another controller)
+
+Интегральное насыщение
+Integral windup
+
+Накопление интеграла, когда выход упёрся в предел, и защита от него
+The integral keeps growing while the output is at its limit; anti-windup prevents it
+
+Безударное переключение
+Bumpless transfer
+
+Переход MAN↔AUTO без скачка выхода
+The change MAN↔AUTO without a jump of the output
+
+Зона нечувствительности, мёртвая зона
+Deadband
+
+Диапазон ошибки, внутри которого регулятор не реагирует
+The range of the error in which the controller does not act
+
+Залипание, люфт
+Stiction, backlash
+
+Дефекты клапана: шток трогается рывком или с отставанием
+Valve faults: the stem moves in jerks or lags behind
+
+Автонастройка, самонастройка
+Autotuning, self-tuning
+
+Блок сам проверяет объект ступенькой или колебаниями и подбирает коэффициенты
+The block tests the process with a step or oscillations and finds the parameters
+
+Чувствительность, запасы
+Sensitivity, margins
+
+Показатели робастности контура
+Measures of the robustness of the loop
+
+Формы регулятора и единицы в ПЛК
+Controller forms and units in the PLC
+
+ISA, параллельная, последовательная; PB, повторы в минуту
+ISA, parallel, series; PB, repeats per minute
+
+Идеальная / ISA / стандартная
+Ideal / ISA / standard
+
+В этой форме даны все формулы справочника. Используется в Siemens PID_Compact, ABB, Rockwell PIDE (Dependent).
+All formulas of this handbook use this form. It is used in Siemens PID_Compact, ABB, Rockwell PIDE (Dependent).
+
+Параллельная / независимая
+Parallel / independent
+
+K<sub>i</sub> = K<sub>p</sub>/T<sub>i</sub>, K<sub>d</sub> = K<sub>p</sub>·T<sub>d</sub>. Встречается в MATLAB, Arduino PID, многих микроконтроллерных библиотеках, Rockwell (Independent).
+K<sub>i</sub> = K<sub>p</sub>/T<sub>i</sub>, K<sub>d</sub> = K<sub>p</sub>·T<sub>d</sub>. Found in MATLAB, Arduino PID, many microcontroller libraries, Rockwell (Independent).
+
+Последовательная / взаимозависимая
+Series / interacting
+
+Аналоговые и старые цифровые регуляторы (Foxboro, Honeywell). K<sub>p</sub> = K′(1+T′<sub>d</sub>/T′<sub>i</sub>), T<sub>i</sub> = T′<sub>i</sub>+T′<sub>d</sub>, T<sub>d</sub> = T′<sub>i</sub>T′<sub>d</sub>/(T′<sub>i</sub>+T′<sub>d</sub>).
+Analog and older digital controllers (Foxboro, Honeywell). K<sub>p</sub> = K′(1+T′<sub>d</sub>/T′<sub>i</sub>), T<sub>i</sub> = T′<sub>i</sub>+T′<sub>d</sub>, T<sub>d</sub> = T′<sub>i</sub>T′<sub>d</sub>/(T′<sub>i</sub>+T′<sub>d</sub>).
+
+Параметр в ПЛК
+PLC parameter
+
+Как перевести
+How to convert
+
+Пример
+Example
+
+Зона пропорциональности PB, %
+Proportional band PB, %
+
+T<sub>i</sub> в минутах
+T<sub>i</sub> in minutes
+
+T<sub>i</sub>[мин] = T<sub>i</sub>[с] / 60
+T<sub>i</sub>[min] = T<sub>i</sub>[s] / 60
+
+90 с → 1,5 мин
+90 s → 1.5 min
+
+Интеграл «повторов в минуту» (repeats/min)
+Integral in repeats per minute (repeats/min)
+
+R = 1 / T<sub>i</sub>[мин]
+R = 1 / T<sub>i</sub>[min]
+
+T<sub>i</sub> = 2 мин → 0,5 повт./мин
+T<sub>i</sub> = 2 min → 0.5 repeats/min
+
+K<sub>i</sub> в 1/с при дискретной реализации
+K<sub>i</sub> in 1/s in a discrete implementation
+
+K<sub>i</sub>·T<sub>s</sub> — приращение за такт
+K<sub>i</sub>·T<sub>s</sub> is the increment per cycle
+
+Проверьте, умножает ли библиотека на T<sub>s</sub> сама
+Check whether the library multiplies by T<sub>s</sub> itself
+
+K<sub>p</sub> в инженерных единицах
+K<sub>p</sub> in engineering units
+
+K<sub>p</sub>[%/%] = K<sub>p</sub>[ед.u/ед.y] · диап.y / диап.u
+K<sub>p</sub>[%/%] = K<sub>p</sub>[unit u/unit y] · range y / range u
+
+Пересчитайте, если формулы считали в физических единицах
+Convert if the formulas were used with physical units
+
+Куда вводить в Siemens
+Where to enter in Siemens
+
+PID_Compact, PID_3Step, CONT_C и PCS 7: имена параметров, единицы, ваши числа
+PID_Compact, PID_3Step, CONT_C and PCS 7: parameter names, units, your numbers
+
+PID_Compact и PID_3Step
+PID_Compact and PID_3Step
+
+S7-1200 и S7-1500, версия блока 2 и новее. Время в секундах.
+S7-1200 and S7-1500, block version 2 and later. Time in seconds.
+
+Параметр
+Parameter
+
+Значение
+Value
+
+Пояснение
+Comment
+
+K<sub>p</sub>, только положительный
+K<sub>p</sub>, only positive
+
+T<sub>i</sub>; 0.0 отключает I
+T<sub>i</sub>; 0.0 switches I off
+
+T<sub>d</sub>; 0.0 отключает D
+T<sub>d</sub>; 0.0 switches D off
+
+фильтр D, равен 1/N; по умолчанию 0.2
+D filter, equals 1/N; default 0.2
+
+0.0: D считается только по PV, как на графиках приложения; по умолчанию 1.0
+0.0: D acts only on PV, as in the charts of this app; default 1.0
+
+TRUE для объекта обратного действия
+TRUE for a reverse-acting process
+
+Где в TIA Portal: Technology objects → Configuration → Advanced settings → PID Parameters, галочка «Enable manual entry». После ручного ввода блок загружают в контроллер полностью. Из программы эти параметры меняют только в режиме Inactive (State = 0). Для PID_3Step задайте ещё время хода привода Retain.TransitTime.
+Where in TIA Portal: Technology objects → Configuration → Advanced settings → PID Parameters, the check box “Enable manual entry”. After manual entry the block is downloaded to the controller completely. The program may change these parameters only in the Inactive mode (State = 0). For PID_3Step also set the actuator travel time Retain.TransitTime.
+
+S7-1500, а на S7-300/400 это FB 41 и SFB 41. Время в формате TIME.
+S7-1500; on S7-300/400 it is FB 41 and SFB 41. Time in the TIME format.
+
+K<sub>p</sub>; для обратного действия со знаком минус
+K<sub>p</sub>; with a minus sign for reverse action
+
+T<sub>i</sub>, не меньше CYCLE
+T<sub>i</sub>, not less than CYCLE
+
+T<sub>d</sub>, не меньше CYCLE
+T<sub>d</sub>, not less than CYCLE
+
+фильтр D, равен T<sub>d</sub>/N, не меньше CYCLE/2
+D filter, equals T<sub>d</sub>/N, not less than CYCLE/2
+
+включает D; по умолчанию FALSE
+switches D on; default FALSE
+
+автомат; по умолчанию TRUE, блок стартует в ручном режиме
+automatic; default TRUE, the block starts in manual mode
+
+период OB
+OB period
+
+такт вызова блока, например T#100ms
+call interval of the block, for example T#100ms
+
+D здесь всегда считается по рассогласованию, поэтому скачок уставки даёт бросок выхода. Меняйте уставку плавно.
+D always acts on the error here, so a setpoint step kicks the output. Change the setpoint smoothly.
+
+Advanced Process Library. Время в секундах.
+Advanced Process Library. Time in seconds.
+
+T<sub>i</sub>; 0 отключает I
+T<sub>i</sub>; 0 switches I off
+
+T<sub>d</sub>; 0 отключает D
+T<sub>d</sub>; 0 switches D off
+
+фильтр D, равен N, от 1 до 10; по умолчанию 5
+D filter, equals N, from 1 to 10; default 5
+
+1 для объекта обратного действия
+1 for a reverse-acting process
+
+1: D считается только по PV; по умолчанию 0
+1: D acts only on PV; default 0
+
+Прежняя PCS 7 Standard Library. Время в секундах.
+The former PCS 7 Standard Library. Time in seconds.
+
+фильтр D, равен T<sub>d</sub>/N, не меньше SAMPLE_T/2
+D filter, equals T<sub>d</sub>/N, not less than SAMPLE_T/2
+
+Масштаб K<sub>p</sub>: здесь ошибаются чаще всего
+The scale of K<sub>p</sub>: the most common mistake
+
+Блоки понимают K<sub>p</sub> по-разному. Если PV в «Настройке» введена не в тех единицах, контур будет во много раз резче или вялее расчёта.
+The blocks understand K<sub>p</sub> differently. If PV on the “Tuning” tab was entered in other units, the loop will be many times more aggressive or more sluggish than calculated.
+
+Блок
+Block
+
+K<sub>p</sub> в блоке
+K<sub>p</sub> in the block
+
+Как вводить PV в «Настройку»
+How to enter PV on the “Tuning” tab
+
+% выхода на единицу PV
+% of output per PV unit
+
+в тех же единицах, что ScaledInput
+in the same units as ScaledInput
+
+в тех же единицах, что PV_IN; через PV_PER это % шкалы
+in the same units as PV_IN; through PV_PER it is % of the scale
+
+PIDConL: NormPV и NormMV 0…100, как по умолчанию
+PIDConL: NormPV and NormMV 0…100, the default
+
+в тех же единицах, что PV блока
+in the same units as PV of the block
+
+PIDConL: в NormPV и NormMV настоящие диапазоны
+PIDConL: the real ranges in NormPV and NormMV
+
+% на %
+% per %
+
+в % шкалы
+in % of the scale
+
+% на %, шкала NM_PVLR…NM_PVHR
+% per %, scale NM_PVLR…NM_PVHR
+
+K<sub>p</sub>[%/%] = K<sub>p</sub>[%/ед.] · (верх шкалы − низ шкалы) / 100
+K<sub>p</sub>[%/%] = K<sub>p</sub>[%/unit] · (top of scale − bottom of scale) / 100
+
+Пример: K<sub>p</sub> = 1,5 % на °C, шкала 0…200 °C. Для CTRL_PID нужно ввести 1,5 · 200 / 100 = 3.
+Example: K<sub>p</sub> = 1.5 % per °C, scale 0…200 °C. For CTRL_PID enter 1.5 · 200 / 100 = 3.
+
+То же в SCL
+The same in SCL
+
+Скопировать код
+Copy the code
+
+Сверено с руководствами Siemens: PID control для S7-1200 и S7-1500 (09/2016 и онлайн-справка TIA Portal V21), PCS 7 Advanced Process Library V9.1 (01/2021), PCS 7 Standard Library V7.1 (03/2009).
+Checked against Siemens manuals: PID control for S7-1200 and S7-1500 (09/2016 and the online help of TIA Portal V21), PCS 7 Advanced Process Library V9.1 (01/2021), PCS 7 Standard Library V7.1 (03/2009).
+
+Запас устойчивости: M<sub>s</sub>, PM, GM
+Stability margin: M<sub>s</sub>, PM, GM
+
+Как понять, насколько контур надёжен
+How to tell how robust the loop is
+
+M<sub>s</sub> показывает, во сколько раз контур может усилить возмущения в худшем случае. Чем ближе к 1, тем спокойнее и надёжнее контур, тем легче он переносит изменение свойств объекта. Запасы по фазе (PM) и амплитуде (GM) говорят о том же: насколько можно «ухудшить» объект, прежде чем контур начнёт раскачиваться.
+M<sub>s</sub> shows how many times the loop can amplify disturbances in the worst case. The closer to 1, the calmer and safer the loop and the better it takes changes of the process. The phase margin (PM) and the gain margin (GM) say the same: how much worse the process may become before the loop starts to oscillate.
+
+Показатель
+Measure
+
+Робастно
+Robust
+
+Обычно
+Normal
+
+Агрессивно
+Aggressive
+
+M<sub>s</sub> (макс. чувствительность)
+M<sub>s</sub> (max. sensitivity)
+
+Запас по фазе PM
+Phase margin PM
+
+Запас по амплитуде GM
+Gain margin GM
+
+&gt; 3 (10 дБ)
+&gt; 3 (10 dB)
+
+Как влияют K<sub>p</sub>, T<sub>i</sub> и T<sub>d</sub>: графики
+The effect of K<sub>p</sub>, T<sub>i</sub> and T<sub>d</sub>: charts
+
+Отклик на ступеньку уставки при изменении одного коэффициента
+The response to a setpoint step when one parameter changes
+
+Объект K = 1, T = 10, L = 2; базовая настройка — SIMC PID. На каждом графике меняется только один коэффициент.
+Process K = 1, T = 10, L = 2; the base tuning is SIMC PID. Only one parameter changes in each chart.
+
+Коэффициент K<sub>p</sub>
+Gain K<sub>p</sub>
+
+<i class="sw sw-pv"></i>базовый
+<i class="sw sw-pv"></i>base
+
+<i class="sw sw-sp"></i>уставка
+<i class="sw sw-sp"></i>setpoint
+
+Больше K<sub>p</sub> — быстрее подъём, но сильнее перерегулирование и колебания. Меньше — медленно, зато спокойно.
+A larger K<sub>p</sub> rises faster but overshoots and oscillates more. A smaller one is slow but calm.
+
+Время интегрирования T<sub>i</sub>
+Integral time T<sub>i</sub>
+
+Меньше T<sub>i</sub> — интеграл сильнее: ошибка уходит быстрее, но растут перерегулирование и колебания. Слишком большой T<sub>i</sub> оставляет долгий «хвост».
+A smaller T<sub>i</sub> makes the integral stronger: the error goes away faster, but overshoot and oscillation grow. A T<sub>i</sub> that is too large leaves a long tail.
+
+Время дифференцирования T<sub>d</sub>
+Derivative time T<sub>d</sub>
+
+<i class="sw sw-c3"></i>без D
+<i class="sw sw-c3"></i>no D
+
+Умеренная производная гасит перерегулирование. Слишком большая делает ответ «ступенчатым» и чувствительным к шуму.
+A moderate derivative damps the overshoot. Too much of it makes the response jerky and sensitive to noise.
+
+Модель и настройка
+Model and tuning
+
+Как получить модель объекта
+How to get the process model
+
+Метод двух точек, касательная, интегрирующие объекты, упрощение сложных объектов
+The two-point method, the tangent, integrating processes, simplifying complex processes
+
+Как реагируют разные объекты на ступеньку выхода
+How different processes respond to an output step
+
+Самовыравнивающийся
+Self-regulating
+
+<i class="sw sw-u"></i>выход
+<i class="sw sw-u"></i>output
+
+PV выходит на новое значение. Самый частый случай: температура, расход, давление жидкости. Модель K, T, L.
+PV reaches a new value. The most common case: temperature, flow, liquid pressure. Model K, T, L.
+
+Высокого порядка
+High order
+
+S-образная кривая: реакция начинается плавно. Модель FOPDT подходит, если считать начальный пологий участок частью запаздывания.
+An S-shaped curve: the response starts smoothly. The FOPDT model fits if the flat start is counted as part of the dead time.
+
+Интегрирующий
+Integrating
+
+PV не останавливается, а растёт с постоянной скоростью: уровень, положение. Нужны свои формулы — см. раздел «Интегрирующие объекты».
+PV does not stop but rises at a constant rate: level, position. It needs its own formulas, see the section “Integrating processes”.
+
+С большим запаздыванием
+With a long dead time
+
+Долго ничего не происходит, затем относительно быстрая реакция (L &gt; T). Только PI с осторожной настройкой или предиктор Смита.
+Nothing happens for a long time, then a relatively fast response (L &gt; T). Only PI with careful tuning or a Smith predictor.
+
+Метод касательной
+The tangent method
+
+Проведите касательную в точке перегиба кривой разгона. Её пересечение с начальным уровнем даёт L, а с конечным — L + T. Метод классический, но чувствителен к шуму и обычно переоценивает T.
+Draw a tangent at the inflection point of the step response. Its crossing with the initial level gives L, and with the final level L + T. The method is classic but sensitive to noise and usually overestimates T.
+
+Объект высокого порядка → FOPDT
+High-order process → FOPDT
+
+Правило половины (Скогестад): у объекта с постоянными времени T<sub>1</sub> ≥ T<sub>2</sub> ≥ … половина T<sub>2</sub> добавляется к T<sub>1</sub>, вторая половина — к L. Все меньшие постоянные целиком добавляются к L.
+The half rule (Skogestad): for a process with time constants T<sub>1</sub> ≥ T<sub>2</sub> ≥ … half of T<sub>2</sub> is added to T<sub>1</sub>, the other half to L. All smaller constants are added to L in full.
+
+Интегрирующий объект
+Integrating process
+
+Уровень в баке, положение, температура в печи без потерь: PV растёт с постоянной скоростью. Наклон k′ = (dy/dt)/Δu, а L — время до начала роста. Для таких объектов используйте формулы для интегрирующих объектов, а не FOPDT.
+Level in a tank, position, temperature in a furnace without losses: PV rises at a constant rate. The slope is k′ = (dy/dt)/Δu, and L is the time before the rise starts. For such processes use the formulas for integrating processes, not FOPDT.
+
+Тест повторяйте в обе стороны и при разных нагрузках. Если K или T заметно различаются, объект нелинейный: настраивайте по наихудшему случаю (наибольшее K/T и L) или применяйте адаптацию по нагрузке (gain scheduling).
+Repeat the test in both directions and at different loads. If K or T differ noticeably, the process is nonlinear: tune for the worst case (the largest K/T and L) or use gain scheduling.
+
+Все методы настройки и формулы
+All tuning methods and formulas
+
+Циглер–Никольс, Коэн–Кун, CHR, IMC, SIMC, лямбда, AMIGO, ручная настройка
+Ziegler–Nichols, Cohen–Coon, CHR, IMC, SIMC, lambda, AMIGO, manual tuning
+
+Циглер–Никольс, кривая разгона (1942)
+Ziegler–Nichols, reaction curve (1942)
+
+Тип
+Type
+
+Цель — затухание ¼. Колебательно, M<sub>s</sub> часто 2–3. При θ &gt; 0,5 работает плохо.
+The goal is quarter-amplitude decay. Oscillatory, M<sub>s</sub> is often 2–3. Works poorly at θ &gt; 0.5.
+
+Циглер–Никольс, предел устойчивости и варианты
+Ziegler–Nichols, ultimate gain, and variants
+
+Правило
+Rule
+
+Пессен (интегр. правило)
+Pessen (integral rule)
+
+«Небольшое перерегулирование»
+“Some overshoot”
+
+«Без перерегулирования»
+“No overshoot”
+
+Тирес–Люйбен PI
+Tyreus–Luyben PI
+
+Тирес–Люйбен PID
+Tyreus–Luyben PID
+
+K<sub>u</sub> находят, плавно увеличивая K<sub>p</sub> P-регулятора до незатухающих колебаний, или релейным тестом. Тирес–Люйбен заметно надёжнее для химико-технологических объектов.
+K<sub>u</sub> is found by slowly raising K<sub>p</sub> of a P controller until the oscillations do not decay, or by a relay test. Tyreus–Luyben is noticeably safer for chemical processes.
+
+Коэн–Кун (1953)
+Cohen–Coon (1953)
+
+Учитывает большее запаздывание, чем ZN, но тоже настроен на затухание ¼, поэтому агрессивен. Подходит при 0,1 &lt; θ &lt; 1.
+Allows for a longer dead time than ZN but is also tuned for quarter-amplitude decay, so it is aggressive. Suitable for 0.1 &lt; θ &lt; 1.
+
+Чин–Хронс–Ресвик (CHR, 1952)
+Chien–Hrones–Reswick (CHR, 1952)
+
+Цель
+Goal
+
+Уставка, 0 %
+Setpoint, 0 %
+
+Уставка, 20 %
+Setpoint, 20 %
+
+Возмущение, 0 %
+Disturbance, 0 %
+
+Возмущение, 20 %
+Disturbance, 20 %
+
+Позволяет явно выбрать, что важнее — отработка уставки или подавление возмущения — и допустимое перерегулирование.
+Lets you choose directly what matters more, setpoint tracking or disturbance rejection, and the permitted overshoot.
+
+IMC (Ривера–Морари–Скогестад, 1986)
+IMC (Rivera–Morari–Skogestad, 1986)
+
+Условие
+Condition
+
+Один «ручной» параметр λ — желаемая постоянная времени замкнутого контура. Чем больше λ, тем медленнее и надёжнее. Отрабатывает уставку отлично, а медленные возмущения при T ≫ L — вяло (на это нацелен SIMC).
+One tuning knob λ, the desired closed-loop time constant. The larger λ, the slower and safer. Tracks the setpoint very well but rejects slow disturbances sluggishly at T ≫ L (SIMC was made for that).
+
+SIMC (Скогестад, 2003) и лямбда-настройка
+SIMC (Skogestad, 2003) and lambda tuning
+
+Вариант
+Variant
+
+SIMC PID*, послед.
+SIMC PID*, series
+
+Интегрирующий PI
+Integrating PI
+
+Лямбда PI
+Lambda PI
+
+τ<sub>c</sub> = L — рекомендованный «быстрый, но надёжный» выбор (M<sub>s</sub> ≈ 1,6–1,7). Ограничение «4(τ<sub>c</sub>+L)» ускоряет подавление возмущений у медленных объектов. * Вариант PID для FOPDT в последовательной форме; калькулятор переводит его в ISA. Лямбда-настройка популярна в ЦБП с λ = 1…3·T и даёт апериодический процесс.
+τ<sub>c</sub> = L is the recommended fast but safe choice (M<sub>s</sub> ≈ 1.6–1.7). The limit “4(τ<sub>c</sub>+L)” speeds up disturbance rejection for slow processes. * The PID variant for FOPDT is in the series form; the calculator converts it to ISA. Lambda tuning is popular in the pulp and paper industry with λ = 1…3·T and gives a response without overshoot.
+
+AMIGO (Острём–Хэгглунд, 2004)
+AMIGO (Åström–Hägglund, 2004)
+
+Получен оптимизацией подавления возмущений при ограничении M<sub>s</sub> = 1,4 на большой выборке объектов. Рекомендуется вес уставки b = 0…1 для снижения перерегулирования. Отличный выбор по умолчанию.
+Found by optimising disturbance rejection with the limit M<sub>s</sub> = 1.4 on a large set of processes. A setpoint weight b = 0…1 is recommended to reduce overshoot. An excellent default choice.
+
+Ручная настройка без модели
+Manual tuning without a model
+
+Отключите I и D (T<sub>i</sub> = ∞, T<sub>d</sub> = 0).
+Switch I and D off (T<sub>i</sub> = ∞, T<sub>d</sub> = 0).
+
+Увеличивайте K<sub>p</sub>, пока ответ на ступеньку не станет слегка колебательным. Затем уменьшите K<sub>p</sub> в 1,5–2 раза.
+Raise K<sub>p</sub> until the step response becomes slightly oscillatory. Then reduce K<sub>p</sub> 1.5–2 times.
+
+Уменьшайте T<sub>i</sub>, пока ошибка не начнёт устраняться быстро без длинных медленных колебаний. Затем увеличьте T<sub>i</sub> в 1,5 раза.
+Reduce T<sub>i</sub> until the error goes away quickly without long slow oscillations. Then increase T<sub>i</sub> 1.5 times.
+
+При необходимости добавьте T<sub>d</sub> ≈ T<sub>i</sub>/4…T<sub>i</sub>/6. Если перерегулирование уменьшилось, можно немного поднять K<sub>p</sub>.
+If needed, add T<sub>d</sub> ≈ T<sub>i</sub>/4…T<sub>i</sub>/6. If the overshoot has become smaller, K<sub>p</sub> can be raised a little.
+
+Проверьте реакцию и на уставку, и на возмущение, во всём рабочем диапазоне.
+Check the response to both the setpoint and a disturbance over the whole operating range.
+
+Другие подходы, которые стоит знать
+Other approaches worth knowing
+
+Оптимизация интегральных критериев
+Optimising integral criteria
+
+ISE, IAE, ITAE: формулы Ловенда–Лопеса и Ровиры минимизируют выбранный критерий. ITAE даёт хороший компромисс без длинного «хвоста».
+ISE, IAE, ITAE: the formulas of Lopez and Rovira minimise the chosen criterion. ITAE gives a good compromise without a long tail.
+
+Частотные методы
+Frequency methods
+
+Подбор по заданному запасу фазы и амплитуды или по ограничению M<sub>s</sub> (MIGO). Требует частотной характеристики или модели, зато даёт гарантированную робастность.
+Tuning for a given phase and gain margin or for a limit on M<sub>s</sub> (MIGO). Needs the frequency response or a model but gives guaranteed robustness.
+
+Автонастройка ПЛК и ПО
+Autotuning in PLCs and software
+
+Siemens PID_Compact (предварительная и точная настройка), Rockwell PIDE Autotune, Honeywell Loop Scout, MATLAB pidtune, Python-control. Почти все основаны на релейном или шаговом тесте и одном из методов выше.
+Siemens PID_Compact (pretuning and fine tuning), Rockwell PIDE Autotune, Honeywell Loop Scout, MATLAB pidtune, Python-control. Almost all are based on a relay or step test and one of the methods above.
+
+Оптимизация по модели
+Model-based optimisation
+
+Численная минимизация IAE при M<sub>s</sub> ≤ 1,4…1,6 (scipy, MATLAB). Это лучший результат для конкретного объекта, если модель достоверна.
+Numerical minimisation of IAE at M<sub>s</sub> ≤ 1.4…1.6 (scipy, MATLAB). This is the best result for a particular process if the model is reliable.
+
+Адаптивные и самонастраивающиеся
+Adaptive and self-tuning
+
+MRAC, самонастраивающиеся регуляторы, периодическая автонастройка. Применяются при сильно меняющемся объекте; требуют осторожности и контроля.
+MRAC, self-tuning controllers, periodic autotuning. Used when the process changes a lot; they need care and supervision.
+
+Нечёткая подстройка
+Fuzzy adjustment
+
+Fuzzy-PID меняет коэффициенты по величине ошибки и её скорости. Полезна при сильной нелинейности, но сложнее в обосновании и сопровождении.
+Fuzzy PID changes the parameters by the size of the error and its rate. Useful for strong nonlinearity but harder to justify and maintain.
+
+Какой метод выбрать
+Which method to choose
+
+Рекомендации под типовые ситуации
+Recommendations for typical situations
+
+Ситуация
+Situation
+
+Рекомендация
+Recommendation
+
+Почему
+Why
+
+Есть шаговый тест, нужен надёжный PI
+A step test is available, a safe PI is needed
+
+Простые формулы, хорошее подавление возмущений, M<sub>s</sub> ≈ 1,6
+Simple formulas, good disturbance rejection, M<sub>s</sub> ≈ 1.6
+
+Нужен PID общего назначения
+A general-purpose PID is needed
+
+<b>AMIGO</b> или <b>IMC</b> при λ ≈ L
+<b>AMIGO</b> or <b>IMC</b> at λ ≈ L
+
+Оптимизирован под ограничение робастности
+Optimised for a robustness limit
+
+Модели нет, есть возможность раскачать контур
+No model, but the loop may be made to oscillate
+
+<b>Релейный тест + Тирес–Люйбен</b>
+<b>Relay test + Tyreus–Luyben</b>
+
+Безопасный эксперимент, умеренные коэффициенты
+A safe experiment, moderate parameters
+
+Нужна быстрая грубая отправная точка
+A quick rough starting point is needed
+
+<b>Циглер–Никольс</b>, затем ослабить K<sub>p</sub> на 30–50 %
+<b>Ziegler–Nichols</b>, then reduce K<sub>p</sub> by 30–50 %
+
+Агрессивен, но даёт порядок величин
+Aggressive but gives the order of magnitude
+
+Важно отсутствие перерегулирования (дозирование, давление)
+No overshoot is allowed (dosing, pressure)
+
+<b>CHR 0 %</b>, IMC с большим λ, вес уставки b &lt; 1
+<b>CHR 0 %</b>, IMC with a large λ, setpoint weight b &lt; 1
+
+Апериодический ответ на уставку
+A setpoint response without overshoot
+
+Главное — подавление возмущений
+Disturbance rejection matters most
+
+<b>CHR «возмущение»</b>, SIMC, AMIGO
+<b>CHR “disturbance”</b>, SIMC, AMIGO
+
+Короче T<sub>i</sub>, сильнее интеграл
+A shorter T<sub>i</sub>, a stronger integral
+
+Большое запаздывание (L &gt; T)
+A long dead time (L &gt; T)
+
+<b>PI по SIMC или IMC</b>, предиктор Смита
+<b>PI by SIMC or IMC</b>, a Smith predictor
+
+D почти не помогает, ZN и CC неустойчивы
+D hardly helps, ZN and CC are unstable
+
+Уровень, интегрирующий объект
+Level, an integrating process
+
+<b>SIMC для интегрирующих</b>, P/PI с большим T<sub>i</sub> для усредняющего уровня
+<b>SIMC for integrating processes</b>, P/PI with a large T<sub>i</sub> for averaging level
+
+Обычные формулы для FOPDT здесь неприменимы
+The usual FOPDT formulas do not apply here
+
+Объект сильно меняется по режимам
+The process changes a lot between modes
+
+<b>Адаптация по нагрузке</b> (таблица коэффициентов)
+<b>Gain scheduling</b> (a table of parameters)
+
+Одна настройка не годится во всём диапазоне
+One tuning does not fit the whole range
+
+Интегрирующие объекты: уровень и подобные
+Integrating processes: level and similar
+
+Как распознать, измерить и настроить; усредняющий уровень
+How to recognise, measure and tune them; averaging level
+
+Интегрирующий объект не имеет собственного равновесия: после ступеньки выхода PV не выходит на новое значение, а растёт или падает с постоянной скоростью. Типичные примеры — уровень в баке с насосом на выходе, положение привода, давление в закрытой ёмкости.
+An integrating process has no balance of its own: after an output step PV does not reach a new value but rises or falls at a constant rate. Typical examples are the level in a tank with a pump at the outlet, the position of a drive, the pressure in a closed vessel.
+
+Тест и модель
+Test and model
+
+В ручном режиме создайте небаланс: измените выход на Δu (3–10 %).
+In manual mode create an imbalance: change the output by Δu (3–10 %).
+
+Измерьте наклон PV: скорость изменения ΔPV/Δt.
+Measure the slope of PV: the rate of change ΔPV/Δt.
+
+k′ = (ΔPV/Δt) / Δu — усиление интегрирующего объекта, в 1/с или 1/мин.
+k′ = (ΔPV/Δt) / Δu is the gain of the integrating process, in 1/s or 1/min.
+
+L — время от ступеньки до начала изменения наклона.
+L is the time from the step to the start of the change of the slope.
+
+Настройка (SIMC)
+Tuning (SIMC)
+
+<b>Точный уровень:</b> τ<sub>c</sub> = L…3·L.
+<b>Tight level:</b> τ<sub>c</sub> = L…3·L.
+
+<b>Усредняющий уровень</b> (бак сглаживает колебания расхода для следующего аппарата):
+<b>Averaging level</b> (the tank smooths the flow for the next unit):
+
+Δu<sub>max</sub> — наибольший ожидаемый скачок расхода в % выхода, Δh<sub>max</sub> — допустимое отклонение уровня в % шкалы.
+Δu<sub>max</sub> is the largest expected flow step in % of output, Δh<sub>max</sub> is the permitted level deviation in % of the scale.
+
+<a class="btn" href="#tune" id="toLvl">Посчитать для своего бака</a>
+<a class="btn" href="#tune" id="toLvl">Calculate for your tank</a>
+
+<b>Пример.</b> Допустимо отклонение уровня ±20 %, скачки притока до 10 %: K<sub>p</sub> = 10/20 = 0,5. При k′ = 0,01 1/с получаем T<sub>i</sub> = 4/(0,01·0,5) = 800 с ≈ 13 мин.
+<b>Example.</b> The permitted level deviation is ±20 %, inflow steps are up to 10 %: K<sub>p</sub> = 10/20 = 0.5. With k′ = 0.01 1/s, T<sub>i</sub> = 4/(0.01·0.5) = 800 s ≈ 13 min.
+
+У интегрирующего объекта нельзя уменьшать T<sub>i</sub> без оглядки на K<sub>p</sub>: при K<sub>p</sub>·T<sub>i</sub> &lt; 4/k′ появляются медленные незатухающие колебания. Если уровень «плавает» с большим периодом, увеличьте T<sub>i</sub> или K<sub>p</sub>. Для усредняющего уровня допустим и чистый P-регулятор: небольшое смещение уровня не важно, а расход на выходе меняется плавнее всего.
+For an integrating process T<sub>i</sub> must not be reduced without looking at K<sub>p</sub>: at K<sub>p</sub>·T<sub>i</sub> &lt; 4/k′ slow oscillations appear that hardly decay. If the level cycles with a long period, increase T<sub>i</sub> or K<sub>p</sub>. For averaging level a pure P controller is also acceptable: a small offset of the level does not matter, and the outflow changes as smoothly as possible.
+
+Типовые контуры и их особенности
+Typical loops and their features
+
+Расход, давление, уровень, температура, pH, двигатели, анализаторы
+Flow, pressure, level, temperature, pH, motors, analysers
+
+Контур
+Loop
+
+Динамика
+Dynamics
+
+Особенности
+Features
+
+Рекомендации
+Recommendations
+
+<b>Расход</b>
+<b>Flow</b>
+
+T 1–5 с, L &lt; 1 с
+T 1–5 s, L &lt; 1 s
+
+Быстрый и шумный; главная «инерция» — сам клапан
+Fast and noisy; the main lag is the valve itself
+
+PI, K<sub>p</sub> 0,3–0,7, T<sub>i</sub> 3–15 с, без D, фильтр PV 0,5–2 с. Часто внутренний контур каскада
+PI, K<sub>p</sub> 0.3–0.7, T<sub>i</sub> 3–15 s, no D, PV filter 0.5–2 s. Often the inner loop of a cascade
+
+<b>Давление жидкости</b>
+<b>Liquid pressure</b>
+
+Как у расхода
+As for flow
+
+Почти безынерционный, чувствителен к гидроударам
+Almost no lag, sensitive to water hammer
+
+PI с умеренным K<sub>p</sub>, ограничение скорости выхода
+PI with a moderate K<sub>p</sub>, a rate limit on the output
+
+<b>Давление газа</b>
+<b>Gas pressure</b>
+
+T от секунд до минут
+T from seconds to minutes
+
+Ёмкость сглаживает, часто почти интегрирующий
+The volume smooths it, often almost integrating
+
+PI с высоким K<sub>p</sub>; D обычно не нужна
+PI with a high K<sub>p</sub>; D is usually not needed
+
+Волны и пена дают шум; два режима — точный и усредняющий
+Waves and foam cause noise; two modes, tight and averaging
+
+P или PI, без D, фильтр. Расчёт — в разделе «Интегрирующие объекты»
+P or PI, no D, a filter. For the calculation see the section “Integrating processes”
+
+<b>Температура</b>
+<b>Temperature</b>
+
+T минуты–часы, заметное L
+T minutes to hours, a noticeable L
+
+Медленный, нагрев и охлаждение часто несимметричны
+Slow, heating and cooling are often not symmetrical
+
+PID оправдан, T<sub>d</sub> ≈ L/3…L/2. Каскад «температура → расход теплоносителя» сильно улучшает работу
+PID is worth it, T<sub>d</sub> ≈ L/3…L/2. A cascade “temperature → heating medium flow” improves the loop a lot
+
+Быстрый, но сильно нелинейный
+Fast but strongly nonlinear
+
+Усиление около pH 7 в десятки раз выше, чем на краях
+The gain near pH 7 is tens of times higher than at the edges
+
+Малый K<sub>p</sub>, адаптация по зоне pH или линеаризация, хорошее перемешивание, дозирование в 2 ступени
+A small K<sub>p</sub>, gain scheduling by pH zone or linearisation, good mixing, dosing in 2 stages
+
+<b>Двигатель: скорость, положение</b>
+<b>Motor: speed, position</b>
+
+Миллисекунды
+Milliseconds
+
+Контуры вложены: ток → скорость → положение
+Nested loops: current → speed → position
+
+Настраивается в приводе, обычно автонастройкой; изнутри наружу
+Tuned in the drive, usually by autotuning; from the inside out
+
+<b>Анализаторы (состав, концентрация)</b>
+<b>Analysers (composition, concentration)</b>
+
+Большое L: отбор пробы + цикл анализа
+A large L: sampling + the analysis cycle
+
+Новое значение приходит раз в цикл
+A new value arrives once per cycle
+
+Медленный PI, предиктор Смита или регулятор, срабатывающий раз в цикл анализатора
+A slow PI, a Smith predictor or a controller that acts once per analyser cycle
+
+Стартовые значения по типу контура
+Starting values by loop type
+
+Типовые K<sub>p</sub>, T<sub>i</sub>, T<sub>d</sub> для расхода, давления, уровня, температуры
+Typical K<sub>p</sub>, T<sub>i</sub>, T<sub>d</sub> for flow, pressure, level, temperature
+
+3–15 с
+3–15 s
+
+5–30 с
+5–30 s
+
+0,5–5 мин
+0.5–5 min
+
+Уровень (усредняющий)
+Level (averaging)
+
+10–60 мин
+10–60 min
+
+Уровень (жёсткий)
+Level (tight)
+
+1–10 мин
+1–10 min
+
+Температура (теплообм.)
+Temperature (heat exch.)
+
+0,05–1 с
+0.05–1 s
+
+Положение (сервопривод)
+Position (servo drive)
+
+высокий
+high
+
+большой / нет
+large / none
+
+есть
+yes
+
+Это ориентиры для безразмерного K<sub>p</sub> (% выхода на % шкалы PV). Точные значения зависят от масштабирования, клапана и технологии.
+These are guide values for a dimensionless K<sub>p</sub> (% of output per % of the PV scale). The exact values depend on scaling, the valve and the process.
+
+Оборудование и реализация
+Equipment and implementation
+
+Клапан и исполнительный механизм
+Valve and actuator
+
+Характеристика, залипание, позиционер, нормально открытый и закрытый
+Characteristic, stiction, positioner, fail-open and fail-closed
+
+Рабочий диапазон и размер
+Operating range and size
+
+В нормальном режиме клапан должен работать в пределах 10–90 % хода. У краёв управляемость теряется. Завышенный по размеру клапан всё время работает почти закрытым: усиление там большое, а точность низкая.
+In normal operation the valve should work within 10–90 % of its travel. Control gets worse near the ends. An oversized valve always works almost closed: the gain is high there and the accuracy is low.
+
+Характеристика
+Characteristic
+
+Линейная — расход пропорционален ходу. Равнопроцентная — каждый процент хода меняет расход на одинаковую долю, поэтому усиление растёт с открытием. Реальная характеристика зависит от доли перепада на клапане (авторитета). Если усиление сильно меняется по ходу, настраивайте по наибольшему усилению или линеаризуйте выход таблицей.
+Linear: flow is proportional to travel. Equal percentage: each percent of travel changes the flow by the same fraction, so the gain rises with opening. The real characteristic depends on the share of the pressure drop across the valve (authority). If the gain changes a lot over the travel, tune for the highest gain or linearise the output with a table.
+
+Залипание и люфт
+Stiction and backlash
+
+Признак залипания — устойчивые автоколебания: выход регулятора медленно «пилит» треугольником, а PV меняется ступеньками. Изменением коэффициентов это не лечится.
+The sign of stiction is a steady limit cycle: the controller output slowly draws a triangle wave, and PV changes in steps. Tuning does not cure it.
+
+<b>Тест:</b> в ручном режиме подавайте шаги выхода по 0,5–1 % вверх, затем вниз. Если на мелкие шаги PV не реагирует, а потом прыгает, клапан залипает. Нужны ремонт, смена набивки или позиционер.
+<b>Test:</b> in manual mode move the output in steps of 0.5–1 % up, then down. If PV does not respond to small steps and then jumps, the valve sticks. It needs repair, new packing or a positioner.
+
+Позиционер
+Positioner
+
+Позиционер точно ставит шток по сигналу и снижает влияние трения. Проверка: подайте 25, 50 и 75 % — фактическое положение должно совпадать с точностью до 1–2 %. Внутренний контур позиционера должен быть намного быстрее основного контура.
+A positioner sets the stem exactly by the signal and reduces the effect of friction. Check: send 25, 50 and 75 %; the actual position must match within 1–2 %. The inner loop of the positioner must be much faster than the main loop.
+
+Нормально открытый и закрытый
+Fail-open and fail-closed
+
+Положение при потере сигнала или воздуха (НО/НЗ, fail-open/fail-closed) выбирают по безопасности процесса. Если у клапана «сигнал ↑ → закрытие», знак объекта для регулятора меняется: учитывайте это при выборе инверсии или инвертируйте выход.
+The position on loss of signal or air (normally open / normally closed, fail-open / fail-closed) is chosen for process safety. If the valve closes when the signal rises, the sign of the process changes for the controller: take it into account when you choose inversion, or invert the output.
+
+Частотный привод вместо клапана
+A variable speed drive instead of a valve
+
+Насос или вентилятор с частотником обычно работает быстрее и почти без люфта. Но у центробежного насоса расход и напор нелинейно зависят от частоты, а ниже 20–30 % частоты подача может прекратиться.
+A pump or fan with a frequency converter is usually faster and has almost no backlash. But the flow and head of a centrifugal pump depend on the frequency nonlinearly, and below 20–30 % of the frequency the flow may stop.
+
+Характеристики регулирующего клапана
+Control valve characteristics
+
+<i class="sw sw-c3"></i>равнопроцентная
+<i class="sw sw-c3"></i>equal percentage
+
+<i class="sw sw-pv"></i>линейная
+<i class="sw sw-pv"></i>linear
+
+<i class="sw sw-c2"></i>быстрого открытия
+<i class="sw sw-c2"></i>quick opening
+
+Линейная: расход пропорционален ходу. Равнопроцентная (R = 50): усиление растёт с открытием, на малых открытиях клапан работает мягко. Быстрого открытия: основной расход в первых 30–40 % хода, для регулирования подходит плохо.
+Linear: flow is proportional to travel. Equal percentage (R = 50): the gain rises with opening, at small openings the valve acts gently. Quick opening: most of the flow comes in the first 30–40 % of travel, poorly suited to control.
+
+Фильтрация сигнала и такт опроса
+Signal filtering and sample time
+
+Как убрать шум и не раскачать контур
+How to remove noise without making the loop oscillate
+
+Фильтр PV
+PV filter
+
+Фильтр первого порядка с постоянной T<sub>f</sub> добавляет к объекту запаздывание примерно T<sub>f</sub>.
+A first-order filter with the time constant T<sub>f</sub> adds about T<sub>f</sub> of dead time to the process.
+
+Правило: T<sub>f</sub> ≤ L/5…L/10 и не больше T<sub>i</sub>/10. Сильнее фильтровать — значит пересчитывать настройку.
+Rule: T<sub>f</sub> ≤ L/5…L/10 and not more than T<sub>i</sub>/10. Heavier filtering means the tuning has to be recalculated.
+
+Против одиночных выбросов лучше работает медианный фильтр на 3–5 точек.
+A median filter over 3–5 points works better against single spikes.
+
+Сильный шум сначала ищите в источнике: экранирование, заземление, место установки датчика, турбулентность у отборов.
+Look for strong noise at its source first: shielding, grounding, the location of the sensor, turbulence at the taps.
+
+Такт вызова регулятора
+Controller call interval
+
+T<sub>s</sub> ≤ T/10 и ≤ L/4. Слишком редкий опрос добавляет запаздывание ≈ T<sub>s</sub>/2.
+T<sub>s</sub> ≤ T/10 and ≤ L/4. Sampling that is too slow adds a dead time of ≈ T<sub>s</sub>/2.
+
+Такт должен быть постоянным: вызывайте регулятор в циклическом прерывании (у Siemens — OB30–OB38), а не в основном цикле программы.
+The interval must be constant: call the controller in a cyclic interrupt (at Siemens OB30–OB38), not in the main program cycle.
+
+Аналоговый вход опрашивайте не реже такта регулятора; на модуле включайте встроенный фильтр помех от сети 50 Гц.
+Read the analog input at least as often as the controller is called; switch on the built-in 50 Hz mains filter of the module.
+
+Такт регулятора
+Sample time
+
+Расход, давление жидкости
+Flow, liquid pressure
+
+0,1–0,5 с
+0.1–0.5 s
+
+0,5–2 с
+0.5–2 s
+
+0,5–1 с
+0.5–1 s
+
+1–3 с
+1–3 s
+
+Уровень
+Level
+
+1–5 с
+1–5 s
+
+2–10 с
+2–10 s
+
+1–10 с
+1–10 s
+
+Анализаторы
+Analysers
+
+цикл анализатора
+analyser cycle
+
+обычно не нужен
+usually not needed
+
+Практическая реализация и код на C
+Implementation and code in C
+
+Anti-windup, фильтр, вес уставки, безударное переключение, такт
+Anti-windup, filter, setpoint weight, bumpless transfer, sample time
+
+При насыщении выхода интеграл продолжает копиться, и потом выход долго «отлипает» с большим перерегулированием. Есть два решения. <b>Условное интегрирование</b> (clamping): не интегрировать, если выход в пределе и ошибка гонит его дальше. <b>Обратный расчёт</b> (back-calculation): I += (u<sub>огр</sub> − u)·T<sub>s</sub>/T<sub>t</sub>.
+When the output saturates, the integral keeps growing, and later the output stays at the limit for a long time and causes a large overshoot. There are two solutions. <b>Conditional integration</b> (clamping): do not integrate while the output is at its limit and the error drives it further. <b>Back-calculation</b>: I += (u<sub>lim</sub> − u)·T<sub>s</sub>/T<sub>t</sub>.
+
+Фильтр производной
+Derivative filter
+
+Чистая производная усиливает шум без ограничения. Используйте D/(1 + T<sub>d</sub>s/N) с N = 8…20 и, при необходимости, дополнительный фильтр PV первого или второго порядка с постоянной T<sub>f</sub> ≈ T<sub>i</sub>/10…T<sub>d</sub>/2.
+A pure derivative amplifies noise without limit. Use D/(1 + T<sub>d</sub>s/N) with N = 8…20 and, if needed, an extra first- or second-order PV filter with the constant T<sub>f</sub> ≈ T<sub>i</sub>/10…T<sub>d</sub>/2.
+
+Двухстепенная структура (2DOF)
+Two-degree-of-freedom structure (2DOF)
+
+P-составляющая считается от b·r − y, D-составляющая — от c·r − y (обычно c = 0). При b = 0…0,7 ответ на уставку становится плавным, а подавление возмущений не меняется. Это лучший способ убрать перерегулирование без замедления контура.
+The P part acts on b·r − y, the D part on c·r − y (usually c = 0). At b = 0…0.7 the setpoint response becomes smooth, and disturbance rejection does not change. This is the best way to remove overshoot without slowing the loop down.
+
+При переходе из ручного режима в автоматический или при смене коэффициентов подстройте интеграл так, чтобы выход не скакнул: I = u<sub>ручн</sub> − P − D. Для смены коэффициентов используйте инкрементную (скоростную) форму.
+When you change from manual to automatic or change the parameters, adjust the integral so that the output does not jump: I = u<sub>man</sub> − P − D. For a change of parameters use the incremental (velocity) form.
+
+Такт дискретизации
+Sample time
+
+T<sub>s</sub> ≤ 0,1 от постоянной времени замкнутого контура. Слишком редкий опрос добавляет эффективное запаздывание ≈ T<sub>s</sub>/2. Слишком частый опрос вместе с D даёт шум. Оцифровка производной — обратная разность Эйлера или метод Тастина.
+T<sub>s</sub> ≤ 0.1 of the closed-loop time constant. Sampling that is too slow adds an effective dead time of ≈ T<sub>s</sub>/2. Sampling that is too fast together with D gives noise. The derivative is discretised by the backward Euler difference or the Tustin method.
+
+Ограничения и зона нечувствительности
+Limits and deadband
+
+Ограничивайте выход и скорость его изменения. Небольшая зона нечувствительности по ошибке бережёт исполнительный механизм. Для клапана с люфтом и залипанием не повышайте K<sub>p</sub>: это даёт автоколебания, проблему нужно устранять механически.
+Limit the output and its rate of change. A small deadband on the error protects the actuator. For a valve with backlash and stiction do not raise K<sub>p</sub>: this causes a limit cycle, the problem must be fixed mechanically.
+
+Эталонная реализация на C
+Reference implementation in C
+
+ISA-форма, вес уставки b, D по измерению с фильтром, anti-windup обратным расчётом, безударное включение.
+ISA form, setpoint weight b, D on the measurement with a filter, anti-windup by back-calculation, bumpless start.
+
+ISA-форма; Ti &lt;= 0 — без интеграла
+ISA form; Ti &lt;= 0: no integral
+
+фильтр D (8..20), вес уставки (0..1), такт
+D filter (8..20), setpoint weight, cycle
+
+пределы выхода, пост. обратного расчёта
+output limits, back-calculation time
+
+состояние
+state
+
+D по измерению с фильтром 1-го порядка Tf = Td/N (обратный Эйлер)
+D on the measurement, first-order filter Tf = Td/N (backward Euler)
+
+до ограничения
+before limits
+
+интеграл + anti-windup обратным расчётом: Tt ≈ sqrt(Ti*Td) или 0.5*Ti
+integral + anti-windup by back-calculation: Tt ≈ sqrt(Ti*Td) or 0.5*Ti
+
+Безударный переход из ручного режима: вызвать перед первым pid_step
+Bumpless transfer from manual mode: call before the first pid_step
+
+Сложные схемы регулирования
+Complex control schemes
+
+Каскад, упреждение, предиктор Смита, адаптация
+Cascade, feedforward, Smith predictor, gain scheduling
+
+Каскадное
+Cascade
+
+Внутренний контур (например, расход пара) подавляет свои возмущения раньше, чем они дойдут до основной величины (температуры). Внутренний контур должен быть в 3–5 раз быстрее. Настройка идёт изнутри наружу; внутренний контур при этом часто P или PI с высоким K<sub>p</sub>.
+The inner loop (for example, steam flow) rejects its own disturbances before they reach the main variable (temperature). The inner loop must be 3–5 times faster. Tune from the inside out; the inner loop is often P or PI with a high K<sub>p</sub>.
+
+Упреждение (feedforward)
+Feedforward
+
+Измеряемое возмущение компенсируется до того, как оно повлияет на PV: u<sub>ff</sub> = −(G<sub>d</sub>/G<sub>p</sub>)·d. Обычно достаточно статического коэффициента и звена опережения/запаздывания. ПИД при этом дорабатывает остаток.
+A measured disturbance is compensated before it affects PV: u<sub>ff</sub> = −(G<sub>d</sub>/G<sub>p</sub>)·d. A static gain and a lead/lag block are usually enough. PID then corrects the rest.
+
+Предиктор Смита
+Smith predictor
+
+Для объектов с L &gt; T. Модель без запаздывания выносится в обратную связь, и регулятор настраивается как для объекта без запаздывания. Требует точной оценки L: ошибка в 20–30 % уже заметно ухудшает работу.
+For processes with L &gt; T. A model without dead time is placed in the feedback, and the controller is tuned as for a process without dead time. Needs an accurate estimate of L: an error of 20–30 % already makes it noticeably worse.
+
+Адаптация по нагрузке
+Gain scheduling
+
+Таблица K<sub>p</sub>, T<sub>i</sub>, T<sub>d</sub> по рабочей точке: нагрузке, расходу, положению клапана. Между точками коэффициенты интерполируются. Это классическое решение для нелинейных клапанов и pH.
+A table of K<sub>p</sub>, T<sub>i</sub>, T<sub>d</sub> by operating point: load, flow, valve position. Between the points the parameters are interpolated. This is the classic solution for nonlinear valves and pH.
+
+Соотношение и выбор (override)
+Ratio and override
+
+Регулятор соотношения поддерживает пропорцию потоков. Селекторы min/max переключают управление между регуляторами при выходе за ограничения. Каждому регулятору нужен свой anti-windup с внешней обратной связью.
+A ratio controller keeps the proportion of flows. Min/max selectors switch control between controllers when limits are exceeded. Each controller needs its own anti-windup with external feedback.
+
+Когда ПИД недостаточно
+When PID is not enough
+
+Сильная взаимосвязь многих переменных, ограничения и экономическая оптимизация — тогда переходят к MPC (прогнозирующее управление). Но и под MPC почти всегда работают хорошо настроенные ПИД-контуры.
+Strong interaction of many variables, limits and economic optimisation: then MPC (model predictive control) is used. But even under MPC there are almost always well-tuned PID loops.
+
+Разделённый диапазон (split range)
+Split range
+
+Один выход регулятора управляет двумя исполнительными механизмами: например, 0–50 % открывает охлаждение, 50–100 % — нагрев. Усиление объекта в двух половинах обычно разное, поэтому настраивайте по худшей половине или переключайте коэффициенты. В середине оставляют небольшую мёртвую зону или перекрытие, чтобы клапаны не работали друг против друга.
+One controller output drives two actuators: for example, 0–50 % opens cooling, 50–100 % opens heating. The process gain in the two halves is usually different, so tune for the worse half or switch the parameters. A small dead zone or an overlap is left in the middle so that the valves do not work against each other.
+
+На объекте
+On site
+
+Пять правил настройки
+Five rules of tuning
+
+Короткие правила, которые экономят время на объекте
+Short rules that save time on site
+
+Меняйте один коэффициент за раз: K<sub>p</sub> шагами по 20–30 %, T<sub>i</sub> — в 1,5 раза.
+Change one parameter at a time: K<sub>p</sub> in steps of 20–30 %, T<sub>i</sub> 1.5 times.
+
+Проверяйте и смену уставки, и реакцию на возмущение.
+Check both a setpoint change and the response to a disturbance.
+
+Если выход упирается в предел, нужна защита от насыщения интеграла (anti-windup).
+If the output reaches its limit, anti-windup is needed.
+
+Производную берите по измерению, а не по ошибке, и всегда с фильтром.
+Take the derivative of the measurement, not of the error, and always with a filter.
+
+Прежде чем настраивать, проверьте датчик и клапан: треть проблем — в оборудовании.
+Before tuning check the sensor and the valve: a third of the problems are in the equipment.
+
+Как выглядит тренд: типовые картины
+What the trend looks like: typical pictures
+
+Узнайте проблему по форме кривых PV и выхода
+Recognise the problem by the shape of the PV and output curves
+
+Сверху — PV и уставка, снизу — выход регулятора. Ступенька уставки в начале, на большинстве графиков потом возмущение.
+PV and the setpoint are at the top, the controller output is at the bottom. A setpoint step at the start, then a disturbance on most charts.
+
+Хорошая настройка
+Good tuning
+
+<i class="sw sw-u"></i>выход OP
+<i class="sw sw-u"></i>output OP
+
+PV выходит на уставку быстро, с небольшим перерегулированием или без него. После возмущения быстро возвращается. Выход меняется плавно.
+PV reaches the setpoint quickly with little or no overshoot. It returns quickly after a disturbance. The output changes smoothly.
+
+Слишком большой K<sub>p</sub>
+K<sub>p</sub> too large
+
+Быстрые затухающие колебания с периодом около P<sub>u</sub>, выход «мечется». <b>Что делать:</b> уменьшить K<sub>p</sub> на 30–50 %.
+Fast decaying oscillations with a period of about P<sub>u</sub>, the output swings hard. <b>What to do:</b> reduce K<sub>p</sub> by 30–50 %.
+
+Слишком сильный интеграл
+Integral too strong
+
+Медленные плавные колебания с большим периодом, PV и выход сдвинуты по фазе. <b>Что делать:</b> увеличить T<sub>i</sub> в 1,5–2 раза.
+Slow smooth oscillations with a long period, PV and the output are shifted in phase. <b>What to do:</b> increase T<sub>i</sub> 1.5–2 times.
+
+Вялая настройка
+Sluggish tuning
+
+PV медленно ползёт к уставке, возмущение отрабатывается долго. <b>Что делать:</b> увеличить K<sub>p</sub>, затем уменьшить T<sub>i</sub>.
+PV creeps to the setpoint, a disturbance is rejected slowly. <b>What to do:</b> increase K<sub>p</sub>, then reduce T<sub>i</sub>.
+
+<i class="sw sw-pv"></i>без anti-windup
+<i class="sw sw-pv"></i>without anti-windup
+
+<i class="sw sw-faint"></i>с anti-windup
+<i class="sw sw-faint"></i>with anti-windup
+
+Выход упёрся в предел, интеграл продолжает копиться — большое перерегулирование и долгий выход из насыщения. Бледные линии — то же с anti-windup. <b>Что делать:</b> включить anti-windup.
+The output has reached its limit, the integral keeps growing: a large overshoot and a long recovery from saturation. The pale lines are the same with anti-windup. <b>What to do:</b> switch anti-windup on.
+
+Залипание клапана
+Valve stiction
+
+<i class="sw sw-faint"></i>положение клапана
+<i class="sw sw-faint"></i>valve position
+
+Контур в установившемся режиме, но не успокаивается: выход регулятора «пилит» треугольником, клапан (бледная линия) двигается рывками, PV колеблется почти прямоугольно. <b>Что делать:</b> проверить клапан, коэффициентами не лечится.
+The loop is at steady state but does not settle: the controller output draws a triangle wave, the valve (pale line) moves in jerks, PV oscillates almost as a square wave. <b>What to do:</b> check the valve, tuning does not cure it.
+
+Шум и большая производная
+Noise and a large derivative
+
+<i class="sw sw-u"></i>выход с D
+<i class="sw sw-u"></i>output with D
+
+<i class="sw sw-faint"></i>выход без D
+<i class="sw sw-faint"></i>output without D
+
+При шумном измерении большая D превращает выход в «щётку» — клапан изнашивается. Бледная линия — выход PI без D. <b>Что делать:</b> фильтр PV, меньше T<sub>d</sub> или N, либо PI.
+With a noisy measurement a large D turns the output into a brush, and the valve wears out. The pale line is the output of PI without D. <b>What to do:</b> a PV filter, a smaller T<sub>d</sub> or N, or PI.
+
+Если что-то не так: симптом → действие
+If something is wrong: symptom → action
+
+Причины типовых проблем и что с ними делать
+Causes of typical problems and what to do about them
+
+Симптом
+Symptom
+
+Вероятная причина
+Probable cause
+
+Что делать
+What to do
+
+Быстрые колебания с периодом около P<sub>u</sub>
+Fast oscillations with a period of about P<sub>u</sub>
+
+Слишком большой K<sub>p</sub> или T<sub>d</sub>
+K<sub>p</sub> or T<sub>d</sub> too large
+
+Уменьшить K<sub>p</sub> на 30–50 %
+Reduce K<sub>p</sub> by 30–50 %
+
+Медленные колебания, период в 2–4 раза больше P<sub>u</sub>
+Slow oscillations, the period is 2–4 times longer than P<sub>u</sub>
+
+Слишком сильный интеграл (мал T<sub>i</sub>)
+Integral too strong (T<sub>i</sub> too small)
+
+Увеличить T<sub>i</sub> в 1,5–2 раза
+Increase T<sub>i</sub> 1.5–2 times
+
+Вялый ответ, ошибка устраняется долго
+A sluggish response, the error goes away slowly
+
+Мал K<sub>p</sub> и/или велик T<sub>i</sub>
+K<sub>p</sub> too small and/or T<sub>i</sub> too large
+
+Поднять K<sub>p</sub>, затем уменьшить T<sub>i</sub>
+Raise K<sub>p</sub>, then reduce T<sub>i</sub>
+
+Постоянная статическая ошибка
+A constant steady-state error
+
+Нет интеграла или выход в насыщении
+No integral, or the output is saturated
+
+Добавить I; проверить, хватает ли исполнительного механизма
+Add I; check whether the actuator has enough capacity
+
+Большое перерегулирование после длительного насыщения
+A large overshoot after a long saturation
+
+Интегральное насыщение (windup)
+Integral windup
+
+Включить anti-windup
+Switch anti-windup on
+
+Скачок выхода при изменении уставки
+The output jumps when the setpoint changes
+
+D и P считаются по ошибке
+D and P act on the error
+
+D по измерению, вес уставки b &lt; 1, ограничение скорости уставки
+D on the measurement, setpoint weight b &lt; 1, a rate limit on the setpoint
+
+Выход «дрожит», клапан изнашивается
+The output jitters, the valve wears out
+
+Шум, усиленный D или высоким K<sub>p</sub>
+Noise amplified by D or by a high K<sub>p</sub>
+
+Фильтр PV, уменьшить N или T<sub>d</sub>, убрать D
+A PV filter, reduce N or T<sub>d</sub>, remove D
+
+Пилообразные автоколебания с малой амплитудой
+A sawtooth limit cycle with a small amplitude
+
+Залипание или люфт клапана
+Valve stiction or backlash
+
+Проверить клапан (тест в ручном режиме), позиционер; не повышать K<sub>p</sub>
+Check the valve (a test in manual mode) and the positioner; do not raise K<sub>p</sub>
+
+Хорошо на одной нагрузке, плохо на другой
+Good at one load, bad at another
+
+Нелинейность объекта или клапана
+A nonlinear process or valve
+
+Адаптация по нагрузке, линеаризация характеристики клапана
+Gain scheduling, linearisation of the valve characteristic
+
+Контур раскачивается вместе с соседним
+The loop oscillates together with its neighbour
+
+Взаимосвязь контуров
+Interaction of the loops
+
+Разнести быстродействие в 3–5 раз, развязка, MPC
+Separate the speeds 3–5 times, decoupling, MPC
+
+Регулятор «уходит» в противоположную сторону
+The controller runs away in the opposite direction
+
+Неверное направление действия
+Wrong direction of action
+
+Переключить прямое/обратное действие
+Change direct/reverse action
+
+Прежде чем менять коэффициенты, проверьте, что датчик исправен и правильно масштабирован, клапан двигается без залипания, а такт опроса адекватен. По опыту аудитов, около трети плохо работающих контуров страдают от проблем с оборудованием, а не от настройки.
+Before changing the parameters check that the sensor is healthy and scaled correctly, the valve moves without stiction, and the sample time is adequate. Audits show that about a third of poorly working loops suffer from equipment problems, not from tuning.
+
+Чек-лист пусконаладки контура
+Loop commissioning checklist
+
+Что проверить до и после настройки
+What to check before and after tuning
+
+<b>Датчик:</b> диапазон и масштабирование совпадают в датчике, ПЛК и SCADA; единицы верные; сигнал не «плавает» без причины.
+<b>Sensor:</b> the range and scaling match in the sensor, the PLC and SCADA; the units are right; the signal does not drift without a reason.
+
+<b>Исполнительный механизм:</b> проходит полный ход; позиционер откалиброван; тест на залипание шагами по 1 % пройден.
+<b>Actuator:</b> goes through its full travel; the positioner is calibrated; the stiction test in 1 % steps is passed.
+
+<b>Знак объекта:</b> проверьте, растёт или падает PV при увеличении выхода, и выставьте инверсию в регуляторе.
+<b>Process sign:</b> check whether PV rises or falls when the output rises, and set the inversion in the controller.
+
+<b>Ограничения:</b> пределы выхода, скорость изменения выхода, безопасное положение при отказе датчика.
+<b>Limits:</b> output limits, output rate of change, the safe position on a sensor failure.
+
+<b>Программа:</b> постоянный такт вызова, фильтр PV, anti-windup, безударное переключение MAN↔AUTO.
+<b>Program:</b> a constant call interval, PV filter, anti-windup, bumpless transfer MAN↔AUTO.
+
+<b>Шаговый тест</b> в обе стороны и, по возможности, при разных нагрузках. По нему — модель K, T, L.
+<b>Step test</b> in both directions and, if possible, at different loads. It gives the model K, T, L.
+
+<b>Настройка:</b> расчёт коэффициентов, ввод, проверка ступенькой уставки и реакцией на возмущение.
+<b>Tuning:</b> calculate the parameters, enter them, check with a setpoint step and the response to a disturbance.
+
+<b>Документирование:</b> запишите коэффициенты, модель объекта и тренды «до» и «после» в паспорт контура.
+<b>Records:</b> write the parameters, the process model and the trends before and after into the loop record.
+
+Оценка качества работы контура
+Loop performance assessment
+
+Как понять, что контур работает хорошо, и когда перенастраивать
+How to tell that the loop works well and when to retune it
+
+Норма
+Normal
+
+О чём говорит отклонение
+What a deviation means
+
+Доля времени в автомате
+Share of time in automatic
+
+Операторы не доверяют контуру и держат его в ручном режиме
+Operators do not trust the loop and keep it in manual
+
+Доля времени в насыщении выхода
+Share of time with the output saturated
+
+Клапан мал, неверный режим или контуру не хватает ресурса
+The valve is too small, the operating mode is wrong or the loop lacks capacity
+
+Разброс ошибки (σ)
+Spread of the error (σ)
+
+сравнивать с допуском
+compare with the tolerance
+
+Рост со временем — износ клапана, изменение объекта
+Growth over time means valve wear or a change of the process
+
+Регулярные колебания
+Regular oscillations
+
+отсутствуют
+none
+
+Период ≈ P<sub>u</sub> — велик K<sub>p</sub>; период намного больше — велик интеграл или залипание клапана
+A period of ≈ P<sub>u</sub> means K<sub>p</sub> is too large; a much longer period means too much integral or valve stiction
+
+Ход клапана за смену
+Valve travel per shift
+
+минимально нужный
+as little as needed
+
+Лишняя «дрожь» выхода — шум, большая D или K<sub>p</sub>; износ сальника и позиционера
+Extra jitter of the output means noise, a large D or K<sub>p</sub>; it wears the packing and the positioner
+
+Перепроверяйте настройку после ремонта или замены клапана, изменения производительности, смены продукта и после сезонных переходов (зима/лето для теплоснабжения и вентиляции).
+Check the tuning again after a repair or replacement of the valve, a change of throughput or product, and after seasonal changes (winter/summer for heating and ventilation).
+
+Типичные ошибки
+Common mistakes
+
+Что чаще всего ломает хорошую настройку
+What most often spoils a good tuning
+
+Ошибка
+Mistake
+
+Чем грозит
+The risk
+
+Как избежать
+How to avoid it
+
+Коэффициенты одной формы ввели в регулятор другой формы
+Parameters of one form were entered in a controller of another form
+
+Неожиданно сильная или слабая реакция
+An unexpectedly strong or weak response
+
+Проверьте форму в документации ПЛК; используйте переключатель формы в калькуляторе
+Check the form in the PLC documentation; use the form switch in the calculator
+
+T<sub>i</sub> в секундах ввели как минуты (или наоборот)
+T<sub>i</sub> in seconds was entered as minutes (or the other way round)
+
+Интеграл в 60 раз слабее или сильнее
+The integral is 60 times weaker or stronger
+
+Сверяйте единицы в описании блока
+Check the units in the block description
+
+K<sub>i</sub> ввели вместо T<sub>i</sub>
+K<sub>i</sub> was entered instead of T<sub>i</sub>
+
+Интеграл совсем не тот
+A completely different integral
+
+K<sub>i</sub> = K<sub>p</sub>/T<sub>i</sub>; это разные величины
+K<sub>i</sub> = K<sub>p</sub>/T<sub>i</sub>; these are different quantities
+
+K<sub>p</sub> посчитали в физических единицах, а регулятор работает в %
+K<sub>p</sub> was calculated in physical units, but the controller works in %
+
+Ошибка в разы
+An error of several times
+
+Переведите K в %/% через диапазоны PV и выхода
+Convert K to %/% through the ranges of PV and the output
+
+Включили D на шумном расходе или уровне
+D was switched on for a noisy flow or level
+
+Дрожь выхода, износ клапана
+The output jitters, the valve wears out
+
+D только при заметном запаздывании и малом шуме
+D only with a noticeable dead time and little noise
+
+Поставили большой фильтр, «чтобы не шумело»
+A heavy filter was set to get rid of the noise
+
+Добавочное запаздывание, раскачка
+Extra dead time, oscillation
+
+T<sub>f</sub> ≤ L/5; иначе пересчитать настройку
+T<sub>f</sub> ≤ L/5; otherwise recalculate the tuning
+
+Лечат залипание клапана коэффициентами
+Valve stiction is treated by tuning
+
+Автоколебания остаются
+The limit cycle remains
+
+Тест на залипание, ремонт клапана
+A stiction test, repair of the valve
+
+Настроили на одной нагрузке при нелинейном объекте
+Tuned at one load with a nonlinear process
+
+На другой нагрузке колебания или вялость
+Oscillation or a sluggish response at another load
+
+Тесты на разных нагрузках, настройка по худшему случаю или адаптация
+Tests at different loads, tuning for the worst case or gain scheduling
+
+Внешний контур каскада не медленнее внутреннего
+The outer loop of a cascade is not slower than the inner one
+
+Контуры раскачивают друг друга
+The loops make each other oscillate
+
+Внешний в 3–5 раз медленнее
+The outer one 3–5 times slower
+
+Меняли несколько параметров сразу
+Several parameters were changed at once
+
+Непонятно, что помогло
+It is not clear what helped
+
+Один параметр за раз, тренд после каждого изменения
+One parameter at a time, a trend after each change
+
+<a href="#result" class="btn primary">Результат</a>
+<a href="#result" class="btn primary">Result</a>
+
+Коэффициенты
+Parameters
+
+Процесс
+Process
+
+Сбросить: вернуть исходные параметры
+Reset: return to the initial parameters
+
+Сбросить
+Reset
+
+Показать вторую настройку на том же объекте
+Show a second tuning on the same process
+
+Сравнить
+Compare
+
+Процесс и тренд
+Process and trend
+
+Время на графике
+Time on the chart
+
+Пуск
+Run
+
+Начать сначала
+Start over
+
+Скорость времени
+Time speed
+
+Весь график
+Whole chart
+
+Уставка, возмущение и режим
+Setpoint, disturbance and mode
+
+Уставка, %
+Setpoint, %
+
+Меньше: Уставка, %
+Less: Setpoint, %
+
+Больше: Уставка, %
+More: Setpoint, %
+
+Возмущение, %
+Disturbance, %
+
+Меньше: Возмущение, %
+Less: Disturbance, %
+
+Больше: Возмущение, %
+More: Disturbance, %
+
+Режим регулятора
+Controller mode
+
+Автомат
+Auto
+
+Ручной
+Manual
+
+Меньше: Выход в ручном, %
+Less: Manual output, %
+
+Выход в ручном, %
+Manual output, %
+
+Больше: Выход в ручном, %
+More: Manual output, %
+
+Рассчитать коэффициенты для этого объекта
+Calculate parameters for this process
+
+Показатели
+Performance
+
+считаются по PV без шума
+measured on PV without noise
+
+Клапан, %
+Valve, %
+
+Показать или скрыть A
+Show or hide A
+
+Показать или скрыть B
+Show or hide B
+
+Настройки модели
+Model settings
+
+Модель упрощённая. Коэффициенты нельзя переносить на работающий контур без шагового теста на нём. Стартовые значения считает вкладка <a href="#tune" id="toTune">«Настройка»</a>.
+The model is simplified. The parameters must not be used on a working loop without a step test on it. The <a href="#tune" id="toTune">“Tuning”</a> tab calculates starting values.
+
+Закрыть меню
+Close the menu
+
+Тема
+Theme
+
+«Авто»: как в телефоне или Windows
+“Auto”: as on the phone or in Windows
+
+Тёмная
+Dark
+
+Светлая
+Light
+
+Авто
+Auto
+
+Язык / Language
+Language / Язык
+
+Русский
+=
+
+Не гасить экран
+Keep the screen on
+
+пока идёт живой режим песочницы
+while the sandbox runs live
+
+Версия
+Version
+
+Проверить
+Check
+
+Как пользоваться
+How to use
+
+<b>Настройка.</b> Введите результат шагового теста или модель объекта и получите коэффициенты.
+<b>Tuning.</b> Enter the result of a step test or the process model and get the controller parameters.
+
+<b>Проверить в песочнице.</b> Кнопка под результатом показывает этот контур в движении: ход клапана и PV.
+<b>Try in the sandbox.</b> The button under the result shows this loop in motion: valve travel and PV.
+
+<b>Справочник.</b> Методы, структуры и признаки плохой настройки, поиск сверху.
+<b>Handbook.</b> Methods, structures and signs of bad tuning, with a search at the top.
+
+Ограничения модели
+Limits of the model
+
+Модель упрощённая. Коэффициенты нельзя переносить на работающий контур без шагового теста на нём.
+The model is simplified. The parameters must not be used on a working loop without a step test on it.
+
+Параметры процессов в песочнице типовые, это не данные реальных установок.
+The process parameters in the sandbox are typical, they are not data of real plants.
+
+Введённые данные хранятся только на этом устройстве.
+The data you enter is kept only on this device.
+
+Сбросить введённые данные
+Reset the entered data
+
+Расчёт и песочница вернутся к примеру, тема и язык останутся.
+The calculation and the sandbox return to the example, the theme and the language stay.
+
+ПИД-регулятор: расчёт Kp, Ti, Td по шаговому тесту, живая песочница с клапаном и справочник. Работает без интернета.
+PID controller: Kp, Ti, Td from a step test, a live sandbox with a valve, and a handbook. Works offline.
+
+Есть новая версия
+A new version is available
+
+Обновить
+Update
+
+Всё о ПИД-регуляторе в одном приложении: расчёт Kp, Ti, Td по кривой разгона, фото тренда или типу контура, живая песочница с клапаном и трендом в реальном времени, справочник с методами, графиками и симптомами. PID tuning, PID simulator, PID handbook на русском языке.
+Everything about the PID controller in one app: Kp, Ti, Td from a step response, a photo of the trend or the loop type, a live sandbox with a valve and a real-time trend, a handbook with methods, charts and symptoms. PID tuning, PID simulator, PID handbook in Russian and English.
+
+Клапан
+Valve
+
+сдвиг на входе объекта
+a shift at the process input
+
+м³/ч
+m³/h
+
+например, напор перед клапаном
+for example, the head before the valve
+
+бар
+bar
+
+например, отбор пара
+for example, steam consumption
+
+м
+m
+
+например, расход из бака
+for example, the outflow from the tank
+
+например, тепловая нагрузка
+for example, the heat load
+
+Па
+Pa
+
+Дымосос
+ID fan
+
+например, подача воздуха
+for example, the air supply
+
+Расход
+Flow
+
+Быстрый и шумный контур: T = 2 с, L = 0,5 с, клапан проходит весь ход за 5 с. У B Kp в 2,5 раза больше: он быстрее, но раскачивает расход и сильнее гоняет клапан из-за шума.
+A fast and noisy loop: T = 2 s, L = 0.5 s, the valve goes through its full travel in 5 s. Kp of B is 2.5 times higher: it is faster but makes the flow oscillate and works the valve harder because of the noise.
+
+Давление
+Pressure
+
+Давление пара в коллекторе: ёмкость сглаживает, T = 40 с, L = 3 с, поэтому Kp большой. У B Kp вдвое больше, чем у A.
+Steam pressure in a header: the volume smooths it, T = 40 s, L = 3 s, so Kp is large. Kp of B is twice that of A.
+
+Интегрирующий объект: при разнице притока и расхода в 10 % уровень уходит на 1 % шкалы в минуту. У B интеграл намного сильнее, и уровень качается.
+An integrating process: when the inflow and outflow differ by 10 %, the level moves by 1 % of the scale per minute. The integral of B is much stronger, and the level cycles.
+
+Медленный объект с заметным запаздыванием: T = 8 мин, L = 1,2 мин. A: PID, производная притормаживает перед уставкой. B: PI с тем же Kp, без производной.
+A slow process with a noticeable dead time: T = 8 min, L = 1.2 min. A: PID, the derivative brakes before the setpoint. B: PI with the same Kp, no derivative.
+
+Разрежение
+Draft
+
+Разрежение в топке держит дымосос: быстрый объект и сильный шум, а привод разгоняется не быстрее 5 % в секунду. B втрое сильнее A, но упирается в скорость привода и раскачивается.
+The draft in the furnace is held by the ID fan: a fast process and strong noise, and the drive changes by no more than 5 % per second. B is three times stronger than A but hits the rate limit of the drive and oscillates.
+
+Спокойный и резкий
+Calm and aggressive
+
+У B Kp вдвое больше, чем у A. PV от B поднимается быстрее, но контур дольше раскачивается: и после смены уставки, и после возмущения.
+Kp of B is twice that of A. PV of B rises faster, but the loop oscillates longer, both after a setpoint change and after a disturbance.
+
+Насыщение интегратора
+Integral windup
+
+Коэффициенты одинаковые, выход у обоих упирается в 100 %. У A защита включена, и выход уходит с упора вовремя. У B интеграл накопил лишнее и держит клапан открытым, пока PV проходит мимо уставки.
+The parameters are the same, both outputs reach 100 %. A has anti-windup, and its output leaves the limit in time. The integral of B has grown too much and keeps the valve open while PV passes the setpoint.
+
+Залипший клапан
+Sticking valve
+
+Клапан трогается рывком на 3 %. Колеблются оба контура: у B настройка мягче, но качания остались, только стали медленнее. Поставьте залипание 0 %, и они исчезнут.
+The valve moves in jerks of 3 %. Both loops oscillate: B is tuned more gently, but the cycling remains and is only slower. Set stiction to 0 %, and it will disappear.
+
+Нелинейный клапан
+Nonlinear valve
+
+Уставка идёт с 20 на 70 %, и клапан открывается с 61 до 91 %. Там он действует втрое сильнее. У A Kp подобран для малого открытия, и наверху контур раскачивается. B подобран по наибольшему усилению и спокоен везде. Клапан здесь равнопроцентный. Поставьте в настройках модели линейный: успокоится и A.
+The setpoint goes from 20 to 70 %, and the valve opens from 61 to 91 %. There it acts three times stronger. Kp of A was chosen for a small opening, and at the top the loop oscillates. B was tuned for the highest gain and is calm everywhere. The valve here is equal percentage. Choose a linear one in the model settings: A will calm down too.
+
+Нагрев и остывание
+Heating and cooling
+
+Печь греется с T = 8 мин, а остывает с T = 24 мин. A греет резко и перегревает, а лишнее тепло уходит втрое медленнее. B подходит к уставке без перегрева и успокаивается раньше, хотя Kp у него меньше.
+The furnace heats up with T = 8 min and cools down with T = 24 min. A heats hard and overheats, and the extra heat leaves three times slower. B reaches the setpoint without overheating and settles earlier, although its Kp is smaller.
+
+Большое запаздывание
+Long dead time
+
+Запаздывание 12 с больше инерции 10 с. A настроен под этот объект. B настроен для L = 4 с: там он хорош, а здесь раскачивает контур.
+The dead time of 12 s is longer than the time constant of 10 s. A is tuned for this process. B is tuned for L = 4 s: it is good there, but here it makes the loop oscillate.
+
+Качания уровня
+Level cycling
+
+Уровень сам не останавливается: пока приток не равен расходу, он растёт или падает. Kp одинаковый, но у B интеграл в 10 раз сильнее, и уровень медленно качается.
+The level does not stop by itself: while the inflow and outflow are not equal, it rises or falls. Kp is the same, but the integral of B is 10 times stronger, and the level cycles slowly.
+
+Шум и D
+Noise and D
+
+PV шумит на ±0,5 %. Регуляторы отличаются только производной: у B Td = 2 с. Отклонение после возмущения у B немного меньше, зато клапан ходит без остановки: сравните общий ход клапана.
+PV has noise of ±0.5 %. The controllers differ only in the derivative: B has Td = 2 s. The deviation of B after a disturbance is a little smaller, but its valve moves without a stop: compare the total valve travel.
+
+A: новый расчёт. B: настройка, которая была в песочнице.
+A: the new calculation. B: the tuning that was in the sandbox.
+
+A: ваш расчёт, цель «
+A: your calculation, goal “
+
+». B: цель «
+”. B: goal “
+
+» для того же объекта.
+” for the same process.
+
+Объект типовой, не ваш контур.
+A typical process, not your loop.
+
+Объект обратного действия показан зеркально.
+A reverse-acting process is shown mirrored.
+
+Взяты наибольшее усиление и меньшее T: так надёжнее
+The highest gain and the smaller T were taken: this is safer
+
+Показать вживую
+Show live
+
+Прокручивается вбок
+Scrolls sideways
+
+с
+s
+
+мин
+min
+
+ч
+h
+
+расход жидкости
+liquid flow
+
+давление жидкости
+liquid pressure
+
+давление газа
+gas pressure
+
+усредняющий уровень
+averaging level
+
+точный уровень
+tight level
+
+температура
+temperature
+
+скорость двигателя
+motor speed
+
+Плавно
+Smooth
+
+Быстро
+Fast
+
+Не удалось скопировать: выделите текст вручную
+Could not copy: select the text by hand
+
+SIMC (Скогестад), λ = L
+SIMC (Skogestad), λ = L
+
+AMIGO (Острём–Хэгглунд)
+AMIGO (Åström–Hägglund)
+
+IMC (Ривера–Морари)
+IMC (Rivera–Morari)
+
+Лямбда-настройка, λ = T
+Lambda tuning, λ = T
+
+Циглер–Никольс, кривая разгона
+Ziegler–Nichols, reaction curve
+
+Циглер–Никольс, по Ku и Pu
+Ziegler–Nichols, by Ku and Pu
+
+Тирес–Люйбен
+Tyreus–Luyben
+
+Пессен
+Pessen
+
+ZN «небольшое перерегулирование»
+ZN “some overshoot”
+
+ZN «без перерегулирования»
+ZN “no overshoot”
+
+Коэн–Кун
+Cohen–Coon
+
+CHR: уставка, 0 %
+CHR: setpoint, 0 %
+
+CHR: уставка, 20 %
+CHR: setpoint, 20 %
+
+CHR: возмущение, 0 %
+CHR: disturbance, 0 %
+
+CHR: возмущение, 20 %
+CHR: disturbance, 20 %
+
+Введите положительные Ku и Pu.
+Enter positive Ku and Pu.
+
+Выход и уровень должны измениться: проверьте значения «было» и «стало».
+The output and the level must change: check the values “before” and “after”.
+
+Введите время изменения уровня больше нуля и задержку не меньше нуля.
+Enter a time of the level change above zero and a dead time of zero or more.
+
+Введите скачок нагрузки и допустимое отклонение уровня больше нуля.
+Enter a load step and a permitted level deviation above zero.
+
+Выход и PV должны измениться: проверьте значения «было» и «стало».
+The output and PV must change: check the values “before” and “after”.
+
+Время для 63 % должно быть больше, чем для 28 %.
+The time for 63 % must be longer than for 28 %.
+
+Введите K (не ноль), а также положительные T и L. Если запаздывания почти нет, задайте небольшое L, например 0,05·T.
+Enter K (not zero) and positive T and L. If there is almost no dead time, set a small L, for example 0.05·T.
+
+Для контура «
+For the loop type “
+
+» обычно используют
+” the usual choice is a
+
+-регулятор.
+ controller.
+
+Без модели безопаснее начать с PI-регулятора.
+Without a model it is safer to start with a PI controller.
+
+Выбран PI: для уровня производная обычно не нужна, она усиливает рябь поверхности.
+PI is chosen: level usually needs no derivative, it amplifies the ripple of the surface.
+
+Выбран PI: запаздывание мало (L/T =
+PI is chosen: the dead time is short (L/T =
+
+), производная почти ничего не даст.
+), a derivative would add almost nothing.
+
+Выбран PID: заметное запаздывание (L/T =
+PID is chosen: a noticeable dead time (L/T =
+
+), производная ускорит контур.
+), a derivative makes the loop faster.
+
+Выбран PI: запаздывание велико (L/T =
+PI is chosen: the dead time is long (L/T =
+
+), производная здесь не помогает.
+), a derivative does not help here.
+
+типовые значения для контура «
+typical values for the loop type “
+
+»
+”
+
+уменьшен
+reduced
+
+увеличен
+increased
+
+на 30 %
+by 30 %
+
+SIMC для интегрирующих объектов, λ =
+SIMC for integrating processes, λ =
+
+: быстрее не даёт запаздывание
+: the dead time does not allow a faster loop
+
+SIMC (Скогестад), желаемая скорость контура λ =
+SIMC (Skogestad), desired loop speed λ =
+
+Циглер–Никольс по Ku и Pu
+Ziegler–Nichols by Ku and Pu
+
+, K<sub>p</sub> уменьшен на 25 %
+, K<sub>p</sub> reduced by 25 %
+
+Циглер–Никольс «без перерегулирования»
+Ziegler–Nichols “no overshoot”
+
+уст.
+SP
+
+время,
+time,
+
+: колебания не затухают
+: the oscillations do not decay
+
+Ku — наименьший коэффициент P-регулятора, при котором PV колеблется с постоянной амплитудой. Pu — период этих колебаний: время между соседними пиками.
+Ku is the lowest gain of a P controller at which PV oscillates with a constant amplitude. Pu is the period of these oscillations: the time between neighbouring peaks.
+
+выход
+output
+
+время
+time
+
+После ступеньки выхода уровень меняется с постоянной скоростью и сам не останавливается. Чем больше ступенька, тем быстрее.
+After an output step the level changes at a constant rate and does not stop by itself. The larger the step, the faster.
+
+ступенька Δu
+step Δu
+
+Ступенька выхода в момент 0. L — запаздывание до начала реакции PV, T — время от начала реакции до 63 % пути. Сейчас по вашим данным: L =
+The output step is at time 0. L is the dead time before PV responds, T is the time from the start of the response to 63 % of the way. With your data now: L =
+
+K — во сколько раз изменение PV больше ступеньки выхода. L — запаздывание до начала реакции, T — время от начала реакции до 63 % нового значения.
+K is how many times the change of PV is larger than the output step. L is the dead time before the response, T is the time from the start of the response to 63 % of the new value.
+
+Модель объекта
+Process model
+
+1 % выхода двигает уровень на
+1 % of output moves the level by
+
+% в минуту
+% per minute
+
+Нет результата
+No result
+
+авто:
+auto:
+
+усиление
+gain
+
+время интегрирования
+integral time
+
+время дифференцирования
+derivative time
+
+зона пропорциональности
+proportional band
+
+повт./мин
+repeats/min
+
+-регулятор
+ controller
+
+большой запас устойчивости
+large stability margin
+
+нормальный запас устойчивости
+normal stability margin
+
+контур на грани устойчивости
+the loop is on the edge of stability
+
+Уровень уйдёт на <b class="mono">
+The level will move by <b class="mono">
+
+%</b> при допуске ±
+%</b> with a tolerance of ±
+
+Вернётся за ≈ <b class="mono">
+It will return in ≈ <b class="mono">
+
+в допуск не укладывается: мешает запаздывание
+exceeds the tolerance: the dead time is in the way
+
+Перерегулирование ≈ <b class="mono">
+Overshoot ≈ <b class="mono">
+
+Установление
+Settling time
+
+дольше
+over
+
+ориентир: уточните шаговым тестом
+a guide value: refine it with a step test
+
+без модели запас устойчивости не оценить
+the stability margin cannot be rated without a model
+
+<b>Объект прямого действия:</b>
+<b>Direct-acting process:</b>
+
+при увеличении выхода уровень растёт, клапан стоит на притоке.
+when the output rises, the level rises; the valve is on the inflow.
+
+Настройка в ПЛК: Siemens PID_Compact — «Инверсия регулирования» выключена; Rockwell PIDE — ControlAction = «E = SP − PV»
+PLC setting: Siemens PID_Compact, “Invert control logic” is off; Rockwell PIDE, ControlAction = “E = SP − PV”
+
+<b>Объект обратного действия:</b>
+<b>Reverse-acting process:</b>
+
+при увеличении выхода уровень падает, клапан стоит на сливе.
+when the output rises, the level falls; the valve is on the outflow.
+
+Настройка в ПЛК: Siemens PID_Compact — «Инверсия регулирования» включена; Rockwell PIDE — ControlAction = «E = PV − SP».
+PLC setting: Siemens PID_Compact, “Invert control logic” is on; Rockwell PIDE, ControlAction = “E = PV − SP”.
+
+Если объект таким не кажется, проверьте значения «было» и «стало» или знак K
+If the process is not like that, check the values “before” and “after” or the sign of K
+
+при увеличении выхода PV растёт (K &gt; 0), как при нагреве.
+when the output rises, PV rises (K &gt; 0), as in heating.
+
+Настройка в ПЛК: Siemens PID_Compact — «Инверсия регулирования» выключена; Rockwell PIDE — ControlAction = «E = SP − PV».
+PLC setting: Siemens PID_Compact, “Invert control logic” is off; Rockwell PIDE, ControlAction = “E = SP − PV”.
+
+при увеличении выхода PV падает (K &lt; 0), как при охлаждении.
+when the output rises, PV falls (K &lt; 0), as in cooling.
+
+Если объект таким не кажется, проверьте значения «было» и «стало» или знак K.
+If the process is not like that, check the values “before” and “after” or the sign of K.
+
+Как посчитано:
+Calculated by:
+
+Запаздывание очень мало: реальные шум и такт опроса ограничат K<sub>p</sub>, начните с меньшего значения.
+The dead time is very short: real noise and the sample time will limit K<sub>p</sub>, start with a smaller value.
+
+-регулятор (
+ controller (
+
+Стандартная форма: Kp =
+Standard form: Kp =
+
+Параллельная форма: Kp =
+Parallel form: Kp =
+
+Отклон.
+Deviation
+
+Возврат
+Return
+
+Отклонение уровня и время возврата посчитаны моделированием скачка нагрузки. Эти методы смотрят только на запаздывание L, поэтому для бака дают жёсткую настройку: клапан будет ходить сильно.
+The level deviation and the return time are calculated by simulating a load step. These methods look only at the dead time L, so for a tank they give a tight tuning: the valve will move a lot.
+
+Перерегулирование и время установления посчитаны моделированием по введённой модели.
+The overshoot and the settling time are calculated by simulation with the entered model.
+
+нет варианта
+no variant for
+
+нужна модель объекта
+needs a process model
+
+не для уровня
+not for level
+
+неуст.
+unstable
+
+График строится по модели объекта.
+The chart needs a process model.
+
+Нет данных
+No data
+
+Сделайте шаговый тест и выберите «Кривая разгона».
+Make a step test and choose “Step response”.
+
+скачок нагрузки
+load step
+
+ступенька уставки, затем возмущение
+a setpoint step, then a disturbance
+
+уровень, % от уставки
+level, % from the setpoint
+
+выход, % от начального
+output, % from the initial value
+
+выход (u)
+output (u)
+
+допуск
+tolerance
+
+возмущение
+disturbance
+
+— ваш выбор
+(your choice)
+
+(неустойчиво)
+(unstable)
+
+пунктир — уставка
+dashed line: setpoint
+
+бак сглаживает скачки, клапан ходит мягко
+the tank absorbs the steps, the valve moves gently
+
+уровень стоит точно, клапан ходит сильнее
+the level stands exactly, the valve moves more
+
+Введите положительные d и a
+Enter positive d and a
+
+Ku подставлен
+Ku is filled in
+
+Коэффициенты скопированы
+Parameters copied
+
+Код скопирован
+Code copied
+
+На изображении — фотография или снимок экрана тренда шагового теста объекта регулирования (SCADA, панель оператора, самописец или график).
+The image is a photo or a screenshot of the trend of a step test of a controlled process (SCADA, operator panel, recorder or chart).
+
+Оператор в ручном режиме скачком изменил выход регулятора (OP, CV, MV, выход, %), и технологическая переменная PV плавно перешла к новому значению.
+The operator changed the controller output in one step in manual mode (OP, CV, MV, output, %), and the process variable PV moved smoothly to a new value.
+
+Определи по графику:
+Read from the chart:
+
+- u_before и u_after — значение выхода до и после ступеньки (null, если кривой выхода не видно);
+- u_before and u_after: the output before and after the step (null if the output curve is not visible);
+
+- pv_before — установившееся значение PV до ступеньки, pv_after — новое установившееся значение PV;
+- pv_before: the settled PV before the step, pv_after: the new settled PV;
+
+- t28 — сколько времени прошло ОТ МОМЕНТА СТУПЕНЬКИ выхода до момента, когда PV прошла 28,3 % пути от pv_before к pv_after;
+- t28: how much time passed FROM THE MOMENT OF THE OUTPUT STEP to the moment when PV had covered 28.3 % of the way from pv_before to pv_after;
+
+- t63 — то же для 63,2 % пути;
+- t63: the same for 63.2 % of the way;
+
+- time_unit — единица, в которой ты указал t28 и t63: "s", "min" или "h". Если по оси подписано время суток, переведи разницу в секунды или минуты.
+- time_unit: the unit of your t28 and t63: "s", "min" or "h". If the axis shows the time of day, convert the difference to seconds or minutes.
+
+Значения читай по подписям осей и сетке. Если кривых несколько, PV — та, что реагирует на ступеньку плавно и с задержкой.
+Read the values from the axis labels and the grid. If there are several curves, PV is the one that responds to the step smoothly and with a delay.
+
+Если график не похож на шаговый тест или значения прочитать нельзя, верни ok: false и коротко объясни причину по-русски в reason.
+If the chart does not look like a step test or the values cannot be read, return ok: false and briefly explain the reason in English in reason.
+
+Ответь только JSON такого вида:
+Answer only with JSON of this form:
+
+{"ok": true, "reason": "", "u_before": 40, "u_after": 50, "pv_before": 30, "pv_after": 50, "t28": 5.3, "t63": 12, "time_unit": "s", "confidence": "high", "notes": "2–3 коротких предложения по-русски: какие кривые и шкалы ты использовал и что пришлось оценить на глаз"}
+{"ok": true, "reason": "", "u_before": 40, "u_after": 50, "pv_before": 30, "pv_after": 50, "t28": 5.3, "t63": 12, "time_unit": "s", "confidence": "high", "notes": "2–3 short sentences in English: which curves and scales you used and what had to be estimated by eye"}
+
+confidence: "high", если значения хорошо читаются по шкалам; "medium", если часть пришлось оценивать; "low", если график плохо виден.
+confidence: "high" if the values are easy to read from the scales; "medium" if some had to be estimated; "low" if the chart is hard to see.
+
+<b>Не удалось распознать график.</b>
+<b>The chart could not be read.</b>
+
+Попробуйте сфотографировать ровнее и крупнее, чтобы были видны подписи осей.
+Try a straighter and closer photo in which the axis labels are visible.
+
+<b>Значения прочитались не полностью.</b>
+<b>Some values could not be read.</b>
+
+Проверьте, что на фото видна вся ступенька и установившиеся участки до и после неё.
+Check that the photo shows the whole step and the settled parts before and after it.
+
+читается уверенно
+read with confidence
+
+часть значений оценена на глаз
+some values were estimated by eye
+
+график виден плохо
+the chart is hard to see
+
+точность не указана
+accuracy not stated
+
+<b>Поля заполнены. Проверьте числа и поправьте, если нужно.</b>
+<b>The fields are filled in. Check the numbers and correct them if needed.</b>
+
+Кривая выхода на фото не найдена: введите значения выхода «было» и «стало» вручную.
+The output curve was not found in the photo: enter the output values “before” and “after” by hand.
+
+Слишком много запросов. Попробуйте через минуту.
+Too many requests. Try again in a minute.
+
+Войдите в Claude заново и повторите.
+Sign in to Claude again and repeat.
+
+Этот файл не подходит. Выберите фото в формате JPEG или PNG.
+This file does not fit. Choose a photo in JPEG or PNG format.
+
+Claude не стал анализировать это изображение. Попробуйте другое фото.
+Claude did not analyse this image. Try another photo.
+
+Не получилось разобрать ответ. Нажмите «Распознать по фото» ещё раз.
+The answer could not be read. Press “Read from a photo” again.
+
+Ответ пустой. Попробуйте другое, более чёткое фото.
+The answer is empty. Try another, clearer photo.
+
+Файл слишком большой. Выберите фото поменьше.
+The file is too large. Choose a smaller photo.
+
+<b>Анализирую график…</b>
+<b>Analysing the chart…</b>
+
+Обычно это занимает 10–60 секунд.
+This usually takes 10–60 seconds.
+
+Анализ остановлен.
+The analysis was stopped.
+
+Распознавание по фото сейчас недоступно. Введите значения вручную.
+Reading from a photo is not available now. Enter the values by hand.
+
+Не удалось связаться с Claude. Попробуйте ещё раз чуть позже.
+Could not reach Claude. Try again a little later.
+
+" text-anchor="end">Q — расход, %
+" text-anchor="end">Q, flow, %
+
+Влияние Kp
+Effect of Kp
+
+Влияние Ti
+Effect of Ti
+
+Влияние Td
+Effect of Td
+
+ход клапана, %
+valve travel, %
+
+Характеристики клапана
+Valve characteristics
+
+/(иями|ями|ами|ого|его|ому|ему|ыми|ими|ией|иях|ах|ях|ов|ев|ей|ой|ый|ий|ая|яя|ое|ее|ые|ие|ую|юю|ом|ем|ам|ям|ия|ии|ию|[аяоеыиуюьй]|(?<=[a-z]{3})s)$/
+=
+
+ё
+=
+
+е
+=
+
+мертв зон, зон нечувств, deadband, dead band, dead zone, deadzone
+=
+
+мертв врем, запаздыв, dead time, deadtime, delay
+=
+
+автонастр, самонастр, автотюн, autotun, auto-tun, pretuning, fine tuning
+=
+
+автоколеб, колеб, раскачив, раскачк, hunting, oscillat, cycling, limit cycle
+=
+
+перерегулир, заброс, overshoot
+=
+
+залипа, stiction, stick
+=
+
+люфт, backlash
+=
+
+насыщен, windup, anti-windup, saturat
+=
+
+упрежден, feedforward, feed-forward
+=
+
+каскад, cascade
+=
+
+безударн, bumpless
+=
+
+уставк, уставок, setpoint, set point
+=
+
+статическ ошибк, не доходит, не держ, не достига, offset, steady-state error, constant error
+=
+
+обратн действ, противоположн сторон, инверси, invert, inversion, revers, opposite direction
+=
+
+настройк, настроек, tuning, tune
+=
+
+задвижк, задвижек, клапан, valve
+=
+
+уровен, уровн, level
+=
+
+температур, temperature
+=
+
+давлен, pressure
+=
+
+расход, flow
+=
+
+шум, noise
+=
+
+фильтр, filter
+=
+
+такт, период опрос, дискретизац, sampling, sample time, call interval
+=
+
+ручн, manual
+=
+
+/^(а|в|во|и|из|как|на|не|о|об|от|по|при|с|со|у|что|the|a|an|of|to|in|on|for|is|and|or|at|with|by|it|how|what)$/
+=
+
+разделе
+section
+
+разделах
+sections
+
+Нашлось в
+Found in
+
+. Откройте раздел, найденное отмечено.
+. Open a section, the matches are marked.
+
+Ничего не нашлось. Попробуйте одно слово или его начало.
+Nothing found. Try one word or its beginning.
+
+Числа из вашего расчёта во вкладке «Настройка»:
+Numbers from your calculation on the “Tuning” tab:
+
+Расчёта сейчас нет, поэтому вместо чисел прочерки. Введите данные во вкладке «Настройка».
+There is no calculation now, so dashes stand for the numbers. Enter the data on the “Tuning” tab.
+
+усиление: на сколько % меняется PV от 1 % выхода
+gain: how many % PV changes per 1 % of output
+
+инерция: время от начала реакции до 63 % пути
+time constant: from the start of the response to 63 % of the way
+
+T вниз, {u}
+T down, {u}
+
+инерция, когда PV снижается; пусто — как вверх
+time constant when PV falls; empty: the same as up
+
+как вверх
+as up
+
+Скорость, 1/{u}
+Rate, 1/{u}
+
+на сколько % в {u} меняется PV от 1 % выхода
+how many % PV changes in 1 {u} per 1 % of output
+
+запаздывание до начала реакции
+dead time before the response starts
+
+усиление, % выхода на % PV
+gain, % of output per % of PV
+
+время интегрирования, 0 — без интеграла
+integral time, 0: no integral
+
+Kp/Ti, 0 — без интеграла
+Kp/Ti, 0: no integral
+
+время дифференцирования, 0 — без D
+derivative time, 0: no D
+
+Kp·Td, 0 — без D
+Kp·Td, 0: no D
+
+Выход, минимум, %
+Output, minimum, %
+
+Выход, максимум, %
+Output, maximum, %
+
+Интегральная часть, минимум, %
+Integral part, minimum, %
+
+пусто — без предела
+empty: no limit
+
+Интегральная часть, максимум, %
+Integral part, maximum, %
+
+Фильтр D, N
+D filter, N
+
+постоянная фильтра Td/N: меньше N — сильнее фильтр, 0 — без фильтра
+filter time constant Td/N: smaller N, heavier filter; 0: no filter
+
+Зона нечувствительности, ±%
+Deadband, ±%
+
+внутри неё ошибка считается нулевой
+inside it the error counts as zero
+
+Скорость хода, %/{u}
+Travel rate, %/{u}
+
+пусто — клапан успевает мгновенно
+empty: the valve moves instantly
+
+мгновенно
+instant
+
+Залипание, %
+Stiction, %
+
+шток стоит, пока команда не уйдёт дальше
+the stem stands until the command moves further than this
+
+Люфт, %
+Backlash, %
+
+свободный ход при смене направления
+free travel when the direction changes
+
+Шум PV, ±%
+PV noise, ±%
+
+помеха измерения, при сравнении одинаковая
+measurement noise, the same for both in a comparison
+
+Такт расчёта, {u}
+Sample time, {u}
+
+как часто вызывается регулятор
+how often the controller is called
+
+Уставка в начале, %
+Setpoint at the start, %
+
+PV стартует с этого же значения
+PV starts from the same value
+
+Уставка после ступеньки, %
+Setpoint after the step, %
+
+Момент ступеньки, {u}
+Time of the step, {u}
+
+Выход в начале, %
+Output at the start, %
+
+при нём объект стоит на месте
+the process stands still at this output
+
+Возмущение, % выхода
+Disturbance, % of output
+
+как если бы клапан сам сместился, 0 — нет
+as if the valve had moved by itself, 0: none
+
+Момент возмущения, {u}
+Time of the disturbance, {u}
+
+Момент ступеньки выхода, {u}
+Time of the output step, {u}
+
+до неё выход равен начальному
+before it the output has its initial value
+
+Перейти в ручной, {u}
+Switch to manual, {u}
+
+Вернуть автомат, {u}
+Return to automatic, {u}
+
+безударно: интеграл подстроен под выход
+bumpless: the integral is adjusted to the output
+
+Длина графика, {u}
+Chart length, {u}
+
+" data-d="-1" aria-label="Меньше:
+" data-d="-1" aria-label="Less:
+
+" data-d="1" aria-label="Больше:
+" data-d="1" aria-label="More:
+
+Из расчёта
+From the calculation
+
+Примеры сравнения A и B
+Examples for comparing A and B
+
+Объект
+Process
+
+Тип объекта
+Process type
+
+Самовырав­нивающийся
+Self-regulating
+
+Интегри­рующий
+Integrating
+
+Единица времени
+Time unit
+
+секунды
+seconds
+
+минуты
+minutes
+
+Единица общая для всей страницы, при переключении числа не пересчитываются. Объект обратного действия задавайте без минуса: картина будет зеркальной.
+The unit is common for the whole page, the numbers are not converted when you change it. Enter a reverse-acting process without the minus sign: the picture will be mirrored.
+
+Регулятор
+Controller
+
+Запись коэффициентов
+Form of the parameters
+
+Защита от насыщения
+Anti-windup
+
+интеграл не копится, пока выход на упоре
+the integral does not grow while the output is at its limit
+
+" aria-label="Защита от насыщения,
+" aria-label="Anti-windup,
+
+Скопировать B
+Copy B
+
+Перенести A в B
+Copy A to B
+
+Перенести B в A
+Copy B to A
+
+Коэффициенты для копирования
+Parameters to copy
+
+Характеристика: расход от хода
+Characteristic: flow against travel
+
+Расходная характеристика клапана
+Flow characteristic of the valve
+
+Линейная
+Linear
+
+Равнопро­центная
+Equal percentage
+
+Измерение
+Measurement
+
+Ход опыта
+The experiment
+
+Ручной на время
+Manual for a while
+
+, регулятор
+, controller
+
+: нужно число от
+: enter a number from
+
+до
+to
+
+. На графике прежнее значение.
+. The chart shows the former value.
+
+минимум выхода должен быть меньше максимума.
+the output minimum must be below the maximum.
+
+минимум интегральной части должен быть меньше максимума.
+the integral part minimum must be below the maximum.
+
+Такт слишком мал для такой длины графика: увеличьте такт или сократите график.
+The sample time is too short for this chart length: increase it or shorten the chart.
+
+Такт слишком велик: на графике меньше 10 вызовов регулятора.
+The sample time is too long: fewer than 10 controller calls on the chart.
+
+Возврат в автомат должен быть позже перехода в ручной.
+The return to automatic must come after the switch to manual.
+
+усиление при начальном открытии клапана
+gain at the initial valve opening
+
+на сколько % меняется PV от 1 % расхода через клапан
+how many % PV changes per 1 % of flow through the valve
+
+включена
+on
+
+выключена
+off
+
+Скопировать A
+Copy A
+
+Скопировать коэффициенты
+Copy the parameters
+
+выкл
+off
+
+зона ±
+deadband ±
+
+скорость
+rate
+
+равнопроцентный,
+equal percentage,
+
+залипание
+stiction
+
+%, люфт
+%, backlash
+
+, ход
+, travel
+
+шум ±
+noise ±
+
+%, такт
+%, sample time
+
+ручной режим, выход
+manual mode, output
+
+уставка
+setpoint
+
+%, возмущение
+%, disturbance
+
+, ручной с
+, manual from
+
+Клапан действует одинаково при любом открытии.
+The valve acts the same at any opening.
+
+так же
+the same
+
+в
+about
+
+раза сильнее
+times stronger
+
+раза слабее
+times weaker
+
+Расход растёт тем быстрее, чем больше открыт клапан (R = 50, перепад постоянный).
+The flow rises faster the more the valve is open (R = 50, constant pressure drop).
+
+Скорость задана для начального открытия
+The rate is set for the initial opening
+
+%. При
+%. At
+
+% клапан действует
+% the valve acts
+
+Для PV
+For PV
+
+% не хватит и полного открытия.
+% even full opening is not enough.
+
+При PV
+At PV
+
+% клапан открыт на
+% the valve opening is
+
+%, и 1 % хода меняет PV на
+%, and 1 % of travel changes PV by
+
+Ручной режим: регулятор не работает.
+Manual mode: the controller does not work.
+
+Ручной режим, ступенька выхода
+Manual mode, output step
+
+PV меняется со скоростью
+PV changes at
+
+% в
+% per
+
+секунду
+second
+
+минуту
+minute
+
+и сама не останавливается.
+and does not stop by itself.
+
+PV изменилась на
+PV changed by
+
+%, 63 % пути пройдено через
+%, 63 % of the way was covered in
+
+PV ушла выше шкалы, до
+PV went above the scale, to
+
+%. Датчик показывает упор 100 %, и регулятор видит только его.
+%. The sensor stays at 100 %, and the controller sees only that.
+
+с момента пуска
+since the start
+
+за весь график
+over the whole chart
+
+Перерегулирование
+Overshoot
+
+от величины ступеньки
+of the step size
+
+Время установления
+Settling time
+
+до полосы ±2 % ступеньки
+to a band of ±2 % of the step
+
+Отклонение после возмущения
+Deviation after a disturbance
+
+наибольшее, % шкалы
+the largest, % of the scale
+
+сумма модуля ошибки
+sum of the absolute error
+
+Общий ход привода
+Total drive travel
+
+Общий ход клапана
+Total valve travel
+
+идёт
+running
+
+не успел
+not settled
+
+перерегулирование, установление, ход клапана
+overshoot, settling time, valve travel
+
+перерегулирование
+overshoot
+
+, установление
+, settling time
+
+возмущение снято
+disturbance removed
+
+ручной
+manual
+
+автомат
+automatic
+
+дымосос
+fan
+
+клапан
+valve
+
+: PV от A
+: PV of A
+
+, PV от B
+, PV of B
+
+%, выход
+%, output
+
+объект
+process
+
+топка
+furnace
+
+и процесс, контур
+and the process, loop
+
+ручной режим
+manual mode
+
+держит
+held
+
+например,
+for example,
+
+Пауза
+Pause
+
+Дальше
+Resume
+
+×1: реальное время
+×1: real time
+
+×60: секунда на экране = минута процесса
+×60: a second on the screen = a minute of the process
+
+: секунда на экране =
+: a second on the screen =
+
+с процесса
+s of the process
+
+Настройка
+Tuning
+
+перенесена в
+copied to
+
+, песочница ПИД
+, PID sandbox
+
+Коэффициенты из песочницы ПИД
+Parameters from the PID sandbox
+
+выключено
+off
+
+%, фильтр D: N =
+%, D filter: N =
+
+, зона нечувствительности ±
+, deadband ±
+
+%, защита от насыщения
+%, anti-windup
+
+, интегральная часть от
+, integral part from
+
+Проверено только на модели: перед вводом нужен шаговый тест на контуре.
+Checked only on a model: a step test on the loop is needed before you enter them.
+
+скопированы
+copied
+
+Буфер недоступен: скопируйте текст из поля
+The clipboard is not available: copy the text from the field
+
+у вас последняя версия
+you have the latest version
+
+нет связи с сайтом, приложение работает и без неё
+no connection to the site, the app works without it
+
+новая версия загружена
+a new version is loaded
+
+загрузка не удалась, работает прежняя
+the download failed, the former version works
+
+проверяю…
+checking…
+
+Точно сбросить? Нажмите ещё раз
+Reset for sure? Press again

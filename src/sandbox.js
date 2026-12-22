@@ -19,13 +19,13 @@ const KEY = 'pid-sandbox-v1';
 const fmt = (x, d = 4) => {
   if (x === null || !isFinite(x)) return '—';
   const s = Math.abs(x) >= 1000 ? String(Math.round(x)) : String(+x.toPrecision(d));
-  return (s.includes('e') ? (+x).toFixed(8).replace(/0+$/, '') : s).replace('.', ',').replace('-', '−');
+  return (s.includes('e') ? (+x).toFixed(8).replace(/0+$/, '') : s).replace('.', window.pidApp.dec).replace('-', '−');
 };
 const fix = (x, n = 1) =>
   x
     .toFixed(n)
-    .replace('.', ',')
-    .replace(/^-(0,0*)$/, '$1')
+    .replace(/^-(0\.?0*)$/, '$1')
+    .replace('.', window.pidApp.dec)
     .replace('-', '−');
 const unit = () => (S.unit === 'min' ? 'мин' : 'с');
 const clone = (o) => JSON.parse(JSON.stringify(o));
@@ -125,8 +125,7 @@ function setOwn(o) {
       id: 'own',
       proc: 1,
       name: 'Из расчёта',
-      see: o.see,
-      note: o.note,
+      ...window.pidApp.about(o),
       make: () => base(clone(o.S)),
     }); /* base adds what an older saved object lacks */
   options();

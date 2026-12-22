@@ -1,5 +1,36 @@
 <meta name="claude:search" content="Всё о ПИД-регуляторе в одном приложении: расчёт Kp, Ti, Td по кривой разгона, фото тренда или типу контура, живая песочница с клапаном и трендом в реальном времени, справочник с методами, графиками и симптомами. PID tuning, PID simulator, PID handbook на русском языке.">
 <meta name="claude:viewport-fit-sides" content="cover">
+<script>
+/* An artifact is one page, so the English one is kept at the end of the Russian one (#pageEn).
+   When English is chosen, the rest of this file is read as plain text, nothing of it runs, and the English page takes the place */
+window.pidLang = () => location.reload();
+{
+  const root = document.documentElement;
+  let lang;
+  try { lang = localStorage.getItem('pid-lang'); } catch (e) {}
+  const swap = () => {
+    const rest = document.querySelector('plaintext').textContent, from = rest.indexOf('>', rest.lastIndexOf('id="pageEn"')) + 1;
+    const page = new DOMParser().parseFromString(JSON.parse(rest.slice(from, rest.indexOf('<', from))), 'text/html'), scripts = page.querySelectorAll('script');
+    root.lang = 'en';
+    document.title = page.title;
+    document.getElementById('wait').remove();
+    document.head.append(...page.head.querySelectorAll('style, link, script'));
+    document.body.replaceWith(page.body);
+    for (const old of scripts) { /* a parsed script does not run, its copy does */
+      const s = document.createElement('script');
+      s.text = old.text;
+      old.replaceWith(s);
+    }
+    if (!window.pidBox) throw new Error('the English page has not started');
+  };
+  if (root.lang === 'ru' && lang === 'en') {
+    document.write(`<style id="wait">body { background: ${root.dataset.ui ? '#fff' : '#0e151a'}; }</style><plaintext hidden>`);
+    addEventListener('DOMContentLoaded', () => {
+      try { swap(); } catch (e) { localStorage.setItem('pid-lang', 'ru'); location.reload(); }
+    });
+  }
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <script>/* Added by a script, so the text does not wait for the font server */

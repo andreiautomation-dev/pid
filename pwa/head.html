@@ -1,3 +1,8 @@
+<script>
+/* Each language has its own page. The app always starts from the Russian one, which hands over at once: nothing below runs or shows */
+window.pidLang = (lang) => location.replace((lang === 'en' ? 'en.html' : './') + location.hash);
+try { if (document.documentElement.lang === 'ru' && localStorage.getItem('pid-lang') === 'en') { document.write('<plaintext hidden>'); window.pidLang('en'); } } catch (e) {}
+</script>
 <meta name="description" content="ПИД-регулятор: расчёт Kp, Ti, Td по шаговому тесту, живая песочница с клапаном и справочник. Работает без интернета.">
 <meta name="theme-color" content="#0e151a">
 <link rel="manifest" href="manifest.webmanifest">

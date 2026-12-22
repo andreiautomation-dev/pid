@@ -180,17 +180,27 @@ window.pidApp = (() => {
       },
     });
   }
+  /* The words about the object. Only the facts are saved with it, so the words follow the language of the page */
+  function about({ say, see, note }) {
+    if (!say) return root.lang === 'ru' ? { see, note } : {}; /* saved by 1.6 or earlier, in Russian */
+    const [a, b] = say.goals.map((g) => window.pidTune.goals[g].name);
+    return {
+      see: say.back
+        ? 'A: новый расчёт. B: настройка, которая была в песочнице.'
+        : `A: ваш расчёт, цель «${a}». B: цель «${b}» для того же объекта.`,
+      note: say.typical ? 'Объект типовой, не ваш контур.' : say.mirror ? 'Объект обратного действия показан зеркально.' : '',
+    };
+  }
   function tryOut(r) {
     if (!canTry(r)) return;
     const sec = { s: 1, min: 60, h: 3600 }[r.unit],
       alt = r.goal === 'fast' ? 'bal' : 'fast';
     let S,
-      note = '',
-      spd = 0,
-      see = `A: ваш расчёт, цель «${r.goals[r.goal].name}». B: цель «${r.goals[alt].name}» для того же объекта.`;
+      spd = 0;
+    const say = { goals: [r.goal, alt] };
     if (r.m.none) {
       S = typical(r, sec, alt);
-      note = 'Объект типовой, не ваш контур.';
+      say.typical = true;
     } else {
       const unit = r.unit === 's' ? 's' : 'min',
         k = sec / (unit === 'min' ? 60 : 1); /* the sandbox counts in seconds or minutes */
@@ -200,13 +210,13 @@ window.pidApp = (() => {
         A = ctl(r.p, k, r.m.N),
         B = ctl(r.other(alt), k, r.m.N);
       S = backHome(obj, unit, A);
-      if (S) see = 'A: новый расчёт. B: настройка, которая была в песочнице.';
+      if (S) say.back = true;
       else S = r.m.int ? fromLevel(r, obj, unit, A, B, k) : fromModel(r, obj, unit, A, B);
       const real = S.act.dur * (unit === 'min' ? 60 : 1);
       spd = [1, 5, 20].find((v) => real / v <= 60) || 60; /* the whole run takes about a minute */
-      if (r.m.sign < 0) note = 'Объект обратного действия показан зеркально.';
+      if (r.m.sign < 0) say.mirror = true;
     }
-    window.pidBox.own({ S, see, note, spd });
+    window.pidBox.own({ S, say, spd });
     show('box');
     top();
   }
@@ -267,5 +277,5 @@ window.pidApp = (() => {
     home = VIEWS.includes(v) ? v : 'tune';
     show(home, false);
   }
-  return { show, start, canTry, tryOut, calculate };
+  return { show, start, canTry, tryOut, calculate, about, dec: root.lang === 'en' ? '.' : ',' };
 })();

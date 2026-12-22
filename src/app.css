@@ -1035,6 +1035,7 @@ select {
 .plabel small {
   overflow-wrap: break-word;
   hyphens: auto;
+  hyphenate-limit-chars: 8 3 3;
 }
 .fl {
   min-width: 0;

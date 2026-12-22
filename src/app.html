@@ -5,14 +5,14 @@
 <title>ПИД-справочник</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
-<!--HEAD-->
-<style>
-/*APP_CSS*/
-</style>
 <script>
 /* Before the first screen, so it does not blink. Dark unless chosen otherwise, the rest is in menu.js */
 try { var t = localStorage.getItem('pid-ui-theme'); if (t === 'light' || (t === 'auto' && matchMedia('(prefers-color-scheme: light)').matches)) document.documentElement.setAttribute('data-ui', 'light'); } catch (e) {}
 </script>
+<!--HEAD-->
+<style>
+/*APP_CSS*/
+</style>
 </head>
 <body>
 
@@ -713,7 +713,7 @@ window.addEventListener('error', function (e) {
     </div>
     <p class="note">ISA-форма, вес уставки b, D по измерению с фильтром, anti-windup обратным расчётом, безударное включение.</p>
 <pre class="code" id="codeBlock">typedef struct {
-    float Kp, Ti, Td;      /* ISA-форма; Ti &lt;= 0 — без интеграла         */
+    float Kp, Ti, Td;      /* ISA-форма; Ti &lt;= 0 — без интеграла          */
     float N, b, Ts;        /* фильтр D (8..20), вес уставки (0..1), такт  */
     float umin, umax, Tt;  /* пределы выхода, пост. обратного расчёта     */
     float I, D, y_prev;    /* состояние                                   */
@@ -856,7 +856,7 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
 <!--SANDBOX_HTML-->
 </template>
 
-<div class="mbar" id="mbar" hidden><span id="mbarTxt"></span><a href="#result" class="btn primary">Результат</a></div>
+<div class="mbar" id="mbar" role="region" aria-label="Результат" hidden><span id="mbarTxt"></span><a href="#result" class="btn primary">Результат</a></div>
 <!--MENU_HTML-->
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script id="model">

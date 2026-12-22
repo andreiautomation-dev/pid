@@ -5,6 +5,15 @@
 <title>ПИД-справочник</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<script>
+/* Before the first screen, so it does not blink. Dark unless chosen otherwise, the rest is in menu.js */
+try { var t = localStorage.getItem('pid-ui-theme'); if (t === 'light' || (t === 'auto' && matchMedia('(prefers-color-scheme: light)').matches)) document.documentElement.setAttribute('data-ui', 'light'); } catch (e) {}
+</script>
+<script>
+/* Each language has its own page. The app always starts from the Russian one, which hands over at once: nothing below runs or shows */
+window.pidLang = (lang) => location.replace((lang === 'en' ? 'en.html' : './') + location.hash);
+try { if (document.documentElement.lang === 'ru' && localStorage.getItem('pid-lang') === 'en') { document.write('<plaintext hidden>'); window.pidLang('en'); } } catch (e) {}
+</script>
 <meta name="description" content="ПИД-регулятор: расчёт Kp, Ti, Td по шаговому тесту, живая песочница с клапаном и справочник. Работает без интернета.">
 <meta name="theme-color" content="#0e151a">
 <link rel="manifest" href="manifest.webmanifest">
@@ -1074,6 +1083,7 @@ select {
 .plabel small {
   overflow-wrap: break-word;
   hyphens: auto;
+  hyphenate-limit-chars: 8 3 3;
 }
 .fl {
   min-width: 0;
@@ -1583,10 +1593,6 @@ select.usel {
   font-size: 0.9rem;
 }
 </style>
-<script>
-/* Before the first screen, so it does not blink. Dark unless chosen otherwise, the rest is in menu.js */
-try { var t = localStorage.getItem('pid-ui-theme'); if (t === 'light' || (t === 'auto' && matchMedia('(prefers-color-scheme: light)').matches)) document.documentElement.setAttribute('data-ui', 'light'); } catch (e) {}
-</script>
 </head>
 <body>
 
@@ -2287,7 +2293,7 @@ window.addEventListener('error', function (e) {
     </div>
     <p class="note">ISA-форма, вес уставки b, D по измерению с фильтром, anti-windup обратным расчётом, безударное включение.</p>
 <pre class="code" id="codeBlock">typedef struct {
-    float Kp, Ti, Td;      /* ISA-форма; Ti &lt;= 0 — без интеграла         */
+    float Kp, Ti, Td;      /* ISA-форма; Ti &lt;= 0 — без интеграла          */
     float N, b, Ts;        /* фильтр D (8..20), вес уставки (0..1), такт  */
     float umin, umax, Tt;  /* пределы выхода, пост. обратного расчёта     */
     float I, D, y_prev;    /* состояние                                   */
@@ -3344,7 +3350,7 @@ textarea {
 <div id="toast" role="status"></div>
 </template>
 
-<div class="mbar" id="mbar" hidden><span id="mbarTxt"></span><a href="#result" class="btn primary">Результат</a></div>
+<div class="mbar" id="mbar" role="region" aria-label="Результат" hidden><span id="mbarTxt"></span><a href="#result" class="btn primary">Результат</a></div>
 <dialog class="menu" id="menu" aria-labelledby="menuT">
   <div class="menu-in">
     <div class="menu-h">
@@ -3359,12 +3365,19 @@ textarea {
         <button type="button" data-theme-set="auto" aria-pressed="false">Авто</button>
       </div>
     </div>
+    <div class="m-item">
+      <span id="langT">Язык / Language</span>
+      <div class="seg" role="group" aria-labelledby="langT">
+        <button type="button" data-lang-set="ru" lang="ru">Русский</button>
+        <button type="button" data-lang-set="en" lang="en">English</button>
+      </div>
+    </div>
     <div class="m-item m-line" id="awakeRow" hidden>
       <span id="awakeT">Не гасить экран<small>пока идёт живой режим песочницы</small></span>
       <button class="switch" id="awake" type="button" role="switch" aria-checked="false" aria-labelledby="awakeT"></button>
     </div>
     <div class="m-item m-line">
-      <span>Версия 1.6 от 22.12.2026<small id="updateMsg" role="status"></small></span>
+      <span>Версия 1.7 (22.12.2026)<small id="updateMsg" role="status"></small></span>
       <button class="btn" id="update" type="button" hidden>Проверить</button>
     </div>
     <div class="m-item">
@@ -3387,7 +3400,7 @@ textarea {
     </div>
     <div class="m-item">
       <button class="btn" id="reset" type="button">Сбросить введённые данные</button>
-      <small>Расчёт и песочница вернутся к примеру, тема останется.</small>
+      <small>Расчёт и песочница вернутся к примеру, тема и язык останутся.</small>
     </div>
   </div>
 </dialog>
@@ -4144,17 +4157,27 @@ window.pidApp = (() => {
       },
     });
   }
+  /* The words about the object. Only the facts are saved with it, so the words follow the language of the page */
+  function about({ say, see, note }) {
+    if (!say) return root.lang === 'ru' ? { see, note } : {}; /* saved by 1.6 or earlier, in Russian */
+    const [a, b] = say.goals.map((g) => window.pidTune.goals[g].name);
+    return {
+      see: say.back
+        ? 'A: новый расчёт. B: настройка, которая была в песочнице.'
+        : `A: ваш расчёт, цель «${a}». B: цель «${b}» для того же объекта.`,
+      note: say.typical ? 'Объект типовой, не ваш контур.' : say.mirror ? 'Объект обратного действия показан зеркально.' : '',
+    };
+  }
   function tryOut(r) {
     if (!canTry(r)) return;
     const sec = { s: 1, min: 60, h: 3600 }[r.unit],
       alt = r.goal === 'fast' ? 'bal' : 'fast';
     let S,
-      note = '',
-      spd = 0,
-      see = `A: ваш расчёт, цель «${r.goals[r.goal].name}». B: цель «${r.goals[alt].name}» для того же объекта.`;
+      spd = 0;
+    const say = { goals: [r.goal, alt] };
     if (r.m.none) {
       S = typical(r, sec, alt);
-      note = 'Объект типовой, не ваш контур.';
+      say.typical = true;
     } else {
       const unit = r.unit === 's' ? 's' : 'min',
         k = sec / (unit === 'min' ? 60 : 1); /* the sandbox counts in seconds or minutes */
@@ -4164,13 +4187,13 @@ window.pidApp = (() => {
         A = ctl(r.p, k, r.m.N),
         B = ctl(r.other(alt), k, r.m.N);
       S = backHome(obj, unit, A);
-      if (S) see = 'A: новый расчёт. B: настройка, которая была в песочнице.';
+      if (S) say.back = true;
       else S = r.m.int ? fromLevel(r, obj, unit, A, B, k) : fromModel(r, obj, unit, A, B);
       const real = S.act.dur * (unit === 'min' ? 60 : 1);
       spd = [1, 5, 20].find((v) => real / v <= 60) || 60; /* the whole run takes about a minute */
-      if (r.m.sign < 0) note = 'Объект обратного действия показан зеркально.';
+      if (r.m.sign < 0) say.mirror = true;
     }
-    window.pidBox.own({ S, see, note, spd });
+    window.pidBox.own({ S, say, spd });
     show('box');
     top();
   }
@@ -4231,7 +4254,7 @@ window.pidApp = (() => {
     home = VIEWS.includes(v) ? v : 'tune';
     show(home, false);
   }
-  return { show, start, canTry, tryOut, calculate };
+  return { show, start, canTry, tryOut, calculate, about, dec: root.lang === 'en' ? '.' : ',' };
 })();
 </script>
 <script>
@@ -4298,7 +4321,7 @@ window.pidApp = (() => {
     else if (a >= 10) s = x.toFixed(2);
     else s = x.toPrecision(d);
     if (s.includes('.') && !s.includes('e')) s = s.replace(/0+$/, '').replace(/\.$/, '');
-    return s.replace('.', ',');
+    return s.replace('.', window.pidApp.dec);
   }
   function toast(msg) {
     const t = $('#toast');
@@ -4322,7 +4345,7 @@ window.pidApp = (() => {
   };
   const num = (id) => toNum($(id).value);
   const put = (id, x) => {
-    $(id).value = String(x).replace('.', ',');
+    $(id).value = String(x).replace(/[.,]/, window.pidApp.dec);
   };
 
   function ultimate(K, T, L) {
@@ -5744,6 +5767,7 @@ window.pidApp = (() => {
 
   /* ---------- links with the sandbox ---------- */
   window.pidTune = {
+    goals: GOALS,
     shown(first) {
       if (!first) drawChart();
       updBar();
@@ -5760,7 +5784,6 @@ window.pidApp = (() => {
           src: state.src,
           loop: $('#loopSel').value,
           step: state.src === 'lvl' ? { u0: num('#lvU0'), y0: num('#lvY0') } : { u0: num('#u0'), y0: num('#y0') },
-          goals: GOALS,
           other: (g) => {
             const r = recommend(cur.m, cur.type, g);
             if (r.scale) r.p.Kp *= r.scale;
@@ -5817,26 +5840,26 @@ window.pidFind = (() => {
     list = document.querySelector('#ref .acc-list');
   const BLOCK = 'p,li,td,th,h4,h5,figcaption,.block-formula,pre,summary,div',
     END =
-      /(иями|ями|ами|ого|его|ому|ему|ыми|ими|ией|иях|ах|ях|ов|ев|ей|ой|ый|ий|ая|яя|ое|ее|ые|ие|ую|юю|ом|ем|ам|ям|ия|ии|ию|[аяоеыиуюьй])$/;
+      /(иями|ями|ами|ого|его|ому|ему|ыми|ими|ией|иях|ах|ях|ов|ев|ей|ой|ый|ий|ая|яя|ое|ее|ые|ие|ую|юю|ом|ем|ам|ям|ия|ии|ию|[аяоеыиуюьй]|(?<=[a-z]{3})s)$/;
   const low = (s) => s.toLowerCase().replaceAll('ё', 'е'),
     esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  /* Different names of one thing, by the beginnings of the words: any of them finds all */
+  /* Different names of one thing in both languages, by the beginnings of the words: any of them finds all */
   const SAME = [
     'мертв зон, зон нечувств, deadband, dead band, dead zone, deadzone',
-    'мертв врем, запаздыв, dead time',
+    'мертв врем, запаздыв, dead time, deadtime, delay',
     'автонастр, самонастр, автотюн, autotun, auto-tun, pretuning, fine tuning',
-    'автоколеб, колеб, раскачив, раскачк, hunting, oscillat',
+    'автоколеб, колеб, раскачив, раскачк, hunting, oscillat, cycling, limit cycle',
     'перерегулир, заброс, overshoot',
-    'залипа, stiction',
+    'залипа, stiction, stick',
     'люфт, backlash',
-    'насыщен, windup, anti-windup',
+    'насыщен, windup, anti-windup, saturat',
     'упрежден, feedforward, feed-forward',
     'каскад, cascade',
     'безударн, bumpless',
-    'уставк, уставок, setpoint',
-    'статическ ошибк, не доходит, не держ, не достига, offset',
-    'обратн действ, противоположн сторон, инверси, invert, revers',
-    'настройк, настроек, tuning',
+    'уставк, уставок, setpoint, set point',
+    'статическ ошибк, не доходит, не держ, не достига, offset, steady-state error, constant error',
+    'обратн действ, противоположн сторон, инверси, invert, inversion, revers, opposite direction',
+    'настройк, настроек, tuning, tune',
     'задвижк, задвижек, клапан, valve',
     'уровен, уровн, level',
     'температур, temperature',
@@ -5844,10 +5867,10 @@ window.pidFind = (() => {
     'расход, flow',
     'шум, noise',
     'фильтр, filter',
-    'такт, период опрос, дискретизац, sampling',
+    'такт, период опрос, дискретизац, sampling, sample time, call interval',
     'ручн, manual',
   ].map((s) => s.split(', ').map((x) => x.split(' ')));
-  const SMALL = /^(а|в|во|и|из|как|на|не|о|об|от|по|при|с|со|у|что|the|a|of|to)$/;
+  const SMALL = /^(а|в|во|и|из|как|на|не|о|об|от|по|при|с|со|у|что|the|a|an|of|to|in|on|for|is|and|or|at|with|by|it|how|what)$/;
   let index = null,
     timer = 0;
 
@@ -5973,7 +5996,7 @@ window.pidFind = (() => {
       } else if (head && !e.hidden) head.hidden = false;
     }
     if (window.Highlight && CSS.highlights) CSS.highlights.set('found', new Highlight(...marks));
-    const form = n % 10 === 1 && n % 100 !== 11 ? 'разделе' : 'разделах';
+    const form = new Intl.PluralRules(document.documentElement.lang).select(n) === 'one' ? 'разделе' : 'разделах';
     info.textContent = !words.length
       ? ''
       : n
@@ -6139,13 +6162,13 @@ const KEY = 'pid-sandbox-v1';
 const fmt = (x, d = 4) => {
   if (x === null || !isFinite(x)) return '—';
   const s = Math.abs(x) >= 1000 ? String(Math.round(x)) : String(+x.toPrecision(d));
-  return (s.includes('e') ? (+x).toFixed(8).replace(/0+$/, '') : s).replace('.', ',').replace('-', '−');
+  return (s.includes('e') ? (+x).toFixed(8).replace(/0+$/, '') : s).replace('.', window.pidApp.dec).replace('-', '−');
 };
 const fix = (x, n = 1) =>
   x
     .toFixed(n)
-    .replace('.', ',')
-    .replace(/^-(0,0*)$/, '$1')
+    .replace(/^-(0\.?0*)$/, '$1')
+    .replace('.', window.pidApp.dec)
     .replace('-', '−');
 const unit = () => (S.unit === 'min' ? 'мин' : 'с');
 const clone = (o) => JSON.parse(JSON.stringify(o));
@@ -6245,8 +6268,7 @@ function setOwn(o) {
       id: 'own',
       proc: 1,
       name: 'Из расчёта',
-      see: o.see,
-      note: o.note,
+      ...window.pidApp.about(o),
       make: () => base(clone(o.S)),
     }); /* base adds what an older saved object lacks */
   options();
@@ -7615,7 +7637,7 @@ window.pidApp.start();
 <script>
 /* The site as an installed app: opens without a network, takes a new version in the background */
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-  const sw = navigator.serviceWorker, bar = document.getElementById('newVer'), build = '149b45af723b';
+  const sw = navigator.serviceWorker, bar = document.getElementById('newVer'), build = 'a8a6cd8e7c32';
   let checked = Date.now();
   bar.querySelector('button').addEventListener('click', () => location.reload()); /* the inputs are saved, nothing is lost */
   /* The page compares its build with the one that is ready for the next start. The event alone is not enough:
@@ -7657,7 +7679,7 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
 }
 </script>
 <script>
-/* The menu: theme, screen, update, reset. The choices stay on the device */
+/* The menu: theme, language, screen, update, reset. The choices stay on the device */
 {
   const $ = (id) => document.getElementById(id),
     root = document.documentElement,
@@ -7701,6 +7723,17 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
     });
   system.addEventListener('change', paint);
   paint();
+
+  /* ---------- language: each has its own page, the inputs are saved and common ---------- */
+  for (const b of menu.querySelectorAll('[data-lang-set]')) {
+    const lang = b.dataset.langSet;
+    b.setAttribute('aria-pressed', String(lang === root.lang));
+    b.addEventListener('click', () => {
+      if (lang === root.lang) return;
+      write('pid-lang', lang);
+      window.pidLang(lang);
+    });
+  }
 
   /* ---------- the screen stays on while the live model runs ---------- */
   let awake = read('pid-awake') === '1',

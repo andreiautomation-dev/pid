@@ -61,7 +61,7 @@
     else if (a >= 10) s = x.toFixed(2);
     else s = x.toPrecision(d);
     if (s.includes('.') && !s.includes('e')) s = s.replace(/0+$/, '').replace(/\.$/, '');
-    return s.replace('.', ',');
+    return s.replace('.', window.pidApp.dec);
   }
   function toast(msg) {
     const t = $('#toast');
@@ -85,7 +85,7 @@
   };
   const num = (id) => toNum($(id).value);
   const put = (id, x) => {
-    $(id).value = String(x).replace('.', ',');
+    $(id).value = String(x).replace(/[.,]/, window.pidApp.dec);
   };
 
   function ultimate(K, T, L) {
@@ -1507,6 +1507,7 @@
 
   /* ---------- links with the sandbox ---------- */
   window.pidTune = {
+    goals: GOALS,
     shown(first) {
       if (!first) drawChart();
       updBar();
@@ -1523,7 +1524,6 @@
           src: state.src,
           loop: $('#loopSel').value,
           step: state.src === 'lvl' ? { u0: num('#lvU0'), y0: num('#lvY0') } : { u0: num('#u0'), y0: num('#y0') },
-          goals: GOALS,
           other: (g) => {
             const r = recommend(cur.m, cur.type, g);
             if (r.scale) r.p.Kp *= r.scale;

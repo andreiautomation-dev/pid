@@ -177,7 +177,7 @@ const ok = (n, c, x = '') => {
       return (await msg()).includes(t);
     };
   await p.tap('#menuBtn');
-  ok('показана версия', /Версия \d+\.\d+ от \d\d\.\d\d\.\d{4}/.test(await p.textContent('#menu')));
+  ok('показана версия', /Версия \d+\.\d+ \(\d\d\.\d\d\.\d{4}\)/.test(await p.textContent('#menu')));
   ok('последняя версия', await check('последняя'), await msg());
   down = true;
   ok('без связи так и написано', await check('нет связи'), await msg());

@@ -1,4 +1,4 @@
-/* The menu: theme, screen, update, reset. The choices stay on the device */
+/* The menu: theme, language, screen, update, reset. The choices stay on the device */
 {
   const $ = (id) => document.getElementById(id),
     root = document.documentElement,
@@ -42,6 +42,17 @@
     });
   system.addEventListener('change', paint);
   paint();
+
+  /* ---------- language: each has its own page, the inputs are saved and common ---------- */
+  for (const b of menu.querySelectorAll('[data-lang-set]')) {
+    const lang = b.dataset.langSet;
+    b.setAttribute('aria-pressed', String(lang === root.lang));
+    b.addEventListener('click', () => {
+      if (lang === root.lang) return;
+      write('pid-lang', lang);
+      window.pidLang(lang);
+    });
+  }
 
   /* ---------- the screen stays on while the live model runs ---------- */
   let awake = read('pid-awake') === '1',
