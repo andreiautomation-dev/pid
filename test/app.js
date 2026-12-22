@@ -556,6 +556,22 @@ const n = (s) =>
         (await p.inputValue('#inK')) === '3',
       await p.textContent('#rA0'),
     );
+    await p.evaluate(() => {
+      const t = JSON.parse(localStorage.getItem('pid-tuner'));
+      Object.assign(t.state, { src: 'model', goal: 'zzz', type: 'PI', form: 'zzz', unit: 'toString' });
+      localStorage.setItem('pid-tuner', JSON.stringify(t));
+    });
+    await p.reload();
+    await p.waitForTimeout(300);
+    await p.click('[data-tab=tune]');
+    ok(
+      'незнакомые названия в сохранении не ломают расчёт, знакомые остаются',
+      /\d/.test(await p.textContent('#bignums b')) &&
+        (await p.isVisible('#inK')) &&
+        (await p.getAttribute('[data-type=PI]', 'aria-pressed')) === 'true' &&
+        (await p.getAttribute('[data-goal=bal]', 'aria-pressed')) === 'true',
+      await p.textContent('#bignums b'),
+    );
   };
   const search = async () => {
     const p = await open(PC, page + '#ref'),

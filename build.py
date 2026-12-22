@@ -29,5 +29,5 @@ files = ['index.html'] + copied
 sw = read(pwa / 'sw.js') + '\n'
 hashes = {f: 'sha256-' + base64.b64encode(hashlib.sha256((root / f).read_bytes()).digest()).decode() for f in files}
 version = hashlib.sha256((sw + json.dumps(hashes)).encode()).hexdigest()[:12]
-(root / 'sw.js').write_text(fill(sw, {'__VERSION__': version, '__FILES__': json.dumps(hashes, indent=2)}), encoding='utf-8')
+(root / 'sw.js').write_text(fill(sw, {'__FILES__': json.dumps(hashes, indent=2)}), encoding='utf-8')
 print('site', version, len(files), 'files', sum((root / f).stat().st_size for f in files) // 1024, 'KB; claude', (root / 'claude/index.html').stat().st_size // 1024, 'KB')

@@ -1002,14 +1002,14 @@
         const el = $(id);
         if (el && val !== undefined) el.value = val;
       });
-      ['goal', 'type', 'form'].forEach((k) => {
-        if (d.state && d.state[k]) {
-          state[k] = d.state[k];
-          press(`[data-${k}]`, k, state[k]);
-        }
+      /* Only what this version has a button for: a name from another version must not break the page */
+      const known = (k) => d.state && [...$$(`[data-${k}]`)].some((b) => b.dataset[k] === d.state[k]);
+      ['goal', 'type', 'form'].filter(known).forEach((k) => {
+        state[k] = d.state[k];
+        press(`[data-${k}]`, k, state[k]);
       });
-      if (d.state && UNITS[d.state.unit]) state.unit = d.state.unit;
-      if (d.state && document.querySelector(`[data-src="${d.state.src}"]`)) state.src = d.state.src;
+      if (d.state && Object.hasOwn(UNITS, d.state.unit)) state.unit = d.state.unit;
+      if (known('src')) state.src = d.state.src;
     } catch (e) {}
   }
 

@@ -35,7 +35,7 @@ const TYPE = {
         return r.end('<title>other</title>');
       }
       const p = f && path.join(root, f);
-      if (!p || !p.startsWith(root) || !fs.existsSync(p) || (broken && f === 'icon-512.png')) {
+      if (!p || !p.startsWith(root) || !fs.existsSync(p) || (broken && f === 'index.html')) {
         r.statusCode = 404;
         return r.end();
       }
@@ -143,12 +143,7 @@ const TYPE = {
       if (f === 'index.html') return fresh(d);
       if (f !== 'sw.js') return d;
       const page = fs.readFileSync(path.join(root, 'index.html'));
-      return Buffer.from(
-        d
-          .toString()
-          .replace(/VERSION = '\w+'/, "VERSION = 'new1'")
-          .replace(hash(page), hash(fresh(page))),
-      );
+      return Buffer.from(d.toString().replace(hash(page), hash(fresh(page))));
     };
   edit = swap;
   broken = true;
@@ -166,10 +161,12 @@ const TYPE = {
   await p.waitForTimeout(300);
   ok('и без сети тоже', (await p.inputValue('#y1')) === '62');
   down = false;
-  broken = false;
+  hits.length = 0;
   await p.reload();
   await p.waitForSelector('#newVer:not([hidden])');
   ok('новая версия: предложение обновить', true);
+  const got = [...new Set(hits)].filter((u) => u !== '/pid/sw.js');
+  ok('обновление скачивает только изменившийся файл', got.join() === '/pid/index.html', got.join());
   const box = await p.evaluate(() => {
     const r = document.getElementById('newVer').getBoundingClientRect(),
       m = document.getElementById('mbar').getBoundingClientRect();
@@ -198,16 +195,18 @@ const TYPE = {
         const o = indexedDB.open('pid-app-files');
         o.onsuccess = () => {
           const q = o.result.transaction('files').objectStore('files').getAllKeys();
-          q.onsuccess = () => z([...new Set(q.result.map((k) => k.split('/')[0]))].join());
+          q.onsuccess = () => z(q.result);
         };
       }),
   );
-  ok('старые файлы удалены', left === 'new1', left);
+  const sw = fs.readFileSync(path.join(root, 'sw.js'), 'utf8'),
+    files = JSON.parse(sw.match(/FILES = (\{[\s\S]*?\});/)[1]),
+    list = Object.keys(files),
+    old = hash(fs.readFileSync(path.join(root, 'index.html')));
+  ok('старые файлы удалены', left.length === new Set(Object.values(files)).size && !left.includes(old), left.length);
   ok('без ошибок страницы', !errs.length, errs.join('; '));
 
   /* The file list matches the folder */
-  const sw = fs.readFileSync(path.join(root, 'sw.js'), 'utf8'),
-    list = Object.keys(JSON.parse(sw.match(/FILES = (\{[\s\S]*?\});/)[1]));
   ok(
     'все файлы из списка существуют',
     list.every((f) => fs.existsSync(path.join(root, f))),

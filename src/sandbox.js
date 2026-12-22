@@ -236,7 +236,7 @@ const speed = () => S.spd || (S.unit === 'min' ? 60 : 1);
 function restore(d) {
   const id = SCN.some((s) => s.id === d?.scn) ? d.scn : 'flow',
     out = fresh(id);
-  if (!d) return out;
+  if (!d || typeof d !== 'object') return out;
   /* Saved by the version that always showed two: open with one, and an untouched example gives way to a process */
   if (typeof d.cmp !== 'boolean') {
     if (!d.dirty && !isProc(id)) return fresh('flow');
@@ -245,7 +245,7 @@ function restore(d) {
   const mix = (a, b) => {
     for (const k in a) {
       if (a[k] && typeof a[k] === 'object') mix(a[k], b?.[k]);
-      else if (b && k in b && (typeof b[k] === typeof a[k] || a[k] === null || b[k] === null)) a[k] = b[k];
+      else if (b && typeof b === 'object' && k in b && (typeof b[k] === typeof a[k] || a[k] === null || b[k] === null)) a[k] = b[k];
     }
   };
   /* An untouched scenario follows the current presets, own settings stay as saved */
@@ -256,7 +256,10 @@ function restore(d) {
       convert(out.A, 'par');
       convert(out.B, 'par');
     }
-  } else mix(out, d);
+  } else {
+    mix(out, d);
+    out.scn = id; /* the saved one may be gone */
+  }
   const one = (o, k, all, dflt) => {
     if (!all.includes(o[k])) o[k] = dflt;
   };

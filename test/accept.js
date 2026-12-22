@@ -238,6 +238,16 @@ const n = (s) =>
     (await txt('#met tr:nth-child(1) td')).startsWith('4,8') && (await p.isHidden('#f-B-p')),
     await txt('#met tr:nth-child(1) td'),
   );
+  for (const [name, d] of [
+    ['сценария больше нет', '{"scn":"zzz","dirty":true,"cmp":false,"A":{"p":7}}'],
+    ['строка вместо данных', '"abc"'],
+    ['поля не того типа', '{"scn":"flow","dirty":true,"cmp":false,"A":5,"B":"x","act":[]}'],
+  ]) {
+    await p.evaluate((x) => localStorage.setItem('pid-sandbox-v1', x), d);
+    await p.reload();
+    await p.waitForTimeout(300);
+    ok('чужое сохранение не ломает песочницу: ' + name, (await p.inputValue('#pick')) === 'flow' && /\d/.test(await txt('#rT')));
+  }
   for (const [name, d, scn] of [
     ['нетронутый пример', '{"scn":"calm","dirty":false}', 'flow'],
     ['свои коэффициенты', '{"scn":"tank","dirty":true,"A":{"p":7}}', 'tank'],

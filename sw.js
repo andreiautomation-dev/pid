@@ -1,10 +1,10 @@
-/* Offline copy of the app. build.py fills in the version (a hash of the files) and the list.
-   Each file goes with its hash, so an old page from a server cache is not saved as a new version.
+/* Offline copy of the app. build.py fills in the list: each file with its hash.
+   The hash is also the key in the store, so an update downloads only what has changed,
+   and an old page from a server cache is not taken for a new one.
    The files are kept in IndexedDB, not in Cache Storage: all sites of one github.io account share an origin,
    and a neighbour that clears the caches it does not know would leave this app without its offline copy. */
-const VERSION = '2d5c2417dc23',
-  FILES = {
-  "index.html": "sha256-qHgaX1Y2FyUoXAUMpVEiF83fzp4bsujBs7chbUFNJ0Y=",
+const FILES = {
+  "index.html": "sha256-Y0ry3nntiaWxDpCMFd9zV0CfMAtf9NDxSjBywJiXDXY=",
   "manifest.webmanifest": "sha256-LgvqzlrN/yNb3ouvFDokhxnfp6C8AT5U5iWnjN/WLAY=",
   "icon.svg": "sha256-BSIAozfV7wWektNiHGoj4j9ZyZl5V58JZrUE/Y3vq4U=",
   "icon-192.png": "sha256-39aE6352jJyPUw0H8qUON0Dkfyy4n4Arb5ZTsCHuweE=",
@@ -55,27 +55,29 @@ function store(mode, work) {
     };
   });
 }
-const key = (file) => VERSION + '/' + file;
 
 /* Everything is downloaded first and written in one go: a broken download leaves the former version working */
 async function save() {
+  const have = await store('readonly', (s) => s.getAllKeys()),
+    missing = Object.entries(FILES).filter(([, hash]) => !have.includes(hash));
   const all = await Promise.all(
-    Object.entries(FILES).map(async ([file, integrity]) => {
-      const r = await fetch(file, { cache: 'no-cache', integrity });
+    missing.map(async ([file, hash]) => {
+      const r = await fetch(file, { cache: 'no-cache', integrity: hash });
       if (!r.ok) throw new Error(file + ': ' + r.status);
-      return [file, await r.arrayBuffer()];
+      return [hash, await r.arrayBuffer()];
     }),
   );
   await store('readwrite', (s) => {
-    for (const [file, body] of all) s.put(body, key(file));
+    for (const [hash, body] of all) s.put(body, hash);
   });
 }
 const clean = () =>
   store('readwrite', (s) => {
-    const all = s.getAllKeys();
+    const all = s.getAllKeys(),
+      used = Object.values(FILES);
     all.onsuccess = () =>
       all.result.forEach((k) => {
-        if (!k.startsWith(VERSION + '/')) s.delete(k);
+        if (!used.includes(k)) s.delete(k);
       });
   });
 
@@ -86,10 +88,10 @@ self.addEventListener('fetch', (e) => {
     root = new URL('./', self.location).pathname;
   if (e.request.method !== 'GET' || url.origin !== self.location.origin || !url.pathname.startsWith(root)) return;
   const file = url.pathname.slice(root.length) || 'index.html';
-  if (!(file in FILES)) return;
+  if (!Object.hasOwn(FILES, file)) return;
   e.respondWith(
     (async () => {
-      const body = await store('readonly', (s) => s.get(key(file))).catch(() => null);
+      const body = await store('readonly', (s) => s.get(FILES[file])).catch(() => null);
       return body ? new Response(body, { headers: { 'content-type': TYPES[file.split('.').pop()] } }) : fetch(e.request);
     })(),
   );
