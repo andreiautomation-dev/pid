@@ -1484,26 +1484,6 @@
   });
   if (location.hash && !location.hash.slice(1).match(/^(tune|box|ref)$/)) openTarget(location.hash.slice(1));
 
-  /* ---------- light / dark switch ---------- */
-  function syncThemeBtn() {
-    const light = document.documentElement.getAttribute('data-ui') === 'light';
-    const b = $('#themeBtn');
-    b.setAttribute('aria-label', light ? 'Включить тёмную тему' : 'Включить светлую тему');
-    b.title = light ? 'Тёмная тема' : 'Светлая тема';
-    const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', light ? '#ffffff' : '#0e151a');
-  }
-  $('#themeBtn').addEventListener('click', () => {
-    const light = document.documentElement.getAttribute('data-ui') !== 'light';
-    if (light) document.documentElement.setAttribute('data-ui', 'light');
-    else document.documentElement.removeAttribute('data-ui');
-    try {
-      localStorage.setItem('pid-ui-theme', light ? 'light' : 'dark');
-    } catch (e) {}
-    syncThemeBtn();
-  });
-  syncThemeBtn();
-
   /* ---------- links with the sandbox ---------- */
   window.pidTune = {
     shown(first) {

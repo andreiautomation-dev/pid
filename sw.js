@@ -4,7 +4,7 @@
    The files are kept in IndexedDB, not in Cache Storage: all sites of one github.io account share an origin,
    and a neighbour that clears the caches it does not know would leave this app without its offline copy. */
 const FILES = {
-  "index.html": "sha256-Y0ry3nntiaWxDpCMFd9zV0CfMAtf9NDxSjBywJiXDXY=",
+  "index.html": "sha256-lCMX743yCpp+80tHoQnaITH4OLg5WXc0u6rM88+HnCY=",
   "manifest.webmanifest": "sha256-LgvqzlrN/yNb3ouvFDokhxnfp6C8AT5U5iWnjN/WLAY=",
   "icon.svg": "sha256-BSIAozfV7wWektNiHGoj4j9ZyZl5V58JZrUE/Y3vq4U=",
   "icon-192.png": "sha256-39aE6352jJyPUw0H8qUON0Dkfyy4n4Arb5ZTsCHuweE=",

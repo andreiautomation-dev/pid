@@ -1077,6 +1077,7 @@ function transport() {
   $('goI').setAttribute('d', run ? 'M2 1h4v12H2zM8 1h4v12H8z' : 'M2 1l11 6-11 6z');
   $('again').hidden = !live;
   $('spd').value = live ? String(speed()) : 'all';
+  document.dispatchEvent(new Event('pid-run'));
 }
 const pace = () => {
   const x = speed();
@@ -1449,6 +1450,7 @@ window.pidBox = {
   /* A hidden tab neither starts nor steps: a run goes on from the same moment */
   sleep(on) {
     asleep = on;
+    document.dispatchEvent(new Event('pid-run'));
     if (on || !S) return;
     if (!ready) {
       update();
@@ -1462,6 +1464,7 @@ window.pidBox = {
     }
     draw();
   },
+  running: () => !asleep && !!live?.on,
   redraw() {
     if (ready && !asleep) draw();
   },

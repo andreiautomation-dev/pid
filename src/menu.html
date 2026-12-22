@@ -1,0 +1,46 @@
+<dialog class="menu" id="menu" aria-labelledby="menuT">
+  <div class="menu-in">
+    <div class="menu-h">
+      <h2 id="menuT">Меню</h2>
+      <button class="iconbtn" id="menuX" type="button" aria-label="Закрыть меню"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="m-item">
+      <span id="themeT">Тема<small>«Авто»: как в телефоне или Windows</small></span>
+      <div class="seg" role="group" aria-labelledby="themeT">
+        <button type="button" data-theme-set="dark" aria-pressed="true">Тёмная</button>
+        <button type="button" data-theme-set="light" aria-pressed="false">Светлая</button>
+        <button type="button" data-theme-set="auto" aria-pressed="false">Авто</button>
+      </div>
+    </div>
+    <div class="m-item m-line" id="awakeRow" hidden>
+      <span id="awakeT">Не гасить экран<small>пока идёт живой режим песочницы</small></span>
+      <button class="switch" id="awake" type="button" role="switch" aria-checked="false" aria-labelledby="awakeT"></button>
+    </div>
+    <div class="m-item m-line">
+      <span>Версия <!--VERSION--><small id="updateMsg" role="status"></small></span>
+      <button class="btn" id="update" type="button" hidden>Проверить</button>
+    </div>
+    <div class="m-item">
+      <details class="mini">
+        <summary>Как пользоваться</summary>
+        <div>
+          <p><b>Настройка.</b> Введите результат шагового теста или модель объекта и получите коэффициенты.</p>
+          <p><b>Проверить в песочнице.</b> Кнопка под результатом показывает этот контур в движении: ход клапана и PV.</p>
+          <p><b>Справочник.</b> Методы, структуры и признаки плохой настройки, поиск сверху.</p>
+        </div>
+      </details>
+      <details class="mini">
+        <summary>Ограничения модели</summary>
+        <div>
+          <p>Модель упрощённая. Коэффициенты нельзя переносить на работающий контур без шагового теста на нём.</p>
+          <p>Параметры процессов в песочнице типовые, это не данные реальных установок.</p>
+          <p>Введённые данные хранятся только на этом устройстве.</p>
+        </div>
+      </details>
+    </div>
+    <div class="m-item">
+      <button class="btn" id="reset" type="button">Сбросить введённые данные</button>
+      <small>Расчёт и песочница вернутся к примеру, тема останется.</small>
+    </div>
+  </div>
+</dialog>

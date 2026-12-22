@@ -123,7 +123,9 @@ const n = (s) =>
         });
     const c0 = await col(),
       p0 = await px();
-    await p.click('#themeBtn');
+    await p.click('#menuBtn');
+    await p.click('[data-theme-set=light]');
+    await p.click('#menuX');
     await p.waitForTimeout(80);
     ok('тема меняет и песочницу, и её график', c0 !== (await col()) && p0 !== (await px()), c0 + ' → ' + (await col()));
     await p.click('#go');

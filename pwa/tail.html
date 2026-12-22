@@ -2,10 +2,22 @@
 <script>
 /* The site as an installed app: opens without a network, takes a new version in the background */
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-  const sw = navigator.serviceWorker, had = !!sw.controller, bar = document.getElementById('newVer');
-  let checked = Date.now();
+  const sw = navigator.serviceWorker, bar = document.getElementById('newVer');
+  let checked = Date.now(), had = !!sw.controller; /* the first copy is not a new version */
   bar.querySelector('button').addEventListener('click', () => location.reload()); /* the inputs are saved, nothing is lost */
-  sw.addEventListener('controllerchange', () => { bar.hidden = !had; });
+  sw.addEventListener('controllerchange', () => { bar.hidden = !had; had = true; });
+  /* The button in the menu: latest, ready, failed or offline */
+  window.pidUpdate = async () => {
+    if (!bar.hidden) return 'ready';
+    try {
+      const reg = await (await sw.getRegistration()).update(), next = reg.installing || reg.waiting;
+      if (!next) return 'latest';
+      return await new Promise((done) => next.addEventListener('statechange', () => {
+        if (next.state === 'activated') done('ready');
+        if (next.state === 'redundant') done('failed');
+      }));
+    } catch (e) { return 'offline'; }
+  };
   addEventListener('load', async () => {
     const reg = await sw.register('./sw.js', { updateViaCache: 'none' }).catch(() => null);
     navigator.storage?.persist?.().catch(() => {}); /* asks the browser not to clear the offline copy when space is short */

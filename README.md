@@ -17,7 +17,7 @@
 | `index.html`, `sw.js`, `manifest.webmanifest`, `fonts/`, значки | сайт, основная редакция (GitHub Pages из корня ветки `main`) |
 | `claude/index.html` | одна страница для Claude, дополнительно читает тренд с фото (снимок обрабатывает Claude) |
 
-Собранные файлы не правят руками: правки вносят в `src/` и `pwa/`, потом запускают сборку.
+Собранные файлы не правят руками: правки вносят в `src/` и `pwa/`, потом запускают сборку. Номер версии для меню задаёт `VERSION` в `build.py`, его меняют при каждом выпуске.
 
 | Исходник | Содержание |
 |---|---|
@@ -27,6 +27,7 @@
 | `src/sandbox.{html,css,js}` | песочница, живёт в Shadow DOM элемента `#box`: её стили и id не пересекаются со страницей |
 | `src/app.js` | вкладки и переходы между расчётом и песочницей |
 | `src/search.js` | поиск по справочнику |
+| `src/menu.html`, `src/menu.js` | меню: тема, экран, обновление, сброс |
 | `src/reference_v1.html` | прежний справочник, образец для сравнения в тестах |
 | `pwa/` | service worker, манифест, шрифты, значки |
 
@@ -50,6 +51,7 @@ node test/app.js claude/index.html src/reference_v1.html axe.min.js photo,lazy
 node test/accept.js index.html axe.min.js                           # песочница
 node test/live.js index.html axe.min.js                             # реальное время, запускать отдельно
 node test/pwa.js . axe.min.js                                       # установка, работа без сети, обновление
+node test/menu.js . axe.min.js                                      # меню
 node test/regress.js index.html test/model_v1.js                    # модель и физические пределы
 node test/dump.js index.html dump.json && python3 test/check_model.py dump.json   # независимый расчёт, допуск 0,5 %
 ```
