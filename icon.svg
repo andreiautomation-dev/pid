@@ -1,1 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f6fbf"/><stop offset=".55" stop-color="#2b4fa3"/><stop offset="1" stop-color="#3a2a82"/></linearGradient></defs><rect width="512" height="512" rx="112" fill="url(#g)"/><g transform="translate(256 256) scale(1) translate(-256 -256)" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M118 112V382Q118 396 132 396H404" stroke="#fff" stroke-width="22"/><path d="M160 214H404" stroke="#ffb454" stroke-width="16" stroke-dasharray="2 34"/><path d="M160 352C196 352 200 330 214 268C230 196 250 142 282 142C318 142 316 246 350 246C374 246 378 214 406 214" stroke="#fff" stroke-width="28"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#21c6cd"/><stop offset=".27" stop-color="#1facd0"/><stop offset=".5" stop-color="#1e91d3"/><stop offset=".73" stop-color="#1b74d6"/><stop offset="1" stop-color="#1957dc"/></linearGradient>
+<linearGradient id="c" gradientUnits="userSpaceOnUse" x1="239" y1="0" x2="436" y2="0"><stop offset="0" stop-color="#fff"/><stop offset=".2" stop-color="#d9effa"/><stop offset=".45" stop-color="#b8e0fa"/><stop offset="1" stop-color="#8ccbf5"/></linearGradient>
+</defs>
+<rect id="tile" width="512" height="512" rx="112" fill="url(#g)"/>
+<g id="art" fill="none">
+<g fill="#fff"><path d="M76 83L95 118H57ZM447 416.500L413 435.500V397.500Z"/><g fill-opacity=".55"><circle cx="100" cy="253" r="5"/><circle cx="121" cy="253" r="5"/><circle cx="142" cy="253" r="5"/><circle cx="163" cy="253" r="5"/><circle cx="208" cy="253" r="5"/><circle cx="229" cy="253" r="5"/><circle cx="250" cy="253" r="5"/><circle cx="271" cy="253" r="5"/><circle cx="314" cy="253" r="5"/><circle cx="335" cy="253" r="5"/><circle cx="381" cy="253" r="5"/><circle cx="402" cy="253" r="5"/></g></g>
+<path d="M76 116V416.500H415" stroke="#fff" stroke-width="10.5" stroke-linejoin="round"/>
+<path d="M79 388H100C150 388 170 318 186 253C202 188 214 142 239 142C266 142 277 200 291 253C300 288 310 297 324 297C340 297 349 275 358.5 253C366 236 374 228 385 228C406 228 414 253 436 253" stroke="url(#c)" stroke-width="12" stroke-linecap="round"/>
+<path d="M142.5 230V194.500H153A10.5 10.5 0 0 1 153 215.500H142.500M239 78V118M313.5 324.500V355.500H322A15.5 15.5 0 0 0 322 324.500Z" stroke="#fff" stroke-width="8.5"/>
+</g>
+</svg>

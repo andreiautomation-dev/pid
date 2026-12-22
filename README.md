@@ -56,7 +56,7 @@ node test/dump.js index.html dump.json && python3 test/check_model.py dump.json 
 
 Части `app.js` задаёт четвёртый аргумент: `tabs,same,carry,phone,photo,level,search,lazy`.
 
-Форматирование: Prettier, настройки в `.prettierrc`.
+Форматирование: Prettier, настройки в `.prettierrc`. Значки PNG рисует `pwa/icons.js` из `pwa/icon.svg`.
 
 ## Шрифты
 IBM Plex, лицензия SIL Open Font License 1.1, текст в `fonts/OFL.txt`.

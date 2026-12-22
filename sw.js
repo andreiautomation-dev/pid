@@ -2,15 +2,15 @@
    Each file goes with its hash, so an old page from a server cache is not saved as a new version.
    The files are kept in IndexedDB, not in Cache Storage: all sites of one github.io account share an origin,
    and a neighbour that clears the caches it does not know would leave this app without its offline copy. */
-const VERSION = '961125ed0a78',
+const VERSION = '2d5c2417dc23',
   FILES = {
   "index.html": "sha256-qHgaX1Y2FyUoXAUMpVEiF83fzp4bsujBs7chbUFNJ0Y=",
   "manifest.webmanifest": "sha256-LgvqzlrN/yNb3ouvFDokhxnfp6C8AT5U5iWnjN/WLAY=",
-  "icon.svg": "sha256-IhzLPhUAhiKLFf8PQymDhsSY4woyI4ggp47PuComz80=",
-  "icon-192.png": "sha256-vxRYC+yE7NVI08msgfMRnynx7YHR7DwiaDSWoHtwTyk=",
-  "icon-512.png": "sha256-2mb3xeJfiQvebSE0t6bEk61UBV/Yj1/tu7vveWj61r8=",
-  "maskable-512.png": "sha256-pBzYUjkiRH+eWf2Rp43XOnwvVGU6mlhRKnCEGWBJe5w=",
-  "apple-180.png": "sha256-r27g0tzS03kaNb0TJbP8O2zsuu2cTqIIOqQ6s7myM38=",
+  "icon.svg": "sha256-BSIAozfV7wWektNiHGoj4j9ZyZl5V58JZrUE/Y3vq4U=",
+  "icon-192.png": "sha256-39aE6352jJyPUw0H8qUON0Dkfyy4n4Arb5ZTsCHuweE=",
+  "icon-512.png": "sha256-PkxbjzrNl62Z6wGTwVU0Cyga7v8iellVs+GeK0UK4S4=",
+  "maskable-512.png": "sha256-Ukdx/Q03h1udBevIWCn7HkykKvGdF2UVirUM3LO/+Bs=",
+  "apple-180.png": "sha256-OIg/Mqk8TWKusKVj/O/ez84w2oq4jiILrEEhWzzD85E=",
   "fonts/Mono400-cyrillic.woff2": "sha256-FDHt9g8Io9PIjIOikZz84bUxSZOTda2yrE9Yfv7tgK8=",
   "fonts/Mono400-latin.woff2": "sha256-fO1TQgeEyTzszLfCcjdZTw5B5aeZBYFWXwrvjtqenS8=",
   "fonts/Mono500-cyrillic.woff2": "sha256-7y2MYCdwQpY42kZ0xInaM3VULsXJuFbQYjBgAlgxtZw=",
