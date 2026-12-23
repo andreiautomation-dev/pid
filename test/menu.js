@@ -154,6 +154,8 @@ const ok = (n, c, x = '') => {
   await p.tap('[data-tab=tune]');
   await p.fill('#y1', '62');
   await p.evaluate(() => localStorage.setItem('planner-data', 'чужое'));
+  await p.evaluate(() => window.pidApp.show('types'));
+  await p.fill('#dR', '3,14');
   await p.evaluate(() => window.pidApp.show('signal'));
   const scale = () =>
     p.evaluate(
@@ -183,6 +185,7 @@ const ok = (n, c, x = '') => {
   await p.tap('[data-dir=out]');
   back.push(await scale());
   ok('сброс: масштабирование сразу 0–100 % на входе и на выходе', back.join(' ') === '12,0,100,50,% 12,0,100,50,%', back.join(' '));
+  ok('сброс: типы данных', (await p.inputValue('#dR')) === '10', await p.inputValue('#dR'));
   ok(
     'второе возвращает пример, тема и чужие данные целы',
     (await p.inputValue('#y1')) === '50' && (await light()) && (await p.evaluate(() => localStorage.getItem('planner-data'))) === 'чужое',

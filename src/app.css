@@ -203,6 +203,10 @@ nav.toc .inner {
   gap: 4px;
   padding-block: 6px;
 }
+#menuBtn {
+  grid-column: -2;
+  grid-row: 1;
+}
 .tabs {
   display: grid;
   grid-template-columns: repeat(3, minmax(max-content, 1fr));
@@ -1623,19 +1627,68 @@ select.usel {
   border-left: 0;
   border-radius: 0 5px 5px 0;
 }
-/* Scaling: the three readings of one signal, side by side also on a phone */
+/* Rows of fields: three readings of one signal, two readings of one bit pattern, side by side also on a phone */
+.duo {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 8px;
+}
+.duo > .wide,
+.duo:has(> [hidden]) > .btn {
+  grid-column: 1 / -1;
+}
+#tySay:empty {
+  display: none;
+}
+/* Bits by bytes, with a gap between the hexadecimal digits */
+.bits {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) 4px repeat(4, minmax(0, 1fr));
+  gap: 6px 4px;
+  margin-bottom: 14px;
+}
+.bits button {
+  display: grid;
+  justify-items: center;
+  padding: 3px 0;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--paper);
+  color: var(--ink);
+  font: 600 1.05rem / 1.2 var(--f-mono);
+  cursor: pointer;
+}
+.bits button:nth-child(8n + 5) {
+  grid-column: 6;
+}
+.bits small {
+  font: 500 0.68rem / 1.2 var(--f-mono);
+  color: var(--muted);
+}
+.bits button[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.bits button[aria-pressed='true'] small {
+  color: inherit;
+}
+.bits button:disabled {
+  opacity: 0.5;
+}
 .sig3 {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 10px;
 }
-.sig3 label.fl b {
+:is(.sig3, .duo) label.fl b {
   font-size: min(0.86rem, 3.6vw);
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
 }
-#signal :is(.fl, .fl input, th, td) {
+#signal :is(.fl, .fl input, th, td),
+.duo :is(.fl, .fl input) {
   text-align: center;
 }
 /* Columns of equal width, digits of equal width */
@@ -1660,6 +1713,10 @@ select.usel {
 .sig3 label.fl input {
   font-size: 1.25rem;
   padding: 10px;
+}
+.duo label.fl input {
+  font-size: 1.1rem;
+  padding: 10px 4px;
 }
 .choices.sig {
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1702,9 +1759,9 @@ select.usel {
   .sig3 {
     gap: 6px;
   }
-  .sig3 label.fl input {
-    font-size: 1.1rem;
-    padding: 10px 6px;
+  :is(.sig3, .duo) label.fl input {
+    font-size: min(1.1rem, 4.4vw);
+    padding: 10px 4px;
   }
   #signal :is(th, td) {
     padding-inline: 4px;

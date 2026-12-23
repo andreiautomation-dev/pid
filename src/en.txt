@@ -16,9 +16,6 @@ Sections
 Меню
 Menu
 
-Наладчик: настройка ПИД, песочница, справочник и пересчёт сигналов
-Commissioning Tool: PID tuning, sandbox, handbook and signal conversion
-
 <b>Расчёт и графики не работают: программа, в которой открыт файл, не выполняет скрипты страницы.</b>
 <b>The calculation and the charts do not work: the program that shows this file does not run page scripts.</b>
 
@@ -3735,3 +3732,84 @@ failure
 
 Underflow (обрыв)
 Underflow (wire break)
+
+Наладчик: настройка ПИД, песочница, справочник, пересчёт сигналов и типов данных
+Commissioning Tool: PID tuning, sandbox, reference, conversion of signals and data types
+
+<b>Типы данных</b>
+<b>Data types</b>
+
+REAL, HEX, биты, BCD, S5TIME
+REAL, HEX, bits, BCD, S5TIME
+
+Типы данных
+Data types
+
+Размер
+Size
+
+WORD, 16 бит
+WORD, 16 bits
+
+DWORD, 32 бита
+DWORD, 32 bits
+
+<b>Старшее слово</b>
+<b>High word</b>
+
+<b>Младшее слово</b>
+<b>Low word</b>
+
+Биты
+Bits
+
+Байты местами
+Swap bytes
+
+Слова местами
+Swap words
+
+: целое число от
+: a whole number from
+
+HEX: до
+HEX: up to
+
+цифр 0–9 и A–F.
+digits 0–9 and A–F.
+
+Слово
+Word
+
+S5TIME: от 0 до 2H_46M_30S, например 1M_30S.
+S5TIME: from 0 to 2H_46M_30S, for example 1M_30S.
+
+REAL: 0 или число по модулю от 1,175495e-38 до 3,402823e+38.
+REAL: 0 or a number from 1.175495e-38 to 3.402823e+38, with either sign.
+
+Бит
+Bit
+
+Округлено вниз:
+Rounded down to
+
+S5TIME: база
+S5TIME: base
+
+мс
+ms
+
+, значение
+, value
+
+26.3.2.1–26.3.2.5: INT, DINT, REAL, BCD в WORD и DWORD, S5TIME.
+26.3.2.1–26.3.2.5: INT, DINT, REAL, BCD in WORD and DWORD, S5TIME.
+
+5.4: границы типов. 8.6.5: SWAP меняет порядок байтов.
+5.4: ranges of the types. 8.6.5: SWAP reverses the byte order.
+
+не число, NaN
+not a number, NaN
+
+бесконечность
+infinity

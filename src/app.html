@@ -32,7 +32,7 @@ document.documentElement.dataset.view = location.hash.slice(1) || 'home'; /* a s
 </nav>
 
 <main>
-<h1 class="sr">Наладчик: настройка ПИД, песочница, справочник и пересчёт сигналов</h1>
+<h1 class="sr">Наладчик: настройка ПИД, песочница, справочник, пересчёт сигналов и типов данных</h1>
 <div class="gutter pages" id="pages">
 <div class="inner">
 
@@ -847,6 +847,8 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
 
 <!--SIGNALS_HTML-->
 
+<!--TYPES_HTML-->
+
 <!--SOURCES_HTML-->
 
 </div>
@@ -880,6 +882,7 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
 </script>
 <script>
 /*SIGNALS_JS*/
+/*TYPES_JS*/
 </script>
 <script>
 {

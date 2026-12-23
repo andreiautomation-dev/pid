@@ -1,0 +1,35 @@
+<section id="types" data-view="types" hidden>
+  <h2 class="sr">Типы данных</h2>
+  <div class="calc">
+    <div class="panel">
+      <div class="seg" role="group" aria-label="Размер">
+        <button type="button" data-size="16">WORD, 16 бит</button>
+        <button type="button" data-size="32">DWORD, 32 бита</button>
+      </div>
+      <div class="duo" data-of="16">
+        <label class="fl" for="wH"><b>HEX</b><input type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" id="wH"></label>
+        <label class="fl" for="wI"><b>INT</b><input type="text" inputmode="decimal" autocomplete="off" id="wI"></label>
+        <label class="fl" for="wU"><b>UINT</b><input type="text" inputmode="decimal" autocomplete="off" id="wU"></label>
+        <label class="fl" for="wB"><b>BCD</b><input type="text" inputmode="decimal" autocomplete="off" id="wB"></label>
+        <label class="fl wide" for="wT"><b>S5TIME</b><input type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" id="wT"></label>
+      </div>
+      <div class="duo" data-of="32">
+        <label class="fl wide" for="dR"><b>REAL</b><input type="text" inputmode="decimal" autocomplete="off" id="dR"></label>
+        <label class="fl" for="dH"><b>HEX</b><input type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" id="dH"></label>
+        <label class="fl" for="dB"><b>BCD</b><input type="text" inputmode="decimal" autocomplete="off" id="dB"></label>
+        <label class="fl" for="dI"><b>DINT</b><input type="text" inputmode="decimal" autocomplete="off" id="dI"></label>
+        <label class="fl" for="dU"><b>UDINT</b><input type="text" inputmode="decimal" autocomplete="off" id="dU"></label>
+        <label class="fl" for="dA"><b>Старшее слово</b><input type="text" inputmode="decimal" autocomplete="off" id="dA"></label>
+        <label class="fl" for="dL"><b>Младшее слово</b><input type="text" inputmode="decimal" autocomplete="off" id="dL"></label>
+      </div>
+      <p class="hint" id="tySay" role="status"></p>
+    </div>
+    <div class="card">
+      <div class="bits" id="tyBits" role="group" aria-label="Биты"></div>
+      <div class="duo">
+        <button class="btn" type="button" id="tyBytes">Байты местами</button>
+        <button class="btn" type="button" id="tyWords">Слова местами</button>
+      </div>
+    </div>
+  </div>
+</section>
