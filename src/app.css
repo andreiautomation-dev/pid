@@ -1764,15 +1764,19 @@ select.usel {
   white-space: nowrap;
   text-overflow: ellipsis;
 }
-#signal :is(.fl, .fl input, th, td),
+#signal :is(.fl, .fl input),
 .duo :is(.fl, input, textarea) {
   text-align: center;
 }
 /* Columns of equal width, digits of equal width */
-#signal table {
+:is(#signal table, .even) {
   table-layout: fixed;
 }
-#signal :is(th, td) {
+.even {
+  text-align: center;
+}
+:is(#signal, .even) :is(th, td) {
+  text-align: center;
   vertical-align: middle;
   white-space: normal;
   overflow-wrap: break-word;
@@ -2284,6 +2288,47 @@ select.usel {
   font-size: 0.86rem;
   color: var(--muted);
 }
+:is(.dsub, .term) {
+  display: block;
+  width: 100%;
+  max-width: 220px;
+  margin: 6px auto 0;
+}
+.term {
+  max-width: 300px;
+}
+.dsub path,
+.term rect {
+  fill: var(--soft);
+  stroke: var(--edge, #8b98a3);
+  stroke-width: 1.5;
+}
+.dsub circle,
+.term circle {
+  stroke: #46545f;
+}
+.dsub circle:not(.used) {
+  fill: none;
+  stroke: var(--muted);
+}
+.term path {
+  stroke: var(--muted);
+  stroke-width: 2;
+}
+.term circle {
+  fill: #d9a92c;
+}
+.term .r {
+  fill: #d93a32;
+}
+.term .g {
+  fill: #2a9d50;
+}
+:is(.dsub, .term) text {
+  font: 600 12px var(--f-mono);
+  fill: var(--ink);
+  text-anchor: middle;
+}
 #wrPlug {
   display: block;
   width: 100%;
@@ -2372,6 +2417,10 @@ select.usel {
   border-top: 1px solid var(--line);
   padding-top: 12px;
 }
+h3 + .facts {
+  border-top: 0;
+  padding-top: 0;
+}
 :is(.wires, .facts):empty {
   display: none !important;
 }
@@ -2404,7 +2453,7 @@ select.usel {
     font-size: min(1.1rem, 4.4vw);
     padding: 10px 4px;
   }
-  #signal :is(th, td) {
+  :is(#signal, .even) :is(th, td) {
     padding-inline: 4px;
     font-size: min(0.84rem, 3.6vw);
   }

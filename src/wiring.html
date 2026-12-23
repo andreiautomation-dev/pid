@@ -26,4 +26,102 @@
     <ol class="wires" id="wrList"></ol>
     <dl class="facts" id="wrFacts"></dl>
   </div>
+
+  <div class="card wiring" data-for="pn">
+    <h3>Кабель</h3>
+    <div class="tw"><table class="even">
+      <thead><tr><th>Тип</th><th>Для чего</th><th>Длина</th></tr></thead>
+      <tbody>
+        <tr><td>A</td><td>неподвижно</td><td>100 м</td></tr>
+        <tr><td>B</td><td>гибкий</td><td>85 м</td></tr>
+        <tr><td>C</td><td>для цепи</td><td>85 м</td></tr>
+        <tr><td>C</td><td>для робота</td><td>55 м</td></tr>
+      </tbody>
+    </table></div>
+    <dl class="facts">
+      <dt>Гибкий</dt><dd>для редких движений</dd>
+      <dt>Длина</dt><dd>Siemens IE FC 2x2 одним куском, на концах вилки</dd>
+      <dt>С розетками</dt><dd>кабель на 10 м короче, патч-корды до 10 м</dd>
+    </dl>
+  </div>
+  <div class="card wiring" data-for="pn">
+    <h3>Экран</h3>
+    <dl class="facts">
+      <dt>Соединение</dt><dd>с корпусом устройства, на обоих концах</dd>
+      <dt>Ток по экрану</dt><dd>проложить рядом провод выравнивания потенциалов или перейти на оптику. Экран не разрывать</dd>
+    </dl>
+  </div>
+  <div class="card wiring" data-for="pn">
+    <h3>Имя и адрес</h3>
+    <dl class="facts">
+      <dt>Имя</dt><dd>одинаковое в проекте и в устройстве, иначе обмена нет</dd>
+      <dt>Назначить</dt><dd>TIA Portal, Online &amp; diagnostics, или PRONETA</dd>
+      <dt>IP-адрес</dt><dd>даёт контроллер при запуске, устройство он находит по имени</dd>
+    </dl>
+  </div>
+
+  <div class="card wiring" data-for="dp">
+    <h3>Контакты D-sub</h3>
+    <figure>
+      <figcaption>Штыри штекера к себе</figcaption>
+      <svg class="dsub" viewBox="0 0 220 84" aria-hidden="true" data-dsub="3r 5 6 8g"></svg>
+    </figure>
+    <div class="tw"><table class="even">
+      <thead><tr><th>Контакт</th><th>Сигнал</th><th>Что это</th></tr></thead>
+      <tbody>
+        <tr><td>3</td><td>RxD/TxD-P</td><td>B, красный</td></tr>
+        <tr><td>5</td><td>DGND</td><td>общий</td></tr>
+        <tr><td>6</td><td>VP</td><td>+5 В</td></tr>
+        <tr><td>8</td><td>RxD/TxD-N</td><td>A, зелёный</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  <div class="card wiring" data-for="dp">
+    <h3>Терминатор</h3>
+    <svg class="term" viewBox="0 0 300 74" role="img" aria-label="Контакт 6, 390 Ом, контакт 3, 220 Ом, контакт 8, 390 Ом, контакт 5">
+      <path d="M22 36H278"/>
+      <g><rect x="38" y="24" width="54" height="24"/><text x="65" y="41">390 Ω</text></g>
+      <g><rect x="123" y="24" width="54" height="24"/><text x="150" y="41">220 Ω</text></g>
+      <g><rect x="208" y="24" width="54" height="24"/><text x="235" y="41">390 Ω</text></g>
+      <g><circle cx="22" cy="36" r="6"/><text x="22" y="16">6</text><text x="22" y="66">+5 В</text></g>
+      <g><circle class="r" cx="107.500" cy="36" r="6"/><text x="107.500" y="16">3</text><text x="107.500" y="66">B</text></g>
+      <g><circle class="g" cx="192.500" cy="36" r="6"/><text x="192.500" y="16">8</text><text x="192.500" y="66">A</text></g>
+      <g><circle cx="278" cy="36" r="6"/><text x="278" y="16">5</text><text x="278" y="66">0 В</text></g>
+    </svg>
+    <dl class="facts">
+      <dt>Включить</dt><dd>на двух концах сегмента, при любой скорости</dd>
+      <dt>Питание</dt><dd>от станции, контакты 5 и 6. Станция выключена или штекер снят: терминатора нет</dd>
+      <dt>Отдельный</dt><dd>6ES7 972-0DA00-0AA0 со своим питанием 24 В, если крайнюю станцию отключают</dd>
+    </dl>
+  </div>
+  <div class="card wiring" data-for="dp">
+    <h3>Длина сегмента</h3>
+    <div class="tw"><table class="even">
+      <thead><tr><th>Скорость до</th><th>Обычный</th><th>Гибкий</th></tr></thead>
+      <tbody>
+        <tr><td>93,75 кбит/с</td><td>1000 м</td><td>900 м</td></tr>
+        <tr><td>187,5 кбит/с</td><td>1000 м</td><td>700 м</td></tr>
+        <tr><td>500 кбит/с</td><td>400 м</td><td>400 м</td></tr>
+        <tr><td>1,5 Мбит/с</td><td>200 м</td><td>200 м</td></tr>
+        <tr><td>12 Мбит/с</td><td>100 м</td><td>100 м</td></tr>
+      </tbody>
+    </table></div>
+    <dl class="facts">
+      <dt>Гибкий</dt><dd>trailing, flexible, festoon, torsion</dd>
+      <dt>В сегменте</dt><dd>до 32 подключений вместе с повторителями и OLM</dd>
+      <dt>В сети</dt><dd>до 127 узлов</dd>
+      <dt>Повторители</dt><dd>до 9 между двумя узлами</dd>
+      <dt>Ответвления</dt><dd>с 3 Мбит/с запрещены, при 500 кбит/с до 30 м в сумме на сегмент</dd>
+    </dl>
+  </div>
+  <div class="card wiring" data-for="dp">
+    <h3>Адреса</h3>
+    <dl class="facts">
+      <dt>0</dt><dd>программатор</dd>
+      <dt>1</dt><dd>первый мастер</dd>
+      <dt>2–125</dt><dd>рабочие устройства</dd>
+      <dt>126</dt><dd>новое устройство без переключателя адреса</dd>
+      <dt>127</dt><dd>сообщения всем сразу</dd>
+    </dl>
+  </div>
 </section>

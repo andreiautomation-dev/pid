@@ -22,6 +22,7 @@
     B: ['wo', 'o', 'wg', 'b', 'wb', 'g', 'wn', 'n'],
     pn: ['y', 'o', 'w', null, null, 'b', null, null],
   };
+  const SIGNAL = ['TX+', 'TX−', 'RX+', , , 'RX−'];
   const now = { kind: 'rj45', std: 'B', cord: '0', end: '1' };
 
   const wire = (id, d) => {
@@ -32,6 +33,19 @@
       '</g>'
     );
   };
+  /* Male plug, pins to the viewer: 1–5 above, 6–9 below. A letter after the number is the colour of its wire */
+  for (const e of document.querySelectorAll('[data-dsub]')) {
+    const used = Object.fromEntries(e.dataset.dsub.split(' ').map((t) => [t[0], WIRE[t[1]]?.[1] || '#d9a92c']));
+    e.innerHTML =
+      '<path d="M22 8H198a12 12 0 0 1 12 14l-9 44a12 12 0 0 1-12 10H31a12 12 0 0 1-12-10L10 22a12 12 0 0 1 12-14z"/>' +
+      [1, 2, 3, 4, 5, 6, 7, 8, 9]
+        .map((n) => {
+          const x = n < 6 ? 38 + (n - 1) * 36 : 56 + (n - 6) * 36,
+            y = n < 6 ? 28 : 56;
+          return `<g data-pin="${n}"><circle class="${used[n] ? 'used' : ''}" cx="${x}" cy="${y}" r="6"${used[n] ? ` fill="${used[n]}"` : ''}/><text x="${x + 14}" y="${y + 4}">${n}</text></g>`;
+        })
+        .join('');
+  }
   const item = (mark, id, more = '') => {
     const [name, colour, stripes = colour] = WIRE[id];
     return `<li data-wire="${id}"><b>${mark}</b><i style="--c1:${colour};--c2:${stripes}"></i><span>${name}${more}</span></li>`;
@@ -119,7 +133,16 @@
         ],
       ];
     }
-    if (now.kind === 'pn') return [SIDE, plug(PLUG.pn, '#4c9f38'), list(PLUG.pn), [['Концы кабеля', 'оба одинаково']]];
+    if (now.kind === 'pn')
+      return [
+        SIDE,
+        plug(PLUG.pn, '#4c9f38'),
+        PLUG.pn.map((id, i) => (id ? item(i + 1, id, `, ${SIGNAL[i]}`) : '')).join(''),
+        [
+          ['Концы кабеля', 'оба одинаково'],
+          ['Сигналы', 'со стороны устройства, у коммутатора TX и RX наоборот'],
+        ],
+      ];
     if (now.std !== 'cord') return [SIDE, plug(PLUG[now.std], '#8b98a3'), list(PLUG[now.std]), []];
     return now.cord === '1'
       ? [

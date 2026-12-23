@@ -3892,8 +3892,8 @@ Cable ends
 оба одинаково
 both the same
 
-2.3: вид вилки RJ45 спереди, контакт 1 слева; цвета T568B. 2.4: прямой и перекрёстный патч-корд. 5.3.1: четырёхжильный кабель и IE FC RJ45 Plug. 5.5: Autocrossing.
-2.3: front view of the RJ45 plug, contact 1 on the left; T568B colours. 2.4: straight and crossover patch cord. 5.3.1: four-wire cable and the IE FC RJ45 Plug. 5.5: autocrossing.
+2.3: вид вилки RJ45 спереди, контакт 1 слева; цвета T568B. 2.4: прямой и перекрёстный патч-корд. 2.5: типы кабеля A, B, C и длина. 5.3.1: четырёхжильный кабель, IE FC RJ45 Plug и сигналы. 5.5: Autocrossing. 6.3.6: экран и выравнивание потенциалов.
+2.3: front view of the RJ45 plug, contact 1 on the left; T568B colours. 2.4: straight and crossover patch cord. 2.5: cable types A, B, C and length. 5.3.1: four-wire cable, the IE FC RJ45 Plug and the signals. 5.5: autocrossing. 6.3.6: shield and equipotential bonding.
 
 A.1: пары жил по EIA/TIA 568A и 568B.
 A.1: wire pairs to EIA/TIA 568A and 568B.
@@ -3901,8 +3901,8 @@ A.1: wire pairs to EIA/TIA 568A and 568B.
 Порядок всех восьми жил, обе схемы, одинаковые концы кабеля.
 The order of all eight wires, both schemes, equal cable ends.
 
-6.3 и 6.4: жилы A и B, вход и выход, экран, терминатор, контакты D-sub. Рисунок по разъёмам 6ES7 972-0B.12 и 0B.52.
-6.3 and 6.4: wires A and B, input and output, shield, terminator, D-sub contacts. The drawing follows the connectors 6ES7 972-0B.12 and 0B.52.
+3.1: длина сегмента, терминатор, повторители, ответвления. 4.1.3: отдельный терминатор. 6.3 и 6.4: жилы A и B, вход и выход, экран, контакты D-sub. Рисунок по разъёмам 6ES7 972-0B.12 и 0B.52.
+3.1: segment length, terminator, repeaters, spur lines. 4.1.3: separate terminator. 6.3 and 6.4: wires A and B, input and output, shield, D-sub contacts. The drawing follows the connectors 6ES7 972-0B.12 and 0B.52.
 
 BIN: до
 BIN: up to
@@ -8001,3 +8001,216 @@ or BF1, BF2, BF3
 
 Точки сигнала
 Signal points
+
+100 м
+100 m
+
+85 м
+85 m
+
+55 м
+55 m
+
+Соединение
+Connection
+
+с корпусом устройства, на обоих концах
+to the device housing, at both ends
+
+Ток по экрану
+Shield current
+
+проложить рядом провод выравнивания потенциалов или перейти на оптику. Экран не разрывать
+lay an equipotential bonding conductor alongside or change to fiber optics. Do not open the shield
+
+Имя и адрес
+Name and address
+
+Имя
+Name
+
+одинаковое в проекте и в устройстве, иначе обмена нет
+the same in the project and in the device, otherwise no data exchange
+
+Назначить
+Assign
+
+TIA Portal, Online &amp; diagnostics, или PRONETA
+TIA Portal, Online &amp; diagnostics, or PRONETA
+
+IP-адрес
+IP address
+
+даёт контроллер при запуске, устройство он находит по имени
+given by the controller at start-up, it finds the device by its name
+
+Контакты D-sub
+D-sub contacts
+
+Штыри штекера к себе
+Pins of the plug towards you
+
+Контакт
+Contact
+
+Что это
+Meaning
+
+B, красный
+B, red
+
+общий
+common
+
++5 В
++5 V
+
+A, зелёный
+A, green
+
+Контакт 6, 390 Ом, контакт 3, 220 Ом, контакт 8, 390 Ом, контакт 5
+Contact 6, 390 ohms, contact 3, 220 ohms, contact 8, 390 ohms, contact 5
+
+0 В
+0 V
+
+Включить
+Switch on
+
+на двух концах сегмента, при любой скорости
+at both ends of the segment, at any speed
+
+Питание
+Power supply
+
+Отдельный
+Separate
+
+6ES7 972-0DA00-0AA0 со своим питанием 24 В, если крайнюю станцию отключают
+6ES7 972-0DA00-0AA0 with its own 24 V supply, if the end station is switched off at times
+
+Длина сегмента
+Segment length
+
+1000 м
+1000 m
+
+900 м
+900 m
+
+187,5 кбит/с
+187.5 kbit/s
+
+700 м
+700 m
+
+500 кбит/с
+500 kbit/s
+
+400 м
+400 m
+
+1,5 Мбит/с
+1.5 Mbit/s
+
+200 м
+200 m
+
+В сегменте
+In a segment
+
+до 32 подключений вместе с повторителями и OLM
+up to 32 attachments, repeaters and OLMs included
+
+В сети
+In the network
+
+до 127 узлов
+up to 127 nodes
+
+Повторители
+Repeaters
+
+до 9 между двумя узлами
+up to 9 between two nodes
+
+Ответвления
+Spur lines
+
+с 3 Мбит/с запрещены, при 500 кбит/с до 30 м в сумме на сегмент
+not allowed from 3 Mbit/s, at 500 kbit/s up to 30 m in total per segment
+
+Адреса
+Addresses
+
+программатор
+programming device
+
+первый мастер
+first master
+
+рабочие устройства
+operational devices
+
+новое устройство без переключателя адреса
+new device without an address switch
+
+сообщения всем сразу
+broadcast to all devices
+
+Сигналы
+Signals
+
+со стороны устройства, у коммутатора TX и RX наоборот
+on the device side, TX and RX are swapped at the switch
+
+Длина
+Length
+
+неподвижно
+fixed
+
+гибкий
+flexible
+
+для цепи
+drag chain
+
+для робота
+robot
+
+Гибкий
+Flexible
+
+для редких движений
+for occasional movement
+
+Siemens IE FC 2x2 одним куском, на концах вилки
+Siemens IE FC 2x2 in one piece with plugs at both ends
+
+С розетками
+With outlets
+
+кабель на 10 м короче, патч-корды до 10 м
+the cable is 10 m shorter, patch cords up to 10 m
+
+Скорость до
+Speed up to
+
+Обычный
+Standard
+
+93,75 кбит/с
+93.75 kbit/s
+
+12 Мбит/с
+12 Mbit/s
+
+от станции, контакты 5 и 6. Станция выключена или штекер снят: терминатора нет
+from the station, contacts 5 and 6. Station off or plug removed: no termination
+
+11.2.12: имя и IP-адрес PROFINET. 11.3.3.3: адреса PROFIBUS. 13.2: сопротивления терминатора.
+11.2.12: PROFINET name and IP address. 11.3.3.3: PROFIBUS addresses. 13.2: terminator resistances.
+
+Для чего
+Use

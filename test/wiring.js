@@ -177,9 +177,22 @@ const looks = (name, colours) => {
     'PROFINET: список',
     r.list.map((x) => x.mark + x.name).join() ===
       Object.entries(PROFINET)
-        .map((x) => x.join(''))
+        .map((x) => x.join('') + ', ' + { 1: 'TX+', 2: 'TX−', 3: 'RX+', 6: 'RX−' }[x[0]])
         .join(),
     r.list.map((x) => x.name).join(),
+  );
+  const rows = () =>
+    p.evaluate(() =>
+      [...document.querySelectorAll('#wiring tbody tr')]
+        .filter((e) => e.getClientRects().length)
+        .map((e) => [...e.children].map((c) => c.textContent).join(' | '))
+        .join('\n'),
+    );
+  /* C79000-G8976-C271-03, 2.5: length with IE FC RJ45 Plug */
+  ok(
+    'PROFINET: кабели',
+    (await rows()) === 'A | неподвижно | 100 м\nB | гибкий | 85 м\nC | для цепи | 85 м\nC | для робота | 55 м',
+    await rows(),
   );
 
   /* PROFIBUS, C79000-G8976-C124-03: figures 6-4 and 6-13, table 6-3 */
@@ -218,6 +231,43 @@ const looks = (name, colours) => {
       r.list.map((x) => x.name).join(),
     );
   }
+  /* C79000-G8976-C124-03: table 6-6, tables 3-1, 3-3 and 3-6 */
+  ok(
+    'PROFIBUS: контакты и длина сегмента',
+    (await rows()) ===
+      `3 | RxD/TxD-P | B, красный
+5 | DGND | общий
+6 | VP | +5 В
+8 | RxD/TxD-N | A, зелёный
+93,75 кбит/с | 1000 м | 900 м
+187,5 кбит/с | 1000 м | 700 м
+500 кбит/с | 400 м | 400 м
+1,5 Мбит/с | 200 м | 200 м
+12 Мбит/с | 100 м | 100 м`,
+    await rows(),
+  );
+  const pins = await p.evaluate(() =>
+    [...document.querySelectorAll('.dsub [data-pin]')].map((g) => {
+      const c = g.querySelector('circle');
+      return [g.textContent, +c.getAttribute('cx'), +c.getAttribute('cy'), c.getAttribute('fill') || ''];
+    }),
+  );
+  ok(
+    'D-sub: пять штырей сверху, четыре снизу, счёт слева направо',
+    pins.map((x) => x[0]).join('') === '123456789' &&
+      pins.every((x, i) => x[2] === pins[i < 5 ? 0 : 5][2] && (i % 5 === 0 || x[1] > pins[i - 1][1])) &&
+      pins[0][2] < pins[5][2],
+    JSON.stringify(pins),
+  );
+  ok(
+    'D-sub: 3 красный, 8 зелёный, ещё 5 и 6',
+    pins
+      .filter((x) => x[3])
+      .map((x) => x[0])
+      .join('') === '3568' &&
+      pins[2][3] === '#d93a32' &&
+      pins[7][3] === '#2a9d50',
+  );
   await p.reload();
   ok(
     'выбор запоминается',
@@ -243,6 +293,12 @@ const looks = (name, colours) => {
             out.push('столбец ' + k);
         for (const e of document.querySelectorAll('#wiring button, #wrList span'))
           if (e.scrollWidth > e.clientWidth + 1) out.push('обрезано ' + e.textContent);
+        for (const t of document.querySelectorAll('#wiring table')) {
+          if (!t.getClientRects().length) continue;
+          const h = [...t.rows].map((e) => e.getBoundingClientRect().height),
+            w = [...t.rows[0].cells].map((e) => e.getBoundingClientRect().width);
+          if (Math.max(...h) - Math.min(...h) > 1.5 || !near(w)) out.push('неровная таблица ' + t.rows[0].textContent);
+        }
         if (innerWidth >= 360 && card.bottom > innerHeight) out.push('ниже экрана на ' + (card.bottom - innerHeight));
         return out.join();
       });

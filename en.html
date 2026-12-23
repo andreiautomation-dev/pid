@@ -1813,15 +1813,19 @@ select.usel {
   white-space: nowrap;
   text-overflow: ellipsis;
 }
-#signal :is(.fl, .fl input, th, td),
+#signal :is(.fl, .fl input),
 .duo :is(.fl, input, textarea) {
   text-align: center;
 }
 /* Columns of equal width, digits of equal width */
-#signal table {
+:is(#signal table, .even) {
   table-layout: fixed;
 }
-#signal :is(th, td) {
+.even {
+  text-align: center;
+}
+:is(#signal, .even) :is(th, td) {
+  text-align: center;
   vertical-align: middle;
   white-space: normal;
   overflow-wrap: break-word;
@@ -2333,6 +2337,47 @@ select.usel {
   font-size: 0.86rem;
   color: var(--muted);
 }
+:is(.dsub, .term) {
+  display: block;
+  width: 100%;
+  max-width: 220px;
+  margin: 6px auto 0;
+}
+.term {
+  max-width: 300px;
+}
+.dsub path,
+.term rect {
+  fill: var(--soft);
+  stroke: var(--edge, #8b98a3);
+  stroke-width: 1.5;
+}
+.dsub circle,
+.term circle {
+  stroke: #46545f;
+}
+.dsub circle:not(.used) {
+  fill: none;
+  stroke: var(--muted);
+}
+.term path {
+  stroke: var(--muted);
+  stroke-width: 2;
+}
+.term circle {
+  fill: #d9a92c;
+}
+.term .r {
+  fill: #d93a32;
+}
+.term .g {
+  fill: #2a9d50;
+}
+:is(.dsub, .term) text {
+  font: 600 12px var(--f-mono);
+  fill: var(--ink);
+  text-anchor: middle;
+}
 #wrPlug {
   display: block;
   width: 100%;
@@ -2421,6 +2466,10 @@ select.usel {
   border-top: 1px solid var(--line);
   padding-top: 12px;
 }
+h3 + .facts {
+  border-top: 0;
+  padding-top: 0;
+}
 :is(.wires, .facts):empty {
   display: none !important;
 }
@@ -2453,7 +2502,7 @@ select.usel {
     font-size: min(1.1rem, 4.4vw);
     padding: 10px 4px;
   }
-  #signal :is(th, td) {
+  :is(#signal, .even) :is(th, td) {
     padding-inline: 4px;
     font-size: min(0.84rem, 3.6vw);
   }
@@ -3613,6 +3662,104 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
     <ol class="wires" id="wrList"></ol>
     <dl class="facts" id="wrFacts"></dl>
   </div>
+
+  <div class="card wiring" data-for="pn">
+    <h3>Cable</h3>
+    <div class="tw"><table class="even">
+      <thead><tr><th>Type</th><th>Use</th><th>Length</th></tr></thead>
+      <tbody>
+        <tr><td>A</td><td>fixed</td><td>100 m</td></tr>
+        <tr><td>B</td><td>flexible</td><td>85 m</td></tr>
+        <tr><td>C</td><td>drag chain</td><td>85 m</td></tr>
+        <tr><td>C</td><td>robot</td><td>55 m</td></tr>
+      </tbody>
+    </table></div>
+    <dl class="facts">
+      <dt>Flexible</dt><dd>for occasional movement</dd>
+      <dt>Length</dt><dd>Siemens IE FC 2x2 in one piece with plugs at both ends</dd>
+      <dt>With outlets</dt><dd>the cable is 10 m shorter, patch cords up to 10 m</dd>
+    </dl>
+  </div>
+  <div class="card wiring" data-for="pn">
+    <h3>Shield</h3>
+    <dl class="facts">
+      <dt>Connection</dt><dd>to the device housing, at both ends</dd>
+      <dt>Shield current</dt><dd>lay an equipotential bonding conductor alongside or change to fiber optics. Do not open the shield</dd>
+    </dl>
+  </div>
+  <div class="card wiring" data-for="pn">
+    <h3>Name and address</h3>
+    <dl class="facts">
+      <dt>Name</dt><dd>the same in the project and in the device, otherwise no data exchange</dd>
+      <dt>Assign</dt><dd>TIA Portal, Online &amp; diagnostics, or PRONETA</dd>
+      <dt>IP address</dt><dd>given by the controller at start-up, it finds the device by its name</dd>
+    </dl>
+  </div>
+
+  <div class="card wiring" data-for="dp">
+    <h3>D-sub contacts</h3>
+    <figure>
+      <figcaption>Pins of the plug towards you</figcaption>
+      <svg class="dsub" viewBox="0 0 220 84" aria-hidden="true" data-dsub="3r 5 6 8g"></svg>
+    </figure>
+    <div class="tw"><table class="even">
+      <thead><tr><th>Contact</th><th>Signal</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td>3</td><td>RxD/TxD-P</td><td>B, red</td></tr>
+        <tr><td>5</td><td>DGND</td><td>common</td></tr>
+        <tr><td>6</td><td>VP</td><td>+5 V</td></tr>
+        <tr><td>8</td><td>RxD/TxD-N</td><td>A, green</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  <div class="card wiring" data-for="dp">
+    <h3>Terminator</h3>
+    <svg class="term" viewBox="0 0 300 74" role="img" aria-label="Contact 6, 390 ohms, contact 3, 220 ohms, contact 8, 390 ohms, contact 5">
+      <path d="M22 36H278"/>
+      <g><rect x="38" y="24" width="54" height="24"/><text x="65" y="41">390 Ω</text></g>
+      <g><rect x="123" y="24" width="54" height="24"/><text x="150" y="41">220 Ω</text></g>
+      <g><rect x="208" y="24" width="54" height="24"/><text x="235" y="41">390 Ω</text></g>
+      <g><circle cx="22" cy="36" r="6"/><text x="22" y="16">6</text><text x="22" y="66">+5 V</text></g>
+      <g><circle class="r" cx="107.500" cy="36" r="6"/><text x="107.500" y="16">3</text><text x="107.500" y="66">B</text></g>
+      <g><circle class="g" cx="192.500" cy="36" r="6"/><text x="192.500" y="16">8</text><text x="192.500" y="66">A</text></g>
+      <g><circle cx="278" cy="36" r="6"/><text x="278" y="16">5</text><text x="278" y="66">0 V</text></g>
+    </svg>
+    <dl class="facts">
+      <dt>Switch on</dt><dd>at both ends of the segment, at any speed</dd>
+      <dt>Power supply</dt><dd>from the station, contacts 5 and 6. Station off or plug removed: no termination</dd>
+      <dt>Separate</dt><dd>6ES7 972-0DA00-0AA0 with its own 24 V supply, if the end station is switched off at times</dd>
+    </dl>
+  </div>
+  <div class="card wiring" data-for="dp">
+    <h3>Segment length</h3>
+    <div class="tw"><table class="even">
+      <thead><tr><th>Speed up to</th><th>Standard</th><th>Flexible</th></tr></thead>
+      <tbody>
+        <tr><td>93.75 kbit/s</td><td>1000 m</td><td>900 m</td></tr>
+        <tr><td>187.5 kbit/s</td><td>1000 m</td><td>700 m</td></tr>
+        <tr><td>500 kbit/s</td><td>400 m</td><td>400 m</td></tr>
+        <tr><td>1.5 Mbit/s</td><td>200 m</td><td>200 m</td></tr>
+        <tr><td>12 Mbit/s</td><td>100 m</td><td>100 m</td></tr>
+      </tbody>
+    </table></div>
+    <dl class="facts">
+      <dt>Flexible</dt><dd>trailing, flexible, festoon, torsion</dd>
+      <dt>In a segment</dt><dd>up to 32 attachments, repeaters and OLMs included</dd>
+      <dt>In the network</dt><dd>up to 127 nodes</dd>
+      <dt>Repeaters</dt><dd>up to 9 between two nodes</dd>
+      <dt>Spur lines</dt><dd>not allowed from 3 Mbit/s, at 500 kbit/s up to 30 m in total per segment</dd>
+    </dl>
+  </div>
+  <div class="card wiring" data-for="dp">
+    <h3>Addresses</h3>
+    <dl class="facts">
+      <dt>0</dt><dd>programming device</dd>
+      <dt>1</dt><dd>first master</dd>
+      <dt>2–125</dt><dd>operational devices</dd>
+      <dt>126</dt><dd>new device without an address switch</dd>
+      <dt>127</dt><dd>broadcast to all devices</dd>
+    </dl>
+  </div>
 </section>
 <section id="diag" data-view="diag" hidden>
   <h2 class="sr">Diagnostics</h2>
@@ -3854,13 +4001,15 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
     <h3>Wiring</h3>
     <ul class="docs">
       <li><b>Industrial Ethernet / PROFINET Passive network components</b><span>System Manual, 09/2019, C79000-G8976-C271-03, <a href="https://support.industry.siemens.com/cs/ww/en/view/84922825" target="_blank" rel="noopener">SIOS 84922825</a></span>
-        <p>2.3: front view of the RJ45 plug, contact 1 on the left; T568B colours. 2.4: straight and crossover patch cord. 5.3.1: four-wire cable and the IE FC RJ45 Plug. 5.5: autocrossing.</p></li>
+        <p>2.3: front view of the RJ45 plug, contact 1 on the left; T568B colours. 2.4: straight and crossover patch cord. 2.5: cable types A, B, C and length. 5.3.1: four-wire cable, the IE FC RJ45 Plug and the signals. 5.5: autocrossing. 6.3.6: shield and equipotential bonding.</p></li>
       <li><b>BusAdapter for Distributed I/O</b><span>Equipment Manual, 10/2021, A5E39261458-AC, <a href="https://support.industry.siemens.com/cs/ww/en/view/109804897" target="_blank" rel="noopener">SIOS 109804897</a></span>
         <p>A.1: wire pairs to EIA/TIA 568A and 568B.</p></li>
       <li><b>TX6 PLUS Modular Plug T568B &amp; T568A</b><span>Panduit, Installation Instructions PN649A, 2021</span>
         <p>The order of all eight wires, both schemes, equal cable ends.</p></li>
       <li><b>PROFIBUS Network Manual</b><span>System Manual, 04/2009, C79000-G8976-C124-03, <a href="https://support.industry.siemens.com/cs/ww/en/view/35222591" target="_blank" rel="noopener">SIOS 35222591</a></span>
-        <p>6.3 and 6.4: wires A and B, input and output, shield, terminator, D-sub contacts. The drawing follows the connectors 6ES7 972-0B.12 and 0B.52.</p></li>
+        <p>3.1: segment length, terminator, repeaters, spur lines. 4.1.3: separate terminator. 6.3 and 6.4: wires A and B, input and output, shield, D-sub contacts. The drawing follows the connectors 6ES7 972-0B.12 and 0B.52.</p></li>
+      <li><b>S7-1200 Programmable controller</b><span>System Manual V4.2, 09/2016, A5E02486680-AK</span>
+        <p>11.2.12: PROFINET name and IP address. 11.3.3.3: PROFIBUS addresses. 13.2: terminator resistances.</p></li>
     </ul>
   </div>
   <div class="card">
@@ -4829,7 +4978,7 @@ textarea {
       <button class="switch" id="awake" type="button" role="switch" aria-checked="false" aria-labelledby="awakeT"></button>
     </div>
     <div class="m-item m-line">
-      <span>Commissioning Tool<small>Version 1.18 (24.12.2026)</small><small id="updateMsg" role="status"></small></span>
+      <span>Commissioning Tool<small>Version 1.19 (24.12.2026)</small><small id="updateMsg" role="status"></small></span>
       <button class="btn" id="update" type="button" hidden>Check</button>
     </div>
     <div class="m-item">
@@ -8196,6 +8345,7 @@ END_IF;
     B: ['wo', 'o', 'wg', 'b', 'wb', 'g', 'wn', 'n'],
     pn: ['y', 'o', 'w', null, null, 'b', null, null],
   };
+  const SIGNAL = ['TX+', 'TX−', 'RX+', , , 'RX−'];
   const now = { kind: 'rj45', std: 'B', cord: '0', end: '1' };
 
   const wire = (id, d) => {
@@ -8206,6 +8356,19 @@ END_IF;
       '</g>'
     );
   };
+  /* Male plug, pins to the viewer: 1–5 above, 6–9 below. A letter after the number is the colour of its wire */
+  for (const e of document.querySelectorAll('[data-dsub]')) {
+    const used = Object.fromEntries(e.dataset.dsub.split(' ').map((t) => [t[0], WIRE[t[1]]?.[1] || '#d9a92c']));
+    e.innerHTML =
+      '<path d="M22 8H198a12 12 0 0 1 12 14l-9 44a12 12 0 0 1-12 10H31a12 12 0 0 1-12-10L10 22a12 12 0 0 1 12-14z"/>' +
+      [1, 2, 3, 4, 5, 6, 7, 8, 9]
+        .map((n) => {
+          const x = n < 6 ? 38 + (n - 1) * 36 : 56 + (n - 6) * 36,
+            y = n < 6 ? 28 : 56;
+          return `<g data-pin="${n}"><circle class="${used[n] ? 'used' : ''}" cx="${x}" cy="${y}" r="6"${used[n] ? ` fill="${used[n]}"` : ''}/><text x="${x + 14}" y="${y + 4}">${n}</text></g>`;
+        })
+        .join('');
+  }
   const item = (mark, id, more = '') => {
     const [name, colour, stripes = colour] = WIRE[id];
     return `<li data-wire="${id}"><b>${mark}</b><i style="--c1:${colour};--c2:${stripes}"></i><span>${name}${more}</span></li>`;
@@ -8293,7 +8456,16 @@ END_IF;
         ],
       ];
     }
-    if (now.kind === 'pn') return [SIDE, plug(PLUG.pn, '#4c9f38'), list(PLUG.pn), [['Cable ends', 'both the same']]];
+    if (now.kind === 'pn')
+      return [
+        SIDE,
+        plug(PLUG.pn, '#4c9f38'),
+        PLUG.pn.map((id, i) => (id ? item(i + 1, id, `, ${SIGNAL[i]}`) : '')).join(''),
+        [
+          ['Cable ends', 'both the same'],
+          ['Signals', 'on the device side, TX and RX are swapped at the switch'],
+        ],
+      ];
     if (now.std !== 'cord') return [SIDE, plug(PLUG[now.std], '#8b98a3'), list(PLUG[now.std]), []];
     return now.cord === '1'
       ? [
@@ -13780,7 +13952,7 @@ window.pidApp.start();
 <script>
 /* The site as an installed app: opens without a network, takes a new version in the background */
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-  const sw = navigator.serviceWorker, bar = document.getElementById('newVer'), build = '6093d718355c';
+  const sw = navigator.serviceWorker, bar = document.getElementById('newVer'), build = '8c6432936f66';
   let checked = Date.now();
   bar.querySelector('button').addEventListener('click', () => location.reload()); /* the inputs are saved, nothing is lost */
   /* The page compares its build with the one that is ready for the next start. The event alone is not enough:
