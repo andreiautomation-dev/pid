@@ -487,7 +487,7 @@ const looks = (name, colours) => {
         for (const k of [0, 1, 2])
           if (!near([...document.querySelectorAll('#wrList li')].map((e) => e.children[k].getBoundingClientRect().x)))
             out.push('столбец ' + k);
-        const group = [...document.querySelectorAll('.wiring .choice')].map((e) => e.getBoundingClientRect());
+        const group = [...document.querySelectorAll('#wiring .choice')].map((e) => e.getBoundingClientRect());
         if (!near(group.map((r) => r.width)) || !near(group.map((r) => r.height))) out.push('неровные кнопки');
         for (const t of document.querySelectorAll('#wrPlug text')) {
           const r = t.getBoundingClientRect(),

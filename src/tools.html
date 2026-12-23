@@ -1,0 +1,184 @@
+<section id="tools" data-view="tools" hidden>
+  <h2 class="sr">Расчёты</h2>
+  <div class="card slim">
+    <div class="choices sig" role="group" aria-label="Расчёт">
+      <button type="button" class="choice" data-tool="units">Единицы</button>
+      <button type="button" class="choice" data-tool="gas">Газ, Нм³</button>
+      <button type="button" class="choice" data-tool="temp">Pt100, ТП</button>
+      <button type="button" class="choice" data-tool="wire">Кабель 24 В</button>
+      <button type="button" class="choice" data-tool="psu">Блок 24 В</button>
+      <button type="button" class="choice" data-tool="ip">IP-подсеть</button>
+    </div>
+  </div>
+
+  <div class="card slim" data-for="tool=units">
+    <div class="seg" role="group" aria-label="Величина">
+      <button type="button" data-q="p">Давление</button>
+      <button type="button" data-q="t">Температура</button>
+      <button type="button" data-q="f">Расход</button>
+    </div>
+    <div class="duo" data-for="q=p" data-link="p">
+      <label class="fl" for="uBar"><b>бар</b><input type="text" inputmode="decimal" autocomplete="off" id="uBar" data-k="100000" /></label>
+      <label class="fl" for="uKpa"><b>кПа</b><input type="text" inputmode="decimal" autocomplete="off" id="uKpa" data-k="1000" /></label>
+      <label class="fl" for="uMpa"><b>МПа</b><input type="text" inputmode="decimal" autocomplete="off" id="uMpa" data-k="1000000" /></label>
+      <label class="fl" for="uAt"
+        ><b>кгс/см²</b><input type="text" inputmode="decimal" autocomplete="off" id="uAt" data-k="98066.5"
+      /></label>
+      <label class="fl" for="uWat"
+        ><b>мм вод. ст.</b><input type="text" inputmode="decimal" autocomplete="off" id="uWat" data-k="9.80665"
+      /></label>
+      <label class="fl" for="uHg"
+        ><b>мм рт. ст.</b><input type="text" inputmode="decimal" autocomplete="off" id="uHg" data-k="133.322387415"
+      /></label>
+      <label class="fl wide" for="uPsi"
+        ><b>psi</b><input type="text" inputmode="decimal" autocomplete="off" id="uPsi" data-k="6894.757293168"
+      /></label>
+    </div>
+    <div class="sig3" data-for="q=t" data-link="t">
+      <label class="fl" for="uC"
+        ><b>°C</b><input type="text" inputmode="decimal" autocomplete="off" id="uC" data-k="1" data-zero="-273.15"
+      /></label>
+      <label class="fl" for="uK"
+        ><b>K</b><input type="text" inputmode="decimal" autocomplete="off" id="uK" data-k="1" data-zero="0"
+      /></label>
+      <label class="fl" for="uF"
+        ><b>°F</b><input type="text" inputmode="decimal" autocomplete="off" id="uF" data-k="0.5555555555555556" data-zero="-459.67"
+      /></label>
+    </div>
+    <div class="sig3" data-for="q=f" data-link="f">
+      <label class="fl" for="uM3h"><b>м³/ч</b><input type="text" inputmode="decimal" autocomplete="off" id="uM3h" data-k="1" /></label>
+      <label class="fl" for="uLm"><b>л/мин</b><input type="text" inputmode="decimal" autocomplete="off" id="uLm" data-k="0.06" /></label>
+      <label class="fl" for="uLs"><b>л/с</b><input type="text" inputmode="decimal" autocomplete="off" id="uLs" data-k="3.6" /></label>
+      <label class="fl" for="uTh"
+        ><b>т/ч</b><input type="text" inputmode="decimal" autocomplete="off" id="uTh" data-k="1000" data-mass
+      /></label>
+      <label class="fl" for="uKgh"
+        ><b>кг/ч</b><input type="text" inputmode="decimal" autocomplete="off" id="uKgh" data-k="1" data-mass
+      /></label>
+      <label class="fl" for="uRho"><b>кг/м³</b><input type="text" inputmode="decimal" autocomplete="off" id="uRho" /></label>
+    </div>
+  </div>
+
+  <div class="card slim" data-for="tool=gas">
+    <div class="seg" role="group" aria-label="Давление">
+      <button type="button" data-gauge="1">Избыточное</button>
+      <button type="button" data-gauge="0">Абсолютное</button>
+    </div>
+    <div class="seg" role="group" aria-label="Нормальные условия">
+      <button type="button" data-norm="0">При 0 °C</button>
+      <button type="button" data-norm="20">При 20 °C</button>
+    </div>
+    <div class="duo">
+      <label class="fl" for="gP"><b>Давление, бар</b><input type="text" inputmode="decimal" autocomplete="off" id="gP" /></label>
+      <label class="fl" for="gT"><b>Температура, °C</b><input type="text" inputmode="decimal" autocomplete="off" id="gT" /></label>
+      <label class="fl" for="gQ"><b>Рабочий, м³/ч</b><input type="text" inputmode="decimal" autocomplete="off" id="gQ" /></label>
+      <label class="fl" for="gN"><b>Нормальный, Нм³/ч</b><input type="text" inputmode="decimal" autocomplete="off" id="gN" /></label>
+    </div>
+    <dl class="facts">
+      <dt>Условия</dt>
+      <dd>101,325 кПа и выбранная температура</dd>
+      <dt>Газ</dt>
+      <dd>идеальный, без сжимаемости и влаги</dd>
+    </dl>
+  </div>
+
+  <div class="card slim" data-for="tool=temp">
+    <div class="seg" role="group" aria-label="Датчик">
+      <button type="button" data-sensor="pt100">Pt100</button>
+      <button type="button" data-sensor="pt1000">Pt1000</button>
+      <button type="button" data-sensor="tc">Термопара</button>
+    </div>
+    <div class="choices eight" role="group" aria-label="Тип термопары" data-for="sensor=tc">
+      <button type="button" class="choice" data-tc="K">K</button>
+      <button type="button" class="choice" data-tc="J">J</button>
+      <button type="button" class="choice" data-tc="N">N</button>
+      <button type="button" class="choice" data-tc="T">T</button>
+      <button type="button" class="choice" data-tc="E">E</button>
+      <button type="button" class="choice" data-tc="S">S</button>
+      <button type="button" class="choice" data-tc="R">R</button>
+      <button type="button" class="choice" data-tc="B">B</button>
+    </div>
+    <div class="duo">
+      <label class="fl" for="sT"><b>°C</b><input type="text" inputmode="decimal" autocomplete="off" id="sT" /></label>
+      <label class="fl" for="sR"><b id="sUnit"></b><input type="text" inputmode="decimal" autocomplete="off" id="sR" /></label>
+      <label class="fl wide" for="sCold" id="sColdBox"
+        ><b>Холодный спай, °C</b><input type="text" inputmode="decimal" autocomplete="off" id="sCold"
+      /></label>
+    </div>
+    <p class="hint" id="sSay" role="status"></p>
+  </div>
+  <div class="card slim" data-for="tool=temp">
+    <h3>Точки для проверки калибратором</h3>
+    <div class="tw">
+      <table class="even">
+        <thead>
+          <tr>
+            <th>°C</th>
+            <th id="sHead"></th>
+          </tr>
+        </thead>
+        <tbody id="sRows"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card slim" data-for="tool=wire">
+    <div class="sig3">
+      <label class="fl" for="cU"><b>Питание, В</b><input type="text" inputmode="decimal" autocomplete="off" id="cU" /></label>
+      <label class="fl" for="cI"><b>Ток, А</b><input type="text" inputmode="decimal" autocomplete="off" id="cI" /></label>
+      <label class="fl" for="cL"><b>Длина, м</b><input type="text" inputmode="decimal" autocomplete="off" id="cL" /></label>
+    </div>
+    <div class="wstep">
+      <h3 id="cAreaT">Сечение, мм²</h3>
+      <div class="choices eight" role="group" aria-labelledby="cAreaT">
+        <button type="button" class="choice" data-area="0.5">0,5</button>
+        <button type="button" class="choice" data-area="0.75">0,75</button>
+        <button type="button" class="choice" data-area="1">1</button>
+        <button type="button" class="choice" data-area="1.5">1,5</button>
+        <button type="button" class="choice" data-area="2.5">2,5</button>
+        <button type="button" class="choice" data-area="4">4</button>
+        <button type="button" class="choice" data-area="6">6</button>
+        <button type="button" class="choice" data-area="10">10</button>
+      </div>
+    </div>
+    <div class="outs" role="status">
+      <div><b>Нагрузка, В</b><output id="cEnd"></output></div>
+      <div><b>Падение, В</b><output id="cDrop"></output></div>
+      <div><b>Падение, %</b><output id="cPart"></output></div>
+    </div>
+    <p class="sig-say" role="status"><span class="pill" id="cPill"></span><span id="cSay"></span></p>
+    <dl class="facts">
+      <dt>Длина</dt>
+      <dd>в одну сторону, обратный провод учтён</dd>
+      <dt>Жила</dt>
+      <dd>медь, гибкая, 20 °C</dd>
+      <dt>До 20,4 В</dt>
+      <dd id="cMax"></dd>
+    </dl>
+  </div>
+
+  <div class="card slim" data-for="tool=psu">
+    <label class="fl" for="bA" id="bRated"
+      ><b>Номинал блока, А</b><input type="text" inputmode="decimal" autocomplete="off" id="bA"
+    /></label>
+    <div class="loads" id="bRows"></div>
+    <button class="btn" type="button" id="bAdd">Добавить строку</button>
+    <div class="outs" role="status">
+      <div><b>Нагрузка, А</b><output id="bSum"></output></div>
+      <div><b>Загрузка, %</b><output id="bPart"></output></div>
+      <div><b>Запас, А</b><output id="bRest"></output></div>
+    </div>
+    <p class="sig-say" role="status"><span class="pill" id="bPill"></span><span id="bSay"></span></p>
+  </div>
+
+  <div class="card slim" data-for="tool=ip">
+    <div class="sig3">
+      <label class="fl three" for="iA"><b>IP-адрес</b><input type="text" inputmode="decimal" autocomplete="off" id="iA" /></label>
+      <label class="fl two" for="iM"><b>Маска</b><input type="text" inputmode="decimal" autocomplete="off" id="iM" /></label>
+      <label class="fl" for="iP"><b>Префикс</b><input type="text" inputmode="numeric" autocomplete="off" id="iP" /></label>
+      <label class="fl three" for="iB"><b>Второй адрес</b><input type="text" inputmode="decimal" autocomplete="off" id="iB" /></label>
+    </div>
+    <p class="sig-say" role="status"><span class="pill" id="iPill"></span><span id="iSay"></span></p>
+    <dl class="facts" id="iFacts"></dl>
+  </div>
+</section>

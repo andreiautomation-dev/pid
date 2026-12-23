@@ -1658,6 +1658,10 @@ select.usel {
 }
 /* A low screen: the icon stands beside the name */
 @media (max-height: 610px) {
+  .tiles:not(:has(> :nth-child(7))) .tile {
+    min-height: 94px;
+    padding: 9px 14px;
+  }
   .tiles:has(> :nth-child(7)) .tile {
     display: grid;
     grid-template-columns: auto 1fr;
@@ -1817,6 +1821,65 @@ select.usel {
 .duo :is(.fl, input, textarea) {
   text-align: center;
 }
+/* Results that are only read: a caption above a number, as at the fields */
+.outs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  text-align: center;
+}
+.outs b {
+  font: 600 min(0.8rem, 3.4vw) var(--f-mono);
+  white-space: nowrap;
+}
+.outs output {
+  display: block;
+  margin-top: 3px;
+  padding: 8px 4px;
+  min-height: 2.6rem;
+  border-radius: 5px;
+  background: var(--soft);
+  font: 600 1.25rem var(--f-mono);
+}
+/* The consumers of a supply: name, number, current */
+.loads {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px 10px;
+  text-align: center;
+}
+.loads b {
+  font: 600 min(0.86rem, 3.4vw) var(--f-mono);
+}
+.loads input {
+  width: 100%;
+  font: 500 1.05rem var(--f-mono);
+  padding: 7px 4px;
+  text-align: center;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--paper);
+  color: var(--ink);
+}
+.loads input[data-c='0'] {
+  font: 500 0.95rem var(--f-body);
+}
+.loads input[aria-invalid='true'] {
+  border-color: var(--bad);
+}
+.slim :is(.fl, .fl input),
+#sSay {
+  text-align: center;
+}
+.slim .two {
+  grid-column: span 2;
+}
+.slim .three {
+  grid-column: 1 / -1;
+}
+#bRated input {
+  font-size: 1.1rem;
+}
 /* Columns of equal width, digits of equal width */
 :is(#signal table, .even) {
   table-layout: fixed;
@@ -1832,10 +1895,10 @@ select.usel {
   font-variant-numeric: tabular-nums;
 }
 #signal td:not(:last-child),
-#signal td span {
+:is(#signal, .even) td span {
   font-family: var(--f-mono);
 }
-#signal td span {
+:is(#signal, .even) td span {
   display: inline-flex;
   justify-content: flex-end;
   white-space: nowrap;
@@ -1893,6 +1956,12 @@ select.usel {
   padding: 9px 2px;
   font: 600 1rem var(--f-display);
   text-align: center;
+}
+.choices.eight {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.choices.eight > :last-child {
+  grid-column: auto !important;
 }
 .choice:not(:has(span)) {
   text-align: center;
@@ -2324,19 +2393,20 @@ select.usel {
   }
 }
 /* Wiring: the colours of wires and jackets are the same in both themes */
-.wiring {
+.slim {
   max-width: 460px;
   margin-inline: auto;
   width: 100%;
 }
-.wiring .sig .choice {
+.slim .sig .choice {
   padding-inline: 2px;
+  font-size: min(1rem, 4.1vw);
   white-space: nowrap;
 }
-.wiring figure {
+.slim figure {
   margin: 0;
 }
-.wiring figcaption {
+.slim figcaption {
   text-align: center;
   font-size: 0.86rem;
   color: var(--muted);
@@ -2730,6 +2800,10 @@ window.addEventListener('error', function (e) {
     <a class="tile" href="#wiring" data-tab="wiring">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v10l-4 4H8l-4-4zM8 4v5M12 4v5M16 4v5M12 18v3"/></svg>
       <b>Расключение</b><span>Сети, разъёмы и датчики</span>
+    </a>
+    <a class="tile" href="#tools" data-tab="tools">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM8.500 7h7M9 12h.01M12 12h.01M15 12h.01M9 16.500h.01M12 16.500h.01M15 16.500h.01"/></svg>
+      <b>Расчёты</b><span>Единицы, датчики, 24 В, IP</span>
     </a>
   </div>
 </section>
@@ -3680,7 +3754,7 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
 </section>
 <section id="wiring" data-view="wiring" hidden>
   <h2 class="sr">Расключение</h2>
-  <div class="card wiring">
+  <div class="card slim">
     <div class="choices sig" role="group" aria-label="Что подключаем">
       <button type="button" class="choice" data-kind="rj45">RJ45</button>
       <button type="button" class="choice" data-kind="pn">PROFINET</button>
@@ -3739,7 +3813,7 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
     <dl class="facts" id="wrFacts"></dl>
   </div>
 
-  <div class="card wiring" data-for="kind=pn">
+  <div class="card slim" data-for="kind=pn">
     <h3>Кабель</h3>
     <div class="tw">
       <table class="even">
@@ -3783,7 +3857,7 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
       <dd>кабель на 10 м короче, патч-корды до 10 м</dd>
     </dl>
   </div>
-  <div class="card wiring" data-for="kind=pn">
+  <div class="card slim" data-for="kind=pn">
     <h3>Экран</h3>
     <dl class="facts">
       <dt>Соединение</dt>
@@ -3792,7 +3866,7 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
       <dd>проложить рядом провод выравнивания потенциалов или перейти на оптику. Экран не разрывать</dd>
     </dl>
   </div>
-  <div class="card wiring" data-for="kind=pn">
+  <div class="card slim" data-for="kind=pn">
     <h3>Имя и адрес</h3>
     <dl class="facts">
       <dt>Имя</dt>
@@ -3804,7 +3878,7 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
     </dl>
   </div>
 
-  <div class="card wiring" data-for="kind=dp">
+  <div class="card slim" data-for="kind=dp">
     <h3>Контакты D-sub</h3>
     <figure>
       <figcaption>Штыри штекера к себе</figcaption>
@@ -3844,7 +3918,7 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
       </table>
     </div>
   </div>
-  <div class="card wiring" data-for="kind=dp">
+  <div class="card slim" data-for="kind=dp">
     <h3>Терминатор</h3>
     <svg class="term" viewBox="0 0 300 74" role="img" aria-label="Контакт 6, 390 Ом, контакт 3, 220 Ом, контакт 8, 390 Ом, контакт 5">
       <path d="M22 36H278" />
@@ -3890,7 +3964,7 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
       <dd>6ES7 972-0DA00-0AA0 со своим питанием 24 В, если крайнюю станцию отключают</dd>
     </dl>
   </div>
-  <div class="card wiring" data-for="kind=dp">
+  <div class="card slim" data-for="kind=dp">
     <h3>Длина сегмента</h3>
     <div class="tw">
       <table class="even">
@@ -3943,7 +4017,7 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
       <dd>с 3 Мбит/с запрещены, при 500 кбит/с до 30 м в сумме на сегмент</dd>
     </dl>
   </div>
-  <div class="card wiring" data-for="kind=dp">
+  <div class="card slim" data-for="kind=dp">
     <h3>Адреса</h3>
     <dl class="facts">
       <dt>0</dt>
@@ -3958,7 +4032,7 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
       <dd>сообщения всем сразу</dd>
     </dl>
   </div>
-  <div class="card wiring" data-for="kind=iol">
+  <div class="card slim" data-for="kind=iol">
     <h3>Клеммы ET 200SP</h3>
     <div class="tw">
       <table class="even">
@@ -4005,7 +4079,7 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
       <dd>не подключать</dd>
     </dl>
   </div>
-  <div class="card wiring" data-for="kind=rs485">
+  <div class="card slim" data-for="kind=rs485">
     <h3>Клеммы</h3>
     <div class="tw">
       <table class="even">
@@ -4056,7 +4130,7 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
       <dd>S7-1200, плата в CPU</dd>
     </dl>
   </div>
-  <div class="card wiring" data-for="kind=rs485">
+  <div class="card slim" data-for="kind=rs485">
     <h3>Терминатор и длина</h3>
     <div class="tw">
       <table class="even">
@@ -4093,7 +4167,7 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
       <dd>до 32 без повторителя</dd>
     </dl>
   </div>
-  <div class="card wiring" data-for="kind=rs232">
+  <div class="card slim" data-for="kind=rs232">
     <h3>Клеммы</h3>
     <div class="tw">
       <table class="even">
@@ -4150,7 +4224,7 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
       <dd>CM PtP, клеммы BaseUnit</dd>
     </dl>
   </div>
-  <div class="card wiring" data-for="kind=ma ma=2 feed=ai">
+  <div class="card slim" data-for="kind=ma ma=2 feed=ai">
     <h3>Клеммы, канал 0</h3>
     <div class="tw">
       <table class="even">
@@ -4189,7 +4263,7 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
       <dd>SM 331, 6ES7331-7KF02</dd>
     </dl>
   </div>
-  <div class="card wiring" data-for="kind=ma feed=psu">
+  <div class="card slim" data-for="kind=ma feed=psu">
     <h3>Клеммы, канал 0</h3>
     <div class="tw">
       <table class="even">
@@ -4235,7 +4309,7 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
       <dd>SM 1231 AI 4 и AI 8, разъём X10</dd>
     </dl>
   </div>
-  <div class="card wiring" data-for="kind=temp sensor=rtd">
+  <div class="card slim" data-for="kind=temp sensor=rtd">
     <h3>Клеммы, канал 0</h3>
     <div class="tw">
       <table class="even">
@@ -4283,6 +4357,190 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
       <dt>S7-1200</dt>
       <dd>SM 1231 RTD, X10, вместо IC подписано I</dd>
     </dl>
+  </div>
+</section>
+<section id="tools" data-view="tools" hidden>
+  <h2 class="sr">Расчёты</h2>
+  <div class="card slim">
+    <div class="choices sig" role="group" aria-label="Расчёт">
+      <button type="button" class="choice" data-tool="units">Единицы</button>
+      <button type="button" class="choice" data-tool="gas">Газ, Нм³</button>
+      <button type="button" class="choice" data-tool="temp">Pt100, ТП</button>
+      <button type="button" class="choice" data-tool="wire">Кабель 24 В</button>
+      <button type="button" class="choice" data-tool="psu">Блок 24 В</button>
+      <button type="button" class="choice" data-tool="ip">IP-подсеть</button>
+    </div>
+  </div>
+
+  <div class="card slim" data-for="tool=units">
+    <div class="seg" role="group" aria-label="Величина">
+      <button type="button" data-q="p">Давление</button>
+      <button type="button" data-q="t">Температура</button>
+      <button type="button" data-q="f">Расход</button>
+    </div>
+    <div class="duo" data-for="q=p" data-link="p">
+      <label class="fl" for="uBar"><b>бар</b><input type="text" inputmode="decimal" autocomplete="off" id="uBar" data-k="100000" /></label>
+      <label class="fl" for="uKpa"><b>кПа</b><input type="text" inputmode="decimal" autocomplete="off" id="uKpa" data-k="1000" /></label>
+      <label class="fl" for="uMpa"><b>МПа</b><input type="text" inputmode="decimal" autocomplete="off" id="uMpa" data-k="1000000" /></label>
+      <label class="fl" for="uAt"
+        ><b>кгс/см²</b><input type="text" inputmode="decimal" autocomplete="off" id="uAt" data-k="98066.5"
+      /></label>
+      <label class="fl" for="uWat"
+        ><b>мм вод. ст.</b><input type="text" inputmode="decimal" autocomplete="off" id="uWat" data-k="9.80665"
+      /></label>
+      <label class="fl" for="uHg"
+        ><b>мм рт. ст.</b><input type="text" inputmode="decimal" autocomplete="off" id="uHg" data-k="133.322387415"
+      /></label>
+      <label class="fl wide" for="uPsi"
+        ><b>psi</b><input type="text" inputmode="decimal" autocomplete="off" id="uPsi" data-k="6894.757293168"
+      /></label>
+    </div>
+    <div class="sig3" data-for="q=t" data-link="t">
+      <label class="fl" for="uC"
+        ><b>°C</b><input type="text" inputmode="decimal" autocomplete="off" id="uC" data-k="1" data-zero="-273.15"
+      /></label>
+      <label class="fl" for="uK"
+        ><b>K</b><input type="text" inputmode="decimal" autocomplete="off" id="uK" data-k="1" data-zero="0"
+      /></label>
+      <label class="fl" for="uF"
+        ><b>°F</b><input type="text" inputmode="decimal" autocomplete="off" id="uF" data-k="0.5555555555555556" data-zero="-459.67"
+      /></label>
+    </div>
+    <div class="sig3" data-for="q=f" data-link="f">
+      <label class="fl" for="uM3h"><b>м³/ч</b><input type="text" inputmode="decimal" autocomplete="off" id="uM3h" data-k="1" /></label>
+      <label class="fl" for="uLm"><b>л/мин</b><input type="text" inputmode="decimal" autocomplete="off" id="uLm" data-k="0.06" /></label>
+      <label class="fl" for="uLs"><b>л/с</b><input type="text" inputmode="decimal" autocomplete="off" id="uLs" data-k="3.6" /></label>
+      <label class="fl" for="uTh"
+        ><b>т/ч</b><input type="text" inputmode="decimal" autocomplete="off" id="uTh" data-k="1000" data-mass
+      /></label>
+      <label class="fl" for="uKgh"
+        ><b>кг/ч</b><input type="text" inputmode="decimal" autocomplete="off" id="uKgh" data-k="1" data-mass
+      /></label>
+      <label class="fl" for="uRho"><b>кг/м³</b><input type="text" inputmode="decimal" autocomplete="off" id="uRho" /></label>
+    </div>
+  </div>
+
+  <div class="card slim" data-for="tool=gas">
+    <div class="seg" role="group" aria-label="Давление">
+      <button type="button" data-gauge="1">Избыточное</button>
+      <button type="button" data-gauge="0">Абсолютное</button>
+    </div>
+    <div class="seg" role="group" aria-label="Нормальные условия">
+      <button type="button" data-norm="0">При 0 °C</button>
+      <button type="button" data-norm="20">При 20 °C</button>
+    </div>
+    <div class="duo">
+      <label class="fl" for="gP"><b>Давление, бар</b><input type="text" inputmode="decimal" autocomplete="off" id="gP" /></label>
+      <label class="fl" for="gT"><b>Температура, °C</b><input type="text" inputmode="decimal" autocomplete="off" id="gT" /></label>
+      <label class="fl" for="gQ"><b>Рабочий, м³/ч</b><input type="text" inputmode="decimal" autocomplete="off" id="gQ" /></label>
+      <label class="fl" for="gN"><b>Нормальный, Нм³/ч</b><input type="text" inputmode="decimal" autocomplete="off" id="gN" /></label>
+    </div>
+    <dl class="facts">
+      <dt>Условия</dt>
+      <dd>101,325 кПа и выбранная температура</dd>
+      <dt>Газ</dt>
+      <dd>идеальный, без сжимаемости и влаги</dd>
+    </dl>
+  </div>
+
+  <div class="card slim" data-for="tool=temp">
+    <div class="seg" role="group" aria-label="Датчик">
+      <button type="button" data-sensor="pt100">Pt100</button>
+      <button type="button" data-sensor="pt1000">Pt1000</button>
+      <button type="button" data-sensor="tc">Термопара</button>
+    </div>
+    <div class="choices eight" role="group" aria-label="Тип термопары" data-for="sensor=tc">
+      <button type="button" class="choice" data-tc="K">K</button>
+      <button type="button" class="choice" data-tc="J">J</button>
+      <button type="button" class="choice" data-tc="N">N</button>
+      <button type="button" class="choice" data-tc="T">T</button>
+      <button type="button" class="choice" data-tc="E">E</button>
+      <button type="button" class="choice" data-tc="S">S</button>
+      <button type="button" class="choice" data-tc="R">R</button>
+      <button type="button" class="choice" data-tc="B">B</button>
+    </div>
+    <div class="duo">
+      <label class="fl" for="sT"><b>°C</b><input type="text" inputmode="decimal" autocomplete="off" id="sT" /></label>
+      <label class="fl" for="sR"><b id="sUnit"></b><input type="text" inputmode="decimal" autocomplete="off" id="sR" /></label>
+      <label class="fl wide" for="sCold" id="sColdBox"
+        ><b>Холодный спай, °C</b><input type="text" inputmode="decimal" autocomplete="off" id="sCold"
+      /></label>
+    </div>
+    <p class="hint" id="sSay" role="status"></p>
+  </div>
+  <div class="card slim" data-for="tool=temp">
+    <h3>Точки для проверки калибратором</h3>
+    <div class="tw">
+      <table class="even">
+        <thead>
+          <tr>
+            <th>°C</th>
+            <th id="sHead"></th>
+          </tr>
+        </thead>
+        <tbody id="sRows"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card slim" data-for="tool=wire">
+    <div class="sig3">
+      <label class="fl" for="cU"><b>Питание, В</b><input type="text" inputmode="decimal" autocomplete="off" id="cU" /></label>
+      <label class="fl" for="cI"><b>Ток, А</b><input type="text" inputmode="decimal" autocomplete="off" id="cI" /></label>
+      <label class="fl" for="cL"><b>Длина, м</b><input type="text" inputmode="decimal" autocomplete="off" id="cL" /></label>
+    </div>
+    <div class="wstep">
+      <h3 id="cAreaT">Сечение, мм²</h3>
+      <div class="choices eight" role="group" aria-labelledby="cAreaT">
+        <button type="button" class="choice" data-area="0.5">0,5</button>
+        <button type="button" class="choice" data-area="0.75">0,75</button>
+        <button type="button" class="choice" data-area="1">1</button>
+        <button type="button" class="choice" data-area="1.5">1,5</button>
+        <button type="button" class="choice" data-area="2.5">2,5</button>
+        <button type="button" class="choice" data-area="4">4</button>
+        <button type="button" class="choice" data-area="6">6</button>
+        <button type="button" class="choice" data-area="10">10</button>
+      </div>
+    </div>
+    <div class="outs" role="status">
+      <div><b>Нагрузка, В</b><output id="cEnd"></output></div>
+      <div><b>Падение, В</b><output id="cDrop"></output></div>
+      <div><b>Падение, %</b><output id="cPart"></output></div>
+    </div>
+    <p class="sig-say" role="status"><span class="pill" id="cPill"></span><span id="cSay"></span></p>
+    <dl class="facts">
+      <dt>Длина</dt>
+      <dd>в одну сторону, обратный провод учтён</dd>
+      <dt>Жила</dt>
+      <dd>медь, гибкая, 20 °C</dd>
+      <dt>До 20,4 В</dt>
+      <dd id="cMax"></dd>
+    </dl>
+  </div>
+
+  <div class="card slim" data-for="tool=psu">
+    <label class="fl" for="bA" id="bRated"
+      ><b>Номинал блока, А</b><input type="text" inputmode="decimal" autocomplete="off" id="bA"
+    /></label>
+    <div class="loads" id="bRows"></div>
+    <button class="btn" type="button" id="bAdd">Добавить строку</button>
+    <div class="outs" role="status">
+      <div><b>Нагрузка, А</b><output id="bSum"></output></div>
+      <div><b>Загрузка, %</b><output id="bPart"></output></div>
+      <div><b>Запас, А</b><output id="bRest"></output></div>
+    </div>
+    <p class="sig-say" role="status"><span class="pill" id="bPill"></span><span id="bSay"></span></p>
+  </div>
+
+  <div class="card slim" data-for="tool=ip">
+    <div class="sig3">
+      <label class="fl three" for="iA"><b>IP-адрес</b><input type="text" inputmode="decimal" autocomplete="off" id="iA" /></label>
+      <label class="fl two" for="iM"><b>Маска</b><input type="text" inputmode="decimal" autocomplete="off" id="iM" /></label>
+      <label class="fl" for="iP"><b>Префикс</b><input type="text" inputmode="numeric" autocomplete="off" id="iP" /></label>
+      <label class="fl three" for="iB"><b>Второй адрес</b><input type="text" inputmode="decimal" autocomplete="off" id="iB" /></label>
+    </div>
+    <p class="sig-say" role="status"><span class="pill" id="iPill"></span><span id="iSay"></span></p>
+    <dl class="facts" id="iFacts"></dl>
   </div>
 </section>
 <section id="diag" data-view="diag" hidden>
@@ -4562,6 +4820,27 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
         <p>3.3: контакты RS232 и готовые кабели до 15 м.</p></li>
       <li><b>MODBUS over serial line</b><span>Modbus Organization, V1.02, 12/2006</span>
         <p>3.3: D0 и D1. 3.4: число приборов, ответвления, терминатор.</p></li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>Расчёты</h3>
+    <ul class="docs">
+      <li><b>Guide for the Use of the International System of Units</b><span>NIST Special Publication 811, 03/2008</span>
+        <p>B.9: множители для бар, кгс/см², мм вод. ст., мм рт. ст. и psi, температура.</p></li>
+      <li><b>DIN 1343, Referenzzustand, Normzustand, Normvolumen</b><span>DIN, 01/1990</span>
+        <p>Нормальный кубометр: 0 °C и 101,325 кПа. Условие 20 °C и 101,325 кПа взято из ГОСТ 2939-63. Газ считается идеальным, поправки на сжимаемость нет.</p></li>
+      <li><b>Industrial platinum resistance thermometers</b><span>IEC 60751, издание 2, 07/2008</span>
+        <p>Формула Pt100 и Pt1000 от −200 до 850 °C. Сверена с таблицей стандарта на каждом градусе.</p></li>
+      <li><b>ITS-90 Thermocouple Database</b><span>NIST Standard Reference Database 60, таблицы IEC 60584-1:2013, проверено 12/2026</span>
+        <p>Термопары K, J, N, T, E, S, R, B. Формулы сверены с таблицами на каждом градусе.</p></li>
+      <li><b>Conductor Resistances and Conductor Make-up</b><span>LAPP, таблица T11 по DIN EN 60228, 03/2010</span>
+        <p>Сопротивление медной жилы класса 5 при 20 °C, наибольшее по стандарту.</p></li>
+      <li><b>S7-300 Module data</b><span>Equipment Manual, 05/2022, A5E00105505-AK, <a href="https://support.industry.siemens.com/cs/ww/en/view/8859629" target="_blank" rel="noopener">SIOS 8859629</a></span>
+        <p>1.6: допуск питания 24 В, от 20,4 до 28,8 В. Тот же допуск у S7-1200 (V4.2, приложение A). Модули ET 200SP работают от 19,2 В.</p></li>
+      <li><b>S7-1200 Programmable controller</b><span>System Manual V4.2, 09/2016, A5E02486680-AK</span>
+        <p>11.2.3: IP-адрес и маска подсети.</p></li>
+      <li><b>RFC 4632 и RFC 3021</b><span>IETF, 08/2006 и 12/2000</span>
+        <p>Префикс подсети и подсеть /31 из двух адресов.</p></li>
     </ul>
   </div>
   <div class="card">
@@ -5530,7 +5809,7 @@ textarea {
       <button class="switch" id="awake" type="button" role="switch" aria-checked="false" aria-labelledby="awakeT"></button>
     </div>
     <div class="m-item m-line">
-      <span>Наладчик<small>Версия 1.20 (24.12.2026)</small><small id="updateMsg" role="status"></small></span>
+      <span>Наладчик<small>Версия 1.21 (24.12.2026)</small><small id="updateMsg" role="status"></small></span>
       <button class="btn" id="update" type="button" hidden>Проверить</button>
     </div>
     <div class="m-item">
@@ -6135,7 +6414,7 @@ const SCN = [
 <script>
 /* A menu of tiles and the sections behind it. This block switches them and carries an object and its settings between the calculator and the sandbox */
 window.pidApp = (() => {
-  const VIEWS = ['home', 'tune', 'box', 'ref', 'signal', 'types', 'wiring', 'diag', 'src'],
+  const VIEWS = ['home', 'tune', 'box', 'ref', 'signal', 'types', 'wiring', 'tools', 'diag', 'src'],
     PID = ['tune', 'box', 'ref'],
     root = document.documentElement;
   const nice = (x) => {
@@ -6440,7 +6719,26 @@ window.pidApp = (() => {
     if (v === 'home' || v === id) show(v, false);
     else window.pidTune.openTarget(id, false);
   }
-  return { show, start, canTry, tryOut, calculate, about, dec: root.lang === 'en' ? '.' : ',' };
+  /* Sections made of choices: a button [data-<key>="value"] sets now[key], a part [data-for="key=value …"] is seen only with these values */
+  function choices(id, now, change) {
+    for (const k in now)
+      for (const b of document.querySelectorAll(`#${id} [data-${k}]`))
+        b.addEventListener('click', () => {
+          now[k] = b.dataset[k];
+          change(k);
+        });
+  }
+  function choose(id, now) {
+    for (const k in now)
+      for (const b of document.querySelectorAll(`#${id} [data-${k}]`)) b.setAttribute('aria-pressed', String(b.dataset[k] === now[k]));
+    for (const e of document.querySelectorAll(`#${id} [data-for]`))
+      e.hidden = !e.dataset.for.split(' ').every((c) => now[c.split('=')[0]] === c.split('=')[1]);
+  }
+  /* What was stored, without the values that have no button any more */
+  function chosen(id, now, stored) {
+    for (const k in now) if (document.querySelector(`#${id} [data-${k}="${CSS.escape(stored[k])}"]`)) now[k] = stored[k];
+  }
+  return { show, start, choices, choose, chosen, canTry, tryOut, calculate, about, dec: root.lang === 'en' ? '.' : ',' };
 })();
 </script>
 <script>
@@ -9312,13 +9610,7 @@ END_IF;
   const HEIGHT = { m12: 148, iol: 148, rs485: 126, rs232: 122, ma: 152, temp: 152 };
   const height = () => (now.kind !== 'ma' ? HEIGHT[now.kind] : { 2: feed() === 'ai' ? 92 : 138, 3: 122, 4: 152 }[now.ma]) || 236;
   function render() {
-    for (const k in now)
-      for (const b of document.querySelectorAll(`#wiring [data-${k}]`)) b.setAttribute('aria-pressed', String(b.dataset[k] === now[k]));
-    for (const e of document.querySelectorAll('#wiring [data-for]'))
-      e.hidden = !e.dataset.for.split(' ').every((c) => {
-        const [k, v] = c.split('=');
-        return v === (k === 'feed' ? feed() : now[k]);
-      });
+    window.pidApp.choose('wiring', { ...now, feed: feed() });
     const [side, drawing, list, facts] = view();
     $('wrSide').textContent = side;
     $('wrPlug').innerHTML = drawing;
@@ -9332,16 +9624,419 @@ END_IF;
     } catch (e) {}
   }
 
-  for (const k in now)
-    for (const b of document.querySelectorAll(`#wiring [data-${k}]`))
-      b.addEventListener('click', () => {
-        now[k] = b.dataset[k];
-        render();
-      });
+  window.pidApp.choices('wiring', now, render);
+  try {
+    window.pidApp.chosen('wiring', now, JSON.parse(localStorage.getItem(KEY)));
+  } catch (e) {}
+  render();
+}
+/* The reference functions of thermocouples, E in mV over t in °C, cold junction at 0 °C: the coefficients of the NIST ITS-90 Thermocouple
+   Database (SRD 60), which are those of IEC 60584-1. A part: [from, to, c0, c1, ...]; exp: the exponential term of type K above 0 °C */
+const TC = {
+  K: {
+    parts: [
+      [
+        -270, 0, 0, 0.039450128025, 2.3622373598e-5, -3.2858906784e-7, -4.9904828777e-9, -6.7509059173e-11, -5.7410327428e-13,
+        -3.1088872894e-15, -1.0451609365e-17, -1.9889266878e-20, -1.6322697486e-23,
+      ],
+      [
+        0, 1372, -0.017600413686, 0.038921204975, 1.8558770032e-5, -9.9457592874e-8, 3.1840945719e-10, -5.6072844889e-13, 5.6075059059e-16,
+        -3.2020720003e-19, 9.7151147152e-23, -1.2104721275e-26,
+      ],
+    ],
+    exp: [0.1185976, -0.0001183432, 126.9686],
+  },
+  N: {
+    parts: [
+      [
+        -270, 0, 0, 0.026159105962, 1.0957484228e-5, -9.3841111554e-8, -4.6412039759e-11, -2.6303357716e-12, -2.2653438003e-14,
+        -7.6089300791e-17, -9.3419667835e-20,
+      ],
+      [
+        0, 1300, 0, 0.025929394601, 1.571014188e-5, 4.3825627237e-8, -2.5261169794e-10, 6.4311819339e-13, -1.0063471519e-15,
+        9.9745338992e-19, -6.0863245607e-22, 2.0849229339e-25, -3.0682196151e-29,
+      ],
+    ],
+  },
+  J: {
+    parts: [
+      [
+        -210, 760, 0, 0.050381187815, 3.047583693e-5, -8.568106572e-8, 1.3228195295e-10, -1.7052958337e-13, 2.0948090697e-16,
+        -1.2538395336e-19, 1.5631725697e-23,
+      ],
+      [760, 1200, 296.45625681, -1.4976127786, 0.0031787103924, -3.1847686701e-6, 1.5720819004e-9, -3.0691369056e-13],
+    ],
+  },
+  T: {
+    parts: [
+      [
+        -270, 0, 0, 0.038748106364, 4.4194434347e-5, 1.1844323105e-7, 2.0032973554e-8, 9.0138019559e-10, 2.2651156593e-11, 3.6071154205e-13,
+        3.8493939883e-15, 2.8213521925e-17, 1.4251594779e-19, 4.8768662286e-22, 1.079553927e-24, 1.3945027062e-27, 7.9795153927e-31,
+      ],
+      [
+        0, 400, 0, 0.038748106364, 3.329222788e-5, 2.0618243404e-7, -2.1882256846e-9, 1.0996880928e-11, -3.0815758772e-14, 4.547913529e-17,
+        -2.7512901673e-20,
+      ],
+    ],
+  },
+  E: {
+    parts: [
+      [
+        -270, 0, 0, 0.058665508708, 4.5410977124e-5, -7.7998048686e-7, -2.5800160843e-8, -5.9452583057e-10, -9.3214058667e-12,
+        -1.0287605534e-13, -8.0370123621e-16, -4.3979497391e-18, -1.6414776355e-20, -3.9673619516e-23, -5.5827328721e-26, -3.4657842013e-29,
+      ],
+      [
+        0, 1000, 0, 0.05866550871, 4.5032275582e-5, 2.8908407212e-8, -3.3056896652e-10, 6.502440327e-13, -1.9197495504e-16,
+        -1.2536600497e-18, 2.1489217569e-21, -1.4388041782e-24, 3.5960899481e-28,
+      ],
+    ],
+  },
+  S: {
+    parts: [
+      [
+        -50, 1064.18, 0, 0.00540313308631, 1.2593428974e-5, -2.32477968689e-8, 3.22028823036e-11, -3.31465196389e-14, 2.55744251786e-17,
+        -1.25068871393e-20, 2.71443176145e-24,
+      ],
+      [1064.18, 1664.5, 1.32900444085, 0.00334509311344, 6.54805192818e-6, -1.64856259209e-9, 1.29989605174e-14],
+      [1664.5, 1768.1, 146.628232636, -0.258430516752, 0.000163693574641, -3.30439046987e-8, -9.43223690612e-15],
+    ],
+  },
+  R: {
+    parts: [
+      [
+        -50, 1064.18, 0, 0.00528961729765, 1.39166589782e-5, -2.38855693017e-8, 3.56916001063e-11, -4.62347666298e-14, 5.00777441034e-17,
+        -3.73105886191e-20, 1.57716482367e-23, -2.81038625251e-27,
+      ],
+      [1064.18, 1664.5, 2.95157925316, -0.00252061251332, 1.59564501865e-5, -7.64085947576e-9, 2.05305291024e-12, -2.93359668173e-16],
+      [1664.5, 1768.1, 152.232118209, -0.268819888545, 0.000171280280471, -3.45895706453e-8, -9.34633971046e-15],
+    ],
+  },
+  B: {
+    parts: [
+      [0, 630.615, 0, -0.00024650818346, 5.9040421171e-6, -1.3257931636e-9, 1.5668291901e-12, -1.694452924e-15, 6.2990347094e-19],
+      [
+        630.615, 1820, -3.8938168621, 0.02857174747, -8.4885104785e-5, 1.5785280164e-7, -1.6835344864e-10, 1.1109794013e-13,
+        -4.4515431033e-17, 9.8975640821e-21, -9.3791330289e-25,
+      ],
+    ],
+  },
+};
+/* Calculations: units, gas under normal conditions, temperature sensors, 24 V supply, IP subnets. What is typed stays as it is, the rest follows */
+{
+  const $ = (id) => document.getElementById(id),
+    KEY = 'pid-tools',
+    { toNum } = window.pidTune,
+    app = window.pidApp;
+  const now = { tool: 'units', q: 'p', gauge: '1', norm: '0', sensor: 'pt100', tc: 'K', area: '1.5' };
+  /* by: the last field typed in of those that follow each other */
+  const by = { p: 'uBar', t: 'uC', f: 'uM3h', gas: 'gQ', temp: 'sT', ip: 'iM' };
+  const START = {
+    uBar: '1',
+    uC: '20',
+    uM3h: '10',
+    uRho: '1000',
+    gP: '5',
+    gT: '20',
+    gQ: '100',
+    sT: '100',
+    sCold: '0',
+    cU: '24',
+    cI: '2',
+    cL: '50',
+    bA: '10',
+    iA: '192.168.0.1',
+    iM: '255.255.255.0',
+    iB: '192.168.0.10',
+  };
+  const loads = [
+    ['', '1', '500'],
+    ['', '', ''],
+    ['', '', ''],
+  ];
+
+  const get = (id) => toNum($(id).value);
+  const local = (s) => s.replace('.', app.dec);
+  const put = (id, x, digits = 6) => {
+    $(id).value = isFinite(x) ? local(String(+x.toPrecision(digits))) : '';
+  };
+  const fixed = (x, d) => local((+x.toFixed(d) || 0).toFixed(d)).replace('-', '−');
+  /* Rows of numbers: the points one under another in a centred column */
+  const body = (rows) => {
+    const wide = rows[0].map((_, i) => Math.max(...rows.map((r) => r[i].length)));
+    return rows.map((r) => `<tr>${r.map((x, i) => `<td><span style="width:${wide[i]}ch">${x}</span></td>`).join('')}</tr>`).join('');
+  };
+  const bad = (id, on) => (on ? $(id).setAttribute('aria-invalid', 'true') : $(id).removeAttribute('aria-invalid'));
+  const pill = (id, [kind, name, say] = ['', '', '']) => {
+    $(id + 'Pill').className = 'pill ' + kind;
+    $(id + 'Pill').textContent = name;
+    $(id + 'Say').textContent = say;
+    $(id + 'Pill').parentNode.hidden = !name;
+  };
+
+  /* base = (x − zero) · k; a mass becomes a volume by the density */
+  function units() {
+    for (const box of document.querySelectorAll('#tools [data-link]')) {
+      const q = box.dataset.link,
+        rho = get('uRho'),
+        from = $(by[q]);
+      const scale = (e) => e.dataset.k / ('mass' in e.dataset ? rho : 1);
+      const base = (toNum(from.value) - (from.dataset.zero || 0)) * scale(from);
+      const wrong = q === 't' && base < 0;
+      for (const e of box.querySelectorAll('[data-k]')) {
+        if (e !== from) put(e.id, wrong ? NaN : base / scale(e) + +(e.dataset.zero || 0));
+        bad(e.id, e === from && (isNaN(toNum(e.value)) || wrong));
+      }
+    }
+    bad('uRho', !(get('uRho') > 0));
+  }
+
+  function gas() {
+    const p = get('gP') + (now.gauge === '1' ? 1.01325 : 0),
+      t = get('gT') + 273.15,
+      k = (p / 1.01325) * ((+now.norm + 273.15) / t),
+      ok = p > 0 && t > 0;
+    bad('gP', !(p > 0));
+    bad('gT', !(t > 0));
+    if (by.gas === 'gQ') put('gN', ok ? get('gQ') * k : NaN);
+    else put('gQ', ok ? get('gN') / k : NaN);
+    for (const id of ['gQ', 'gN']) bad(id, id === by.gas && !(get(id) >= 0));
+  }
+
+  /* IEC 60751: ohms of a platinum resistor of 100 Ω at t °C */
+  const platinum = (t) => 100 * (1 + 3.9083e-3 * t - 5.775e-7 * t * t - (t < 0 ? 4.183e-12 * (t - 100) * t ** 3 : 0));
+  function volts(type, t) {
+    const { parts, exp } = TC[type],
+      [from, , ...c] = parts.find((p) => t <= p[1]) || parts[parts.length - 1];
+    return c.reduceRight((s, a) => s * t + a, 0) + (exp && from >= 0 ? exp[0] * Math.exp(exp[1] * (t - exp[2]) ** 2) : 0);
+  }
+  const POINTS = {
+    pt: [-50, 0, 50, 100, 150, 200, 300, 400],
+    K: [0, 100, 200, 300, 400, 600, 800, 1000],
+    J: [0, 100, 200, 300, 400, 500, 600, 700],
+    T: [-100, 0, 50, 100, 150, 200, 300, 400],
+    E: [0, 100, 200, 300, 400, 500, 600, 800],
+    S: [0, 200, 400, 600, 800, 1000, 1200, 1400],
+    B: [400, 600, 800, 1000, 1200, 1400, 1600, 1800],
+  };
+  /* The range of the table and the reading over the temperature. Type B is not used below 50 °C: there its voltage falls and rises again */
+  function sensor() {
+    const type = now.tc;
+    if (now.sensor !== 'tc') return { lo: -200, hi: 850, d: 2, f: (t) => platinum(t) * (now.sensor === 'pt1000' ? 10 : 1), at: POINTS.pt };
+    const cold = get('sCold'),
+      { parts } = TC[type];
+    return {
+      lo: type === 'B' ? 50 : parts[0][0],
+      hi: parts[parts.length - 1][1],
+      d: 3,
+      f: (t) => volts(type, t) - volts(type, cold),
+      at: POINTS[{ N: 'K', R: 'S' }[type] || type],
+      cold,
+    };
+  }
+  function temp() {
+    const s = sensor(),
+      tc = now.sensor === 'tc',
+      coldOk = !tc || (s.cold >= 0 && s.cold <= 100);
+    $('sColdBox').hidden = !tc;
+    $('sUnit').textContent = $('sHead').textContent = tc ? 'мВ' : 'Ом';
+    bad('sCold', !coldOk);
+    const x = get(by.temp);
+    let ok = coldOk && !isNaN(x);
+    if (by.temp === 'sT') {
+      ok &&= x >= s.lo && x <= s.hi;
+      $('sR').value = ok ? local(s.f(x).toFixed(s.d)) : '';
+    } else {
+      const half = 0.51 / 10 ** s.d; /* a rounded reading of the last degree is still in the range */
+      ok &&= x >= s.f(s.lo) - half && x <= s.f(s.hi) + half;
+      let [a, b] = [s.lo, s.hi];
+      if (ok) for (let i = 0; i < 60; i++) s.f((a + b) / 2) < x ? (a = (a + b) / 2) : (b = (a + b) / 2);
+      $('sT').value = ok ? local(String(+a.toFixed(1))) : '';
+    }
+    for (const id of ['sT', 'sR']) bad(id, id === by.temp && !ok);
+    $('sSay').textContent = coldOk ? `От ${fixed(s.lo, 0)} до ${fixed(s.hi, 0)} °C` : 'Холодный спай: от 0 до 100 °C';
+    $('sRows').innerHTML = coldOk ? body(s.at.map((t) => [fixed(t, 0), fixed(s.f(t), s.d)])) : '';
+  }
+
+  /* Ω/km at 20 °C, copper, class 5: IEC 60228 */
+  const OHM = { 0.5: 39, 0.75: 26, 1: 19.5, 1.5: 13.3, 2.5: 7.98, 4: 4.95, 6: 3.3, 10: 1.91 };
+  function wire() {
+    const [u, i, l] = ['cU', 'cI', 'cL'].map(get),
+      drop = (2 * OHM[now.area] * l * i) / 1000,
+      end = u - drop,
+      ok = u > 0 && i >= 0 && l >= 0;
+    bad('cU', !(u > 0));
+    bad('cI', !(i >= 0));
+    bad('cL', !(l >= 0));
+    $('cEnd').textContent = ok ? fixed(Math.max(0, end), 1) : '';
+    $('cDrop').textContent = ok ? fixed(drop, 1) : '';
+    $('cPart').textContent = ok ? fixed((100 * drop) / u, 1) : '';
+    const max = ((u - 20.4) * 500) / (OHM[now.area] * i);
+    $('cMax').textContent = ok && i > 0 && max > 0 ? `кабель не длиннее ${fixed(Math.floor(max), 0)} м` : '—';
+    pill(
+      'c',
+      !ok
+        ? undefined
+        : end > 28.8
+          ? ['bad', 'Много', 'Выше допуска 28,8 В.']
+          : end >= 20.4
+            ? ['good', 'Хватает', 'В допуске 20,4–28,8 В.']
+            : end >= 19.2
+              ? ['warn', 'На пределе', 'Годится только модулям с допуском от 19,2 В.']
+              : ['bad', 'Мало', 'Ниже допуска 19,2 В.'],
+    );
+  }
+
+  function rows() {
+    $('bRows').innerHTML =
+      '<b>Потребитель</b><b>Штук</b><b>мА</b>' +
+      loads
+        .map((_, r) =>
+          ['Потребитель', 'Штук', 'мА']
+            .map(
+              (name, c) =>
+                `<input type="text" ${c ? 'inputmode="decimal"' : 'maxlength="24"'} autocomplete="off" aria-label="${name}, строка ${r + 1}" data-r="${r}" data-c="${c}">`,
+            )
+            .join(''),
+        )
+        .join('');
+    for (const e of $('bRows').querySelectorAll('input')) e.value = loads[e.dataset.r][e.dataset.c];
+    $('bAdd').hidden = loads.length > 11;
+  }
+  function psu() {
+    let sum = 0,
+      ok = get('bA') > 0;
+    bad('bA', !ok);
+    for (const [r, [, n, ma]] of loads.entries()) {
+      if (!n && !ma) continue;
+      const good = [n, ma].map((x) => toNum(x) >= 0);
+      ok &&= good[0] && good[1];
+      sum += (toNum(n) * toNum(ma)) / 1000;
+      good.forEach((g, i) => ($('bRows').querySelector(`[data-r="${r}"][data-c="${i + 1}"]`).ariaInvalid = g ? null : 'true'));
+    }
+    const rated = get('bA');
+    $('bSum').textContent = ok ? fixed(sum, 2) : '';
+    $('bPart').textContent = ok ? fixed((100 * sum) / rated, 0) : '';
+    $('bRest').textContent = ok ? fixed(rated - sum, 2) : '';
+    pill(
+      'b',
+      !ok ? undefined : sum > rated ? ['bad', 'Перегрузка', 'Нужен блок мощнее.'] : ['good', 'Хватает', 'Нагрузка не больше номинала.'],
+    );
+  }
+
+  /* An address as a number; the keypad of a phone may give a comma for a point */
+  const ip = (s) => {
+    const m = s
+      .trim()
+      .replace(/,/g, '.')
+      .match(/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/);
+    return m && m.slice(1).every((x) => x < 256) ? m.slice(1).reduce((a, x) => a * 256 + +x, 0) : NaN;
+  };
+  const dots = (n) => [24, 16, 8, 0].map((s) => (n >>> s) & 255).join('.');
+  const mask = (p) => (p ? (-1 << (32 - p)) >>> 0 : 0);
+  function subnet() {
+    /* 192.168.0.1/24 gives the prefix at once */
+    const slash = $('iA').value.match(/^([^/]+)\/(\d+)$/);
+    if (slash && slash[2] <= 32) {
+      [, $('iA').value, $('iP').value] = slash;
+      by.ip = 'iP';
+    }
+    let p = toNum($('iP').value);
+    if (by.ip === 'iM') {
+      const m = ip($('iM').value);
+      p = [...Array(33).keys()].find((x) => mask(x) === m) ?? NaN;
+      $('iP').value = isNaN(p) ? '' : p;
+    } else {
+      if (!(p >= 0 && p <= 32 && p === Math.round(p))) p = NaN;
+      $('iM').value = isNaN(p) ? '' : dots(mask(p));
+    }
+    const a = ip($('iA').value),
+      b = ip($('iB').value),
+      second = $('iB').value.trim() !== '';
+    bad('iA', isNaN(a));
+    bad('iB', second && isNaN(b));
+    bad('iM', by.ip === 'iM' && isNaN(p));
+    bad('iP', by.ip === 'iP' && isNaN(p));
+    if (isNaN(a) || isNaN(p)) {
+      $('iFacts').innerHTML = '';
+      return pill('i');
+    }
+    const net = (a & mask(p)) >>> 0,
+      last = (net | ~mask(p)) >>> 0,
+      small = p > 30;
+    const taken = (x) => !small && (x === net || x === last);
+    $('iFacts').innerHTML = [
+      ['Сеть', `${dots(net)}/${p}`],
+      ['Первый', dots(small ? net : net + 1)],
+      ['Последний', dots(small ? last : last - 1)],
+      ['Broadcast', small ? '—' : dots(last)],
+      ['Устройств', String(2 ** (32 - p) - (small ? 0 : 2))],
+    ]
+      .map(([x, y]) => `<dt>${x}</dt><dd class="mono">${y}</dd>`)
+      .join('');
+    const same = (b & mask(p)) >>> 0 === net;
+    pill(
+      'i',
+      taken(a) || (second && taken(b))
+        ? ['bad', 'Занят', 'Адрес сети и Broadcast устройству не дают.']
+        : !second || isNaN(b)
+          ? undefined
+          : a === b
+            ? ['bad', 'Совпадают', 'У двух устройств один адрес.']
+            : same
+              ? ['good', 'Одна подсеть', 'Связь без маршрутизатора.']
+              : ['warn', 'Разные подсети', 'Нужен маршрутизатор или другая маска.'],
+    );
+  }
+
+  const CALC = { units, gas, temp, wire, psu, ip: subnet };
+  function render() {
+    app.choose('tools', now);
+    CALC[now.tool]();
+    const v = {};
+    for (const id of new Set([...Object.keys(START), ...Object.values(by)])) v[id] = $(id).value;
+    try {
+      localStorage.setItem(KEY, JSON.stringify({ ...now, by, v, loads }));
+    } catch (e) {}
+  }
+
+  $('tools').addEventListener('input', ({ target: e }) => {
+    if (e.dataset.r) loads[e.dataset.r][e.dataset.c] = e.value;
+    const link = e.closest('[data-link]')?.dataset.link;
+    if (link && e.id !== 'uRho') by[link] = e.id;
+    for (const [k, ids] of [
+      ['gas', ['gQ', 'gN']],
+      ['temp', ['sT', 'sR']],
+      ['ip', ['iM', 'iP']],
+    ])
+      if (ids.includes(e.id)) by[k] = e.id;
+    render();
+  });
+  $('bAdd').addEventListener('click', () => {
+    loads.push(['', '', '']);
+    rows();
+    render();
+    $('bRows')
+      .querySelector(`[data-r="${loads.length - 1}"]`)
+      .focus();
+  });
+  app.choices('tools', now, (k) => {
+    /* The other sensor at the same temperature */
+    if (k === 'sensor' || k === 'tc') by.temp = 'sT';
+    render();
+  });
+  for (const [id, x] of Object.entries(START)) $(id).value = local(x);
+  for (const id of ['iA', 'iM', 'iB']) $(id).value = START[id];
   try {
     const d = JSON.parse(localStorage.getItem(KEY));
-    for (const k in now) if (document.querySelector(`#wiring [data-${k}="${CSS.escape(d[k])}"]`)) now[k] = d[k];
+    app.chosen('tools', now, d);
+    for (const k in by) if ($(d.by[k])) by[k] = d.by[k];
+    for (const id in d.v) if ($(id)) $(id).value = String(d.v[id]);
+    if (d.loads.length) loads.splice(0, loads.length, ...d.loads.slice(0, 12).map((r) => [0, 1, 2].map((c) => String(r[c] ?? ''))));
   } catch (e) {}
+  if (/iP(hone|ad|od)/.test(navigator.userAgent))
+    for (const id of ['uC', 'uF', 'gT', 'sT', 'sR']) $(id).inputMode = 'text'; /* no minus on its keypad */
+  rows();
+  for (const f of Object.values(CALC)) f();
   render();
 }
 </script>
@@ -14780,7 +15475,7 @@ window.pidApp.start();
 <script>
 /* The site as an installed app: opens without a network, takes a new version in the background */
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-  const sw = navigator.serviceWorker, bar = document.getElementById('newVer'), build = 'f1ded56f19e2';
+  const sw = navigator.serviceWorker, bar = document.getElementById('newVer'), build = '8c1f807a2566';
   let checked = Date.now();
   bar.querySelector('button').addEventListener('click', () => location.reload()); /* the inputs are saved, nothing is lost */
   /* The page compares its build with the one that is ready for the next start. The event alone is not enough:
@@ -14956,7 +15651,7 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
     disarm();
     try {
       /* by name: other apps of this address keep their data in the same place */
-      for (const k of ['pid-tuner', 'pid-sandbox-v1', 'pid-sandbox-own', 'pid-signals', 'pid-types', 'pid-wiring', 'pid-diag'])
+      for (const k of ['pid-tuner', 'pid-sandbox-v1', 'pid-sandbox-own', 'pid-signals', 'pid-types', 'pid-wiring', 'pid-tools', 'pid-diag'])
         localStorage.removeItem(k);
     } catch (e) {}
     location.reload();

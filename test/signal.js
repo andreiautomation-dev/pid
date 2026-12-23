@@ -209,7 +209,7 @@ const LIMIT = {
     'точки калибратора сразу под ответом, код SCL внизу и свёрнут',
     await p.evaluate(() => {
       const y = (s) => document.querySelector(s).getBoundingClientRect().top;
-      return y('.sig3') < y('#sgTabBox') && y('#sgTabBox') < y('#sgCodeBox') && !document.querySelector('#sgCodeBox').open;
+      return y('#signal .sig3') < y('#sgTabBox') && y('#sgTabBox') < y('#sgCodeBox') && !document.querySelector('#sgCodeBox').open;
     }),
   );
   await p.tap('#sgCodeBox summary');
@@ -329,7 +329,7 @@ const LIMIT = {
   const order = () =>
     p.evaluate(
       () =>
-        [...document.querySelectorAll('.sig3 b')].map((e) => e.textContent).join() +
+        [...document.querySelectorAll('#signal .sig3 b')].map((e) => e.textContent).join() +
         '|' +
         [...document.querySelectorAll('#sgTabBox th')]
           .filter((e) => !e.hidden)
@@ -437,7 +437,9 @@ const LIMIT = {
   ok(
     'источники: у каждого документа издание',
     await p.evaluate(() =>
-      [...document.querySelectorAll('.docs li')].every((e) => /(\d\d[./]|PN\w+, )20\d\d|FAQ, SIOS|Не документация/.test(e.textContent)),
+      [...document.querySelectorAll('.docs li')].every((e) =>
+        /(\d\d[./]|PN\w+, )(19|20)\d\d|FAQ, SIOS|Не документация/.test(e.textContent),
+      ),
     ),
   );
   ok('ссылки только здесь', await p.evaluate(() => [...document.querySelectorAll('a[href^=http]')].every((a) => a.closest('#src'))));
@@ -479,14 +481,17 @@ const LIMIT = {
             out.push(`знаки: ${h.textContent}`);
         });
       }
-      for (const row of ['#signal .fields', '.sig3']) {
+      for (const row of ['#signal .fields', '#signal .sig3']) {
         const l = [...document.querySelectorAll(`${row} > *`)].map((e) => [
           e.querySelector('b') || (e.matches('label') ? e.firstChild : e.querySelector('label')),
           e.querySelector('input:not([hidden]), button'),
         ]);
         const y = (k) => l.map((x) => (k ? x[1] : x[0].parentNode).getBoundingClientRect().top);
         if (!near(y(0)) || !near(y(1))) out.push('высота: ' + row);
-        if (row === '.sig3' && !l.every(([b, e]) => near([b.getBoundingClientRect().x + b.getBoundingClientRect().width / 2, mid(e)])))
+        if (
+          row === '#signal .sig3' &&
+          !l.every(([b, e]) => near([b.getBoundingClientRect().x + b.getBoundingClientRect().width / 2, mid(e)]))
+        )
           out.push('подписи: ' + row);
       }
       return out.join('; ');

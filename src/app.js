@@ -1,6 +1,6 @@
 /* A menu of tiles and the sections behind it. This block switches them and carries an object and its settings between the calculator and the sandbox */
 window.pidApp = (() => {
-  const VIEWS = ['home', 'tune', 'box', 'ref', 'signal', 'types', 'wiring', 'diag', 'src'],
+  const VIEWS = ['home', 'tune', 'box', 'ref', 'signal', 'types', 'wiring', 'tools', 'diag', 'src'],
     PID = ['tune', 'box', 'ref'],
     root = document.documentElement;
   const nice = (x) => {
@@ -305,5 +305,24 @@ window.pidApp = (() => {
     if (v === 'home' || v === id) show(v, false);
     else window.pidTune.openTarget(id, false);
   }
-  return { show, start, canTry, tryOut, calculate, about, dec: root.lang === 'en' ? '.' : ',' };
+  /* Sections made of choices: a button [data-<key>="value"] sets now[key], a part [data-for="key=value …"] is seen only with these values */
+  function choices(id, now, change) {
+    for (const k in now)
+      for (const b of document.querySelectorAll(`#${id} [data-${k}]`))
+        b.addEventListener('click', () => {
+          now[k] = b.dataset[k];
+          change(k);
+        });
+  }
+  function choose(id, now) {
+    for (const k in now)
+      for (const b of document.querySelectorAll(`#${id} [data-${k}]`)) b.setAttribute('aria-pressed', String(b.dataset[k] === now[k]));
+    for (const e of document.querySelectorAll(`#${id} [data-for]`))
+      e.hidden = !e.dataset.for.split(' ').every((c) => now[c.split('=')[0]] === c.split('=')[1]);
+  }
+  /* What was stored, without the values that have no button any more */
+  function chosen(id, now, stored) {
+    for (const k in now) if (document.querySelector(`#${id} [data-${k}="${CSS.escape(stored[k])}"]`)) now[k] = stored[k];
+  }
+  return { show, start, choices, choose, chosen, canTry, tryOut, calculate, about, dec: root.lang === 'en' ? '.' : ',' };
 })();

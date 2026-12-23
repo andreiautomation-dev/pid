@@ -132,7 +132,7 @@
     disarm();
     try {
       /* by name: other apps of this address keep their data in the same place */
-      for (const k of ['pid-tuner', 'pid-sandbox-v1', 'pid-sandbox-own', 'pid-signals', 'pid-types', 'pid-wiring', 'pid-diag'])
+      for (const k of ['pid-tuner', 'pid-sandbox-v1', 'pid-sandbox-own', 'pid-signals', 'pid-types', 'pid-wiring', 'pid-tools', 'pid-diag'])
         localStorage.removeItem(k);
     } catch (e) {}
     location.reload();

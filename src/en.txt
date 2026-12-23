@@ -8655,3 +8655,306 @@ Colours to IEC 60584-3, thermocouples S and R, the old DIN 43714 and ANSI MC 96.
 
 3.3: D0 и D1. 3.4: число приборов, ответвления, терминатор.
 3.3: D0 and D1. 3.4: number of devices, stubs, terminator.
+
+Расчёты
+Calculations
+
+Единицы, датчики, 24 В, IP
+Units, sensors, 24 V, IP
+
+Расчёт
+Calculation
+
+Единицы
+Units
+
+Газ, Нм³
+Gas, Nm³
+
+Кабель 24 В
+24 V cable
+
+IP-подсеть
+IP subnet
+
+Величина
+Quantity
+
+Избыточное
+Gauge
+
+Абсолютное
+Absolute
+
+Нормальные условия
+Normal conditions
+
+При 0 °C
+At 0 °C
+
+При 20 °C
+At 20 °C
+
+Условия
+Conditions
+
+101,325 кПа и выбранная температура
+101.325 kPa and the chosen temperature
+
+Газ
+Gas
+
+идеальный, без сжимаемости и влаги
+ideal, no compressibility or moisture
+
+Тип термопары
+Thermocouple type
+
+Сечение, мм²
+Cross-section, mm²
+
+в одну сторону, обратный провод учтён
+one way, the return wire is included
+
+Жила
+Conductor
+
+медь, гибкая, 20 °C
+copper, flexible, 20 °C
+
+До 20,4 В
+Down to 20.4 V
+
+Добавить строку
+Add a row
+
+Ом
+Ohm
+
+Холодный спай: от 0 до 100 °C
+Cold junction: 0 to 100 °C
+
+Много
+Too high
+
+Выше допуска 28,8 В.
+Above the limit of 28.8 V.
+
+Хватает
+Enough
+
+В допуске 20,4–28,8 В.
+Within 20.4–28.8 V.
+
+На пределе
+Marginal
+
+Годится только модулям с допуском от 19,2 В.
+Only for modules rated from 19.2 V.
+
+Мало
+Too low
+
+Ниже допуска 19,2 В.
+Below the limit of 19.2 V.
+
+Потребитель
+Consumer
+
+Штук
+Quantity
+
+Перегрузка
+Overload
+
+Нужен блок мощнее.
+A larger supply is needed.
+
+Нагрузка не больше номинала.
+The load is within the rating.
+
+Сеть
+Network
+
+Первый
+First
+
+Последний
+Last
+
+Устройств
+Devices
+
+Занят
+Reserved
+
+Адрес сети и Broadcast устройству не дают.
+Network and broadcast addresses are not for devices.
+
+Совпадают
+Duplicate
+
+У двух устройств один адрес.
+Two devices have one address.
+
+Одна подсеть
+Same subnet
+
+Связь без маршрутизатора.
+No router needed.
+
+Разные подсети
+Different subnets
+
+Нужен маршрутизатор или другая маска.
+A router or another mask is needed.
+
+мВ
+mV
+
+От
+From
+
+кабель не длиннее
+cable no longer than
+
+, строка
+, row
+
+<b>Расчёты</b>
+<b>Calculations</b>
+
+<b>бар</b>
+<b>bar</b>
+
+<b>кПа</b>
+<b>kPa</b>
+
+<b>МПа</b>
+<b>MPa</b>
+
+<b>кгс/см²</b>
+<b>kgf/cm²</b>
+
+<b>мм вод. ст.</b>
+<b>mmH₂O</b>
+
+<b>мм рт. ст.</b>
+<b>mmHg</b>
+
+<b>м³/ч</b>
+<b>m³/h</b>
+
+<b>л/мин</b>
+<b>l/min</b>
+
+<b>л/с</b>
+<b>l/s</b>
+
+<b>т/ч</b>
+<b>t/h</b>
+
+<b>кг/ч</b>
+<b>kg/h</b>
+
+<b>кг/м³</b>
+<b>kg/m³</b>
+
+<b>Давление, бар</b>
+<b>Pressure, bar</b>
+
+<b>Рабочий, м³/ч</b>
+<b>Actual, m³/h</b>
+
+<b>Нормальный, Нм³/ч</b>
+<b>Normal, Nm³/h</b>
+
+<b>Холодный спай, °C</b>
+<b>Cold junction, °C</b>
+
+<b>Питание, В</b>
+<b>Supply, V</b>
+
+<b>Ток, А</b>
+<b>Current, A</b>
+
+<b>Длина, м</b>
+<b>Length, m</b>
+
+<b>Падение, В</b>
+<b>Drop, V</b>
+
+<b>Падение, %</b>
+<b>Drop, %</b>
+
+<b>Номинал блока, А</b>
+<b>Rated current, A</b>
+
+<b>Нагрузка, А</b>
+<b>Load, A</b>
+
+<b>Загрузка, %</b>
+<b>Load, %</b>
+
+<b>Запас, А</b>
+<b>Reserve, A</b>
+
+<b>IP-адрес</b>
+<b>IP address</b>
+
+<b>Маска</b>
+<b>Mask</b>
+
+<b>Префикс</b>
+<b>Prefix</b>
+
+<b>Второй адрес</b>
+<b>Second address</b>
+
+<b>Потребитель</b><b>Штук</b><b>мА</b>
+<b>Consumer</b><b>Quantity</b><b>mA</b>
+
+<b>Нагрузка, В</b>
+<b>Load, V</b>
+
+<b>Температура, °C</b>
+<b>Temperature, °C</b>
+
+B.9: множители для бар, кгс/см², мм вод. ст., мм рт. ст. и psi, температура.
+B.9: factors for bar, kgf/cm², mmH₂O, mmHg and psi, temperature.
+
+Нормальный кубометр: 0 °C и 101,325 кПа. Условие 20 °C и 101,325 кПа взято из ГОСТ 2939-63. Газ считается идеальным, поправки на сжимаемость нет.
+Normal cubic metre: 0 °C and 101.325 kPa. The condition 20 °C and 101.325 kPa is from GOST 2939-63. The gas is taken as ideal, without a correction for compressibility.
+
+IEC 60751, издание 2, 07/2008
+IEC 60751, edition 2, 07/2008
+
+Формула Pt100 и Pt1000 от −200 до 850 °C. Сверена с таблицей стандарта на каждом градусе.
+Formula of Pt100 and Pt1000 from −200 to 850 °C. Compared with the table of the standard at every degree.
+
+NIST Standard Reference Database 60, таблицы IEC 60584-1:2013, проверено 12/2026
+NIST Standard Reference Database 60, tables of IEC 60584-1:2013, checked 12/2026
+
+Термопары K, J, N, T, E, S, R, B. Формулы сверены с таблицами на каждом градусе.
+Thermocouples K, J, N, T, E, S, R, B. The formulas are compared with the tables at every degree.
+
+LAPP, таблица T11 по DIN EN 60228, 03/2010
+LAPP, table T11 according to DIN EN 60228, 03/2010
+
+Сопротивление медной жилы класса 5 при 20 °C, наибольшее по стандарту.
+Resistance of a class 5 copper conductor at 20 °C, the maximum by the standard.
+
+1.6: допуск питания 24 В, от 20,4 до 28,8 В. Тот же допуск у S7-1200 (V4.2, приложение A). Модули ET 200SP работают от 19,2 В.
+1.6: tolerance of the 24 V supply, 20.4 to 28.8 V. The S7-1200 has the same (V4.2, appendix A). ET 200SP modules work from 19.2 V.
+
+11.2.3: IP-адрес и маска подсети.
+11.2.3: IP address and subnet mask.
+
+<b>RFC 4632 и RFC 3021</b>
+<b>RFC 4632 and RFC 3021</b>
+
+IETF, 08/2006 и 12/2000
+IETF, 08/2006 and 12/2000
+
+Префикс подсети и подсеть /31 из двух адресов.
+Prefix of a subnet and the /31 subnet of two addresses.

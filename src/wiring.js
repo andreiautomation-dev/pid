@@ -437,13 +437,7 @@
   const HEIGHT = { m12: 148, iol: 148, rs485: 126, rs232: 122, ma: 152, temp: 152 };
   const height = () => (now.kind !== 'ma' ? HEIGHT[now.kind] : { 2: feed() === 'ai' ? 92 : 138, 3: 122, 4: 152 }[now.ma]) || 236;
   function render() {
-    for (const k in now)
-      for (const b of document.querySelectorAll(`#wiring [data-${k}]`)) b.setAttribute('aria-pressed', String(b.dataset[k] === now[k]));
-    for (const e of document.querySelectorAll('#wiring [data-for]'))
-      e.hidden = !e.dataset.for.split(' ').every((c) => {
-        const [k, v] = c.split('=');
-        return v === (k === 'feed' ? feed() : now[k]);
-      });
+    window.pidApp.choose('wiring', { ...now, feed: feed() });
     const [side, drawing, list, facts] = view();
     $('wrSide').textContent = side;
     $('wrPlug').innerHTML = drawing;
@@ -457,15 +451,9 @@
     } catch (e) {}
   }
 
-  for (const k in now)
-    for (const b of document.querySelectorAll(`#wiring [data-${k}]`))
-      b.addEventListener('click', () => {
-        now[k] = b.dataset[k];
-        render();
-      });
+  window.pidApp.choices('wiring', now, render);
   try {
-    const d = JSON.parse(localStorage.getItem(KEY));
-    for (const k in now) if (document.querySelector(`#wiring [data-${k}="${CSS.escape(d[k])}"]`)) now[k] = d[k];
+    window.pidApp.chosen('wiring', now, JSON.parse(localStorage.getItem(KEY)));
   } catch (e) {}
   render();
 }
