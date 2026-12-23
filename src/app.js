@@ -33,7 +33,7 @@ window.pidApp = (() => {
       e.hidden = e.dataset.view !== v;
     });
     document.getElementById('pages').hidden = v === 'box';
-    document.getElementById('where').textContent = PID.includes(v) ? '' : document.querySelector(`#${v} h2`).textContent;
+    document.getElementById('where').textContent = PID.includes(v) ? 'ПИД' : document.querySelector(`#${v} h2`).textContent;
     document.querySelectorAll('nav a').forEach((e) => {
       if (e.dataset.tab === v) e.setAttribute('aria-current', 'page');
       else e.removeAttribute('aria-current');

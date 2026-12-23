@@ -247,10 +247,16 @@ nav.toc {
 }
 nav.toc .inner {
   display: grid;
-  grid-template-columns: auto repeat(3, minmax(max-content, 1fr)) auto;
+  grid-template-columns: auto auto 1fr auto;
   align-items: center;
   gap: 4px;
   padding-block: 6px;
+}
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(max-content, 1fr));
+  gap: 4px;
+  padding-inline: 12px 4px;
 }
 nav.toc a {
   white-space: nowrap;
@@ -270,37 +276,50 @@ nav.toc a {
     padding-inline: 0;
   }
 }
-/* The menu shows the name of the app, the PID section its tabs, any other section its name */
+/* The bar shows the name of the app or of the section. The tabs of the PID section stand beside it, on a phone below it */
 .logo {
   width: 32px;
   height: 32px;
   margin: 2px;
 }
 #where {
-  grid-column: 2 / 5;
   font: 600 1.2rem var(--f-display);
   padding-left: 8px;
 }
-#where:empty,
 :root[data-view='home'] #homeBtn,
 :root:not([data-view='home']) .logo,
 :root:not([data-view='home']) #home,
-:root:not([data-view='tune'], [data-view='box'], [data-view='ref']) nav.toc a {
+:root:not([data-view='tune'], [data-view='box'], [data-view='ref']) .tabs {
   display: none;
 }
 nav.toc a:hover {
   color: var(--ink);
   background: var(--soft);
 }
+:root {
+  --bar: 62px;
+}
+@media (max-width: 559px) {
+  nav.toc .inner {
+    grid-template-columns: auto 1fr auto;
+  }
+  .tabs {
+    grid-area: 2 / 1 / 3 / 4;
+    padding-inline: 0;
+  }
+  :root:is([data-view='tune'], [data-view='ref']) {
+    --bar: 106px;
+  }
+}
 html {
-  scroll-padding-top: calc(62px + env(safe-area-inset-top, 0px));
+  scroll-padding-top: calc(var(--bar) + env(safe-area-inset-top, 0px));
 }
 section[data-view] {
   scroll-margin-top: 20px;
 } /* opened by its address, a section starts at the very top */
 nav.toc a,
 nav.toc button {
-  scroll-margin-top: calc(-62px - env(safe-area-inset-top, 0px));
+  scroll-margin-top: calc(0px - var(--bar) - env(safe-area-inset-top, 0px));
 } /* the bar itself is always in view */
 nav.toc a[aria-current] {
   color: var(--ink);
@@ -412,16 +431,6 @@ section {
     padding-top: 8px;
   }
 }
-.sec-head {
-  display: grid;
-  gap: 6px;
-  border-bottom: 2px solid var(--ink);
-  padding-bottom: 10px;
-}
-.sec-head p {
-  color: var(--muted);
-}
-
 /* Cards & grids */
 .grid {
   display: grid;
@@ -1176,9 +1185,6 @@ select {
   .choices:not(.goals) > :last-child:nth-child(odd) {
     grid-column: 1 / -1;
   }
-  .sec-head h2 {
-    font-size: 1.5rem;
-  }
   .pages {
     padding-top: 16px;
   }
@@ -1605,10 +1611,6 @@ select.usel {
 :root[data-view='home'] .pages {
   padding-block: 16px;
 }
-.lead {
-  color: var(--muted);
-}
-
 /* The unit: a list, and in its place a field for a unit of one's own with the arrow of the list */
 .unit {
   display: grid;
@@ -1850,9 +1852,11 @@ select.usel {
     <svg class="logo" viewBox="0 0 512 512" aria-hidden="true"><defs><linearGradient id="logoG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#21c6cd"/><stop offset=".5" stop-color="#1e91d3"/><stop offset="1" stop-color="#1957dc"/></linearGradient></defs><rect width="512" height="512" rx="112" fill="url(#logoG)"/><g fill="none" stroke="#fff" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"><path d="M76 96V416H430"/><path d="M79 388H100C150 388 170 318 186 253C202 188 214 142 239 142C266 142 277 200 291 253C300 288 310 297 324 297C340 297 349 275 358.5 253C366 236 374 228 385 228C406 228 414 253 436 253"/></g></svg>
     <button class="iconbtn" id="homeBtn" type="button" data-tab="home" aria-label="All sections" title="All sections"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 4.500h5.500v5.500h-5.500zM14 4.500h5.500v5.500h-5.500zM4.500 14h5.500v5.500h-5.500zM14 14h5.500v5.500h-5.500z" stroke-linejoin="round"/></svg></button>
     <b id="where" aria-hidden="true">Commissioning Tool</b>
-    <a href="#tune" data-tab="tune">Tuning</a>
-    <a href="#box" data-tab="box">Sandbox</a>
-    <a href="#ref" data-tab="ref">Handbook</a>
+    <div class="tabs">
+      <a href="#tune" data-tab="tune">Tuning</a>
+      <a href="#box" data-tab="box">Sandbox</a>
+      <a href="#ref" data-tab="ref">Handbook</a>
+    </div>
     <button class="iconbtn" id="menuBtn" type="button" aria-label="Menu" title="Menu" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
 </nav>
@@ -1895,11 +1899,7 @@ window.addEventListener('error', function (e) {
 </section>
 
 <section id="tune" data-view="tune" hidden>
-  <div class="sec-head">
-    <h2>Tuning in three steps</h2>
-    <p>This is an example. Replace it with your own data, the page will remember it.</p>
-  </div>
-
+  <h2 class="sr">Tuning</h2>
   <div class="calc">
     <div class="panel">
       <div class="wstep">
@@ -2102,10 +2102,7 @@ window.addEventListener('error', function (e) {
 </section>
 
 <section id="ref" data-view="ref" hidden>
-  <div class="sec-head">
-    <h2>Handbook</h2>
-    <p>22 sections in four groups, with charts: from terms and formulas to valves, commissioning and common mistakes. Open the section you need.</p>
-  </div>
+  <h2 class="sr">Handbook</h2>
   <div class="find"><label class="sr" for="q">Search the handbook</label><input type="search" id="q" placeholder="Search" autocomplete="off" enterkeyhint="search"><p class="hint" id="qInfo" role="status"></p></div>
   <div class="acc-list">
     <h3 class="acc-group">Basics</h3>
@@ -2714,11 +2711,11 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
         <h3>Scale</h3>
         <div class="fields">
           <label class="fl" for="sgLo">Min<input type="text" inputmode="decimal" autocomplete="off" id="sgLo" value="0" data-step="1"></label>
-          <label class="fl" for="sgHi">Max<input type="text" inputmode="decimal" autocomplete="off" id="sgHi" value="10" data-step="1"></label>
+          <label class="fl" for="sgHi">Max<input type="text" inputmode="decimal" autocomplete="off" id="sgHi" value="100" data-step="1"></label>
           <div class="unit">
             <label class="fl" for="sgUnit">Unit</label>
             <input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="12" id="sgOwn" aria-label="Own unit" hidden>
-            <button class="pick" type="button" id="sgUnit" value="bar" aria-haspopup="dialog"><span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+            <button class="pick" type="button" id="sgUnit" value="pct" aria-haspopup="dialog"><span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
           </div>
         </div>
       </div>
@@ -2748,7 +2745,7 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
           <thead><tr><th class="num">mA</th><th class="num">Code</th><th>Sensor</th></tr></thead>
           <tbody id="sgNe"></tbody>
         </table></div>
-        <p class="note">The 2021 edition adds a margin for the controller: 20.8 mA and above (code 29030) and 3.7 mA and below (code −518) already mean a failure. The module has its own wire break limit.</p>
+        <p class="note">The module has its own wire break limit.</p>
       </div>
 
       <details class="acc" id="sgCodeBox">
@@ -2808,7 +2805,6 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
 
 <section id="src" data-view="src" hidden>
   <h2 class="sr">Sources</h2>
-  <p class="lead">The documents the data was checked against. The list works offline, a SIOS link opens the document on the Siemens site.</p>
   <div class="card">
     <h3>Scaling</h3>
     <ul class="docs">
@@ -2828,8 +2824,6 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
         <p>B.2, B.3: limits of the outputs, current from 3.6 to 21 mA.</p></li>
       <li><b>SITRANS TH320, TH420, TR320, TR420, TF320, TF420, TS500 with HART</b><span>Functional Safety Manual, 02/2023, A5E41864869-AF, <a href="https://support.industry.siemens.com/cs/ww/en/view/109817874" target="_blank" rel="noopener">SIOS 109817874</a></span>
         <p>2.4.6, 14.1.5: NAMUR NE 43 limits: 3.6, 3.8, 20.5 and 21 mA.</p></li>
-      <li><b>Safety margin for signal detection in accordance with NE 43 (2021 edition)</b><span>Siemens Industry Online Support, NE 43 of 26 July 2021, <a href="https://support.industry.siemens.com/cs/ww/en/view/109971742" target="_blank" rel="noopener">SIOS 109971742</a></span>
-        <p>Margins of 0.1 and 0.2 mA for the controller. Read in a search excerpt, the page itself did not open.</p></li>
       <li><b>Comparison list for S7-300, S7-400, S7-1200, S7-1500</b><span>Reference Manual, 12/2017, A5E33284667-AA, <a href="https://support.industry.siemens.com/cs/ww/en/view/86630375" target="_blank" rel="noopener">SIOS 86630375</a></span>
         <p>Which controllers have NORM_X and SCALE_X.</p></li>
     </ul>
@@ -3681,9 +3675,11 @@ textarea {
   .mim.one small {
     font-size: 0.88rem;
   }
-  #cv,
-  .main:not(.solo) #cv {
+  #cv {
     height: 200px;
+  }
+  .main:not(.solo) #cv {
+    height: clamp(165px, 100dvh - 574px, 200px); /* two rows of settings leave less */
   }
 }
 /* The chart stays in view while the settings below it are changed */
@@ -3798,7 +3794,7 @@ textarea {
       <button class="switch" id="awake" type="button" role="switch" aria-checked="false" aria-labelledby="awakeT"></button>
     </div>
     <div class="m-item m-line">
-      <span>Commissioning Tool<small>Version 1.10 (23.12.2026)</small><small id="updateMsg" role="status"></small></span>
+      <span>Commissioning Tool<small>Version 1.11 (23.12.2026)</small><small id="updateMsg" role="status"></small></span>
       <button class="btn" id="update" type="button" hidden>Check</button>
     </div>
     <div class="m-item">
@@ -4436,7 +4432,7 @@ window.pidApp = (() => {
       e.hidden = e.dataset.view !== v;
     });
     document.getElementById('pages').hidden = v === 'box';
-    document.getElementById('where').textContent = PID.includes(v) ? '' : document.querySelector(`#${v} h2`).textContent;
+    document.getElementById('where').textContent = PID.includes(v) ? 'PID' : document.querySelector(`#${v} h2`).textContent;
     document.querySelectorAll('nav a').forEach((e) => {
       if (e.dataset.tab === v) e.setAttribute('aria-current', 'page');
       else e.removeAttribute('aria-current');
@@ -6857,7 +6853,7 @@ END_IF;
       namur(r);
     }
     try {
-      localStorage.setItem(KEY, JSON.stringify({ ...all, dir, [dir]: typed() }));
+      localStorage.setItem(KEY, JSON.stringify({ ...all, dir, [dir]: typed(), percent: true }));
     } catch (e) {}
   }
   function typed() {
@@ -6929,6 +6925,10 @@ END_IF;
     for (const k of ['in', 'out']) if (d?.[k]) all[k] = d[k];
     if (d?.sig) all.in = d; /* before 1.10 there was only the input */
     if (d?.dir === 'out') dir = 'out';
+    /* Before 1.11 the input began with an example of 0–10 bar: where it is left as it was, 0–100 % takes its place */
+    const { v } = all.in;
+    if (d && !d.percent && v?.sgLo === '0' && v.sgHi === '10' && ['bar', 'bar'].includes(v.unit ?? v.sgUnit))
+      all.in = { sig: all.in.sig, by: 'sgX', v: { sgLo: '0', sgHi: '100', unit: 'pct', sgX: '12' } };
     restore(all[dir]);
   } catch (e) {}
   render();
@@ -8432,7 +8432,7 @@ window.pidApp.start();
 <script>
 /* The site as an installed app: opens without a network, takes a new version in the background */
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-  const sw = navigator.serviceWorker, bar = document.getElementById('newVer'), build = '6c0f93d850fa';
+  const sw = navigator.serviceWorker, bar = document.getElementById('newVer'), build = '43ca2dc8001f';
   let checked = Date.now();
   bar.querySelector('button').addEventListener('click', () => location.reload()); /* the inputs are saved, nothing is lost */
   /* The page compares its build with the one that is ready for the next start. The event alone is not enough:

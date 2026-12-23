@@ -154,6 +154,22 @@ const ok = (n, c, x = '') => {
   await p.tap('[data-tab=tune]');
   await p.fill('#y1', '62');
   await p.evaluate(() => localStorage.setItem('planner-data', 'чужое'));
+  await p.evaluate(() => window.pidApp.show('signal'));
+  const scale = () =>
+    p.evaluate(
+      () =>
+        ['sgX', 'sgLo', 'sgHi', 'sgY'].map((id) => document.getElementById(id).value).join() +
+        ',' +
+        document.getElementById('sgYn').textContent,
+    );
+  for (const dir of ['out', 'in']) {
+    await p.tap(`[data-dir=${dir}]`);
+    await p.tap('[data-sig=v10]');
+    await p.fill('#sgLo', '-50');
+    await p.fill('#sgHi', '150');
+    await p.tap('#sgUnit');
+    await p.tap('[data-unit=C]');
+  }
   await p.tap('#menuBtn');
   await p.tap('#reset');
   ok('первое касание только спрашивает', /ещё раз/.test(await p.textContent('#reset')) && (await p.inputValue('#y1')) === '62');
@@ -163,6 +179,10 @@ const ok = (n, c, x = '') => {
   await p.tap('#reset');
   await Promise.all([p.waitForNavigation(), p.tap('#reset')]);
   await p.waitForTimeout(200);
+  const back = [await scale()];
+  await p.tap('[data-dir=out]');
+  back.push(await scale());
+  ok('сброс: масштабирование сразу 0–100 % на входе и на выходе', back.join(' ') === '12,0,100,50,% 12,0,100,50,%', back.join(' '));
   ok(
     'второе возвращает пример, тема и чужие данные целы',
     (await p.inputValue('#y1')) === '50' && (await light()) && (await p.evaluate(() => localStorage.getItem('planner-data'))) === 'чужое',

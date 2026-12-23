@@ -263,7 +263,7 @@
       namur(r);
     }
     try {
-      localStorage.setItem(KEY, JSON.stringify({ ...all, dir, [dir]: typed() }));
+      localStorage.setItem(KEY, JSON.stringify({ ...all, dir, [dir]: typed(), percent: true }));
     } catch (e) {}
   }
   function typed() {
@@ -335,6 +335,10 @@
     for (const k of ['in', 'out']) if (d?.[k]) all[k] = d[k];
     if (d?.sig) all.in = d; /* before 1.10 there was only the input */
     if (d?.dir === 'out') dir = 'out';
+    /* Before 1.11 the input began with an example of 0–10 bar: where it is left as it was, 0–100 % takes its place */
+    const { v } = all.in;
+    if (d && !d.percent && v?.sgLo === '0' && v.sgHi === '10' && ['bar', 'бар'].includes(v.unit ?? v.sgUnit))
+      all.in = { sig: all.in.sig, by: 'sgX', v: { sgLo: '0', sgHi: '100', unit: 'pct', sgX: '12' } };
     restore(all[dir]);
   } catch (e) {}
   render();

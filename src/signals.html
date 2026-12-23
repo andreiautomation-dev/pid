@@ -22,11 +22,11 @@
         <h3>Шкала</h3>
         <div class="fields">
           <label class="fl" for="sgLo">Минимум<input type="text" inputmode="decimal" autocomplete="off" id="sgLo" value="0" data-step="1"></label>
-          <label class="fl" for="sgHi">Максимум<input type="text" inputmode="decimal" autocomplete="off" id="sgHi" value="10" data-step="1"></label>
+          <label class="fl" for="sgHi">Максимум<input type="text" inputmode="decimal" autocomplete="off" id="sgHi" value="100" data-step="1"></label>
           <div class="unit">
             <label class="fl" for="sgUnit">Единица</label>
             <input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="12" id="sgOwn" aria-label="Своя единица" hidden>
-            <button class="pick" type="button" id="sgUnit" value="bar" aria-haspopup="dialog"><span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+            <button class="pick" type="button" id="sgUnit" value="pct" aria-haspopup="dialog"><span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
           </div>
         </div>
       </div>
@@ -56,7 +56,7 @@
           <thead><tr><th class="num">мА</th><th class="num">Код</th><th>Датчик</th></tr></thead>
           <tbody id="sgNe"></tbody>
         </table></div>
-        <p class="note">Редакция 2021 года добавила запас для контроллера: неисправность уже при 20,8 мА и выше (код 29030) и при 3,7 мА и ниже (код −518). Порог обрыва у модуля свой.</p>
+        <p class="note">Порог обрыва у модуля свой.</p>
       </div>
 
       <details class="acc" id="sgCodeBox">

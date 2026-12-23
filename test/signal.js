@@ -76,7 +76,24 @@ const LIMIT = {
       await p.tap('#sgUnit');
       await p.tap(`[data-unit=${u}]`);
     };
-  ok('открывается с примером 12 мА', (await v('sgX')) === '12' && (await v('sgN')) === '13824' && (await v('sgY')) === '5');
+  const all = async () =>
+    [await v('sgX'), await v('sgN'), await v('sgLo'), await v('sgHi'), await v('sgY'), await p.textContent('#sgYn')].join();
+  ok('открывается с 12 мА и шкалой 0–100 %', (await all()) === '12,13824,0,100,50,%', await all());
+  /* The example of 0–10 bar of the former versions gives way once, any other scale stays */
+  const was = (sgHi, unit, more) => ({ sig: 'ma4', by: 'sgY', v: { sgLo: '0', sgHi, unit, own: '', sgY: '5' }, ...more });
+  for (const [name, d, want] of [
+    ['1.10', { in: was('10', 'bar'), out: was('100', 'pct'), dir: 'in' }, '12,13824,0,100,50,%'],
+    ['1.9', was('10', 'bar'), '12,13824,0,100,50,%'],
+    ['1.8', { sig: 'ma4', by: 'sgX', v: { sgLo: '0', sgHi: '10', sgX: '7', sgUnit: 'бар' } }, '12,13824,0,100,50,%'],
+    ['1.10, своя шкала', { in: was('16', 'bar'), dir: 'in' }, '9,8640,0,16,5,бар'],
+    ['1.9, свои единицы', was('10', 'm'), '12,13824,0,10,5,м'],
+    ['1.11, выбрано 0–10 бар', { in: was('10', 'bar'), dir: 'in', percent: true }, '12,13824,0,10,5,бар'],
+  ]) {
+    await p.evaluate((d) => localStorage.setItem('pid-signals', JSON.stringify(d)), d);
+    await p.reload();
+    await p.reload(); /* the second start reads what the first one has saved */
+    ok(`шкала после обновления: ${name}`, (await all()) === want, await all());
+  }
   ok(
     'первый экран: ответ виден без прокрутки',
     await p.evaluate(() => document.querySelector('#sgPill').getBoundingClientRect().bottom < innerHeight),
@@ -237,7 +254,7 @@ const LIMIT = {
   for (const [was, name] of [
     ['кПа', 'кПа'],
     ['л/с', 'л/с'],
-    [undefined, 'бар'],
+    [undefined, '%'],
   ]) {
     await p.evaluate(
       (u) =>
@@ -362,7 +379,7 @@ const LIMIT = {
   await p.reload();
   ok('выход запоминается', (await v('sgX')) === '4,8' && (await p.getAttribute('[data-dir=out]', 'aria-pressed')) === 'true');
   await p.tap('[data-dir=in]');
-  ok('у входа свои числа', (await v('sgX')) === '10,5' && (await v('sgHi')) === '16' && (await names()) === 'бар|бар', await v('sgX'));
+  ok('у входа свои числа', (await v('sgX')) === '10,5' && (await v('sgHi')) === '16' && (await names()) === '%|%', await v('sgX'));
 
   await p.tap('#menuBtn');
   await p.tap('#srcBtn');

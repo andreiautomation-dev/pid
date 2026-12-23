@@ -827,9 +827,11 @@ textarea {
   .mim.one small {
     font-size: 0.88rem;
   }
-  #cv,
-  .main:not(.solo) #cv {
+  #cv {
     height: 200px;
+  }
+  .main:not(.solo) #cv {
+    height: clamp(165px, 100dvh - 574px, 200px); /* two rows of settings leave less */
   }
 }
 /* The chart stays in view while the settings below it are changed */

@@ -198,10 +198,16 @@ nav.toc {
 }
 nav.toc .inner {
   display: grid;
-  grid-template-columns: auto repeat(3, minmax(max-content, 1fr)) auto;
+  grid-template-columns: auto auto 1fr auto;
   align-items: center;
   gap: 4px;
   padding-block: 6px;
+}
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(max-content, 1fr));
+  gap: 4px;
+  padding-inline: 12px 4px;
 }
 nav.toc a {
   white-space: nowrap;
@@ -221,37 +227,50 @@ nav.toc a {
     padding-inline: 0;
   }
 }
-/* The menu shows the name of the app, the PID section its tabs, any other section its name */
+/* The bar shows the name of the app or of the section. The tabs of the PID section stand beside it, on a phone below it */
 .logo {
   width: 32px;
   height: 32px;
   margin: 2px;
 }
 #where {
-  grid-column: 2 / 5;
   font: 600 1.2rem var(--f-display);
   padding-left: 8px;
 }
-#where:empty,
 :root[data-view='home'] #homeBtn,
 :root:not([data-view='home']) .logo,
 :root:not([data-view='home']) #home,
-:root:not([data-view='tune'], [data-view='box'], [data-view='ref']) nav.toc a {
+:root:not([data-view='tune'], [data-view='box'], [data-view='ref']) .tabs {
   display: none;
 }
 nav.toc a:hover {
   color: var(--ink);
   background: var(--soft);
 }
+:root {
+  --bar: 62px;
+}
+@media (max-width: 559px) {
+  nav.toc .inner {
+    grid-template-columns: auto 1fr auto;
+  }
+  .tabs {
+    grid-area: 2 / 1 / 3 / 4;
+    padding-inline: 0;
+  }
+  :root:is([data-view='tune'], [data-view='ref']) {
+    --bar: 106px;
+  }
+}
 html {
-  scroll-padding-top: calc(62px + env(safe-area-inset-top, 0px));
+  scroll-padding-top: calc(var(--bar) + env(safe-area-inset-top, 0px));
 }
 section[data-view] {
   scroll-margin-top: 20px;
 } /* opened by its address, a section starts at the very top */
 nav.toc a,
 nav.toc button {
-  scroll-margin-top: calc(-62px - env(safe-area-inset-top, 0px));
+  scroll-margin-top: calc(0px - var(--bar) - env(safe-area-inset-top, 0px));
 } /* the bar itself is always in view */
 nav.toc a[aria-current] {
   color: var(--ink);
@@ -363,16 +382,6 @@ section {
     padding-top: 8px;
   }
 }
-.sec-head {
-  display: grid;
-  gap: 6px;
-  border-bottom: 2px solid var(--ink);
-  padding-bottom: 10px;
-}
-.sec-head p {
-  color: var(--muted);
-}
-
 /* Cards & grids */
 .grid {
   display: grid;
@@ -1127,9 +1136,6 @@ select {
   .choices:not(.goals) > :last-child:nth-child(odd) {
     grid-column: 1 / -1;
   }
-  .sec-head h2 {
-    font-size: 1.5rem;
-  }
   .pages {
     padding-top: 16px;
   }
@@ -1556,10 +1562,6 @@ select.usel {
 :root[data-view='home'] .pages {
   padding-block: 16px;
 }
-.lead {
-  color: var(--muted);
-}
-
 /* The unit: a list, and in its place a field for a unit of one's own with the arrow of the list */
 .unit {
   display: grid;

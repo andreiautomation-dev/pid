@@ -916,8 +916,11 @@ const n = (s) =>
     ok('нижняя строка с результатом есть', await p.isVisible('#mbar'));
     await p.tap('#mbar a, #mbar button');
     await p.waitForTimeout(900);
-    const y = await p.evaluate(() => document.getElementById('result').getBoundingClientRect().top);
-    ok('«Результат» показывает карточку целиком', y >= 48 && y < 90, y);
+    const y = await p.evaluate(
+      () =>
+        document.getElementById('result').getBoundingClientRect().top - document.querySelector('nav.toc').getBoundingClientRect().bottom,
+    );
+    ok('«Результат» показывает карточку целиком', y >= 0 && y < 30, y);
     await p.tap('#toBox');
     await p.waitForTimeout(150);
     ok('в песочнице нижней строки нет', await p.isHidden('#mbar'));

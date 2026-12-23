@@ -37,12 +37,6 @@ unknown error
 (строка
 (line
 
-Настройка за три шага
-Tuning in three steps
-
-Сначала здесь пример. Замените его своими данными, страница их запомнит.
-This is an example. Replace it with your own data, the page will remember it.
-
 Что вы знаете об объекте?
 What do you know about the process?
 
@@ -351,9 +345,6 @@ t<sub>s</sub>
 
 Справочник
 Handbook
-
-22 раздела в четырёх группах, с графиками: от терминов и формул до клапанов, пусконаладки и типичных ошибок. Откройте нужный раздел.
-22 sections in four groups, with charts: from terms and formulas to valves, commissioning and common mistakes. Open the section you need.
 
 Поиск по справочнику
 Search the handbook
@@ -3565,9 +3556,6 @@ SCL of S7-300/400 has no NORM_X, use the formula there:
 Источники
 Sources
 
-По каким документам сверены данные. Список виден и без интернета, ссылка SIOS открывает документ на сайте Siemens.
-The documents the data was checked against. The list works offline, a SIOS link opens the document on the Siemens site.
-
 C.1–C.3: границы диапазонов. 5.3: порог обрыва 1,185 или 3,6 мА.
 C.1–C.3: limits of the ranges. 5.3: wire break limit of 1.185 or 3.6 mA.
 
@@ -3670,9 +3658,6 @@ Sensor limits by NAMUR NE 43
 Датчик
 Sensor
 
-Редакция 2021 года добавила запас для контроллера: неисправность уже при 20,8 мА и выше (код 29030) и при 3,7 мА и ниже (код −518). Порог обрыва у модуля свой.
-The 2021 edition adds a margin for the controller: 20.8 mA and above (code 29030) and 3.7 mA and below (code −518) already mean a failure. The module has its own wire break limit.
-
 неисправность
 failure
 
@@ -3730,12 +3715,6 @@ B.2, B.3: limits of the outputs, current from 3.6 to 21 mA.
 2.4.6, 14.1.5: пороги NAMUR NE 43: 3,6, 3,8, 20,5 и 21 мА.
 2.4.6, 14.1.5: NAMUR NE 43 limits: 3.6, 3.8, 20.5 and 21 mA.
 
-Siemens Industry Online Support, NE 43 от 26.07.2021, <a href="https://support.industry.siemens.com/cs/ww/en/view/109971742" target="_blank" rel="noopener">SIOS 109971742</a>
-Siemens Industry Online Support, NE 43 of 26 July 2021, <a href="https://support.industry.siemens.com/cs/ww/en/view/109971742" target="_blank" rel="noopener">SIOS 109971742</a>
-
-Запас 0,1 и 0,2 мА для контроллера. Прочитано в выдержке из поиска, сама страница не открылась.
-Margins of 0.1 and 0.2 mA for the controller. Read in a search excerpt, the page itself did not open.
-
 <b>Масштабирование.</b> Вход или выход: мА или В, код ПЛК и ваши единицы, обрыв, пороги NAMUR, код SCL.
 <b>Scaling.</b> Input or output: mA or V, the PLC code and your units, a wire break, NAMUR limits, SCL code.
 
@@ -3750,3 +3729,9 @@ Close
 
 Единица:
 Unit:
+
+ПИД
+PID
+
+Порог обрыва у модуля свой.
+The module has its own wire break limit.
