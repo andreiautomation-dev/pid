@@ -256,8 +256,7 @@ const TABLE = {
   ok('испорченная запись не мешает', (await p.isVisible('#uBar')) && (await p.inputValue('#uKpa')) === '500', await p.inputValue('#uKpa'));
   await p.tap('#menuBtn');
   await p.tap('#reset');
-  await p.tap('#reset');
-  await p.waitForLoadState('load');
+  await Promise.all([p.waitForNavigation(), p.tap('#reset')]);
   ok('сброс возвращает исходное', (await p.inputValue('#uBar')) === '1', await p.inputValue('#uBar'));
   await p.evaluate(() => window.pidApp.show('tools'));
 

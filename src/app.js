@@ -1,6 +1,6 @@
 /* A menu of tiles and the sections behind it. This block switches them and carries an object and its settings between the calculator and the sandbox */
 window.pidApp = (() => {
-  const VIEWS = ['home', 'tune', 'box', 'ref', 'signal', 'types', 'wiring', 'tools', 'diag', 'src'],
+  const VIEWS = ['home', 'tune', 'box', 'ref', 'signal', 'types', 'wiring', 'tools', 'proto', 'diag', 'src'],
     PID = ['tune', 'box', 'ref'],
     root = document.documentElement;
   const nice = (x) => {
@@ -324,5 +324,79 @@ window.pidApp = (() => {
   function chosen(id, now, stored) {
     for (const k in now) if (document.querySelector(`#${id} [data-${k}="${CSS.escape(stored[k])}"]`)) now[k] = stored[k];
   }
-  return { show, start, choices, choose, chosen, canTry, tryOut, calculate, about, dec: root.lang === 'en' ? '.' : ',' };
+  /* The unit of a scale: the button keeps its key as the value and opens the list, a unit of one's own is typed over the button */
+  const list = document.getElementById('units'),
+    named = (key) => list.querySelector(`[data-unit="${key}"]`)?.textContent;
+  let asks = null;
+  function unit(button, field, change) {
+    const own = () => button.value === 'own';
+    button.addEventListener('click', () => {
+      asks = { button, field, change };
+      for (const b of list.querySelectorAll('[data-unit]')) b.setAttribute('aria-pressed', String(b.dataset.unit === button.value));
+      list.showModal();
+    });
+    field.addEventListener('input', change);
+    return {
+      name: () => (own() ? field.value.trim() : named(button.value)),
+      paint() {
+        field.hidden = !own();
+        button.querySelector('span').textContent = own() ? '' : named(button.value);
+        button.setAttribute('aria-label', 'Единица: ' + this.name());
+      },
+    };
+  }
+  list.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-unit]');
+    if (!b && e.target !== list && !e.target.closest('#unitsX')) return; /* the backdrop is the dialog itself */
+    list.close();
+    if (!b) return;
+    asks.button.value = b.dataset.unit;
+    asks.change();
+    if (b.dataset.unit === 'own') asks.field.focus();
+  });
+  const groups = [...list.querySelectorAll('.u-grid')]; /* by the alphabet of the page's language */
+  groups.sort((a, b) => a.firstElementChild.textContent.localeCompare(b.firstElementChild.textContent, root.lang));
+  groups[0].parentNode.append(...groups);
+
+  const dec = root.lang === 'en' ? '.' : ',';
+  const fixed = (x, d) => (+x.toFixed(d) || 0).toFixed(d).replace('.', dec).replace('-', '−');
+  /* A table. The numbers of a column end at one line, and the column stands in the middle under its heading. A sign > or < hangs outside.
+     From the column nums on the cells are text */
+  function fill(body, rows, nums) {
+    const wide = (i) => Math.max(...rows.map((r) => r[i].replace(/^[<>]/, '').length));
+    body.replaceChildren(
+      ...rows.map((cells) => {
+        const tr = document.createElement('tr');
+        cells.forEach((c, i) => {
+          const td = tr.insertCell();
+          if (i >= nums) return (td.textContent = c);
+          const box = td.appendChild(document.createElement('span'));
+          box.style.width = wide(i) + 'ch';
+          box.textContent = c;
+        });
+        return tr;
+      }),
+    );
+  }
+  /* A button that does its work only at the second press within four seconds */
+  function twice(b, ask, act) {
+    const label = b.textContent;
+    let timer = 0;
+    const disarm = () => {
+      clearTimeout(timer);
+      timer = 0;
+      b.classList.remove('ask');
+      b.textContent = label;
+    };
+    b.addEventListener('click', () => {
+      const sure = timer;
+      disarm();
+      if (sure) return act();
+      b.classList.add('ask');
+      b.textContent = ask;
+      timer = setTimeout(disarm, 4000);
+    });
+    return disarm;
+  }
+  return { show, start, choices, choose, chosen, unit, named, fixed, fill, twice, canTry, tryOut, calculate, about, dec };
 })();

@@ -961,6 +961,18 @@ details.acc > summary {
   font-weight: 600;
   font-size: 1.1rem;
 }
+#pcSaved summary span:first-child {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+#pcSaved .pill {
+  font-family: var(--f-body);
+}
+#pcSaved .even :is(th, td) {
+  padding-inline: 0;
+  font-size: min(0.84rem, 3.3vw);
+}
 details.acc > summary::-webkit-details-marker {
   display: none;
 }
@@ -1210,7 +1222,7 @@ select {
   }
 }
 @media (max-width: 440px) {
-  .fields {
+  .fields:not(.slim *) {
     grid-template-columns: repeat(auto-fit, minmax(78px, 1fr));
   }
 }
@@ -1724,7 +1736,7 @@ select.usel {
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
   min-width: 0;
-  font: 500 min(0.95rem, 3.7vw) var(--f-body);
+  font: 500 min(0.95rem, 3.5vw) var(--f-body);
   padding: 0 2px;
   border: 1px solid var(--line);
   border-radius: 5px;
@@ -1848,8 +1860,37 @@ select.usel {
   gap: 6px 10px;
   text-align: center;
 }
+.loads.points {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
 .loads b {
   font: 600 min(0.86rem, 3.4vw) var(--f-mono);
+}
+.loads.points :is(b, input, output) {
+  font: 500 min(0.92rem, 3.6vw) var(--f-mono);
+}
+.loads.points b {
+  font-size: min(0.82rem, 3.3vw);
+  font-weight: 600;
+}
+.points b span {
+  display: block;
+  font: 400 min(0.8rem, 3.2vw) var(--f-body);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.points output {
+  align-self: stretch;
+  display: grid;
+  place-items: center;
+  border-radius: 5px;
+  background: var(--soft);
+}
+.loads.points output.over {
+  color: var(--bad);
+  font-weight: 700;
 }
 .loads input {
   width: 100%;
@@ -1861,7 +1902,7 @@ select.usel {
   background: var(--paper);
   color: var(--ink);
 }
-.loads input[data-c='0'] {
+.loads:not(.points) input[data-c='0'] {
   font: 500 0.95rem var(--f-body);
 }
 .loads input[aria-invalid='true'] {
@@ -2692,11 +2733,11 @@ h3 + .facts {
 .menu .seg button {
   min-height: 40px;
 }
-.menu .btn:disabled {
+.btn:disabled {
   opacity: 0.5;
   cursor: default;
 }
-.menu .btn.ask {
+.btn.ask {
   color: var(--bad);
   border-color: var(--bad);
 }
@@ -2803,7 +2844,11 @@ window.addEventListener('error', function (e) {
     </a>
     <a class="tile" href="#tools" data-tab="tools">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM8.500 7h7M9 12h.01M12 12h.01M15 12h.01M9 16.500h.01M12 16.500h.01M15 16.500h.01"/></svg>
-      <b>Расчёты</b><span>Единицы, датчики, 24 В, IP</span>
+      <b>Расчёты</b><span>Единицы, датчики, 24 В, IP</span>
+    </a>
+    <a class="tile" href="#proto" data-tab="proto">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.500H5.500V21h13V4.500H15M9 3h6v3H9zM8.500 13.500l2.500 2.500l4.500-5"/></svg>
+      <b>Протокол</b><span>Проверка контура по точкам</span>
     </a>
   </div>
 </section>
@@ -3672,48 +3717,6 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
       </details>
     </div>
   </div>
-  <dialog class="menu units" id="sgUnits" aria-labelledby="sgUnitsT">
-    <div class="menu-h">
-      <h2 id="sgUnitsT">Единица</h2>
-      <button class="iconbtn" id="sgUnitsX" type="button" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-    </div>
-    <button class="btn" type="button" data-unit="pct">%</button>
-    <div>
-      <div class="u-grid" role="group" aria-labelledby="sgU0">
-        <h3 id="sgU0">Давление</h3>
-        <button class="btn" type="button" data-unit="bar">бар</button>
-        <button class="btn" type="button" data-unit="mbar">мбар</button>
-        <button class="btn" type="button" data-unit="Pa">Па</button>
-        <button class="btn" type="button" data-unit="kPa">кПа</button>
-        <button class="btn" type="button" data-unit="MPa">МПа</button>
-        <button class="btn" type="button" data-unit="at">кгс/см²</button>
-        <button class="btn" type="button" data-unit="mmH2O">мм вод. ст.</button>
-        <button class="btn" type="button" data-unit="mmHg">мм рт. ст.</button>
-        <button class="btn" type="button" data-unit="psi">psi</button>
-      </div>
-      <div class="u-grid" role="group" aria-labelledby="sgU1">
-        <h3 id="sgU1">Расход</h3>
-        <button class="btn" type="button" data-unit="m3h">м³/ч</button>
-        <button class="btn" type="button" data-unit="Nm3h">Нм³/ч</button>
-        <button class="btn" type="button" data-unit="lmin">л/мин</button>
-        <button class="btn" type="button" data-unit="ls">л/с</button>
-        <button class="btn" type="button" data-unit="th">т/ч</button>
-        <button class="btn" type="button" data-unit="kgh">кг/ч</button>
-      </div>
-      <div class="u-grid" role="group" aria-labelledby="sgU2">
-        <h3 id="sgU2">Температура</h3>
-        <button class="btn" type="button" data-unit="C">°C</button>
-        <button class="btn" type="button" data-unit="F">°F</button>
-        <button class="btn" type="button" data-unit="K">K</button>
-      </div>
-      <div class="u-grid" role="group" aria-labelledby="sgU3">
-        <h3 id="sgU3">Уровень</h3>
-        <button class="btn" type="button" data-unit="m">м</button>
-        <button class="btn" type="button" data-unit="mm">мм</button>
-      </div>
-    </div>
-    <button class="btn" type="button" data-unit="own">Своя единица</button>
-  </dialog>
 </section>
 
 <section id="types" data-view="types" hidden>
@@ -4362,7 +4365,7 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
 <section id="tools" data-view="tools" hidden>
   <h2 class="sr">Расчёты</h2>
   <div class="card slim">
-    <div class="choices sig" role="group" aria-label="Расчёт">
+    <div class="choices sig" role="group" aria-label="Расчёты">
       <button type="button" class="choice" data-tool="units">Единицы</button>
       <button type="button" class="choice" data-tool="gas">Газ, Нм³</button>
       <button type="button" class="choice" data-tool="temp">Pt100, ТП</button>
@@ -4542,6 +4545,58 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
     <p class="sig-say" role="status"><span class="pill" id="iPill"></span><span id="iSay"></span></p>
     <dl class="facts" id="iFacts"></dl>
   </div>
+</section>
+<section id="proto" data-view="proto" hidden>
+  <h2 class="sr">Протокол</h2>
+
+  <div class="card slim">
+    <div class="seg" role="group" aria-label="Что проверяется">
+      <button type="button" data-kind="in">Вход</button>
+      <button type="button" data-kind="out">Выход</button>
+      <button type="button" data-kind="dev">Датчик</button>
+    </div>
+    <div class="duo">
+      <label class="fl" for="pcTag"
+        ><b>Тег</b><input type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" id="pcTag"
+      /></label>
+      <label class="fl" for="pcTol"><b>Допуск, ± %</b><input type="text" inputmode="decimal" autocomplete="off" id="pcTol" /></label>
+    </div>
+    <div class="choices sig" role="group" aria-label="Сигнал">
+      <button class="choice" type="button" data-sig="ma4"><b>4–20 мА</b></button>
+      <button class="choice" type="button" data-sig="ma0"><b>0–20 мА</b></button>
+      <button class="choice" type="button" data-sig="v10"><b>0–10 В</b></button>
+      <button class="choice" type="button" data-sig="v1"><b>1–5 В</b></button>
+      <button class="choice" type="button" data-sig="pm10"><b>±10 В</b></button>
+    </div>
+    <div class="fields">
+      <label class="fl" for="pcLo">Минимум<input type="text" inputmode="decimal" autocomplete="off" id="pcLo" /></label>
+      <label class="fl" for="pcHi">Максимум<input type="text" inputmode="decimal" autocomplete="off" id="pcHi" /></label>
+      <div class="unit">
+        <label class="fl" for="pcUnit">Единица</label>
+        <input
+          type="text"
+          autocomplete="off"
+          autocapitalize="off"
+          spellcheck="false"
+          maxlength="12"
+          id="pcOwn"
+          aria-label="Своя единица"
+          hidden
+        />
+        <button class="pick" type="button" id="pcUnit" value="pct" aria-haspopup="dialog">
+          <span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card slim">
+    <div class="loads points" id="pcRows"></div>
+    <p class="sig-say" role="status"><span class="pill" id="pcPill"></span><span id="pcSay"></span></p>
+    <button class="btn" type="button" id="pcSave">Сохранить</button>
+  </div>
+
+  <div class="acc-list slim" id="pcSaved"></div>
 </section>
 <section id="diag" data-view="diag" hidden>
   <h2 class="sr">Диагностика</h2>
@@ -4841,6 +4896,15 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
         <p>11.2.3: IP-адрес и маска подсети.</p></li>
       <li><b>RFC 4632 и RFC 3021</b><span>IETF, 08/2006 и 12/2000</span>
         <p>Префикс подсети и подсеть /31 из двух адресов.</p></li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>Протокол</h3>
+    <ul class="docs">
+      <li><b>Process measurement and control devices, Part 2: Tests under reference conditions</b><span>IEC 61298-2, издание 3, 06/2026</span>
+        <p>Table 2, упрощённая проверка: пять точек 0, 25, 50, 75 и 100 %. 4.1.6: ошибка каждой точки в % от шкалы выхода. Обратный ход, который есть в стандарте, в протокол не записывается.</p></li>
+      <li><b>Loop check</b><span>IEC 62382, издание 3, 08/2024</span>
+        <p>Стандарт описывает, что проверять в контуре. Допуск берут из проекта, значение 0,5 % в поле только пример.</p></li>
     </ul>
   </div>
   <div class="card">
@@ -5783,6 +5847,48 @@ textarea {
 </template>
 
 <div class="mbar" id="mbar" role="region" aria-label="Результат" hidden><span id="mbarTxt"></span><a href="#result" class="btn primary">Результат</a></div>
+<dialog class="menu units" id="units" aria-labelledby="unitsT">
+  <div class="menu-h">
+    <h2 id="unitsT">Единица</h2>
+    <button class="iconbtn" id="unitsX" type="button" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <button class="btn" type="button" data-unit="pct">%</button>
+  <div>
+    <div class="u-grid" role="group" aria-labelledby="unitsG0">
+      <h3 id="unitsG0">Давление</h3>
+      <button class="btn" type="button" data-unit="bar">бар</button>
+      <button class="btn" type="button" data-unit="mbar">мбар</button>
+      <button class="btn" type="button" data-unit="Pa">Па</button>
+      <button class="btn" type="button" data-unit="kPa">кПа</button>
+      <button class="btn" type="button" data-unit="MPa">МПа</button>
+      <button class="btn" type="button" data-unit="at">кгс/см²</button>
+      <button class="btn" type="button" data-unit="mmH2O">мм вод. ст.</button>
+      <button class="btn" type="button" data-unit="mmHg">мм рт. ст.</button>
+      <button class="btn" type="button" data-unit="psi">psi</button>
+    </div>
+    <div class="u-grid" role="group" aria-labelledby="unitsG1">
+      <h3 id="unitsG1">Расход</h3>
+      <button class="btn" type="button" data-unit="m3h">м³/ч</button>
+      <button class="btn" type="button" data-unit="Nm3h">Нм³/ч</button>
+      <button class="btn" type="button" data-unit="lmin">л/мин</button>
+      <button class="btn" type="button" data-unit="ls">л/с</button>
+      <button class="btn" type="button" data-unit="th">т/ч</button>
+      <button class="btn" type="button" data-unit="kgh">кг/ч</button>
+    </div>
+    <div class="u-grid" role="group" aria-labelledby="unitsG2">
+      <h3 id="unitsG2">Температура</h3>
+      <button class="btn" type="button" data-unit="C">°C</button>
+      <button class="btn" type="button" data-unit="F">°F</button>
+      <button class="btn" type="button" data-unit="K">K</button>
+    </div>
+    <div class="u-grid" role="group" aria-labelledby="unitsG3">
+      <h3 id="unitsG3">Уровень</h3>
+      <button class="btn" type="button" data-unit="m">м</button>
+      <button class="btn" type="button" data-unit="mm">мм</button>
+    </div>
+  </div>
+  <button class="btn" type="button" data-unit="own">Своя единица</button>
+</dialog>
 <dialog class="menu" id="menu" aria-labelledby="menuT">
   <div class="menu-in">
     <div class="menu-h">
@@ -5809,7 +5915,7 @@ textarea {
       <button class="switch" id="awake" type="button" role="switch" aria-checked="false" aria-labelledby="awakeT"></button>
     </div>
     <div class="m-item m-line">
-      <span>Наладчик<small>Версия 1.21 (24.12.2026)</small><small id="updateMsg" role="status"></small></span>
+      <span>Наладчик<small>Версия 1.22 (24.12.2026)</small><small id="updateMsg" role="status"></small></span>
       <button class="btn" id="update" type="button" hidden>Проверить</button>
     </div>
     <div class="m-item">
@@ -6414,7 +6520,7 @@ const SCN = [
 <script>
 /* A menu of tiles and the sections behind it. This block switches them and carries an object and its settings between the calculator and the sandbox */
 window.pidApp = (() => {
-  const VIEWS = ['home', 'tune', 'box', 'ref', 'signal', 'types', 'wiring', 'tools', 'diag', 'src'],
+  const VIEWS = ['home', 'tune', 'box', 'ref', 'signal', 'types', 'wiring', 'tools', 'proto', 'diag', 'src'],
     PID = ['tune', 'box', 'ref'],
     root = document.documentElement;
   const nice = (x) => {
@@ -6738,7 +6844,81 @@ window.pidApp = (() => {
   function chosen(id, now, stored) {
     for (const k in now) if (document.querySelector(`#${id} [data-${k}="${CSS.escape(stored[k])}"]`)) now[k] = stored[k];
   }
-  return { show, start, choices, choose, chosen, canTry, tryOut, calculate, about, dec: root.lang === 'en' ? '.' : ',' };
+  /* The unit of a scale: the button keeps its key as the value and opens the list, a unit of one's own is typed over the button */
+  const list = document.getElementById('units'),
+    named = (key) => list.querySelector(`[data-unit="${key}"]`)?.textContent;
+  let asks = null;
+  function unit(button, field, change) {
+    const own = () => button.value === 'own';
+    button.addEventListener('click', () => {
+      asks = { button, field, change };
+      for (const b of list.querySelectorAll('[data-unit]')) b.setAttribute('aria-pressed', String(b.dataset.unit === button.value));
+      list.showModal();
+    });
+    field.addEventListener('input', change);
+    return {
+      name: () => (own() ? field.value.trim() : named(button.value)),
+      paint() {
+        field.hidden = !own();
+        button.querySelector('span').textContent = own() ? '' : named(button.value);
+        button.setAttribute('aria-label', 'Единица: ' + this.name());
+      },
+    };
+  }
+  list.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-unit]');
+    if (!b && e.target !== list && !e.target.closest('#unitsX')) return; /* the backdrop is the dialog itself */
+    list.close();
+    if (!b) return;
+    asks.button.value = b.dataset.unit;
+    asks.change();
+    if (b.dataset.unit === 'own') asks.field.focus();
+  });
+  const groups = [...list.querySelectorAll('.u-grid')]; /* by the alphabet of the page's language */
+  groups.sort((a, b) => a.firstElementChild.textContent.localeCompare(b.firstElementChild.textContent, root.lang));
+  groups[0].parentNode.append(...groups);
+
+  const dec = root.lang === 'en' ? '.' : ',';
+  const fixed = (x, d) => (+x.toFixed(d) || 0).toFixed(d).replace('.', dec).replace('-', '−');
+  /* A table. The numbers of a column end at one line, and the column stands in the middle under its heading. A sign > or < hangs outside.
+     From the column nums on the cells are text */
+  function fill(body, rows, nums) {
+    const wide = (i) => Math.max(...rows.map((r) => r[i].replace(/^[<>]/, '').length));
+    body.replaceChildren(
+      ...rows.map((cells) => {
+        const tr = document.createElement('tr');
+        cells.forEach((c, i) => {
+          const td = tr.insertCell();
+          if (i >= nums) return (td.textContent = c);
+          const box = td.appendChild(document.createElement('span'));
+          box.style.width = wide(i) + 'ch';
+          box.textContent = c;
+        });
+        return tr;
+      }),
+    );
+  }
+  /* A button that does its work only at the second press within four seconds */
+  function twice(b, ask, act) {
+    const label = b.textContent;
+    let timer = 0;
+    const disarm = () => {
+      clearTimeout(timer);
+      timer = 0;
+      b.classList.remove('ask');
+      b.textContent = label;
+    };
+    b.addEventListener('click', () => {
+      const sure = timer;
+      disarm();
+      if (sure) return act();
+      b.classList.add('ask');
+      b.textContent = ask;
+      timer = setTimeout(disarm, 4000);
+    });
+    return disarm;
+  }
+  return { show, start, choices, choose, chosen, unit, named, fixed, fill, twice, canTry, tryOut, calculate, about, dec };
 })();
 </script>
 <script>
@@ -8627,6 +8807,7 @@ END_IF;
   const $ = (id) => document.getElementById(id),
     KEY = 'pid-signals',
     { toNum } = window.pidTune,
+    { fixed, fill } = window.pidApp,
     FULL = 27648;
   /* lo, hi: the rated range; zero: the code of lo; least, most: the last codes that are still measured, with their signals.
      The limits are from the tables "Representation of analog values" of the Siemens manuals */
@@ -8656,10 +8837,10 @@ END_IF;
 
   const show = (x, d) => String(+x.toFixed(d)).replace('.', window.pidApp.dec);
   const text = (x, d) => show(x, d).replace('-', '−');
-  const fixed = (x, d) => (+x.toFixed(d) || 0).toFixed(d).replace('.', window.pidApp.dec).replace('-', '−');
   const get = (id) => toNum($(id).value);
-  const own = () => $('sgUnit').value === 'own';
-  const unit = () => (own() ? $('sgOwn').value.trim() : document.querySelector(`[data-unit="${$('sgUnit').value}"]`).textContent);
+  const unit = window.pidApp.unit($('sgUnit'), $('sgOwn'), render);
+  /* The decimals of a value: one step of the code is seen in the last but one */
+  const digitsOf = (lo, hi) => Math.max(0, Math.ceil(-Math.log10(Math.abs(hi - lo) / FULL)) - 1);
 
   const signalOf = (s, n) => s.lo + ((s.hi - s.lo) * (n - s.zero)) / (FULL - s.zero);
   const codeOf = (s, x) => (x > s.max ? OVER : x < s.min ? UNDER : Math.round(s.zero + ((FULL - s.zero) * (x - s.lo)) / (s.hi - s.lo)));
@@ -8713,7 +8894,7 @@ END_IF;
       n,
       value,
       y: by === 'sgY' ? v : value(n),
-      digits: Math.max(0, Math.ceil(-Math.log10(Math.abs(hi - lo) / FULL)) - 1),
+      digits: digitsOf(lo, hi),
     };
   }
 
@@ -8745,7 +8926,7 @@ END_IF;
     if (dir === 'out') return judgeOut(r);
     const { s, n, x } = r,
       ma4 = sig === 'ma4',
-      screen = `Без проверки программа покажет ${text(r.value(n), r.digits)} ${unit()}`.trim() + '.';
+      screen = `Без проверки программа покажет ${text(r.value(n), r.digits)} ${unit.name()}`.trim() + '.';
     if (n > MOST)
       return [
         'bad',
@@ -8783,12 +8964,12 @@ END_IF;
   function program({ s, lo, hi }) {
     const turned = lo > hi; /* SCALE_X and NORM_X need MIN below MAX */
     if (dir === 'out')
-      return `// AO ${s.scl} = ${real(lo)} ... ${real(hi)} ${unit()}
+      return `// AO ${s.scl} = ${real(lo)} ... ${real(hi)} ${unit.name()}
 // #value, #norm: Real; #raw: Int
 #norm := NORM_X(MIN := ${real(turned ? hi : lo)}, VALUE := #value, MAX := ${real(turned ? lo : hi)});
 #norm := LIMIT(MN := 0.0, IN := #norm, MX := 1.0);
 #raw := SCALE_X(MIN := ${s.zero}, VALUE := ${turned ? '1.0 - ' : ''}#norm, MAX := ${FULL});`;
-    return `// AI ${s.scl} = ${real(lo)} ... ${real(hi)} ${unit()}
+    return `// AI ${s.scl} = ${real(lo)} ... ${real(hi)} ${unit.name()}
 // #raw: Int; #norm, #value: Real; #fault: Bool
 #norm := NORM_X(MIN := ${s.zero}, VALUE := #raw, MAX := ${FULL});
 #value := SCALE_X(MIN := ${real(turned ? hi : lo)}, VALUE := ${turned ? '1.0 - ' : ''}#norm, MAX := ${real(turned ? lo : hi)});
@@ -8825,31 +9006,18 @@ END_IF;
     $('sgTx').parentNode.lastElementChild.hidden = dir === 'out';
     fill($('sgRows'), points, 3);
   }
-  /* The numbers of a column end at one line, and the column stands in the middle under its heading. A sign > or < hangs outside */
-  function fill(body, rows, nums = 0) {
-    const wide = (i) => Math.max(...rows.map((r) => r[i].replace(/^[<>]/, '').length));
-    body.replaceChildren(
-      ...rows.map((cells) => {
-        const tr = document.createElement('tr');
-        cells.forEach((c, i) => {
-          const td = tr.insertCell();
-          if (i >= nums) return (td.textContent = c);
-          const box = td.appendChild(document.createElement('span'));
-          box.style.width = wide(i) + 'ch';
-          box.textContent = c;
-        });
-        return tr;
-      }),
-    );
-  }
   /* The sensor limits of NAMUR NE 43, for 4–20 mA. Between them the standard says nothing */
   function namur({ s, x, n }) {
     const code = (ma) => text(codeOf(s, ma), 0);
-    fill($('sgNe'), [
-      [`≥ ${fixed(21, 1)}`, `≥ ${code(21)}`, 'отказ'],
-      [`${fixed(3.8, 1)}…${fixed(20.5, 1)}`, `${code(3.8)}…${code(20.5)}`, 'измерение'],
-      [`≤ ${fixed(3.6, 1)}`, `≤ ${code(3.6)}`, 'отказ'],
-    ]);
+    fill(
+      $('sgNe'),
+      [
+        [`≥ ${fixed(21, 1)}`, `≥ ${code(21)}`, 'отказ'],
+        [`${fixed(3.8, 1)}…${fixed(20.5, 1)}`, `${code(3.8)}…${code(20.5)}`, 'измерение'],
+        [`≤ ${fixed(3.6, 1)}`, `≤ ${code(3.6)}`, 'отказ'],
+      ],
+      0,
+    );
     const ma = x ?? (n > 0 ? 24 : 0),
       now = ma >= 21 ? 0 : ma <= 3.6 ? 2 : ma >= 3.8 && ma <= 20.5 ? 1 : -1;
     $('sgNe').rows[now]?.setAttribute('aria-current', 'true');
@@ -8858,15 +9026,12 @@ END_IF;
   function render() {
     const s = SIG[sig],
       r = solve();
-    for (const b of document.querySelectorAll('[data-sig]')) b.setAttribute('aria-pressed', String(b.dataset.sig === sig));
-    for (const b of document.querySelectorAll('[data-dir]')) b.setAttribute('aria-pressed', String(b.dataset.dir === dir));
+    for (const b of document.querySelectorAll('#signal [data-sig]')) b.setAttribute('aria-pressed', String(b.dataset.sig === sig));
+    for (const b of document.querySelectorAll('#signal [data-dir]')) b.setAttribute('aria-pressed', String(b.dataset.dir === dir));
     $('sgDead').hidden = !!s.live || dir === 'out';
     $('sgXn').textContent = $('sgTx').textContent = s.u;
-    $('sgYn').textContent = $('sgTy').textContent = unit() || 'значение';
-    $('sgOwn').hidden = !own();
-    $('sgUnit').firstChild.textContent = own() ? '' : unit();
-    $('sgUnit').setAttribute('aria-label', 'Единица: ' + unit());
-    for (const b of document.querySelectorAll('[data-unit]')) b.setAttribute('aria-pressed', String(b.dataset.unit === $('sgUnit').value));
+    $('sgYn').textContent = $('sgTy').textContent = unit.name() || 'значение';
+    unit.paint();
     for (const id of ['sgLo', 'sgHi', 'sgX', 'sgN', 'sgY']) {
       if (r.bad?.includes(id)) $(id).setAttribute('aria-invalid', 'true');
       else $(id).removeAttribute('aria-invalid');
@@ -8933,33 +9098,20 @@ END_IF;
     restore(all[dir]);
     render();
   }
-  for (const b of document.querySelectorAll('[data-dir]'))
+  for (const b of document.querySelectorAll('#signal [data-dir]'))
     b.addEventListener('click', () => {
       if (b.dataset.dir === dir) return;
       all[dir] = typed();
       turn(b.dataset.dir);
     });
   /* Another signal or scale: the reading in engineering units stays, or the signal where only the scale has changed */
-  for (const b of document.querySelectorAll('[data-sig]'))
+  for (const b of document.querySelectorAll('#signal [data-sig]'))
     b.addEventListener('click', () => {
       if (by === 'sgX' && !solve().bad) by = 'sgY';
       sig = b.dataset.sig;
       render();
     });
-  for (const id of ['sgLo', 'sgHi', 'sgOwn']) $(id).addEventListener('input', render);
-  const groups = [...document.querySelectorAll('.u-grid')]; /* by the alphabet of the page's language */
-  groups.sort((a, b) => a.firstElementChild.textContent.localeCompare(b.firstElementChild.textContent, document.documentElement.lang));
-  groups[0].parentNode.append(...groups);
-  $('sgUnit').addEventListener('click', () => $('sgUnits').showModal());
-  $('sgUnits').addEventListener('click', (e) => {
-    const b = e.target.closest('[data-unit]');
-    if (!b && e.target !== $('sgUnits') && !e.target.closest('#sgUnitsX')) return; /* the backdrop is the dialog itself */
-    $('sgUnits').close();
-    if (!b) return;
-    $('sgUnit').value = b.dataset.unit;
-    render();
-    if (own()) $('sgOwn').focus();
-  });
+  for (const id of ['sgLo', 'sgHi']) $(id).addEventListener('input', render);
   for (const id of ['sgX', 'sgN', 'sgY'])
     $(id).addEventListener('input', () => {
       by = id;
@@ -8998,6 +9150,7 @@ END_IF;
       all.in = { sig: all.in.sig, by: 'sgX', v: { sgLo: '0', sgHi: '100', unit: 'pct', sgX: '12' } };
   } catch (e) {}
   turn(dir);
+  window.pidSignals = { SIG, digitsOf };
 }
 /* Data types: one pattern of 16 or 32 bits, read as every type at once. The formats are from "Programming with STEP 7", 26.3.2 */
 {
@@ -9726,7 +9879,8 @@ const TC = {
   const $ = (id) => document.getElementById(id),
     KEY = 'pid-tools',
     { toNum } = window.pidTune,
-    app = window.pidApp;
+    app = window.pidApp,
+    { fixed } = app;
   const now = { tool: 'units', q: 'p', gauge: '1', norm: '0', sensor: 'pt100', tc: 'K', area: '1.5' };
   /* by: the last field typed in of those that follow each other */
   const by = { p: 'uBar', t: 'uC', f: 'uM3h', gas: 'gQ', temp: 'sT', ip: 'iM' };
@@ -9758,12 +9912,6 @@ const TC = {
   const local = (s) => s.replace('.', app.dec);
   const put = (id, x, digits = 6) => {
     $(id).value = isFinite(x) ? local(String(+x.toPrecision(digits))) : '';
-  };
-  const fixed = (x, d) => local((+x.toFixed(d) || 0).toFixed(d)).replace('-', '−');
-  /* Rows of numbers: the points one under another in a centred column */
-  const body = (rows) => {
-    const wide = rows[0].map((_, i) => Math.max(...rows.map((r) => r[i].length)));
-    return rows.map((r) => `<tr>${r.map((x, i) => `<td><span style="width:${wide[i]}ch">${x}</span></td>`).join('')}</tr>`).join('');
   };
   const bad = (id, on) => (on ? $(id).setAttribute('aria-invalid', 'true') : $(id).removeAttribute('aria-invalid'));
   const pill = (id, [kind, name, say] = ['', '', '']) => {
@@ -9854,7 +10002,7 @@ const TC = {
     }
     for (const id of ['sT', 'sR']) bad(id, id === by.temp && !ok);
     $('sSay').textContent = coldOk ? `От ${fixed(s.lo, 0)} до ${fixed(s.hi, 0)} °C` : 'Холодный спай: от 0 до 100 °C';
-    $('sRows').innerHTML = coldOk ? body(s.at.map((t) => [fixed(t, 0), fixed(s.f(t), s.d)])) : '';
+    app.fill($('sRows'), coldOk ? s.at.map((t) => [fixed(t, 0), fixed(s.f(t), s.d)]) : [], 2);
   }
 
   /* Ω/km at 20 °C, copper, class 5: IEC 60228 */
@@ -10037,6 +10185,244 @@ const TC = {
     for (const id of ['uC', 'uF', 'gT', 'sT', 'sR']) $(id).inputMode = 'text'; /* no minus on its keypad */
   rows();
   for (const f of Object.values(CALC)) f();
+  render();
+}
+/* Protocol of a loop: five points of the scale, the measured next to the calculated, the error in % of the span (IEC 61298-2) */
+{
+  const $ = (id) => document.getElementById(id),
+    KEY = 'pid-proto',
+    KEPT = 'pid-proto-saved',
+    { toNum } = window.pidTune,
+    { SIG, digitsOf } = window.pidSignals,
+    app = window.pidApp,
+    { fixed } = app;
+  const now = { kind: 'in', sig: 'ma4' };
+  const FIELDS = { pcTag: '', pcTol: '0,5', pcLo: '0', pcHi: '100' };
+  const NAME = { in: 'Вход', out: 'Выход', dev: 'Датчик' };
+  const blank = () => Array.from({ length: 5 }, () => ['', '']);
+  /* What is typed: [given, measured] of each point. An empty "given" stands for the exact point */
+  const typed = { in: blank(), out: blank(), dev: blank() };
+  let saved = [];
+
+  const get = (id) => toNum($(id).value);
+  const local = (s) => s.replace(/[.,]/, app.dec);
+  const unit = app.unit($('pcUnit'), $('pcOwn'), render);
+  const signalUnit = (p) => SIG[p.sig].u;
+  const signalName = (p) => document.querySelector(`#proto [data-sig="${p.sig}"]`).textContent;
+
+  /* p: kind, sig, lo, hi, tol and the points as numbers, null where nothing is typed.
+     An input gets a signal and shows a value, an output and a transmitter get a value and give a signal */
+  function solve(p) {
+    const s = SIG[p.sig],
+      sides = [
+        { lo: s.lo, hi: s.hi, d: 3 },
+        { lo: p.lo, hi: p.hi, d: digitsOf(p.lo, p.hi) },
+      ];
+    const [from, to] = p.kind === 'in' ? sides : sides.reverse();
+    const rows = p.points.map(([given, read], i) => {
+      const x = given ?? +(from.lo + ((from.hi - from.lo) * i) / 4).toFixed(6),
+        must = to.lo + ((to.hi - to.lo) * (x - from.lo)) / (from.hi - from.lo);
+      return { x, must, read, err: read === null ? null : +((100 * (read - must)) / Math.abs(to.hi - to.lo)).toFixed(6) };
+    });
+    const errs = rows.map((r) => r.err).filter((e) => e !== null);
+    return { rows, from, to, count: errs.length, worst: errs.reduce((a, e) => (Math.abs(e) > Math.abs(a) ? e : a), 0) };
+  }
+  const signed = (e) => (e > 0 ? '+' : '') + fixed(e, 2);
+  function verdict(p, r) {
+    const say = `Ошибка до ${fixed(Math.abs(r.worst), 2)}\u00a0%.`;
+    if (Math.abs(r.worst) > p.tol) return ['bad', 'Не годен', say];
+    return r.count < r.rows.length ? ['warn', 'Не все точки', say] : ['good', 'Годен', say];
+  }
+
+  function read() {
+    return {
+      ...now,
+      tag: $('pcTag').value.trim(),
+      lo: get('pcLo'),
+      hi: get('pcHi'),
+      tol: get('pcTol'),
+      unit: $('pcUnit').value,
+      own: $('pcOwn').value.trim(),
+      points: typed[now.kind].map((r) => r.map((x) => (x.trim() ? toNum(x) : null))),
+    };
+  }
+  const bad = (e, on) => (on ? e.setAttribute('aria-invalid', 'true') : e.removeAttribute('aria-invalid'));
+
+  const HEAD = [['Подано', 'Задано'], ['Расчёт'], ['Измерено'], ['Ошибка']];
+  $('pcRows').innerHTML =
+    HEAD.map(([a]) => `<b>${a}<span></span></b>`).join('') +
+    blank()
+      .map((_, i) =>
+        ['Подано', '', 'Измерено', '']
+          .map((name, c) =>
+            name
+              ? `<input type="text" inputmode="decimal" autocomplete="off" aria-label="${name}, точка ${i + 1}" data-r="${i}" data-c="${c / 2}">`
+              : '<output></output>',
+          )
+          .join(''),
+      )
+      .join('');
+  const heads = [...$('pcRows').querySelectorAll('b')],
+    inputs = [...$('pcRows').querySelectorAll('input')],
+    outs = [...$('pcRows').querySelectorAll('output')];
+
+  function render() {
+    app.choose('proto', now);
+    unit.paint();
+    const p = read(),
+      noScale = isNaN(p.lo) || isNaN(p.hi) || p.lo === p.hi,
+      wrong = p.points.map((r) => r.map((x) => x !== null && isNaN(x)));
+    bad($('pcLo'), isNaN(p.lo));
+    bad($('pcHi'), isNaN(p.hi) || p.lo === p.hi);
+    bad($('pcTol'), !(p.tol >= 0));
+    const names = [signalUnit(p), unit.name()];
+    if (now.kind !== 'in') names.reverse();
+    heads[0].firstChild.textContent = HEAD[0][now.kind === 'out' ? 1 : 0];
+    [names[0], names[1], names[1], '%'].forEach((n, i) => (heads[i].lastChild.textContent = n || '\u00a0'));
+    const r = noScale ? null : solve({ ...p, points: p.points.map((q, i) => q.map((x, c) => (wrong[i][c] ? null : x))) });
+    for (const e of inputs) {
+      const { r: i, c } = e.dataset;
+      bad(e, wrong[i][c]);
+      if (e !== document.activeElement) e.value = typed[now.kind][i][c] || (c === '0' && r ? local(String(r.rows[i].x)) : '');
+    }
+    outs.forEach((e, k) => {
+      const row = r?.rows[k >> 1];
+      e.className = '';
+      if (!row || (k % 2 && row.err === null)) return (e.textContent = '');
+      e.textContent = k % 2 ? signed(row.err) : fixed(row.must, r.to.d);
+      if (k % 2 && Math.abs(row.err) > p.tol) e.className = 'over';
+    });
+    const ready = r && r.count > 0 && p.tol >= 0 && !wrong.flat().includes(true);
+    const [kind, name, say] = noScale
+      ? ['', '', 'Минимум и максимум шкалы должны быть разными числами.']
+      : ready
+        ? verdict(p, r)
+        : ['', '', 'Заполните столбец «Измерено».'];
+    $('pcPill').className = 'pill ' + kind;
+    $('pcPill').textContent = name;
+    $('pcPill').hidden = !name;
+    $('pcSay').textContent = say;
+    $('pcSave').disabled = !ready;
+    const v = { unit: p.unit, own: p.own };
+    for (const id in FIELDS) v[id] = $(id).value;
+    write(KEY, { ...now, v, typed });
+  }
+  function write(key, x) {
+    try {
+      localStorage.setItem(key, JSON.stringify(x));
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+  function load(key) {
+    try {
+      return JSON.parse(localStorage.getItem(key));
+    } catch (e) {
+      return null;
+    }
+  }
+
+  /* ---------- saved protocols: only the facts are kept, the page writes them in its own language ---------- */
+  const el = (tag, cls, text = '') => {
+    const e = document.createElement(tag);
+    e.className = cls;
+    e.textContent = text;
+    return e;
+  };
+  function record(p) {
+    const r = solve(p),
+      [kind, name] = verdict(p, r),
+      own = p.unit === 'own' ? p.own : app.named(p.unit),
+      box = el('details', 'acc'),
+      head = box.appendChild(el('summary', '')),
+      title = head.appendChild(el('span', '', p.tag || 'Без тега')),
+      body = box.appendChild(el('div', 'acc-body'));
+    const day = new Date(p.at).toLocaleString(document.documentElement.lang === 'en' ? 'en-GB' : 'ru', {
+      day: '2-digit',
+      month: '2-digit',
+      year: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit',
+    });
+    title.append(el('small', '', day));
+    head.append(el('span', 'pill ' + kind, name));
+    const units = p.kind === 'in' ? [signalUnit(p), own] : [own, signalUnit(p)],
+      table = body.appendChild(el('table', 'even')),
+      top = table.createTHead().insertRow();
+    [
+      [p.kind === 'out' ? 'Задано' : 'Подано', units[0]],
+      ['Расчёт', units[1]],
+      ['Измерено', units[1]],
+      ['Ошибка', '%'],
+    ].forEach(([n, u]) => {
+      const th = top.appendChild(el('th', '', n));
+      th.append(document.createElement('br'), u);
+    });
+    const d = Math.min(3, Math.max(...r.rows.map((x) => (String(x.x).split('.')[1] || '').length)));
+    app.fill(
+      table.createTBody(),
+      r.rows.map((x) => [
+        fixed(x.x, d),
+        fixed(x.must, r.to.d),
+        x.read === null ? '—' : fixed(x.read, r.to.d),
+        x.err === null ? '—' : signed(x.err),
+      ]),
+      4,
+    );
+    const facts = body.appendChild(el('dl', 'facts'));
+    for (const [k, v] of [
+      [NAME[p.kind], signalName(p)],
+      ['Шкала', `${local(String(p.lo))}…${local(String(p.hi))} ${own}`.replace(/-/g, '−').trim()],
+      ['Допуск', `±${local(String(p.tol))} %`],
+    ])
+      facts.append(el('dt', '', k), el('dd', '', v));
+    const del = body.appendChild(el('button', 'btn', 'Удалить'));
+    del.type = 'button';
+    app.twice(del, 'Точно удалить? Нажмите ещё раз', () => {
+      saved = saved.filter((x) => x !== p);
+      write(KEPT, saved);
+      box.remove();
+    });
+    return box;
+  }
+  $('pcSave').addEventListener('click', () => {
+    const p = { at: Date.now(), ...read() };
+    if (!write(KEPT, [p, ...saved])) return window.pidTune.toast('Не сохранилось: браузер не даёт места');
+    navigator.storage?.persist?.(); /* the browser then does not clear it to free some space */
+    saved.unshift(p);
+    $('pcSaved').prepend(record(p));
+    /* the next loop has the same scale more often than not, but a tag and readings of its own */
+    typed[now.kind] = blank();
+    $('pcTag').value = '';
+    render();
+    window.pidTune.toast('Протокол сохранён');
+  });
+
+  app.choices('proto', now, render);
+  for (const id in FIELDS) $(id).addEventListener('input', render);
+  $('pcRows').addEventListener('input', ({ target: e }) => {
+    typed[now.kind][e.dataset.r][e.dataset.c] = e.value;
+    render();
+  });
+  $('pcRows').addEventListener('focusout', () => setTimeout(render)); /* an emptied point gets its exact value back */
+
+  const d = load(KEY) || {};
+  app.chosen('proto', now, d);
+  for (const id in FIELDS) {
+    const x = typeof d.v?.[id] === 'string' ? d.v[id] : FIELDS[id];
+    $(id).value = id === 'pcTag' ? x : local(x);
+  }
+  if (d.v?.unit === 'own' || app.named(d.v?.unit)) $('pcUnit').value = d.v.unit;
+  if (typeof d.v?.own === 'string') $('pcOwn').value = d.v.own;
+  for (const k in typed)
+    for (const [i, r] of typed[k].entries())
+      for (const c of [0, 1]) if (typeof d.typed?.[k]?.[i]?.[c] === 'string') r[c] = local(d.typed[k][i][c]);
+  const good = (p) =>
+    p && Object.hasOwn(NAME, p.kind) && Object.hasOwn(SIG, p.sig) && [p.at, p.lo, p.hi, p.tol].every(isFinite) && Array.isArray(p.points);
+  const list = load(KEPT);
+  if (Array.isArray(list)) saved = list.filter(good);
+  $('pcSaved').append(...saved.map(record));
   render();
 }
 </script>
@@ -15475,7 +15861,7 @@ window.pidApp.start();
 <script>
 /* The site as an installed app: opens without a network, takes a new version in the background */
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-  const sw = navigator.serviceWorker, bar = document.getElementById('newVer'), build = '8c1f807a2566';
+  const sw = navigator.serviceWorker, bar = document.getElementById('newVer'), build = '821a5ec75d23';
   let checked = Date.now();
   bar.querySelector('button').addEventListener('click', () => location.reload()); /* the inputs are saved, nothing is lost */
   /* The page compares its build with the one that is ready for the next start. The event alone is not enough:
@@ -15632,26 +16018,20 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
   }
 
   /* ---------- reset: the second press within four seconds does it ---------- */
-  const reset = $('reset'),
-    label = reset.textContent;
-  let timer = 0;
-  function disarm() {
-    clearTimeout(timer);
-    timer = 0;
-    reset.classList.remove('ask');
-    reset.textContent = label;
-  }
-  reset.addEventListener('click', () => {
-    if (!timer) {
-      reset.classList.add('ask');
-      reset.textContent = 'Точно сбросить? Нажмите ещё раз';
-      timer = setTimeout(disarm, 4000);
-      return;
-    }
-    disarm();
+  const disarm = window.pidApp.twice($('reset'), 'Точно сбросить? Нажмите ещё раз', () => {
     try {
-      /* by name: other apps of this address keep their data in the same place */
-      for (const k of ['pid-tuner', 'pid-sandbox-v1', 'pid-sandbox-own', 'pid-signals', 'pid-types', 'pid-wiring', 'pid-tools', 'pid-diag'])
+      /* by name: other apps of this address keep their data in the same place. Saved protocols stay, each is deleted by itself */
+      for (const k of [
+        'pid-tuner',
+        'pid-sandbox-v1',
+        'pid-sandbox-own',
+        'pid-signals',
+        'pid-types',
+        'pid-wiring',
+        'pid-tools',
+        'pid-proto',
+        'pid-diag',
+      ])
         localStorage.removeItem(k);
     } catch (e) {}
     location.reload();

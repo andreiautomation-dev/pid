@@ -3,7 +3,8 @@
   const $ = (id) => document.getElementById(id),
     KEY = 'pid-tools',
     { toNum } = window.pidTune,
-    app = window.pidApp;
+    app = window.pidApp,
+    { fixed } = app;
   const now = { tool: 'units', q: 'p', gauge: '1', norm: '0', sensor: 'pt100', tc: 'K', area: '1.5' };
   /* by: the last field typed in of those that follow each other */
   const by = { p: 'uBar', t: 'uC', f: 'uM3h', gas: 'gQ', temp: 'sT', ip: 'iM' };
@@ -35,12 +36,6 @@
   const local = (s) => s.replace('.', app.dec);
   const put = (id, x, digits = 6) => {
     $(id).value = isFinite(x) ? local(String(+x.toPrecision(digits))) : '';
-  };
-  const fixed = (x, d) => local((+x.toFixed(d) || 0).toFixed(d)).replace('-', '−');
-  /* Rows of numbers: the points one under another in a centred column */
-  const body = (rows) => {
-    const wide = rows[0].map((_, i) => Math.max(...rows.map((r) => r[i].length)));
-    return rows.map((r) => `<tr>${r.map((x, i) => `<td><span style="width:${wide[i]}ch">${x}</span></td>`).join('')}</tr>`).join('');
   };
   const bad = (id, on) => (on ? $(id).setAttribute('aria-invalid', 'true') : $(id).removeAttribute('aria-invalid'));
   const pill = (id, [kind, name, say] = ['', '', '']) => {
@@ -131,7 +126,7 @@
     }
     for (const id of ['sT', 'sR']) bad(id, id === by.temp && !ok);
     $('sSay').textContent = coldOk ? `От ${fixed(s.lo, 0)} до ${fixed(s.hi, 0)} °C` : 'Холодный спай: от 0 до 100 °C';
-    $('sRows').innerHTML = coldOk ? body(s.at.map((t) => [fixed(t, 0), fixed(s.f(t), s.d)])) : '';
+    app.fill($('sRows'), coldOk ? s.at.map((t) => [fixed(t, 0), fixed(s.f(t), s.d)]) : [], 2);
   }
 
   /* Ω/km at 20 °C, copper, class 5: IEC 60228 */

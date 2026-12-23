@@ -1841,7 +1841,7 @@ Common mistakes
 What most often spoils a good tuning
 
 Ошибка
-Mistake
+Error
 
 Чем грозит
 The risk
@@ -8659,11 +8659,11 @@ Colours to IEC 60584-3, thermocouples S and R, the old DIN 43714 and ANSI MC 96.
 Расчёты
 Calculations
 
-Единицы, датчики, 24 В, IP
-Units, sensors, 24 V, IP
+Единицы, датчики, 24 В, IP
+Units, sensors, 24 V, IP
 
 Расчёт
-Calculation
+Expected
 
 Единицы
 Units
@@ -8958,3 +8958,81 @@ IETF, 08/2006 and 12/2000
 
 Префикс подсети и подсеть /31 из двух адресов.
 Prefix of a subnet and the /31 subnet of two addresses.
+
+<b>Протокол</b>
+<b>Protocol</b>
+
+Проверка контура по точкам
+Loop check by points
+
+Протокол
+Protocol
+
+Что проверяется
+What is checked
+
+<b>Тег</b>
+<b>Tag</b>
+
+<b>Допуск, ± %</b>
+<b>Tolerance, ± %</b>
+
+Сохранить
+Save
+
+Ошибка до
+Error up to
+
+Не годен
+Failed
+
+Не все точки
+Not all points
+
+Годен
+Passed
+
+Подано
+Applied
+
+Задано
+Set
+
+Измерено
+Measured
+
+, точка
+, point
+
+Заполните столбец «Измерено».
+Fill in the column “Measured”.
+
+Без тега
+No tag
+
+Допуск
+Tolerance
+
+Удалить
+Delete
+
+Точно удалить? Нажмите ещё раз
+Delete it? Press again
+
+Не сохранилось: браузер не даёт места
+Not saved: the browser gives no space
+
+Протокол сохранён
+Protocol saved
+
+IEC 61298-2, издание 3, 06/2026
+IEC 61298-2, edition 3, 06/2026
+
+Table 2, упрощённая проверка: пять точек 0, 25, 50, 75 и 100 %. 4.1.6: ошибка каждой точки в % от шкалы выхода. Обратный ход, который есть в стандарте, в протокол не записывается.
+Table 2, simplified test: five points 0, 25, 50, 75 and 100 %. 4.1.6: the error of each point in % of the output span. The way back, which the standard has, is not written in the protocol.
+
+IEC 62382, издание 3, 08/2024
+IEC 62382, edition 3, 08/2024
+
+Стандарт описывает, что проверять в контуре. Допуск берут из проекта, значение 0,5 % в поле только пример.
+The standard says what to check in a loop. The tolerance comes from the project, the 0.5 % in the field is only an example.

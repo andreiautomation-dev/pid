@@ -113,26 +113,20 @@
   }
 
   /* ---------- reset: the second press within four seconds does it ---------- */
-  const reset = $('reset'),
-    label = reset.textContent;
-  let timer = 0;
-  function disarm() {
-    clearTimeout(timer);
-    timer = 0;
-    reset.classList.remove('ask');
-    reset.textContent = label;
-  }
-  reset.addEventListener('click', () => {
-    if (!timer) {
-      reset.classList.add('ask');
-      reset.textContent = 'Точно сбросить? Нажмите ещё раз';
-      timer = setTimeout(disarm, 4000);
-      return;
-    }
-    disarm();
+  const disarm = window.pidApp.twice($('reset'), 'Точно сбросить? Нажмите ещё раз', () => {
     try {
-      /* by name: other apps of this address keep their data in the same place */
-      for (const k of ['pid-tuner', 'pid-sandbox-v1', 'pid-sandbox-own', 'pid-signals', 'pid-types', 'pid-wiring', 'pid-tools', 'pid-diag'])
+      /* by name: other apps of this address keep their data in the same place. Saved protocols stay, each is deleted by itself */
+      for (const k of [
+        'pid-tuner',
+        'pid-sandbox-v1',
+        'pid-sandbox-own',
+        'pid-signals',
+        'pid-types',
+        'pid-wiring',
+        'pid-tools',
+        'pid-proto',
+        'pid-diag',
+      ])
         localStorage.removeItem(k);
     } catch (e) {}
     location.reload();

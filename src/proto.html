@@ -1,0 +1,52 @@
+<section id="proto" data-view="proto" hidden>
+  <h2 class="sr">Протокол</h2>
+
+  <div class="card slim">
+    <div class="seg" role="group" aria-label="Что проверяется">
+      <button type="button" data-kind="in">Вход</button>
+      <button type="button" data-kind="out">Выход</button>
+      <button type="button" data-kind="dev">Датчик</button>
+    </div>
+    <div class="duo">
+      <label class="fl" for="pcTag"
+        ><b>Тег</b><input type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" id="pcTag"
+      /></label>
+      <label class="fl" for="pcTol"><b>Допуск, ± %</b><input type="text" inputmode="decimal" autocomplete="off" id="pcTol" /></label>
+    </div>
+    <div class="choices sig" role="group" aria-label="Сигнал">
+      <button class="choice" type="button" data-sig="ma4"><b>4–20 мА</b></button>
+      <button class="choice" type="button" data-sig="ma0"><b>0–20 мА</b></button>
+      <button class="choice" type="button" data-sig="v10"><b>0–10 В</b></button>
+      <button class="choice" type="button" data-sig="v1"><b>1–5 В</b></button>
+      <button class="choice" type="button" data-sig="pm10"><b>±10 В</b></button>
+    </div>
+    <div class="fields">
+      <label class="fl" for="pcLo">Минимум<input type="text" inputmode="decimal" autocomplete="off" id="pcLo" /></label>
+      <label class="fl" for="pcHi">Максимум<input type="text" inputmode="decimal" autocomplete="off" id="pcHi" /></label>
+      <div class="unit">
+        <label class="fl" for="pcUnit">Единица</label>
+        <input
+          type="text"
+          autocomplete="off"
+          autocapitalize="off"
+          spellcheck="false"
+          maxlength="12"
+          id="pcOwn"
+          aria-label="Своя единица"
+          hidden
+        />
+        <button class="pick" type="button" id="pcUnit" value="pct" aria-haspopup="dialog">
+          <span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card slim">
+    <div class="loads points" id="pcRows"></div>
+    <p class="sig-say" role="status"><span class="pill" id="pcPill"></span><span id="pcSay"></span></p>
+    <button class="btn" type="button" id="pcSave">Сохранить</button>
+  </div>
+
+  <div class="acc-list slim" id="pcSaved"></div>
+</section>

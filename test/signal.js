@@ -261,15 +261,15 @@ const LIMIT = {
   );
   ok(
     'список единиц помещается на экран',
-    await p.evaluate(() => document.getElementById('sgUnits').scrollHeight <= document.getElementById('sgUnits').clientHeight),
+    await p.evaluate(() => document.getElementById('units').scrollHeight <= document.getElementById('units').clientHeight),
   );
   if (axe) {
     await p.evaluate(axe);
-    const r = await p.evaluate(() => window.axe.run(document.getElementById('sgUnits'), { resultTypes: ['violations'] }));
+    const r = await p.evaluate(() => window.axe.run(document.getElementById('units'), { resultTypes: ['violations'] }));
     ok('axe, список единиц', !r.violations.length, r.violations.map((x) => x.id).join());
   }
-  await p.tap('#sgUnitsX');
-  ok('крестик закрывает, единица та же', !(await p.isVisible('#sgUnits')) && (await names()) === 'т/ч|т/ч');
+  await p.tap('#unitsX');
+  ok('крестик закрывает, единица та же', !(await p.isVisible('#units')) && (await names()) === 'т/ч|т/ч');
   ok('поле своей единицы скрыто', !(await p.isVisible('#sgOwn')));
   await unit('own');
   ok('своя единица: поле на месте списка, курсор в нём', await p.evaluate(() => document.activeElement.id === 'sgOwn'));

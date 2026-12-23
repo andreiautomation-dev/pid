@@ -1,10 +1,10 @@
 """Builds both editions of the app from src/, each in Russian and in English (src/en.txt, translate.py).
 index.html, en.html, sw.js and the files next to them: the site (GitHub Pages), an installable app that works offline.
 claude/index.html: one file for a Claude artifact, which can also read a trend from a photo; the English page is inside it."""
-import base64, hashlib, json, shutil
+import base64, hashlib, json, re, shutil
 from pathlib import Path
 from translate import Dictionary
-VERSION = '1.21 (24.12.2026)'  # shown in the menu, change with every release
+VERSION = '1.22 (24.12.2026)'  # shown in the menu, change with every release
 root = Path(__file__).parent
 src, pwa = root / 'src', root / 'pwa'
 read = lambda p: p.read_text(encoding='utf-8').rstrip('\n')
@@ -18,9 +18,11 @@ def fill(page, parts):
 
 def pages(text):
     """The page of the site and the page for Claude; text(path) reads a source in the language of the page"""
-    page = fill(text(src / 'app.html') + '\n', {'/*APP_CSS*/': read(src / 'app.css'), '/*CALC_JS*/': text(src / 'calc.js'), '/*SANDBOX_CSS*/': read(src / 'sandbox.css'), '<!--SANDBOX_HTML-->': text(src / 'sandbox.html'), '/*MODEL*/': text(src / 'model.js'),
-        '/*APP_JS*/': text(src / 'app.js'), '/*SANDBOX_JS*/': text(src / 'sandbox.js'), '/*SEARCH_JS*/': text(src / 'search.js'), '/*SIEMENS_JS*/': text(src / 'siemens.js'), '<!--HOME_HTML-->': text(src / 'home.html'), '<!--SIGNALS_HTML-->': text(src / 'signals.html'), '/*SIGNALS_JS*/': text(src / 'signals.js'), '<!--TYPES_HTML-->': text(src / 'types.html'), '/*TYPES_JS*/': text(src / 'types.js'), '<!--WIRING_HTML-->': text(src / 'wiring.html'), '/*WIRING_JS*/': text(src / 'wiring.js'), '<!--TOOLS_HTML-->': text(src / 'tools.html'), '/*SENSORS_JS*/': text(src / 'sensors.js'), '/*TOOLS_JS*/': text(src / 'tools.js'), '<!--DIAG_HTML-->': text(src / 'diag.html'), '/*DIAG_DATA_JS*/': text(src / 'diag_data.js'), '/*DIAG_ROUTES_JS*/': text(src / 'diag_routes.js'), '/*DIAG_JS*/': text(src / 'diag.js'), '<!--SOURCES_HTML-->': text(src / 'sources.html'),
-        '<!--MENU_HTML-->': text(src / 'menu.html'), '/*MENU_JS*/': text(src / 'menu.js')})
+    page = text(src / 'app.html') + '\n'
+    styles = {'/*APP_CSS*/': read(src / 'app.css'), '/*SANDBOX_CSS*/': read(src / 'sandbox.css')}
+    # <!--TOOLS_HTML--> is the place of src/tools.html, /*TOOLS_JS*/ of src/tools.js
+    parts = {m[0]: text(src / f'{(m[1] or m[2]).lower()}.{"html" if m[1] else "js"}') for m in re.finditer(r'<!--(\w+)_HTML-->|/\*(\w+)_JS\*/', page)}
+    page = fill(page, styles | parts)
     page = fill(page, {'<!--VERSION-->': VERSION})
     return (fill(page, {'<!--HEAD-->': fill(text(pwa / 'head.html'), {'/*FONTS*/': read(pwa / 'fonts.css')}), '<!--TAIL-->': text(pwa / 'tail.html')}),
             fill(page, {'<!--HEAD-->': text(src / 'head_claude.html'), '<!--TAIL-->\n': ''}))

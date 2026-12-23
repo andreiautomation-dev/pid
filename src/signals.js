@@ -3,6 +3,7 @@
   const $ = (id) => document.getElementById(id),
     KEY = 'pid-signals',
     { toNum } = window.pidTune,
+    { fixed, fill } = window.pidApp,
     FULL = 27648;
   /* lo, hi: the rated range; zero: the code of lo; least, most: the last codes that are still measured, with their signals.
      The limits are from the tables "Representation of analog values" of the Siemens manuals */
@@ -32,10 +33,10 @@
 
   const show = (x, d) => String(+x.toFixed(d)).replace('.', window.pidApp.dec);
   const text = (x, d) => show(x, d).replace('-', '−');
-  const fixed = (x, d) => (+x.toFixed(d) || 0).toFixed(d).replace('.', window.pidApp.dec).replace('-', '−');
   const get = (id) => toNum($(id).value);
-  const own = () => $('sgUnit').value === 'own';
-  const unit = () => (own() ? $('sgOwn').value.trim() : document.querySelector(`[data-unit="${$('sgUnit').value}"]`).textContent);
+  const unit = window.pidApp.unit($('sgUnit'), $('sgOwn'), render);
+  /* The decimals of a value: one step of the code is seen in the last but one */
+  const digitsOf = (lo, hi) => Math.max(0, Math.ceil(-Math.log10(Math.abs(hi - lo) / FULL)) - 1);
 
   const signalOf = (s, n) => s.lo + ((s.hi - s.lo) * (n - s.zero)) / (FULL - s.zero);
   const codeOf = (s, x) => (x > s.max ? OVER : x < s.min ? UNDER : Math.round(s.zero + ((FULL - s.zero) * (x - s.lo)) / (s.hi - s.lo)));
@@ -89,7 +90,7 @@
       n,
       value,
       y: by === 'sgY' ? v : value(n),
-      digits: Math.max(0, Math.ceil(-Math.log10(Math.abs(hi - lo) / FULL)) - 1),
+      digits: digitsOf(lo, hi),
     };
   }
 
@@ -121,7 +122,7 @@
     if (dir === 'out') return judgeOut(r);
     const { s, n, x } = r,
       ma4 = sig === 'ma4',
-      screen = `Без проверки программа покажет ${text(r.value(n), r.digits)} ${unit()}`.trim() + '.';
+      screen = `Без проверки программа покажет ${text(r.value(n), r.digits)} ${unit.name()}`.trim() + '.';
     if (n > MOST)
       return [
         'bad',
@@ -159,12 +160,12 @@
   function program({ s, lo, hi }) {
     const turned = lo > hi; /* SCALE_X and NORM_X need MIN below MAX */
     if (dir === 'out')
-      return `// AO ${s.scl} = ${real(lo)} ... ${real(hi)} ${unit()}
+      return `// AO ${s.scl} = ${real(lo)} ... ${real(hi)} ${unit.name()}
 // #value, #norm: Real; #raw: Int
 #norm := NORM_X(MIN := ${real(turned ? hi : lo)}, VALUE := #value, MAX := ${real(turned ? lo : hi)});
 #norm := LIMIT(MN := 0.0, IN := #norm, MX := 1.0);
 #raw := SCALE_X(MIN := ${s.zero}, VALUE := ${turned ? '1.0 - ' : ''}#norm, MAX := ${FULL});`;
-    return `// AI ${s.scl} = ${real(lo)} ... ${real(hi)} ${unit()}
+    return `// AI ${s.scl} = ${real(lo)} ... ${real(hi)} ${unit.name()}
 // #raw: Int; #norm, #value: Real; #fault: Bool
 #norm := NORM_X(MIN := ${s.zero}, VALUE := #raw, MAX := ${FULL});
 #value := SCALE_X(MIN := ${real(turned ? hi : lo)}, VALUE := ${turned ? '1.0 - ' : ''}#norm, MAX := ${real(turned ? lo : hi)});
@@ -201,31 +202,18 @@
     $('sgTx').parentNode.lastElementChild.hidden = dir === 'out';
     fill($('sgRows'), points, 3);
   }
-  /* The numbers of a column end at one line, and the column stands in the middle under its heading. A sign > or < hangs outside */
-  function fill(body, rows, nums = 0) {
-    const wide = (i) => Math.max(...rows.map((r) => r[i].replace(/^[<>]/, '').length));
-    body.replaceChildren(
-      ...rows.map((cells) => {
-        const tr = document.createElement('tr');
-        cells.forEach((c, i) => {
-          const td = tr.insertCell();
-          if (i >= nums) return (td.textContent = c);
-          const box = td.appendChild(document.createElement('span'));
-          box.style.width = wide(i) + 'ch';
-          box.textContent = c;
-        });
-        return tr;
-      }),
-    );
-  }
   /* The sensor limits of NAMUR NE 43, for 4–20 mA. Between them the standard says nothing */
   function namur({ s, x, n }) {
     const code = (ma) => text(codeOf(s, ma), 0);
-    fill($('sgNe'), [
-      [`≥ ${fixed(21, 1)}`, `≥ ${code(21)}`, 'отказ'],
-      [`${fixed(3.8, 1)}…${fixed(20.5, 1)}`, `${code(3.8)}…${code(20.5)}`, 'измерение'],
-      [`≤ ${fixed(3.6, 1)}`, `≤ ${code(3.6)}`, 'отказ'],
-    ]);
+    fill(
+      $('sgNe'),
+      [
+        [`≥ ${fixed(21, 1)}`, `≥ ${code(21)}`, 'отказ'],
+        [`${fixed(3.8, 1)}…${fixed(20.5, 1)}`, `${code(3.8)}…${code(20.5)}`, 'измерение'],
+        [`≤ ${fixed(3.6, 1)}`, `≤ ${code(3.6)}`, 'отказ'],
+      ],
+      0,
+    );
     const ma = x ?? (n > 0 ? 24 : 0),
       now = ma >= 21 ? 0 : ma <= 3.6 ? 2 : ma >= 3.8 && ma <= 20.5 ? 1 : -1;
     $('sgNe').rows[now]?.setAttribute('aria-current', 'true');
@@ -234,15 +222,12 @@
   function render() {
     const s = SIG[sig],
       r = solve();
-    for (const b of document.querySelectorAll('[data-sig]')) b.setAttribute('aria-pressed', String(b.dataset.sig === sig));
-    for (const b of document.querySelectorAll('[data-dir]')) b.setAttribute('aria-pressed', String(b.dataset.dir === dir));
+    for (const b of document.querySelectorAll('#signal [data-sig]')) b.setAttribute('aria-pressed', String(b.dataset.sig === sig));
+    for (const b of document.querySelectorAll('#signal [data-dir]')) b.setAttribute('aria-pressed', String(b.dataset.dir === dir));
     $('sgDead').hidden = !!s.live || dir === 'out';
     $('sgXn').textContent = $('sgTx').textContent = s.u;
-    $('sgYn').textContent = $('sgTy').textContent = unit() || 'значение';
-    $('sgOwn').hidden = !own();
-    $('sgUnit').firstChild.textContent = own() ? '' : unit();
-    $('sgUnit').setAttribute('aria-label', 'Единица: ' + unit());
-    for (const b of document.querySelectorAll('[data-unit]')) b.setAttribute('aria-pressed', String(b.dataset.unit === $('sgUnit').value));
+    $('sgYn').textContent = $('sgTy').textContent = unit.name() || 'значение';
+    unit.paint();
     for (const id of ['sgLo', 'sgHi', 'sgX', 'sgN', 'sgY']) {
       if (r.bad?.includes(id)) $(id).setAttribute('aria-invalid', 'true');
       else $(id).removeAttribute('aria-invalid');
@@ -309,33 +294,20 @@
     restore(all[dir]);
     render();
   }
-  for (const b of document.querySelectorAll('[data-dir]'))
+  for (const b of document.querySelectorAll('#signal [data-dir]'))
     b.addEventListener('click', () => {
       if (b.dataset.dir === dir) return;
       all[dir] = typed();
       turn(b.dataset.dir);
     });
   /* Another signal or scale: the reading in engineering units stays, or the signal where only the scale has changed */
-  for (const b of document.querySelectorAll('[data-sig]'))
+  for (const b of document.querySelectorAll('#signal [data-sig]'))
     b.addEventListener('click', () => {
       if (by === 'sgX' && !solve().bad) by = 'sgY';
       sig = b.dataset.sig;
       render();
     });
-  for (const id of ['sgLo', 'sgHi', 'sgOwn']) $(id).addEventListener('input', render);
-  const groups = [...document.querySelectorAll('.u-grid')]; /* by the alphabet of the page's language */
-  groups.sort((a, b) => a.firstElementChild.textContent.localeCompare(b.firstElementChild.textContent, document.documentElement.lang));
-  groups[0].parentNode.append(...groups);
-  $('sgUnit').addEventListener('click', () => $('sgUnits').showModal());
-  $('sgUnits').addEventListener('click', (e) => {
-    const b = e.target.closest('[data-unit]');
-    if (!b && e.target !== $('sgUnits') && !e.target.closest('#sgUnitsX')) return; /* the backdrop is the dialog itself */
-    $('sgUnits').close();
-    if (!b) return;
-    $('sgUnit').value = b.dataset.unit;
-    render();
-    if (own()) $('sgOwn').focus();
-  });
+  for (const id of ['sgLo', 'sgHi']) $(id).addEventListener('input', render);
   for (const id of ['sgX', 'sgN', 'sgY'])
     $(id).addEventListener('input', () => {
       by = id;
@@ -374,4 +346,5 @@
       all.in = { sig: all.in.sig, by: 'sgX', v: { sgLo: '0', sgHi: '100', unit: 'pct', sgX: '12' } };
   } catch (e) {}
   turn(dir);
+  window.pidSignals = { SIG, digitsOf };
 }
