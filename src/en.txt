@@ -3813,3 +3813,108 @@ not a number, NaN
 
 бесконечность
 infinity
+
+<b>Расключение</b>
+<b>Wiring</b>
+
+Расключение
+Wiring
+
+Кабель
+Cable
+
+Схема
+Scheme
+
+Станция
+Station
+
+Крайняя станция
+End station
+
+Средняя станция
+Middle station
+
+бело-оранжевый
+white/orange
+
+оранжевый
+orange
+
+бело-зелёный
+white/green
+
+зелёный
+green
+
+бело-синий
+white/blue
+
+синий
+blue
+
+бело-коричневый
+white/brown
+
+коричневый
+brown
+
+жёлтый
+yellow
+
+белый
+white
+
+красный
+red
+
+Крышка к себе, кабели внизу
+Cover towards you, cables at the bottom
+
+Контакты к себе, защёлка сзади
+Contacts towards you, latch behind
+
+, контакт D-sub 8
+, D-sub contact 8
+
+, контакт D-sub 3
+, D-sub contact 3
+
+слева, A1 и B1
+on the left, A1 and B1
+
+справа, A2 и B2
+on the right, A2 and B2
+
+Экран
+Shield
+
+под прижимом, касается металла
+under the clamp, touching the metal
+
+Терминатор
+Terminator
+
+ON, станция всегда под напряжением
+ON, keep the station powered at all times
+
+OFF. При ON выход отключён
+OFF. ON disconnects the output
+
+Концы кабеля
+Cable ends
+
+оба одинаково
+both the same
+
+2.3: вид вилки RJ45 спереди, контакт 1 слева; цвета T568B. 5.3.1: четырёхжильный кабель и IE FC RJ45 Plug.
+2.3: front view of the RJ45 plug, contact 1 on the left; T568B colours. 5.3.1: four-wire cable and the IE FC RJ45 Plug.
+
+A.1: пары жил по EIA/TIA 568A и 568B.
+A.1: wire pairs to EIA/TIA 568A and 568B.
+
+Порядок всех восьми жил, обе схемы, одинаковые концы кабеля.
+The order of all eight wires, both schemes, equal cable ends.
+
+6.3 и 6.4: жилы A и B, вход и выход, экран, терминатор, контакты D-sub. Рисунок по разъёмам 6ES7 972-0B.12 и 0B.52.
+6.3 and 6.4: wires A and B, input and output, shield, terminator, D-sub contacts. The drawing follows the connectors 6ES7 972-0B.12 and 0B.52.

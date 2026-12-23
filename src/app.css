@@ -1563,6 +1563,80 @@ select.usel {
   stroke-dasharray: 4 14;
   opacity: 0.7;
 }
+/* From the seventh tile on: equal tiles that share the height of the screen */
+.tiles:has(> :nth-child(7)) {
+  gap: 10px;
+  grid-auto-rows: minmax(0, 1fr);
+  height: calc(100dvh - var(--bar) - 32px);
+  max-height: 780px;
+}
+.tiles:has(> :nth-child(7)) .tile {
+  grid-column: auto;
+  min-height: 0;
+  padding: 10px 12px;
+}
+.tiles:has(> :nth-child(7)) .tile svg {
+  flex: none;
+  width: 26px;
+  height: 26px;
+}
+.tiles:has(> :nth-child(7)) .tile:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+.tiles:has(> :nth-child(7)) .tile.main {
+  border: 1px solid transparent;
+  background-origin: border-box;
+}
+.tiles:has(> :nth-child(7)) .tile.main b {
+  font-size: min(1.15rem, 3.6vw);
+}
+.tiles:has(> :nth-child(7)) .tile.main span {
+  font-size: 0.8rem;
+}
+.tiles:has(> :nth-child(7)) .tile.main svg {
+  position: static;
+  width: 40px;
+  stroke-width: 24;
+}
+.tiles:has(> :nth-child(7)) .tile.main .sp {
+  display: none;
+}
+@media (max-width: 380px) {
+  .tiles:has(> :nth-child(7)) :is(.tile, .tile.main) span {
+    font-size: 0.75rem;
+  }
+}
+/* A low screen: the icon stands beside the name */
+@media (max-height: 610px) {
+  .tiles:has(> :nth-child(7)) .tile {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-content: center;
+    align-items: center;
+    gap: 4px 6px;
+    padding-inline: 11px;
+  }
+  .tiles:has(> :nth-child(7)) .tile b {
+    margin: 0;
+    font-size: min(1.15rem, 3.4vw);
+  }
+  .tiles:has(> :nth-child(7)) .tile span {
+    grid-column: 1 / -1;
+  }
+  .tiles:has(> :nth-child(7)) .tile svg {
+    width: 22px;
+    height: 22px;
+  }
+}
+@media (max-height: 610px) and (max-width: 349px) {
+  .tiles:has(> :nth-child(7)) .tile {
+    grid-template-columns: 1fr;
+    padding: 6px 12px;
+  }
+  .tiles:has(> :nth-child(7)) .tile svg {
+    display: none;
+  }
+}
 :root[data-view='home'] .pages {
   padding-block: 16px;
 }
@@ -1739,6 +1813,114 @@ select.usel {
 }
 .docs {
   list-style: none;
+}
+/* Wiring: the colours of wires and jackets are the same in both themes */
+.wiring {
+  max-width: 460px;
+  margin-inline: auto;
+  width: 100%;
+}
+.wiring figure {
+  margin: 0;
+}
+.wiring figcaption {
+  text-align: center;
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+#wrPlug {
+  display: block;
+  width: 100%;
+  max-width: 304px;
+  margin: 6px auto 0;
+}
+#wrPlug path {
+  fill: none;
+  stroke-width: 9;
+}
+#wrPlug .w-edge {
+  stroke: #46545f;
+  stroke-width: 11;
+}
+#wrPlug .body {
+  fill: var(--soft);
+  stroke: var(--edge, #8b98a3);
+  stroke-width: 1.5;
+}
+#wrPlug .jacket {
+  fill: var(--c1);
+}
+#wrPlug .shield {
+  fill: #b9c3cb;
+}
+#wrPlug .way {
+  stroke: #fff;
+  stroke-width: 2.5;
+}
+#wrPlug .pins {
+  stroke: var(--muted);
+  stroke-width: 2.5;
+}
+#wrPlug .pin {
+  fill: #d9a92c;
+  stroke: #8a6a12;
+}
+#wrPlug .pin.free {
+  fill: none;
+  stroke: var(--muted);
+}
+#wrPlug .sw {
+  fill: var(--card);
+  stroke: var(--muted);
+}
+#wrPlug .on {
+  fill: var(--ink);
+}
+#wrPlug text {
+  font: 600 14px var(--f-mono);
+  fill: var(--ink);
+  text-anchor: middle;
+}
+#wrPlug text.hot {
+  fill: var(--paper);
+}
+.card ol.wires {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+.wires li {
+  display: grid;
+  grid-template-columns: 1ch 26px 1fr;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+}
+.wires b {
+  font-family: var(--f-mono);
+}
+.wires i {
+  height: 14px;
+  border-radius: 3px;
+  border: 1px solid #46545f;
+  background: linear-gradient(90deg, var(--c1) 50%, var(--c2) 50%);
+}
+.facts {
+  margin: 0;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 6px 14px;
+  font-size: 0.9rem;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+.facts dt {
+  color: var(--muted);
+}
+.facts dd {
+  margin: 0;
 }
 .card ul.docs {
   padding: 0;

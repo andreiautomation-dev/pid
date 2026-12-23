@@ -1,0 +1,216 @@
+/* The drawings of the plugs against the tables of the documents (see the sources in the app), read from the picture itself.
+   node test/wiring.js index.html axe.min.js */
+const { chromium } = require('playwright'),
+  path = require('path'),
+  fs = require('fs');
+const page = 'file://' + path.resolve(process.argv[2]),
+  axe = process.argv[3] && fs.readFileSync(process.argv[3], 'utf8');
+let bad = 0;
+const ok = (name, good, got = '') => {
+  if (!good) bad++;
+  console.log((good ? 'OK   ' : 'FAIL ') + name, good ? '' : ` [${got}]`);
+};
+/* Panduit PN649A gives the order from contact 8 to contact 1, copied as printed */
+const PANDUIT = {
+  A: 'BRN BRN/WHT ORG BLU/WHT BLU ORG/WHT GRN GRN/WHT',
+  B: 'BRN BRN/WHT GRN BLU/WHT BLU GRN/WHT ORG ORG/WHT',
+};
+const RU = {
+  BRN: 'коричневый',
+  ORG: 'оранжевый',
+  BLU: 'синий',
+  GRN: 'зелёный',
+  'BRN/WHT': 'бело-коричневый',
+  'ORG/WHT': 'бело-оранжевый',
+  'BLU/WHT': 'бело-синий',
+  'GRN/WHT': 'бело-зелёный',
+};
+/* Siemens C79000-G8976-C271-03, 5.3.1, pins of the IE FC RJ45 Plug */
+const PROFINET = { 1: 'жёлтый', 2: 'оранжевый', 3: 'белый', 6: 'синий' };
+/* What a colour must look like: red, green, blue of the wire and of its stripes */
+const LOOK = {
+  белый: (r, g, b) => Math.min(r, g, b) > 240,
+  жёлтый: (r, g, b) => r > 220 && g > 190 && b < 80,
+  оранжевый: (r, g, b) => r > 220 && g > 110 && g < 160 && b < 60,
+  зелёный: (r, g, b) => g > 1.7 * r && g > 1.5 * b,
+  синий: (r, g, b) => b > 200 && b > 1.7 * g && b > 3 * r,
+  коричневый: (r, g, b) => r > 1.4 * g && g > 1.4 * b && r < 160,
+  красный: (r, g, b) => r > 200 && g < 80 && b < 80,
+};
+const looks = (name, colours) => {
+  const [a, b] = name.includes('-') ? ['белый', name.replace('бело-', '')] : [name];
+  return LOOK[a](...colours[0]) && (b ? colours.length === 2 && LOOK[b](...colours[1]) : colours.length === 1);
+};
+(async () => {
+  const b = await chromium.launch(),
+    ctx = await b.newContext({ viewport: { width: 360, height: 740 }, isMobile: true, hasTouch: true }),
+    p = await ctx.newPage(),
+    errs = [];
+  p.setDefaultTimeout(6000);
+  p.on('pageerror', (e) => errs.push(e.message));
+  await p.goto(page);
+  await p.tap('.tile[data-tab=wiring]');
+  const pick = (s) => p.tap(`#wiring [data-${s}]`);
+  /* Every contact from left to right with the wire that is under it on the screen */
+  const read = () =>
+    p.evaluate(() => {
+      const rgb = (c) => c.match(/\d+/g).slice(0, 3).map(Number),
+        mid = (e) => e.getBoundingClientRect().x + e.getBoundingClientRect().width / 2,
+        svg = document.getElementById('wrPlug'),
+        start = (e) => {
+          const q = e.getPointAtLength(0),
+            m = e.getScreenCTM();
+          return m.a * q.x + m.e;
+        };
+      const wires = [...svg.querySelectorAll('[data-wire]')].map((g) => ({
+        x: start(g.querySelector('path')),
+        colours: [...g.querySelectorAll('path:not(.w-edge)')].map((e) => rgb(getComputedStyle(e).stroke)),
+      }));
+      const pins = [...svg.querySelectorAll('[data-pin]')]
+        .map((g) => {
+          const x = mid(g.querySelector('.pin')),
+            w = wires.filter((v) => Math.abs(v.x - x) < 2);
+          return { pin: g.dataset.pin, text: g.textContent, x, free: !!g.querySelector('.free'), n: w.length, colours: w[0]?.colours };
+        })
+        .sort((a, b) => a.x - b.x);
+      const list = [...document.querySelectorAll('#wrList li')].map((e) => ({
+        mark: e.children[0].textContent,
+        name: e.children[2].textContent,
+      }));
+      return {
+        pins,
+        list,
+        wires: wires.length,
+        side: document.getElementById('wrSide').textContent,
+        facts: document.getElementById('wrFacts').textContent,
+      };
+    });
+
+  /* The manual shows the plug from the front with the latch on top and contact 1 on the left (2.3, view B).
+     The app shows it from the side of the contacts with the cable below. right = up × to the viewer */
+  const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]],
+    minus = (a) => a.map((x) => -x),
+    latch = [0, 1, 0],
+    front = [0, 0, 1];
+  const manual = cross(latch, front),
+    app = cross(front, minus(latch));
+  ok('контакт 1 слева и в виде из руководства, и в нашем', String(manual) === String(app), manual + ' / ' + app);
+
+  for (const std of ['A', 'B']) {
+    await pick('kind=rj45');
+    await pick(`std=${std}`);
+    const r = await read(),
+      want = PANDUIT[std]
+        .split(' ')
+        .reverse()
+        .map((x) => RU[x]);
+    ok(`T568${std}: контакты 1–8 слева направо`, r.pins.map((x) => x.text).join('') === '12345678', r.pins.map((x) => x.text).join(''));
+    const wrong = want.filter((name, i) => r.pins[i].n !== 1 || !looks(name, r.pins[i].colours));
+    ok(`T568${std}: цвета жил на рисунке`, !wrong.length && r.wires === 8, wrong.join());
+    ok(
+      `T568${std}: список`,
+      r.list.map((x) => x.mark + x.name).join() === want.map((x, i) => i + 1 + x).join(),
+      r.list.map((x) => x.name).join(),
+    );
+    ok(`T568${std}: сказано, с какой стороны смотрим`, r.side === 'Контакты к себе, защёлка сзади', r.side);
+  }
+  await pick('kind=pn');
+  let r = await read();
+  ok(
+    'PROFINET: жилы на контактах 1, 2, 3, 6, остальные свободны',
+    r.pins.every((x) => (PROFINET[x.pin] ? x.n === 1 && !x.free && looks(PROFINET[x.pin], x.colours) : x.n === 0 && x.free)) &&
+      r.wires === 4,
+    JSON.stringify(r.pins),
+  );
+  ok(
+    'PROFINET: список',
+    r.list.map((x) => x.mark + x.name).join() ===
+      Object.entries(PROFINET)
+        .map((x) => x.join(''))
+        .join(),
+    r.list.map((x) => x.name).join(),
+  );
+
+  /* PROFIBUS, C79000-G8976-C124-03: figures 6-4 and 6-13, table 6-3 */
+  for (const end of [1, 0]) {
+    await pick('kind=dp');
+    await pick(`end="${end}"`);
+    r = await read();
+    const used = end ? 2 : 4;
+    ok(`PROFIBUS, ${end ? 'крайняя' : 'средняя'}: клеммы A1 B1 A2 B2`, r.pins.map((x) => x.text).join(' ') === 'A1 B1 A2 B2');
+    ok(
+      'зелёная жила на A, красная на B',
+      r.pins.every((x, i) => (i < used ? x.n === 1 && looks(x.text[0] === 'A' ? 'зелёный' : 'красный', x.colours) : x.n === 0 && x.free)) &&
+        r.wires === used,
+      JSON.stringify(r.pins),
+    );
+    const s = await p.evaluate(() => {
+      const x = (s) => document.querySelector('#wrPlug ' + s)?.getBoundingClientRect().x,
+        hot = document.querySelector('#wrPlug .hot').getBoundingClientRect(),
+        on = document.querySelector('#wrPlug .on').getBoundingClientRect();
+      return {
+        in: x('[data-cable=in]'),
+        out: x('[data-cable=out]'),
+        sw: document.querySelector('#wrPlug .hot').textContent,
+        inside: hot.x > on.x && hot.right < on.right,
+      };
+    });
+    ok(
+      'вход слева, терминатор ' + (end ? 'ON' : 'OFF'),
+      s.sw === (end ? 'ON' : 'OFF') && s.inside && (end ? s.out === undefined : s.in < s.out),
+      JSON.stringify(s),
+    );
+    ok('то же словами', r.facts.includes(`Терминатор${s.sw}`) && r.facts.includes(end ? 'Выходнет' : 'Выходсправа, A2 и B2'), r.facts);
+    ok(
+      'контакты D-sub: A 8, B 3',
+      r.list.map((x) => x.mark + x.name).join('; ') === 'Aзелёный, контакт D-sub 8; Bкрасный, контакт D-sub 3',
+      r.list.map((x) => x.name).join(),
+    );
+  }
+  await p.reload();
+  ok(
+    'выбор запоминается',
+    (await p.getAttribute('#wiring [data-kind=dp]', 'aria-pressed')) === 'true' && (await p.isVisible('#wiring [data-end="0"]')),
+  );
+  await p.evaluate(() => localStorage.setItem('pid-wiring', '{"kind":"\\"]x","std":5}'));
+  await p.reload();
+  ok('испорченная запись не мешает', (await read()).pins.length === 8);
+
+  for (const w of [320, 360, 412, 1280]) {
+    await p.setViewportSize({ width: w, height: 740 });
+    const wrong = [];
+    for (const s of ['std=A', 'std=B', 'kind=pn', 'kind=dp', 'end="1"', 'end="0"']) {
+      if (s === 'std=A') await pick('kind=rj45');
+      await pick(s);
+      const e = await p.evaluate(() => {
+        const near = (l) => Math.max(...l) - Math.min(...l) < 1,
+          out = [],
+          card = document.querySelector('.wiring').getBoundingClientRect();
+        if (document.documentElement.scrollWidth > innerWidth) out.push('шире экрана');
+        for (const k of [0, 1, 2])
+          if (!near([...document.querySelectorAll('#wrList li')].map((e) => e.children[k].getBoundingClientRect().x)))
+            out.push('столбец ' + k);
+        for (const e of document.querySelectorAll('#wiring button, #wrList span'))
+          if (e.scrollWidth > e.clientWidth + 1) out.push('обрезано ' + e.textContent);
+        if (innerWidth >= 360 && card.bottom > innerHeight) out.push('ниже экрана на ' + (card.bottom - innerHeight));
+        return out.join();
+      });
+      if (e) wrong.push(s + ': ' + e);
+    }
+    ok(`${w} px: ровно, на одном экране`, !wrong.length, wrong.join(' | '));
+  }
+  if (axe) {
+    await p.evaluate(axe);
+    for (const ui of ['dark', 'light'])
+      for (const k of ['rj45', 'dp']) {
+        await pick(`kind=${k}`);
+        await p.evaluate((ui) => document.documentElement.setAttribute('data-ui', ui), ui);
+        const v = await p.evaluate(() => window.axe.run(document, { resultTypes: ['violations'] }));
+        ok(`axe, ${ui}, ${k}`, !v.violations.length, v.violations.map((x) => x.id + ' ' + x.nodes[0].target).join('; '));
+      }
+  }
+  ok('нет ошибок скриптов', !errs.length, errs.join('; '));
+  await b.close();
+  console.log(bad ? `ОШИБОК: ${bad}` : 'ВСЁ ПРОШЛО');
+  process.exit(bad ? 1 : 0);
+})();

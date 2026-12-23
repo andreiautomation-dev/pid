@@ -1,0 +1,24 @@
+<section id="wiring" data-view="wiring" hidden>
+  <h2 class="sr">Расключение</h2>
+  <div class="card wiring">
+    <div class="seg" role="group" aria-label="Кабель">
+      <button type="button" data-kind="rj45">RJ45</button>
+      <button type="button" data-kind="pn">PROFINET</button>
+      <button type="button" data-kind="dp">PROFIBUS</button>
+    </div>
+    <div class="seg" role="group" aria-label="Схема" data-for="rj45">
+      <button type="button" data-std="A">T568A</button>
+      <button type="button" data-std="B">T568B</button>
+    </div>
+    <div class="seg" role="group" aria-label="Станция" data-for="dp">
+      <button type="button" data-end="1">Крайняя станция</button>
+      <button type="button" data-end="0">Средняя станция</button>
+    </div>
+    <figure>
+      <figcaption id="wrSide"></figcaption>
+      <svg id="wrPlug" viewBox="0 0 300 236" role="img" aria-labelledby="wrSide"></svg>
+    </figure>
+    <ol class="wires" id="wrList"></ol>
+    <dl class="facts" id="wrFacts"></dl>
+  </div>
+</section>

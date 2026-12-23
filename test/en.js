@@ -270,7 +270,7 @@ const ok = (n, c, x = '') => {
     for (const width of [320, 360, 768]) {
       const p = await open(at + 'en.html', { view: { width, height: 740 } });
       const wide = [];
-      for (const v of ['home', 'tune', 'box', 'ref', 'signal', 'types', 'src']) {
+      for (const v of ['home', 'tune', 'box', 'ref', 'signal', 'types', 'wiring', 'src']) {
         await p.evaluate((v) => {
           window.pidApp.show(v);
           document.querySelectorAll('#ref details').forEach((d) => {
@@ -295,7 +295,7 @@ const ok = (n, c, x = '') => {
       ok(`ничего не выходит за край, ${width} px`, !wide.length, wide.join());
       if (width === 360) {
         await p.evaluate(axe);
-        for (const v of ['menu', 'home', 'tune', 'box', 'ref', 'signal', 'types', 'src']) {
+        for (const v of ['menu', 'home', 'tune', 'box', 'ref', 'signal', 'types', 'wiring', 'src']) {
           if (v === 'home') await p.evaluate(() => document.getElementById('menu').close());
           if (v !== 'menu') await p.evaluate((v) => window.pidApp.show(v), v);
           await p.waitForTimeout(100);

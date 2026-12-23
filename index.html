@@ -1612,6 +1612,80 @@ select.usel {
   stroke-dasharray: 4 14;
   opacity: 0.7;
 }
+/* From the seventh tile on: equal tiles that share the height of the screen */
+.tiles:has(> :nth-child(7)) {
+  gap: 10px;
+  grid-auto-rows: minmax(0, 1fr);
+  height: calc(100dvh - var(--bar) - 32px);
+  max-height: 780px;
+}
+.tiles:has(> :nth-child(7)) .tile {
+  grid-column: auto;
+  min-height: 0;
+  padding: 10px 12px;
+}
+.tiles:has(> :nth-child(7)) .tile svg {
+  flex: none;
+  width: 26px;
+  height: 26px;
+}
+.tiles:has(> :nth-child(7)) .tile:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+.tiles:has(> :nth-child(7)) .tile.main {
+  border: 1px solid transparent;
+  background-origin: border-box;
+}
+.tiles:has(> :nth-child(7)) .tile.main b {
+  font-size: min(1.15rem, 3.6vw);
+}
+.tiles:has(> :nth-child(7)) .tile.main span {
+  font-size: 0.8rem;
+}
+.tiles:has(> :nth-child(7)) .tile.main svg {
+  position: static;
+  width: 40px;
+  stroke-width: 24;
+}
+.tiles:has(> :nth-child(7)) .tile.main .sp {
+  display: none;
+}
+@media (max-width: 380px) {
+  .tiles:has(> :nth-child(7)) :is(.tile, .tile.main) span {
+    font-size: 0.75rem;
+  }
+}
+/* A low screen: the icon stands beside the name */
+@media (max-height: 610px) {
+  .tiles:has(> :nth-child(7)) .tile {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-content: center;
+    align-items: center;
+    gap: 4px 6px;
+    padding-inline: 11px;
+  }
+  .tiles:has(> :nth-child(7)) .tile b {
+    margin: 0;
+    font-size: min(1.15rem, 3.4vw);
+  }
+  .tiles:has(> :nth-child(7)) .tile span {
+    grid-column: 1 / -1;
+  }
+  .tiles:has(> :nth-child(7)) .tile svg {
+    width: 22px;
+    height: 22px;
+  }
+}
+@media (max-height: 610px) and (max-width: 349px) {
+  .tiles:has(> :nth-child(7)) .tile {
+    grid-template-columns: 1fr;
+    padding: 6px 12px;
+  }
+  .tiles:has(> :nth-child(7)) .tile svg {
+    display: none;
+  }
+}
 :root[data-view='home'] .pages {
   padding-block: 16px;
 }
@@ -1788,6 +1862,114 @@ select.usel {
 }
 .docs {
   list-style: none;
+}
+/* Wiring: the colours of wires and jackets are the same in both themes */
+.wiring {
+  max-width: 460px;
+  margin-inline: auto;
+  width: 100%;
+}
+.wiring figure {
+  margin: 0;
+}
+.wiring figcaption {
+  text-align: center;
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+#wrPlug {
+  display: block;
+  width: 100%;
+  max-width: 304px;
+  margin: 6px auto 0;
+}
+#wrPlug path {
+  fill: none;
+  stroke-width: 9;
+}
+#wrPlug .w-edge {
+  stroke: #46545f;
+  stroke-width: 11;
+}
+#wrPlug .body {
+  fill: var(--soft);
+  stroke: var(--edge, #8b98a3);
+  stroke-width: 1.5;
+}
+#wrPlug .jacket {
+  fill: var(--c1);
+}
+#wrPlug .shield {
+  fill: #b9c3cb;
+}
+#wrPlug .way {
+  stroke: #fff;
+  stroke-width: 2.5;
+}
+#wrPlug .pins {
+  stroke: var(--muted);
+  stroke-width: 2.5;
+}
+#wrPlug .pin {
+  fill: #d9a92c;
+  stroke: #8a6a12;
+}
+#wrPlug .pin.free {
+  fill: none;
+  stroke: var(--muted);
+}
+#wrPlug .sw {
+  fill: var(--card);
+  stroke: var(--muted);
+}
+#wrPlug .on {
+  fill: var(--ink);
+}
+#wrPlug text {
+  font: 600 14px var(--f-mono);
+  fill: var(--ink);
+  text-anchor: middle;
+}
+#wrPlug text.hot {
+  fill: var(--paper);
+}
+.card ol.wires {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+.wires li {
+  display: grid;
+  grid-template-columns: 1ch 26px 1fr;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+}
+.wires b {
+  font-family: var(--f-mono);
+}
+.wires i {
+  height: 14px;
+  border-radius: 3px;
+  border: 1px solid #46545f;
+  background: linear-gradient(90deg, var(--c1) 50%, var(--c2) 50%);
+}
+.facts {
+  margin: 0;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 6px 14px;
+  font-size: 0.9rem;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+.facts dt {
+  color: var(--muted);
+}
+.facts dd {
+  margin: 0;
 }
 .card ul.docs {
   padding: 0;
@@ -1988,6 +2170,10 @@ window.addEventListener('error', function (e) {
     <a class="tile" href="#types" data-tab="types">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.500h6v6H4zM14 13.500h6v6h-6zM17 4.500v6M15.500 6l1.500-1.500M7 13.500v6M5.500 15L7 13.500"/></svg>
       <b>Типы данных</b><span>REAL, HEX, биты, BCD, S5TIME</span>
+    </a>
+    <a class="tile" href="#wiring" data-tab="wiring">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v10l-4 4H8l-4-4zM8 4v5M12 4v5M16 4v5M12 18v3"/></svg>
+      <b>Расключение</b><span>RJ45, PROFINET, PROFIBUS</span>
     </a>
   </div>
 </section>
@@ -2932,6 +3118,30 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
     </div>
   </div>
 </section>
+<section id="wiring" data-view="wiring" hidden>
+  <h2 class="sr">Расключение</h2>
+  <div class="card wiring">
+    <div class="seg" role="group" aria-label="Кабель">
+      <button type="button" data-kind="rj45">RJ45</button>
+      <button type="button" data-kind="pn">PROFINET</button>
+      <button type="button" data-kind="dp">PROFIBUS</button>
+    </div>
+    <div class="seg" role="group" aria-label="Схема" data-for="rj45">
+      <button type="button" data-std="A">T568A</button>
+      <button type="button" data-std="B">T568B</button>
+    </div>
+    <div class="seg" role="group" aria-label="Станция" data-for="dp">
+      <button type="button" data-end="1">Крайняя станция</button>
+      <button type="button" data-end="0">Средняя станция</button>
+    </div>
+    <figure>
+      <figcaption id="wrSide"></figcaption>
+      <svg id="wrPlug" viewBox="0 0 300 236" role="img" aria-labelledby="wrSide"></svg>
+    </figure>
+    <ol class="wires" id="wrList"></ol>
+    <dl class="facts" id="wrFacts"></dl>
+  </div>
+</section>
 
 <section id="src" data-view="src" hidden>
   <h2 class="sr">Источники</h2>
@@ -2965,6 +3175,19 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
         <p>26.3.2.1–26.3.2.5: INT, DINT, REAL, BCD в WORD и DWORD, S5TIME.</p></li>
       <li><b>S7-1200 Programmable controller</b><span>System Manual V4.2, 09/2016, A5E02486680-AK</span>
         <p>5.4: границы типов. 8.6.5: SWAP меняет порядок байтов.</p></li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>Расключение</h3>
+    <ul class="docs">
+      <li><b>Industrial Ethernet / PROFINET Passive network components</b><span>System Manual, 09/2019, C79000-G8976-C271-03, <a href="https://support.industry.siemens.com/cs/ww/en/view/84922825" target="_blank" rel="noopener">SIOS 84922825</a></span>
+        <p>2.3: вид вилки RJ45 спереди, контакт 1 слева; цвета T568B. 5.3.1: четырёхжильный кабель и IE FC RJ45 Plug.</p></li>
+      <li><b>BusAdapter for Distributed I/O</b><span>Equipment Manual, 10/2021, A5E39261458-AC, <a href="https://support.industry.siemens.com/cs/ww/en/view/109804897" target="_blank" rel="noopener">SIOS 109804897</a></span>
+        <p>A.1: пары жил по EIA/TIA 568A и 568B.</p></li>
+      <li><b>TX6 PLUS Modular Plug T568B &amp; T568A</b><span>Panduit, Installation Instructions PN649A, 2021</span>
+        <p>Порядок всех восьми жил, обе схемы, одинаковые концы кабеля.</p></li>
+      <li><b>PROFIBUS Network Manual</b><span>System Manual, 04/2009, C79000-G8976-C124-03, <a href="https://support.industry.siemens.com/cs/ww/en/view/35222591" target="_blank" rel="noopener">SIOS 35222591</a></span>
+        <p>6.3 и 6.4: жилы A и B, вход и выход, экран, терминатор, контакты D-sub. Рисунок по разъёмам 6ES7 972-0B.12 и 0B.52.</p></li>
     </ul>
   </div>
   <div class="card">
@@ -3933,7 +4156,7 @@ textarea {
       <button class="switch" id="awake" type="button" role="switch" aria-checked="false" aria-labelledby="awakeT"></button>
     </div>
     <div class="m-item m-line">
-      <span>Наладчик<small>Версия 1.13 (23.12.2026)</small><small id="updateMsg" role="status"></small></span>
+      <span>Наладчик<small>Версия 1.14 (23.12.2026)</small><small id="updateMsg" role="status"></small></span>
       <button class="btn" id="update" type="button" hidden>Проверить</button>
     </div>
     <div class="m-item">
@@ -4538,7 +4761,7 @@ const SCN = [
 <script>
 /* A menu of tiles and the sections behind it. This block switches them and carries an object and its settings between the calculator and the sandbox */
 window.pidApp = (() => {
-  const VIEWS = ['home', 'tune', 'box', 'ref', 'signal', 'types', 'src'],
+  const VIEWS = ['home', 'tune', 'box', 'ref', 'signal', 'types', 'wiring', 'src'],
     PID = ['tune', 'box', 'ref'],
     root = document.documentElement;
   const nice = (x) => {
@@ -7296,6 +7519,128 @@ END_IF;
   } catch (e) {}
   render();
 }
+/* Wiring: plugs drawn from tables of contacts. The view is always the same: the cable is below, so the first contact is on the left */
+{
+  const $ = (id) => document.getElementById(id),
+    KEY = 'pid-wiring';
+  /* [name, colour, colour of the stripes] */
+  const WIRE = {
+    wo: ['бело-оранжевый', '#fff', '#f08a24'],
+    o: ['оранжевый', '#f08a24'],
+    wg: ['бело-зелёный', '#fff', '#2a9d50'],
+    g: ['зелёный', '#2a9d50'],
+    wb: ['бело-синий', '#fff', '#2f6fdb'],
+    b: ['синий', '#2f6fdb'],
+    wn: ['бело-коричневый', '#fff', '#8a5a34'],
+    n: ['коричневый', '#8a5a34'],
+    y: ['жёлтый', '#f5d327'],
+    w: ['белый', '#fff'],
+    r: ['красный', '#d93a32'],
+  };
+  /* The wires of contacts 1–8, null: the contact is free */
+  const PLUG = {
+    A: ['wg', 'g', 'wo', 'b', 'wb', 'o', 'wn', 'n'],
+    B: ['wo', 'o', 'wg', 'b', 'wb', 'g', 'wn', 'n'],
+    pn: ['y', 'o', 'w', null, null, 'b', null, null],
+  };
+  const now = { kind: 'rj45', std: 'B', end: '1' };
+
+  const wire = (id, d) => {
+    const [, colour, stripes] = WIRE[id];
+    return (
+      `<g data-wire="${id}"><path class="w-edge" d="${d}"/><path stroke="${colour}" d="${d}"/>` +
+      (stripes ? `<path stroke="${stripes}" stroke-dasharray="7 7" d="${d}"/>` : '') +
+      '</g>'
+    );
+  };
+  const item = (mark, id, more = '') => {
+    const [name, colour, stripes = colour] = WIRE[id];
+    return `<li data-wire="${id}"><b>${mark}</b><i style="--c1:${colour};--c2:${stripes}"></i><span>${name}${more}</span></li>`;
+  };
+
+  function plug(wires, jacket) {
+    const used = wires.map((id, i) => [id, i]).filter(([id]) => id);
+    const x = (i) => 66 + i * 24;
+    return (
+      `<rect class="jacket" x="94" y="180" width="112" height="70" rx="8" style="--c1:${jacket}"/>` +
+      '<path class="body" d="M42 26h216v106l-34 34H76l-34-34z"/>' +
+      used
+        .map(([id, i], k) =>
+          wire(
+            id,
+            `M${x(i)} 60V120C${x(i)} 160 ${150 + (k - (used.length - 1) / 2) * 13} 150 ${150 + (k - (used.length - 1) / 2) * 13} 186`,
+          ),
+        )
+        .join('') +
+      wires
+        .map(
+          (id, i) =>
+            `<g data-pin="${i + 1}"><rect class="pin${id ? '' : ' free'}" x="${x(i) - 7}" y="32" width="14" height="34" rx="2"/><text x="${x(i)}" y="18">${i + 1}</text></g>`,
+        )
+        .join('')
+    );
+  }
+
+  /* The bus connector with the cover to you, D-sub on the right, as in the figures of the manual */
+  function bus(end) {
+    const x = [84, 108, 148, 172];
+    const cable = (a, b, way) =>
+      `<g data-cable="${way}"><rect class="jacket" x="${a - 11}" y="180" width="46" height="70" rx="6" style="--c1:#7b3fa0"/><rect class="shield" x="${a - 7}" y="160" width="38" height="22"/>` +
+      wire('g', `M${a} 128V164`) +
+      wire('r', `M${b} 128V164`) +
+      `<path class="way" d="${way === 'in' ? `M${a + 12} 226v-34m-8 9l8-9l8 9` : `M${a + 12} 192v34m-8-9l8 9l8-9`}"/></g>`;
+    return (
+      '<path class="body" d="M62 10h150v100h-14v66H62z"/><path class="body" d="M212 28h26v64h-26z"/><path class="pins" d="M222 42h8M222 54h8M222 66h8M222 78h8"/>' +
+      cable(x[0], x[1], 'in') +
+      (end ? '' : cable(x[2], x[3], 'out')) +
+      ['A1', 'B1', 'A2', 'B2']
+        .map(
+          (t, i) =>
+            `<g data-pin="${t}"><circle class="pin${end && i > 1 ? ' free' : ''}" cx="${x[i]}" cy="118" r="9"/><text x="${x[i]}" y="98">${t}</text></g>`,
+        )
+        .join('') +
+      `<g data-switch="${end ? 'on' : 'off'}"><rect class="sw" x="94" y="30" width="86" height="30" rx="4"/><rect class="on" x="${end ? 94 : 137}" y="30" width="43" height="30" rx="4"/><text class="${end ? 'hot' : ''}" x="115.500" y="50">ON</text><text class="${end ? '' : 'hot'}" x="158.500" y="50">OFF</text></g>`
+    );
+  }
+
+  function render() {
+    for (const k of ['kind', 'std', 'end'])
+      for (const b of document.querySelectorAll(`#wiring [data-${k}]`)) b.setAttribute('aria-pressed', String(b.dataset[k] === now[k]));
+    for (const e of document.querySelectorAll('#wiring [data-for]')) e.hidden = e.dataset.for !== now.kind;
+    const dp = now.kind === 'dp',
+      end = now.end === '1',
+      wires = PLUG[now.kind === 'pn' ? 'pn' : now.std];
+    $('wrSide').textContent = dp ? 'Крышка к себе, кабели внизу' : 'Контакты к себе, защёлка сзади';
+    $('wrPlug').innerHTML = dp ? bus(end) : plug(wires, now.kind === 'pn' ? '#4c9f38' : '#8b98a3');
+    $('wrList').innerHTML = dp
+      ? item('A', 'g', ', контакт D-sub 8') + item('B', 'r', ', контакт D-sub 3')
+      : wires.map((id, i) => (id ? item(i + 1, id) : '')).join('');
+    const facts = dp
+      ? [
+          ['Вход', 'слева, A1 и B1'],
+          ['Выход', end ? 'нет' : 'справа, A2 и B2'],
+          ['Экран', 'под прижимом, касается металла'],
+          ['Терминатор', end ? 'ON, станция всегда под напряжением' : 'OFF. При ON выход отключён'],
+        ]
+      : [['Концы кабеля', 'оба одинаково']];
+    $('wrFacts').innerHTML = facts.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('');
+    try {
+      localStorage.setItem(KEY, JSON.stringify(now));
+    } catch (e) {}
+  }
+
+  for (const k of ['kind', 'std', 'end'])
+    for (const b of document.querySelectorAll(`#wiring [data-${k}]`))
+      b.addEventListener('click', () => {
+        now[k] = b.dataset[k];
+        render();
+      });
+  try {
+    const d = JSON.parse(localStorage.getItem(KEY));
+    for (const k in now) if (document.querySelector(`#wiring [data-${k}="${CSS.escape(d[k])}"]`)) now[k] = d[k];
+  } catch (e) {}
+  render();
+}
 </script>
 <script>
 {
@@ -8795,7 +9140,7 @@ window.pidApp.start();
 <script>
 /* The site as an installed app: opens without a network, takes a new version in the background */
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-  const sw = navigator.serviceWorker, bar = document.getElementById('newVer'), build = '596c940384ad';
+  const sw = navigator.serviceWorker, bar = document.getElementById('newVer'), build = 'b6fc8784b346';
   let checked = Date.now();
   bar.querySelector('button').addEventListener('click', () => location.reload()); /* the inputs are saved, nothing is lost */
   /* The page compares its build with the one that is ready for the next start. The event alone is not enough:
@@ -8971,7 +9316,8 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
     disarm();
     try {
       /* by name: other apps of this address keep their data in the same place */
-      for (const k of ['pid-tuner', 'pid-sandbox-v1', 'pid-sandbox-own', 'pid-signals', 'pid-types']) localStorage.removeItem(k);
+      for (const k of ['pid-tuner', 'pid-sandbox-v1', 'pid-sandbox-own', 'pid-signals', 'pid-types', 'pid-wiring'])
+        localStorage.removeItem(k);
     } catch (e) {}
     location.reload();
   });
