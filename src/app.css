@@ -1847,6 +1847,403 @@ select.usel {
 .docs {
   list-style: none;
 }
+/* Diagnostics: the list stands on the left, on a phone it folds into one button */
+:root {
+  --led-g: #36d46a;
+  --led-y: #ffc53a;
+  --led-r: #ff4a3d;
+  --led-o: #ff8f1f;
+  --led-off: #2a3540;
+}
+:root[data-ui='light'] {
+  --led-g: #1fa64b;
+  --led-y: #e0a800;
+  --led-r: #d9342b;
+  --led-o: #e57a00;
+  --led-off: #d7dee4;
+}
+.diag {
+  display: grid;
+  grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+#dgPick {
+  display: none;
+}
+#dgList,
+#dgItems,
+#dgCodes {
+  display: grid;
+  gap: 8px;
+}
+#diag input[type='search'] {
+  width: 100%;
+  min-height: 40px;
+  font: 1rem var(--f-body);
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 6px 12px;
+}
+#dgItems .acc-group {
+  margin-top: 6px;
+}
+#dgItems .choices {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+}
+#dgItems .choice {
+  align-content: center;
+  text-align: center;
+  padding: 7px 8px;
+}
+#dgItems .choice > span {
+  display: block;
+  font-size: 0.76rem;
+}
+#diag .card {
+  padding: 16px;
+}
+#diag .card h3 {
+  font-size: 1rem;
+}
+#diag h4 {
+  text-wrap: pretty;
+}
+.leds {
+  display: grid;
+  gap: 10px 8px;
+}
+.leds.two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.leds.two > :last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+.leds label.fl {
+  text-align: center;
+}
+.state {
+  position: relative;
+}
+.state .led {
+  position: absolute;
+  left: 9px;
+  top: calc(50% - 6px);
+}
+.state select {
+  height: 38px;
+  padding: 0 22px 0 26px;
+  appearance: none;
+  text-align: center;
+  text-align-last: center;
+  background: var(--paper)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237d8d99' stroke-width='2.4'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")
+    right 6px center / 14px no-repeat;
+}
+.led {
+  display: inline-block;
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--led-off);
+  border: 1px solid color-mix(in srgb, var(--ink) 25%, transparent);
+}
+.led.g {
+  background: var(--led-g);
+}
+.led.y {
+  background: var(--led-y);
+}
+.led.r {
+  background: var(--led-r);
+}
+.led.o {
+  background: var(--led-o);
+}
+.led.yg {
+  background: linear-gradient(90deg, var(--led-y) 50%, var(--led-g) 50%);
+}
+.led.s {
+  animation: led 1s steps(2, start) infinite;
+}
+.led.f {
+  animation: led 0.4s steps(2, start) infinite;
+}
+.led.v {
+  animation: led 1.3s steps(3, start) infinite;
+}
+@keyframes led {
+  to {
+    opacity: 0.12;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .led:is(.s, .f, .v) {
+    animation: none;
+    outline: 2px dashed var(--muted);
+    outline-offset: 1px;
+  }
+}
+.pat {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+.pat b {
+  color: var(--ink);
+  font-weight: 600;
+}
+.pat .led {
+  margin: 0 5px 0 3px;
+  vertical-align: -1px;
+}
+#dgAll .card {
+  padding: 12px;
+  background: var(--paper);
+}
+#diag .rcard ul {
+  margin: 0;
+  padding-left: 1.3em;
+  display: grid;
+  gap: 6px;
+}
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.links .btn {
+  text-align: left;
+}
+.flow {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+.flow ul {
+  list-style: disc;
+}
+.step > summary {
+  cursor: pointer;
+  list-style: none;
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) 14px;
+  gap: 4px 10px;
+  align-items: center;
+}
+.step > summary::-webkit-details-marker {
+  display: none;
+}
+.step > summary::after {
+  content: '+';
+  grid-area: 1 / 3;
+  font: 1.2rem var(--f-mono);
+  color: var(--muted);
+}
+.step[open] > summary::after {
+  content: '−';
+}
+.step i {
+  font: normal 600 0.8rem var(--f-mono);
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--paper);
+  display: grid;
+  place-items: center;
+}
+.step > div {
+  display: grid;
+  gap: 10px;
+  padding-top: 12px;
+}
+.step .pill {
+  grid-column: 2;
+  justify-self: start;
+  font: 500 0.78rem var(--f-body);
+  background: var(--soft);
+  color: var(--muted);
+}
+.flow .pill.rule {
+  background: var(--warn-bg);
+  color: var(--warn);
+}
+.flow .pill.look {
+  background: var(--good-bg);
+  color: var(--good);
+}
+.flow .pill:is(.line, .stop) {
+  background: var(--bad-bg);
+  color: var(--bad);
+}
+.flow .ask {
+  border-color: var(--accent);
+}
+.flow .choice .led {
+  margin-right: 7px;
+  vertical-align: -1px;
+}
+.flow .flash {
+  animation: flash 1.6s;
+}
+@keyframes flash {
+  0%,
+  60% {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+/* A row that opens: a cause with its level, a fault code */
+:is(.causes, .codes) details {
+  border-bottom: 1px solid var(--line);
+}
+:is(.causes, .codes) details:last-child {
+  border-bottom: 0;
+}
+:is(.causes, .codes) summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 9px 0;
+  font-size: 0.93rem;
+}
+:is(.causes, .codes) summary::-webkit-details-marker {
+  display: none;
+}
+:is(.causes, .codes) summary b {
+  font-weight: 600;
+}
+:is(.causes, .codes) details > div {
+  display: grid;
+  gap: 6px;
+  padding-bottom: 12px;
+  font-size: 0.88rem;
+}
+.causes summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 48px 88px;
+  gap: 10px;
+  align-items: center;
+}
+.causes summary span:last-child {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.meter {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 3px;
+}
+.meter i {
+  height: 8px;
+  border-radius: 2px;
+  background: var(--led-off);
+}
+[data-level='1'] i:nth-child(-n + 1),
+[data-level='2'] i:nth-child(-n + 2) {
+  background: var(--led-y);
+}
+[data-level='3'] i:nth-child(-n + 3) {
+  background: var(--led-o);
+}
+[data-level='4'] i {
+  background: var(--led-r);
+}
+[data-level='0'] summary b {
+  font-weight: 400;
+  color: var(--muted);
+}
+#diag td.c {
+  white-space: nowrap;
+}
+#diag td .pill {
+  margin-right: 4px;
+}
+/* On a phone a wide table becomes a list: the event, the short cells in one line under it, the long ones below */
+@media (max-width: 560px) {
+  #diag :is(th, td) {
+    padding: 6px 8px;
+    font-size: 0.84rem;
+  }
+  .stack thead {
+    display: none;
+  }
+  .stack,
+  .stack tbody {
+    display: block;
+  }
+  #diag .stack tr {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    padding: 9px 10px;
+    border-bottom: 1px solid var(--line);
+  }
+  #diag .stack tr:last-child {
+    border-bottom: 0;
+  }
+  #diag .stack td {
+    padding: 0;
+    border: 0;
+    color: var(--muted);
+  }
+  #diag .stack td:first-child {
+    flex: 1 0 100%;
+    color: var(--ink);
+  }
+  .stack .fix::before {
+    content: '→ ';
+  }
+}
+@media (max-width: 340px) {
+  #diag :is(th, td) {
+    padding-inline: 4px;
+    font-size: 0.78rem;
+  }
+}
+@media (min-width: 861px) {
+  #dgSide {
+    position: sticky;
+    top: calc(var(--bar) + 12px);
+    max-height: calc(100vh - var(--bar) - 24px);
+    overflow: auto;
+  }
+}
+@media (max-width: 860px) {
+  .diag {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #dgPick {
+    display: grid;
+    grid-template-columns: 20px minmax(0, 1fr) 20px;
+    min-height: 40px;
+  }
+  #dgPick span {
+    padding-block: 7px;
+    text-align: center;
+    white-space: normal;
+  }
+  #diag:not(.picking) #dgList {
+    display: none;
+  }
+  #dgItems .one span {
+    display: none;
+  }
+  #dgItems .choices:not(.one) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #dgItems .choices:not(.one) > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
 /* Wiring: the colours of wires and jackets are the same in both themes */
 .wiring {
   max-width: 460px;

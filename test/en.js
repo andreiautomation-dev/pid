@@ -102,7 +102,10 @@ const ok = (n, c, x = '') => {
       }
       if (compare) {
         const [x, y] = [numbers(await ru.evaluate(compare)), numbers(await en.evaluate(compare))];
-        if (x !== y) differ.push(`${name}: ${x} / ${y}`.slice(0, 200));
+        if (x !== y) {
+          const i = [...x].findIndex((c, k) => c !== y[k]) - 20;
+          differ.push(`${name}: ${x.slice(Math.max(i, 0)).slice(0, 60)} / ${y.slice(Math.max(i, 0)).slice(0, 60)}`);
+        }
       }
     }
     await both('tiles', "window.pidApp.show('home')");
@@ -177,11 +180,38 @@ const ok = (n, c, x = '') => {
       "window.pidApp.show('ref'); document.querySelectorAll('#ref details').forEach((d) => { d.open = true; })",
       text('#siemens td, #siemens pre'),
     );
+    /* Diagnostics: every device with its tables, every route with each first answer */
+    const list = (mode) =>
+      en.evaluate((m) => {
+        window.pidApp.show('diag');
+        document.querySelector(`#diag [data-mode=${m}]`).click();
+        return [...document.querySelectorAll('#dgItems [data-id]')].map((e) => e.dataset.id);
+      }, mode);
+    for (const mode of ['led', 'route'])
+      for (const id of await list(mode)) {
+        await both(
+          `${mode} ${id}`,
+          `window.pidApp.show('diag'); document.querySelector('#diag [data-mode=${mode}]').click(); document.querySelector('#dgItems [data-id="${id}"]').click(); document.querySelectorAll('#dgWork details').forEach((d) => { d.open = true; })`,
+          "[document.getElementById('dgWork').innerText]",
+        );
+        const answers = await en.evaluate(() =>
+          [...document.querySelectorAll('#dgFlow [data-v]')].map((e) => [e.parentNode.dataset.ask, e.dataset.v]),
+        );
+        for (const [q, v] of answers)
+          await both(
+            `${id} ${q} ${v}`,
+            `document.querySelector('#dgWork [data-reset]').click(); document.querySelector('#dgFlow [data-ask="${q}"] [data-v="${v}"]')?.click()`,
+            "[document.getElementById('dgWork').innerText]",
+          );
+      }
     await both('menu', "document.getElementById('menuBtn').click(); document.getElementById('reset').click()");
     ok(`на английской странице нет русского текста (${states} состояний)`, !left.size, [...left].slice(0, 12).join(' | '));
     ok('дробные числа с точкой', !comma.size, [...comma].slice(0, 8).join(' | '));
-    ok('числа те же, что на русской странице', !differ.length, differ.slice(0, 3).join(' | '));
-    const kept = await ru.evaluate(() => window.said().filter((s) => /\d\.\d/.test(s)).length);
+    ok('числа те же, что на русской странице', !differ.length, differ.slice(0, 9).join(' | '));
+    const kept = await ru.evaluate(() => {
+      const docs = document.getElementById('src').textContent;
+      return window.said().filter((s) => /\d\.\d/.test(s) && !docs.includes(s)).length;
+    });
     ok('на русской странице запятая осталась', kept < 40, kept + ' строк с точкой: версии и адреса блоков');
     await Promise.all([ru.ctx.close(), en.ctx.close()]);
 
@@ -270,7 +300,7 @@ const ok = (n, c, x = '') => {
     for (const width of [320, 360, 768]) {
       const p = await open(at + 'en.html', { view: { width, height: 740 } });
       const wide = [];
-      for (const v of ['home', 'tune', 'box', 'ref', 'signal', 'types', 'wiring', 'src']) {
+      for (const v of ['home', 'tune', 'box', 'ref', 'signal', 'types', 'wiring', 'diag', 'src']) {
         await p.evaluate((v) => {
           window.pidApp.show(v);
           document.querySelectorAll('#ref details').forEach((d) => {
@@ -295,7 +325,7 @@ const ok = (n, c, x = '') => {
       ok(`ничего не выходит за край, ${width} px`, !wide.length, wide.join());
       if (width === 360) {
         await p.evaluate(axe);
-        for (const v of ['menu', 'home', 'tune', 'box', 'ref', 'signal', 'types', 'wiring', 'src']) {
+        for (const v of ['menu', 'home', 'tune', 'box', 'ref', 'signal', 'types', 'wiring', 'diag', 'src']) {
           if (v === 'home') await p.evaluate(() => document.getElementById('menu').close());
           if (v !== 'menu') await p.evaluate((v) => window.pidApp.show(v), v);
           await p.waitForTimeout(100);

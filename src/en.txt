@@ -3942,3 +3942,4059 @@ a device and a switch
 
 с ним подходит и прямой
 with it a straight cord works too
+
+<b>Диагностика</b>
+<b>Diagnostics</b>
+
+Светодиоды и поиск причины
+LEDs and cause search
+
+Диагностика
+Diagnostics
+
+Способ поиска
+Way of searching
+
+Светодиоды
+LEDs
+
+Маршрут поиска
+Search route
+
+Ничего не найдено
+Nothing found
+
+Реакция CPU, если OB ошибки не загружен
+CPU response when an error OB is not loaded
+
+Событие
+Event
+
+Без OB
+Without OB
+
+Превышено время цикла (часто много прерываний одновременно)
+Cycle time exceeded (often many interrupts at once)
+
+С OB80 тоже STOP, если двойное время цикла превышено без перезапуска контроля (SFC 43)
+STOP also with OB80 when twice the cycle time is exceeded without restarting the monitoring (SFC 43)
+
+Прерывание сработало, а его OB не загружен (OB10, OB20, OB40, OB55–57)
+An interrupt occurred but its OB is not loaded (OB10, OB20, OB40, OB55–57)
+
+Доступ к отсутствующему или неисправному модулю при обновлении образа процесса
+Access to a missing or faulty module during the process image update
+
+Модуль снят или установлен в центральной стойке в RUN
+Module removed or inserted in the central rack in RUN
+
+OB не вызывается. Закрепить модули винтами, перезапустить CPU
+No OB is called. Screw the modules tight, restart the CPU
+
+Модуль снят/установлен на PROFIBUS DP в RUN
+Module removed or inserted on PROFIBUS DP in RUN
+
+OB86 (через GSD — OB82)
+OB86 (with GSD — OB82)
+
+Модуль снят/установлен на PROFINET IO в RUN
+Module removed or inserted on PROFINET IO in RUN
+
+OB83 (+OB86 для ET 200S)
+OB83 (+OB86 for ET 200S)
+
+Диагностическое прерывание модуля
+Diagnostic interrupt of a module
+
+Отказ станции DP / IO device
+Failure of a DP station or IO device
+
+Ошибка программы: блок не загружен, неверный номер блока/таймера/счётчика, доступ не в ту область
+Program error: block not loaded, wrong number of a block, timer or counter, access to the wrong area
+
+Ошибка доступа к периферии
+I/O access error
+
+Проверить адресацию модулей в HW Config или отказ модуля, DP slave, IO device
+Check the module addresses in HW Config, or a module, DP slave or IO device has failed
+
+Ошибка обмена global data
+Global data communication error
+
+Неисправная SIMATIC MMC
+Faulty SIMATIC MMC
+
+и запрос сброса памяти. Заменить MMC, сбросить память, загрузить программу
+and a request for memory reset. Replace the MMC, reset the memory, download the program
+
+Превышено время цикла, ошибка запроса OB, переполнение буфера стартовой информации
+Cycle time exceeded, OB request error, overflow of the start information buffer
+
+Блок питания: разряжена батарея, нет резервного напряжения, отказ 24 В
+Power supply: battery empty, no backup voltage, 24 V failure
+
+Запрос на обслуживание (через диагностическое прерывание)
+Maintenance request (through a diagnostic interrupt)
+
+Снятие/установка SM, неверный тип модуля
+SM removed or inserted, wrong module type
+
+Аппаратная ошибка CPU (ошибка памяти обнаружена и устранена)
+CPU hardware fault (memory error detected and corrected)
+
+Вызван класс приоритета без OB; нет/неисправен instance DB для SFB; ошибка обновления образа процесса
+A priority class was called without its OB; instance DB of an SFB missing or faulty; error in the process image update
+
+Отказ стойки расширения, сегмента DP, подсистемы PROFINET IO, IM или кабеля
+Failure of an expansion rack, DP segment, PROFINET IO subsystem, IM or cable
+
+Ошибка связи global data, доступ к DB
+Global data communication error, DB access
+
+Прерывание выполнения: глубина вложенности, B stack, локальные данные
+Execution aborted: nesting depth, B stack, local data
+
+Ошибка программы: BCD, длина/граница области, выравнивание, запись, номер таймера/счётчика/блока, блок не загружен
+Program error: BCD, length or limit of an area, alignment, write access, number of a timer, counter or block, block not loaded
+
+Ошибка кода MC7 (неверный код операции, переход за конец блока)
+MC7 code error (invalid operation code, jump beyond the end of the block)
+
+Нужен перезапуск или сброс памяти
+Restart or memory reset required
+
+Ошибка доступа: отказ модуля SM/FM/CP, ошибка чтения/записи периферии
+Access error: SM, FM or CP module failed, I/O read or write error
+
+Отказ модуля SM/FM/CP: прямой доступ / обновление образа
+SM, FM or CP module failed: direct access / image update
+
+Вызов OB, запись в буфер
+OB is called, entry in the buffer
+
+Превышено время цикла, ошибка запроса OB, ошибка time-of-day
+Cycle time exceeded, OB request error, time-of-day error
+
+Блок питания: батарея, резервное напряжение, 24 В
+Power supply: battery, backup voltage, 24 V
+
+Диагностическое прерывание
+Diagnostic interrupt
+
+Аппаратная ошибка CPU; ошибки передачи по redundant link
+CPU hardware fault; transfer errors on the redundant link
+
+Класс приоритета без OB, instance DB SFB
+Priority class without its OB, instance DB of an SFB
+
+Отказ стойки/станции: питание стойки расширения, подсеть PROFIBUS, сегмент связи
+Rack or station failure: power of an expansion rack, PROFIBUS subnet, communication segment
+
+Ошибка связи (синхронизация времени, доступ к DB)
+Communication error (time synchronization, DB access)
+
+Прерывание выполнения (глубина вложенности, стеки, локальные данные)
+Execution aborted (nesting depth, stacks, local data)
+
+Ошибка программы
+Program error
+
+Ошибка кода MC7
+MC7 code error
+
+Перезапуск или сброс памяти
+Restart or memory reset
+
+<b>Важно.</b> Siemens требует всегда загружать в S7-400H OB 70 (ошибка резервирования I/O), OB 72 (ошибка резервирования CPU), OB 80, 82, 83, 85, 86, 87, 88, 121 и 122. Без них H-система при ошибке уходит в STOP.
+<b>Important.</b> Siemens requires these OBs to be always loaded in the S7-400H: OB 70 (I/O redundancy error), OB 72 (CPU redundancy error), OB 80, 82, 83, 85, 86, 87, 88, 121 and 122. Without them the H system goes to STOP on an error.
+
+Реакция CPU на ошибки
+CPU response to errors
+
+Реакция
+Response
+
+Превышено максимальное время цикла, OB80 нет
+Maximum cycle time exceeded, no OB80
+
+Другие ошибки времени, OB80 нет
+Other time errors, no OB80
+
+Время цикла превышено дважды в одном цикле без RE_TRIGR
+Cycle time exceeded twice in one cycle without RE_TRIGR
+
+сразу, даже с OB80
+at once, even with OB80
+
+Диагностическая ошибка, OB82 нет
+Diagnostic error, no OB82
+
+ошибка игнорируется
+the error is ignored
+
+PROFINET/PROFIBUS: отказ стойки или станции, снятие/установка модуля, ошибка доступа к I/O
+PROFINET/PROFIBUS: rack or station failure, module removed or inserted, I/O access error
+
+запись в буфер диагностики
+entry in the diagnostic buffer
+
+Запись в буфер создаётся независимо от наличия OB80.
+The buffer entry is made whether or not OB80 exists.
+
+Реакция CPU, если OB ошибки нет
+CPU response when there is no error OB
+
+Превышено максимальное время цикла
+Maximum cycle time exceeded
+
+Если цикл не закончился и за дополнительное максимальное время — STOP даже с OB80
+If the cycle does not end within the additional maximum time either, STOP even with OB80
+
+Снятие/установка модуля
+Module removed or inserted
+
+Ошибка стойки / станции
+Rack or station error
+
+Ошибка программы (только глобальная обработка)
+Program error (global error handling only)
+
+Ошибка доступа к периферии (только глобальная обработка)
+I/O access error (global error handling only)
+
+ER и MT мигают по очереди: код ошибки конфигурации
+ER and MT flash in turn: configuration error code
+
+Так IM показывает отсутствие server module и ошибки шины. Этот код важнее всех остальных состояний ER и MT и повторяется, пока причина не устранена.
+This is how the IM reports a missing server module and bus errors. This code has priority over all other states of ER and MT and repeats until the cause is removed.
+
+Шаг
+Step
+
+ER и MT мигают 3 раза с частотой 0,5 Гц
+ER and MT flash 3 times at 0.5 Hz
+
+Начало: сейчас будет тип ошибки
+Start: the error type follows
+
+MT мигает с частотой 1 Гц
+MT flashes at 1 Hz
+
+Тип ошибки (число миганий)
+Error type (number of flashes)
+
+ER и MT мигают 3 раза с частотой 2 Гц
+ER and MT flash 3 times at 2 Hz
+
+Сейчас будет место ошибки
+The error location follows
+
+ER мигает с частотой 1 Гц
+ER flashes at 1 Hz
+
+Десятки номера
+Tens of the number
+
+Единицы номера
+Units of the number
+
+Место
+Location
+
+Причина
+Cause
+
+Число снятых модулей ввода-вывода (показывается начиная с двух). Проверить состав ET 200SP
+Number of removed I/O modules (shown from two on). Check the ET 200SP configuration
+
+Нет server module; обрыв шины; КЗ связи на шине
+No server module; bus interrupted; bus communication short-circuited
+
+Диагностические сообщения (на примере DI 16x24VDC ST)
+Diagnostic messages (example: DI 16x24VDC ST)
+
+Сообщение
+Message
+
+Что сделать
+What to do
+
+Слишком большое сопротивление цепи датчика; обрыв между модулем и датчиком; канал не подключён
+Resistance of the sensor circuit too high; wire break between the module and the sensor; channel not connected
+
+Другой тип датчика или монтаж (больше сечение); подключить кабель; отключить диагностику или поставить на контакты датчика резистор 25–45 кОм
+Another sensor type or wiring (larger cross-section); connect the cable; disable the diagnostics or put a 25–45 kΩ resistor across the sensor contacts
+
+Модуль не может обработать параметры канала, неверная параметризация
+The module cannot process the channel parameters, incorrect parameter assignment
+
+Исправить параметризацию
+Correct the parameter assignment
+
+Нет или мало L+
+L+ missing or too low
+
+Проверить L+ на BaseUnit и тип BaseUnit
+Check L+ on the BaseUnit and the BaseUnit type
+
+У других модулей набор сообщений свой.
+Other modules have their own set of messages.
+
+Аналоговые значения 4–20 мА в формате S7
+Analog values 4–20 mA in S7 format
+
+Десят.
+Decimal
+
+Ток
+Current
+
+Диапазон
+Range
+
+&gt; 22,81 мА
+&gt; 22.81 mA
+
+22,81 мА
+22.81 mA
+
+Overrange (верх)
+Overrange (high)
+
+20 мА
+20 mA
+
+Номинал (верх)
+Nominal (high)
+
+4 мА
+4 mA
+
+Номинал (низ)
+Nominal (low)
+
+1,185 мА
+1.185 mA
+
+Underrange (низ)
+Underrange (low)
+
+&lt; 1,185 мА
+&lt; 1.185 mA
+
+Что модуль S7-1500/ET 200MP выдаёт при обрыве
+What an S7-1500/ET 200MP module returns on a wire break
+
+Настройка диагностики
+Diagnostics setting
+
+Wire break включена (Overflow/Underflow — любая)
+Wire break enabled (Overflow/Underflow: any)
+
+Сообщение Wire break / Open circuit. Wire break важнее Overflow/Underflow
+Message Wire break / Open circuit. Wire break has priority over Overflow/Underflow
+
+Wire break выключена, Overflow/Underflow включена
+Wire break disabled, Overflow/Underflow enabled
+
+Значение после выхода из зоны underrange; сообщение Low limit violated
+Value after leaving the underrange; message Low limit violated
+
+Обе выключены
+Both disabled
+
+Значение после выхода из зоны underrange
+Value after leaving the underrange
+
+У других модулей значения при обрыве могут отличаться.
+Other modules may return other values on a wire break.
+
+Коды неисправностей SINAMICS
+SINAMICS fault codes
+
+Поиск кода
+Search for a code
+
+Текущий код в r2131. Буфер: r0945 код, r0949 значение, r0948 время в мс. Источник квитирования p2103. Коды даны для G120C, у другого CU возможны отличия.
+The active code is in r2131. Buffer: r0945 code, r0949 value, r0948 time in ms. Acknowledgement source p2103. The codes are given for the G120C, another CU may differ.
+
+не горит
+off
+
+горит
+on
+
+горит зелёным
+green
+
+горит жёлтым
+yellow
+
+горит красным
+red
+
+горит оранжевым
+orange
+
+мигает
+flashing
+
+мигает зелёным
+flashing green
+
+мигает красным
+flashing red
+
+мигает жёлтым
+flashing yellow
+
+мигает жёлтым/зелёным
+flashing yellow/green
+
+мигает 0,5 Гц
+flashing 0.5 Hz
+
+мигает 2 Гц
+flashing 2 Hz
+
+медленно мигает зелёным
+slow green
+
+медленно мигает красным
+slow red
+
+медленно мигает жёлтым
+slow yellow
+
+быстро мигает красным
+fast red
+
+быстро мигает жёлтым
+fast yellow
+
+мигает жёлтым с переменной частотой
+yellow, varying frequency
+
+Контроллеры
+Controllers
+
+групповая ошибка
+group error
+
+внутреннее 5 В
+internal 5 V
+
+CPU с PN
+CPU with PN
+
+Нет питания CPU
+CPU has no power
+
+Проверить, что блок питания подключён к сети и включён
+Check that the power supply is connected to the mains and switched on
+
+CPU в STOP
+CPU in STOP
+
+Запустить CPU
+Start the CPU
+
+CPU в STOP из-за ошибки
+CPU in STOP because of an error
+
+Прочитать буфер диагностики
+Read the diagnostic buffer
+
+Сверить с таблицей реакций CPU ниже: какой OB ошибки не загружен
+Compare with the table of CPU responses below: which error OB is not loaded
+
+CPU запрашивает сброс памяти (MRES)
+CPU requests a memory reset (MRES)
+
+Выполнить сброс памяти переключателем режимов
+Reset the memory with the mode selector
+
+CPU выполняет сброс памяти
+CPU is resetting its memory
+
+Дождаться окончания
+Wait until it ends
+
+CPU в режиме запуска (startup)
+CPU is starting up (startup)
+
+Перенос блоков MC7 из загрузочной памяти в рабочую
+MC7 blocks are copied from the load memory to the work memory
+
+RUN и STOP мигают 0,5 Гц, пока CPU не дойдёт до STOP
+RUN and STOP flash at 0.5 Hz until the CPU reaches STOP
+
+CPU остановлен на программной точке останова (breakpoint)
+CPU halted at a programmed breakpoint
+
+Аппаратная или программная ошибка
+Hardware or software error
+
+Сверить с таблицей реакций CPU ниже
+Compare with the table of CPU responses below
+
+Запрос на обслуживание (PROFINET)
+Maintenance request (PROFINET)
+
+IRT: отказ sync master, потеря синхронизации своей станции или IO device
+IRT: failure of the sync master, own station or an IO device out of sync
+
+Прочие запросы PROFINET IO, например большое затухание в оптике
+Other PROFINET IO requests, for example high attenuation in an optical link
+
+MRP: нет или прервана связь между портами кольца, отказ MRP client, в кольце несколько redundancy manager
+MRP: no link or a broken link between the ring ports, failure of an MRP client, several redundancy managers in the ring
+
+Включена функция Force
+Force is active
+
+Активирован тест мигания узла (node flashing test)
+Node flashing test is active
+
+Это не ошибка
+This is not an error
+
+Внутренняя системная ошибка CPU
+Internal system error of the CPU
+
+Переключатель режимов в STOP
+Set the mode selector to STOP
+
+Выключить и включить питание
+Switch the power off and on
+
+Прочитать буфер диагностики в STEP 7
+Read the diagnostic buffer in STEP 7
+
+Для CPU от V2.8 прочитать service data
+For a CPU from V2.8, read the service data
+
+Обратиться в Siemens
+Contact Siemens
+
+В CPU нет действующей прошивки
+The CPU has no valid firmware
+
+Обновить прошивку с Micro Memory Card
+Update the firmware from a Micro Memory Card
+
+Ошибка шины на интерфейсе
+Bus error on the interface
+
+PROFIBUS DP: КЗ или обрыв кабеля, разные скорости при нескольких DP master, КЗ на шине. Проверить кабель, диагностические данные, конфигурацию
+PROFIBUS DP: short circuit or break in the cable, different baud rates with several DP masters, short circuit on the bus. Check the cable, the diagnostic data, the configuration
+
+PROFINET (BF2/BF3): нет связи с подсетью или коммутатором, неверная скорость, не включён full duplex. Проверить кабель, что модуль подключён к коммутатору, а не к хабу, 100 Мбит/с full duplex
+PROFINET (BF2/BF3): no link to the subnet or switch, wrong speed, full duplex not enabled. Check the cable, that the module is connected to a switch and not to a hub, 100 Mbit/s full duplex
+
+Вызывается OB86 (если до ошибки станции работали). Без OB86 — STOP
+OB86 is called (if the stations worked before the error). Without OB86: STOP
+
+Не отвечают станции (CPU — DP master или IO controller)
+Stations do not respond (CPU is DP master or IO controller)
+
+Отказ подключённой станции, хотя бы один slave / IO device недоступен, или ошибка конфигурации
+A connected station has failed, at least one slave / IO device cannot be reached, or a configuration error
+
+Проверить, что кабель подключён и шина не прервана
+Check that the cable is connected and the bus is not interrupted
+
+Дождаться окончания запуска CPU. Если мигает дальше — проверить станции и их диагностику
+Wait until the CPU has started. If it keeps flashing, check the stations and their diagnostics
+
+PROFINET: имя устройства в проекте совпадает с назначенным; у IO devices разные имена и IP-адреса
+PROFINET: the device name in the project matches the assigned one; IO devices have different names and IP addresses
+
+CPU как DP slave: истекло время watchdog, нет связи, неверный адрес или конфигурация
+CPU as DP slave: watchdog time expired, no communication, wrong address or configuration
+
+Вызывается OB86. Без OB86 — STOP
+OB86 is called. Without OB86: STOP
+
+CPU 41x (не H)
+CPU 41x (not H)
+
+внутренняя ошибка
+internal error
+
+внешняя ошибка
+external error
+
+модуль интерфейса 1/2
+interface module 1/2
+
+CPU в RUN
+CPU in RUN
+
+Программа не выполняется, возможен перезапуск
+The program is not executed, a restart is possible
+
+Если STOP из-за ошибки, горит также INTF или EXTF — читать буфер диагностики
+If the STOP was caused by an error, INTF or EXTF is also on: read the diagnostic buffer
+
+CPU неисправен
+CPU is faulty
+
+Мигают также INTF, EXTF, FRCE, BUS1F, BUS5F, IFM1F
+INTF, EXTF, FRCE, BUS1F, BUS5F and IFM1F also flash
+
+HOLD, вызванный тестовой функцией
+HOLD caused by a test function
+
+Выполняется тёплый / холодный / горячий перезапуск
+Warm, cold or hot restart in progress
+
+Может занять минуту и больше — зависит от длины вызванного OB
+May take a minute or more, depending on the length of the called OB
+
+Если CPU так и не перешёл в RUN, возможна ошибка конфигурации системы
+If the CPU still does not go to RUN, there may be an error in the system configuration
+
+CPU занят внутренними процессами, доступ к нему закрыт до окончания
+CPU is busy with internal processes and cannot be accessed until they end
+
+Включение CPU с большим числом блоков (с зашифрованными блоками дольше)
+Power-up of a CPU with many blocks (longer with encrypted blocks)
+
+Сброс памяти после установки большой карты памяти или при зашифрованных блоках
+Memory reset after inserting a large memory card or with encrypted blocks
+
+CPU запрашивает сброс памяти
+CPU requests a memory reset
+
+Идёт сброс памяти или инициализация после POWER ON
+Memory reset or initialization after POWER ON in progress
+
+Внутренняя ошибка: ошибка программирования или параметрирования, либо идёт CiR
+Internal error: programming or parameter error, or CiR in progress
+
+Буфер диагностики: PLC → Module status
+Diagnostic buffer: PLC → Module status
+
+Внешняя ошибка: причина вне модуля CPU
+External error: the cause is outside the CPU module
+
+Online-вид: какой модуль или станция; батареи блока питания
+Online view: which module or station; batteries of the power supply
+
+Активна команда Force
+Force command is active
+
+Функция мигания узла (node flash test)
+Node flash test function
+
+Требуется обслуживание
+Maintenance required
+
+Подробности — онлайн-справка STEP 7
+For details see the STEP 7 online help
+
+Ошибка на интерфейсе MPI/DP
+Error on the MPI/DP interface
+
+DP1: не отвечают одно или несколько устройств (CPU — DP master) / CPU не опрашивается мастером (CPU — DP slave)
+DP1: one or more devices do not respond (CPU is DP master) / the CPU is not addressed by the master (CPU is DP slave)
+
+Ошибка на интерфейсе PROFIBUS DP
+Error on the PROFIBUS DP interface
+
+DP2: не отвечают одно или несколько устройств (DP master) / CPU не опрашивается мастером (DP slave)
+DP2: one or more devices do not respond (DP master) / the CPU is not addressed by the master (DP slave)
+
+Ошибка на интерфейсе PROFINET IO: система PROFINET IO сконфигурирована, но не подключена
+Error on the PROFINET IO interface: a PROFINET IO system is configured but not connected
+
+PROFINET: не отвечают одно или несколько устройств
+PROFINET: one or more devices do not respond
+
+Ошибка на интерфейсе модуля 1/2
+Error on interface module 1/2
+
+DP на модуле интерфейса: не отвечают slaves (DP master) / CPU не опрашивается (DP slave)
+DP on the interface module: slaves do not respond (DP master) / the CPU is not addressed (DP slave)
+
+резервирование
+redundancy
+
+sync-модуль 1
+sync module 1
+
+sync-модуль 2
+sync module 2
+
+Если STOP из-за ошибки, горит также INTF или EXTF
+If the STOP was caused by an error, INTF or EXTF is also on
+
+Все остальные светодиоды тоже мигают 2 Гц
+All other LEDs also flash at 2 Hz
+
+Запущен холодный/тёплый перезапуск
+Cold or warm restart started
+
+Может занять минуту и больше
+May take a minute or more
+
+Если CPU не переходит в RUN, возможна ошибка конфигурации системы
+If the CPU does not go to RUN, there may be an error in the system configuration
+
+Самотест после POWER ON без буферизации или сброс памяти
+Self-test after unbuffered POWER ON, or memory reset
+
+Самотест длится не менее 10 минут, с большой загрузочной памятью дольше
+The self-test takes at least 10 minutes, longer with a large load memory
+
+Пока идёт самотест, доступа к CPU нет
+During the self-test the CPU cannot be accessed
+
+Режим поиска ошибок (troubleshooting mode)
+Troubleshooting mode
+
+Этот CPU управляет переключаемой периферией (master)
+This CPU controls the switched I/O (master)
+
+CPU в стойке 0
+CPU in rack 0
+
+CPU в стойке 1
+CPU in rack 1
+
+Внутренняя ошибка (программирование или параметрирование)
+Internal error (programming or parameter error)
+
+Буфер диагностики: PLC → Module Information
+Diagnostic buffer: PLC → Module Information
+
+Внешняя ошибка (причина вне модуля CPU)
+External error (the cause is outside the CPU module)
+
+DP1: нет ответа от одного или нескольких slaves (DP master) / CPU не опрашивается (DP slave)
+DP1: no response from one or more slaves (DP master) / the CPU is not addressed (DP slave)
+
+DP2: нет ответа от одного или нескольких slaves (DP master) / CPU не опрашивается (DP slave)
+DP2: no response from one or more slaves (DP master) / the CPU is not addressed (DP slave)
+
+Ошибка синхронизационного модуля 1
+Error of synchronization module 1
+
+Ошибка синхронизационного модуля 2
+Error of synchronization module 2
+
+Связывание CPU (link-up)
+Linking the CPUs (link-up)
+
+Обновление (update)
+Updating (update)
+
+Система резервирована, ошибки резервирования нет
+System is redundant, no redundancy error
+
+Система резервирована, но есть ошибка резервирования I/O
+System is redundant, but there is an I/O redundancy error
+
+Отказ DP master, частичный или полный отказ системы DP master
+Failure of a DP master, partial or complete failure of a DP master system
+
+Потеря резервирования на DP slave
+Loss of redundancy on a DP slave
+
+Питание выключено
+Power is off
+
+Запуск, самотест или обновление прошивки
+Startup, self-test or firmware update
+
+Извлечь карту памяти
+Remove the memory card
+
+MAINT мигает, когда вставлена карта памяти; CPU переходит в STOP
+MAINT flashes when a memory card is inserted; the CPU goes to STOP
+
+Чтобы CPU обработал карту: перевести в RUN, выполнить MRES или выключить и включить питание
+To make the CPU evaluate the card: go to RUN, do an MRES, or switch the power off and on
+
+Например: внутренняя ошибка CPU, ошибка карты памяти, ошибка конфигурации (модули не совпадают с проектом)
+For example: internal CPU error, memory card error, configuration error (modules do not match the project)
+
+Читать буфер диагностики
+Read the diagnostic buffer
+
+Запрошено обслуживание
+Maintenance requested
+
+Неисправная аппаратура
+Hardware is defective
+
+Тест светодиодов или неисправная прошивка CPU
+LED test or defective CPU firmware
+
+Нет или недостаточно питания CPU
+CPU power missing or too low
+
+Проверить питание
+Check the power supply
+
+Произошла ошибка
+An error has occurred
+
+Дисплей CPU: Diagnostics → Diagnostic buffer, или TIA Portal
+CPU display: Diagnostics → Diagnostic buffer, or TIA Portal
+
+Есть диагностическое событие
+A diagnostic event is present
+
+Найти модуль/станцию в Online & diagnostics или на дисплее CPU
+Find the module or station in Online & diagnostics or on the CPU display
+
+Maintenance demanded, активный Force или пауза PROFIenergy
+Maintenance demanded, active Force or PROFIenergy pause
+
+Maintenance demanded: проверить/заменить оборудование в короткий срок
+Maintenance demanded: check or replace the hardware within a short time
+
+Проверить таблицу Force
+Check the Force table
+
+Maintenance required или неверная конфигурация
+Maintenance required or invalid configuration
+
+Maintenance required: проверить/заменить оборудование в обозримый срок
+Maintenance required: check or replace the hardware in the foreseeable future
+
+Обновление прошивки успешно завершено
+Firmware update completed successfully
+
+Программа на SIMATIC Memory Card вызывает ошибку, или CPU неисправен
+The program on the SIMATIC Memory Card causes an error, or the CPU is faulty
+
+CPU выполняет внутренние действия в STOP
+CPU performs internal activities in STOP
+
+Например, запуск после STOP или загрузка программы с SIMATIC Memory Card
+For example, startup after STOP or loading the program from the SIMATIC Memory Card
+
+Запуск (переход STOP → RUN) или загрузка CPU после включения (booting)
+Startup (transition STOP → RUN) or booting of the CPU after power-up
+
+Тест светодиодов при запуске, установке модуля или тест мигания
+LED test at startup or on inserting a module, or the flashing test
+
+Модули ввода-вывода
+I/O modules
+
+сигнальный модуль
+signal module
+
+I/O канал
+I/O channel
+
+Выключено питание со стороны поля (field-side power)
+Field-side power is off
+
+Модуль не сконфигурирован или идёт обновление
+Module is not configured or an update is in progress
+
+Модуль сконфигурирован, ошибок нет
+Module is configured, no errors
+
+Ошибка ввода-вывода (диагностика включена)
+I/O error (diagnostics enabled)
+
+При выключенной диагностике ошибка канала не видна: LED горит зелёным
+With the diagnostics disabled a channel error is not visible: the LED is green
+
+S7-1500 / ET 200MP модуль
+S7-1500 / ET 200MP module
+
+на примере AI 8xU/I/RTD/TC ST
+example: AI 8xU/I/RTD/TC ST
+
+канал
+channel
+
+Нет или мало напряжения на объединительной шине
+Backplane bus voltage missing or too low
+
+Включить CPU и/или блоки питания системы
+Switch on the CPU and/or the system power supplies
+
+Проверить, что U-соединители вставлены
+Check that the U connectors are inserted
+
+Проверить, не установлено ли слишком много модулей
+Check whether too many modules are installed
+
+Модуль запускается: мигает, пока не получит правильные параметры
+Module is starting: flashes until it receives valid parameters
+
+Модуль сконфигурирован
+Module is configured
+
+Ошибка модуля: хотя бы одна ошибка канала, например обрыв
+Module error: at least one channel error, for example a wire break
+
+Прочитать диагностику и устранить ошибку
+Read the diagnostics and remove the error
+
+Аппаратная неисправность
+Hardware defect
+
+Заменить модуль
+Replace the module
+
+Нет или мало L+ на модуле
+L+ on the module missing or too low
+
+Проверить L+
+Check L+
+
+L+ есть и в норме
+L+ present and OK
+
+Канал отключён
+Channel is disabled
+
+Канал сконфигурирован и в норме
+Channel is configured and OK
+
+Ошибка канала, например обрыв (wire break)
+Channel error, for example a wire break
+
+Проверить подключение
+Check the wiring
+
+Или отключить диагностику
+Or disable the diagnostics
+
+ET 200SP модуль
+ET 200SP module
+
+Питание объединительной шины ET 200SP не в норме или выключено
+Backplane bus power of the ET 200SP not OK or off
+
+Проверить питание и интерфейсный модуль
+Check the power supply and the interface module
+
+Параметры модуля не назначены
+Module parameters not assigned
+
+Нет связи с контроллером или модуля нет в конфигурации
+No link to the controller, or the module is not in the configuration
+
+Параметры назначены, диагностики модуля нет
+Parameters assigned, no module diagnostics
+
+Параметры назначены, есть диагностика модуля (хотя бы одна ошибка)
+Parameters assigned, module diagnostics present (at least one error)
+
+Прочитать сообщение в буфере CPU; расшифровка — ниже
+Read the message in the CPU buffer; the meaning is given below
+
+Нет напряжения L+
+No L+ voltage
+
+Проверить L+ на BaseUnit
+Check L+ on the BaseUnit
+
+L+ есть
+L+ present
+
+Станции
+Stations
+
+интерфейсный модуль
+interface module
+
+на BusAdapter
+on the BusAdapter
+
+Нет или мало напряжения питания интерфейсного модуля
+Supply voltage of the interface module missing or too low
+
+Проверить или включить питание
+Check or switch on the power supply
+
+КЗ в питании объединительной шины или соединения шины
+Short circuit in the backplane bus supply or in the bus connection
+
+Проверить объединительную шину на КЗ
+Check the backplane bus for a short circuit
+
+Тест светодиодов при запуске (около 0,25 с)
+LED test at startup (about 0.25 s)
+
+Модуль не обменивается данными с IO controller
+The module does not exchange data with the IO controller
+
+Модуль деактивирован — активировать в проекте или программой
+The module is deactivated: activate it in the project or by the program
+
+Модуль не сконфигурирован — сконфигурировать
+The module is not configured: configure it
+
+ET 200SP запускается, конфигурируется или сброшен к заводским настройкам
+The ET 200SP is starting up, being configured, or was reset to the factory settings
+
+Обмен данными с IO controller идёт
+Data exchange with the IO controller is running
+
+Групповая ошибка
+Group error
+
+Ошибки модулей и каналов — прочитать диагностику
+Errors of modules and channels: read the diagnostics
+
+Фактический состав не совпадает с проектом: модуль отсутствует или неисправен, или стоит модуль, которого нет в проекте
+The actual configuration does not match the project: a module is missing or faulty, or a module is present that is not in the project
+
+Недопустимое состояние конфигурации
+Invalid configuration state
+
+Ошибка параметров модуля ввода-вывода — смотреть статус модуля в STEP 7
+Parameter error of an I/O module: see the module status in STEP 7
+
+Запрос на обслуживание
+Maintenance request
+
+Смотреть Maintenance events в руководстве IM
+See Maintenance events in the manual of the IM
+
+Идёт тест мигания узла (node flash test)
+Node flash test in progress
+
+Неисправность аппаратуры или прошивки
+Hardware or firmware fault
+
+Перезапустить: выключить и включить питание
+Restart: switch the power off and on
+
+Обновить прошивку
+Update the firmware
+
+Не помогло — обратиться в Siemens Industry Online Support, заменить модуль
+If this does not help, contact Siemens Industry Online Support, replace the module
+
+Service data читаются из TIA Portal начиная с V18
+Service data can be read from TIA Portal V18 or later
+
+Напряжения питания нет или оно слишком низкое
+Supply voltage missing or too low
+
+Нет Ethernet-соединения с партнёром (например, IO controller)
+No Ethernet connection to the partner (for example, the IO controller)
+
+Проверить кабель до коммутатора/контроллера, не отключён ли порт
+Check the cable to the switch or controller and whether the port is disabled
+
+Ethernet-соединение с партнёром есть
+Ethernet connection to the partner is present
+
+интерфейсный модуль PROFIBUS DP, в том числе в резервированной паре
+PROFIBUS DP interface module, also in a redundant pair
+
+BF / BF1, шина
+BF / BF1, bus
+
+активный IM
+active IM
+
+питание
+power
+
+Нет напряжения на IM 153-2 или аппаратная неисправность IM
+No voltage at the IM 153-2, or an IM hardware fault
+
+Включить блок питания или заменить IM 153-2
+Switch on the power supply or replace the IM 153-2
+
+На IM 153-2 есть напряжение, IM работает
+Voltage is present at the IM 153-2, the IM is working
+
+Аппаратный сброс IM после включения
+Hardware reset of the IM after power-up
+
+Тест аппаратуры после включения
+Hardware test after power-up
+
+Идёт обновление операционной системы
+Operating system update in progress
+
+Обновление операционной системы успешно завершено
+Operating system update completed successfully
+
+IM 153-2Bx00: извлечь SIMATIC Micro Memory Card и выключить IM
+IM 153-2Bx00: remove the SIMATIC Micro Memory Card and switch the IM off
+
+Внешняя ошибка, например неподходящая операционная система или Micro Memory Card
+External error, for example an unsuitable operating system or Micro Memory Card
+
+Использовать подходящую операционную систему
+Use a suitable operating system
+
+IM 153-2Bx00: не извлекать Micro Memory Card во время обновления
+IM 153-2Bx00: do not remove the Micro Memory Card during the update
+
+Внутренняя ошибка, например при записи файлов обновления
+Internal error, for example while writing the update files
+
+Повторить обновление
+Repeat the update
+
+Если ошибка повторяется, неисправна внутренняя память
+If the error returns, the internal memory is faulty
+
+IM неверно сконфигурирован: нет обмена с DP master
+IM configured incorrectly: no data exchange with the DP master
+
+Причины: неверный PROFIBUS-адрес, помехи на шине
+Causes: wrong PROFIBUS address, interference on the bus
+
+Проверить адрес на IM и в проекте STEP 7
+Check the address on the IM and in the STEP 7 project
+
+Проверить длину кабеля для скорости и терминаторы
+Check the cable length for the baud rate and the terminators
+
+Нет связи с DP master (поиск скорости): обмен по PROFIBUS прерван
+No connection to the DP master (baud rate search): PROFIBUS communication interrupted
+
+Проверить конфигурацию шины
+Check the bus configuration
+
+Проверить, вставлен ли штекер или оптика
+Check that the bus connector or the fiber is plugged in
+
+Проверить кабель или оптику до DP master
+Check the cable or the fiber to the DP master
+
+Выключить и включить 24 В на блоке питания
+Switch the 24 V off and on at the power supply
+
+Конфигурация ET 200M не совпадает с фактической
+The ET 200M configuration does not match the actual one
+
+Модуль отсутствует, неисправен или стоит несконфигурированный модуль
+A module is missing or faulty, or a module is present that is not configured
+
+Проверить конфигурацию в STEP 7
+Check the configuration in STEP 7
+
+Недопустимый PROFIBUS-адрес
+Invalid PROFIBUS address
+
+Установить на IM адрес от 1 до 125
+Set an address from 1 to 125 on the IM
+
+Горит SF у модуля SM/FM — ошибка или диагностика модуля S7-300; не горит — неисправен IM 153-2
+SF of an SM/FM is on: error or diagnostics of the S7-300 module; it is off: the IM 153-2 is faulty
+
+Обмен с DP master и модулями ввода-вывода идёт; в резервированной паре это активный IM
+Data exchange with the DP master and the I/O modules is running; in a redundant pair this is the active IM
+
+Напряжение есть; в резервированной паре это пассивный IM, обмена с модулями нет
+Voltage is present; in a redundant pair this is the passive IM, it does not exchange data with the modules
+
+Пассивный IM не готов к безударному переключению, например его CPU в STOP
+The passive IM is not ready for bumpless switchover, for example its CPU is in STOP
+
+Перевести H-систему в режим redundant
+Bring the H system to redundant mode
+
+После перехода в redundant SF мигает ещё 20 с: длительность сбоя оценивать по BF
+After the change to redundant SF flashes for another 20 s: judge the length of the fault by BF
+
+IM 153-2 несовместим с парным IM в текущем режиме
+The IM 153-2 is not compatible with its partner IM in the current mode
+
+Совместимость версий обоих IM проверить по руководству ET 200M
+Check the compatibility of both IM versions in the ET 200M manual
+
+Приводы
+Drives
+
+только PN
+PN only
+
+Временное состояние после включения питания
+Temporary state after power-up
+
+Преобразователь без неисправностей
+Converter without faults
+
+Ввод в эксплуатацию или сброс к заводским настройкам
+Commissioning or reset to the factory settings
+
+Активна неисправность
+A fault is active
+
+Код: панель или r0945 / r2131; значение r0949
+Code: operator panel or r0945 / r2131; value r0949
+
+Расшифровка кода — в таблице ниже
+The code is explained in the table below
+
+Идёт обновление прошивки
+Firmware update in progress
+
+Ожидание выключения и включения питания после обновления прошивки
+Waiting for the power to be switched off and on after a firmware update
+
+Обмен данными с системой управления идёт
+Data exchange with the control system is running
+
+Интерфейс полевой шины не используется
+The fieldbus interface is not used
+
+Полевая шина сконфигурирована неправильно
+The fieldbus is configured incorrectly
+
+BF и RDY мигают синхронно
+BF and RDY flash synchronously
+
+Нет связи с вышестоящим контроллером
+No connection to the higher-level controller
+
+Вероятен F01910 / F08501 — см. таблицу кодов
+F01910 / F08501 is likely, see the table of codes
+
+Неверная карта памяти
+Incorrect memory card
+
+BF и RDY мигают несинхронно
+BF and RDY flash out of step
+
+Обновление прошивки не удалось
+Firmware update failed
+
+Связь по PROFINET без ошибок
+PROFINET communication without errors
+
+Идёт назначение имени устройства
+Device name is being assigned
+
+Нет связи по PROFINET
+No PROFINET connection
+
+Функции безопасности включены, но не активны
+Safety functions are enabled but not active
+
+Функции безопасности активны и без ошибок
+Safety functions are active and without errors
+
+Обнаружена ошибка функции безопасности, выполнена реакция останова
+Error of a safety function detected, stop response performed
+
+Если мониторинг шины отключён (p2040 = 0), BF не горит при любом состоянии связи
+If the bus monitoring is disabled (p2040 = 0), BF stays off whatever the state of the connection
+
+Шина активна, но преобразователь не получает данные процесса
+The bus is active, but the converter receives no process data
+
+BF и RDY мигают одновременно
+BF and RDY flash at the same time
+
+Нет соединения по полевой шине
+No fieldbus connection
+
+Ошибка функции безопасности, выполнена реакция останова
+Error of a safety function, stop response performed
+
+Силовой модуль обнаружил перегрузку по току: неверные параметры регулирования; КЗ или замыкание двигателя на землю; U/f — слишком короткая рампа разгона или номинальный ток двигателя намного больше, чем у силового модуля; провалы сети; нет сетевого дросселя; неверное подключение или превышена длина силовых кабелей; неисправен силовой модуль; обрыв фазы сети. r0949: бит 0–2 — фаза U/V/W, бит 3 — ток в звене постоянного тока
+The power unit detected an overcurrent: incorrect closed-loop control parameters; short circuit or ground fault of the motor; U/f: ramp-up time too short or rated motor current much higher than that of the power unit; line voltage dips; no line reactor; power cables connected incorrectly or too long; power unit defective; line phase lost. r0949: bits 0–2 are phases U/V/W, bit 3 is the DC link current
+
+Проверить данные двигателя, при необходимости ввод в эксплуатацию; схему звезда/треугольник; U/f — увеличить рампу разгона, проверить соотношение токов; качество сети; уменьшить нагрузку; дроссель; силовые кабели на КЗ и землю, их длину; фазы сети; заменить силовой модуль
+Check the motor data, commission again if necessary; star/delta connection; U/f: increase the ramp-up time, check the ratio of the currents; line quality; reduce the load; reactor; power cables for short circuit and ground fault, their length; line phases; replace the power unit
+
+Перенапряжение в звене постоянного тока: двигатель отдаёт слишком много энергии; высокое напряжение сети; обрыв фазы; регулятор Vdc выключен или неверно настроен. r0949 — напряжение звена в момент отключения [0,1 В]
+Overvoltage in the DC link: the motor regenerates too much energy; line voltage too high; phase lost; Vdc controller disabled or set incorrectly. r0949 is the DC link voltage at the time of the trip [0.1 V]
+
+Увеличить время торможения p1121; сглаживание p1130, p1136; включить регулятор Vdc (p1240, p1280) и настроить его динамику; проверить сеть и напряжение звена, p0210 как можно ниже; порядок фаз; фазы сети
+Increase the ramp-down time p1121; rounding p1130, p1136; enable the Vdc controller (p1240, p1280) and adjust its dynamics; check the line and the DC link voltage, p0210 as low as possible; phase sequence; line phases
+
+Пониженное напряжение звена: пропала сеть, напряжение ниже допустимого, обрыв фазы
+Undervoltage in the DC link: line supply lost, voltage below the permissible value, phase lost
+
+Проверить напряжение и фазы сети; p0210
+Check the line voltage and phases; p0210
+
+Перегрев радиатора силового модуля: плохое охлаждение или отказ вентилятора, перегрузка, высокая температура среды, слишком высокая частота ШИМ. r0949 — температура [0,01 °C]
+Heat sink of the power unit too hot: poor cooling or fan failure, overload, high ambient temperature, pulse frequency too high. r0949 is the temperature [0.01 °C]
+
+Работает ли вентилятор, элементы вентилятора, температура среды, нагрузка двигателя; снизить частоту ШИМ p1800, если она выше номинальной. Квитируется только после снятия A05000
+Is the fan running, fan elements, ambient temperature, motor load; reduce the pulse frequency p1800 if it is above the rated one. Can be acknowledged only after A05000 has gone
+
+Перегрузка силового модуля (r0036 = 100 %): номинальный ток превышен слишком долго, не соблюдён цикл нагрузки
+Power unit overload (r0036 = 100 %): rated current exceeded for too long, duty cycle not observed
+
+Снизить длительную нагрузку; адаптировать цикл нагрузки; проверить номинальные токи двигателя и силового модуля; уменьшить ограничение тока p0640; U/f — уменьшить p1341
+Reduce the continuous load; adapt the duty cycle; check the rated currents of the motor and the power unit; reduce the current limit p0640; U/f: reduce p1341
+
+Пульсации напряжения звена выше допустимых: пропала фаза сети, сильная асимметрия фаз, резонанс с индуктивностью сети, сгорел предохранитель фазы, пропала фаза двигателя
+DC link voltage ripple above the permissible value: line phase lost, strong phase asymmetry, resonance with the line inductance, blown phase fuse, motor phase lost
+
+Предохранители силовой цепи; однофазные нагрузки, искажающие сеть; сетевой дроссель против резонанса; p1810/p1806; кабели к двигателю
+Fuses of the power circuit; single-phase loads that distort the line; line reactor against the resonance; p1810/p1806; motor cables
+
+Замыкание на землю: в силовых кабелях, в двигателе, неисправен датчик тока, срабатывание при закрытии тормоза, КЗ тормозного резистора
+Ground fault: in the power cables, in the motor, current sensor defective, trip when the brake closes, short circuit of the braking resistor
+
+Подключение силовых кабелей; двигатель; датчик тока; кабели и контакты тормоза; тормозной резистор; пороги p0287
+Connection of the power cables; motor; current sensor; brake cables and contacts; braking resistor; thresholds p0287
+
+Звено не зарядилось за ожидаемое время: нет сети, не замкнут сетевой контактор, низкое напряжение или неверный p0210, перегрев резисторов предзаряда, замыкание или КЗ в звене, неисправна цепь предзаряда
+The DC link was not charged within the expected time: no line voltage, line contactor open, voltage too low or p0210 incorrect, precharging resistors overheated, ground fault or short circuit in the DC link, precharging circuit defective
+
+Проверить напряжение сети на входных клеммах, контактор, p0210; дать остыть резисторам предзаряда (лучше отключив от сети); соблюдать допустимую частоту предзаряда; звено на КЗ и землю
+Check the line voltage at the input terminals, the contactor, p0210; let the precharging resistors cool down (best disconnected from the line); observe the permissible precharging frequency; DC link for short circuit and ground fault
+
+Перегрев воздуха на входе силового модуля (для воздушного охлаждения предел 55 °C): высокая температура среды, плохое охлаждение, отказ вентилятора
+Air intake of the power unit too hot (limit 55 °C for air cooling): high ambient temperature, poor cooling, fan failure
+
+Вентилятор и его элементы, температура среды. Квитируется только после снятия A05002
+Fan and its elements, ambient temperature. Can be acknowledged only after A05002 has gone
+
+Перегрев внутри преобразователя: охлаждение, вентилятор, перегрузка, температура среды
+Converter too hot inside: cooling, fan, overload, ambient temperature
+
+Вентилятор и его элементы, температура среды. Квитируется после снижения температуры на 5 K ниже предела
+Fan and its elements, ambient temperature. Can be acknowledged when the temperature is 5 K below the limit
+
+Перегрев двигателя: KTY84/PT1000 — превышен порог p0605 или истёк таймер p0606; PTC или биметалл — превышено 1650 Ом или контакт разомкнут. Причины: перегрузка, высокая температура среды, обрыв или не подключён датчик
+Motor too hot: KTY84/PT1000: threshold p0605 exceeded or timer p0606 expired; PTC or bimetal: 1650 Ω exceeded or contact open. Causes: overload, high ambient temperature, sensor broken or not connected
+
+Снизить нагрузку; температура среды и вентиляция двигателя; проводка и подключение PTC или биметаллического контакта
+Reduce the load; ambient temperature and motor ventilation; wiring and connection of the PTC or bimetal contact
+
+Предупреждение: температура двигателя или модели 2 выше порога p0604; PTC — превышено 1650 Ом или контакт разомкнут
+Warning: temperature of the motor or of model 2 above threshold p0604; PTC: 1650 Ω exceeded or contact open
+
+Нагрузка двигателя, температура среды, датчик KTY84/PT1000, модель 2 (p0626…p0628)
+Motor load, ambient temperature, KTY84/PT1000 sensor, model 2 (p0626…p0628)
+
+Превышен допустимый ток двигателя: низкое ограничение тока, неверно настроен регулятор тока; U/f — короткая рампа разгона или большая нагрузка, КЗ или замыкание на землю, несоответствие токов двигателя и силового модуля; включение на вращающийся двигатель без flying restart (p1200)
+Permissible motor current exceeded: current limit too low, current controller set incorrectly; U/f: ramp-up time too short or load too high, short circuit or ground fault, motor and power unit currents do not match; switching on to a rotating motor without flying restart (p1200)
+
+Ограничение тока p0640; U/f — регулятор ограничения тока p1340…p1346; увеличить рампу p1120 или снизить нагрузку; двигатель и кабели на КЗ и землю; звезда/треугольник и данные с шильдика; комбинация силового модуля и двигателя; flying restart p1200
+Current limit p0640; U/f: current limiting controller p1340…p1346; increase the ramp p1120 or reduce the load; motor and cables for short circuit and ground fault; star/delta and rating plate data; combination of power unit and motor; flying restart p1200
+
+Межфазное КЗ или замыкание на землю на выходных клеммах. r0949: 1–3 — КЗ фаз UV/UW/VW, 4 — земля с перегрузкой по току, 5–7 — обрыв фазы U/V/W двигателя, 8 — КЗ с аппаратным отключением. Также срабатывает, если перепутаны сетевой и моторный кабели
+Phase-to-phase short circuit or ground fault at the output terminals. r0949: 1–3 short circuit of phases UV/UW/VW, 4 ground fault with overcurrent, 5–7 motor phase U/V/W open, 8 short circuit with hardware trip. Also trips when the line and motor cables are swapped
+
+Межфазное КЗ на выходе; не перепутаны ли сетевой и моторный кабели; замыкание на землю; подключение кабеля двигателя. При замыкании на землю: не давать импульсы на вращающийся двигатель без flying restart (p1200), увеличить время размагничивания p0347 и задержку снятия импульсов p1228, при необходимости отключить контроль p1901
+Phase-to-phase short circuit at the output; line and motor cables swapped; ground fault; connection of the motor cable. For a ground fault: do not enable the pulses with a rotating motor without flying restart (p1200), increase the de-energizing time p0347 and the pulse suppression delay p1228, disable the monitoring p1901 if necessary
+
+Выполнено условие «внешняя ошибка 1»: фронт 1/0 на p2106
+The condition “external fault 1” is fulfilled: 1/0 edge at p2106
+
+Устранить причину и квитировать. Посмотреть, куда подключён p2106
+Remove the cause and acknowledge. See what p2106 is connected to
+
+Двигатель долго работает на ограничении момента при низкой скорости; или скорость колеблется и регулятор уходит в ограничение; или тепловая защита силового модуля снизила ограничение тока (p0290)
+The motor runs at the torque limit at low speed for a long time; or the speed oscillates and the controller goes to its limit; or the thermal protection of the power unit has reduced the current limit (p0290)
+
+Двигатель вращается свободно; ограничение момента r1538, r1539; разрешения направления для flying restart p1110, p1111; U/f — ограничение тока и время разгона p0640, p1120
+Motor turns freely; torque limits r1538, r1539; direction enables for the flying restart p1110, p1111; U/f: current limit and ramp-up time p0640, p1120
+
+Превышена максимальная допустимая скорость (положительная или отрицательная)
+Maximum permissible speed exceeded (positive or negative)
+
+Положительное направление: r1084, при необходимости p1082; отрицательное: r1087, p1082. Включить предуправление ограничителя скорости (бит 7), увеличить гистерезис сигнала превышения скорости
+Positive direction: r1084, p1082 if necessary; negative: r1087, p1082. Enable the precontrol of the speed limiting controller (bit 7), increase the hysteresis of the overspeed signal
+
+Двигатель «опрокинут» дольше заданного времени
+The motor has been stalled for longer than the set time
+
+Выполнить идентификацию данных двигателя и вращающееся измерение (p1900, r3925); проверить диапазон управления p1755; увеличить p1120, p1121 и ток p1610, p1611; время возбуждения p0346; не отключены ли кабели (A07929); допуск p1745; ограничение тока p0640, r0067, r0289
+Perform the motor data identification and the rotating measurement (p1900, r3925); check the control range p1755; increase p1120, p1121 and the current p1610, p1611; excitation time p0346; are the cables disconnected (A07929); tolerance p1745; current limit p0640, r0067, r0289
+
+Прервано получение уставок по полевой шине: обрыв связи, партнёр выключен; PROFIBUS — master в STOP. Время контроля p2040 (PROFIBUS — также p2047)
+Setpoints from the fieldbus interrupted: connection broken, partner switched off; PROFIBUS: master in STOP. Monitoring time p2040 (also p2047 for PROFIBUS)
+
+Восстановить связь и включить партнёра; при необходимости изменить p2040; PROFIBUS — перевести master в RUN, при повторении проверить контроль ответа в HW Config; работа через Y-Link — в параметрах устройства должен быть DP alarm mode = DPV1
+Restore the connection and switch the partner on; change p2040 if necessary; PROFIBUS: set the master to RUN, if it happens again check the response monitoring in HW Config; behind a Y-Link the device parameters must have DP alarm mode = DPV1
+
+Прервано получение уставок по PROFINET: обрыв связи, контроллер выключен или в STOP
+Setpoints from PROFINET interrupted: connection broken, controller switched off or in STOP
+
+Восстановить связь и перевести контроллер в RUN; при повторении проверить время обновления в конфигурации шины
+Restore the connection and set the controller to RUN; if it happens again, check the update time in the bus configuration
+
+При управлении с ПК (master control) не пришёл признак жизни за время контроля; управление вернулось к BICO
+During control from a PC (master control) no sign of life came within the monitoring time; control returned to BICO
+
+Увеличить время контроля на ПК или отключить контроль: Commissioning → Control panel → Fetch master control. Время должно быть как можно короче
+Increase the monitoring time on the PC or disable the monitoring: Commissioning → Control panel → Fetch master control. The time must be as short as possible
+
+Сработал регулятор Vdc_max: время торможения автоматически увеличено, чтобы удержать напряжение звена
+The Vdc_max controller is active: the ramp-down time was increased automatically to hold the DC link voltage
+
+Если вмешательство не нужно: увеличить время торможения или отключить Vdc_max (p1240 = 0 векторное, p1280 = 0 U/f). Если время менять нельзя — тормозной прерыватель или рекуперация
+If the intervention is not wanted: increase the ramp-down time or disable Vdc_max (p1240 = 0 vector, p1280 = 0 U/f). If the time cannot be changed: braking chopper or regenerative feedback
+
+Идентификация данных двигателя включена и выполнится при следующей команде включения
+Motor data identification is enabled and will be performed at the next ON command
+
+Действий не требуется: сообщение уходит после успешной идентификации или при p1900 = 0. При вращающемся измерении параметры нельзя сохранить, пока идентификация не завершена или не отключена
+No action required: the message goes after a successful identification or with p1900 = 0. With the rotating measurement the parameters cannot be saved until the identification is completed or disabled
+
+исключена
+excluded
+
+низкая
+low
+
+ниже средней
+below medium
+
+средняя
+medium
+
+высокая
+high
+
+Правила
+Rules
+
+Без касания
+No contact
+
+На ходу
+While running
+
+Вмешательство
+Intervention
+
+Только в останов
+Shutdown only
+
+Вывод
+Conclusion
+
+Устранение
+Remedy
+
+Проверить резервный CPU
+Check the reserve CPU
+
+PLC > Operating Mode: режим обоих CPU; светодиоды RUN, STOP, MSTR, IFM1F и IFM2F.
+PLC > Operating Mode: mode of both CPUs; LEDs RUN, STOP, MSTR, IFM1F and IFM2F.
+
+Буфер резервного CPU: причина отмены link-up или update. После отмены update link-up повторяется не раньше чем через 1 мин, до 10 раз.
+Buffer of the reserve CPU: why link-up or update was aborted. After an aborted update link-up is repeated after 1 min at the earliest, up to 10 times.
+
+Синхронизация: модули синхронизации и оптические кабели между ними; при их ошибке горят IFM1F или IFM2F.
+Synchronization: the sync modules and the fiber-optic cables between them; IFM1F or IFM2F is on when they have an error.
+
+Причина неясна: Support Request в Siemens с буферами обоих CPU.
+Cause unclear: Support Request to Siemens with the buffers of both CPUs.
+
+CPU ушёл в STOP
+CPU went to STOP
+
+S7-300, S7-400, S7-1200, S7-1500: STOP во время работы, или CPU не переходит в RUN
+S7-300, S7-400, S7-1200, S7-1500: STOP during operation, or the CPU does not go to RUN
+
+стоп stop run ob80 ob82 ob83 ob85 ob86 ob121 ob122 время цикла cycle time diagnostic buffer буфер сброс памяти mres карта памяти mmc
+stop run ob80 ob82 ob83 ob85 ob86 ob121 ob122 cycle time diagnostic buffer memory reset mres memory card mmc
+
+Горит STOP (у S7-1500 RUN/STOP горит жёлтым), процесс остановлен.
+STOP is on (RUN/STOP is yellow on an S7-1500), the process has stopped.
+
+CPU ушёл в STOP во время работы или после загрузки, перезапуска, замены модуля не переходит в RUN.
+The CPU went to STOP during operation, or does not go to RUN after a download, a restart or a module replacement.
+
+Обращение к отсутствующему DB или за его границу, вызов незагруженного блока, ошибка косвенной адресации: OB 121
+Access to a missing DB or beyond its limit, call of a block that is not loaded, indirect addressing error: OB 121
+
+Превышено время цикла
+Cycle time exceeded
+
+Цикл без выхода, тяжёлые вычисления, много прерываний: OB 80
+A loop without an exit, heavy calculations, many interrupts: OB 80
+
+Нет OB для события
+No OB for the event
+
+Отказ станции, модуля или диагностическое событие, а его OB не загружен: S7-300 и S7-400 уходят в STOP
+A station or module failed or a diagnostic event occurred, and its OB is not loaded: S7-300 and S7-400 go to STOP
+
+Загрузка или конфигурация
+Download or configuration
+
+Фактический состав не совпадает с HW Config, запрос сброса памяти, ошибка параметров модулей
+The actual configuration does not match HW Config, memory reset request, module parameter error
+
+Остановлен намеренно
+Stopped on purpose
+
+Переключатель режимов, команда с PG или из программы (STP)
+Mode selector, command from the PG or from the program (STP)
+
+Аппаратура CPU
+CPU hardware
+
+Карта памяти, питание и батарея, внутренняя ошибка CPU
+Memory card, power supply and battery, internal CPU error
+
+Условия безопасности
+Safety conditions
+
+Сначала сохранить Diagnostic Buffer, потом что-то менять: буфер кольцевой, каждый перезапуск добавляет записи и может вытеснить причину первого STOP.
+First save the Diagnostic Buffer, then change anything: it is a ring buffer, every restart adds entries and can push out the cause of the first STOP.
+
+Перевод CPU в RUN включает выходы по программе: согласовать с технологом и предупредить оператора.
+Setting the CPU to RUN switches the outputs on according to the program: agree it with the process engineer and warn the operator.
+
+Не перезапускать CPU по кругу, пока причина не понята: при постоянной причине CPU снова уйдёт в STOP, а процесс будет каждый раз запускаться и останавливаться.
+Do not restart the CPU over and over until the cause is understood: with a permanent cause it goes to STOP again, and the process starts and stops every time.
+
+Прочитать Diagnostic Buffer
+Read the Diagnostic Buffer
+
+STEP 7: PLC > Module Information > Diagnostic Buffer. TIA Portal: Online & diagnostics > Diagnostics > Diagnostic buffer. У S7-1500 буфер есть и на дисплее CPU: Diagnostics > Diagnostic buffer.
+STEP 7: PLC > Module Information > Diagnostic Buffer. TIA Portal: Online & diagnostics > Diagnostics > Diagnostic buffer. An S7-1500 also shows the buffer on the CPU display: Diagnostics > Diagnostic buffer.
+
+Найти запись о переходе в STOP и одну-две записи перед ней: в них событие, OB, блок и адрес команды.
+Find the entry about the change to STOP and one or two entries before it: they hold the event, the OB, the block and the address of the instruction.
+
+Для ошибки программы открыть блок на месте ошибки: в STEP 7 кнопка Open Block, в TIA Portal — Open in editor.
+For a program error open the block at the place of the error: button Open Block in STEP 7, Open in editor in TIA Portal.
+
+Сохранить буфер до любых действий (в STEP 7 — Save As) и записать время STOP по часам CPU.
+Save the buffer before doing anything (Save As in STEP 7) and note the time of the STOP by the CPU clock.
+
+Какие события без OB переводят CPU в STOP, зависит от семейства: таблицы OB — в разделе «Светодиоды», под диагнозом CPU.
+Which events without an OB put the CPU into STOP depends on the family: the OB tables are under “LEDs”, below the diagnosis of the CPU.
+
+Причина в буфере
+Cause in the buffer
+
+Что записано в буфере перед переходом в STOP?
+What does the buffer say before the change to STOP?
+
+Последняя запись о переходе в STOP и одна-две записи перед ней.
+The last entry about the change to STOP and one or two entries before it.
+
+Ошибка программы (OB 121)
+Program error (OB 121)
+
+Найти место ошибки в программе
+Find the error in the program
+
+По записи буфера открыть блок на месте ошибки: номер блока и адрес команды.
+From the buffer entry open the block at the place of the error: block number and address of the instruction.
+
+Типовые причины: DB не загружен или короче адреса обращения, индекс массива или указатель за пределами, вызов незагруженного блока, номер таймера или счётчика вне диапазона CPU.
+Typical causes: the DB is not loaded or shorter than the address, an array index or pointer out of range, a call of a block that is not loaded, the number of a timer or counter outside the range of the CPU.
+
+Сравнить программу онлайн и офлайн (STEP 7: Options > Compare Blocks; TIA Portal: Compare > Offline/online): все ли блоки загружены.
+Compare the program online and offline (STEP 7: Options > Compare Blocks; TIA Portal: Compare > Offline/online): are all blocks loaded.
+
+Загруженный OB 121 оставляет CPU в RUN, но команда с ошибкой не выполняется. Это не исправление: найти и исправить причину в блоке.
+With OB 121 loaded the CPU stays in RUN, but the faulty instruction is not executed. This is not a remedy: find and correct the cause in the block.
+
+Превышено время цикла (OB 80)
+Cycle time exceeded (OB 80)
+
+Найти, что удлиняет цикл
+Find what makes the cycle longer
+
+Время цикла: STEP 7 — PLC > Module Information > Scan Cycle Time; TIA Portal — Online & diagnostics > Diagnostics > Cycle time. Сравнить максимум с контролем цикла в Properties CPU: Cycle/Clock Memory > Scan cycle monitoring time (STEP 7) или Cycle > Maximum cycle time (TIA Portal).
+Cycle time: STEP 7: PLC > Module Information > Scan Cycle Time; TIA Portal: Online & diagnostics > Diagnostics > Cycle time. Compare the maximum with the monitoring time in the CPU Properties: Cycle/Clock Memory > Scan cycle monitoring time (STEP 7) or Cycle > Maximum cycle time (TIA Portal).
+
+Искать циклы FOR, WHILE, REPEAT и переходы назад без гарантированного выхода, ожидание сигнала внутри цикла, обработку больших массивов за один цикл.
+Look for FOR, WHILE and REPEAT loops and backward jumps without a guaranteed exit, waiting for a signal inside a loop, large arrays processed in one cycle.
+
+Частые прерывания (циклические OB 3x, аппаратные OB 4x) удлиняют OB 1: проверить их период и время выполнения.
+Frequent interrupts (cyclic OB 3x, hardware OB 4x) make OB 1 longer: check their period and run time.
+
+Даже с загруженным OB 80 CPU уходит в STOP, если цикл не укладывается и во второй интервал контроля (подробно — в таблицах OB). Увеличение контроля цикла не устраняет причину и допустимо, только если процесс выдерживает такую задержку реакции.
+Even with OB 80 loaded the CPU goes to STOP if the cycle does not fit into the second monitoring interval either (for details see the OB tables). A longer monitoring time does not remove the cause and is acceptable only if the process tolerates such a delay.
+
+Событие без OB (OB 82, 83, 85, 86, 122)
+Event without an OB (OB 82, 83, 85, 86, 122)
+
+Найти событие и решить про OB
+Find the event and decide about the OB
+
+По записи понять событие: диагностика модуля (OB 82), снятие или установка модуля (OB 83), ошибка обновления образа процесса или класс приоритета без OB (OB 85), отказ станции DP или IO device (OB 86), ошибка доступа к периферии (OB 122).
+Identify the event by the entry: module diagnostics (OB 82), module removed or inserted (OB 83), process image update error or priority class without its OB (OB 85), failure of a DP station or IO device (OB 86), I/O access error (OB 122).
+
+Устранить само событие: модуль, станцию, питание. Для отказа станции есть маршруты PROFIBUS DP и PROFINET.
+Remove the event itself: module, station, power supply. For a failed station there are the PROFIBUS DP and PROFINET routes.
+
+S7-300 и S7-400 без этих OB уходят в STOP, S7-1500 по большинству из них остаётся в RUN (таблицы OB).
+Without these OBs S7-300 and S7-400 go to STOP, S7-1500 stays in RUN for most of them (see the OB tables).
+
+Загрузить OB 82, 83, 85, 86, 122 — решение проекта: CPU останется в RUN, а реакцию на отказ (заменяющие значения, сообщения) нужно сделать в программе.
+Loading OB 82, 83, 85, 86, 122 is a decision of the project: the CPU stays in RUN, and the response to the failure (substitute values, messages) has to be programmed.
+
+Не запускается после загрузки или замены модуля
+Does not start after a download or a module replacement
+
+Проверить конфигурацию и запуск
+Check the configuration and the startup
+
+Буфер покажет, что мешает запуску: модуль отсутствует или другого типа, несовместимая прошивка, ошибка параметров.
+The buffer shows what prevents the startup: a module is missing or of another type, incompatible firmware, parameter error.
+
+Если фактический состав отличается от заданного, запуск зависит от настройки CPU: STEP 7 — Properties CPU > Startup > Startup when expected/actual configuration differ; TIA Portal (S7-1500) — Startup > Comparison preset to actual module.
+If the actual configuration differs from the preset one, the startup depends on the CPU setting: STEP 7: CPU Properties > Startup > Startup when expected/actual configuration differ; TIA Portal (S7-1500): Startup > Comparison preset to actual module.
+
+STOP мигает медленно (S7-300, S7-400) — CPU запрашивает сброс памяти: выполнить MRES и загрузить программу. Расшифровка светодиодов — в разделе «Светодиоды».
+STOP flashes slowly (S7-300, S7-400): the CPU requests a memory reset, do an MRES and download the program. The LEDs are explained under “LEDs”.
+
+S7-400H: в буфере 16#6547 — слишком короткое время передачи параметров модулям (Properties CPU > Startup, рекомендовано 600, то есть 60 с).
+S7-400H: 16#6547 in the buffer means that the time for transferring the parameters to the modules is too short (CPU Properties > Startup, 600 recommended, that is 60 s).
+
+Аппаратная ошибка, карта памяти, питание
+Hardware error, memory card, power supply
+
+Проверить аппаратуру CPU
+Check the CPU hardware
+
+Сверить светодиоды CPU в разделе «Светодиоды»: внутренняя ошибка, нет прошивки, неисправная карта памяти.
+Check the CPU LEDs under “LEDs”: internal error, no firmware, faulty memory card.
+
+Карта памяти вставлена до конца. Неисправная SIMATIC MMC у S7-300 вызывает STOP и запрос сброса памяти: заменить карту, сбросить память, загрузить программу.
+The memory card is inserted fully. A faulty SIMATIC MMC in an S7-300 causes STOP and a memory reset request: replace the card, reset the memory, download the program.
+
+S7-400: светодиоды батарей и питания на блоке питания стойки.
+S7-400: battery and power LEDs on the power supply of the rack.
+
+Ошибка повторяется после замены карты и перезапуска — заменить CPU тем же артикулом; буфер сохранить для Siemens.
+If the error returns after replacing the card and restarting, replace the CPU with the same article number; save the buffer for Siemens.
+
+Команда STOP: переключатель, PG, программа
+STOP command: selector, PG, program
+
+Найти, кто остановил CPU
+Find who stopped the CPU
+
+По записи буфера: переключатель режимов, команда с PG или вызов STP в программе (у S7-300 и S7-400 это SFC 46).
+By the buffer entry: mode selector, command from the PG, or a call of STP in the program (SFC 46 in S7-300 and S7-400).
+
+Опросить смену: кто подключался к CPU, кто трогал переключатель.
+Ask the shift: who connected to the CPU, who touched the selector.
+
+STOP из программы — найти вызов STP через Cross-references и условие, при котором он срабатывает.
+STOP from the program: find the call of STP with Cross-references and the condition that triggers it.
+
+Буфер ещё не смотрели
+Buffer not read yet
+
+Сначала прочитать буфер
+Read the buffer first
+
+Без буфера причина STOP — догадка. Прочитать буфер (шаг выше) и выбрать ответ на этот вопрос.
+Without the buffer the cause of the STOP is a guess. Read the buffer (the step above) and choose the answer to this question.
+
+После перезапуска
+After the restart
+
+Что произошло после перевода CPU в RUN?
+What happened after the CPU was set to RUN?
+
+Переводить в RUN после согласования с технологом.
+Set it to RUN after agreeing it with the process engineer.
+
+Работает, STOP не повторился
+Works, no further STOP
+
+Причина могла быть разовой
+The cause may have been a one-off
+
+Сохранить буфер, записать время и обстоятельства STOP. Повторится — сравнить записи и события процесса в это время.
+Save the buffer, note the time and the circumstances of the STOP. If it happens again, compare the entries and the process events at that time.
+
+Снова ушёл в STOP
+Went to STOP again
+
+Найти постоянную причину
+Find the permanent cause
+
+Сравнить записи буфера при каждом STOP: одна и та же запись указывает на постоянную причину (программа, конфигурация, модуль).
+Compare the buffer entries of every STOP: the same entry points to a permanent cause (program, configuration, module).
+
+STOP сразу после запуска — смотреть OB запуска (OB 100) и первый цикл, ошибки параметров модулей.
+STOP right after the start: check the startup OB (OB 100), the first cycle, and parameter errors of the modules.
+
+Ещё не перезапускали
+Not restarted yet
+
+Устранение и проверка
+Remedy and check
+
+Исправить причину: блок, конфигурацию, модуль, карту памяти или питание.
+Correct the cause: block, configuration, module, memory card or power supply.
+
+Изменения загрузить, проект архивировать с датой и описанием изменения.
+Download the changes, archive the project with the date and a description of the change.
+
+Критерий: CPU в RUN, новых записей об ошибках в буфере нет, станции и модули без ошибок, оператор подтвердил работу процесса.
+Criterion: the CPU is in RUN, no new error entries in the buffer, stations and modules without errors, the operator has confirmed that the process works.
+
+Support Request в Siemens через SiePortal с буфером диагностики, артикулом и прошивкой CPU и описанием событий.
+Support Request to Siemens through SiePortal with the diagnostic buffer, the article number and firmware of the CPU, and a description of the events.
+
+S7-400H: резервный CPU не возвращается в Redundant
+S7-400H: the reserve CPU does not return to Redundant
+
+Система не в Redundant: второй CPU в STOP или прерывает link-up и update
+The system is not Redundant: the second CPU is in STOP or aborts link-up and update
+
+redf link-up linkup update ifm1f ifm2f синхронизация sync резерв standby reserve error-search h-cpu 417h 414h 412h резервирование warm restart
+redf link-up linkup update ifm1f ifm2f synchronization sync reserve standby error-search h-cpu 417h 414h 412h redundancy warm restart
+
+Один CPU в RUN как master, второй в STOP или раз за разом начинает link-up и снова останавливается.
+One CPU is in RUN as master, the other is in STOP or starts link-up again and again and stops.
+
+REDF мигает (0,5 Гц — link-up, 2 Гц — update) или горит; в PLC > Operating Mode система не в Redundant.
+REDF flashes (0.5 Hz: link-up, 2 Hz: update) or is on; PLC > Operating Mode shows that the system is not Redundant.
+
+В буфере резервного CPU записи об отмене link-up или update.
+The buffer of the reserve CPU has entries about an aborted link-up or update.
+
+Синхронизация
+Synchronization
+
+Модули синхронизации и оптические кабели между CPU; горят IFM1F или IFM2F
+Sync modules and fiber-optic cables between the CPUs; IFM1F or IFM2F is on
+
+Время update
+Update time
+
+Update не укладывается в H-параметры или в контроль цикла: много прерываний, большая нагрузка связи
+The update does not fit into the H parameters or the cycle monitoring: many interrupts, high communication load
+
+Различия CPU
+CPU differences
+
+Разные артикул, версия аппаратуры, прошивка; разный тип или размер загрузочной памяти
+Different article number, hardware version or firmware; different type or size of the load memory
+
+Память и блоки
+Memory and blocks
+
+Не хватает памяти, DB с тем же номером, что создан через SFC, разное содержимое FLASH-карт
+Not enough memory, a DB with the same number as one created by an SFC, different contents of the FLASH cards
+
+Резервный CPU
+Reserve CPU
+
+ERROR-SEARCH, ошибки RAM, внутренняя ошибка CPU
+ERROR-SEARCH, RAM errors, internal CPU error
+
+Пока система не в Redundant, процесс держится на одном CPU: отказ master остановит управление. Запасной модуль синхронизации и оптический кабель держать под рукой.
+While the system is not Redundant the process depends on one CPU: if the master fails, control stops. Keep a spare sync module and fiber-optic cable at hand.
+
+Не загружать HW Config, пока горит REDF: изменения системы в RUN допускаются только при погашенном REDF.
+Do not download HW Config while REDF is on: system modifications in RUN are permitted only with REDF off.
+
+Команды в PLC > Operating Mode выполнять только для резервного CPU: master не останавливать и не сбрасывать.
+Give commands in PLC > Operating Mode only to the reserve CPU: do not stop or reset the master.
+
+Во время update программа ненадолго не выполняется (cycle time extension): время link-up согласовать с технологом.
+During the update the program is not executed for a short time (cycle time extension): agree the time of the link-up with the process engineer.
+
+Зафиксировать состояние
+Record the state
+
+SIMATIC Manager > PLC > Operating Mode: системное состояние, режим каждого CPU и положение переключателей.
+SIMATIC Manager > PLC > Operating Mode: system state, mode of each CPU and position of the selectors.
+
+Светодиоды обоих CPU: RUN, STOP, MSTR, REDF, IFM1F, IFM2F, INTF, EXTF. Расшифровка — в разделе «Светодиоды».
+LEDs of both CPUs: RUN, STOP, MSTR, REDF, IFM1F, IFM2F, INTF, EXTF. They are explained under “LEDs”.
+
+Diagnostic Buffer обоих CPU сохранить текстом: причина отмены link-up или update записывается в буфер.
+Save the Diagnostic Buffer of both CPUs as text: the reason for an aborted link-up or update is written to the buffer.
+
+Артикул, версию аппаратуры и прошивку обоих CPU взять в PLC > Module Information. Версию аппаратуры считать по STEP 7, а не по надписи на корпусе.
+Take the article number, hardware version and firmware of both CPUs from PLC > Module Information. Go by the hardware version in STEP 7, not by the label on the housing.
+
+Горят IFM1F или IFM2F?
+Is IFM1F or IFM2F on?
+
+Они показывают ошибку интерфейса модуля синхронизации 1 или 2.
+They show an interface error of synchronization module 1 or 2.
+
+Горит хотя бы один
+At least one is on
+
+Проверить синхронизацию
+Check the synchronization
+
+Модули синхронизации в обоих CPU вставлены до конца; оптические кабели не перепутаны, не пережаты, без резких изгибов, разъёмы чистые.
+Sync modules in both CPUs are inserted fully; fiber-optic cables are not swapped, not squeezed, without sharp bends, connectors are clean.
+
+Обычный перезапуск резервного CPU (Restart of the reserve) требует двух исправных sync-соединений. При одном доступна только отдельная команда Switchover to CPU via only one intact redundant link.
+A normal restart of the reserve CPU (Restart of the reserve) needs two intact sync links. With one only the separate command Switchover to CPU via only one intact redundant link is available.
+
+Модуль синхронизации или кабель менять по главе Failure and replacement of components during operation руководства S7-400H.
+Replace the sync module or the cable according to the chapter Failure and replacement of components during operation of the S7-400H manual.
+
+Не горят
+Off
+
+Синхронизация вне подозрений
+Synchronization is not suspected
+
+IFM1F и IFM2F не горят: связь между CPU есть, причину искать в буфере резервного CPU.
+IFM1F and IFM2F are off: the CPUs are linked, look for the cause in the buffer of the reserve CPU.
+
+Не смотрели
+Not checked
+
+Что записано в буфере резервного CPU при отмене?
+What does the buffer of the reserve CPU say about the abort?
+
+Различия CPU, памяти или прошивки
+Differences between the CPUs, memory or firmware
+
+Сравнить CPU
+Compare the CPUs
+
+Для Restart of the reserve у обоих CPU одинаковы размер и тип загрузочной памяти, прошивка и версия аппаратуры, есть 2 sync-соединения.
+For Restart of the reserve both CPUs must have the same size and type of load memory, the same firmware and hardware version, and 2 sync links.
+
+При link-up сравниваются конфигурация памяти, версия операционной системы и содержимое FLASH-карты. Если они разные, резервный CPU уходит в STOP с сообщением об ошибке.
+Link-up compares the memory configuration, the operating system version and the contents of the FLASH card. If they differ, the reserve CPU goes to STOP with an error message.
+
+Если различие намеренное (новая прошивка, больше памяти, изменённая конфигурация), нужны отдельные команды Operating Mode: Switch to CPU with modified configuration, Switchover to CPU with expanded memory configuration, with modified operating system, with modified hardware version. Они переключают master и резерв, прежний master уходит в STOP.
+If the difference is intended (new firmware, more memory, modified configuration), separate commands of Operating Mode are needed: Switch to CPU with modified configuration, Switchover to CPU with expanded memory configuration, with modified operating system, with modified hardware version. They swap the master and the reserve, the former master goes to STOP.
+
+Не хватает памяти или конфликт DB
+Not enough memory or a DB conflict
+
+Проверить память и блоки
+Check the memory and the blocks
+
+Link-up отменяется с записью в буфере, если в загрузочной памяти резервного CPU есть DB с тем же номером, что master создал через SFC, или если не хватает памяти.
+Link-up is aborted with a buffer entry if the load memory of the reserve CPU holds a DB with the same number as one the master created by an SFC, or if there is not enough memory.
+
+Программу на FLASH-карте master не копирует: содержимое карт должно совпадать до link-up.
+The master does not copy a program on a FLASH card: the contents of the cards must match before the link-up.
+
+Link-up прерван во время копирования загрузочной памяти — резервный CPU запрашивает сброс памяти, в буфере 16#6523.
+Link-up interrupted while copying the load memory: the reserve CPU requests a memory reset, 16#6523 in the buffer.
+
+Превышено время update
+Update time exceeded
+
+Проверить времена update
+Check the update times
+
+В H-параметрах CPU контролируются Maximum cycle time extension, Maximum communication delay, Maximum inhibit time for priority classes > 15 и Minimum I/O retention time; задаются все или ни одного.
+The H parameters of the CPU monitor Maximum cycle time extension, Maximum communication delay, Maximum inhibit time for priority classes > 15 and Minimum I/O retention time; set all of them or none.
+
+Если времена не заданы, update должен уложиться в контроль цикла; при отмене master остаётся в RUN, резервный CPU уходит в STOP.
+If the times are not set, the update must fit into the cycle monitoring; after an abort the master stays in RUN, the reserve CPU goes to STOP.
+
+После отмены: запись в буфере и вызов OB 72, новая попытка не раньше чем через 1 мин, всего до 10 попыток, дальше link-up только вручную.
+After an abort: buffer entry and call of OB 72, a new attempt after 1 min at the earliest, up to 10 attempts, after that only a manual link-up.
+
+Причины превышения: большая нагрузка прерываниями (например, от модулей ввода-вывода) или связью. На время update снизить нагрузку связи или пересчитать времена.
+Reasons for exceeding: high interrupt load (for example, from I/O modules) or communication load. Reduce the communication load during the update or recalculate the times.
+
+Изменение H-параметров — это загрузка HW Config: при горящем REDF только в останов.
+Changing the H parameters means a download of HW Config: with REDF on, only during a shutdown.
+
+ERROR-SEARCH, ошибка RAM или CPU
+ERROR-SEARCH, RAM or CPU error
+
+ERROR-SEARCH — режим поиска неисправности: CPU выполняет самотест не менее 10 мин. Пока резервный CPU в ERROR-SEARCH, перезапустить его нельзя.
+ERROR-SEARCH is the troubleshooting mode: the CPU runs a self-test of at least 10 min. While the reserve CPU is in ERROR-SEARCH it cannot be restarted.
+
+Ошибка повторяется после самотеста или CPU снова уходит в ERROR-SEARCH — заменить CPU тем же артикулом, прошивкой и версией аппаратуры. Буферы обоих CPU сохранить для Siemens.
+If the error returns after the self-test or the CPU goes to ERROR-SEARCH again, replace the CPU with the same article number, firmware and hardware version. Save the buffers of both CPUs for Siemens.
+
+Не смотрели или непонятно
+Not checked or unclear
+
+Прочитать буфер резервного CPU
+Read the buffer of the reserve CPU
+
+Искать записи об отмене link-up или update и причину рядом с ними. Без причины перезапуск обычно повторяет ту же отмену.
+Look for entries about an aborted link-up or update and the reason next to them. Without the reason a restart usually ends in the same abort.
+
+Запустить link-up вручную
+Start the link-up manually
+
+SIMATIC Manager > PLC > Operating Mode: выбрать в таблице резервный CPU (он в STOP) и нажать Warm Restart. Резервный CPU не должен быть в ERROR-SEARCH.
+SIMATIC Manager > PLC > Operating Mode: select the reserve CPU in the table (it is in STOP) and press Warm Restart. The reserve CPU must not be in ERROR-SEARCH.
+
+Следить за REDF и буфером: link-up, update, затем Redundant.
+Watch REDF and the buffer: link-up, update, then Redundant.
+
+Отмена повторилась — вернуться к вопросу о причине в буфере.
+If it is aborted again, return to the question about the cause in the buffer.
+
+Критерий: в PLC > Operating Mode система Redundant, оба CPU в RUN, REDF погас, в буфере запись о переходе в Redundant.
+Criterion: PLC > Operating Mode shows Redundant, both CPUs are in RUN, REDF is off, the buffer has an entry about the change to Redundant.
+
+После замены CPU или модуля синхронизации: оба CPU одного артикула, прошивки и версии аппаратуры.
+After replacing a CPU or a sync module: both CPUs have the same article number, firmware and hardware version.
+
+Support Request в Siemens через SiePortal с буферами обоих CPU, версиями CPU и H-параметрами.
+Support Request to Siemens through SiePortal with the buffers of both CPUs, the CPU versions and the H parameters.
+
+PROFIBUS DP: станция недоступна
+PROFIBUS DP: station not accessible
+
+Одна или несколько станций линии отказали или пропадают, на станции горит или мигает BF
+One or more stations of the line have failed or drop out, BF is on or flashing at the station
+
+profibus dp bf busf bus1f bus2f слейв slave станция адрес терминатор штекер кабель rs-485 ob86 et 200m im 153 bt200 39c4 38c4
+profibus dp bf busf bus1f bus2f slave station address terminator connector cable rs-485 ob86 et 200m im 153 bt200 39c4 38c4
+
+На CPU горит или мигает BUSF (BUS1F, BUS2F), SF или EXTF; в буфере отказ станции DP (OB 86).
+BUSF (BUS1F, BUS2F), SF or EXTF is on or flashing on the CPU; the buffer shows a failed DP station (OB 86).
+
+На станции горит или мигает BF; в HW Config online станция отмечена как недоступная.
+BF is on or flashing at the station; HW Config online shows the station as not accessible.
+
+Сбой постоянный или станции пропадают и возвращаются.
+The fault is permanent, or stations drop out and return.
+
+Терминаторы
+Terminators
+
+Не на двух концах сегмента, лишний в середине, концевой штекер без питания
+Not at the two ends of the segment, an extra one in the middle, the end connector without power
+
+Кабель и штекеры
+Cable and connectors
+
+Обрыв, перепутаны A и B, не зажат экран, ослабший штекер, сегмент длиннее нормы
+Break, A and B swapped, shield not clamped, loose connector, segment too long
+
+Адрес и конфигурация
+Address and configuration
+
+Адрес станции не совпадает с HW Config, дубль адреса, состав станции не совпадает с проектом
+Station address does not match HW Config, duplicate address, station configuration does not match the project
+
+Питание станции
+Station power supply
+
+24 В на интерфейсном модуле или устройстве, предохранитель, блок питания
+24 V at the interface module or device, fuse, power supply unit
+
+Неисправное устройство
+Faulty device
+
+Интерфейс станции или мастера глушит линию, модуль неисправен
+The interface of a station or of the master blocks the line, a module is faulty
+
+Помехи и заземление
+Interference and grounding
+
+Силовые кабели и частотные преобразователи рядом, ток по экрану, разность потенциалов шкафов
+Power cables and frequency converters nearby, current in the shield, potential difference between cabinets
+
+Станции линии работают от одного мастера: работа на линии может уронить соседние станции. Согласовать с технологом, какие станции можно потерять на время проверки.
+The stations of the line work with one master: work on the line can bring down other stations. Agree with the process engineer which stations may be lost during the check.
+
+Штекер снимать с устройства целиком, не разбирая: кабель проходит через штекер, и цепочка не рвётся. Штекер с переключателем в ON (конец линии) питает терминатор от устройства: снятый, он оставит линию без терминатора.
+Take the connector off the device as a whole, do not open it: the cable passes through the connector and the chain is not broken. A connector switched to ON (end of the line) powers its terminator from the device: when taken off, it leaves the line without a terminator.
+
+После возврата связи выходы станции снова работают по программе: перед подключением предупредить оператора.
+When communication returns, the outputs of the station follow the program again: warn the operator before connecting.
+
+Зафиксировать картину
+Record the picture
+
+Какие станции недоступны: HW Config online (STEP 7) или Online & diagnostics (TIA Portal); светодиоды BF, SF и ON на этих станциях.
+Which stations are not accessible: HW Config online (STEP 7) or Online & diagnostics (TIA Portal); LEDs BF, SF and ON at these stations.
+
+Буфер CPU: время отказов и возвратов, номера станций (у S7-300 и S7-400 — 16#39C4 отказ станции, 16#38C4 возврат).
+CPU buffer: times of failure and return, station numbers (in S7-300 and S7-400: 16#39C4 station failure, 16#38C4 return).
+
+Порядок станций на кабеле по факту, а не по HW Config: где начало и конец линии, где стоят терминаторы.
+The real order of the stations on the cable, not the one in HW Config: where the line starts and ends, where the terminators are.
+
+Скорость линии (Transmission rate) и длина сегмента: от скорости зависит допустимая длина.
+Baud rate of the line (Transmission rate) and segment length: the permissible length depends on the baud rate.
+
+BF на станции
+BF at the station
+
+Как ведёт себя BF на недоступной станции?
+What does BF do at the station that is not accessible?
+
+Для ET 200M IM 153-2 и G120 расшифровка светодиодов есть в разделе «Светодиоды».
+For ET 200M IM 153-2 and G120 the LEDs are explained under “LEDs”.
+
+Горит
+On
+
+Станция не слышит мастера
+The station does not hear the master
+
+У IM 153-2 горящий BF: поиск скорости, обмен с DP master прерван.
+IM 153-2 with BF on: baud rate search, data exchange with the DP master interrupted.
+
+Проверить штекер станции (вставлен до конца, винты, переключатель), кабель до предыдущей станции, терминатор на конце линии.
+Check the station connector (inserted fully, screws, switch), the cable to the previous station, the terminator at the end of the line.
+
+BF горит на всех станциях дальше одного места — дефект между первой из них и предыдущей станцией.
+If BF is on at all stations beyond one place, the defect is between the first of them and the station before it.
+
+Мигает
+Flashing
+
+Шину слышит, обмена нет
+It hears the bus, but there is no data exchange
+
+У IM 153-2 мигающий BF: обмена с DP master нет — неверный адрес или помехи; SF вместе с мигающим BF — состав станции не совпадает с HW Config.
+IM 153-2 with BF flashing: no data exchange with the DP master, wrong address or interference; SF together with flashing BF: the station configuration does not match HW Config.
+
+Адрес на станции равен адресу в HW Config и не занят другой станцией.
+The address at the station equals the address in HW Config and is not used by another station.
+
+IM 153-2 принимает новый DIL-адрес только после выключения и включения 24 В. G120: адрес переключателем или p0918, затем выключить питание до погасания всех светодиодов.
+The IM 153-2 accepts a new DIL address only after the 24 V has been switched off and on. G120: set the address by the switches or p0918, then switch the power off until all LEDs go out.
+
+Модули станции, их порядок и артикулы совпадают с HW Config.
+The modules of the station, their order and article numbers match HW Config.
+
+Все светодиоды тёмные
+All LEDs are dark
+
+Проверить питание станции
+Check the station power supply
+
+У IM 153-2 все светодиоды тёмные — нет питания или IM неисправен.
+IM 153-2 with all LEDs dark: no power, or the IM is faulty.
+
+24 В на клеммах мультиметром, предохранитель или автомат, блок питания шкафа.
+24 V at the terminals with a multimeter, fuse or circuit breaker, power supply of the cabinet.
+
+Питание есть, светодиоды не горят — заменить интерфейсный модуль тем же артикулом, адрес выставить до подачи питания.
+Power is present but the LEDs are dark: replace the interface module with the same article number, set the address before switching the power on.
+
+Какие станции
+Which stations
+
+Какие станции линии недоступны?
+Which stations of the line are not accessible?
+
+По буферу CPU и HW Config online.
+By the CPU buffer and HW Config online.
+
+Одна станция
+One station
+
+Проверить эту станцию
+Check this station
+
+Адрес, питание, штекер и переключатель на штекере этой станции.
+Address, power supply, connector and the switch on the connector of this station.
+
+Подменить по одному: штекер, затем интерфейсный модуль на заведомо исправный того же артикула.
+Swap one at a time: the connector, then the interface module, for a known good one with the same article number.
+
+Все станции дальше одного места
+All stations beyond one place
+
+Найти место на кабеле
+Find the place on the cable
+
+Дефект между последней работающей и первой отказавшей станцией по факту на кабеле: штекеры обеих станций и кабель между ними.
+The defect is between the last working and the first failed station as they are on the cable: connectors of both stations and the cable between them.
+
+Переключатель на штекере последней работающей станции: в положении ON он отрезает всё, что дальше.
+The switch on the connector of the last working station: in position ON it cuts off everything beyond.
+
+Все станции линии
+All stations of the line
+
+Проверить начало линии и мастера
+Check the start of the line and the master
+
+Штекер на интерфейсе DP master: вставлен, переключатель в ON (начало линии), кабель не оборван сразу за ним.
+Connector at the DP master interface: inserted, switch at ON (start of the line), cable not broken right after it.
+
+Терминатор на конце линии; устройство, которое глушит линию, искать изоляцией узлов по одному.
+Terminator at the end of the line; find a device that blocks the line by isolating the nodes one by one.
+
+Мастер в RUN, параметры шины в HW Config не меняли без загрузки.
+The master is in RUN, the bus parameters in HW Config were not changed without a download.
+
+Разные станции пропадают и возвращаются
+Different stations drop out and return
+
+Искать помехи и слабый сигнал
+Look for interference and a weak signal
+
+Сопоставить время сбоев с пуском приводов и работой другой силовой техники.
+Compare the times of the faults with drive starts and other power equipment.
+
+Экран кабеля зажат в каждом штекере и на входе в шкаф; ток по экрану клещами, разность потенциалов шкафов.
+The cable shield is clamped in every connector and at the cabinet entry; current in the shield with a clamp meter, potential difference between the cabinets.
+
+Ровно два терминатора на концах сегмента, оба под питанием.
+Exactly two terminators at the ends of the segment, both powered.
+
+Без терминатора на последнем узле последняя станция может давать SF, а в буфере S7-400H чередуются 73A3 и 72A3.
+Without a terminator at the last node the last station may show SF, and the S7-400H buffer shows 73A3 and 72A3 in turn.
+
+Пока неизвестно
+Not known yet
+
+Последние работы
+Recent work
+
+Сбой начался после работ на линии или замены устройства?
+Did the fault start after work on the line or a device replacement?
+
+Да
+Yes
+
+Проверить места работ
+Check the places of the work
+
+Адрес на новом устройстве; переключатели на штекерах, которые снимали; винты и зажим экрана.
+Address on the new device; switches on the connectors that were taken off; screws and shield clamp.
+
+Новое устройство того же артикула и с подходящим GSD или версией в HW Config.
+The new device has the same article number and a suitable GSD or version in HW Config.
+
+Нет
+No
+
+Неизвестно
+Unknown
+
+Правила сегмента RS-485
+Rules of an RS-485 segment
+
+Длина сегмента: до 187,5 кбит/с — 1000 м, 500 кбит/с — 400 м, 1,5 Мбит/с — 200 м, 3–12 Мбит/с — 100 м.
+Segment length: up to 187.5 kbit/s 1000 m, 500 kbit/s 400 m, 1.5 Mbit/s 200 m, 3–12 Mbit/s 100 m.
+
+В сегменте до 32 узлов, включая повторители; последовательно не больше 9 повторителей; в сети до 127 адресов.
+Up to 32 nodes in a segment, repeaters included; no more than 9 repeaters in series; up to 127 addresses in the network.
+
+Терминаторы на двух концах сегмента и под питанием: от устройства или отдельный активный терминатор.
+Terminators at both ends of the segment and powered: from the device, or a separate active terminator.
+
+Ответвления при 1,5 Мбит/с ограничены: PG-кабель в гнезде штекера тоже ответвление, после работ отключить.
+Spur lines at 1.5 Mbit/s are limited: a PG cable in the connector socket is a spur too, unplug it after the work.
+
+Проверить кабель
+Check the cable
+
+Тестером BT200 на кабеле, снятом с устройств: обрыв и КЗ жил A и B, замыкание на экран, целостность экрана, число терминаторов.
+With a BT200 tester on the cable taken off the devices: break and short circuit of wires A and B, short to the shield, shield continuity, number of terminators.
+
+Без тестера: поставить переключатель на штекере станции в середине линии в ON (её устройство под питанием), станция станет концом линии. Найти половину с дефектом и делить дальше.
+Without a tester: set the switch on the connector of a station in the middle of the line to ON (its device is powered), the station becomes the end of the line. Find the half with the defect and divide further.
+
+После теста вернуть переключатели в исходное положение.
+After the test return the switches to their original positions.
+
+Пока линия поделена или снята с устройств, станции за точкой деления недоступны.
+While the line is divided or taken off the devices, the stations beyond the dividing point are not accessible.
+
+Устранить найденное: адрес, терминатор, штекер, участок кабеля, питание или устройство.
+Correct what was found: address, terminator, connector, cable section, power supply or device.
+
+Критерий: BF на станциях не горит, в HW Config online все станции доступны, в буфере нет новых отказов за смену.
+Criterion: BF is off at the stations, all stations are accessible in HW Config online, no new failures in the buffer during a shift.
+
+Анализатор PROFIBUS (ProfiTrace, Softing, Amprolyzer) или сервис с прибором; Support Request в Siemens с буфером CPU и схемой линии.
+PROFIBUS analyzer (ProfiTrace, Softing, Amprolyzer) or a service company with one; Support Request to Siemens with the CPU buffer and a diagram of the line.
+
+S7-400H: сбои одной линии резервированного PROFIBUS
+S7-400H: faults of one line of redundant PROFIBUS
+
+BUS1F, EXTF, REDF на обоих CPU; SF и BF мигают на IM только одной линии
+BUS1F, EXTF, REDF on both CPUs; SF and BF flash on the IMs of one line only
+
+На обоих CPU горят или мигают BUS1F (или BUS2F), EXTF и REDF.
+BUS1F (or BUS2F), EXTF and REDF are on or flashing on both CPUs.
+
+На IM 153-2 одной линии (дальше — линия A) периодически мигают SF и BF. На IM второй линии (линия B) горит ACT, ошибок нет.
+SF and BF flash now and then on the IM 153-2 of one line (line A below). On the IMs of the other line (line B) ACT is on, no errors.
+
+Процесс работает: станции держатся на линии B, в Diagnostic Buffer подробностей мало.
+The process is running: the stations are held by line B, the Diagnostic Buffer has few details.
+
+Вмешательство в линию A
+Intervention in line A
+
+Терминирование линии A
+Termination of line A
+
+Терминаторы только на двух концах, активный терминатор под 24 В, промежуточные штекеры в OFF
+Terminators only at the two ends, active terminator powered by 24 V, intermediate connectors at OFF
+
+Кабель или штекеры линии A
+Cable or connectors of line A
+
+Повреждение, влага, ослабшие винты, сегмент длиннее 200 м при 1,5 Мбит/с
+Damage, moisture, loose screws, segment longer than 200 m at 1.5 Mbit/s
+
+Питание 24 В стороны A
+24 V supply of side A
+
+Общий источник IM1, терминатора и OLM линии A: провал сбрасывает все IM1
+Common supply of IM1, terminator and OLM of line A: a dip resets all IM1
+
+Неисправный узел RS-485
+Faulty RS-485 node
+
+Передатчик одного IM1, IM в Y-Link или интерфейса DP-мастера глушит линию
+The transmitter of one IM1, an IM in a Y-Link or the DP master interface blocks the line
+
+OLM на линии A
+OLM on line A
+
+Режим S1/S2 пары, S7 = 0, плохой оптический канал, нетерминированный удалённый сегмент
+S1/S2 mode of the pair, S7 = 0, poor optical channel, remote segment without a terminator
+
+Частотный преобразователь, моторный кабель, ток по экрану, разность потенциалов шкафов
+Frequency converter, motor cable, current in the shield, potential difference between cabinets
+
+Последние работы на линии
+Recent work on the line
+
+Дубль DIL-адреса, недожатый штекер, терминатор в ON, не зажат экран
+Duplicate DIL address, connector not fully inserted, terminator at ON, shield not clamped
+
+Конфигурация или ответвления
+Configuration or spur lines
+
+Разные Properties сетей A и B, PG в гнезде, лишние ответвления
+Different Properties of networks A and B, a PG in the socket, extra spur lines
+
+CPU не держит redundant: link-up, update, STOP
+The CPU does not hold Redundant: link-up, update, STOP
+
+Работать только с линией A: её кабелем, штекерами, IM1 и DP-мастером. Кабели и штекеры линии A заранее пометить, линию B не трогать.
+Work only with line A: its cable, connectors, IM1 and DP master. Mark the cables and connectors of line A in advance, do not touch line B.
+
+Перед каждым действием на станции проверить её IM линии B: ACT горит, BF не горит. Появился BF на линии B — остановиться и вернуть всё как было.
+Before each action at a station check its line B IM: ACT is on, BF is off. If BF comes on in line B, stop and put everything back.
+
+Не загружать HW Config, пока горит REDF: изменения системы в RUN допускаются только при погашенном REDF, иначе возможен отказ системы автоматизации. Загрузку блоков на это время лучше отложить.
+Do not download HW Config while REDF is on: system modifications in RUN are permitted only with REDF off, otherwise the automation system may fail. It is better to postpone block downloads for that time too.
+
+Согласовать окно работ с начальником смены и технологом, предупредить оператора: станции линии A работают без резерва.
+Agree the work window with the shift supervisor and the process engineer, warn the operator: the stations of line A run without redundancy.
+
+Пока линия A сбоит, станции держатся только на линии B. Отказ линии B, питания IM2 или CPU линии B уронит эти станции: запасные штекеры, активный терминатор и IM 153-2 держать под рукой.
+While line A is faulty, the stations are held only by line B. A failure of line B, of the IM2 power supply or of the line B CPU brings these stations down: keep spare connectors, an active terminator and an IM 153-2 at hand.
+
+Фото обоих CPU: RUN, STOP, MSTR, RACK0/RACK1, REDF, BUS1F, BUS2F, IFM1F, IFM2F, INTF, EXTF и светодиоды батарей на блоках питания стоек: севшая батарея тоже зажигает EXTF.
+Photo of both CPUs: RUN, STOP, MSTR, RACK0/RACK1, REDF, BUS1F, BUS2F, IFM1F, IFM2F, INTF, EXTF and the battery LEDs on the power supplies of the racks: a flat battery also turns EXTF on.
+
+Diagnostic Buffer обоих CPU сохранить текстом: PLC > Module Information > Diagnostic Buffer > Save As. Какой CPU master: светодиод MSTR или PLC > Operating Mode.
+Save the Diagnostic Buffer of both CPUs as text: PLC > Module Information > Diagnostic Buffer > Save As. Which CPU is the master: LED MSTR or PLC > Operating Mode.
+
+Искать 16#73A3 (loss of redundancy at DP slave), 16#72A3 (резерв восстановлен), 16#39C4 и 16#38C4 (отказ и возврат станции), 16#39C3 (отказ DP master system), 16#6981 и 16#6881 (interface error).
+Look for 16#73A3 (loss of redundancy at DP slave), 16#72A3 (redundancy restored), 16#39C4 and 16#38C4 (station failure and return), 16#39C3 (failure of a DP master system), 16#6981 and 16#6881 (interface error).
+
+Буфер по умолчанию 120 записей, для H-систем рекомендовано 3200. Частые сбои вытесняют историю: сохранить буфер сразу и через сутки, историю брать из архива сообщений OS.
+The default buffer holds 120 entries, 3200 are recommended for H systems. Frequent faults push the history out: save the buffer at once and a day later, take the history from the OS message archive.
+
+Проследить кабель от IM со сбоями до интерфейса CPU: подтвердить, какой CPU и какая DP master system относятся к линии A.
+Trace the cable from the faulty IMs to the CPU interface: confirm which CPU and which DP master system belong to line A.
+
+Отключённая станция
+Station taken out of service
+
+Есть станция, которая отключена, но осталась в загруженной конфигурации?
+Is there a station that is switched off but still in the loaded configuration?
+
+В HW Config online она отмечена как отказавшая на обеих линиях.
+In HW Config online it is marked as failed on both lines.
+
+Отключённая станция держит светодиоды CPU
+A switched-off station keeps the CPU LEDs on
+
+Пока станция в конфигурации и не отвечает по обеим линиям, BUS1F мигает на обоих CPU, EXTF и REDF горят. Новые сбои на светодиодах CPU не видны: судить по IM линии A и по буферу.
+While the station is in the configuration and does not respond on both lines, BUS1F flashes on both CPUs, EXTF and REDF are on. New faults are not visible on the CPU LEDs: go by the line A IMs and the buffer.
+
+SFC 12 D_ACT_DP в H-CPU не поддерживается: программно станцию не деактивировать.
+SFC 12 D_ACT_DP is not supported in an H CPU: the station cannot be deactivated by the program.
+
+Чтобы CPU снова показывали новые сбои, станцию нужно включить (сначала оценить технологию: её выходы начнут работать по программе) или убрать из HW Config — только в плановый останов.
+For the CPUs to show new faults again, the station must be switched on (assess the process first: its outputs will follow the program) or removed from HW Config, which is possible only in a planned shutdown.
+
+Как ведёт себя REDF на CPU?
+What does REDF do on the CPU?
+
+Снять на видео 1–2 мин. По таблице S7-400H: горит — ошибка резервирования I/O, мигает 0,5 Гц — link-up, 2 Гц — update.
+Record a video for 1–2 min. By the S7-400H table: on means an I/O redundancy error, flashing at 0.5 Hz link-up, at 2 Hz update.
+
+Горит постоянно
+On permanently
+
+CPU в redundant, искать на линии
+The CPUs are redundant, look at the line
+
+Ровный REDF по таблице S7-400H — ошибка резервирования I/O, а не link-up или update. Если IFM1F и IFM2F не горят, синхронизация CPU вне подозрений.
+A steady REDF by the S7-400H table is an I/O redundancy error, not link-up or update. If IFM1F and IFM2F are off, CPU synchronization is not suspected.
+
+Мигает, в буфере link-up или update
+Flashing, link-up or update in the buffer
+
+Сначала вернуть резервный CPU в RUN-Redundant, затем пройти маршрут по линии заново.
+First return the reserve CPU to RUN-Redundant, then go through the line route again.
+
+Мигает, записей link-up и update нет
+Flashing, no link-up or update entries
+
+Мигание REDF ещё не указывает на CPU
+Flashing REDF does not yet point to the CPU
+
+У CPU 410-5H при неисправном кабеле DP со switched I/O мигают BUS1F и REDF. Для CPU 412-3H, 414-4H и 417-4H так прямо не описано: сверить с буфером и с PLC > Operating Mode.
+On the CPU 410-5H a faulty DP cable with switched I/O makes BUS1F and REDF flash. For the CPUs 412-3H, 414-4H and 417-4H this is not described directly: compare with the buffer and with PLC > Operating Mode.
+
+Не уверен
+Not sure
+
+Уточнить поведение REDF
+Find out what REDF does
+
+Снять REDF на видео 1–2 мин и сравнить с таблицей: ровный свет, 0,5 Гц или 2 Гц.
+Record REDF on video for 1–2 min and compare with the table: steady light, 0.5 Hz or 2 Hz.
+
+PLC > Operating Mode: режим обоих CPU (RUN-Redundant, link-up, STOP).
+PLC > Operating Mode: mode of both CPUs (RUN-Redundant, link-up, STOP).
+
+В буфере искать записи link-up, update и update aborted.
+Look in the buffer for entries link-up, update and update aborted.
+
+Другие ветки
+Other branches
+
+SF и BF мигают только на этой ветке или и на других ветках того же CPU?
+Do SF and BF flash only on this branch or also on other branches of the same CPU?
+
+Сравнить IM той же линии на других DP-интерфейсах этого CPU.
+Compare the IMs of the same line on the other DP interfaces of this CPU.
+
+Только на этой ветке
+Only on this branch
+
+CPU в работе, причина на этой ветке
+The CPU works, the cause is on this branch
+
+Другие ветки того же CPU без ошибок. Искать на этой ветке, включая её интерфейс DP на CPU.
+The other branches of the same CPU have no errors. Look at this branch, including its DP interface on the CPU.
+
+И на других ветках этого CPU
+Also on other branches of this CPU
+
+Ошибки на всех ветках одного CPU указывают на сам CPU или его синхронизацию, а не на кабель одной линии. Маршрут по линии продолжить, когда CPU снова в RUN-Redundant.
+Errors on all branches of one CPU point to the CPU itself or its synchronization, not to the cable of one line. Continue the line route when the CPU is back in RUN-Redundant.
+
+Не проверяли
+Not compared
+
+Сравнить с другими ветками
+Compare with other branches
+
+Обойти IM этого CPU на других ветках: мигают ли там SF и BF в те же моменты.
+Walk along the IMs of this CPU on the other branches: do SF and BF flash there at the same moments?
+
+По буферу: есть ли 16#73A3 по станциям других DP master system этого CPU.
+By the buffer: is there 16#73A3 for stations of other DP master systems of this CPU?
+
+ON на IM1
+ON at IM1
+
+Что показывает ON на IM1 в момент сбоя?
+What does ON show at IM1 at the moment of the fault?
+
+IM1 — модуль линии A на станции. Смотреть 2–3 станции, лучше на видео.
+IM1 is the line A module at the station. Watch 2–3 stations, better on video.
+
+Гаснет или мерцает
+Goes out or flickers
+
+Проверить источник 24 В стороны A
+Check the 24 V supply of side A
+
+По схеме найти источник 24 В для IM1, активного терминатора линии A и OLM линии A. Мануал ET 200M рекомендует каждому IM 153-2 пары свой блок питания, поэтому все IM1 часто питаются от одного источника.
+Find in the wiring diagram the 24 V source for IM1, the active terminator of line A and the OLM of line A. The ET 200M manual recommends a separate power supply for each IM 153-2 of the pair, so all IM1 are often fed from one source.
+
+Записать 24 В на клеммах IM1 мультиметром в режиме MIN/MAX или осциллографом, посмотреть журнал ИБП.
+Record the 24 V at the IM1 terminals with a multimeter in MIN/MAX mode or an oscilloscope, look at the UPS log.
+
+Проверить затяжку клемм L+ и M, нагрев клемм и блоков питания (тепловизор).
+Check that the L+ and M terminals are tight, check the terminals and power supplies for heating (thermal camera).
+
+Горит ровно
+On steadily
+
+Питание IM1 в порядке
+The IM1 power supply is OK
+
+ON горит, а мигают SF и BF: нарушена связь по линии A, а не питание IM1. Питание активного терминатора линии A всё равно проверить на обходе.
+ON is on while SF and BF flash: communication on line A is disturbed, not the IM1 power. Still check the power supply of the active terminator of line A during the walk-round.
+
+Посмотреть ON на IM1 во время сбоя
+Watch ON at IM1 during a fault
+
+Снять на видео IM1 двух-трёх станций во время сбоя.
+Record IM1 of two or three stations on video during a fault.
+
+ON гаснет или мерцает — питание стороны A. ON горит ровно — связь по линии A.
+ON goes out or flickers: power supply of side A. ON stays on: communication on line A.
+
+Что меняли на линии A незадолго до начала сбоев?
+What was changed on line A shortly before the faults began?
+
+Сравнить дату первого сбоя (архив сообщений OS) с журналом смены и датой последней загрузки HW Config.
+Compare the date of the first fault (OS message archive) with the shift log and the date of the last HW Config download.
+
+Настраивали или меняли OLM
+An OLM was set or replaced
+
+Сверить OLM линии A
+Compare the OLMs of line A
+
+DIP S0–S7 всех OLM: оба OLM на одном волокне в одном режиме (у OLM V4 это S1/S2) и так же, как пара линии B.
+DIP S0–S7 of all OLMs: both OLMs on one fiber in the same mode (S1/S2 on OLM V4) and the same as the pair of line B.
+
+S7 = 0 на всех OLM: при S7 = 1 OLM V4 работает в режиме совместимости с SINEC L2FO, и DIP значат другое. У OLM V3.x S5 и S6 = 0.
+S7 = 0 on all OLMs: with S7 = 1 the OLM V4 works in the mode compatible with SINEC L2FO and the DIP switches have other meanings. On OLM V3.x S5 and S6 = 0.
+
+Режим менять только на выключенном OLM. Если OLM меняли, клеммник 24 В взять из комплекта нового OLM.
+Change the mode only with the OLM switched off. If the OLM was replaced, take the 24 V terminal block from the set of the new OLM.
+
+Светодиоды каналов OLM; есть ли питание на удалённых OLM.
+Channel LEDs of the OLM; is there power at the remote OLMs?
+
+Меняли IM, штекеры или модули
+IMs, connectors or modules were replaced
+
+Проверить узлы после работ
+Check the nodes after the work
+
+DIL-адрес на обоих IM каждой затронутой станции равен адресу станции в HW Config. Новый адрес IM принимает только после выключения и включения 24 В.
+The DIL address on both IMs of each affected station equals the station address in HW Config. The IM accepts a new address only after the 24 V has been switched off and on.
+
+Штекеры: вставлены до конца, винты затянуты, переключатель в OFF (кроме концов линии), экран зажат.
+Connectors: inserted fully, screws tight, switch at OFF (except at the line ends), shield clamped.
+
+Ничего, сбои начались раньше
+Nothing, the faults began earlier
+
+Последние работы не первопричина
+The recent work is not the root cause
+
+Узлы после работ всё равно осмотреть на обходе: они могли добавить второй дефект.
+Still inspect the nodes after the work during the walk-round: they may have added a second defect.
+
+Найти дату начала сбоев
+Find the date the faults began
+
+Архив сообщений OS PCS 7 за 2–3 месяца по станциям линии A: дата первого сбоя, частота, время суток.
+PCS 7 OS message archive for 2–3 months for the stations of line A: date of the first fault, frequency, time of day.
+
+История изменений: дата последней загрузки HW Config, журнал изменений проекта, журнал смены.
+Change history: date of the last HW Config download, project change log, shift log.
+
+Картина сбоев
+Fault pattern
+
+Как теряют резерв станции линии A?
+How do the stations of line A lose redundancy?
+
+По номерам станций в записях 16#73A3 и по видео IM1 соседних станций.
+By the station numbers in the 16#73A3 entries and a video of IM1 at neighbouring stations.
+
+Все станции разом
+All stations at once
+
+Причина общая для всей линии
+A common cause for the whole line
+
+Подходят начало линии и интерфейс DP-мастера, терминаторы, питание IM1, узел, который глушит линию, OLM.
+Possible causes: the start of the line and the DP master interface, terminators, the IM1 power supply, a node that blocks the line, an OLM.
+
+Обрыв кабеля в середине так не проявляется: он отрезал бы только дальнюю часть.
+A cable break in the middle does not look like this: it would cut off only the far part.
+
+По факту на кабеле найти первую отпадающую станцию: дефект между ней и предыдущей станцией.
+Find the first station that drops out as they are on the cable: the defect is between it and the previous station.
+
+Осмотреть этот участок: штекеры обеих станций (винты, экран, переключатель), кабель на излом, влагу и нагрев.
+Inspect this section: connectors of both stations (screws, shield, switch), the cable for kinks, moisture and heat.
+
+Только последняя станция
+Only the last station
+
+Проверить конец линии
+Check the end of the line
+
+Активный терминатор стоит после последней станции и запитан 24 В непрерывно; жилы A и B не перепутаны.
+The active terminator is after the last station and has 24 V all the time; wires A and B are not swapped.
+
+Если вместо активного терминатора стоит штекер последней станции в ON, терминатор пропадает вместе с питанием её IM.
+If the connector of the last station at ON is used instead of an active terminator, the termination disappears together with the power of its IM.
+
+Без терминатора на последнем узле S7-400H бывает тот же симптом: последняя станция даёт SF, в буфере чередуются 73A3 и 72A3.
+Without a terminator at the last node an S7-400H may show the same symptom: the last station shows SF, the buffer has 73A3 and 72A3 in turn.
+
+Одна и та же станция
+The same station
+
+DIL-адрес IM1 равен адресу станции в HW Config: дубль адреса сбивает обмен на линии.
+The DIL address of IM1 equals the station address in HW Config: a duplicate address disturbs the exchange on the line.
+
+Штекер IM1: вставлен до конца, винты затянуты, экран зажат, переключатель в OFF, если станция не на конце.
+IM1 connector: inserted fully, screws tight, shield clamped, switch at OFF if the station is not at the end.
+
+На шаге изоляции первым снять штекер с IM1 этой станции: сбои ушли — виноват IM1 или штекер.
+In the isolation step take the connector off IM1 of this station first: if the faults disappear, IM1 or the connector is the cause.
+
+Разные станции в разное время
+Different stations at different times
+
+Сопоставить время сбоев с работой частотных преобразователей и другой силовой техники (архив OS).
+Compare the times of the faults with the operation of frequency converters and other power equipment (OS archive).
+
+Ток по экрану клещами, разность потенциалов между шкафами, трасса рядом с силовыми кабелями.
+Current in the shield with a clamp meter, potential difference between the cabinets, route next to power cables.
+
+Терминаторы и длина сегмента (при 1,5 Мбит/с не больше 200 м) проверить на обходе.
+Check the terminators and the segment length (no more than 200 m at 1.5 Mbit/s) during the walk-round.
+
+Найти картину сбоев
+Find the fault pattern
+
+По буферу: время и номера станций в записях 16#73A3 и 16#72A3.
+By the buffer: times and station numbers in the 16#73A3 and 16#72A3 entries.
+
+Видео IM1 двух-трёх соседних станций: мигают вместе или по одной.
+Video of IM1 at two or three neighbouring stations: do they flash together or one by one?
+
+Обход линии A
+Walk along line A
+
+На каждой станции: светодиоды IM1, переключатель на штекере, винты штекера, зажим экрана.
+At each station: IM1 LEDs, switch on the connector, connector screws, shield clamp.
+
+Начало линии: штекер на интерфейсе DP-мастера в ON, в гнездо PG ничего не включено.
+Start of the line: the connector at the DP master interface is at ON, nothing is plugged into the PG socket.
+
+Конец линии: активный терминатор на самом конце, на клеммах 24 В, жилы A и B не перепутаны. Все промежуточные штекеры в OFF.
+End of the line: the active terminator is at the very end, 24 V at its terminals, wires A and B not swapped. All intermediate connectors at OFF.
+
+Y-Link: светодиоды обоих IM (BF1, BF2, ACT), DIL-адрес на обоих IM равен адресу станции. DP1 и DP2 на Y-Coupler не доказывают исправность обоих IM.
+Y-Link: LEDs of both IMs (BF1, BF2, ACT), the DIL address on both IMs equals the station address. DP1 and DP2 on the Y-Coupler do not prove that both IMs are intact.
+
+OLM: светодиоды каналов, DIP-переключатели против пары линии B.
+OLM: channel LEDs, DIP switches against the pair of line B.
+
+HW Config: Properties сетей линий A и B совпадают (Transmission rate, Profile, Bus parameters, Options > Cables). На линии A нет ответвлений и PG-кабелей, которых нет на линии B.
+HW Config: the Properties of networks A and B match (Transmission rate, Profile, Bus parameters, Options > Cables). Line A has no spur lines or PG cables that line B does not have.
+
+Анализатор
+Analyzer
+
+Есть анализатор PROFIBUS?
+Is a PROFIBUS analyzer available?
+
+ProfiTrace, Softing PROFIBUS Tester, Amprolyzer; прибор можно арендовать или вызвать сервис.
+ProfiTrace, Softing PROFIBUS Tester, Amprolyzer; the device can be rented or a service company called.
+
+Есть
+Yes, available
+
+Пассивный анализатор на 24 ч
+A passive analyzer for 24 h
+
+Подключить в гнездо PG линии A коротким кабелем, запись по триггеру ошибок. Конфигурацию H-системы не меняет.
+Connect it to the PG socket of line A with a short cable, record on an error trigger. It does not change the configuration of the H system.
+
+Показывает уровень сигнала каждой станции, повторы, ошибочные кадры и осциллограмму. Уровень сигнала самого мастера проверяет интерфейс CPU.
+It shows the signal level of each station, retries, corrupted frames and the waveform. The signal level of the master itself checks the CPU interface.
+
+Для сравнения снять то же на линии B: двухканальный прибор пишет обе линии сразу.
+For comparison record the same on line B: a two-channel device records both lines at once.
+
+При 1,5 Мбит/с каждое ответвление добавляет ёмкостную нагрузку.
+At 1.5 Mbit/s every spur line adds capacitive load.
+
+Изолировать узлы по одному
+Isolate the nodes one by one
+
+Штекер снимать с устройства целиком, не разбирая: кабель проходит через штекер, цепочка линии не рвётся.
+Take the connector off the device as a whole, do not open it: the cable passes through the connector and the chain is not broken.
+
+Снимать только штекеры с переключателем OFF: штекер в ON питает свой терминатор от устройства и, снятый, оставит линию без терминатора.
+Take off only connectors with the switch at OFF: a connector at ON powers its terminator from the device and, when taken off, leaves the line without a terminator.
+
+Порядок: OLM линии A, затем IM1 узлов после последних работ, затем остальные IM1 от конца линии к началу.
+Order: OLM of line A, then IM1 of the nodes affected by recent work, then the other IM1 from the end of the line to its start.
+
+На каждый узел 15–30 мин или дольше среднего интервала между сбоями. Сбои пропали — виноват узел или его штекер: вернуть и убедиться, что сбои вернулись.
+For each node 15–30 min or longer than the average interval between faults. If the faults disappear, the node or its connector is the cause: put it back and make sure the faults return.
+
+Разделить линию пополам
+Divide the line in half
+
+На штекере станции в середине линии A поставить переключатель в ON: дальняя часть отключится, станция станет концом линии (её IM под питанием).
+Set the switch on the connector of a station in the middle of line A to ON: the far part is cut off, the station becomes the end of the line (its IM is powered).
+
+Порядок станций брать по факту на кабеле, а не по HW Config.
+Take the order of the stations from the cable, not from HW Config.
+
+Ближняя часть стабильна — дефект дальше, точку деления сдвинуть. После теста вернуть OFF.
+If the near part is stable, the defect is further on: move the dividing point. After the test return the switch to OFF.
+
+Пока переключатель в ON, станции дальней части работают только через линию B.
+While the switch is at ON, the stations of the far part work only through line B.
+
+Проверить кабель тестером BT200
+Check the cable with a BT200 tester
+
+Линию A снять со всех устройств, включая интерфейс CPU: станции работают только через линию B.
+Take line A off all devices, including the CPU interface: the stations work only through line B.
+
+Искать обрыв и КЗ жил, замыкание на экран, целостность экрана, число терминаторов.
+Look for a break and a short circuit of the wires, a short to the shield, shield continuity, the number of terminators.
+
+Плановый останов
+Planned shutdown
+
+Возможен плановый останов?
+Is a planned shutdown possible?
+
+Нет, только на ходу
+No, only while running
+
+Работа только на ходу
+Work only while the process is running
+
+Остаются шаги без загрузки HW Config. Удаление станции из конфигурации, Diagnostic Repeater и перестановку линий отложить до останова.
+What remains are the steps without a download of HW Config. Postpone removing a station from the configuration, the Diagnostic Repeater and swapping the lines until a shutdown.
+
+Работы в плановый останов
+Work in a planned shutdown
+
+Отключённую станцию включить или убрать из HW Config, чтобы светодиоды CPU снова показывали новые сбои.
+Switch the disconnected station on or remove it from HW Config so that the CPU LEDs show new faults again.
+
+Diagnostic Repeater на линии A помогает найти обрыв в работе, топологию запускает SFC 103 DP_TOPOL. Это DP slave, нужна загрузка HW Config.
+A Diagnostic Repeater on line A helps to find a break during operation, the topology is started by SFC 103 DP_TOPOL. It is a DP slave and needs a download of HW Config.
+
+Перестановка линий на интерфейсах CPU: сбой перешёл на IM2 — виноват интерфейс CPU линии A, остался на IM1 — линия A. Это вывод по устройству switched I/O, в документации прямо не описан: перед применением сверить с Siemens.
+Swap the lines at the CPU interfaces: if the fault moves to IM2, the CPU interface of line A is the cause; if it stays at IM1, line A is. This follows from the design of switched I/O and is not described directly in the documentation: check with Siemens before using it.
+
+Diagnostic Buffer увеличить до 3200 записей: Properties CPU, вкладка Diagnostics/Clock.
+Increase the Diagnostic Buffer to 3200 entries: CPU Properties, tab Diagnostics/Clock.
+
+Заменить найденный узел, штекер или участок кабеля.
+Replace the node, connector or cable section that was found.
+
+IM 153-2 менять так: снять 24 В, снять штекер, заменить, подать 24 В, вставить штекер. DIL-адрес выставить до подачи питания.
+Replace an IM 153-2 like this: switch off the 24 V, take off the connector, replace, switch on the 24 V, plug the connector in. Set the DIL address before switching the power on.
+
+Запасной IM — того же заказного номера и совместимой с парным IM версии, иначе мигают все четыре светодиода. Запасной IM заранее проверить на стенде.
+The spare IM must have the same article number and a version compatible with the other IM of the pair, otherwise all four LEDs flash. Test the spare IM on a bench in advance.
+
+Критерий: 24 ч без 16#73A3 по станциям линии A, на IM1 нет SF и BF.
+Criterion: 24 h without 16#73A3 for the stations of line A, no SF and BF at IM1.
+
+Интерфейс CPU подозревать последним. Замена CPU — по процедуре замены в H-системе.
+Suspect the CPU interface last. Replace a CPU by the replacement procedure for H systems.
+
+Support Request в Siemens через SiePortal с буферами обоих CPU, фото HW Config, записями анализатора и текстом этого маршрута.
+Support Request to Siemens through SiePortal with the buffers of both CPUs, a photo of HW Config, the analyzer records and the text of this route.
+
+Y-Link: слейвы за Y-Link недоступны
+Y-Link: slaves behind the Y-Link not accessible
+
+Y-Link виден CPU, слейвы подчинённой шины отказали, на слейве горит BF
+The CPU sees the Y-Link, the slaves of the subordinate bus have failed, BF is on at the slave
+
+В HW Config online Y-Link доступен, а слейвы подчинённой шины отмечены как отказавшие, в буфере «Slave with address … failed».
+In HW Config online the Y-Link is accessible while the slaves of the subordinate bus are marked as failed, the buffer shows “Slave with address … failed”.
+
+На слейве подчинённой шины горит BF (у DP/DP Coupler — BF стороны, подключённой к Y-Link).
+BF is on at a slave of the subordinate bus (on a DP/DP Coupler, BF of the side connected to the Y-Link).
+
+IM 153-2 в Y-Link явных ошибок могут не показывать.
+The IM 153-2 modules in the Y-Link may show no obvious errors.
+
+Пара IM 153-2
+Pair of IM 153-2
+
+Неисправные IM, в том числе новые, но долго лежавшие на складе
+Faulty IMs, including new ones that were in storage for a long time
+
+Подчинённая шина и слейв
+Subordinate bus and slave
+
+Кабель, штекеры и терминаторы подчинённой шины, адрес и питание слейва
+Cable, connectors and terminators of the subordinate bus, address and power supply of the slave
+
+Y-Coupler или шинные модули
+Y-Coupler or bus modules
+
+BM IM/IM, BM Y-Coupler, сам Y-Coupler
+BM IM/IM, BM Y-Coupler, the Y-Coupler itself
+
+Адрес и состав Y-Link
+Address and composition of the Y-Link
+
+DIL-адрес обоих IM, заказные номера модулей, HW Config
+DIL address of both IMs, article numbers of the modules, HW Config
+
+IM 153-2 в Y-Link снимать и ставить только обесточенным: снять 24 В этого IM.
+Remove and insert an IM 153-2 in a Y-Link only with the power off: switch off the 24 V of this IM.
+
+Новый DIL-адрес IM принимает только после выключения и включения 24 В.
+The IM accepts a new DIL address only after the 24 V has been switched off and on.
+
+HW Config не загружать, пока горит REDF.
+Do not download HW Config while REDF is on.
+
+Подмену модулей с рабочего Y-Link согласовать с технологом: эталонная установка на это время без связи.
+Agree the swap of modules from a working Y-Link with the process engineer: the reference unit has no communication for that time.
+
+Оба IM 153-2: SF, BF1 (шина к H-CPU), BF2 (подчинённая шина), ACT, ON.
+Both IM 153-2: SF, BF1 (bus to the H CPU), BF2 (subordinate bus), ACT, ON.
+
+Y-Coupler: DP1 и DP2. Слейвы подчинённой шины: BF.
+Y-Coupler: DP1 and DP2. Slaves of the subordinate bus: BF.
+
+HW Config online: доступен ли Y-Link, какие слейвы отказали. Буфер CPU: External error, Slave with address … failed.
+HW Config online: is the Y-Link accessible, which slaves have failed. CPU buffer: External error, Slave with address … failed.
+
+DIL-адрес на обоих IM равен адресу Y-Link в HW Config.
+The DIL address on both IMs equals the Y-Link address in HW Config.
+
+Заказные номера всех модулей Y-Link сверить с таблицей состава Y-Link.
+Compare the article numbers of all Y-Link modules with the Y-Link composition table.
+
+DP1 и DP2
+DP1 and DP2
+
+Горят DP1 и DP2 на Y-Coupler?
+Are DP1 and DP2 on the Y-Coupler on?
+
+DP1 и DP2 горят, когда идёт обмен внутренней шины с подчинённой DP-сетью.
+DP1 and DP2 are on while the internal bus exchanges data with the subordinate DP network.
+
+Подчинённая шина не обслуживается
+The subordinate bus is not served
+
+Y-Link виден CPU, а обмена с подчинённой шиной нет. Неисправными могут быть и оба IM 153-2 сразу, при этом явных ошибок они не показывают.
+The CPU sees the Y-Link, but there is no exchange with the subordinate bus. Both IM 153-2 can be faulty at once and still show no obvious errors.
+
+Проверять сначала пару IM, затем Y-Coupler и шинные модули.
+Check the pair of IMs first, then the Y-Coupler and the bus modules.
+
+Горят
+Both on
+
+Проверить подчинённую шину и слейв
+Check the subordinate bus and the slave
+
+Обмен через активный IM идёт. Это не доказывает исправность обоих IM: пассивный IM на DP1 и DP2 не виден.
+The exchange through the active IM works. This does not prove that both IMs are intact: the passive IM is not visible on DP1 and DP2.
+
+Подчинённая шина: терминаторы на двух концах, штекеры, кабель.
+Subordinate bus: terminators at both ends, connectors, cable.
+
+Слейв: адрес, питание, BF, конфигурация; у DP/DP Coupler — обе стороны.
+Slave: address, power supply, BF, configuration; on a DP/DP Coupler both sides.
+
+Посмотреть DP1 и DP2
+Look at DP1 and DP2
+
+Не горят — подозревать пару IM 153-2. Горят — подчинённую шину и слейв.
+Off: suspect the pair of IM 153-2. On: the subordinate bus and the slave.
+
+Модули со склада
+Modules from storage
+
+Ставили модули, которые долго лежали на складе?
+Were modules installed that had been in storage for a long time?
+
+Новый не значит исправный
+New does not mean intact
+
+Новый модуль, который много лет пролежал на складе, тоже может быть неисправен.
+A new module that has been in storage for many years can also be faulty.
+
+Такие модули перед установкой проверять на стенде или на рабочей установке.
+Test such modules on a bench or on a working unit before installing them.
+
+Эталон
+Reference unit
+
+Есть рабочий Y-Link такого же исполнения?
+Is there a working Y-Link of the same version?
+
+Останов эталона
+Reference unit stopped
+
+Подменить модули с рабочего Y-Link
+Swap in modules from the working Y-Link
+
+Менять по одному модулю и проверять после каждого: шинные модули, Y-Coupler, затем пару IM 153-2.
+Change one module at a time and check after each: bus modules, Y-Coupler, then the pair of IM 153-2.
+
+Перед подменой сверить заказные номера с таблицей состава Y-Link. Исполнение 6ES7197-1LA11-0XA0: IM 153-2 6ES7153-2BA82-0XB0, BM IM/IM 6ES7195-7HD80-0XA0, Y-Coupler 6ES7197-1LB00-0XA0, BM Y-Coupler 6ES7654-7HY00-0XA0.
+Before the swap compare the article numbers with the Y-Link composition table. Version 6ES7197-1LA11-0XA0: IM 153-2 6ES7153-2BA82-0XB0, BM IM/IM 6ES7195-7HD80-0XA0, Y-Coupler 6ES7197-1LB00-0XA0, BM Y-Coupler 6ES7654-7HY00-0XA0.
+
+Ошибка ушла после замены модуля — виноват он. Эталону вернуть его модули.
+If the error disappears after a module is swapped, that module is the cause. Return its modules to the reference unit.
+
+Взять проверенные IM 153-2
+Take tested IM 153-2 modules
+
+IM 153-2 того же заказного номера, что указан для исполнения Y-Link в таблице состава, заранее проверенные на стенде.
+IM 153-2 with the article number given for the Y-Link version in the composition table, tested on a bench in advance.
+
+Менять обесточенными, DIL-адрес выставить до подачи 24 В.
+Replace them with the power off, set the DIL address before switching the 24 V on.
+
+Заменить неисправный модуль. IM 153-2 менять обесточенным, DIL-адрес выставить до подачи 24 В.
+Replace the faulty module. Replace an IM 153-2 with the power off, set the DIL address before switching the 24 V on.
+
+Критерий: DP1 и DP2 на Y-Coupler горят, BF на слейвах погас, в HW Config online слейвы доступны.
+Criterion: DP1 and DP2 on the Y-Coupler are on, BF at the slaves is off, the slaves are accessible in HW Config online.
+
+Неисправные модули пометить и убрать из запаса.
+Mark the faulty modules and take them out of the spare parts.
+
+Support Request в Siemens через SiePortal с буфером CPU и фото светодиодов Y-Link.
+Support Request to Siemens through SiePortal with the CPU buffer and photos of the Y-Link LEDs.
+
+PROFINET: устройство ввода-вывода недоступно
+PROFINET: IO device not accessible
+
+IO device не отвечает контроллеру: ошибка на CPU, на станции нет обмена
+The IO device does not respond to the controller: error on the CPU, no data exchange at the station
+
+profinet pn io device имя устройства device name ip адрес link lk lnk watchdog proneta mrp кольцо коммутатор switch scalance 155-6 et 200sp ob86
+profinet pn io device device name ip address link lk lnk watchdog proneta mrp ring switch scalance 155-6 et 200sp ob86
+
+В Online & diagnostics устройство недоступно, в буфере CPU отказ IO device (OB 86), на CPU горит или мигает ошибка.
+In Online & diagnostics the device is not accessible, the CPU buffer shows a failed IO device (OB 86), an error LED is on or flashing on the CPU.
+
+На станции нет обмена: у ET 200SP IM 155-6 мигает RN, у G120 мигает BF; часто нет линка на порту.
+No data exchange at the station: RN flashes on the ET 200SP IM 155-6, BF flashes on the G120; often there is no link at the port.
+
+Сбой постоянный или устройство пропадает и возвращается.
+The fault is permanent, or the device drops out and returns.
+
+Имя устройства
+Device name
+
+PROFINET device name на устройстве не совпадает с проектом: новое или сброшенное устройство, замена без имени
+The PROFINET device name of the device does not match the project: new or reset device, replacement without a name
+
+Кабель, порт, коммутатор
+Cable, port, switch
+
+Нет линка: кабель, разъём, порт коммутатора, медный сегмент длиннее 100 м
+No link: cable, connector, switch port, copper segment longer than 100 m
+
+Питание устройства
+Power supply of the device
+
+24 В на интерфейсном модуле или преобразователе
+24 V at the interface module or converter
+
+Watchdog и нагрузка сети
+Watchdog and network load
+
+Короткий watchdog, потеря кадров, чужой трафик в сети ввода-вывода
+Short watchdog, lost frames, foreign traffic in the IO network
+
+IP-адрес и конфигурация
+IP address and configuration
+
+Дубль IP-адреса, другой состав или версия устройства
+Duplicate IP address, different modules or version of the device
+
+Кольцо и топология
+Ring and topology
+
+MRP: нет менеджера, кольцо замкнуто без MRP, порт не тот, что в топологии проекта
+MRP: no manager, ring closed without MRP, port differs from the project topology
+
+Отключение кабеля рвёт связь со всеми устройствами за этим портом в линии; в кольце MRP — если кольцо уже разорвано в другом месте.
+Unplugging a cable interrupts communication with all devices beyond this port in a line; in an MRP ring, if the ring is already open at another place.
+
+Имя назначать только выбранному устройству, сверив MAC-адрес: чужое имя у работающего устройства уронит его связь.
+Assign the name only to the selected device after checking its MAC address: a wrong name on a working device breaks its communication.
+
+Ноутбук в сеть ввода-вывода подключать только по согласованию: чужой IP-адрес и лишний трафик мешают обмену.
+Connect a laptop to the IO network only by agreement: a foreign IP address and extra traffic disturb the exchange.
+
+Какие устройства недоступны: Online & diagnostics или Topology view online (TIA Portal), HW Config online (STEP 7).
+Which devices are not accessible: Online & diagnostics or Topology view online (TIA Portal), HW Config online (STEP 7).
+
+Буфер CPU: время отказов и возвратов IO device, номер устройства.
+CPU buffer: times of failure and return of the IO device, device number.
+
+На устройстве: питание, RUN и ERROR, линк на портах. Расшифровка — в разделе «Светодиоды» (ET 200SP IM 155-6, G120).
+At the device: power, RUN and ERROR, link at the ports. They are explained under “LEDs” (ET 200SP IM 155-6, G120).
+
+Схема сети по факту: через какие порты и коммутаторы идёт путь от CPU до устройства.
+Real network diagram: which ports and switches are on the way from the CPU to the device.
+
+Линк на порту
+Link at the port
+
+Горит линк на порту устройства (LK, LNK) и на порту соседа?
+Is the link LED on at the device port (LK, LNK) and at the port of its neighbour?
+
+Линк означает, что физическое соединение Ethernet есть.
+Link means that there is a physical Ethernet connection.
+
+Не горит
+No link
+
+Проверить физическое соединение
+Check the physical connection
+
+Питание устройства: без питания линка нет.
+Power supply of the device: without power there is no link.
+
+Кабель и разъёмы на обоих концах, порт соседнего устройства или коммутатора; подменить патч-корд заведомо исправным.
+Cable and connectors at both ends, port of the neighbouring device or switch; swap the patch cord for a known good one.
+
+Медный сегмент между двумя портами не длиннее 100 м.
+A copper segment between two ports is no longer than 100 m.
+
+Порт коммутатора не отключён в его настройках; у управляемого коммутатора посмотреть ошибки порта.
+The switch port is not disabled in its settings; on a managed switch look at the port errors.
+
+Проверить имя и адрес устройства
+Check the name and address of the device
+
+TIA Portal: Online access > Update accessible devices — имя устройства должно совпадать с PROFINET device name в проекте. STEP 7: PLC > Edit Ethernet Node > Browse.
+TIA Portal: Online access > Update accessible devices: the device name must match the PROFINET device name in the project. STEP 7: PLC > Edit Ethernet Node > Browse.
+
+Имя назначить по MAC-адресу: в TIA Portal — Assign device name в контекстном меню устройства в Network view.
+Assign the name by MAC address: in TIA Portal, Assign device name in the context menu of the device in Network view.
+
+IP-адрес устройства не занят другим узлом.
+The IP address of the device is not used by another node.
+
+G120: A50010 — недопустимое имя станции, исправить p8920 и активировать p8925 = 2; A08526 — нет циклического обмена, проверить имя и IP (r61000, r61001).
+G120: A50010 means an invalid station name, correct p8920 and activate it with p8925 = 2; A08526 means no cyclic exchange, check the name and IP (r61000, r61001).
+
+Как пропадает
+How it drops out
+
+Устройство недоступно постоянно или пропадает и возвращается?
+Is the device not accessible permanently, or does it drop out and return?
+
+Постоянно
+Permanently
+
+Найти, что изменилось
+Find what has changed
+
+Устройство меняли или сбрасывали к заводским настройкам: у нового устройства нет имени, назначить его.
+The device was replaced or reset to factory settings: a new device has no name, assign it.
+
+Без карты памяти имя при замене назначается автоматически, если в свойствах интерфейса CPU включено Support device replacement without exchangeable medium и в проекте сконфигурирована топология (TIA Portal).
+Without a memory card the name is assigned automatically at a replacement if Support device replacement without exchangeable medium is enabled in the CPU interface properties and the topology is configured in the project (TIA Portal).
+
+Состав и версия устройства в проекте совпадают с фактическими: модули, артикулы, GSD или прошивка.
+The modules and version of the device in the project match the real ones: modules, article numbers, GSD or firmware.
+
+Пропадает и возвращается
+Drops out and returns
+
+Искать нестабильную связь
+Look for an unstable connection
+
+Watchdog устройства = update time × Accepted update cycles without IO data (свойства интерфейса IO device, Advanced options > Real time settings). При коротком watchdog короткая потеря кадров роняет устройство.
+Device watchdog = update time × Accepted update cycles without IO data (IO device interface properties, Advanced options > Real time settings). With a short watchdog a brief loss of frames drops the device.
+
+PRONETA (бесплатная утилита Siemens) показывает топологию, имена и адреса; ошибки портов смотреть в онлайн-диагностике устройств и коммутаторов. Искать плохие разъёмы и кабель рядом с силовыми.
+PRONETA (free Siemens tool) shows the topology, names and addresses; see port errors in the online diagnostics of the devices and switches. Look for bad connectors and cable next to power cables.
+
+Кольцо: один активный MRP manager, у всех устройств кольца включён MRP. Кольцо без MRP замыкать нельзя.
+Ring: one active MRP manager, MRP enabled on all ring devices. A ring without MRP must not be closed.
+
+Чужой трафик в сети ввода-вывода: ноутбуки, камеры, серверы, широковещательный шторм.
+Foreign traffic in the IO network: laptops, cameras, servers, broadcast storm.
+
+После работ или замены
+After work or a replacement
+
+Новое или заменённое устройство: имя, IP-адрес, прошивка.
+New or replaced device: name, IP address, firmware.
+
+Переставленные кабели: если в проекте сконфигурирована топология, порт подключения имеет значение.
+Moved cables: if the topology is configured in the project, the port used for the connection matters.
+
+Изменённая конфигурация загружена в CPU.
+The changed configuration has been downloaded to the CPU.
+
+Устранить найденное: имя, адрес, кабель, порт, питание или настройки.
+Correct what was found: name, address, cable, port, power supply or settings.
+
+Критерий: устройство доступно в Online & diagnostics, RUN на станции горит ровно, в буфере CPU нет новых отказов за смену.
+Criterion: the device is accessible in Online & diagnostics, RUN at the station is on steadily, no new failures in the CPU buffer during a shift.
+
+Запись трафика (Wireshark на зеркальном порту коммутатора) или сервис PROFINET; Support Request в Siemens с буфером CPU и схемой сети.
+Traffic recording (Wireshark on a mirror port of the switch) or a PROFINET service company; Support Request to Siemens with the CPU buffer and a network diagram.
+
+Сигналы ввода-вывода
+I/O signals
+
+Аналоговый вход 4–20 мА показывает неверно
+4–20 mA analog input shows a wrong value
+
+Значение не совпадает с прибором, 32767, −32768, ноль или скачет
+The value does not match the instrument, 32767, −32768, zero or unstable
+
+аналог аналоговый ai 4-20 ма ma ток датчик 27648 13824 7fff 8000 32767 -32768 обрыв wire break масштабирование scale norm_x scale_x fc105 sm 331 модуль диапазона 2-проводный 4-проводный
+analog ai 4-20 ma current sensor transmitter 27648 13824 7fff 8000 32767 -32768 wire break scaling scale norm_x scale_x fc105 sm 331 range module 2-wire 4-wire
+
+Значение в программе или на HMI не совпадает с показанием прибора по месту.
+The value in the program or on the HMI does not match the local instrument.
+
+Сырое значение 32767 (7FFF), −32768 (8000), ноль, не меняется или скачет; на модуле может гореть ошибка канала.
+Raw value 32767 (7FFF), −32768 (8000), zero, frozen or unstable; a channel error may be on at the module.
+
+Обрыв или нет тока
+Wire break or no current
+
+Обрыв цепи, нет питания петли, предохранитель, датчик без питания
+Open circuit, no loop supply, fuse, sensor without power
+
+Тип измерения
+Measurement type
+
+2-проводный или 4-проводный, диапазон в HW Config, модуль диапазона SM 331, канал выключен
+2-wire or 4-wire, range in HW Config, SM 331 range module, channel disabled
+
+Адрес и масштабирование
+Address and scaling
+
+Не тот канал, неверные пределы шкалы, BIPOLAR, тип данных
+Wrong channel, wrong scale limits, BIPOLAR, data type
+
+Диапазон датчика не совпадает с проектом, датчик неисправен или не откалиброван
+The sensor range does not match the project, the sensor is faulty or not calibrated
+
+Экран, общая точка M, наводки от силовых кабелей, подавление частоты сети
+Shield, common point M, pickup from power cables, mains frequency suppression
+
+Значение не обновляется
+The value is not updated
+
+Образ процесса не обновляется, модуль в ошибке, значение перезаписывает программа
+The process image is not updated, module error, the program overwrites the value
+
+Сигнал может участвовать в регулировании и блокировках: перед работой с цепью согласовать с технологом, регулятор перевести в ручной режим, защиту по этому сигналу оценить.
+The signal may be used for control and interlocks: before working on the circuit agree with the process engineer, set the controller to manual, assess the protection that uses this signal.
+
+Ток петли мерить токовыми клещами для мА или через тестовые клеммы, не размыкая петлю: при разрыве значение упадёт, как при обрыве.
+Measure the loop current with a mA clamp meter or through test terminals without opening the loop: if it is opened, the value drops as at a wire break.
+
+У SM 331 модуль диапазона переставлять до подключения датчика: неверное положение может повредить модуль.
+On the SM 331 change the range module position before connecting the sensor: a wrong position can damage the module.
+
+Прочитать сырое значение канала
+Read the raw value of the channel
+
+Watch table: адрес канала напрямую из модуля — в TIA Portal с :P (например, %IW256:P), в STEP 7 — PIW 256.
+Watch table: address of the channel directly from the module, in TIA Portal with :P (for example, %IW256:P), in STEP 7 PIW 256.
+
+4–20 мА в формате S7: 4 мА = 0, 12 мА = 13824, 20 мА = 27648; 22,81 мА = 32511 (7EFF), 1,185 мА = −4864 (ED00). Выше — 32767 (7FFF), ниже — −32768 (8000).
+4–20 mA in S7 format: 4 mA = 0, 12 mA = 13824, 20 mA = 27648; 22.81 mA = 32511 (7EFF), 1.185 mA = −4864 (ED00). Above is 32767 (7FFF), below is −32768 (8000).
+
+Ожидаемый ток по сырому значению: I = 4 + 16 × значение / 27648 мА. Сравнить с током петли.
+Expected current from the raw value: I = 4 + 16 × value / 27648 mA. Compare it with the loop current.
+
+Сырое значение
+Raw value
+
+Что показывает сырое значение канала?
+What does the raw value of the channel show?
+
+Сравнить с током петли, измеренным по месту.
+Compare with the loop current measured on site.
+
+Переполнение, ошибка или выключенный канал
+Overflow, error or disabled channel
+
+Аналоговые входы S7-300 выдают 7FFF при переполнении, ошибке и выключенном канале. У S7-1500 при включённой диагностике Wire break 7FFF означает и обрыв.
+S7-300 analog inputs give 7FFF at overflow, on an error and for a disabled channel. On the S7-1500 with Wire break diagnostics enabled 7FFF also means a wire break.
+
+Измерить ток петли: больше 22,81 мА — датчик выдаёт аварийный ток или КЗ; около нуля — обрыв.
+Measure the loop current: more than 22.81 mA means the sensor signals a fault current or a short circuit; about zero means a break.
+
+В HW Config канал включён, тип и диапазон измерения совпадают с подключением; у SM 331 модуль диапазона в нужном положении.
+In HW Config the channel is enabled, the measurement type and range match the wiring; on the SM 331 the range module is in the right position.
+
+Диагностика модуля: нет L+, ошибка параметров, обрыв.
+Module diagnostics: no L+, parameter error, wire break.
+
+Ток ниже диапазона
+Current below the range
+
+8000 — ток ниже 1,185 мА: обрыв петли, нет питания датчика, перепутана полярность.
+8000 means a current below 1.185 mA: open loop, sensor without power, reversed polarity.
+
+У S7-1500 обрыв даёт 8000, если диагностика Wire break выключена.
+On the S7-1500 a break gives 8000 if Wire break diagnostics is disabled.
+
+2-проводный датчик питается от модуля, только если канал параметрирован как 2-проводный. 2-проводный датчик, запитанный от L+ напрямую, а не от канала, параметрировать как 4-проводный.
+A 2-wire sensor is powered by the module only if the channel is set as 2-wire. Set a 2-wire sensor powered directly from L+ and not from the channel as 4-wire.
+
+Ноль или не меняется
+Zero or frozen
+
+Сравнить чтение напрямую (:P или PIW) и через образ процесса (%IW): напрямую меняется, а %IW нет — адрес не в обновляемом образе процесса.
+Compare reading directly (:P or PIW) and through the process image (%IW): if the direct value changes and %IW does not, the address is not in an updated process image.
+
+S7-1500: у модуля Process image — PIP, которую не обновляет ни один OB, или None. S7-300 и S7-400: адрес вне размера образа процесса или в process image partition, которую не обновляют.
+S7-1500: Process image of the module is a PIP that no OB updates, or None. S7-300 and S7-400: the address is outside the size of the process image or in a process image partition that is not updated.
+
+Адрес канала в программе совпадает с HW Config: обычно начальный адрес модуля плюс 2 байта на канал.
+The channel address in the program matches HW Config: usually the start address of the module plus 2 bytes per channel.
+
+Значение перезаписывает программа: Cross-references по адресу и тегу.
+The program overwrites the value: Cross-references by address and tag.
+
+Не соответствует току петли
+Does not match the loop current
+
+Сверить канал и тип измерения
+Check the channel and the measurement type
+
+Тот ли канал: подать ток калибратором или изменить процесс и посмотреть, какой адрес меняется.
+Is it the right channel: feed a current from a calibrator or change the process and see which address changes.
+
+Тип и диапазон в HW Config: 4–20 мА, 0–20 мА и ±20 мА дают разные значения при одном токе.
+Type and range in HW Config: 4–20 mA, 0–20 mA and ±20 mA give different values for the same current.
+
+У модулей без гальванической развязки — соединение M- и MANA (Common-mode error).
+On modules without galvanic isolation, the connection of M- and MANA (Common-mode error).
+
+Соответствует току, но в единицах неверно
+Matches the current, but the engineering value is wrong
+
+Проверить масштабирование и датчик
+Check the scaling and the sensor
+
+Пределы шкалы в программе совпадают с диапазоном датчика (паспорт, настройка датчика или HART).
+The scale limits in the program match the sensor range (data sheet, sensor settings or HART).
+
+S7-1200 и S7-1500: NORM_X (MIN = 0, MAX = 27648), затем SCALE_X с пределами шкалы. S7-300 и S7-400: FC 105 SCALE из Standard Library, для 4–20 мА BIPOLAR = FALSE.
+S7-1200 and S7-1500: NORM_X (MIN = 0, MAX = 27648), then SCALE_X with the scale limits. S7-300 and S7-400: FC 105 SCALE from the Standard Library, BIPOLAR = FALSE for 4–20 mA.
+
+Типы данных: значение канала INT, результат REAL; целочисленное деление даёт ошибку округления.
+Data types: the channel value is INT, the result is REAL; integer division gives a rounding error.
+
+Расход по перепаду давления: корень извлекается в датчике или в программе, но не дважды.
+Flow by differential pressure: the square root is taken in the sensor or in the program, but not twice.
+
+Скачет
+Unstable
+
+Искать помехи
+Look for interference
+
+Экран заземлён по проекту, кабель не идёт рядом с силовыми и кабелями частотных преобразователей.
+The shield is grounded as designed, the cable does not run next to power cables and frequency converter cables.
+
+Параметры канала: подавление частоты помех (Interference frequency suppression) равно частоте сети 50 Гц, сглаживание (Smoothing).
+Channel parameters: interference frequency suppression equals the mains frequency 50 Hz, smoothing (Smoothing).
+
+Ток петли клещами: скачет ток — причина в датчике или процессе; ток ровный — в цепи модуля или помехах.
+Loop current with a clamp meter: if the current is unstable, the cause is in the sensor or the process; if it is steady, in the module circuit or interference.
+
+Сначала прочитать сырое значение
+Read the raw value first
+
+Прочитать сырое значение (шаг выше) и выбрать вариант: он сужает поиск сильнее всего.
+Read the raw value (the step above) and choose an answer: it narrows the search most of all.
+
+Проверить канал калибратором
+Check the channel with a calibrator
+
+Отсоединить датчик и подать в канал 4, 12 и 20 мА: ожидается 0, 13824 и 27648. Совпало — модуль и параметры канала в порядке, причина в датчике или его цепи.
+Disconnect the sensor and feed 4, 12 and 20 mA into the channel: 0, 13824 and 27648 are expected. If they match, the module and the channel parameters are OK, the cause is in the sensor or its circuit.
+
+Для 2-проводного канала калибратор — в режиме имитации 2-проводного датчика (питание петли даёт модуль).
+For a 2-wire channel set the calibrator to simulate a 2-wire sensor (the module supplies the loop).
+
+Пока датчик отсоединён, значение канала задаёт калибратор: регулирование и блокировки по сигналу должны быть в ручном режиме или отключены.
+While the sensor is disconnected, the calibrator sets the channel value: control and interlocks that use the signal must be in manual or disabled.
+
+Устранить найденное: цепь, параметры канала, масштабирование или датчик.
+Correct what was found: circuit, channel parameters, scaling or sensor.
+
+Критерий: при 4, 12 и 20 мА (или по прибору по месту) значение в программе и на HMI совпадает с ожидаемым, ошибок канала нет.
+Criterion: at 4, 12 and 20 mA (or by the local instrument) the value in the program and on the HMI is as expected, no channel errors.
+
+Заменить модуль заведомо исправным того же артикула; данные о модуле и канале приложить к Support Request в Siemens.
+Replace the module with a known good one with the same article number; attach the module and channel data to the Support Request to Siemens.
+
+Дискретный сигнал: вход не виден или выход не срабатывает
+Digital signal: input not seen or output does not work
+
+Датчик сработал, а в программе 0; бит выхода 1, а механизм не работает
+The sensor has switched but the program shows 0; the output bit is 1 but the actuator does not work
+
+дискретный di do dq вход выход 24 v pnp npn sinking sourcing светодиод канала force форсирование образ процесса process image pip cross-references перекрёстные ссылки
+digital di do dq input output 24 v pnp npn sinking sourcing channel led force forcing process image pip cross-references
+
+Датчик сработал, а бит входа в программе 0, или наоборот.
+The sensor has switched but the input bit in the program is 0, or the other way round.
+
+Бит выхода в программе 1, а исполнительный механизм не работает, или наоборот.
+The output bit in the program is 1 but the actuator does not work, or the other way round.
+
+Датчик и его цепь
+Sensor and its circuit
+
+Датчик, его питание, обрыв, тип PNP или NPN не подходит к входу
+Sensor, its power supply, wire break, PNP or NPN type does not suit the input
+
+Питание модуля
+Module power supply
+
+Нет L+ или M группы каналов, предохранитель
+No L+ or M of the channel group, fuse
+
+Адрес и образ процесса
+Address and process image
+
+Не тот адрес, адрес вне обновляемого образа процесса, process image partition
+Wrong address, address outside an updated process image, process image partition
+
+Логика программы
+Program logic
+
+Бит перезаписывается в другом месте, условие не выполняется, активен Force
+The bit is overwritten elsewhere, the condition is not fulfilled, Force is active
+
+Выходная цепь
+Output circuit
+
+Кабель, промежуточное реле, клеммник, сам механизм, защита канала от КЗ или перегрузки
+Cable, interposing relay, terminal block, the actuator itself, channel protection against short circuit or overload
+
+Неисправный канал
+Faulty channel
+
+Канал модуля неисправен
+The module channel is faulty
+
+Force и изменение выходов из Watch table двигают механизмы: только с разрешения технолога и без людей в зоне механизма.
+Force and modifying outputs from a watch table move the actuators: only with the permission of the process engineer and with nobody near the actuator.
+
+Force действует, пока его явно не снимут: после проверки снять все Force (у S7-300 и S7-400 гаснет FRCE, у S7-1500 — MAINT).
+Force stays active until it is explicitly removed: remove all Force jobs after the check (FRCE goes out on S7-300 and S7-400, MAINT on S7-1500).
+
+Работы на цепях — по допуску; блокировки и защиты не обходить перемычками.
+Work on the circuits under a permit; do not bypass interlocks and protection with jumpers.
+
+Что не работает?
+What does not work?
+
+Светодиод входа
+Input LED
+
+Горит светодиод канала на модуле, когда датчик сработал?
+Is the channel LED on at the module when the sensor has switched?
+
+Светодиод канала показывает, что на входе есть «1» по напряжению.
+The channel LED shows that the input has a voltage of “1”.
+
+Горит, а в программе 0
+On, but the program shows 0
+
+Сигнал на модуле есть: искать в программе
+The signal reaches the module: look in the program
+
+Watch table: тот же вход напрямую (в TIA Portal %I…:P, в STEP 7 PIB или PIW) и через образ процесса (%I). Напрямую 1, в образе 0 — образ не обновляется.
+Watch table: the same input directly (in TIA Portal %I…:P, in STEP 7 PIB or PIW) and through the process image (%I). Direct 1 and 0 in the image: the image is not updated.
+
+S7-1500: у модуля Process image — PIP без OB или None. S7-300 и S7-400: адрес вне размера образа процесса или в process image partition, которую не обновляют.
+S7-1500: Process image of the module is a PIP without an OB, or None. S7-300 and S7-400: the address is outside the size of the process image or in a process image partition that is not updated.
+
+Адрес в программе совпадает с HW Config; Cross-references по адресу и тегу.
+The address in the program matches HW Config; Cross-references by address and tag.
+
+Программа может перезаписать вход в образе процесса: искать запись в этот адрес.
+The program can overwrite the input in the process image: look for a write to this address.
+
+Сигнала на входе нет
+There is no signal at the input
+
+Напряжение на клемме входа относительно M модуля: «0» — до +5 В, порог «1» зависит от модуля (например, у S7-300 SM 321 DC 24 V «1» — от 13 до 30 В).
+Voltage at the input terminal relative to M of the module: “0” up to +5 V, the “1” threshold depends on the module (for example, on S7-300 SM 321 DC 24 V “1” is 13 to 30 V).
+
+На клемме 24 В, а светодиод не горит — питание группы (L+, M) или канал модуля: проверить питание, затем подменить канал.
+24 V at the terminal but the LED is off: group supply (L+, M) or the module channel. Check the supply, then swap the channel.
+
+На клемме нет 24 В — датчик и его цепь: питание датчика, кабель, клеммник, светодиод на самом датчике.
+No 24 V at the terminal: the sensor and its circuit. Check the sensor supply, cable, terminal block and the LED on the sensor itself.
+
+Тип датчика: PNP подаёт +24 В на вход и подходит к обычным входам DC 24 V; NPN коммутирует M и требует source input (например, SM 321 6ES7321-1BH50-0AA0) или у встроенных входов S7-1200 общую точку 1M на «+» (sourcing).
+Sensor type: PNP supplies +24 V to the input and suits usual DC 24 V inputs; NPN switches M and needs a source input (for example, SM 321 6ES7321-1BH50-0AA0) or, at the integrated inputs of the S7-1200, the common point 1M at “+” (sourcing).
+
+Светодиод выхода
+Output LED
+
+Горит светодиод канала выхода, когда бит в программе 1?
+Is the output channel LED on when the bit in the program is 1?
+
+Горит, а механизм не работает
+On, but the actuator does not work
+
+Модуль выдаёт сигнал: искать в цепи
+The module gives the signal: look in the circuit
+
+Напряжение на клемме выхода под нагрузкой: есть — цепь после модуля (кабель, промежуточное реле, клеммник, сам механизм); нет при горящем светодиоде — канал модуля или его защита.
+Voltage at the output terminal under load: present means the circuit after the module (cable, interposing relay, terminal block, the actuator itself); absent with the LED on means the module channel or its protection.
+
+Диагностика модуля: КЗ, перегрузка, нет L+.
+Module diagnostics: short circuit, overload, no L+.
+
+Ток нагрузки не больше допустимого для канала и группы (технические данные модуля).
+The load current is within the limit for the channel and the group (technical data of the module).
+
+Модуль не выдаёт сигнал
+The module gives no signal
+
+Watch table: бит выхода 0, хотя условие выполнено — его перезаписывает другое место программы: Cross-references, повторные присваивания.
+Watch table: the output bit is 0 although the condition is fulfilled, so another place in the program overwrites it: Cross-references, repeated assignments.
+
+Адрес выхода совпадает с HW Config; у S7-1500 образ процесса выходов обновляется (Process image — не PIP без OB).
+The output address matches HW Config; on the S7-1500 the process image of outputs is updated (Process image is not a PIP without an OB).
+
+CPU в RUN: в STOP выходы в состоянии, заданном модулем (у S7-1500 и ET 200SP параметр Reaction to CPU STOP).
+The CPU is in RUN: in STOP the outputs take the state set for the module (on S7-1500 and ET 200SP the parameter Reaction to CPU STOP).
+
+Питание L+ группы выходов и предохранитель.
+L+ supply of the output group and the fuse.
+
+Устранить найденное: датчик, цепь, питание группы, адрес или программу.
+Correct what was found: sensor, circuit, group supply, address or program.
+
+Снять все Force. Критерий: сигнал проходит от датчика до программы (или от программы до механизма) при нескольких срабатываниях подряд.
+Remove all Force jobs. Criterion: the signal passes from the sensor to the program (or from the program to the actuator) several times in a row.
+
+Подменить модуль заведомо исправным того же артикула и проверить канал заново.
+Swap the module for a known good one with the same article number and check the channel again.
+
+SINAMICS G120 не запускается от контроллера
+SINAMICS G120 does not start from the controller
+
+Команда пуска по PROFINET или PROFIBUS есть, а двигатель стоит
+The start command over PROFINET or PROFIBUS is present but the motor does not run
+
+g120 sinamics частотник преобразователь привод stw1 zsw1 047e 047f r0046 r0052 p0840 p1070 r2050 r2090 f08501 a01920 a08526 a50010 телеграмма 1 profidrive квитирование
+g120 sinamics frequency converter inverter drive stw1 zsw1 047e 047f r0046 r0052 p0840 p1070 r2050 r2090 f08501 a01920 a08526 a50010 telegram 1 profidrive acknowledge
+
+Контроллер выдаёт команду пуска, а преобразователь не включает двигатель.
+The controller gives the start command but the converter does not switch the motor on.
+
+На преобразователе может быть активна неисправность (RDY быстро мигает красным) или нет связи (BF мигает красным).
+A fault may be active on the converter (RDY fast red) or there is no communication (BF red).
+
+Нет связи с контроллером
+No communication with the controller
+
+Обмен по PROFINET или PROFIBUS не идёт: имя, адрес, телеграмма, кабель
+No data exchange over PROFINET or PROFIBUS: name, address, telegram, cable
+
+Активная неисправность
+Active fault
+
+Fault не квитирован или причина не устранена
+The fault is not acknowledged or its cause is still present
+
+Слово управления STW1
+Control word STW1
+
+Нет бита 10, не сделан фронт ON, активны OFF2 или OFF3, нет разрешения работы
+Bit 10 missing, no ON edge, OFF2 or OFF3 active, operation not enabled
+
+Источник команд
+Command source
+
+p0840 и p1070 не от полевой шины: макрос, клеммы, панель
+p0840 and p1070 are not from the fieldbus: macro, terminals, panel
+
+Разрешения и задание
+Enables and setpoint
+
+Недостающие разрешения в r0046, задание 0, STO
+Missing enables in r0046, setpoint 0, STO
+
+Двигатель может запуститься при квитировании или подаче команды: механизм и люди готовы, оператор предупреждён.
+The motor may start when a fault is acknowledged or a command is given: the machine and people are ready, the operator is warned.
+
+Не менять команды и задание из Watch table на работающем приводе без согласования: преобразователь выполнит их сразу.
+Do not change commands and the setpoint from a watch table on a running drive without agreement: the converter carries them out at once.
+
+Работы в силовой части — только после отключения и разряда звена постоянного тока по мануалу преобразователя.
+Work in the power section only after switching off and discharging the DC link according to the converter manual.
+
+Светодиоды RDY, BF, LNK: расшифровка — в разделе «Светодиоды» (SINAMICS G120).
+LEDs RDY, BF, LNK: explained under “LEDs” (SINAMICS G120).
+
+На панели или в Startdrive: r0052 (слово состояния), r0046 (недостающие разрешения), r2050 (принятые слова PZD), r2090 (принятые биты STW1).
+On the panel or in Startdrive: r0052 (status word), r0046 (missing enables), r2050 (received PZD words), r2090 (received STW1 bits).
+
+Неисправность: r2131 — текущий код, буфер r0945 и значение r0949; коды — в таблице G120 в разделе «Светодиоды».
+Fault: r2131 is the current code, buffer r0945 and value r0949; the codes are in the G120 table under “LEDs”.
+
+Что показывает BF на преобразователе?
+What does BF show on the converter?
+
+Горит зелёным
+On, green
+
+Обмен с контроллером идёт
+Data exchange with the controller works
+
+Связь в порядке: проверять, что приходит в r2050 и r2090 и как преобразователь это использует.
+Communication is OK: check what arrives in r2050 and r2090 and how the converter uses it.
+
+Мигает красным
+Flashing red
+
+Восстановить связь
+Restore communication
+
+Быстро мигает — нет связи с контроллером, медленно — полевая шина сконфигурирована неправильно.
+Fast flashing: no communication with the controller; slow: the fieldbus is configured incorrectly.
+
+F08501 (PROFINET, setpoint timeout): проверить связь и что контроллер в RUN. A01920 — прерван циклический обмен PROFIBUS.
+F08501 (PROFINET, setpoint timeout): check the connection and that the controller is in RUN. A01920: cyclic PROFIBUS exchange interrupted.
+
+PROFINET: имя станции p8920 совпадает с проектом, после изменения активировать p8925 = 2. PROFIBUS: адрес переключателем или p0918, после изменения выключить питание до погасания всех светодиодов.
+PROFINET: the station name p8920 matches the project, activate a change with p8925 = 2. PROFIBUS: address by the switch or p0918, after a change switch the power off until all LEDs go out.
+
+Телеграмма p0922 совпадает с телеграммой в конфигурации контроллера.
+The telegram p0922 matches the telegram in the controller configuration.
+
+Неисправность
+Fault
+
+Есть активная неисправность (RDY быстро мигает красным, F-код в r2131)?
+Is a fault active (RDY fast red, F code in r2131)?
+
+Устранить и квитировать неисправность
+Correct and acknowledge the fault
+
+Код и значение: r2131, r0945, r0949; расшифровка — List Manual своего CU и прошивки.
+Code and value: r2131, r0945, r0949; see the List Manual of your CU and firmware.
+
+Устранить причину, затем квитировать: по шине фронтом STW1.7, с панели или через источник квитирования p2103.
+Correct the cause, then acknowledge: over the bus with an edge of STW1.7, from the panel or through the acknowledgement source p2103.
+
+Если при квитировании ON ещё подан, преобразователь переходит в switching on inhibited: снять ON и подать снова.
+If ON is still present when the fault is acknowledged, the converter goes to switching on inhibited: remove ON and give it again.
+
+Что показывают r0052 и r0046 при поданной команде?
+What do r0052 and r0046 show with the command given?
+
+r0052.0 — готов к включению, r0052.2 — работа разрешена; r0046 — какие разрешения отсутствуют.
+r0052.0 ready to switch on, r0052.2 operation enabled; r0046 which enables are missing.
+
+Работа не разрешена, в r0046 недостающие разрешения
+Operation not enabled, r0046 shows missing enables
+
+Проверить STW1 и источники команд
+Check STW1 and the command sources
+
+Телеграмма 1: для готовности контроллер шлёт STW1 = 16#047E, для пуска 16#047F. Бит 0 — ON фронтом 0→1, биты 1 и 2 — нет OFF2 и OFF3, бит 3 — разрешение работы, биты 4–6 — генератор разгона и задание, бит 10 — управление от контроллера.
+Telegram 1: the controller sends STW1 = 16#047E for ready and 16#047F for start. Bit 0 is ON with an edge 0→1, bits 1 and 2 no OFF2 and OFF3, bit 3 enable operation, bits 4–6 ramp-function generator and setpoint, bit 10 control by the controller.
+
+Без бита 10 преобразователь не принимает слова управления и задание от контроллера.
+Without bit 10 the converter does not accept control words and the setpoint from the controller.
+
+r2090 — биты STW1, принятые по шине: сравнить с тем, что шлёт программа.
+r2090 shows the STW1 bits received over the bus: compare them with what the program sends.
+
+Источники: p0840 = r2090.0 (ON/OFF1 от шины), p1070 = r2050[1] (задание от шины). Другой источник — клеммы или панель, его задаёт макрос p0015.
+Sources: p0840 = r2090.0 (ON/OFF1 from the bus), p1070 = r2050[1] (setpoint from the bus). Another source means terminals or the panel, it is set by macro p0015.
+
+Разрешения с клемм (OFF2, OFF3, STO у CU240E-2) видны в r0046; функции безопасности — по светодиоду SAFE.
+Enables from terminals (OFF2, OFF3, STO on the CU240E-2) are visible in r0046; for safety functions see the SAFE LED.
+
+Работа разрешена, а двигатель стоит
+Operation enabled, but the motor does not run
+
+Проверить задание
+Check the setpoint
+
+Задание скорости во втором слове: 16#4000 = 100 % опорной скорости p2000 (нормирование PROFIdrive). Задание 0 — двигатель стоит при разрешённой работе.
+Speed setpoint in the second word: 16#4000 = 100% of the reference speed p2000 (PROFIdrive normalization). With setpoint 0 the motor stands still with operation enabled.
+
+r2050[1] — принятое задание: проверить, что программа пишет его в нужное слово выходов.
+r2050[1] is the received setpoint: check that the program writes it to the right output word.
+
+Время разгона p1120, минимальная и максимальная скорость p1080 и p1082.
+Ramp-up time p1120, minimum and maximum speed p1080 and p1082.
+
+Изменённые параметры сохранить: p0971 = 1, дождаться p0971 = 0, иначе после выключения питания они пропадут.
+Save the changed parameters: p0971 = 1, wait for p0971 = 0, otherwise they are lost after the power is switched off.
+
+Критерий: по команде контроллера двигатель запускается и останавливается, слово состояния в контроллере совпадает с r0052, неисправностей нет.
+Criterion: the motor starts and stops by the controller command, the status word in the controller matches r0052, no faults.
+
+Снять в Startdrive трассу STW1, ZSW1, r0046 и задания; Support Request в Siemens с артикулом CU, прошивкой и этими данными.
+Record a trace of STW1, ZSW1, r0046 and the setpoint in Startdrive; Support Request to Siemens with the article number of the CU, the firmware and this data.
+
+Modbus RTU: ведомое устройство не отвечает
+Modbus RTU: slave device does not respond
+
+Опрос с S7-1200 или S7-1500 по RS-485: ошибка в STATUS, данные не обновляются
+Polling from S7-1200 or S7-1500 over RS-485: error in STATUS, the data is not updated
+
+modbus rtu rs485 rs-485 mb_master modbus_master mb_comm_load modbus_comm_load 80c8 8380 8381 8383 8200 818c таймаут crc чётность скорость адрес регистр 40001 30001 cm 1241 g120
+modbus rtu rs485 rs-485 mb_master modbus_master mb_comm_load modbus_comm_load 80c8 8380 8381 8383 8200 818c timeout crc parity baud rate address register 40001 30001 cm 1241 g120
+
+MB_MASTER (Modbus_Master) завершается с ERROR = 1 и кодом в STATUS, данные устройства не обновляются.
+MB_MASTER (Modbus_Master) ends with ERROR = 1 and a code in STATUS, the device data is not updated.
+
+Не отвечает одно устройство или все на линии, постоянно или время от времени.
+One device or all devices on the line do not respond, permanently or from time to time.
+
+Параметры порта
+Port parameters
+
+Скорость, чётность, стоп-биты, адрес ведомого не совпадают
+Baud rate, parity, stop bits or slave address do not match
+
+Линия RS-485
+RS-485 line
+
+Перепутаны A и B, нет терминаторов на концах, нет общей точки, помехи
+A and B swapped, no terminators at the ends, no common point, interference
+
+Адрес и функция регистра
+Register address and function
+
+Сдвиг на 1 (40001 против 0), не та функция, регистра нет в устройстве
+Offset by 1 (40001 against 0), wrong function, the device has no such register
+
+Программа опроса
+Polling program
+
+Одновременные запросы на порт, разные экземпляры, MB_COMM_LOAD не выполнен, вызов не из циклического OB
+Simultaneous requests to the port, different instances, MB_COMM_LOAD not executed, call not from a cyclic OB
+
+Ведомое устройство
+Slave device
+
+Питание, протокол Modbus не включён, неисправный интерфейс
+Power supply, Modbus protocol not enabled, faulty interface
+
+Запись регистров (функции 05, 06, 15, 16) меняет уставки и команды устройства: тестовые запросы — только чтение, запись по согласованию.
+Writing registers (functions 05, 06, 15, 16) changes setpoints and commands of the device: test requests only read, write only by agreement.
+
+Перестановка A и B на линии RS-485 оборудование не повредит, но на время работ опрос прервётся: согласовать, если по Modbus идут управляющие данные.
+Swapping A and B on an RS-485 line does not damage the equipment, but polling stops during the work: agree on it if control data goes over Modbus.
+
+Зафиксировать ошибку
+Record the error
+
+ERROR = 1 держится один цикл, и STATUS действителен только в этом цикле: копировать STATUS в отдельный тег по ERROR.
+ERROR = 1 stays for one cycle, and STATUS is valid only in that cycle: copy STATUS to a separate tag on ERROR.
+
+Параметры порта в MB_COMM_LOAD (Modbus_Comm_Load) и в устройстве: скорость, чётность, стоп-биты, адрес ведомого.
+Port parameters in MB_COMM_LOAD (Modbus_Comm_Load) and in the device: baud rate, parity, stop bits, slave address.
+
+Светодиоды порта: на CM 1241 после загрузки DIAG горит зелёным, Tx светится при передаче, Rx — при приёме. Tx без Rx — ответов нет совсем.
+Port LEDs: on the CM 1241 DIAG is on green after the download, Tx lights when sending, Rx when receiving. Tx without Rx means there are no responses at all.
+
+Какой код в STATUS при ERROR = 1?
+Which code is in STATUS at ERROR = 1?
+
+Коды MB_MASTER S7-1200. Для Modbus_Master в новых версиях TIA Portal и для S7-1500 сверить со справкой своей версии.
+Codes of MB_MASTER of the S7-1200. For Modbus_Master in newer TIA Portal versions and for the S7-1500 compare with the help of your version.
+
+80C8: нет ответа
+80C8: no response
+
+Ведомый не отвечает
+The slave does not respond
+
+80C8 — slave timeout: проверить скорость, чётность и проводку ведомого.
+80C8 is slave timeout: check the baud rate, parity and wiring of the slave.
+
+Адрес ведомого в запросе совпадает с адресом в устройстве.
+The slave address in the request matches the address in the device.
+
+A и B у разных производителей подписаны по-разному: при полном отсутствии ответа попробовать поменять их местами.
+Manufacturers label A and B differently: if there is no response at all, try swapping them.
+
+Терминаторы 120 Ω только на двух концах линии; общий провод между устройствами — по их мануалам.
+Terminators 120 Ω only at the two ends of the line; common wire between the devices according to their manuals.
+
+Устройство под питанием и в режиме Modbus RTU: у G120 p2030 = 2.
+The device has power and is in Modbus RTU mode: on the G120 p2030 = 2.
+
+8380: ошибка CRC
+8380: CRC error
+
+Ответ приходит искажённым
+The response arrives corrupted
+
+8380 — CRC error: ответ искажён помехами или отражениями.
+8380 is CRC error: the response is corrupted by interference or reflections.
+
+Терминаторы на двух концах, экран заземлён, кабель — витая пара, не рядом с силовыми.
+Terminators at both ends, shield grounded, twisted pair cable, not next to power cables.
+
+Два ведущих на одной линии или два ведомых с одним адресом тоже портят ответы.
+Two masters on one line or two slaves with the same address also corrupt the responses.
+
+80E1–80E3: чётность, кадр, переполнение
+80E1–80E3: parity, frame, overrun
+
+Не совпадают параметры порта
+The port parameters do not match
+
+80E1 — ошибка чётности, 80E2 — ошибка кадра, 80E3 — переполнение.
+80E1 is a parity error, 80E2 a frame error, 80E3 an overrun.
+
+Скорость, чётность и стоп-биты одинаковые в MB_COMM_LOAD и во всех устройствах линии. У G120: скорость p2020, чётность p2031.
+Baud rate, parity and stop bits are the same in MB_COMM_LOAD and in all devices of the line. On the G120: baud rate p2020, parity p2031.
+
+8381–8384: ответ с ошибкой
+8381–8384: response with an error
+
+Связь есть, запрос неверный
+Communication works, the request is wrong
+
+Ведомый ответил кодом ошибки: 8381 — функция не поддерживается (01), 8383 — неверный адрес данных (02), 8382 — длина данных, 8384 — значение данных.
+The slave responded with an error code: 8381 function not supported (01), 8383 wrong data address (02), 8382 data length, 8384 data value.
+
+Адресация S7-1200: 40001 — первый holding register (функция 03), 30001 — первый input register (функция 04). Регистр «0» или «1» в документации устройства часто соответствует 40001: сдвинуть адрес на единицу и проверить.
+S7-1200 addressing: 40001 is the first holding register (function 03), 30001 the first input register (function 04). Register “0” or “1” in the device documentation often corresponds to 40001: shift the address by one and check.
+
+Длина запроса не выходит за область регистров устройства; читать по частям.
+The request length does not exceed the register area of the device; read it in parts.
+
+8200: порт занят
+8200: port busy
+
+Запросы мешают друг другу
+The requests disturb each other
+
+8200 — порт занят обработкой запроса: новый запрос подан до завершения предыдущего.
+8200: the port is busy with a request, the new request was given before the previous one was finished.
+
+Все MB_MASTER одного порта используют один экземплярный DB; запросы — по очереди, следующий после DONE или ERROR предыдущего.
+All MB_MASTER calls of one port use one instance DB; give the requests in turn, the next one after DONE or ERROR of the previous one.
+
+MB_MASTER вызывать из циклического OB и не из двух уровней приоритета сразу.
+Call MB_MASTER from a cyclic OB and not from two priority classes at once.
+
+8180–818C: ошибка вызова
+8180–818C: call error
+
+Ошибка в параметрах вызова
+Error in the call parameters
+
+8180 — неверный порт или ошибка MB_COMM_LOAD; 8186 — неверный адрес станции; 8189 — неверный адрес данных; 818A — неверная длина; 818C — DATA_PTR должен указывать на DB со стандартным доступом или на M.
+8180 wrong port or MB_COMM_LOAD error; 8186 wrong station address; 8189 wrong data address; 818A wrong length; 818C DATA_PTR must point to a DB with standard access or to M.
+
+MB_COMM_LOAD выполнить один раз для порта, в OB запуска или по первому циклу, до вызовов MB_MASTER.
+Execute MB_COMM_LOAD once for the port, in the startup OB or in the first cycle, before the MB_MASTER calls.
+
+Код не поймали
+The code was not caught
+
+Поймать код
+Catch the code
+
+Сохранять STATUS в отдельный тег по ERROR = 1, иначе код пропадёт через цикл.
+Save STATUS to a separate tag on ERROR = 1, otherwise the code is lost after one cycle.
+
+Какие устройства
+Which devices
+
+Не отвечает одно устройство или все на линии?
+Does one device or do all devices on the line not respond?
+
+Одно
+One device
+
+Проверить это устройство
+Check this device
+
+Адрес, скорость и чётность в устройстве; адрес не совпадает с другим устройством линии.
+Address, baud rate and parity in the device; the address is not used by another device on the line.
+
+Счётчики в устройстве, если есть. У G120 r2029: правильные и отброшенные телеграммы, ошибки кадра, переполнения, чётности, контрольной суммы. Растут ошибки — параметры или линия; растут правильные — ответ теряется по пути к ведущему.
+Counters in the device, if there are any. On the G120 r2029: correct and rejected telegrams, frame, overrun, parity and checksum errors. Errors growing: parameters or the line; correct ones growing: the response is lost on the way to the master.
+
+У G120 адрес p2021 действует только при переключателе адреса в 0 и после выключения и включения питания.
+On the G120 the address p2021 is valid only with the address switch at 0 and after the power has been switched off and on.
+
+Все
+All devices
+
+Проверить порт ведущего и линию
+Check the master port and the line
+
+Кабель от ведущего до первого устройства, терминатор у ведущего, перепутанные A и B.
+Cable from the master to the first device, terminator at the master, A and B swapped.
+
+MB_COMM_LOAD завершился без ошибки (DONE, STATUS = 0).
+MB_COMM_LOAD finished without an error (DONE, STATUS = 0).
+
+Tx мигает, Rx молчит — запросы уходят, ответов нет: линия или параметры порта.
+Tx flashes, Rx is off: requests go out, there are no responses. The cause is the line or the port parameters.
+
+Отвечают с перерывами
+They respond with interruptions
+
+Искать помехи и тайминг
+Look for interference and timing
+
+Терминаторы, экран, соседство с силовыми кабелями; счётчики ошибок CRC и кадра.
+Terminators, shield, power cables nearby; CRC and frame error counters.
+
+Устройство отвечает дольше RESP_TO (по умолчанию 1000 мс): увеличить RESP_TO или RETRIES.
+The device responds later than RESP_TO (1000 ms by default): increase RESP_TO or RETRIES.
+
+Некоторым устройствам нужна пауза между телеграммами (у G120 p2024[2]).
+Some devices need a pause between telegrams (on the G120 p2024[2]).
+
+Если связь есть, а значения неверные
+If communication works but the values are wrong
+
+Сдвиг адреса на один регистр даёт чужие значения: сверить по известному регистру устройства (например, уставке).
+An address shifted by one register gives other values: check with a known register of the device (for example, a setpoint).
+
+32-битные значения (REAL, DINT) занимают два регистра, порядок слов у устройств разный: при необходимости переставить слова.
+32-bit values (REAL, DINT) take two registers, the word order differs between devices: swap the words if necessary.
+
+Многие устройства передают целое с множителем (например, 0,1 °C): смотреть описание регистров.
+Many devices send an integer with a multiplier (for example, 0.1 °C): see the register description.
+
+Устранить найденное: параметры порта, линию, адреса регистров или программу опроса.
+Correct what was found: port parameters, line, register addresses or polling program.
+
+Критерий: запросы завершаются DONE без ERROR в течение смены, значения совпадают с показаниями устройств.
+Criterion: the requests end with DONE without ERROR during a shift, the values match the device readings.
+
+Подключить к линии адаптер USB–RS-485 с монитором Modbus в режиме прослушивания и сравнить запросы и ответы; данные — производителю устройства или в Siemens.
+Connect a USB–RS-485 adapter with a Modbus monitor to the line in listening mode and compare requests and responses; send the data to the device manufacturer or Siemens.
+
+SCADA и OS
+SCADA and OS
+
+WinCC или OS: значения с контроллера не обновляются
+WinCC or OS: values from the controller are not updated
+
+Объекты серые или со знаком ошибки, сообщения о потере связи с AS
+Objects are grey or have an error mark, messages about lost connection to the AS
+
+wincc pcs 7 os scada hmi связь соединение connection s7 named connection netpro канал channel diagnosis серые объекты access point s7online ping
+wincc pcs 7 os scada hmi connection s7 named connection netpro channel diagnosis grey objects access point s7online ping
+
+На экранах WinCC или OS PCS 7 значения не обновляются, объекты серые или со знаком ошибки.
+On WinCC or PCS 7 OS screens the values are not updated, objects are grey or have an error mark.
+
+В строке сообщений — потеря связи с AS; в WinCC Explorer соединение в состоянии disconnected.
+The message line shows lost connection to the AS; in WinCC Explorer the connection is in the state disconnected.
+
+Сеть до контроллера
+Network to the controller
+
+Кабель, коммутатор, сетевой адаптер OS, IP-адрес, второй адаптер в той же подсети
+Cable, switch, OS network adapter, IP address, a second adapter in the same subnet
+
+Соединение S7
+S7 connection
+
+Соединение из NetPro не загружено в AS или OS, ресурсы соединений CPU или CP заняты
+The connection from NetPro is not loaded into the AS or OS, connection resources of the CPU or CP are used up
+
+Точка доступа и канал
+Access point and channel
+
+Access point (S7ONLINE) указывает на другой адаптер, канал не стартовал
+The access point (S7ONLINE) points to another adapter, the channel has not started
+
+Контроллер
+Controller
+
+CPU в STOP, CP неисправен или перезагружается
+CPU in STOP, CP faulty or restarting
+
+Теги и загрузка OS
+Tags and OS download
+
+Теги ссылаются на несуществующие адреса или DB, после изменений OS не скомпилирована и не загружена
+Tags refer to addresses or DBs that do not exist, the OS was not compiled and downloaded after changes
+
+Пока OS не показывает процесс, оператор работает вслепую: сообщить начальнику смены, при необходимости перейти на местное управление.
+While the OS does not show the process, the operator works blind: tell the shift supervisor, switch to local control if necessary.
+
+OS-сервер в работе не перезагружать и Runtime не останавливать без согласования: на нём держатся клиенты и архивы.
+Do not restart a working OS server or stop Runtime without agreement: clients and archives depend on it.
+
+Сетевые настройки OS и коммутаторов менять по процедуре управления изменениями объекта.
+Change network settings of the OS and switches by the change management procedure of the site.
+
+Какие теги и экраны не обновляются: на одной OS или на всех, с одним AS или со всеми.
+Which tags and screens are not updated: on one OS or on all, with one AS or with all.
+
+WinCC Explorer: состояние соединений (Tools > Status of Driver Connections; название зависит от версии).
+WinCC Explorer: state of the connections (Tools > Status of Driver Connections; the name depends on the version).
+
+Channel Diagnosis (группа SIMATIC WinCC Tools в меню Start): состояние канала и соединений, коды ошибок.
+Channel Diagnosis (group SIMATIC WinCC Tools in the Start menu): state of the channel and connections, error codes.
+
+Журналы канала в папке Diagnose установки WinCC (например, SIMATIC_S7_Protocol_Suite_01.LOG).
+Channel logs in the Diagnose folder of the WinCC installation (for example, SIMATIC_S7_Protocol_Suite_01.LOG).
+
+Режим CPU и светодиоды CP в шкафу AS.
+CPU mode and CP LEDs in the AS cabinet.
+
+Что не обновляется
+What is not updated
+
+Что именно не обновляется?
+What exactly is not updated?
+
+Всё с одного AS
+Everything from one AS
+
+Проверить связь с этим AS
+Check the connection to this AS
+
+CPU этого AS в RUN, CP без ошибок.
+The CPU of this AS is in RUN, the CP has no errors.
+
+Ping с OS на IP-адрес CP. Ping проверяет только сеть: соединение S7 при этом может отсутствовать.
+Ping from the OS to the IP address of the CP. Ping checks only the network: the S7 connection may still be missing.
+
+Соединение S7 из NetPro (в PCS 7 — named connection OS–AS) загружено и в AS, и в OS: после изменений в NetPro — Save and Compile и загрузка соединений.
+The S7 connection from NetPro (in PCS 7 the named connection OS–AS) is loaded into both the AS and the OS: after changes in NetPro run Save and Compile and download the connections.
+
+Свободные ресурсы соединений CPU и CP: новые клиенты или PG могли их занять.
+Free connection resources of the CPU and CP: new clients or PGs may have used them up.
+
+Ничего ни с одного AS
+Nothing from any AS
+
+Проверить OS-станцию
+Check the OS station
+
+Сетевой адаптер OS для сети AS: подключён, линк есть, IP-адрес и маска верные; нет второго адаптера в той же подсети.
+OS network adapter for the AS network: connected, link present, IP address and mask correct; no second adapter in the same subnet.
+
+Access point канала (обычно S7ONLINE, Set PG/PC Interface) указывает на этот адаптер.
+The access point of the channel (usually S7ONLINE, Set PG/PC Interface) points to this adapter.
+
+WinCC Runtime и каналы запущены; в журнале канала нет ошибок запуска.
+WinCC Runtime and the channels have started; no start errors in the channel log.
+
+Только часть тегов
+Only some of the tags
+
+Проверить теги
+Check the tags
+
+Адреса тегов существуют в AS: DB загружен, длина достаточна, тип данных совпадает.
+The tag addresses exist in the AS: the DB is loaded, long enough, the data type matches.
+
+После изменений в AS OS скомпилирована и загружена; в PCS 7 — Compile OS и загрузка OS.
+After changes in the AS the OS has been compiled and downloaded; in PCS 7 run Compile OS and download the OS.
+
+Объект серый при работающей связи — смотреть его теги в Tag Management: состояние и качество.
+An object is grey although the connection works: look at its tags in Tag Management, state and quality.
+
+Что меняли
+What was changed
+
+Что меняли перед пропаданием связи?
+What was changed before the connection was lost?
+
+Конфигурацию AS или NetPro
+Configuration of the AS or NetPro
+
+Проверить загрузку соединений
+Check that the connections are loaded
+
+Соединения загружены в обоих партнёров: в AS и в OS (PC station).
+The connections are loaded into both partners: the AS and the OS (PC station).
+
+В PCS 7 после изменений в AS — Compile OS и загрузка OS.
+In PCS 7 after changes in the AS run Compile OS and download the OS.
+
+Windows, сеть или антивирус на OS
+Windows, network or antivirus on the OS
+
+Проверить станцию после изменений
+Check the station after the changes
+
+Обновление Windows или драйвера сетевой карты могло сменить имя или порядок адаптеров: заново привязать access point.
+An update of Windows or of the network card driver may have changed the name or order of the adapters: assign the access point again.
+
+Firewall и антивирус: исключения для WinCC по документации совместимости Siemens для своей версии.
+Firewall and antivirus: exceptions for WinCC according to the Siemens compatibility documentation for your version.
+
+Изменения откатить по журналу и проверить связь.
+Undo the changes by the log and check the connection.
+
+Ничего не меняли
+Nothing was changed
+
+Искать отказ оборудования
+Look for a hardware failure
+
+Коммутаторы на пути OS–AS: питание, состояние портов (link), журналы ошибок.
+Switches on the way OS–AS: power, port state (link), error logs.
+
+CP в AS: светодиоды, Diagnostic Buffer CPU.
+CP in the AS: LEDs, Diagnostic Buffer of the CPU.
+
+Устранить найденное и перезапускать только нужное: соединение, канал или Runtime, по согласованию.
+Correct what was found and restart only what is needed: connection, channel or Runtime, by agreement.
+
+Критерий: соединения в состоянии connected, значения обновляются на всех OS, сообщений о потере связи нет за смену.
+Criterion: the connections are in the state connected, the values are updated on all OS stations, no messages about lost connection during a shift.
+
+Support Request в Siemens с журналами канала из папки Diagnose, версией WinCC или PCS 7 и схемой сети.
+Support Request to Siemens with the channel logs from the Diagnose folder, the WinCC or PCS 7 version and a network diagram.
+
+или
+or
+
+Все состояния
+All states
+
+Маршруты поиска
+Search routes
+
+Диагноз
+Diagnosis
+
+Такое сочетание в руководстве Siemens не описано. Проверьте светодиоды ещё раз и прочитайте буфер диагностики.
+This combination is not described in the Siemens manual. Check the LEDs again and read the diagnostic buffer.
+
+Когда подходит
+When it applies
+
+Маршрут составлен по опыту и форуму Siemens, документами не подтверждён.
+The route is based on experience and the Siemens forum, not confirmed by documents.
+
+Вероятные причины
+Probable causes
+
+Оценка инженерная, не из документов.
+The estimate is engineering, not from documents.
+
+Сбросить ответы
+Reset answers
+
+Маршрут остановлен
+Route stopped
+
+Если не помогло
+If this did not help
+
+">Шаг
+">Step
+
+Вероятные причины:
+Probable causes:
+
+Маршрут скопирован
+Route copied
+
+10.8: светодиоды и реакция CPU без OB ошибки.
+10.8: LEDs and CPU reaction without an error OB.
+
+2.2, 2.3: светодиоды. Таблица 2-2: реакция CPU без OB ошибки.
+2.2, 2.3: LEDs. Table 2-2: CPU reaction without an error OB.
+
+5.1–5.3: светодиоды CPU 41x-H. 3.7, 12.2: обязательные OB. 8.5: самотестирование.
+5.1–5.3: LEDs of the CPU 41x-H. 3.7, 12.2: mandatory OBs. 8.5: self-test.
+
+5.2, 7.1, 11.2, 11.4, 12.2–12.4: резервированный PROFIBUS, link-up и update. 15.1.4, 17.1: замена CPU и коды буфера.
+5.2, 7.1, 11.2, 11.4, 12.2–12.4: redundant PROFIBUS, link-up and update. 15.1.4, 17.1: CPU replacement and buffer codes.
+
+11.2.4: светодиоды при отказе линии DP.
+11.2.4: LEDs at a failure of a DP line.
+
+14.1: светодиоды. 4.1: реакция CPU без OB ошибки. 12.5: параметры и коды MB_COMM_LOAD и MB_MASTER.
+14.1: LEDs. 4.1: CPU reaction without an error OB. 12.5: parameters and codes of MB_COMM_LOAD and MB_MASTER.
+
+4.1: светодиоды.
+4.1: LEDs.
+
+Events and OBs: реакция CPU без OB ошибки.
+Events and OBs: CPU reaction without an error OB.
+
+Maximum cycle time: OB80 и второе превышение времени цикла.
+Maximum cycle time: OB80 and the cycle time exceeded twice.
+
+5.1: светодиоды модуля. Таблица C-21: коды тока.
+5.1: module LEDs. Table C-21: current codes.
+
+6.1: светодиоды.
+6.1: LEDs.
+
+5: светодиоды модуля.
+5: module LEDs.
+
+7.1: светодиоды модуля.
+7.1: module LEDs.
+
+Таблица 9-2: светодиоды IM 153-2.
+Table 9-2: LEDs of the IM 153-2.
+
+8.1: светодиоды. 4.5, 6.5.3, 6.6, 8.6, 9.5: связь, слово управления, неисправности.
+8.1: LEDs. 4.5, 6.5.3, 6.6, 8.6, 9.5: communication, control word, faults.
+
+Коды F и A: причина и что сделать.
+F and A codes: cause and remedy.
+
+4.4: дискретные входы. 5.1, 5.3, 5.8: аналоговые входы SM 331.
+4.4: digital inputs. 5.1, 5.3, 5.8: SM 331 analog inputs.
+
+3.1.2: длина сегмента и число узлов.
+3.1.2: segment length and number of nodes.
+
+DIP-переключатели и режимы.
+DIP switches and modes.
+
+Светодиоды и устройство Y-Link.
+LEDs and design of the Y-Link.
+
+Состав Y-Link по исполнениям.
+Y-Link composition by version.
+
+<b>Форум Siemens</b>
+<b>Siemens forum</b>
+
+Не документация. Терминатор на последнем узле, watchdog PROFINET, проверка соединения WinCC.
+Not documentation. Terminator at the last node, PROFINET watchdog, checking the WinCC connection.
+
+Порядок шагов в маршрутах и оценка причин инженерные, в документах их нет.
+The order of the steps in the routes and the estimate of causes are engineering, they are not in the documents.
+
+или BF1, BF2, BF3
+or BF1, BF2, BF3

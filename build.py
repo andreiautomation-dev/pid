@@ -4,7 +4,7 @@ claude/index.html: one file for a Claude artifact, which can also read a trend f
 import base64, hashlib, json, shutil
 from pathlib import Path
 from translate import Dictionary
-VERSION = '1.15 (23.12.2026)'  # shown in the menu, change with every release
+VERSION = '1.16 (24.12.2026)'  # shown in the menu, change with every release
 root = Path(__file__).parent
 src, pwa = root / 'src', root / 'pwa'
 read = lambda p: p.read_text(encoding='utf-8').rstrip('\n')
@@ -19,7 +19,7 @@ def fill(page, parts):
 def pages(text):
     """The page of the site and the page for Claude; text(path) reads a source in the language of the page"""
     page = fill(text(src / 'app.html') + '\n', {'/*APP_CSS*/': read(src / 'app.css'), '/*CALC_JS*/': text(src / 'calc.js'), '/*SANDBOX_CSS*/': read(src / 'sandbox.css'), '<!--SANDBOX_HTML-->': text(src / 'sandbox.html'), '/*MODEL*/': text(src / 'model.js'),
-        '/*APP_JS*/': text(src / 'app.js'), '/*SANDBOX_JS*/': text(src / 'sandbox.js'), '/*SEARCH_JS*/': text(src / 'search.js'), '/*SIEMENS_JS*/': text(src / 'siemens.js'), '<!--HOME_HTML-->': text(src / 'home.html'), '<!--SIGNALS_HTML-->': text(src / 'signals.html'), '/*SIGNALS_JS*/': text(src / 'signals.js'), '<!--TYPES_HTML-->': text(src / 'types.html'), '/*TYPES_JS*/': text(src / 'types.js'), '<!--WIRING_HTML-->': text(src / 'wiring.html'), '/*WIRING_JS*/': text(src / 'wiring.js'), '<!--SOURCES_HTML-->': text(src / 'sources.html'),
+        '/*APP_JS*/': text(src / 'app.js'), '/*SANDBOX_JS*/': text(src / 'sandbox.js'), '/*SEARCH_JS*/': text(src / 'search.js'), '/*SIEMENS_JS*/': text(src / 'siemens.js'), '<!--HOME_HTML-->': text(src / 'home.html'), '<!--SIGNALS_HTML-->': text(src / 'signals.html'), '/*SIGNALS_JS*/': text(src / 'signals.js'), '<!--TYPES_HTML-->': text(src / 'types.html'), '/*TYPES_JS*/': text(src / 'types.js'), '<!--WIRING_HTML-->': text(src / 'wiring.html'), '/*WIRING_JS*/': text(src / 'wiring.js'), '<!--DIAG_HTML-->': text(src / 'diag.html'), '/*DIAG_DATA_JS*/': text(src / 'diag_data.js'), '/*DIAG_ROUTES_JS*/': text(src / 'diag_routes.js'), '/*DIAG_JS*/': text(src / 'diag.js'), '<!--SOURCES_HTML-->': text(src / 'sources.html'),
         '<!--MENU_HTML-->': text(src / 'menu.html'), '/*MENU_JS*/': text(src / 'menu.js')})
     page = fill(page, {'<!--VERSION-->': VERSION})
     return (fill(page, {'<!--HEAD-->': fill(text(pwa / 'head.html'), {'/*FONTS*/': read(pwa / 'fonts.css')}), '<!--TAIL-->': text(pwa / 'tail.html')}),

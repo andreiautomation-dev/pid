@@ -1,0 +1,151 @@
+<section id="diag" data-view="diag" hidden>
+  <h2 class="sr">Диагностика</h2>
+  <div class="diag">
+    <div class="panel" id="dgSide">
+      <div class="seg" role="group" aria-label="Способ поиска">
+        <button type="button" data-mode="led">Светодиоды</button>
+        <button type="button" data-mode="route">Маршрут поиска</button>
+      </div>
+      <button class="pick" type="button" id="dgPick" aria-controls="dgList" aria-expanded="false"><span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div id="dgList">
+        <input type="search" id="dgQ" placeholder="Поиск" aria-label="Поиск" autocomplete="off" enterkeyhint="search">
+        <div id="dgItems"></div>
+        <p class="hint" id="dgNone" role="status" hidden>Ничего не найдено</p>
+      </div>
+    </div>
+    <div class="result" id="dgWork"></div>
+  </div>
+
+  <template id="x-ob300">
+<details class="acc"><summary>Реакция CPU, если OB ошибки не загружен</summary><div class="acc-body">
+<div class="tw"><table class="stack"><thead><tr><th>Событие</th><th>OB</th><th>Без OB</th></tr></thead><tbody>
+<tr><td>Превышено время цикла (часто много прерываний одновременно)</td><td class="c">OB80</td><td><span class="pill bad">STOP</span> С OB80 тоже STOP, если двойное время цикла превышено без перезапуска контроля (SFC 43)</td></tr>
+<tr><td>Прерывание сработало, а его OB не загружен (OB10, OB20, OB40, OB55–57)</td><td class="c">OB85</td><td><span class="pill bad">STOP</span></td></tr>
+<tr><td>Доступ к отсутствующему или неисправному модулю при обновлении образа процесса</td><td class="c">OB85</td><td><span class="pill bad">STOP</span></td></tr>
+<tr><td>Модуль снят или установлен в центральной стойке в RUN</td><td class="c">—</td><td><span class="pill bad">STOP</span> OB не вызывается. Закрепить модули винтами, перезапустить CPU</td></tr>
+<tr><td>Модуль снят/установлен на PROFIBUS DP в RUN</td><td class="c">OB86 (через GSD — OB82)</td><td><span class="pill bad">STOP</span></td></tr>
+<tr><td>Модуль снят/установлен на PROFINET IO в RUN</td><td class="c">OB83 (+OB86 для ET 200S)</td><td><span class="pill bad">STOP</span></td></tr>
+<tr><td>Диагностическое прерывание модуля</td><td class="c">OB82</td><td><span class="pill bad">STOP</span></td></tr>
+<tr><td>Отказ станции DP / IO device</td><td class="c">OB86</td><td><span class="pill bad">STOP</span></td></tr>
+<tr><td>Ошибка программы: блок не загружен, неверный номер блока/таймера/счётчика, доступ не в ту область</td><td class="c">OB121</td><td><span class="pill bad">STOP</span></td></tr>
+<tr><td>Ошибка доступа к периферии</td><td class="c">OB122</td><td><span class="pill bad">STOP</span> Проверить адресацию модулей в HW Config или отказ модуля, DP slave, IO device</td></tr>
+<tr><td>Ошибка обмена global data</td><td class="c">OB87</td><td><span class="pill bad">STOP</span></td></tr>
+<tr><td>Неисправная SIMATIC MMC</td><td class="c">—</td><td><span class="pill bad">STOP</span> и запрос сброса памяти. Заменить MMC, сбросить память, загрузить программу</td></tr>
+</tbody></table></div>
+</div></details>
+  </template>
+  <template id="x-ob400">
+<details class="acc"><summary>Реакция CPU, если OB ошибки не загружен</summary><div class="acc-body">
+<div class="tw"><table class="stack"><thead><tr><th>Ошибка</th><th>OB</th><th>LED</th><th>Без OB</th></tr></thead><tbody>
+<tr><td>Превышено время цикла, ошибка запроса OB, переполнение буфера стартовой информации</td><td class="c">OB80</td><td class="c">INTF</td><td><span class="pill bad">STOP</span></td></tr>
+<tr><td>Блок питания: разряжена батарея, нет резервного напряжения, отказ 24 В</td><td class="c">OB81</td><td class="c">EXTF</td><td><span class="pill good">RUN</span></td></tr>
+<tr><td>Диагностическое прерывание модуля</td><td class="c">OB82</td><td class="c">EXTF</td><td><span class="pill bad">STOP</span></td></tr>
+<tr><td>Запрос на обслуживание (через диагностическое прерывание)</td><td class="c">OB82</td><td class="c">EXTF, MAINT</td><td><span class="pill bad">STOP</span></td></tr>
+<tr><td>Снятие/установка SM, неверный тип модуля</td><td class="c">OB83</td><td class="c">EXTF</td><td><span class="pill bad">STOP</span></td></tr>
+<tr><td>Аппаратная ошибка CPU (ошибка памяти обнаружена и устранена)</td><td class="c">OB84</td><td class="c">INTF</td><td><span class="pill good">RUN</span></td></tr>
+<tr><td>Вызван класс приоритета без OB; нет/неисправен instance DB для SFB; ошибка обновления образа процесса</td><td class="c">OB85</td><td class="c">INTF / EXTF</td><td><span class="pill bad">STOP</span></td></tr>
+<tr><td>Отказ стойки расширения, сегмента DP, подсистемы PROFINET IO, IM или кабеля</td><td class="c">OB86</td><td class="c">EXTF</td><td><span class="pill bad">STOP</span></td></tr>
+<tr><td>Ошибка связи global data, доступ к DB</td><td class="c">OB87</td><td class="c">INTF</td><td><span class="pill bad">STOP</span></td></tr>
+<tr><td>Прерывание выполнения: глубина вложенности, B stack, локальные данные</td><td class="c">OB88</td><td class="c">INTF</td><td><span class="pill bad">STOP</span></td></tr>
+<tr><td>Ошибка программы: BCD, длина/граница области, выравнивание, запись, номер таймера/счётчика/блока, блок не загружен</td><td class="c">OB121</td><td class="c">INTF</td><td><span class="pill bad">STOP</span></td></tr>
+<tr><td>Ошибка кода MC7 (неверный код операции, переход за конец блока)</td><td class="c">—</td><td class="c">INTF</td><td><span class="pill bad">STOP</span> Нужен перезапуск или сброс памяти</td></tr>
+<tr><td>Ошибка доступа: отказ модуля SM/FM/CP, ошибка чтения/записи периферии</td><td class="c">OB122</td><td class="c">EXTF</td><td><span class="pill bad">STOP</span></td></tr>
+</tbody></table></div>
+</div></details>
+  </template>
+  <template id="x-ob400h">
+<details class="acc"><summary>Реакция CPU, если OB ошибки не загружен</summary><div class="acc-body">
+<div class="tw"><table class="stack"><thead><tr><th>Ошибка</th><th>OB</th><th>LED</th><th>Без OB</th></tr></thead><tbody>
+<tr><td>Отказ модуля SM/FM/CP: прямой доступ / обновление образа</td><td class="c">OB122 / OB85</td><td class="c">EXTF</td><td>Вызов OB, запись в буфер</td></tr>
+<tr><td>Превышено время цикла, ошибка запроса OB, ошибка time-of-day</td><td class="c">OB80</td><td class="c">INTF</td><td><span class="pill bad">STOP</span></td></tr>
+<tr><td>Блок питания: батарея, резервное напряжение, 24 В</td><td class="c">OB81</td><td class="c">EXTF</td><td><span class="pill good">RUN</span></td></tr>
+<tr><td>Диагностическое прерывание</td><td class="c">OB82</td><td class="c">EXTF</td><td><span class="pill bad">STOP</span></td></tr>
+<tr><td>Снятие/установка SM, неверный тип модуля</td><td class="c">OB83</td><td class="c">EXTF</td><td><span class="pill bad">STOP</span></td></tr>
+<tr><td>Аппаратная ошибка CPU; ошибки передачи по redundant link</td><td class="c">OB84</td><td class="c">INTF</td><td><span class="pill good">RUN</span></td></tr>
+<tr><td>Класс приоритета без OB, instance DB SFB</td><td class="c">OB85</td><td class="c">INTF</td><td><span class="pill bad">STOP</span></td></tr>
+<tr><td>Отказ стойки/станции: питание стойки расширения, подсеть PROFIBUS, сегмент связи</td><td class="c">OB86</td><td class="c">EXTF</td><td><span class="pill bad">STOP</span></td></tr>
+<tr><td>Ошибка связи (синхронизация времени, доступ к DB)</td><td class="c">OB87</td><td class="c">INTF</td><td><span class="pill good">RUN</span></td></tr>
+<tr><td>Прерывание выполнения (глубина вложенности, стеки, локальные данные)</td><td class="c">OB88</td><td class="c">INTF</td><td><span class="pill bad">STOP</span></td></tr>
+<tr><td>Ошибка программы</td><td class="c">OB121</td><td class="c">INTF</td><td><span class="pill bad">STOP</span></td></tr>
+<tr><td>Ошибка кода MC7</td><td class="c">—</td><td class="c">INTF</td><td><span class="pill bad">STOP</span> Перезапуск или сброс памяти</td></tr>
+</tbody></table></div>
+<p><b>Важно.</b> Siemens требует всегда загружать в S7-400H OB 70 (ошибка резервирования I/O), OB 72 (ошибка резервирования CPU), OB 80, 82, 83, 85, 86, 87, 88, 121 и 122. Без них H-система при ошибке уходит в STOP.</p>
+</div></details>
+  </template>
+  <template id="x-ob1200">
+<details class="acc"><summary>Реакция CPU на ошибки</summary><div class="acc-body">
+<div class="tw"><table class="stack"><thead><tr><th>Событие</th><th>Реакция</th></tr></thead><tbody>
+<tr><td>Превышено максимальное время цикла, OB80 нет</td><td><span class="pill bad">STOP</span></td></tr>
+<tr><td>Другие ошибки времени, OB80 нет</td><td><span class="pill good">RUN</span></td></tr>
+<tr><td>Время цикла превышено дважды в одном цикле без RE_TRIGR</td><td><span class="pill bad">STOP</span> сразу, даже с OB80</td></tr>
+<tr><td>Диагностическая ошибка, OB82 нет</td><td><span class="pill good">RUN</span> ошибка игнорируется</td></tr>
+<tr><td>PROFINET/PROFIBUS: отказ стойки или станции, снятие/установка модуля, ошибка доступа к I/O</td><td><span class="pill good">RUN</span> запись в буфер диагностики</td></tr>
+</tbody></table></div>
+<p class="note">Запись в буфер создаётся независимо от наличия OB80.</p>
+</div></details>
+  </template>
+  <template id="x-ob1500">
+<details class="acc"><summary>Реакция CPU, если OB ошибки нет</summary><div class="acc-body">
+<div class="tw"><table class="stack"><thead><tr><th>Событие</th><th>OB</th><th>Без OB</th></tr></thead><tbody>
+<tr><td>Превышено максимальное время цикла</td><td class="c">OB80</td><td><span class="pill bad">STOP</span> Если цикл не закончился и за дополнительное максимальное время — STOP даже с OB80</td></tr>
+<tr><td>Диагностическое прерывание</td><td class="c">OB82</td><td><span class="pill good">RUN</span></td></tr>
+<tr><td>Снятие/установка модуля</td><td class="c">OB83</td><td><span class="pill good">RUN</span></td></tr>
+<tr><td>Ошибка стойки / станции</td><td class="c">OB86</td><td><span class="pill good">RUN</span></td></tr>
+<tr><td>Ошибка программы (только глобальная обработка)</td><td class="c">OB121</td><td><span class="pill bad">STOP</span></td></tr>
+<tr><td>Ошибка доступа к периферии (только глобальная обработка)</td><td class="c">OB122</td><td><span class="pill good">RUN</span></td></tr>
+</tbody></table></div>
+</div></details>
+  </template>
+  <template id="x-im">
+<details class="acc"><summary>ER и MT мигают по очереди: код ошибки конфигурации</summary><div class="acc-body">
+<p>Так IM показывает отсутствие server module и ошибки шины. Этот код важнее всех остальных состояний ER и MT и повторяется, пока причина не устранена.</p>
+<div class="tw"><table><thead><tr><th>Шаг</th><th>Светодиоды</th><th>Что означает</th></tr></thead><tbody>
+<tr><td class="c">1</td><td>ER и MT мигают 3 раза с частотой 0,5 Гц</td><td>Начало: сейчас будет тип ошибки</td></tr>
+<tr><td class="c">2</td><td>MT мигает с частотой 1 Гц</td><td>Тип ошибки (число миганий)</td></tr>
+<tr><td class="c">3</td><td>ER и MT мигают 3 раза с частотой 2 Гц</td><td>Сейчас будет место ошибки</td></tr>
+<tr><td class="c">4</td><td>ER мигает с частотой 1 Гц</td><td>Десятки номера</td></tr>
+<tr><td class="c">5</td><td>MT мигает с частотой 1 Гц</td><td>Единицы номера</td></tr>
+</tbody></table></div>
+<div class="tw"><table><thead><tr><th>Тип</th><th>Место</th><th>Причина</th></tr></thead><tbody>
+<tr><td class="c">1</td><td class="c">02…32</td><td>Число снятых модулей ввода-вывода (показывается начиная с двух). Проверить состав ET 200SP</td></tr>
+<tr><td class="c">1</td><td class="c">65</td><td>Нет server module; обрыв шины; КЗ связи на шине</td></tr>
+</tbody></table></div>
+</div></details>
+  </template>
+  <template id="x-etmod">
+<details class="acc"><summary>Диагностические сообщения (на примере DI 16x24VDC ST)</summary><div class="acc-body">
+<div class="tw"><table class="stack"><thead><tr><th>Сообщение</th><th>Код</th><th>Причина</th><th>Что сделать</th></tr></thead><tbody>
+<tr><td>Wire break</td><td class="c">6H</td><td>Слишком большое сопротивление цепи датчика; обрыв между модулем и датчиком; канал не подключён</td><td class="fix">Другой тип датчика или монтаж (больше сечение); подключить кабель; отключить диагностику или поставить на контакты датчика резистор 25–45 кОм</td></tr>
+<tr><td>Parameter assignment error</td><td class="c">10H</td><td>Модуль не может обработать параметры канала, неверная параметризация</td><td class="fix">Исправить параметризацию</td></tr>
+<tr><td>Supply voltage missing</td><td class="c">11H</td><td>Нет или мало L+</td><td class="fix">Проверить L+ на BaseUnit и тип BaseUnit</td></tr>
+</tbody></table></div>
+<p class="note">У других модулей набор сообщений свой.</p>
+</div></details>
+  </template>
+  <template id="x-ana">
+<details class="acc"><summary>Аналоговые значения 4–20 мА в формате S7</summary><div class="acc-body">
+<div class="tw"><table><thead><tr><th>Десят.</th><th>Hex</th><th>Ток</th><th>Диапазон</th></tr></thead><tbody>
+<tr><td class="c">32767</td><td class="c">7FFF</td><td class="c">&gt; 22,81 мА</td><td>Overflow</td></tr>
+<tr><td class="c">32511</td><td class="c">7EFF</td><td class="c">22,81 мА</td><td>Overrange (верх)</td></tr>
+<tr><td class="c">27648</td><td class="c">6C00</td><td class="c">20 мА</td><td>Номинал (верх)</td></tr>
+<tr><td class="c">0</td><td class="c">0000</td><td class="c">4 мА</td><td>Номинал (низ)</td></tr>
+<tr><td class="c">−4864</td><td class="c">ED00</td><td class="c">1,185 мА</td><td>Underrange (низ)</td></tr>
+<tr><td class="c">−32768</td><td class="c">8000</td><td class="c">&lt; 1,185 мА</td><td>Underflow</td></tr>
+</tbody></table></div>
+<h4>Что модуль S7-1500/ET 200MP выдаёт при обрыве</h4>
+<div class="tw"><table class="stack"><thead><tr><th>Настройка диагностики</th><th>Значение</th><th>Пояснение</th></tr></thead><tbody>
+<tr><td>Wire break включена (Overflow/Underflow — любая)</td><td class="c">7FFF</td><td>Сообщение Wire break / Open circuit. Wire break важнее Overflow/Underflow</td></tr>
+<tr><td>Wire break выключена, Overflow/Underflow включена</td><td class="c">8000</td><td>Значение после выхода из зоны underrange; сообщение Low limit violated</td></tr>
+<tr><td>Обе выключены</td><td class="c">8000</td><td>Значение после выхода из зоны underrange</td></tr>
+</tbody></table></div>
+<p class="note">У других модулей значения при обрыве могут отличаться.</p>
+</div></details>
+  </template>
+  <template id="x-g120">
+<details class="acc"><summary>Коды неисправностей SINAMICS</summary><div class="acc-body">
+<input type="search" id="dgF" placeholder="Поиск" aria-label="Поиск кода" autocomplete="off" enterkeyhint="search">
+<div class="codes" id="dgCodes"></div>
+<p class="note">Текущий код в r2131. Буфер: r0945 код, r0949 значение, r0948 время в мс. Источник квитирования p2103. Коды даны для G120C, у другого CU возможны отличия.</p>
+</div></details>
+  </template>
+</section>

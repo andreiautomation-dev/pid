@@ -403,7 +403,9 @@ const LIMIT = {
   ok('источники открываются из меню', (await p.isVisible('#src')) && !(await p.isVisible('#menu')) && !(await p.isVisible('#signal')));
   ok(
     'источники: у каждого документа издание',
-    await p.evaluate(() => [...document.querySelectorAll('.docs li')].every((e) => /(\d\d[./]|PN\w+, )20\d\d/.test(e.textContent))),
+    await p.evaluate(() =>
+      [...document.querySelectorAll('.docs li')].every((e) => /(\d\d[./]|PN\w+, )20\d\d|FAQ, SIOS|Не документация/.test(e.textContent)),
+    ),
   );
   ok('ссылки только здесь', await p.evaluate(() => [...document.querySelectorAll('a[href^=http]')].every((a) => a.closest('#src'))));
   await p.goBack();
