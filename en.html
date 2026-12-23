@@ -2329,6 +2329,10 @@ select.usel {
   margin-inline: auto;
   width: 100%;
 }
+.wiring .sig .choice {
+  padding-inline: 2px;
+  white-space: nowrap;
+}
 .wiring figure {
   margin: 0;
 }
@@ -2392,6 +2396,12 @@ select.usel {
   stroke: #46545f;
   stroke-width: 11;
 }
+#wrPlug [data-wire='k'] .w-edge {
+  stroke: #8b98a3;
+}
+.wires [data-wire='k'] i {
+  border-color: #8b98a3;
+}
 #wrPlug .body {
   fill: var(--soft);
   stroke: var(--edge, #8b98a3);
@@ -2402,6 +2412,36 @@ select.usel {
 }
 #wrPlug .shield {
   fill: #b9c3cb;
+}
+#wrPlug.thin path {
+  stroke-width: 5;
+}
+#wrPlug.thin .w-edge {
+  stroke-width: 7;
+}
+#wrPlug.thin .lead {
+  stroke: var(--muted);
+  stroke-width: 2;
+}
+#wrPlug .rod {
+  fill: var(--card);
+  stroke: var(--muted);
+  stroke-width: 2;
+}
+#wrPlug .node {
+  fill: #8b98a3;
+}
+#wrPlug text.light {
+  fill: #fff;
+}
+#wrPlug text.dark {
+  fill: #142029;
+}
+#wrPlug .notch {
+  fill: var(--edge, #8b98a3);
+}
+#wrPlug.thin text {
+  font-size: 13px;
 }
 #wrPlug .way {
   stroke: #fff;
@@ -2414,6 +2454,9 @@ select.usel {
 #wrPlug .pin {
   fill: #d9a92c;
   stroke: #8a6a12;
+}
+#wrPlug [data-face] .pin {
+  stroke: #8b98a3;
 }
 #wrPlug .pin.free {
   fill: none;
@@ -2478,6 +2521,7 @@ h3 + .facts {
 }
 .facts dd {
   margin: 0;
+  text-wrap: pretty;
 }
 .card ul.docs {
   padding: 0;
@@ -2685,7 +2729,7 @@ window.addEventListener('error', function (e) {
     </a>
     <a class="tile" href="#wiring" data-tab="wiring">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v10l-4 4H8l-4-4zM8 4v5M12 4v5M16 4v5M12 18v3"/></svg>
-      <b>Wiring</b><span>RJ45, PROFINET, PROFIBUS</span>
+      <b>Wiring</b><span>Networks, connectors, sensors</span>
     </a>
   </div>
 </section>
@@ -3637,23 +3681,55 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
 <section id="wiring" data-view="wiring" hidden>
   <h2 class="sr">Wiring</h2>
   <div class="card wiring">
-    <div class="seg" role="group" aria-label="Cable">
-      <button type="button" data-kind="rj45">RJ45</button>
-      <button type="button" data-kind="pn">PROFINET</button>
-      <button type="button" data-kind="dp">PROFIBUS</button>
+    <div class="choices sig" role="group" aria-label="What to connect">
+      <button type="button" class="choice" data-kind="rj45">RJ45</button>
+      <button type="button" class="choice" data-kind="pn">PROFINET</button>
+      <button type="button" class="choice" data-kind="dp">PROFIBUS</button>
+      <button type="button" class="choice" data-kind="m12">M12</button>
+      <button type="button" class="choice" data-kind="iol">IO-Link</button>
+      <button type="button" class="choice" data-kind="rs485">RS-485</button>
+      <button type="button" class="choice" data-kind="rs232">RS-232</button>
+      <button type="button" class="choice" data-kind="ma">4–20 mA</button>
+      <button type="button" class="choice" data-kind="temp">Pt100, TC</button>
     </div>
-    <div class="seg" role="group" aria-label="Scheme" data-for="rj45">
+    <div class="seg" role="group" aria-label="Scheme" data-for="kind=rj45">
       <button type="button" data-std="A">T568A</button>
       <button type="button" data-std="B">T568B</button>
       <button type="button" data-std="cord">Patch cord</button>
     </div>
-    <div class="seg" role="group" aria-label="Patch cord" data-for="cord">
+    <div class="seg" role="group" aria-label="Patch cord" data-for="kind=rj45 std=cord">
       <button type="button" data-cord="0">Straight</button>
       <button type="button" data-cord="1">Crossover</button>
     </div>
-    <div class="seg" role="group" aria-label="Station" data-for="dp">
+    <div class="seg" role="group" aria-label="Station" data-for="kind=dp">
       <button type="button" data-end="1">End station</button>
       <button type="button" data-end="0">Middle station</button>
+    </div>
+    <div class="seg" role="group" aria-label="Code" data-for="kind=m12">
+      <button type="button" data-code="a">A-coded</button>
+      <button type="button" data-code="d">D-coded</button>
+    </div>
+    <div class="seg" role="group" aria-label="Port class" data-for="kind=iol">
+      <button type="button" data-port="a">Class A</button>
+      <button type="button" data-port="b">Class B</button>
+    </div>
+    <div class="seg" role="group" aria-label="Sensor" data-for="kind=temp">
+      <button type="button" data-sensor="rtd">Pt100</button>
+      <button type="button" data-sensor="tc">Thermocouple</button>
+    </div>
+    <div class="seg" role="group" aria-label="Sensor wires" data-for="kind=temp sensor=rtd">
+      <button type="button" data-rtd="2">2 wires</button>
+      <button type="button" data-rtd="3">3 wires</button>
+      <button type="button" data-rtd="4">4 wires</button>
+    </div>
+    <div class="seg" role="group" aria-label="Sensor wires" data-for="kind=ma">
+      <button type="button" data-ma="2">2 wires</button>
+      <button type="button" data-ma="3">3 wires</button>
+      <button type="button" data-ma="4">4 wires</button>
+    </div>
+    <div class="seg" role="group" aria-label="Sensor supply" data-for="kind=ma ma=2">
+      <button type="button" data-feed="ai">From the module</button>
+      <button type="button" data-feed="psu">24 V supply</button>
     </div>
     <figure>
       <figcaption id="wrSide"></figcaption>
@@ -3663,101 +3739,549 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
     <dl class="facts" id="wrFacts"></dl>
   </div>
 
-  <div class="card wiring" data-for="pn">
+  <div class="card wiring" data-for="kind=pn">
     <h3>Cable</h3>
-    <div class="tw"><table class="even">
-      <thead><tr><th>Type</th><th>Use</th><th>Length</th></tr></thead>
-      <tbody>
-        <tr><td>A</td><td>fixed</td><td>100 m</td></tr>
-        <tr><td>B</td><td>flexible</td><td>85 m</td></tr>
-        <tr><td>C</td><td>drag chain</td><td>85 m</td></tr>
-        <tr><td>C</td><td>robot</td><td>55 m</td></tr>
-      </tbody>
-    </table></div>
+    <div class="tw">
+      <table class="even">
+        <thead>
+          <tr>
+            <th>Type</th>
+            <th>Use</th>
+            <th>Length</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>A</td>
+            <td>fixed</td>
+            <td>100 m</td>
+          </tr>
+          <tr>
+            <td>B</td>
+            <td>flexible</td>
+            <td>85 m</td>
+          </tr>
+          <tr>
+            <td>C</td>
+            <td>drag chain</td>
+            <td>85 m</td>
+          </tr>
+          <tr>
+            <td>C</td>
+            <td>robot</td>
+            <td>55 m</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
     <dl class="facts">
-      <dt>Flexible</dt><dd>for occasional movement</dd>
-      <dt>Length</dt><dd>Siemens IE FC 2x2 in one piece with plugs at both ends</dd>
-      <dt>With outlets</dt><dd>the cable is 10 m shorter, patch cords up to 10 m</dd>
+      <dt>Flexible</dt>
+      <dd>for occasional movement</dd>
+      <dt>Length</dt>
+      <dd>Siemens IE FC 2x2 in one piece with plugs at both ends</dd>
+      <dt>With outlets</dt>
+      <dd>the cable is 10 m shorter, patch cords up to 10 m</dd>
     </dl>
   </div>
-  <div class="card wiring" data-for="pn">
+  <div class="card wiring" data-for="kind=pn">
     <h3>Shield</h3>
     <dl class="facts">
-      <dt>Connection</dt><dd>to the device housing, at both ends</dd>
-      <dt>Shield current</dt><dd>lay an equipotential bonding conductor alongside or change to fiber optics. Do not open the shield</dd>
+      <dt>Connection</dt>
+      <dd>to the device housing, at both ends</dd>
+      <dt>Shield current</dt>
+      <dd>lay an equipotential bonding conductor alongside or change to fiber optics. Do not open the shield</dd>
     </dl>
   </div>
-  <div class="card wiring" data-for="pn">
+  <div class="card wiring" data-for="kind=pn">
     <h3>Name and address</h3>
     <dl class="facts">
-      <dt>Name</dt><dd>the same in the project and in the device, otherwise no data exchange</dd>
-      <dt>Assign</dt><dd>TIA Portal, Online &amp; diagnostics, or PRONETA</dd>
-      <dt>IP address</dt><dd>given by the controller at start-up, it finds the device by its name</dd>
+      <dt>Name</dt>
+      <dd>the same in the project and in the device, otherwise no data exchange</dd>
+      <dt>Assign</dt>
+      <dd>TIA Portal, Online &amp; diagnostics, or PRONETA</dd>
+      <dt>IP address</dt>
+      <dd>given by the controller at start-up, it finds the device by its name</dd>
     </dl>
   </div>
 
-  <div class="card wiring" data-for="dp">
+  <div class="card wiring" data-for="kind=dp">
     <h3>D-sub contacts</h3>
     <figure>
       <figcaption>Pins of the plug towards you</figcaption>
       <svg class="dsub" viewBox="0 0 220 84" aria-hidden="true" data-dsub="3r 5 6 8g"></svg>
     </figure>
-    <div class="tw"><table class="even">
-      <thead><tr><th>Contact</th><th>Signal</th><th>Meaning</th></tr></thead>
-      <tbody>
-        <tr><td>3</td><td>RxD/TxD-P</td><td>B, red</td></tr>
-        <tr><td>5</td><td>DGND</td><td>common</td></tr>
-        <tr><td>6</td><td>VP</td><td>+5 V</td></tr>
-        <tr><td>8</td><td>RxD/TxD-N</td><td>A, green</td></tr>
-      </tbody>
-    </table></div>
+    <div class="tw">
+      <table class="even">
+        <thead>
+          <tr>
+            <th>Contact</th>
+            <th>Signal</th>
+            <th>Meaning</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>3</td>
+            <td>RxD/TxD-P</td>
+            <td>B, red</td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td>DGND</td>
+            <td>common</td>
+          </tr>
+          <tr>
+            <td>6</td>
+            <td>VP</td>
+            <td>+5 V</td>
+          </tr>
+          <tr>
+            <td>8</td>
+            <td>RxD/TxD-N</td>
+            <td>A, green</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
   </div>
-  <div class="card wiring" data-for="dp">
+  <div class="card wiring" data-for="kind=dp">
     <h3>Terminator</h3>
     <svg class="term" viewBox="0 0 300 74" role="img" aria-label="Contact 6, 390 ohms, contact 3, 220 ohms, contact 8, 390 ohms, contact 5">
-      <path d="M22 36H278"/>
-      <g><rect x="38" y="24" width="54" height="24"/><text x="65" y="41">390 Ω</text></g>
-      <g><rect x="123" y="24" width="54" height="24"/><text x="150" y="41">220 Ω</text></g>
-      <g><rect x="208" y="24" width="54" height="24"/><text x="235" y="41">390 Ω</text></g>
-      <g><circle cx="22" cy="36" r="6"/><text x="22" y="16">6</text><text x="22" y="66">+5 V</text></g>
-      <g><circle class="r" cx="107.500" cy="36" r="6"/><text x="107.500" y="16">3</text><text x="107.500" y="66">B</text></g>
-      <g><circle class="g" cx="192.500" cy="36" r="6"/><text x="192.500" y="16">8</text><text x="192.500" y="66">A</text></g>
-      <g><circle cx="278" cy="36" r="6"/><text x="278" y="16">5</text><text x="278" y="66">0 V</text></g>
+      <path d="M22 36H278" />
+      <g>
+        <rect x="38" y="24" width="54" height="24" />
+        <text x="65" y="41">390 Ω</text>
+      </g>
+      <g>
+        <rect x="123" y="24" width="54" height="24" />
+        <text x="150" y="41">220 Ω</text>
+      </g>
+      <g>
+        <rect x="208" y="24" width="54" height="24" />
+        <text x="235" y="41">390 Ω</text>
+      </g>
+      <g>
+        <circle cx="22" cy="36" r="6" />
+        <text x="22" y="16">6</text>
+        <text x="22" y="66">+5 V</text>
+      </g>
+      <g>
+        <circle class="r" cx="107.500" cy="36" r="6" />
+        <text x="107.500" y="16">3</text>
+        <text x="107.500" y="66">B</text>
+      </g>
+      <g>
+        <circle class="g" cx="192.500" cy="36" r="6" />
+        <text x="192.500" y="16">8</text>
+        <text x="192.500" y="66">A</text>
+      </g>
+      <g>
+        <circle cx="278" cy="36" r="6" />
+        <text x="278" y="16">5</text>
+        <text x="278" y="66">0 V</text>
+      </g>
     </svg>
     <dl class="facts">
-      <dt>Switch on</dt><dd>at both ends of the segment, at any speed</dd>
-      <dt>Power supply</dt><dd>from the station, contacts 5 and 6. Station off or plug removed: no termination</dd>
-      <dt>Separate</dt><dd>6ES7 972-0DA00-0AA0 with its own 24 V supply, if the end station is switched off at times</dd>
+      <dt>Switch on</dt>
+      <dd>at both ends of the segment, at any speed</dd>
+      <dt>Power supply</dt>
+      <dd>from the station, contacts 5 and 6. Station off or plug removed: no termination</dd>
+      <dt>Separate</dt>
+      <dd>6ES7 972-0DA00-0AA0 with its own 24 V supply, if the end station is switched off at times</dd>
     </dl>
   </div>
-  <div class="card wiring" data-for="dp">
+  <div class="card wiring" data-for="kind=dp">
     <h3>Segment length</h3>
-    <div class="tw"><table class="even">
-      <thead><tr><th>Speed up to</th><th>Standard</th><th>Flexible</th></tr></thead>
-      <tbody>
-        <tr><td>93.75 kbit/s</td><td>1000 m</td><td>900 m</td></tr>
-        <tr><td>187.5 kbit/s</td><td>1000 m</td><td>700 m</td></tr>
-        <tr><td>500 kbit/s</td><td>400 m</td><td>400 m</td></tr>
-        <tr><td>1.5 Mbit/s</td><td>200 m</td><td>200 m</td></tr>
-        <tr><td>12 Mbit/s</td><td>100 m</td><td>100 m</td></tr>
-      </tbody>
-    </table></div>
+    <div class="tw">
+      <table class="even">
+        <thead>
+          <tr>
+            <th>Speed up to</th>
+            <th>Standard</th>
+            <th>Flexible</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>93.75 kbit/s</td>
+            <td>1000 m</td>
+            <td>900 m</td>
+          </tr>
+          <tr>
+            <td>187.5 kbit/s</td>
+            <td>1000 m</td>
+            <td>700 m</td>
+          </tr>
+          <tr>
+            <td>500 kbit/s</td>
+            <td>400 m</td>
+            <td>400 m</td>
+          </tr>
+          <tr>
+            <td>1.5 Mbit/s</td>
+            <td>200 m</td>
+            <td>200 m</td>
+          </tr>
+          <tr>
+            <td>12 Mbit/s</td>
+            <td>100 m</td>
+            <td>100 m</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
     <dl class="facts">
-      <dt>Flexible</dt><dd>trailing, flexible, festoon, torsion</dd>
-      <dt>In a segment</dt><dd>up to 32 attachments, repeaters and OLMs included</dd>
-      <dt>In the network</dt><dd>up to 127 nodes</dd>
-      <dt>Repeaters</dt><dd>up to 9 between two nodes</dd>
-      <dt>Spur lines</dt><dd>not allowed from 3 Mbit/s, at 500 kbit/s up to 30 m in total per segment</dd>
+      <dt>Flexible</dt>
+      <dd>trailing, flexible, festoon, torsion</dd>
+      <dt>In a segment</dt>
+      <dd>up to 32 attachments, repeaters and OLMs included</dd>
+      <dt>In the network</dt>
+      <dd>up to 127 nodes</dd>
+      <dt>Repeaters</dt>
+      <dd>up to 9 between two nodes</dd>
+      <dt>Spur lines</dt>
+      <dd>not allowed from 3 Mbit/s, at 500 kbit/s up to 30 m in total per segment</dd>
     </dl>
   </div>
-  <div class="card wiring" data-for="dp">
+  <div class="card wiring" data-for="kind=dp">
     <h3>Addresses</h3>
     <dl class="facts">
-      <dt>0</dt><dd>programming device</dd>
-      <dt>1</dt><dd>first master</dd>
-      <dt>2–125</dt><dd>operational devices</dd>
-      <dt>126</dt><dd>new device without an address switch</dd>
-      <dt>127</dt><dd>broadcast to all devices</dd>
+      <dt>0</dt>
+      <dd>programming device</dd>
+      <dt>1</dt>
+      <dd>first master</dd>
+      <dt>2–125</dt>
+      <dd>operational devices</dd>
+      <dt>126</dt>
+      <dd>new device without an address switch</dd>
+      <dt>127</dt>
+      <dd>broadcast to all devices</dd>
+    </dl>
+  </div>
+  <div class="card wiring" data-for="kind=iol">
+    <h3>ET 200SP terminals</h3>
+    <div class="tw">
+      <table class="even">
+        <thead>
+          <tr>
+            <th>Port</th>
+            <th>C/Q</th>
+            <th>L+</th>
+            <th>M</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td>1</td>
+            <td>9</td>
+            <td>13</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>2</td>
+            <td>10</td>
+            <td>14</td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>3</td>
+            <td>11</td>
+            <td>15</td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td>4</td>
+            <td>12</td>
+            <td>16</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <dl class="facts">
+      <dt>Module</dt>
+      <dd>CM 4xIO-Link, BaseUnit A0</dd>
+      <dt>Terminals 5–8</dt>
+      <dd>do not connect</dd>
+    </dl>
+  </div>
+  <div class="card wiring" data-for="kind=rs485">
+    <h3>Terminals</h3>
+    <div class="tw">
+      <table class="even">
+        <thead>
+          <tr>
+            <th>Module</th>
+            <th>B, plus</th>
+            <th>A, minus</th>
+            <th>GND</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>S7-1500</td>
+            <td>11</td>
+            <td>4</td>
+            <td>8</td>
+          </tr>
+          <tr>
+            <td>ET 200SP</td>
+            <td>14</td>
+            <td>12</td>
+            <td>15</td>
+          </tr>
+          <tr>
+            <td>CM 1241</td>
+            <td>3</td>
+            <td>8</td>
+            <td>5</td>
+          </tr>
+          <tr>
+            <td>CB 1241</td>
+            <td>T/RB</td>
+            <td>T/RA</td>
+            <td>M</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <dl class="facts">
+      <dt>S7-1500</dt>
+      <dd>CM PtP HF, D-sub 15</dd>
+      <dt>ET 200SP</dt>
+      <dd>CM PtP, BaseUnit terminals</dd>
+      <dt>CM 1241</dt>
+      <dd>S7-1200, D-sub 9</dd>
+      <dt>CB 1241</dt>
+      <dd>S7-1200, board in the CPU</dd>
+    </dl>
+  </div>
+  <div class="card wiring" data-for="kind=rs485">
+    <h3>Terminator and length</h3>
+    <div class="tw">
+      <table class="even">
+        <thead>
+          <tr>
+            <th>Speed up to</th>
+            <th>Length</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>19.2 kbit/s</td>
+            <td>1200 m</td>
+          </tr>
+          <tr>
+            <td>38.4 kbit/s</td>
+            <td>500 m</td>
+          </tr>
+          <tr>
+            <td>115.2 kbit/s</td>
+            <td>250 m</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <dl class="facts">
+      <dt>Length</dt>
+      <dd>S7-1500 CM PtP. CM 1241 and CB 1241 up to 1000 m</dd>
+      <dt>Terminator</dt>
+      <dd>at both ends of the line. Modbus 150 Ω, CM PtP 330 Ω above 50 m</dd>
+      <dt>Stub</dt>
+      <dd>up to 20 m</dd>
+      <dt>Devices</dt>
+      <dd>up to 32 without a repeater</dd>
+    </dl>
+  </div>
+  <div class="card wiring" data-for="kind=rs232">
+    <h3>Terminals</h3>
+    <div class="tw">
+      <table class="even">
+        <thead>
+          <tr>
+            <th>Signal</th>
+            <th>D-sub 9</th>
+            <th>ET 200SP</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>RxD, input</td>
+            <td>2</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>TxD, output</td>
+            <td>3</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>GND</td>
+            <td>5</td>
+            <td>9</td>
+          </tr>
+          <tr>
+            <td>RTS</td>
+            <td>7</td>
+            <td>3</td>
+          </tr>
+          <tr>
+            <td>CTS</td>
+            <td>8</td>
+            <td>4</td>
+          </tr>
+          <tr>
+            <td>DTR</td>
+            <td>4</td>
+            <td>5</td>
+          </tr>
+          <tr>
+            <td>DSR</td>
+            <td>6</td>
+            <td>6</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <dl class="facts">
+      <dt>D-sub 9</dt>
+      <dd>S7-1200 CM 1241 and S7-1500 CM PtP, pins on the module</dd>
+      <dt>ET 200SP</dt>
+      <dd>CM PtP, BaseUnit terminals</dd>
+    </dl>
+  </div>
+  <div class="card wiring" data-for="kind=ma ma=2 feed=ai">
+    <h3>Terminals, channel 0</h3>
+    <div class="tw">
+      <table class="even">
+        <thead>
+          <tr>
+            <th>Module</th>
+            <th>Plus</th>
+            <th>Minus</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>S7-1500</td>
+            <td>1</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>ET 200SP</td>
+            <td>9</td>
+            <td>13</td>
+          </tr>
+          <tr>
+            <td>ET 200M</td>
+            <td>2</td>
+            <td>3</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <dl class="facts">
+      <dt>S7-1500</dt>
+      <dd>AI 8xU/I/RTD/TC ST</dd>
+      <dt>ET 200SP</dt>
+      <dd>AI 4xI 2-/4-wire ST</dd>
+      <dt>ET 200M</dt>
+      <dd>SM 331, 6ES7331-7KF02</dd>
+    </dl>
+  </div>
+  <div class="card wiring" data-for="kind=ma feed=psu">
+    <h3>Terminals, channel 0</h3>
+    <div class="tw">
+      <table class="even">
+        <thead>
+          <tr>
+            <th>Module</th>
+            <th>I+</th>
+            <th>I−</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>S7-1500</td>
+            <td>2</td>
+            <td>4</td>
+          </tr>
+          <tr>
+            <td>ET 200SP</td>
+            <td>1</td>
+            <td>5</td>
+          </tr>
+          <tr>
+            <td>ET 200M</td>
+            <td>2</td>
+            <td>3</td>
+          </tr>
+          <tr>
+            <td>S7-1200</td>
+            <td>4</td>
+            <td>5</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <dl class="facts">
+      <dt>S7-1500</dt>
+      <dd>AI 8xU/I/RTD/TC ST</dd>
+      <dt>ET 200SP</dt>
+      <dd>AI 4xI 2-/4-wire ST</dd>
+      <dt>ET 200M</dt>
+      <dd>SM 331, 6ES7331-7KF02</dd>
+      <dt>S7-1200</dt>
+      <dd>SM 1231 AI 4 and AI 8, connector X10</dd>
+    </dl>
+  </div>
+  <div class="card wiring" data-for="kind=temp sensor=rtd">
+    <h3>Terminals, channel 0</h3>
+    <div class="tw">
+      <table class="even">
+        <thead>
+          <tr>
+            <th>Terminal</th>
+            <th>S7-1500</th>
+            <th>ET 200M</th>
+            <th>S7-1200</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>M+</td>
+            <td>3</td>
+            <td>2</td>
+            <td>4</td>
+          </tr>
+          <tr>
+            <td>M−</td>
+            <td>4</td>
+            <td>3</td>
+            <td>5</td>
+          </tr>
+          <tr>
+            <td>IC+</td>
+            <td>7</td>
+            <td>4</td>
+            <td>6</td>
+          </tr>
+          <tr>
+            <td>IC−</td>
+            <td>8</td>
+            <td>5</td>
+            <td>7</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <dl class="facts">
+      <dt>S7-1500</dt>
+      <dd>AI 8xU/I/RTD/TC ST, even channels only</dd>
+      <dt>ET 200M</dt>
+      <dd>SM 331, 6ES7331-7KF02</dd>
+      <dt>S7-1200</dt>
+      <dd>SM 1231 RTD, X10, marked I instead of IC</dd>
     </dl>
   </div>
 </section>
@@ -4001,7 +4525,7 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
     <h3>Wiring</h3>
     <ul class="docs">
       <li><b>Industrial Ethernet / PROFINET Passive network components</b><span>System Manual, 09/2019, C79000-G8976-C271-03, <a href="https://support.industry.siemens.com/cs/ww/en/view/84922825" target="_blank" rel="noopener">SIOS 84922825</a></span>
-        <p>2.3: front view of the RJ45 plug, contact 1 on the left; T568B colours. 2.4: straight and crossover patch cord. 2.5: cable types A, B, C and length. 5.3.1: four-wire cable, the IE FC RJ45 Plug and the signals. 5.5: autocrossing. 6.3.6: shield and equipotential bonding.</p></li>
+        <p>2.3: front view of the RJ45 plug, contact 1 on the left; T568B colours. 2.4: straight and crossover patch cord. 2.5: cable types A, B, C and length. 5.3.1: four-wire cable, the IE FC RJ45 Plug and the signals. 5.5: autocrossing. 6.3.6: shield and equipotential bonding. Table 5-1: wires of the D-coded M12. 2.3: X-coded M12.</p></li>
       <li><b>BusAdapter for Distributed I/O</b><span>Equipment Manual, 10/2021, A5E39261458-AC, <a href="https://support.industry.siemens.com/cs/ww/en/view/109804897" target="_blank" rel="noopener">SIOS 109804897</a></span>
         <p>A.1: wire pairs to EIA/TIA 568A and 568B.</p></li>
       <li><b>TX6 PLUS Modular Plug T568B &amp; T568A</b><span>Panduit, Installation Instructions PN649A, 2021</span>
@@ -4009,7 +4533,35 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
       <li><b>PROFIBUS Network Manual</b><span>System Manual, 04/2009, C79000-G8976-C124-03, <a href="https://support.industry.siemens.com/cs/ww/en/view/35222591" target="_blank" rel="noopener">SIOS 35222591</a></span>
         <p>3.1: segment length, terminator, repeaters, spur lines. 4.1.3: separate terminator. 6.3 and 6.4: wires A and B, input and output, shield, D-sub contacts. The drawing follows the connectors 6ES7 972-0B.12 and 0B.52.</p></li>
       <li><b>S7-1200 Programmable controller</b><span>System Manual V4.2, 09/2016, A5E02486680-AK</span>
-        <p>11.2.12: PROFINET name and IP address. 11.3.3.3: PROFIBUS addresses. 13.2: terminator resistances.</p></li>
+        <p>11.2.12: PROFINET name and IP address. 11.3.3.3: PROFIBUS addresses. 13.2: terminator resistances. A.10: SM 1231, terminals and sensor wiring. A.16.4: CM 1241 and CB 1241, pins and cable length.</p></li>
+      <li><b>Analog value processing</b><span>Function Manual, 06/2014, A5E03461439-AC, <a href="https://support.industry.siemens.com/cs/ww/en/view/67989094" target="_blank" rel="noopener">SIOS 67989094</a></span>
+        <p>4.5: 4–20 mA transducers with two and four wires, measurement type. 4.6: thermal resistors with two, three and four wires, bridges. Chapter 5: extending a thermocouple.</p></li>
+      <li><b>Analog input module AI 8xU/I/RTD/TC ST</b><span>Equipment Manual, 11/2026, A5E03484864-AF, <a href="https://support.industry.siemens.com/cs/ww/en/view/59193205" target="_blank" rel="noopener">SIOS 59193205</a></span>
+        <p>Figures 4-3, 4-4 and 4-5: terminals.</p></li>
+      <li><b>Analog Input Module AI 4xI 2-/4-wire ST</b><span>Equipment Manual, 09/2026, A5E03551866-AG</span>
+        <p>4.1: ET 200SP terminals.</p></li>
+      <li><b>S7-300 Module data</b><span>Equipment Manual, 05/2022, A5E00105505-AK, <a href="https://support.industry.siemens.com/cs/ww/en/view/8859629" target="_blank" rel="noopener">SIOS 8859629</a></span>
+        <p>6.7: SM 331 7KF02, figures 6-14 and 6-15, position of the range module.</p></li>
+      <li><b>Pressure transmitter S-20</b><span>WIKA, Data sheet PE 81.61, 12/2026</span>
+        <p>M12 pins and wire colours of a sensor with two and three wires. The Siemens manuals have no separate diagram for a 3-wire 4–20 mA sensor: it is connected as 4-wire with a common minus.</p></li>
+      <li><b>SITRANS TS</b><span>Operating Instructions, 04/2024, A5E47810090-AD, <a href="https://support.industry.siemens.com/cs/ww/en/view/109963416" target="_blank" rel="noopener">SIOS 109963416</a></span>
+        <p>5.3 and 5.4: wire colours of Pt100 and of thermocouples K, J, N, T, E.</p></li>
+      <li><b>International thermocouple color code chart</b><span>WIKA Instruments Ltd., 12/2023</span>
+        <p>Colours to IEC 60584-3, thermocouples S and R, the old DIN 43714 and ANSI MC 96.1.</p></li>
+      <li><b>ET 200eco PN</b><span>Operating Instructions, 07/2022, A5E01250250-AN, <a href="https://support.industry.siemens.com/cs/ww/en/view/29999018" target="_blank" rel="noopener">SIOS 29999018</a></span>
+        <p>3.6: M12 pins, view of the plug, joining IO-Link ports of class A and B.</p></li>
+      <li><b>IO-Link system</b><span>Function Manual, 05/2024, A5E31637677-AB, <a href="https://support.industry.siemens.com/cs/ww/en/view/65949252" target="_blank" rel="noopener">SIOS 65949252</a></span>
+        <p>1.3 and 1.4: pins, port classes, cable, speed. Wire colours 1–5 from the Beckhoff catalogue, 1, 3 and 4 agree with WIKA.</p></li>
+      <li><b>IO-Link Master CM 4xIO-Link</b><span>Equipment Manual, 04/2022, A5E03856846-AE, <a href="https://support.industry.siemens.com/cs/ww/en/view/67328527" target="_blank" rel="noopener">SIOS 67328527</a></span>
+        <p>3.1: terminals.</p></li>
+      <li><b>CM PtP RS422/485 HF</b><span>Manual, 01/2013, A5E03790709-01, <a href="https://support.industry.siemens.com/cs/ww/en/view/59061372" target="_blank" rel="noopener">SIOS 59061372</a></span>
+        <p>2.4: cable length. 3.1: pins, shield and GND.</p></li>
+      <li><b>CM PtP, ET 200SP</b><span>Equipment Manual, 03/2021, A5E03790792-01, <a href="https://support.industry.siemens.com/cs/ww/en/view/109793681" target="_blank" rel="noopener">SIOS 109793681</a></span>
+        <p>3.2 and 3.3: RS232 and RS485 terminals, terminator, shield and GND.</p></li>
+      <li><b>CM PtP, configurations for point-to-point connections</b><span>Function Manual, 08/2024, A5E37509394-AF, <a href="https://support.industry.siemens.com/cs/ww/en/view/59057093" target="_blank" rel="noopener">SIOS 59057093</a></span>
+        <p>3.3: RS232 pins and ready-made cables up to 15 m.</p></li>
+      <li><b>MODBUS over serial line</b><span>Modbus Organization, V1.02, 12/2006</span>
+        <p>3.3: D0 and D1. 3.4: number of devices, stubs, terminator.</p></li>
     </ul>
   </div>
   <div class="card">
@@ -4978,7 +5530,7 @@ textarea {
       <button class="switch" id="awake" type="button" role="switch" aria-checked="false" aria-labelledby="awakeT"></button>
     </div>
     <div class="m-item m-line">
-      <span>Commissioning Tool<small>Version 1.19 (24.12.2026)</small><small id="updateMsg" role="status"></small></span>
+      <span>Commissioning Tool<small>Version 1.20 (24.12.2026)</small><small id="updateMsg" role="status"></small></span>
       <button class="btn" id="update" type="button" hidden>Check</button>
     </div>
     <div class="m-item">
@@ -8338,6 +8890,10 @@ END_IF;
     y: ['yellow', '#f5d327'],
     w: ['white', '#fff'],
     r: ['red', '#d93a32'],
+    k: ['black', '#20272d'],
+    e: ['grey', '#98a3ab'],
+    p: ['pink', '#f29ab8'],
+    v: ['violet', '#8646b8'],
   };
   /* The wires of contacts 1–8, null: the contact is free */
   const PLUG = {
@@ -8346,7 +8902,7 @@ END_IF;
     pn: ['y', 'o', 'w', null, null, 'b', null, null],
   };
   const SIGNAL = ['TX+', 'TX−', 'RX+', , , 'RX−'];
-  const now = { kind: 'rj45', std: 'B', cord: '0', end: '1' };
+  const now = { kind: 'rj45', std: 'B', cord: '0', end: '1', code: 'a', port: 'a', sensor: 'rtd', rtd: '3', ma: '2', feed: 'ai' };
 
   const wire = (id, d) => {
     const [, colour, stripes] = WIRE[id];
@@ -8438,7 +8994,126 @@ END_IF;
     );
   }
 
+  /* Two boxes with terminals, row by row from above. Only the wires cross the gap between them */
+  const Y = (row) => 40 + row * 30;
+  const LEFT = 84,
+    RIGHT = 216;
+  const terminals = (x, title, names) =>
+    `<rect class="body" x="${x === LEFT ? 4 : RIGHT}" y="22" width="80" height="${names.length * 30 + 6}" rx="6"/><text x="${x === LEFT ? 44 : 256}" y="14">${title}</text>` +
+    names
+      .map((t, i) =>
+        t
+          ? `<g data-t="${x === LEFT ? 'l' : 'r'}${i}"><circle class="pin" cx="${x}" cy="${Y(i)}" r="6"/><text x="${x === LEFT ? 40 : 260}" y="${Y(i) + 5}">${t}</text></g>`
+          : '',
+      )
+      .join('');
+  const across = (id, from, to = from) => wire(id, `M${LEFT} ${Y(from)}H112L188 ${Y(to)}H${RIGHT}`);
+  const node = (x, row) => `<circle class="node" cx="${x}" cy="${Y(row)}" r="4.500"/>`;
+  const supply = (y, h, inside) => `<rect class="body" x="108" y="${y}" width="84" height="${h}" rx="6"/>${inside}`;
+  const label = (x, y, t) => `<text x="${x}" y="${y + 5}">${t}</text>`;
+
+  function current(feed) {
+    if (now.ma === '2' && feed === 'ai')
+      return across('n', 0) + across('b', 1) + terminals(LEFT, 'Sensor', ['+', '−']) + terminals(RIGHT, 'Input', ['UV', 'I+']);
+    const input = terminals(RIGHT, 'Input', ['I+', 'I−']);
+    if (now.ma === '2')
+      return (
+        across('b', 0) +
+        wire('n', `M${LEFT} ${Y(1)}H96V118H112`) +
+        wire('k', `M${RIGHT} ${Y(1)}H204V118H188`) +
+        supply(102, 32, label(119, 118, '+') + label(150, 118, '24 V') + label(181, 118, '−')) +
+        terminals(LEFT, 'Sensor', ['−', '+']) +
+        input
+      );
+    if (now.ma === '3')
+      return (
+        across('k', 0) +
+        across('b', 1) +
+        wire('n', `M${LEFT} ${Y(2)}H112`) +
+        wire('b', `M188 ${Y(2)}H202V${Y(1)}`) +
+        node(202, 1) +
+        supply(84, 32, label(119, 100, '+') + label(150, 100, '24 V') + label(181, 100, '−')) +
+        terminals(LEFT, 'Sensor', ['Signal', '−', '+']) +
+        input
+      );
+    return (
+      across('k', 0) +
+      across('e', 1) +
+      wire('n', `M${LEFT} ${Y(2)}H112`) +
+      wire('b', `M${LEFT} ${Y(3)}H112`) +
+      supply(84, 62, label(119, 100, '+') + label(119, 130, '−') + label(158, 115, '24 V')) +
+      terminals(LEFT, 'Sensor', ['Signal +', 'Signal −', 'L+', 'M']) +
+      input
+    );
+  }
+
+  /* Pt100: red wires on one end of the resistor, white on the other */
+  function rtd(n) {
+    const top = n > 2 ? [0, 1] : [1],
+      low = n > 3 ? [2, 3] : [2];
+    const inside = (rows, y) =>
+      `M36 ${y}V${(Y(rows[0]) + Y(rows[rows.length - 1])) / 2}H62` +
+      rows.map((r) => `M62 ${(Y(rows[0]) + Y(rows[rows.length - 1])) / 2}V${Y(r)}H${LEFT}`).join('');
+    const bridge = (from, to) => wire('k', `M${RIGHT} ${Y(from)}H198V${Y(to)}`) + node(198, to);
+    return (
+      top.map((r) => across('r', r)).join('') +
+      low.map((r) => across('w', r)).join('') +
+      (n < 3 ? bridge(0, 1) : '') +
+      (n < 4 ? bridge(3, 2) : '') +
+      terminals(LEFT, 'Pt100', ['', '', '', '']) +
+      `<path class="lead" d="${inside(top, 74)}${inside(low, 96)}"/><rect class="rod" x="29" y="68" width="14" height="34" rx="2"/>` +
+      terminals(RIGHT, 'Input', ['IC+', 'M+', 'M−', 'IC−'])
+    );
+  }
+
+  /* M12 plug of a cable from both sides; the wires are {contact: colour} */
+  function m12(wires, notches) {
+    const face = (x, side, title) => {
+      const at = { 1: [0, -31], 2: [side * 31, 0], 3: [0, 31], 4: [side * -31, 0], 5: [0, 0] };
+      const pin = (n) => {
+        const id = wires[n],
+          cx = x + at[n][0],
+          cy = 66 + at[n][1];
+        return `<g data-pin="${n}"><circle class="pin${id ? '' : ' free'}" cx="${cx}" cy="${cy}" r="12"${id ? ` style="fill:${WIRE[id][1]}"` : ''}/><text class="${id ? ('nbk'.includes(id) ? 'light' : 'dark') : ''}" x="${cx}" y="${cy + 5}">${n}</text></g>`;
+      };
+      return (
+        `<g data-face="${side}"><circle class="body" cx="${x}" cy="66" r="56"/>` +
+        notches
+          .map((turn) => `<rect class="notch" x="-5" y="-56" width="10" height="9" transform="translate(${x} 66) rotate(${side * turn})"/>`)
+          .join('') +
+        (notches.length > 1 ? [1, 2, 3, 4] : [1, 2, 3, 4, 5]).map(pin).join('') +
+        `<text x="${x}" y="140">${title}</text></g>`
+      );
+    };
+    return face(72, -1, 'pins to you') + face(228, 1, 'wires to you');
+  }
+
+  /* RS-485: one line, the terminators only at its ends */
+  function line() {
+    const x = [40, 150, 260];
+    return (
+      wire('r', 'M20 30H280') +
+      wire('g', 'M20 56H280') +
+      [20, 280].map((e) => `<rect class="rod" data-term x="${e - 8}" y="26" width="16" height="34" rx="2"/>`).join('') +
+      x
+        .map(
+          (c, i) =>
+            wire('r', `M${c + (i ? (i > 1 ? -22 : -10) : 12)} 30V92`) +
+            wire('g', `M${c + (i ? (i > 1 ? -2 : 10) : 32)} 56V92`) +
+            `<rect class="body" x="${[8, 105, 202][i]}" y="88" width="90" height="34" rx="6"/>` +
+            label([53, 150, 247][i], 105, ['PLC', 'Device', 'Device'][i]),
+        )
+        .join('') +
+      label(97, 11, 'B') +
+      label(97, 75, 'A')
+    );
+  }
+
   const SIDE = 'Contacts towards you, latch behind';
+  const TYPE2 = ['Type in TIA', 'Current (2-wire transmitter)'],
+    TYPE4 = ['Type in TIA', 'Current (4-wire transmitter)'];
+  /* A sensor with three or four wires never takes its supply from the input */
+  const feed = () => (now.ma === '2' ? now.feed : 'psu');
   /* What is shown: [the side we look from, the drawing, the list, the facts] */
   function view() {
     const list = (wires) => wires.map((id, i) => (id ? item(i + 1, id) : '')).join('');
@@ -8454,6 +9129,150 @@ END_IF;
           ['Shield', 'under the clamp, touching the metal'],
           ['Terminator', end ? 'ON, keep the station powered at all times' : 'OFF. ON disconnects the output'],
         ],
+      ];
+    }
+    if (now.kind === 'm12')
+      return now.code === 'a'
+        ? [
+            'M12 plug for sensors',
+            m12({ 1: 'n', 2: 'w', 3: 'b', 4: 'k', 5: 'e' }, [45]),
+            item(1, 'n', ', +24 V') +
+              item(2, 'w', ', second signal') +
+              item(3, 'b', ', 0 V') +
+              item(4, 'k', ', signal') +
+              item(5, 'e', ', earth FE'),
+            [
+              ['4–20 mA', 'plus 1, minus 3, signal 4 with three wires. Check the sensor data sheet'],
+              ['Socket', 'mirrors the plug, same numbers'],
+            ],
+          ]
+        : [
+            'M12 plug for PROFINET',
+            m12({ 1: 'y', 2: 'w', 3: 'o', 4: 'b' }, [45, 135]),
+            item(1, 'y', ', TX+, RJ45 pin 1') +
+              item(2, 'w', ', RX+, RJ45 pin 3') +
+              item(3, 'o', ', TX−, RJ45 pin 2') +
+              item(4, 'b', ', RX−, RJ45 pin 6'),
+            [
+              ['Cable ends', 'both the same'],
+              ['Signals', 'on the device side, TX and RX are swapped at the switch'],
+              ['Speed', 'up to 100 Mbit/s. 1 Gbit/s needs X-coded, eight pins'],
+            ],
+          ];
+    if (now.kind === 'iol')
+      return now.port === 'a'
+        ? [
+            'M12 plug on the master side',
+            m12({ 1: 'n', 3: 'b', 4: 'k' }, [45]),
+            item(1, 'n', ', L+ 24 V') + item(3, 'b', ', L− 0 V') + item(4, 'k', ', C/Q, data'),
+            [
+              ['Pin 2', 'free or a standard DI/DQ'],
+              ['Cable', '3 wires, up to 20 m, no shield needed'],
+              ['Port', 'IO-Link, DI or DQ, set in the project'],
+              ['Speed', 'COM1 4.8, COM2 38.4, COM3 230.4 kbit/s'],
+            ],
+          ]
+        : [
+            'M12 plug on the master side',
+            m12({ 1: 'n', 2: 'w', 3: 'b', 4: 'k', 5: 'e' }, [45]),
+            item(1, 'n', ', L+ 24 V') +
+              item(2, 'w', ', 2L+ 24 V') +
+              item(3, 'b', ', L− 0 V') +
+              item(4, 'k', ', C/Q, data') +
+              item(5, 'e', ', 2M 0 V'),
+            [
+              ['2L+ and 2M', 'second supply for valves and drives'],
+              ['Cable', '5 wires, up to 20 m, no shield needed'],
+              ['A with B', 'only a 3-wire cable: 1, 3 and 4'],
+            ],
+          ];
+    if (now.kind === 'rs485')
+      return [
+        'One line, terminators at the ends',
+        line(),
+        item('B', 'r', ', plus, D1 in Modbus') + item('A', 'g', ', minus, D0 in Modbus'),
+        [
+          ['GND', 'connect on all devices'],
+          ['Shield', 'to the housing, never to GND'],
+        ],
+      ];
+    if (now.kind === 'rs232')
+      return [
+        'Two devices with D-sub 9',
+        across('y', 0, 1) +
+          across('g', 1, 0) +
+          across('k', 2) +
+          terminals(LEFT, 'Module', ['2 RxD', '3 TxD', '5 GND']) +
+          terminals(RIGHT, 'Device', ['2 RxD', '3 TxD', '5 GND']),
+        '',
+        [
+          ['Wires', '2 to 3, 3 to 2, 5 to 5'],
+          ['Length', 'S7-1200 up to 10 m, S7-1500 and ET 200SP up to 15 m'],
+          ['Terminator', 'not needed'],
+          ['Shield', 'to the housing, never to GND'],
+        ],
+      ];
+    if (now.kind === 'ma')
+      return [
+        '4–20 mA sensor and module input',
+        current(feed()),
+        '',
+        {
+          2:
+            feed() === 'ai'
+              ? [TYPE2, ['Power supply', 'from terminal UV of the module'], ['ET 200M', 'range module in position D']]
+              : [
+                  TYPE4,
+                  ['Power supply', 'external supply, sensor and input in one loop'],
+                  ['ET 200M', 'range module in position C'],
+                  ['Isolation', 'the input is tied to the 24 V supply'],
+                ],
+          3: [TYPE4, ['Minus', 'shared by supply and signal'], ['ET 200M', 'range module in position C']],
+          4: [TYPE4, ['Power supply', 'its own, on separate wires. The sensor drives the current'], ['ET 200M', 'range module in position C']],
+        }[now.ma],
+      ];
+    if (now.kind === 'temp') {
+      if (now.sensor === 'tc')
+        return [
+          'Colour of plus, minus is always white',
+          '',
+          [
+            ['K', 'g'],
+            ['J', 'k'],
+            ['N', 'p'],
+            ['T', 'n'],
+            ['E', 'v'],
+            ['S', 'o'],
+            ['R', 'o'],
+          ]
+            .map((x) => item(...x))
+            .join(''),
+          [
+            ['To the module', 'cable of the same material. Copper only after the point of known temperature'],
+            ['Red', 'minus in the USA, plus in the old DIN'],
+          ],
+        ];
+      return [
+        'Pt100 and module input',
+        rtd(+now.rtd),
+        '',
+        {
+          2: [
+            ['Wires', 'red and white'],
+            ['Bridges', 'on the module: IC+ to M+, IC− to M−'],
+            ['Line', 'its resistance adds to the reading, 1 Ω gives 2.6 °C'],
+          ],
+          3: [
+            ['Wires', 'two red and one white, same cross-section'],
+            ['Bridge', 'on the module: IC− to M−'],
+            ['Line', 'the module compensates it, SM 331 7KF02 does not'],
+          ],
+          4: [
+            ['Wires', 'two red and two white'],
+            ['Bridges', 'not needed'],
+            ['Line', 'does not affect the reading, the most accurate way'],
+          ],
+        }[now.rtd].concat([['Second sensor', 'black and yellow wires']]),
       ];
     }
     if (now.kind === 'pn')
@@ -8489,14 +9308,23 @@ END_IF;
         ];
   }
 
+  /* The drawings that are lower than the plug */
+  const HEIGHT = { m12: 148, iol: 148, rs485: 126, rs232: 122, ma: 152, temp: 152 };
+  const height = () => (now.kind !== 'ma' ? HEIGHT[now.kind] : { 2: feed() === 'ai' ? 92 : 138, 3: 122, 4: 152 }[now.ma]) || 236;
   function render() {
     for (const k in now)
       for (const b of document.querySelectorAll(`#wiring [data-${k}]`)) b.setAttribute('aria-pressed', String(b.dataset[k] === now[k]));
     for (const e of document.querySelectorAll('#wiring [data-for]'))
-      e.hidden = e.dataset.for !== now.kind && !(now.kind === 'rj45' && e.dataset.for === now.std);
+      e.hidden = !e.dataset.for.split(' ').every((c) => {
+        const [k, v] = c.split('=');
+        return v === (k === 'feed' ? feed() : now[k]);
+      });
     const [side, drawing, list, facts] = view();
     $('wrSide').textContent = side;
     $('wrPlug').innerHTML = drawing;
+    $('wrPlug').setAttribute('viewBox', `0 0 300 ${height()}`);
+    $('wrPlug').classList.toggle('thin', now.kind in HEIGHT);
+    $('wrPlug').toggleAttribute('hidden', !drawing);
     $('wrList').innerHTML = list;
     $('wrFacts').innerHTML = facts.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('');
     try {
@@ -13952,7 +14780,7 @@ window.pidApp.start();
 <script>
 /* The site as an installed app: opens without a network, takes a new version in the background */
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-  const sw = navigator.serviceWorker, bar = document.getElementById('newVer'), build = '8c6432936f66';
+  const sw = navigator.serviceWorker, bar = document.getElementById('newVer'), build = 'f1ded56f19e2';
   let checked = Date.now();
   bar.querySelector('button').addEventListener('click', () => location.reload()); /* the inputs are saved, nothing is lost */
   /* The page compares its build with the one that is ready for the next start. The event alone is not enough:

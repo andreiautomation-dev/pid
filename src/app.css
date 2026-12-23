@@ -2280,6 +2280,10 @@ select.usel {
   margin-inline: auto;
   width: 100%;
 }
+.wiring .sig .choice {
+  padding-inline: 2px;
+  white-space: nowrap;
+}
 .wiring figure {
   margin: 0;
 }
@@ -2343,6 +2347,12 @@ select.usel {
   stroke: #46545f;
   stroke-width: 11;
 }
+#wrPlug [data-wire='k'] .w-edge {
+  stroke: #8b98a3;
+}
+.wires [data-wire='k'] i {
+  border-color: #8b98a3;
+}
 #wrPlug .body {
   fill: var(--soft);
   stroke: var(--edge, #8b98a3);
@@ -2353,6 +2363,36 @@ select.usel {
 }
 #wrPlug .shield {
   fill: #b9c3cb;
+}
+#wrPlug.thin path {
+  stroke-width: 5;
+}
+#wrPlug.thin .w-edge {
+  stroke-width: 7;
+}
+#wrPlug.thin .lead {
+  stroke: var(--muted);
+  stroke-width: 2;
+}
+#wrPlug .rod {
+  fill: var(--card);
+  stroke: var(--muted);
+  stroke-width: 2;
+}
+#wrPlug .node {
+  fill: #8b98a3;
+}
+#wrPlug text.light {
+  fill: #fff;
+}
+#wrPlug text.dark {
+  fill: #142029;
+}
+#wrPlug .notch {
+  fill: var(--edge, #8b98a3);
+}
+#wrPlug.thin text {
+  font-size: 13px;
 }
 #wrPlug .way {
   stroke: #fff;
@@ -2365,6 +2405,9 @@ select.usel {
 #wrPlug .pin {
   fill: #d9a92c;
   stroke: #8a6a12;
+}
+#wrPlug [data-face] .pin {
+  stroke: #8b98a3;
 }
 #wrPlug .pin.free {
   fill: none;
@@ -2429,6 +2472,7 @@ h3 + .facts {
 }
 .facts dd {
   margin: 0;
+  text-wrap: pretty;
 }
 .card ul.docs {
   padding: 0;

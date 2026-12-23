@@ -36,6 +36,10 @@ const LOOK = {
   синий: (r, g, b) => b > 200 && b > 1.7 * g && b > 3 * r,
   коричневый: (r, g, b) => r > 1.4 * g && g > 1.4 * b && r < 160,
   красный: (r, g, b) => r > 200 && g < 80 && b < 80,
+  чёрный: (r, g, b) => Math.max(r, g, b) < 60,
+  серый: (r, g, b) => Math.max(r, g, b) - Math.min(r, g, b) < 25 && r > 120 && r < 190,
+  розовый: (r, g, b) => r > 220 && g > 120 && g < 180 && b > 150,
+  фиолетовый: (r, g, b) => b > r && r > 1.5 * g,
 };
 const looks = (name, colours) => {
   const [a, b] = name.includes('-') ? ['белый', name.replace('бело-', '')] : [name];
@@ -268,6 +272,168 @@ const looks = (name, colours) => {
       pins[2][3] === '#d93a32' &&
       pins[7][3] === '#2a9d50',
   );
+
+  /* The diagrams: every wire with its colour and with the terminals under its ends */
+  const net = () =>
+    p.evaluate(() => {
+      const svg = document.getElementById('wrPlug'),
+        box = (e) => {
+          const r = e.getBoundingClientRect();
+          return [r.x + r.width / 2, r.y + r.height / 2];
+        },
+        k = svg.getScreenCTM().a;
+      const ends = [...svg.querySelectorAll('[data-t]')].map((g) => [
+        g.dataset.t[0] + ':' + g.textContent,
+        ...box(g.querySelector('circle')),
+        3,
+      ]);
+      for (const t of svg.querySelectorAll(':scope > text'))
+        if ('+−'.includes(t.textContent)) ends.push(['24 В' + t.textContent, ...box(t), 12]);
+      for (const c of svg.querySelectorAll('.node')) ends.push(['узел', ...box(c), 3]);
+      const at = (e, l) => {
+        const q = e.getPointAtLength(l),
+          m = e.getScreenCTM(),
+          x = m.a * q.x + m.e,
+          y = m.d * q.y + m.f;
+        return ends.find((v) => Math.abs(v[1] - x) < v[3] * k && Math.abs(v[2] - y) < 5 * k)?.[0] || '?';
+      };
+      return [...svg.querySelectorAll('[data-wire]')].map((g) => {
+        const e = g.querySelector('path:not(.w-edge)');
+        return { a: at(e, 0), b: at(e, e.getTotalLength()), c: getComputedStyle(e).stroke.match(/\d+/g).slice(0, 3).map(Number) };
+      });
+    });
+  const scheme = async (name, picks, want) => {
+    for (const s of picks) await pick(s);
+    const got = await net(),
+      list = want.split('; ').map((x) => x.split(' | '));
+    ok(
+      name,
+      got.length === list.length && list.every(([a, b, c]) => got.some((w) => w.a === a && w.b === b && LOOK[c](...w.c))),
+      JSON.stringify(got),
+    );
+  };
+  /* A5E03461439-AC, figures 4-4 to 4-6: + of a 2-wire transducer to UV or L+, − to I+; the signal of a 4-wire one to I+ and I− */
+  await scheme('4–20 мА, 2 провода, питает модуль', ['kind=ma', 'ma="2"', 'feed=ai'], 'l:+ | r:UV | коричневый; l:− | r:I+ | синий');
+  ok('клеммы', (await rows()) === 'S7-1500 | 1 | 2\nET 200SP | 9 | 13\nET 200M | 2 | 3', await rows());
+  ok('тип 2-wire, положение D', (await read()).facts.includes('2-wire transmitter') && (await read()).facts.includes('положении D'));
+  const INPUT = 'S7-1500 | 2 | 4\nET 200SP | 1 | 5\nET 200M | 2 | 3\nS7-1200 | 4 | 5';
+  for (const [name, picks, want] of [
+    ['2 провода, блок 24 В', ['feed=psu'], 'l:− | r:I+ | синий; l:+ | 24 В+ | коричневый; r:I− | 24 В− | чёрный'],
+    ['3 провода', ['ma="3"'], 'l:Сигнал | r:I+ | чёрный; l:− | r:I− | синий; l:+ | 24 В+ | коричневый; 24 В− | узел | синий'],
+    ['4 провода', ['ma="4"'], 'l:Сигнал + | r:I+ | чёрный; l:Сигнал − | r:I− | серый; l:L+ | 24 В+ | коричневый; l:M | 24 В− | синий'],
+  ]) {
+    await scheme('4–20 мА, ' + name, picks, want);
+    const f = (await read()).facts;
+    ok(
+      'клеммы, тип 4-wire, положение C',
+      (await rows()) === INPUT && f.includes('4-wire transmitter') && f.includes('положении C'),
+      await rows(),
+    );
+  }
+  /* The same manual, figures 4-7 to 4-9; colours from A5E47810090-AD, 5.3 */
+  for (const [n, want] of [
+    [2, 'l: | r:M+ | красный; l: | r:M− | белый; r:IC+ | узел | чёрный; r:IC− | узел | чёрный'],
+    [3, 'l: | r:IC+ | красный; l: | r:M+ | красный; l: | r:M− | белый; r:IC− | узел | чёрный'],
+    [4, 'l: | r:IC+ | красный; l: | r:M+ | красный; l: | r:M− | белый; l: | r:IC− | белый'],
+  ])
+    await scheme(`Pt100, ${n} провода`, ['kind=temp', 'sensor=rtd', `rtd="${n}"`], want.replaceAll('l:', '?'));
+  ok('Pt100: клеммы', (await rows()) === 'M+ | 3 | 2 | 4\nM− | 4 | 3 | 5\nIC+ | 7 | 4 | 6\nIC− | 8 | 5 | 7', await rows());
+  await pick('sensor=tc');
+  const swatch = await p.evaluate(() =>
+    [...document.querySelectorAll('#wrList li')].map((e) => [
+      e.children[0].textContent,
+      e.children[2].textContent,
+      getComputedStyle(e.children[1])
+        .backgroundImage.match(/\d+(?=[,)])/g)
+        .slice(0, 3)
+        .map(Number),
+    ]),
+  );
+  ok(
+    'термопары: IEC 60584-3',
+    swatch.map((x) => x[0] + ' ' + x[1]).join() === 'K зелёный,J чёрный,N розовый,T коричневый,E фиолетовый,S оранжевый,R оранжевый' &&
+      swatch.every((x) => LOOK[x[1]](...x[2])),
+    JSON.stringify(swatch),
+  );
+  await scheme(
+    'RS-232: 2 с 3, 3 с 2, 5 с 5',
+    ['kind=rs232'],
+    'l:2 RxD | r:3 TxD | жёлтый; l:3 TxD | r:2 RxD | зелёный; l:5 GND | r:5 GND | чёрный',
+  );
+  /* A5E02486680-AK, table A-252, and A5E03790792-01, table 3-1 */
+  ok(
+    'RS-232: контакты',
+    (await rows()) === 'RxD, вход | 2 | 2\nTxD, выход | 3 | 1\nGND | 5 | 9\nRTS | 7 | 3\nCTS | 8 | 4\nDTR | 4 | 5\nDSR | 6 | 6',
+    await rows(),
+  );
+  await pick('kind=rs485');
+  /* A5E03790709-01, table 3-1 and 2.4; A5E03790792-01, table 3-2; A5E02486680-AK, tables A-256 and A-248 */
+  ok(
+    'RS-485: контакты и длина',
+    (await rows()) ===
+      'S7-1500 | 11 | 4 | 8\nET 200SP | 14 | 12 | 15\nCM 1241 | 3 | 8 | 5\nCB 1241 | T/RB | T/RA | M\n19,2 кбит/с | 1200 м\n38,4 кбит/с | 500 м\n115,2 кбит/с | 250 м',
+    await rows(),
+  );
+  ok('RS-485: два терминатора', (await p.locator('#wrPlug [data-term]').count()) === 2);
+  /* M12: A5E01250250-AN, 3.6 (pin 2 on the right from the side of the wires), C79000-G8976-C271-03, table 5-1 */
+  for (const [name, picks, want] of [
+    [
+      'M12, A-код',
+      ['kind=m12', 'code=a'],
+      { 1: 'коричневый, +24 В', 2: 'белый, второй сигнал', 3: 'синий, 0 В', 4: 'чёрный, сигнал', 5: 'серый, земля FE' },
+    ],
+    [
+      'M12, D-код',
+      ['code=d'],
+      { 1: 'жёлтый, TX+, на RJ45 1', 2: 'белый, RX+, на RJ45 3', 3: 'оранжевый, TX−, на RJ45 2', 4: 'синий, RX−, на RJ45 6' },
+    ],
+    ['IO-Link, класс A', ['kind=iol', 'port=a'], { 1: 'коричневый, L+ 24 В', 3: 'синий, L− 0 В', 4: 'чёрный, C/Q, связь' }],
+    [
+      'IO-Link, класс B',
+      ['port=b'],
+      { 1: 'коричневый, L+ 24 В', 2: 'белый, 2L+ 24 В', 3: 'синий, L− 0 В', 4: 'чёрный, C/Q, связь', 5: 'серый, 2M 0 В' },
+    ],
+  ]) {
+    for (const s of picks) await pick(s);
+    const faces = await p.evaluate(() =>
+      [...document.querySelectorAll('#wrPlug [data-face]')].map((f) => {
+        const mid = (e) => {
+            const r = e.getBoundingClientRect();
+            return [r.x + r.width / 2, r.y + r.height / 2];
+          },
+          c = mid(f.querySelector('.body'));
+        return [...f.querySelectorAll('[data-pin]')].map((g) => {
+          const e = g.querySelector('.pin'),
+            [x, y] = mid(e),
+            fill = getComputedStyle(e).fill;
+          return [
+            g.dataset.pin,
+            Math.sign(Math.round(x - c[0])),
+            Math.sign(Math.round(y - c[1])),
+            fill === 'none' ? null : fill.match(/\d+/g).slice(0, 3).map(Number),
+          ];
+        });
+      }),
+    );
+    const list = (await read()).list;
+    const side = (k) => ({ 1: [0, -1], 2: [k, 0], 3: [0, 1], 4: [-k, 0], 5: [0, 0] });
+    ok(
+      name,
+      list.map((x) => x.mark + x.name).join() ===
+        Object.entries(want)
+          .map((x) => x.join(''))
+          .join() &&
+        faces.length === 2 &&
+        faces.every((f, i) =>
+          f.every(([n, x, y, c]) => String([x, y]) === String(side(i ? 1 : -1)[n]) && (want[n] ? LOOK[want[n].split(',')[0]](...c) : !c)),
+        ),
+      JSON.stringify([faces, list]),
+    );
+  }
+  ok('IO-Link: клеммы', (await rows()) === '1 | 1 | 9 | 13\n2 | 2 | 10 | 14\n3 | 3 | 11 | 15\n4 | 4 | 12 | 16', await rows());
+  await pick('kind=dp');
+  await pick('end="0"');
+
   await p.reload();
   ok(
     'выбор запоминается',
@@ -280,17 +446,54 @@ const looks = (name, colours) => {
   for (const w of [320, 360, 412, 1280]) {
     await p.setViewportSize({ width: w, height: 740 });
     const wrong = [];
-    for (const s of ['std=A', 'std=B', 'std=cord', 'cord="1"', 'cord="0"', 'kind=pn', 'kind=dp', 'end="1"', 'end="0"']) {
+    for (const s of [
+      'std=A',
+      'std=B',
+      'std=cord',
+      'cord="1"',
+      'cord="0"',
+      'kind=pn',
+      'kind=dp',
+      'end="1"',
+      'end="0"',
+      'kind=m12',
+      'code=a',
+      'code=d',
+      'kind=iol',
+      'port=a',
+      'port=b',
+      'kind=rs485',
+      'kind=rs232',
+      'kind=ma',
+      'ma="2"',
+      'feed=ai',
+      'feed=psu',
+      'ma="3"',
+      'ma="4"',
+      'kind=temp',
+      'sensor=rtd',
+      'rtd="2"',
+      'rtd="3"',
+      'rtd="4"',
+      'sensor=tc',
+    ]) {
       if (s === 'std=A') await pick('kind=rj45');
       await pick(s);
       const e = await p.evaluate(() => {
         const near = (l) => Math.max(...l) - Math.min(...l) < 1,
           out = [],
-          card = document.querySelector('.wiring').getBoundingClientRect();
+          card = document.querySelector(document.querySelector('#wrPlug[hidden]') ? '#wrList' : '#wrPlug').getBoundingClientRect();
         if (document.documentElement.scrollWidth > innerWidth) out.push('шире экрана');
         for (const k of [0, 1, 2])
           if (!near([...document.querySelectorAll('#wrList li')].map((e) => e.children[k].getBoundingClientRect().x)))
             out.push('столбец ' + k);
+        const group = [...document.querySelectorAll('.wiring .choice')].map((e) => e.getBoundingClientRect());
+        if (!near(group.map((r) => r.width)) || !near(group.map((r) => r.height))) out.push('неровные кнопки');
+        for (const t of document.querySelectorAll('#wrPlug text')) {
+          const r = t.getBoundingClientRect(),
+            v = document.getElementById('wrPlug').getBoundingClientRect();
+          if (r.right > v.right + 1 || r.x < v.x - 1 || r.bottom > v.bottom + 1 || r.y < v.y - 1) out.push('за рисунком ' + t.textContent);
+        }
         for (const e of document.querySelectorAll('#wiring button, #wrList span'))
           if (e.scrollWidth > e.clientWidth + 1) out.push('обрезано ' + e.textContent);
         for (const t of document.querySelectorAll('#wiring table')) {
@@ -309,7 +512,7 @@ const looks = (name, colours) => {
   if (axe) {
     await p.evaluate(axe);
     for (const ui of ['dark', 'light'])
-      for (const k of ['rj45', 'dp']) {
+      for (const k of ['rj45', 'dp', 'm12', 'ma', 'temp', 'rs485']) {
         await pick(`kind=${k}`);
         await p.evaluate((ui) => document.documentElement.setAttribute('data-ui', ui), ui);
         const v = await p.evaluate(() => window.axe.run(document, { resultTypes: ['violations'] }));

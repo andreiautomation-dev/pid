@@ -220,8 +220,8 @@ Level, averaging (smooths the flow)
 Уровень, точный
 Level, tight
 
-Температура
-Temperature
+Pt100, ТП
+Pt100, TC
 
 Скорость двигателя
 Motor speed
@@ -3891,9 +3891,6 @@ Cable ends
 
 оба одинаково
 both the same
-
-2.3: вид вилки RJ45 спереди, контакт 1 слева; цвета T568B. 2.4: прямой и перекрёстный патч-корд. 2.5: типы кабеля A, B, C и длина. 5.3.1: четырёхжильный кабель, IE FC RJ45 Plug и сигналы. 5.5: Autocrossing. 6.3.6: экран и выравнивание потенциалов.
-2.3: front view of the RJ45 plug, contact 1 on the left; T568B colours. 2.4: straight and crossover patch cord. 2.5: cable types A, B, C and length. 5.3.1: four-wire cable, the IE FC RJ45 Plug and the signals. 5.5: autocrossing. 6.3.6: shield and equipotential bonding.
 
 A.1: пары жил по EIA/TIA 568A и 568B.
 A.1: wire pairs to EIA/TIA 568A and 568B.
@@ -8209,8 +8206,452 @@ Standard
 от станции, контакты 5 и 6. Станция выключена или штекер снят: терминатора нет
 from the station, contacts 5 and 6. Station off or plug removed: no termination
 
-11.2.12: имя и IP-адрес PROFINET. 11.3.3.3: адреса PROFIBUS. 13.2: сопротивления терминатора.
-11.2.12: PROFINET name and IP address. 11.3.3.3: PROFIBUS addresses. 13.2: terminator resistances.
-
 Для чего
 Use
+
+Сети, разъёмы и датчики
+Networks, connectors, sensors
+
+Что подключаем
+What to connect
+
+4–20 мА
+4–20 mA
+
+A-код
+A-coded
+
+D-код
+D-coded
+
+Класс порта
+Port class
+
+Класс A
+Class A
+
+Класс B
+Class B
+
+Термопара
+Thermocouple
+
+Провода датчика
+Sensor wires
+
+2 провода
+2 wires
+
+3 провода
+3 wires
+
+4 провода
+4 wires
+
+Питание датчика
+Sensor supply
+
+Питает модуль
+From the module
+
+Блок 24 В
+24 V supply
+
+Клеммы ET 200SP
+ET 200SP terminals
+
+Порт
+Port
+
+Модуль
+Module
+
+Клеммы 5–8
+Terminals 5–8
+
+не подключать
+do not connect
+
+Клеммы
+Terminals
+
+B, плюс
+B, plus
+
+A, минус
+A, minus
+
+CM PtP, клеммы BaseUnit
+CM PtP, BaseUnit terminals
+
+S7-1200, плата в CPU
+S7-1200, board in the CPU
+
+Терминатор и длина
+Terminator and length
+
+19,2 кбит/с
+19.2 kbit/s
+
+1200 м
+1200 m
+
+38,4 кбит/с
+38.4 kbit/s
+
+500 м
+500 m
+
+115,2 кбит/с
+115.2 kbit/s
+
+250 м
+250 m
+
+S7-1500 CM PtP. У CM 1241 и CB 1241 до 1000 м
+S7-1500 CM PtP. CM 1241 and CB 1241 up to 1000 m
+
+на двух концах линии. По Modbus 150 Ω, у CM PtP 330 Ω при длине больше 50 м
+at both ends of the line. Modbus 150 Ω, CM PtP 330 Ω above 50 m
+
+Ответвление
+Stub
+
+до 20 м
+up to 20 m
+
+Приборов
+Devices
+
+до 32 без повторителя
+up to 32 without a repeater
+
+RxD, вход
+RxD, input
+
+TxD, выход
+TxD, output
+
+S7-1200 CM 1241 и S7-1500 CM PtP, на модуле штыри
+S7-1200 CM 1241 and S7-1500 CM PtP, pins on the module
+
+Клеммы, канал 0
+Terminals, channel 0
+
+Плюс
+Plus
+
+Минус
+Minus
+
+SM 1231 AI 4 и AI 8, разъём X10
+SM 1231 AI 4 and AI 8, connector X10
+
+SM 1231 RTD, X10, вместо IC подписано I
+SM 1231 RTD, X10, marked I instead of IC
+
+чёрный
+black
+
+серый
+grey
+
+розовый
+pink
+
+фиолетовый
+violet
+
+24 В
+24 V
+
+Сигнал +
+Signal +
+
+Сигнал −
+Signal −
+
+штыри к себе
+pins to you
+
+провода к себе
+wires to you
+
+ПЛК
+PLC
+
+Прибор
+Device
+
+Тип в TIA
+Type in TIA
+
+Штекер M12 для датчиков
+M12 plug for sensors
+
+, +24 В
+, +24 V
+
+, второй сигнал
+, second signal
+
+, 0 В
+, 0 V
+
+, сигнал
+, signal
+
+, земля FE
+, earth FE
+
+плюс 1, минус 3, у трёхпроводного сигнал 4. Сверить с паспортом датчика
+plus 1, minus 3, signal 4 with three wires. Check the sensor data sheet
+
+Гнездо
+Socket
+
+зеркально штекеру, номера те же
+mirrors the plug, same numbers
+
+Штекер M12 для PROFINET
+M12 plug for PROFINET
+
+, TX+, на RJ45 1
+, TX+, RJ45 pin 1
+
+, RX+, на RJ45 3
+, RX+, RJ45 pin 3
+
+, TX−, на RJ45 2
+, TX−, RJ45 pin 2
+
+, RX−, на RJ45 6
+, RX−, RJ45 pin 6
+
+Скорость
+Speed
+
+до 100 Мбит/с. Для 1 Гбит/с нужен X-код, восемь контактов
+up to 100 Mbit/s. 1 Gbit/s needs X-coded, eight pins
+
+Штекер M12 на стороне мастера
+M12 plug on the master side
+
+, L+ 24 В
+, L+ 24 V
+
+, L− 0 В
+, L− 0 V
+
+, C/Q, связь
+, C/Q, data
+
+Контакт 2
+Pin 2
+
+свободен или обычный DI/DQ
+free or a standard DI/DQ
+
+3 жилы, до 20 м, экран не нужен
+3 wires, up to 20 m, no shield needed
+
+IO-Link, DI или DQ, выбирается в проекте
+IO-Link, DI or DQ, set in the project
+
+COM1 4,8, COM2 38,4, COM3 230,4 кбит/с
+COM1 4.8, COM2 38.4, COM3 230.4 kbit/s
+
+, 2L+ 24 В
+, 2L+ 24 V
+
+, 2M 0 В
+, 2M 0 V
+
+2L+ и 2M
+2L+ and 2M
+
+второе питание для клапанов и приводов
+second supply for valves and drives
+
+5 жил, до 20 м, экран не нужен
+5 wires, up to 20 m, no shield needed
+
+A и B вместе
+A with B
+
+только кабель на 3 жилы: 1, 3 и 4
+only a 3-wire cable: 1, 3 and 4
+
+Одна линия, терминаторы на концах
+One line, terminators at the ends
+
+, плюс, в Modbus D1
+, plus, D1 in Modbus
+
+, минус, в Modbus D0
+, minus, D0 in Modbus
+
+соединить у всех приборов
+connect on all devices
+
+на корпус, с GND не соединять
+to the housing, never to GND
+
+Два устройства с D-sub 9
+Two devices with D-sub 9
+
+Жилы
+Wires
+
+2 с 3, 3 с 2, 5 с 5
+2 to 3, 3 to 2, 5 to 5
+
+S7-1200 до 10 м, S7-1500 и ET 200SP до 15 м
+S7-1200 up to 10 m, S7-1500 and ET 200SP up to 15 m
+
+не нужен
+not needed
+
+Датчик 4–20 мА и вход модуля
+4–20 mA sensor and module input
+
+даёт модуль с клеммы UV
+from terminal UV of the module
+
+модуль диапазона в положении D
+range module in position D
+
+внешний блок, датчик и вход в одной петле
+external supply, sensor and input in one loop
+
+модуль диапазона в положении C
+range module in position C
+
+Развязка
+Isolation
+
+вход связан с питанием 24 В
+the input is tied to the 24 V supply
+
+общий у питания и сигнала
+shared by supply and signal
+
+своё, отдельными жилами. Ток даёт сам датчик
+its own, on separate wires. The sensor drives the current
+
+Цвет плюса, минус всегда белый
+Colour of plus, minus is always white
+
+До модуля
+To the module
+
+кабель из того же материала. Медь только после точки с известной температурой
+cable of the same material. Copper only after the point of known temperature
+
+Красный
+Red
+
+в США минус, по старому DIN плюс
+minus in the USA, plus in the old DIN
+
+Pt100 и вход модуля
+Pt100 and module input
+
+красная и белая
+red and white
+
+Перемычки
+Bridges
+
+на модуле: IC+ с M+, IC− с M−
+on the module: IC+ to M+, IC− to M−
+
+Линия
+Line
+
+сопротивление входит в показание, 1 Ω прибавляет 2,6 °C
+its resistance adds to the reading, 1 Ω gives 2.6 °C
+
+две красные и белая, одного сечения
+two red and one white, same cross-section
+
+Перемычка
+Bridge
+
+на модуле: IC− с M−
+on the module: IC− to M−
+
+сопротивление компенсирует модуль, но не SM 331 7KF02
+the module compensates it, SM 331 7KF02 does not
+
+две красные и две белые
+two red and two white
+
+не нужны
+not needed
+
+на показание не влияет, самая точная схема
+does not affect the reading, the most accurate way
+
+Второй датчик
+Second sensor
+
+чёрные и жёлтые жилы
+black and yellow wires
+
+AI 8xU/I/RTD/TC ST, только чётные каналы
+AI 8xU/I/RTD/TC ST, even channels only
+
+Клемма
+Terminal
+
+Температура
+Temperature
+
+2.3: вид вилки RJ45 спереди, контакт 1 слева; цвета T568B. 2.4: прямой и перекрёстный патч-корд. 2.5: типы кабеля A, B, C и длина. 5.3.1: четырёхжильный кабель, IE FC RJ45 Plug и сигналы. 5.5: Autocrossing. 6.3.6: экран и выравнивание потенциалов. Table 5-1: жилы M12 с D-кодом. 2.3: M12 с X-кодом.
+2.3: front view of the RJ45 plug, contact 1 on the left; T568B colours. 2.4: straight and crossover patch cord. 2.5: cable types A, B, C and length. 5.3.1: four-wire cable, the IE FC RJ45 Plug and the signals. 5.5: autocrossing. 6.3.6: shield and equipotential bonding. Table 5-1: wires of the D-coded M12. 2.3: X-coded M12.
+
+11.2.12: имя и IP-адрес PROFINET. 11.3.3.3: адреса PROFIBUS. 13.2: сопротивления терминатора. A.10: SM 1231, клеммы и схемы датчиков. A.16.4: CM 1241 и CB 1241, контакты и длина кабеля.
+11.2.12: PROFINET name and IP address. 11.3.3.3: PROFIBUS addresses. 13.2: terminator resistances. A.10: SM 1231, terminals and sensor wiring. A.16.4: CM 1241 and CB 1241, pins and cable length.
+
+4.5: датчики 4–20 мА на двух и четырёх проводах, тип измерения. 4.6: термосопротивления на двух, трёх и четырёх проводах, перемычки. Глава 5: продление термопары.
+4.5: 4–20 mA transducers with two and four wires, measurement type. 4.6: thermal resistors with two, three and four wires, bridges. Chapter 5: extending a thermocouple.
+
+Рисунки 4-3, 4-4 и 4-5: клеммы.
+Figures 4-3, 4-4 and 4-5: terminals.
+
+4.1: клеммы ET 200SP.
+4.1: ET 200SP terminals.
+
+6.7: SM 331 7KF02, рисунки 6-14 и 6-15, положение модуля диапазона.
+6.7: SM 331 7KF02, figures 6-14 and 6-15, position of the range module.
+
+Контакты M12 и цвета жил датчика на двух и трёх проводах. Отдельной схемы для трёхпроводного датчика 4–20 мА в руководствах Siemens нет: он подключён по типу 4-wire, минус общий.
+M12 pins and wire colours of a sensor with two and three wires. The Siemens manuals have no separate diagram for a 3-wire 4–20 mA sensor: it is connected as 4-wire with a common minus.
+
+5.3 и 5.4: цвета жил Pt100 и термопар K, J, N, T, E.
+5.3 and 5.4: wire colours of Pt100 and of thermocouples K, J, N, T, E.
+
+Цвета по IEC 60584-3, термопары S и R, старый DIN 43714 и ANSI MC 96.1.
+Colours to IEC 60584-3, thermocouples S and R, the old DIN 43714 and ANSI MC 96.1.
+
+3.6: контакты M12, вид штекера, соединение портов IO-Link класса A и B.
+3.6: M12 pins, view of the plug, joining IO-Link ports of class A and B.
+
+1.3 и 1.4: контакты, классы портов, кабель, скорость. Цвета жил 1–5 по каталогу Beckhoff, 1, 3 и 4 совпадают с WIKA.
+1.3 and 1.4: pins, port classes, cable, speed. Wire colours 1–5 from the Beckhoff catalogue, 1, 3 and 4 agree with WIKA.
+
+3.1: клеммы.
+3.1: terminals.
+
+2.4: длина кабеля. 3.1: контакты, экран и GND.
+2.4: cable length. 3.1: pins, shield and GND.
+
+3.2 и 3.3: клеммы RS232 и RS485, терминатор, экран и GND.
+3.2 and 3.3: RS232 and RS485 terminals, terminator, shield and GND.
+
+3.3: контакты RS232 и готовые кабели до 15 м.
+3.3: RS232 pins and ready-made cables up to 15 m.
+
+3.3: D0 и D1. 3.4: число приборов, ответвления, терминатор.
+3.3: D0 and D1. 3.4: number of devices, stubs, terminator.
