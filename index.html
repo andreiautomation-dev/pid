@@ -295,6 +295,9 @@ nav.toc a:hover {
 html {
   scroll-padding-top: calc(62px + env(safe-area-inset-top, 0px));
 }
+section[data-view] {
+  scroll-margin-top: 20px;
+} /* opened by its address, a section starts at the very top */
 nav.toc a,
 nav.toc button {
   scroll-margin-top: calc(-62px - env(safe-area-inset-top, 0px));
@@ -696,6 +699,10 @@ label.fl input[aria-invalid='true'] {
 .pill.na {
   background: var(--soft);
   color: var(--muted);
+}
+#sgNe tr[aria-current] td {
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  font-weight: 600;
 }
 #tbl tr {
   cursor: pointer;
@@ -1606,6 +1613,7 @@ select.usel {
 .unit {
   display: grid;
   grid-template: auto 34px / 1fr;
+  align-content: start;
   gap: 3px 0;
 }
 .unit:has(input:not([hidden])) {
@@ -1624,16 +1632,36 @@ select.usel {
   background: var(--paper);
   color: var(--ink);
 }
-.unit select {
-  padding-block: 4px;
+.pick {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-width: 0;
+  font: 500 0.95rem var(--f-body);
+  padding: 0 4px 0 8px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
 }
-.unit input:not([hidden]) + select {
-  font-size: 0;
-  padding: 0;
+.pick span {
+  overflow: hidden;
+  white-space: nowrap;
+}
+.pick svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+.unit input:not([hidden]) + .pick {
+  padding: 0 4px;
   border-left: 0;
   border-radius: 0 5px 5px 0;
 }
-
 /* Scaling: the three readings of one signal, side by side also on a phone */
 .sig3 {
   display: grid;
@@ -1692,6 +1720,10 @@ select.usel {
     font-size: 1.1rem;
     padding: 10px 6px;
   }
+  #signal :is(th, td) {
+    padding-inline: 6px;
+    font-size: min(0.84rem, 3.6vw);
+  }
 }
 
 /* Menu: a panel in the corner of its button */
@@ -1708,6 +1740,29 @@ select.usel {
   background: var(--card);
   color: var(--ink);
   overscroll-behavior: contain;
+}
+/* All units stand on one grid of three equal columns */
+.menu.units {
+  inset: 0;
+  height: fit-content;
+  margin: auto;
+  padding-bottom: 16px;
+}
+.u-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 14px 0;
+}
+.u-grid h3 {
+  grid-column: 1 / -1;
+  font: 500 0.84rem var(--f-body);
+  color: var(--muted);
+  margin: 0 0 -2px;
+}
+.units .btn {
+  width: 100%;
+  padding-inline: 2px;
 }
 .menu::backdrop {
   background: rgb(0 0 0 / 0.55);
@@ -2640,8 +2695,12 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
 
   <div class="calc">
     <div class="panel">
+      <div class="seg" role="group" aria-label="Вход или выход">
+        <button type="button" data-dir="in" aria-pressed="true">Вход</button>
+        <button type="button" data-dir="out" aria-pressed="false">Выход</button>
+      </div>
       <div class="wstep">
-        <h3 id="sgT">Сигнал датчика</h3>
+        <h3 id="sgT">Сигнал</h3>
         <div class="choices sig" role="group" aria-labelledby="sgT">
           <button class="choice" type="button" data-sig="ma4" aria-pressed="true"><b>4–20 мА</b></button>
           <button class="choice" type="button" data-sig="ma0" aria-pressed="false"><b>0–20 мА</b></button>
@@ -2652,44 +2711,14 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
         <p class="hint" id="sgDead" hidden>У этого сигнала обрыв по коду не виден: диагностика Wire break есть только у 4–20 мА и 1–5 В.</p>
       </div>
       <div class="wstep">
-        <h3>Шкала датчика</h3>
+        <h3>Шкала</h3>
         <div class="fields">
           <label class="fl" for="sgLo">Минимум<input type="text" inputmode="decimal" autocomplete="off" id="sgLo" value="0" data-step="1"></label>
           <label class="fl" for="sgHi">Максимум<input type="text" inputmode="decimal" autocomplete="off" id="sgHi" value="10" data-step="1"></label>
           <div class="unit">
             <label class="fl" for="sgUnit">Единица</label>
             <input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="12" id="sgOwn" aria-label="Своя единица" hidden>
-            <select id="sgUnit">
-              <optgroup label="Давление">
-                <option value="bar">бар</option>
-                <option value="mbar">мбар</option>
-                <option value="Pa">Па</option>
-                <option value="kPa">кПа</option>
-                <option value="MPa">МПа</option>
-                <option value="at">кгс/см²</option>
-                <option value="mmH2O">мм вод. ст.</option>
-              </optgroup>
-              <optgroup label="Температура">
-                <option value="C">°C</option>
-                <option value="F">°F</option>
-                <option value="K">K</option>
-              </optgroup>
-              <optgroup label="Расход">
-                <option value="m3h">м³/ч</option>
-                <option value="Nm3h">Нм³/ч</option>
-                <option value="lmin">л/мин</option>
-                <option value="th">т/ч</option>
-                <option value="kgh">кг/ч</option>
-              </optgroup>
-              <optgroup label="Уровень">
-                <option value="m">м</option>
-                <option value="mm">мм</option>
-              </optgroup>
-              <optgroup label="Проценты">
-                <option value="pct">%</option>
-              </optgroup>
-              <option value="own">Своя единица</option>
-            </select>
+            <button class="pick" type="button" id="sgUnit" value="bar" aria-haspopup="dialog"><span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
           </div>
         </div>
       </div>
@@ -2713,6 +2742,15 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
         </table></div>
       </div>
 
+      <div class="card" id="sgNeBox">
+        <h4>Пороги датчика по NAMUR NE 43</h4>
+        <div class="tw"><table>
+          <thead><tr><th class="num">мА</th><th class="num">Код</th><th>Датчик</th></tr></thead>
+          <tbody id="sgNe"></tbody>
+        </table></div>
+        <p class="note">Редакция 2021 года добавила запас для контроллера: неисправность уже при 20,8 мА и выше (код 29030) и при 3,7 мА и ниже (код −518). Порог обрыва у модуля свой.</p>
+      </div>
+
       <details class="acc" id="sgCodeBox">
         <summary>Код SCL с этими числами</summary>
         <div class="acc-body">
@@ -2724,6 +2762,48 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
       </details>
     </div>
   </div>
+  <dialog class="menu units" id="sgUnits" aria-labelledby="sgUnitsT">
+    <div class="menu-h">
+      <h2 id="sgUnitsT">Единица</h2>
+      <button class="iconbtn" id="sgUnitsX" type="button" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <button class="btn" type="button" data-unit="pct">%</button>
+    <div>
+      <div class="u-grid" role="group" aria-labelledby="sgU0">
+        <h3 id="sgU0">Давление</h3>
+        <button class="btn" type="button" data-unit="bar">бар</button>
+        <button class="btn" type="button" data-unit="mbar">мбар</button>
+        <button class="btn" type="button" data-unit="Pa">Па</button>
+        <button class="btn" type="button" data-unit="kPa">кПа</button>
+        <button class="btn" type="button" data-unit="MPa">МПа</button>
+        <button class="btn" type="button" data-unit="at">кгс/см²</button>
+        <button class="btn" type="button" data-unit="mmH2O">мм вод. ст.</button>
+        <button class="btn" type="button" data-unit="mmHg">мм рт. ст.</button>
+        <button class="btn" type="button" data-unit="psi">psi</button>
+      </div>
+      <div class="u-grid" role="group" aria-labelledby="sgU1">
+        <h3 id="sgU1">Расход</h3>
+        <button class="btn" type="button" data-unit="m3h">м³/ч</button>
+        <button class="btn" type="button" data-unit="Nm3h">Нм³/ч</button>
+        <button class="btn" type="button" data-unit="lmin">л/мин</button>
+        <button class="btn" type="button" data-unit="ls">л/с</button>
+        <button class="btn" type="button" data-unit="th">т/ч</button>
+        <button class="btn" type="button" data-unit="kgh">кг/ч</button>
+      </div>
+      <div class="u-grid" role="group" aria-labelledby="sgU2">
+        <h3 id="sgU2">Температура</h3>
+        <button class="btn" type="button" data-unit="C">°C</button>
+        <button class="btn" type="button" data-unit="F">°F</button>
+        <button class="btn" type="button" data-unit="K">K</button>
+      </div>
+      <div class="u-grid" role="group" aria-labelledby="sgU3">
+        <h3 id="sgU3">Уровень</h3>
+        <button class="btn" type="button" data-unit="m">м</button>
+        <button class="btn" type="button" data-unit="mm">мм</button>
+      </div>
+    </div>
+    <button class="btn" type="button" data-unit="own">Своя единица</button>
+  </dialog>
 </section>
 
 <section id="src" data-view="src" hidden>
@@ -2737,11 +2817,19 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
       <li><b>ET 200SP AI 4xI 2-/4-wire ST</b><span>Equipment Manual, 09/2026, A5E03551866-AG, <a href="https://support.industry.siemens.com/cs/ww/en/view/59768161" target="_blank" rel="noopener">SIOS 59768161</a></span>
         <p>B.1, B.2: границы диапазонов. B.3: код при обрыве.</p></li>
       <li><b>S7-300 Module data</b><span>Equipment Manual, 05/2022, A5E00105505-AK, <a href="https://support.industry.siemens.com/cs/ww/en/view/8859629" target="_blank" rel="noopener">SIOS 8859629</a></span>
-        <p>5.1: границы диапазонов. 6.4: порог обрыва 3,6 мА у SM 331 AI 8 x 16 Bit.</p></li>
+        <p>5.1, 5.2: границы диапазонов входов и выходов. 6.4: порог обрыва 3,6 мА у SM 331 AI 8 x 16 Bit.</p></li>
       <li><b>S7-1200 Programmable controller</b><span>System Manual V4.2, 09/2016, A5E02486680-AK, <a href="https://support.industry.siemens.com/cs/ww/en/view/109741593" target="_blank" rel="noopener">SIOS 109741593</a></span>
-        <p>Table A-21, A-159, A-160: границы диапазонов и код при обрыве. 8.7.5: NORM_X и SCALE_X.</p></li>
+        <p>Table A-21, A-159, A-160: границы диапазонов и код при обрыве. A-161, A-162: выходы. 8.5.8, 8.7.5: LIMIT, NORM_X и SCALE_X.</p></li>
       <li><b>Analogwertverarbeitung</b><span>Funktionshandbuch, 06/2014, A5E03461438-AC, <a href="https://support.industry.siemens.com/cs/ww/en/view/67989094" target="_blank" rel="noopener">SIOS 67989094</a></span>
         <p>2.14: у каких сигналов есть диагностика Wire break, где действует точность модуля.</p></li>
+      <li><b>S7-1500 AQ 4xU/I ST</b><span>Manual, 09/2016, A5E03484696-AD, <a href="https://support.industry.siemens.com/cs/ww/en/view/59191850" target="_blank" rel="noopener">SIOS 59191850</a></span>
+        <p>C.2, C.3: границы выходов, что выдаёт модуль за ними.</p></li>
+      <li><b>ET 200SP AQ 4xU/I ST</b><span>Manual, 03/2016, A5E03573365-AD, <a href="https://support.industry.siemens.com/cs/ww/en/view/59753612" target="_blank" rel="noopener">SIOS 59753612</a></span>
+        <p>B.2, B.3: границы выходов, ток от 3,6 до 21 мА.</p></li>
+      <li><b>SITRANS TH320, TH420, TR320, TR420, TF320, TF420, TS500 with HART</b><span>Functional Safety Manual, 02/2023, A5E41864869-AF, <a href="https://support.industry.siemens.com/cs/ww/en/view/109817874" target="_blank" rel="noopener">SIOS 109817874</a></span>
+        <p>2.4.6, 14.1.5: пороги NAMUR NE 43: 3,6, 3,8, 20,5 и 21 мА.</p></li>
+      <li><b>Safety margin for signal detection in accordance with NE 43 (2021 edition)</b><span>Siemens Industry Online Support, NE 43 от 26.07.2021, <a href="https://support.industry.siemens.com/cs/ww/en/view/109971742" target="_blank" rel="noopener">SIOS 109971742</a></span>
+        <p>Запас 0,1 и 0,2 мА для контроллера. Прочитано в выдержке из поиска, сама страница не открылась.</p></li>
       <li><b>Comparison list for S7-300, S7-400, S7-1200, S7-1500</b><span>Reference Manual, 12/2017, A5E33284667-AA, <a href="https://support.industry.siemens.com/cs/ww/en/view/86630375" target="_blank" rel="noopener">SIOS 86630375</a></span>
         <p>На каких контроллерах есть NORM_X и SCALE_X.</p></li>
     </ul>
@@ -3710,7 +3798,7 @@ textarea {
       <button class="switch" id="awake" type="button" role="switch" aria-checked="false" aria-labelledby="awakeT"></button>
     </div>
     <div class="m-item m-line">
-      <span>Наладчик<small>Версия 1.9 (23.12.2026)</small><small id="updateMsg" role="status"></small></span>
+      <span>Наладчик<small>Версия 1.10 (23.12.2026)</small><small id="updateMsg" role="status"></small></span>
       <button class="btn" id="update" type="button" hidden>Проверить</button>
     </div>
     <div class="m-item">
@@ -3720,7 +3808,7 @@ textarea {
           <p><b>Настройка.</b> Введите результат шагового теста или модель объекта и получите коэффициенты.</p>
           <p><b>Проверить в песочнице.</b> Кнопка под результатом показывает этот контур в движении: ход клапана и PV.</p>
           <p><b>Справочник.</b> Методы, структуры и признаки плохой настройки, поиск сверху.</p>
-          <p><b>Масштабирование.</b> мА или В, код ПЛК и ваши единицы, обрыв и выход за диапазон, код SCL.</p>
+          <p><b>Масштабирование.</b> Вход или выход: мА или В, код ПЛК и ваши единицы, обрыв, пороги NAMUR, код SCL.</p>
         </div>
       </details>
       <details class="mini">
@@ -6504,7 +6592,7 @@ END_IF;
 }
 </script>
 <script>
-/* Scaling: an analog input as current or voltage, as the code of the module and in engineering units */
+/* Scaling: an analog input or output as current or voltage, as the code of the module and in engineering units */
 {
   const $ = (id) => document.getElementById(id),
     KEY = 'pid-signals',
@@ -6522,18 +6610,34 @@ END_IF;
   const MOST = 32511,
     OVER = 32767,
     UNDER = -32768;
-  /* by: the field the person typed in, its text is kept as it is */
-  let sig = 'ma4',
+  /* An output: the last code it still follows downwards and its signal there; max as rounded in the tables of the manuals */
+  const OUT = {
+    ma4: { least: -6912, min: 0, max: 22.81 },
+    ma0: { least: 0, min: 0, max: 23.52 },
+    v10: { least: 0, min: 0, max: 11.76 },
+    v1: { least: -6912, min: 0, max: 5.704 },
+    pm10: { least: -32512, min: -11.76, max: 11.76 },
+  };
+  /* by: the field the person typed in, its text is kept as it is. all: what is typed for the input and for the output */
+  let dir = 'in',
+    sig = 'ma4',
     by = 'sgX';
+  const all = { out: { sig: 'ma4', by: 'sgY', v: { sgLo: '0', sgHi: '100', sgY: '50', unit: 'pct' } } };
 
   const show = (x, d) => String(+x.toFixed(d)).replace('.', window.pidApp.dec);
   const text = (x, d) => show(x, d).replace('-', '−');
   const get = (id) => toNum($(id).value);
   const own = () => $('sgUnit').value === 'own';
-  const unit = () => (own() ? $('sgOwn').value.trim() : $('sgUnit').selectedOptions[0].text);
+  const unit = () => (own() ? $('sgOwn').value.trim() : document.querySelector(`[data-unit="${$('sgUnit').value}"]`).textContent);
 
   const signalOf = (s, n) => s.lo + ((s.hi - s.lo) * (n - s.zero)) / (FULL - s.zero);
   const codeOf = (s, x) => (x > s.max ? OVER : x < s.min ? UNDER : Math.round(s.zero + ((FULL - s.zero) * (x - s.lo)) / (s.hi - s.lo)));
+
+  /* The signal at the terminals of an output. null: beyond the last code it depends on the module */
+  function driven(s, n) {
+    const o = OUT[sig];
+    return n > MOST || n < -MOST - 1 ? null : n < o.least ? o.min : signalOf(s, n);
+  }
 
   /* What the module and the program see. null: the numbers do not give an answer yet */
   function solve() {
@@ -6552,7 +6656,20 @@ END_IF;
     if (by === 'sgN') {
       if (v !== Math.round(v) || v > OVER || v < UNDER) return { bad: [by], say: 'Код INT: целое число от −32768 до 32767.' };
       n = v;
-      x = n > MOST || n < s.least ? null : signalOf(s, n); /* outside the limits the code says nothing about the signal */
+      x =
+        dir === 'out'
+          ? driven(s, n)
+          : n > MOST || n < s.least
+            ? null
+            : signalOf(s, n); /* outside the limits the code says nothing about the signal */
+    } else if (dir === 'out') {
+      const o = OUT[sig];
+      if (by === 'sgX' && (v < o.min || v > o.max))
+        return { bad: [by], say: `Выход выдаёт от ${text(o.min, 2)} до ${text(o.max, 2)} ${s.u}.` };
+      n = Math.round(s.zero + (FULL - s.zero) * (by === 'sgX' ? (v - s.lo) / (s.hi - s.lo) : (v - lo) / (hi - lo)));
+      if (by === 'sgX') n = Math.min(n, MOST);
+      if (n > OVER || n < UNDER) return { bad: [by], say: 'Код не помещается в INT: программа должна ограничить задание.' };
+      x = by === 'sgX' ? v : driven(s, n);
     } else {
       x = by === 'sgX' ? v : s.lo + ((s.hi - s.lo) * (v - lo)) / (hi - lo);
       n = codeOf(s, x);
@@ -6569,7 +6686,32 @@ END_IF;
     };
   }
 
+  function judgeOut({ s, n }) {
+    const o = OUT[sig],
+      amps = s.u === 'мА';
+    if (n > MOST || n < -MOST - 1)
+      return [
+        'bad',
+        n > 0 ? 'Overflow' : 'Underflow',
+        'Модуль задание не выполнит. S7-1500 и ET 200SP держат крайнее значение, SM 332 снимает выход до нуля, S7-1200 выдаёт Substitute value.',
+      ];
+    if (n > FULL)
+      return [
+        'warn',
+        'Выше диапазона',
+        amps
+          ? `S7-1500, S7-1200 и SM 332 выдают до ${text(o.max, 2)} мА, ET 200SP не больше 21 мА.`
+          : `Модуль выдаёт до ${text(o.max, 2)} В.`,
+      ];
+    if (n >= s.zero) return ['good', 'В диапазоне', `${text((100 * (n - s.zero)) / (FULL - s.zero), 1)} % шкалы`];
+    if (sig === 'pm10') return ['warn', 'Ниже диапазона', 'Модуль выдаёт до −11,76 В.'];
+    if (sig === 'ma4') return ['warn', 'Ниже диапазона', 'S7-1500, S7-1200 и SM 332 опускают ток до 0 мА, ET 200SP не ниже 3,6 мА.'];
+    if (sig === 'v1') return ['warn', 'Ниже диапазона', 'Модуль опускает напряжение до 0 В.'];
+    return ['warn', 'Ниже нуля', `Отрицательного сигнала у этого выхода нет: останется 0 ${s.u}.`];
+  }
+
   function judge(r) {
+    if (dir === 'out') return judgeOut(r);
     const { s, n, x } = r,
       ma4 = sig === 'ma4',
       screen = `Без проверки программа покажет ${text(r.value(n), r.digits)} ${unit()}`.trim() + '.';
@@ -6608,7 +6750,13 @@ END_IF;
     return /[.e]/.test(t) ? t : t + '.0';
   };
   function program({ s, lo, hi }) {
-    const turned = lo > hi; /* SCALE_X needs MIN below MAX */
+    const turned = lo > hi; /* SCALE_X and NORM_X need MIN below MAX */
+    if (dir === 'out')
+      return `// AO ${s.scl} = ${real(lo)} ... ${real(hi)} ${unit()}
+// #value, #norm: Real; #raw: Int
+#norm := NORM_X(MIN := ${real(turned ? hi : lo)}, VALUE := #value, MAX := ${real(turned ? lo : hi)});
+#norm := LIMIT(MN := 0.0, IN := #norm, MX := 1.0);
+#raw := SCALE_X(MIN := ${s.zero}, VALUE := ${turned ? '1.0 - ' : ''}#norm, MAX := ${FULL});`;
     return `// AI ${s.scl} = ${real(lo)} ... ${real(hi)} ${unit()}
 // #raw: Int; #norm, #value: Real; #fault: Bool
 #norm := NORM_X(MIN := ${s.zero}, VALUE := #raw, MAX := ${FULL});
@@ -6619,6 +6767,10 @@ END_IF;
   function formula({ s, lo, hi, digits }) {
     const from = s.zero ? (lo + hi) / 2 : lo,
       k = hi - from;
+    if (dir === 'out') {
+      const part = from ? `(значение ${from < 0 ? '+' : '−'} ${text(Math.abs(from), digits)})` : 'значение';
+      return `${part} / ${k < 0 ? `(${text(k, digits)})` : text(k, digits)} · ${FULL}`;
+    }
     return `${from ? `${text(from, digits)} ${k > 0 ? '+' : '−'} ` : k < 0 ? '−' : ''}${text(Math.abs(k), digits)} · код / ${FULL}`;
   }
 
@@ -6634,32 +6786,57 @@ END_IF;
       [`< ${text(s.min, 3)}`, UNDER, '', s.live ? 'Underflow, обрыв' : 'Underflow'],
     ];
     if (sig === 'v10') rows.splice(-2); /* an input of 0–10 V has no negative values */
-    $('sgRows').replaceChildren(
+    if (dir === 'out') rows.splice(0, rows.length, ...rows.slice(2, 7)); /* beyond the scale an output depends on the module */
+    fill($('sgRows'), rows, 3);
+  }
+  function fill(body, rows, nums) {
+    body.replaceChildren(
       ...rows.map((cells) => {
         const tr = document.createElement('tr');
         cells.forEach((c, i) => {
           const td = tr.insertCell();
-          if (i < 3) td.className = 'num';
+          if (i < nums) td.className = 'num';
           td.textContent = typeof c === 'number' ? text(c, 0) : c;
         });
         return tr;
       }),
     );
   }
+  /* The sensor limits of NAMUR NE 43, for 4–20 mA. Between them the standard says nothing */
+  function namur({ s, x, n }) {
+    const code = (ma) => text(codeOf(s, ma), 0);
+    fill(
+      $('sgNe'),
+      [
+        ['≥ 21', `≥ ${code(21)}`, 'неисправность'],
+        [`${text(3.8, 1)}…${text(20.5, 1)}`, `${code(3.8)}…${code(20.5)}`, 'измерение'],
+        [`≤ ${text(3.6, 1)}`, `≤ ${code(3.6)}`, 'неисправность'],
+      ],
+      2,
+    );
+    const ma = x ?? (n > 0 ? 24 : 0),
+      now = ma >= 21 ? 0 : ma <= 3.6 ? 2 : ma >= 3.8 && ma <= 20.5 ? 1 : -1;
+    $('sgNe').rows[now]?.setAttribute('aria-current', 'true');
+  }
 
   function render() {
     const s = SIG[sig],
       r = solve();
     for (const b of document.querySelectorAll('[data-sig]')) b.setAttribute('aria-pressed', String(b.dataset.sig === sig));
-    $('sgDead').hidden = !!s.live;
+    for (const b of document.querySelectorAll('[data-dir]')) b.setAttribute('aria-pressed', String(b.dataset.dir === dir));
+    $('sgDead').hidden = !!s.live || dir === 'out';
     $('sgXn').textContent = $('sgTx').textContent = s.u;
     $('sgYn').textContent = $('sgTy').textContent = unit() || 'значение';
     $('sgOwn').hidden = !own();
+    $('sgUnit').firstChild.textContent = own() ? '' : unit();
+    $('sgUnit').setAttribute('aria-label', 'Единица: ' + unit());
+    for (const b of document.querySelectorAll('[data-unit]')) b.setAttribute('aria-pressed', String(b.dataset.unit === $('sgUnit').value));
     for (const id of ['sgLo', 'sgHi', 'sgX', 'sgN', 'sgY']) {
       if (r.bad?.includes(id)) $(id).setAttribute('aria-invalid', 'true');
       else $(id).removeAttribute('aria-invalid');
     }
     $('sgCodeBox').hidden = $('sgTabBox').hidden = !!r.bad && r.bad[0] !== by;
+    $('sgNeBox').hidden = sig !== 'ma4' || dir === 'out' || !!r.bad;
     const others = ['sgX', 'sgN', 'sgY'].filter((id) => id !== by);
     if (r.bad) {
       for (const id of others) $(id).value = $(id).placeholder = '';
@@ -6668,7 +6845,7 @@ END_IF;
     } else {
       const now = { sgX: r.x === null ? '' : show(r.x, 3), sgN: show(r.n, 0), sgY: show(r.y, r.digits) };
       for (const id of others) $(id).value = now[id];
-      $('sgX').placeholder = r.x === null ? (r.n > 0 ? `> ${text(s.max, 3)}` : `< ${text(s.min, 3)}`) : '';
+      $('sgX').placeholder = r.x !== null || dir === 'out' ? '' : r.n > 0 ? `> ${text(s.max, 3)}` : `< ${text(s.min, 3)}`;
       const [kind, name, say] = judge(r);
       $('sgPill').hidden = false;
       $('sgPill').className = 'pill ' + kind;
@@ -6677,14 +6854,35 @@ END_IF;
       $('sgCode').textContent = program(r);
       $('sgForm').textContent = formula(r);
       table(r);
+      namur(r);
     }
     try {
-      const v = { unit: $('sgUnit').value, own: $('sgOwn').value };
-      for (const id of ['sgLo', 'sgHi', by]) v[id] = $(id).value;
-      localStorage.setItem(KEY, JSON.stringify({ sig, by, v }));
+      localStorage.setItem(KEY, JSON.stringify({ ...all, dir, [dir]: typed() }));
     } catch (e) {}
   }
+  function typed() {
+    const v = { unit: $('sgUnit').value, own: $('sgOwn').value };
+    for (const id of ['sgLo', 'sgHi', by]) v[id] = $(id).value;
+    return { sig, by, v };
+  }
+  function restore(d) {
+    if (!d || !Object.hasOwn(SIG, d.sig) || !['sgX', 'sgN', 'sgY'].includes(d.by)) return;
+    ({ sig, by } = d);
+    for (const id of ['sgLo', 'sgHi', by]) if (typeof d.v?.[id] === 'string') $(id).value = d.v[id].replace(/[.,]/, window.pidApp.dec);
+    const was = d.v?.sgUnit; /* 1.8 had a field for any text */
+    $('sgOwn').value = d.v?.own ?? was ?? '';
+    const b = [...document.querySelectorAll('[data-unit]')].find((b) => b.dataset.unit === d.v?.unit || b.textContent === was);
+    if (b || was) $('sgUnit').value = b?.dataset.unit || 'own';
+  }
 
+  for (const b of document.querySelectorAll('[data-dir]'))
+    b.addEventListener('click', () => {
+      if (b.dataset.dir === dir) return;
+      all[dir] = typed();
+      dir = b.dataset.dir;
+      restore(all[dir]);
+      render();
+    });
   /* Another signal or scale: the reading in engineering units stays, or the signal where only the scale has changed */
   for (const b of document.querySelectorAll('[data-sig]'))
     b.addEventListener('click', () => {
@@ -6692,8 +6890,20 @@ END_IF;
       sig = b.dataset.sig;
       render();
     });
-  for (const id of ['sgLo', 'sgHi', 'sgUnit', 'sgOwn']) $(id).addEventListener('input', render);
-  $('sgUnit').addEventListener('change', () => own() && $('sgOwn').focus());
+  for (const id of ['sgLo', 'sgHi', 'sgOwn']) $(id).addEventListener('input', render);
+  const groups = [...document.querySelectorAll('.u-grid')]; /* by the alphabet of the page's language */
+  groups.sort((a, b) => a.firstElementChild.textContent.localeCompare(b.firstElementChild.textContent, document.documentElement.lang));
+  groups[0].parentNode.append(...groups);
+  $('sgUnit').addEventListener('click', () => $('sgUnits').showModal());
+  $('sgUnits').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-unit]');
+    if (!b && e.target !== $('sgUnits') && !e.target.closest('#sgUnitsX')) return; /* the backdrop is the dialog itself */
+    $('sgUnits').close();
+    if (!b) return;
+    $('sgUnit').value = b.dataset.unit;
+    render();
+    if (own()) $('sgOwn').focus();
+  });
   for (const id of ['sgX', 'sgN', 'sgY'])
     $(id).addEventListener('input', () => {
       by = id;
@@ -6715,14 +6925,11 @@ END_IF;
   $('sgX').value = '12';
   try {
     const d = JSON.parse(localStorage.getItem(KEY));
-    if (d && Object.hasOwn(SIG, d.sig) && ['sgX', 'sgN', 'sgY'].includes(d.by)) {
-      ({ sig, by } = d);
-      for (const id of ['sgLo', 'sgHi', by]) if (typeof d.v?.[id] === 'string') $(id).value = d.v[id].replace(/[.,]/, window.pidApp.dec);
-      const was = d.v?.sgUnit; /* 1.8 had a field for any text */
-      $('sgOwn').value = d.v?.own ?? was ?? '';
-      const o = [...$('sgUnit').options].find((o) => o.value === d.v?.unit || o.text === was);
-      if (o || was) $('sgUnit').value = o?.value || 'own';
-    }
+    all.in = typed();
+    for (const k of ['in', 'out']) if (d?.[k]) all[k] = d[k];
+    if (d?.sig) all.in = d; /* before 1.10 there was only the input */
+    if (d?.dir === 'out') dir = 'out';
+    restore(all[dir]);
   } catch (e) {}
   render();
 }
@@ -8225,7 +8432,7 @@ window.pidApp.start();
 <script>
 /* The site as an installed app: opens without a network, takes a new version in the background */
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-  const sw = navigator.serviceWorker, bar = document.getElementById('newVer'), build = '022f95403f3c';
+  const sw = navigator.serviceWorker, bar = document.getElementById('newVer'), build = '6c0f93d850fa';
   let checked = Date.now();
   bar.querySelector('button').addEventListener('click', () => location.reload()); /* the inputs are saved, nothing is lost */
   /* The page compares its build with the one that is ready for the next start. The event alone is not enough:

@@ -1,4 +1,4 @@
-/* Scaling: an analog input as current or voltage, as the code of the module and in engineering units */
+/* Scaling: an analog input or output as current or voltage, as the code of the module and in engineering units */
 {
   const $ = (id) => document.getElementById(id),
     KEY = 'pid-signals',
@@ -16,18 +16,34 @@
   const MOST = 32511,
     OVER = 32767,
     UNDER = -32768;
-  /* by: the field the person typed in, its text is kept as it is */
-  let sig = 'ma4',
+  /* An output: the last code it still follows downwards and its signal there; max as rounded in the tables of the manuals */
+  const OUT = {
+    ma4: { least: -6912, min: 0, max: 22.81 },
+    ma0: { least: 0, min: 0, max: 23.52 },
+    v10: { least: 0, min: 0, max: 11.76 },
+    v1: { least: -6912, min: 0, max: 5.704 },
+    pm10: { least: -32512, min: -11.76, max: 11.76 },
+  };
+  /* by: the field the person typed in, its text is kept as it is. all: what is typed for the input and for the output */
+  let dir = 'in',
+    sig = 'ma4',
     by = 'sgX';
+  const all = { out: { sig: 'ma4', by: 'sgY', v: { sgLo: '0', sgHi: '100', sgY: '50', unit: 'pct' } } };
 
   const show = (x, d) => String(+x.toFixed(d)).replace('.', window.pidApp.dec);
   const text = (x, d) => show(x, d).replace('-', '−');
   const get = (id) => toNum($(id).value);
   const own = () => $('sgUnit').value === 'own';
-  const unit = () => (own() ? $('sgOwn').value.trim() : $('sgUnit').selectedOptions[0].text);
+  const unit = () => (own() ? $('sgOwn').value.trim() : document.querySelector(`[data-unit="${$('sgUnit').value}"]`).textContent);
 
   const signalOf = (s, n) => s.lo + ((s.hi - s.lo) * (n - s.zero)) / (FULL - s.zero);
   const codeOf = (s, x) => (x > s.max ? OVER : x < s.min ? UNDER : Math.round(s.zero + ((FULL - s.zero) * (x - s.lo)) / (s.hi - s.lo)));
+
+  /* The signal at the terminals of an output. null: beyond the last code it depends on the module */
+  function driven(s, n) {
+    const o = OUT[sig];
+    return n > MOST || n < -MOST - 1 ? null : n < o.least ? o.min : signalOf(s, n);
+  }
 
   /* What the module and the program see. null: the numbers do not give an answer yet */
   function solve() {
@@ -46,7 +62,20 @@
     if (by === 'sgN') {
       if (v !== Math.round(v) || v > OVER || v < UNDER) return { bad: [by], say: 'Код INT: целое число от −32768 до 32767.' };
       n = v;
-      x = n > MOST || n < s.least ? null : signalOf(s, n); /* outside the limits the code says nothing about the signal */
+      x =
+        dir === 'out'
+          ? driven(s, n)
+          : n > MOST || n < s.least
+            ? null
+            : signalOf(s, n); /* outside the limits the code says nothing about the signal */
+    } else if (dir === 'out') {
+      const o = OUT[sig];
+      if (by === 'sgX' && (v < o.min || v > o.max))
+        return { bad: [by], say: `Выход выдаёт от ${text(o.min, 2)} до ${text(o.max, 2)} ${s.u}.` };
+      n = Math.round(s.zero + (FULL - s.zero) * (by === 'sgX' ? (v - s.lo) / (s.hi - s.lo) : (v - lo) / (hi - lo)));
+      if (by === 'sgX') n = Math.min(n, MOST);
+      if (n > OVER || n < UNDER) return { bad: [by], say: 'Код не помещается в INT: программа должна ограничить задание.' };
+      x = by === 'sgX' ? v : driven(s, n);
     } else {
       x = by === 'sgX' ? v : s.lo + ((s.hi - s.lo) * (v - lo)) / (hi - lo);
       n = codeOf(s, x);
@@ -63,7 +92,32 @@
     };
   }
 
+  function judgeOut({ s, n }) {
+    const o = OUT[sig],
+      amps = s.u === 'мА';
+    if (n > MOST || n < -MOST - 1)
+      return [
+        'bad',
+        n > 0 ? 'Overflow' : 'Underflow',
+        'Модуль задание не выполнит. S7-1500 и ET 200SP держат крайнее значение, SM 332 снимает выход до нуля, S7-1200 выдаёт Substitute value.',
+      ];
+    if (n > FULL)
+      return [
+        'warn',
+        'Выше диапазона',
+        amps
+          ? `S7-1500, S7-1200 и SM 332 выдают до ${text(o.max, 2)} мА, ET 200SP не больше 21 мА.`
+          : `Модуль выдаёт до ${text(o.max, 2)} В.`,
+      ];
+    if (n >= s.zero) return ['good', 'В диапазоне', `${text((100 * (n - s.zero)) / (FULL - s.zero), 1)} % шкалы`];
+    if (sig === 'pm10') return ['warn', 'Ниже диапазона', 'Модуль выдаёт до −11,76 В.'];
+    if (sig === 'ma4') return ['warn', 'Ниже диапазона', 'S7-1500, S7-1200 и SM 332 опускают ток до 0 мА, ET 200SP не ниже 3,6 мА.'];
+    if (sig === 'v1') return ['warn', 'Ниже диапазона', 'Модуль опускает напряжение до 0 В.'];
+    return ['warn', 'Ниже нуля', `Отрицательного сигнала у этого выхода нет: останется 0 ${s.u}.`];
+  }
+
   function judge(r) {
+    if (dir === 'out') return judgeOut(r);
     const { s, n, x } = r,
       ma4 = sig === 'ma4',
       screen = `Без проверки программа покажет ${text(r.value(n), r.digits)} ${unit()}`.trim() + '.';
@@ -102,7 +156,13 @@
     return /[.e]/.test(t) ? t : t + '.0';
   };
   function program({ s, lo, hi }) {
-    const turned = lo > hi; /* SCALE_X needs MIN below MAX */
+    const turned = lo > hi; /* SCALE_X and NORM_X need MIN below MAX */
+    if (dir === 'out')
+      return `// AO ${s.scl} = ${real(lo)} ... ${real(hi)} ${unit()}
+// #value, #norm: Real; #raw: Int
+#norm := NORM_X(MIN := ${real(turned ? hi : lo)}, VALUE := #value, MAX := ${real(turned ? lo : hi)});
+#norm := LIMIT(MN := 0.0, IN := #norm, MX := 1.0);
+#raw := SCALE_X(MIN := ${s.zero}, VALUE := ${turned ? '1.0 - ' : ''}#norm, MAX := ${FULL});`;
     return `// AI ${s.scl} = ${real(lo)} ... ${real(hi)} ${unit()}
 // #raw: Int; #norm, #value: Real; #fault: Bool
 #norm := NORM_X(MIN := ${s.zero}, VALUE := #raw, MAX := ${FULL});
@@ -113,6 +173,10 @@
   function formula({ s, lo, hi, digits }) {
     const from = s.zero ? (lo + hi) / 2 : lo,
       k = hi - from;
+    if (dir === 'out') {
+      const part = from ? `(значение ${from < 0 ? '+' : '−'} ${text(Math.abs(from), digits)})` : 'значение';
+      return `${part} / ${k < 0 ? `(${text(k, digits)})` : text(k, digits)} · ${FULL}`;
+    }
     return `${from ? `${text(from, digits)} ${k > 0 ? '+' : '−'} ` : k < 0 ? '−' : ''}${text(Math.abs(k), digits)} · код / ${FULL}`;
   }
 
@@ -128,32 +192,57 @@
       [`< ${text(s.min, 3)}`, UNDER, '', s.live ? 'Underflow, обрыв' : 'Underflow'],
     ];
     if (sig === 'v10') rows.splice(-2); /* an input of 0–10 V has no negative values */
-    $('sgRows').replaceChildren(
+    if (dir === 'out') rows.splice(0, rows.length, ...rows.slice(2, 7)); /* beyond the scale an output depends on the module */
+    fill($('sgRows'), rows, 3);
+  }
+  function fill(body, rows, nums) {
+    body.replaceChildren(
       ...rows.map((cells) => {
         const tr = document.createElement('tr');
         cells.forEach((c, i) => {
           const td = tr.insertCell();
-          if (i < 3) td.className = 'num';
+          if (i < nums) td.className = 'num';
           td.textContent = typeof c === 'number' ? text(c, 0) : c;
         });
         return tr;
       }),
     );
   }
+  /* The sensor limits of NAMUR NE 43, for 4–20 mA. Between them the standard says nothing */
+  function namur({ s, x, n }) {
+    const code = (ma) => text(codeOf(s, ma), 0);
+    fill(
+      $('sgNe'),
+      [
+        ['≥ 21', `≥ ${code(21)}`, 'неисправность'],
+        [`${text(3.8, 1)}…${text(20.5, 1)}`, `${code(3.8)}…${code(20.5)}`, 'измерение'],
+        [`≤ ${text(3.6, 1)}`, `≤ ${code(3.6)}`, 'неисправность'],
+      ],
+      2,
+    );
+    const ma = x ?? (n > 0 ? 24 : 0),
+      now = ma >= 21 ? 0 : ma <= 3.6 ? 2 : ma >= 3.8 && ma <= 20.5 ? 1 : -1;
+    $('sgNe').rows[now]?.setAttribute('aria-current', 'true');
+  }
 
   function render() {
     const s = SIG[sig],
       r = solve();
     for (const b of document.querySelectorAll('[data-sig]')) b.setAttribute('aria-pressed', String(b.dataset.sig === sig));
-    $('sgDead').hidden = !!s.live;
+    for (const b of document.querySelectorAll('[data-dir]')) b.setAttribute('aria-pressed', String(b.dataset.dir === dir));
+    $('sgDead').hidden = !!s.live || dir === 'out';
     $('sgXn').textContent = $('sgTx').textContent = s.u;
     $('sgYn').textContent = $('sgTy').textContent = unit() || 'значение';
     $('sgOwn').hidden = !own();
+    $('sgUnit').firstChild.textContent = own() ? '' : unit();
+    $('sgUnit').setAttribute('aria-label', 'Единица: ' + unit());
+    for (const b of document.querySelectorAll('[data-unit]')) b.setAttribute('aria-pressed', String(b.dataset.unit === $('sgUnit').value));
     for (const id of ['sgLo', 'sgHi', 'sgX', 'sgN', 'sgY']) {
       if (r.bad?.includes(id)) $(id).setAttribute('aria-invalid', 'true');
       else $(id).removeAttribute('aria-invalid');
     }
     $('sgCodeBox').hidden = $('sgTabBox').hidden = !!r.bad && r.bad[0] !== by;
+    $('sgNeBox').hidden = sig !== 'ma4' || dir === 'out' || !!r.bad;
     const others = ['sgX', 'sgN', 'sgY'].filter((id) => id !== by);
     if (r.bad) {
       for (const id of others) $(id).value = $(id).placeholder = '';
@@ -162,7 +251,7 @@
     } else {
       const now = { sgX: r.x === null ? '' : show(r.x, 3), sgN: show(r.n, 0), sgY: show(r.y, r.digits) };
       for (const id of others) $(id).value = now[id];
-      $('sgX').placeholder = r.x === null ? (r.n > 0 ? `> ${text(s.max, 3)}` : `< ${text(s.min, 3)}`) : '';
+      $('sgX').placeholder = r.x !== null || dir === 'out' ? '' : r.n > 0 ? `> ${text(s.max, 3)}` : `< ${text(s.min, 3)}`;
       const [kind, name, say] = judge(r);
       $('sgPill').hidden = false;
       $('sgPill').className = 'pill ' + kind;
@@ -171,14 +260,35 @@
       $('sgCode').textContent = program(r);
       $('sgForm').textContent = formula(r);
       table(r);
+      namur(r);
     }
     try {
-      const v = { unit: $('sgUnit').value, own: $('sgOwn').value };
-      for (const id of ['sgLo', 'sgHi', by]) v[id] = $(id).value;
-      localStorage.setItem(KEY, JSON.stringify({ sig, by, v }));
+      localStorage.setItem(KEY, JSON.stringify({ ...all, dir, [dir]: typed() }));
     } catch (e) {}
   }
+  function typed() {
+    const v = { unit: $('sgUnit').value, own: $('sgOwn').value };
+    for (const id of ['sgLo', 'sgHi', by]) v[id] = $(id).value;
+    return { sig, by, v };
+  }
+  function restore(d) {
+    if (!d || !Object.hasOwn(SIG, d.sig) || !['sgX', 'sgN', 'sgY'].includes(d.by)) return;
+    ({ sig, by } = d);
+    for (const id of ['sgLo', 'sgHi', by]) if (typeof d.v?.[id] === 'string') $(id).value = d.v[id].replace(/[.,]/, window.pidApp.dec);
+    const was = d.v?.sgUnit; /* 1.8 had a field for any text */
+    $('sgOwn').value = d.v?.own ?? was ?? '';
+    const b = [...document.querySelectorAll('[data-unit]')].find((b) => b.dataset.unit === d.v?.unit || b.textContent === was);
+    if (b || was) $('sgUnit').value = b?.dataset.unit || 'own';
+  }
 
+  for (const b of document.querySelectorAll('[data-dir]'))
+    b.addEventListener('click', () => {
+      if (b.dataset.dir === dir) return;
+      all[dir] = typed();
+      dir = b.dataset.dir;
+      restore(all[dir]);
+      render();
+    });
   /* Another signal or scale: the reading in engineering units stays, or the signal where only the scale has changed */
   for (const b of document.querySelectorAll('[data-sig]'))
     b.addEventListener('click', () => {
@@ -186,8 +296,20 @@
       sig = b.dataset.sig;
       render();
     });
-  for (const id of ['sgLo', 'sgHi', 'sgUnit', 'sgOwn']) $(id).addEventListener('input', render);
-  $('sgUnit').addEventListener('change', () => own() && $('sgOwn').focus());
+  for (const id of ['sgLo', 'sgHi', 'sgOwn']) $(id).addEventListener('input', render);
+  const groups = [...document.querySelectorAll('.u-grid')]; /* by the alphabet of the page's language */
+  groups.sort((a, b) => a.firstElementChild.textContent.localeCompare(b.firstElementChild.textContent, document.documentElement.lang));
+  groups[0].parentNode.append(...groups);
+  $('sgUnit').addEventListener('click', () => $('sgUnits').showModal());
+  $('sgUnits').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-unit]');
+    if (!b && e.target !== $('sgUnits') && !e.target.closest('#sgUnitsX')) return; /* the backdrop is the dialog itself */
+    $('sgUnits').close();
+    if (!b) return;
+    $('sgUnit').value = b.dataset.unit;
+    render();
+    if (own()) $('sgOwn').focus();
+  });
   for (const id of ['sgX', 'sgN', 'sgY'])
     $(id).addEventListener('input', () => {
       by = id;
@@ -209,14 +331,11 @@
   $('sgX').value = '12';
   try {
     const d = JSON.parse(localStorage.getItem(KEY));
-    if (d && Object.hasOwn(SIG, d.sig) && ['sgX', 'sgN', 'sgY'].includes(d.by)) {
-      ({ sig, by } = d);
-      for (const id of ['sgLo', 'sgHi', by]) if (typeof d.v?.[id] === 'string') $(id).value = d.v[id].replace(/[.,]/, window.pidApp.dec);
-      const was = d.v?.sgUnit; /* 1.8 had a field for any text */
-      $('sgOwn').value = d.v?.own ?? was ?? '';
-      const o = [...$('sgUnit').options].find((o) => o.value === d.v?.unit || o.text === was);
-      if (o || was) $('sgUnit').value = o?.value || 'own';
-    }
+    all.in = typed();
+    for (const k of ['in', 'out']) if (d?.[k]) all[k] = d[k];
+    if (d?.sig) all.in = d; /* before 1.10 there was only the input */
+    if (d?.dir === 'out') dir = 'out';
+    restore(all[dir]);
   } catch (e) {}
   render();
 }

@@ -71,7 +71,11 @@ const LIMIT = {
     pill = () => p.textContent('#sgPill'),
     say = () => p.textContent('#sgSay'),
     code = () => p.textContent('#sgCode'),
-    sig = (s) => p.tap(`[data-sig=${s}]`);
+    sig = (s) => p.tap(`[data-sig=${s}]`),
+    unit = async (u) => {
+      await p.tap('#sgUnit');
+      await p.tap(`[data-unit=${u}]`);
+    };
   ok('открывается с примером 12 мА', (await v('sgX')) === '12' && (await v('sgN')) === '13824' && (await v('sgY')) === '5');
   ok(
     'первый экран: ответ виден без прокрутки',
@@ -102,7 +106,7 @@ const LIMIT = {
   await sig('ma4');
   await p.fill('#sgLo', '-50');
   await p.fill('#sgHi', '150');
-  await p.selectOption('#sgUnit', 'C');
+  await unit('C');
   await p.fill('#sgY', '50');
   ok('свои единицы в ток и код', (await v('sgX')) === '12' && (await v('sgN')) === '13824');
   await sig('v10');
@@ -189,14 +193,37 @@ const LIMIT = {
   await p.fill('#sgX', '10,5');
   const names = () => p.evaluate(() => document.getElementById('sgYn').textContent + '|' + document.getElementById('sgTy').textContent);
   const before = await v('sgY');
-  await p.selectOption('#sgUnit', 'th');
+  await unit('th');
   ok(
     'единица из списка меняет подписи, числа те же',
     (await names()) === 'т/ч|т/ч' && (await v('sgY')) === before && /10\.0 \.\.\. |т\/ч/.test(await code()),
     await names(),
   );
+  await p.tap('#sgUnit');
+  const rows = await p.evaluate(() =>
+    [...document.querySelectorAll('.u-grid .btn')].map((e) => {
+      const r = e.getBoundingClientRect();
+      return { x: Math.round(r.x), w: Math.round(r.width), h: Math.round(r.height), cut: e.scrollWidth > e.clientWidth };
+    }),
+  );
+  ok(
+    'список единиц: одна сетка, три колонки',
+    new Set(rows.map((r) => r.x)).size === 3 && new Set(rows.map((r) => r.w + '×' + r.h)).size === 1 && !rows.some((r) => r.cut),
+    JSON.stringify(rows[0]),
+  );
+  ok(
+    'список единиц помещается на экран',
+    await p.evaluate(() => document.getElementById('sgUnits').scrollHeight <= document.getElementById('sgUnits').clientHeight),
+  );
+  if (axe) {
+    await p.evaluate(axe);
+    const r = await p.evaluate(() => window.axe.run(document.getElementById('sgUnits'), { resultTypes: ['violations'] }));
+    ok('axe, список единиц', !r.violations.length, r.violations.map((x) => x.id).join());
+  }
+  await p.tap('#sgUnitsX');
+  ok('крестик закрывает, единица та же', !(await p.isVisible('#sgUnits')) && (await names()) === 'т/ч|т/ч');
   ok('поле своей единицы скрыто', !(await p.isVisible('#sgOwn')));
-  await p.selectOption('#sgUnit', 'own');
+  await unit('own');
   ok('своя единица: поле на месте списка, курсор в нём', await p.evaluate(() => document.activeElement.id === 'sgOwn'));
   await p.fill('#sgOwn', '<img src=x o');
   ok('своя единица: только текст', (await p.locator('#signal img').count()) === 0 && (await names()).startsWith('<img src=x o|'));
@@ -205,7 +232,7 @@ const LIMIT = {
   await p.fill('#sgOwn', 'об/мин');
   await p.reload();
   ok('своя единица сохраняется', (await names()) === 'об/мин|об/мин' && (await p.isVisible('#sgOwn')) && (await v('sgY')) === before);
-  await p.selectOption('#sgUnit', 'bar');
+  await unit('bar');
   ok('и список снова рядом', (await names()) === 'бар|бар' && !(await p.isVisible('#sgOwn')));
   for (const [was, name] of [
     ['кПа', 'кПа'],
@@ -230,12 +257,119 @@ const LIMIT = {
     await v('sgY'),
   );
 
+  /* NAMUR NE 43: which zone is marked */
+  const zone = async (x) => {
+    await p.fill('#sgX', x);
+    return p.evaluate(() => [...document.querySelectorAll('#sgNe tr')].findIndex((e) => e.hasAttribute('aria-current')));
+  };
+  const zones = [];
+  for (const x of ['22', '21', '20,99', '20,51', '20,5', '12', '3,8', '3,79', '3,61', '3,6', '0']) zones.push(await zone(x));
+  ok('пороги NAMUR по току', zones.join() === '0,0,-1,-1,1,1,1,-1,-1,2,2', zones.join());
+  const ne = await p.$$eval('#sgNe tr', (l) => l.map((e) => e.cells[1].textContent));
+  ok('пороги NAMUR в кодах', ne.join('|') === '≥ 29376|−346…28512|≤ −691', ne.join('|'));
+  await sig('ma0');
+  ok('у других сигналов NAMUR нет', !(await p.isVisible('#sgNeBox')));
+  await sig('ma4');
+  await p.fill('#sgX', '10,5');
+
+  /* An output: [code, mA or V] of the tables for S7-1500, S7-300 and S7-1200; null: depends on the module */
+  await p.tap('[data-dir=out]');
+  ok(
+    'выход: пример 50 % = 12 мА',
+    (await v('sgY')) === '50' && (await v('sgN')) === '13824' && (await v('sgX')) === '12' && (await names()) === '%|%',
+  );
+  ok('у выхода нет порогов NAMUR', !(await p.isVisible('#sgNeBox')) && !(await p.isVisible('#sgDead')));
+  const OUT = {
+    ma4: [
+      [27648, 20],
+      [20736, 16],
+      [0, 4],
+      [-6912, 0],
+      [-6913, 0],
+      [32511, 22.81],
+      [32512, null],
+    ],
+    ma0: [
+      [27648, 20],
+      [20736, 15],
+      [0, 0],
+      [-1, 0],
+      [32511, 23.52],
+      [32767, null],
+    ],
+    v10: [
+      [27648, 10],
+      [20736, 7.5],
+      [0, 0],
+      [-100, 0],
+      [32511, 11.76],
+      [32512, null],
+    ],
+    v1: [
+      [27648, 5],
+      [20736, 4],
+      [0, 1],
+      [-6912, 0],
+      [-6913, 0],
+      [32511, 5.7],
+      [32512, null],
+    ],
+    pm10: [
+      [27648, 10],
+      [-20736, -7.5],
+      [0, 0],
+      [-27648, -10],
+      [-32512, -11.76],
+      [32511, 11.76],
+      [-32513, null],
+    ],
+  };
+  for (const s in OUT) {
+    await sig(s);
+    const wrong = [];
+    for (const [n, x] of OUT[s]) {
+      await p.fill('#sgN', String(n));
+      const got = await v('sgX');
+      if (x === null ? got !== '' : got === '' || Math.abs(+got.replace(',', '.') - x) > 0.006) wrong.push(`${n} → ${got}, надо ${x}`);
+    }
+    ok(`выход ${s}: по таблицам Siemens`, !wrong.length, wrong.join('; '));
+  }
+  await sig('ma4');
+  ok('выход: выше диапазона', /ET 200SP не больше 21 мА/.test(await state('#sgY', '110')), await say());
+  ok('выход: ниже 4 мА', /ET 200SP не ниже 3,6 мА/.test(await state('#sgY', '-5')), await say());
+  ok('выход: Overflow', /^Overflow: .*SM 332 снимает выход до нуля/.test(await state('#sgN', '32600')), await say());
+  await p.fill('#sgY', '200');
+  ok('выход: код не помещается в INT', (await p.getAttribute('#sgY', 'aria-invalid')) === 'true' && /INT/.test(await say()), await say());
+  await p.fill('#sgX', '25');
+  ok('выход: такого тока не бывает', /от 0 до 22,81 мА/.test(await say()), await say());
+  await p.fill('#sgX', '4,8');
+  ok('выход: ток в проценты', (await v('sgY')) === '5' && (await v('sgN')) === '1382', `${await v('sgY')} ${await v('sgN')}`);
+  ok(
+    'выход: SCL',
+    (await code()).includes('NORM_X(MIN := 0.0, VALUE := #value, MAX := 100.0)') &&
+      (await code()).includes('LIMIT(MN := 0.0, IN := #norm, MX := 1.0)') &&
+      (await code()).includes('SCALE_X(MIN := 0, VALUE := #norm, MAX := 27648)'),
+  );
+  ok('выход: формула', (await p.textContent('#sgForm')) === 'значение / 100 · 27648', await p.textContent('#sgForm'));
+  ok('выход: пять точек', (await p.locator('#sgRows tr').count()) === 5);
+  await p.fill('#sgLo', '100');
+  await p.fill('#sgHi', '0');
+  ok(
+    'выход: обратная шкала',
+    (await v('sgX')) === '4,8' && (await v('sgY')) === '95' && (await code()).includes('VALUE := 1.0 - #norm'),
+    await v('sgY'),
+  );
+  await p.reload();
+  ok('выход запоминается', (await v('sgX')) === '4,8' && (await p.getAttribute('[data-dir=out]', 'aria-pressed')) === 'true');
+  await p.tap('[data-dir=in]');
+  ok('у входа свои числа', (await v('sgX')) === '10,5' && (await v('sgHi')) === '16' && (await names()) === 'бар|бар', await v('sgX'));
+
   await p.tap('#menuBtn');
   await p.tap('#srcBtn');
   ok('источники открываются из меню', (await p.isVisible('#src')) && !(await p.isVisible('#menu')) && !(await p.isVisible('#signal')));
   ok(
     'источники: у каждого документа издание',
-    await p.evaluate(() => [...document.querySelectorAll('.docs li')].every((e) => /\d\d\/20\d\d/.test(e.textContent))),
+    await p.evaluate(() => [...document.querySelectorAll('.docs li')].every((e) => /\d\d[./]20\d\d/.test(e.textContent))),
   );
   ok('ссылки только здесь', await p.evaluate(() => [...document.querySelectorAll('a[href^=http]')].every((a) => a.closest('#src'))));
   await p.goBack();
@@ -243,7 +377,9 @@ const LIMIT = {
   for (const w of [320, 360, 393, 768, 1280]) {
     await p.setViewportSize({ width: w, height: 800 });
     const r = await p.evaluate(() => ({
-      wide: document.documentElement.scrollWidth > innerWidth,
+      wide:
+        document.documentElement.scrollWidth > innerWidth ||
+        (innerWidth >= 360 && [...document.querySelectorAll('#signal .tw')].some((e) => e.scrollWidth > e.clientWidth)),
       cut: [...document.querySelectorAll('nav.toc a, #signal button, #signal input, #signal label')]
         .filter((e) => e.scrollWidth > e.clientWidth + 1)
         .map((e) => e.textContent || e.id),

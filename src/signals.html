@@ -3,8 +3,12 @@
 
   <div class="calc">
     <div class="panel">
+      <div class="seg" role="group" aria-label="Вход или выход">
+        <button type="button" data-dir="in" aria-pressed="true">Вход</button>
+        <button type="button" data-dir="out" aria-pressed="false">Выход</button>
+      </div>
       <div class="wstep">
-        <h3 id="sgT">Сигнал датчика</h3>
+        <h3 id="sgT">Сигнал</h3>
         <div class="choices sig" role="group" aria-labelledby="sgT">
           <button class="choice" type="button" data-sig="ma4" aria-pressed="true"><b>4–20 мА</b></button>
           <button class="choice" type="button" data-sig="ma0" aria-pressed="false"><b>0–20 мА</b></button>
@@ -15,44 +19,14 @@
         <p class="hint" id="sgDead" hidden>У этого сигнала обрыв по коду не виден: диагностика Wire break есть только у 4–20 мА и 1–5 В.</p>
       </div>
       <div class="wstep">
-        <h3>Шкала датчика</h3>
+        <h3>Шкала</h3>
         <div class="fields">
           <label class="fl" for="sgLo">Минимум<input type="text" inputmode="decimal" autocomplete="off" id="sgLo" value="0" data-step="1"></label>
           <label class="fl" for="sgHi">Максимум<input type="text" inputmode="decimal" autocomplete="off" id="sgHi" value="10" data-step="1"></label>
           <div class="unit">
             <label class="fl" for="sgUnit">Единица</label>
             <input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="12" id="sgOwn" aria-label="Своя единица" hidden>
-            <select id="sgUnit">
-              <optgroup label="Давление">
-                <option value="bar">бар</option>
-                <option value="mbar">мбар</option>
-                <option value="Pa">Па</option>
-                <option value="kPa">кПа</option>
-                <option value="MPa">МПа</option>
-                <option value="at">кгс/см²</option>
-                <option value="mmH2O">мм вод. ст.</option>
-              </optgroup>
-              <optgroup label="Температура">
-                <option value="C">°C</option>
-                <option value="F">°F</option>
-                <option value="K">K</option>
-              </optgroup>
-              <optgroup label="Расход">
-                <option value="m3h">м³/ч</option>
-                <option value="Nm3h">Нм³/ч</option>
-                <option value="lmin">л/мин</option>
-                <option value="th">т/ч</option>
-                <option value="kgh">кг/ч</option>
-              </optgroup>
-              <optgroup label="Уровень">
-                <option value="m">м</option>
-                <option value="mm">мм</option>
-              </optgroup>
-              <optgroup label="Проценты">
-                <option value="pct">%</option>
-              </optgroup>
-              <option value="own">Своя единица</option>
-            </select>
+            <button class="pick" type="button" id="sgUnit" value="bar" aria-haspopup="dialog"><span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
           </div>
         </div>
       </div>
@@ -76,6 +50,15 @@
         </table></div>
       </div>
 
+      <div class="card" id="sgNeBox">
+        <h4>Пороги датчика по NAMUR NE 43</h4>
+        <div class="tw"><table>
+          <thead><tr><th class="num">мА</th><th class="num">Код</th><th>Датчик</th></tr></thead>
+          <tbody id="sgNe"></tbody>
+        </table></div>
+        <p class="note">Редакция 2021 года добавила запас для контроллера: неисправность уже при 20,8 мА и выше (код 29030) и при 3,7 мА и ниже (код −518). Порог обрыва у модуля свой.</p>
+      </div>
+
       <details class="acc" id="sgCodeBox">
         <summary>Код SCL с этими числами</summary>
         <div class="acc-body">
@@ -87,4 +70,46 @@
       </details>
     </div>
   </div>
+  <dialog class="menu units" id="sgUnits" aria-labelledby="sgUnitsT">
+    <div class="menu-h">
+      <h2 id="sgUnitsT">Единица</h2>
+      <button class="iconbtn" id="sgUnitsX" type="button" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <button class="btn" type="button" data-unit="pct">%</button>
+    <div>
+      <div class="u-grid" role="group" aria-labelledby="sgU0">
+        <h3 id="sgU0">Давление</h3>
+        <button class="btn" type="button" data-unit="bar">бар</button>
+        <button class="btn" type="button" data-unit="mbar">мбар</button>
+        <button class="btn" type="button" data-unit="Pa">Па</button>
+        <button class="btn" type="button" data-unit="kPa">кПа</button>
+        <button class="btn" type="button" data-unit="MPa">МПа</button>
+        <button class="btn" type="button" data-unit="at">кгс/см²</button>
+        <button class="btn" type="button" data-unit="mmH2O">мм вод. ст.</button>
+        <button class="btn" type="button" data-unit="mmHg">мм рт. ст.</button>
+        <button class="btn" type="button" data-unit="psi">psi</button>
+      </div>
+      <div class="u-grid" role="group" aria-labelledby="sgU1">
+        <h3 id="sgU1">Расход</h3>
+        <button class="btn" type="button" data-unit="m3h">м³/ч</button>
+        <button class="btn" type="button" data-unit="Nm3h">Нм³/ч</button>
+        <button class="btn" type="button" data-unit="lmin">л/мин</button>
+        <button class="btn" type="button" data-unit="ls">л/с</button>
+        <button class="btn" type="button" data-unit="th">т/ч</button>
+        <button class="btn" type="button" data-unit="kgh">кг/ч</button>
+      </div>
+      <div class="u-grid" role="group" aria-labelledby="sgU2">
+        <h3 id="sgU2">Температура</h3>
+        <button class="btn" type="button" data-unit="C">°C</button>
+        <button class="btn" type="button" data-unit="F">°F</button>
+        <button class="btn" type="button" data-unit="K">K</button>
+      </div>
+      <div class="u-grid" role="group" aria-labelledby="sgU3">
+        <h3 id="sgU3">Уровень</h3>
+        <button class="btn" type="button" data-unit="m">м</button>
+        <button class="btn" type="button" data-unit="mm">мм</button>
+      </div>
+    </div>
+    <button class="btn" type="button" data-unit="own">Своя единица</button>
+  </dialog>
 </section>

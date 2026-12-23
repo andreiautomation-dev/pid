@@ -37,7 +37,7 @@ const n = (s) =>
     p.evaluate(() => ({
       v: document.documentElement.dataset.view,
       seen: ['tune', 'box', 'ref'].filter((i) => document.getElementById(i).getBoundingClientRect().height > 0).join(),
-      cur: [...document.querySelectorAll('[aria-current]')].map((e) => e.dataset.tab).join(),
+      cur: [...document.querySelectorAll('[data-tab][aria-current]')].map((e) => e.dataset.tab).join(),
       hash: location.hash,
       y: Math.round(scrollY),
     }));

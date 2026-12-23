@@ -106,6 +106,19 @@ const ok = (n, c, x = '') => {
       }
     }
     await both('tiles', "window.pidApp.show('home')");
+    for (const dir of ['in', 'out'])
+      for (const s of ['ma4', 'ma0', 'v10', 'v1', 'pm10'])
+        for (const n of [13824, 30000, 32767, -500, -1000, -7000, -32768])
+          await both(
+            `signal ${dir} ${s} ${n}`,
+            `for (const q of ['[data-dir=${dir}]', '[data-sig=${s}]']) document.querySelector(q).click(); { const e = document.getElementById('sgN'); e.value = '${n}'; e.dispatchEvent(new Event('input')); }`,
+            `[...document.querySelectorAll('#sgSay, #sgRows td, #sgNe td')].map((e) => e.textContent)`,
+          );
+    ok(
+      'английский список единиц по алфавиту',
+      (await en.evaluate(() => [...document.querySelectorAll('.u-grid h3')].map((e) => e.textContent).join())) ===
+        'Flow,Level,Pressure,Temperature',
+    );
     const text = (sel) => `[...document.querySelectorAll('${sel}')].map((e) => e.textContent)`;
     for (const src of ['step', 'model', 'lvl', 'ult', 'none'])
       for (const goal of ['smooth', 'bal', 'fast'])

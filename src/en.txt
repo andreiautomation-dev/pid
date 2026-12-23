@@ -3433,9 +3433,6 @@ checking…
 Точно сбросить? Нажмите ещё раз
 Reset for sure? Press again
 
-Сигнал датчика
-Sensor signal
-
 <b>4–20 мА</b>
 <b>4–20 mA</b>
 
@@ -3453,9 +3450,6 @@ Sensor signal
 
 У этого сигнала обрыв по коду не виден: диагностика Wire break есть только у 4–20 мА и 1–5 В.
 With this signal the code does not show a broken wire: Wire break diagnostics exist only for 4–20 mA and 1–5 V.
-
-Шкала датчика
-Sensor scale
 
 <b>Код ПЛК</b>
 <b>PLC code</b>
@@ -3580,12 +3574,6 @@ C.1–C.3: limits of the ranges. 5.3: wire break limit of 1.185 or 3.6 mA.
 B.1, B.2: границы диапазонов. B.3: код при обрыве.
 B.1, B.2: limits of the ranges. B.3: code of a broken wire.
 
-5.1: границы диапазонов. 6.4: порог обрыва 3,6 мА у SM 331 AI 8 x 16 Bit.
-5.1: limits of the ranges. 6.4: wire break limit of 3.6 mA of SM 331 AI 8 x 16 Bit.
-
-Table A-21, A-159, A-160: границы диапазонов и код при обрыве. 8.7.5: NORM_X и SCALE_X.
-Table A-21, A-159, A-160: limits of the ranges and the code of a broken wire. 8.7.5: NORM_X and SCALE_X.
-
 2.14: у каких сигналов есть диагностика Wire break, где действует точность модуля.
 2.14: which signals have Wire break diagnostics, where the accuracy of the module applies.
 
@@ -3621,9 +3609,6 @@ Tuning, sandbox, handbook
 
 Масштабирование
 Scaling
-
-<b>Масштабирование.</b> мА или В, код ПЛК и ваши единицы, обрыв и выход за диапазон, код SCL.
-<b>Scaling.</b> mA or V, the PLC code and your units, a wire break and out of range, SCL code.
 
 Минимум и максимум шкалы должны быть разными числами.
 Min and Max of the scale must be different numbers.
@@ -3661,9 +3646,6 @@ kg/h
 мм
 mm
 
-Проценты
-Percent
-
 Минимум
 Min
 
@@ -3672,3 +3654,99 @@ Max
 
 Единица
 Unit
+
+Вход или выход
+Input or output
+
+Вход
+Input
+
+Сигнал
+Signal
+
+Пороги датчика по NAMUR NE 43
+Sensor limits by NAMUR NE 43
+
+Датчик
+Sensor
+
+Редакция 2021 года добавила запас для контроллера: неисправность уже при 20,8 мА и выше (код 29030) и при 3,7 мА и ниже (код −518). Порог обрыва у модуля свой.
+The 2021 edition adds a margin for the controller: 20.8 mA and above (code 29030) and 3.7 mA and below (code −518) already mean a failure. The module has its own wire break limit.
+
+неисправность
+failure
+
+измерение
+measurement
+
+Выход выдаёт от
+The output gives from
+
+Код не помещается в INT: программа должна ограничить задание.
+The code does not fit into INT: the program must limit the setpoint.
+
+Модуль задание не выполнит. S7-1500 и ET 200SP держат крайнее значение, SM 332 снимает выход до нуля, S7-1200 выдаёт Substitute value.
+The module does not follow the setpoint. S7-1500 and ET 200SP hold the limit value, SM 332 drops the output to zero, S7-1200 gives the Substitute value.
+
+S7-1500, S7-1200 и SM 332 выдают до
+S7-1500, S7-1200 and SM 332 give up to
+
+мА, ET 200SP не больше 21 мА.
+mA, ET 200SP no more than 21 mA.
+
+Модуль выдаёт до
+The module gives up to
+
+В.
+V.
+
+Модуль выдаёт до −11,76 В.
+The module gives down to −11.76 V.
+
+S7-1500, S7-1200 и SM 332 опускают ток до 0 мА, ET 200SP не ниже 3,6 мА.
+S7-1500, S7-1200 and SM 332 lower the current down to 0 mA, ET 200SP not below 3.6 mA.
+
+Модуль опускает напряжение до 0 В.
+The module lowers the voltage down to 0 V.
+
+Отрицательного сигнала у этого выхода нет: останется 0
+This output has no negative signal: it stays at 0
+
+(значение
+(value
+
+5.1, 5.2: границы диапазонов входов и выходов. 6.4: порог обрыва 3,6 мА у SM 331 AI 8 x 16 Bit.
+5.1, 5.2: limits of the input and output ranges. 6.4: wire break limit of 3.6 mA of SM 331 AI 8 x 16 Bit.
+
+Table A-21, A-159, A-160: границы диапазонов и код при обрыве. A-161, A-162: выходы. 8.5.8, 8.7.5: LIMIT, NORM_X и SCALE_X.
+Table A-21, A-159, A-160: limits of the ranges and the code at a wire break. A-161, A-162: outputs. 8.5.8, 8.7.5: LIMIT, NORM_X and SCALE_X.
+
+C.2, C.3: границы выходов, что выдаёт модуль за ними.
+C.2, C.3: limits of the outputs, what the module gives beyond them.
+
+B.2, B.3: границы выходов, ток от 3,6 до 21 мА.
+B.2, B.3: limits of the outputs, current from 3.6 to 21 mA.
+
+2.4.6, 14.1.5: пороги NAMUR NE 43: 3,6, 3,8, 20,5 и 21 мА.
+2.4.6, 14.1.5: NAMUR NE 43 limits: 3.6, 3.8, 20.5 and 21 mA.
+
+Siemens Industry Online Support, NE 43 от 26.07.2021, <a href="https://support.industry.siemens.com/cs/ww/en/view/109971742" target="_blank" rel="noopener">SIOS 109971742</a>
+Siemens Industry Online Support, NE 43 of 26 July 2021, <a href="https://support.industry.siemens.com/cs/ww/en/view/109971742" target="_blank" rel="noopener">SIOS 109971742</a>
+
+Запас 0,1 и 0,2 мА для контроллера. Прочитано в выдержке из поиска, сама страница не открылась.
+Margins of 0.1 and 0.2 mA for the controller. Read in a search excerpt, the page itself did not open.
+
+<b>Масштабирование.</b> Вход или выход: мА или В, код ПЛК и ваши единицы, обрыв, пороги NAMUR, код SCL.
+<b>Scaling.</b> Input or output: mA or V, the PLC code and your units, a wire break, NAMUR limits, SCL code.
+
+мм рт. ст.
+mmHg
+
+л/с
+l/s
+
+Закрыть
+Close
+
+Единица:
+Unit:

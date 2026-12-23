@@ -246,6 +246,9 @@ nav.toc a:hover {
 html {
   scroll-padding-top: calc(62px + env(safe-area-inset-top, 0px));
 }
+section[data-view] {
+  scroll-margin-top: 20px;
+} /* opened by its address, a section starts at the very top */
 nav.toc a,
 nav.toc button {
   scroll-margin-top: calc(-62px - env(safe-area-inset-top, 0px));
@@ -647,6 +650,10 @@ label.fl input[aria-invalid='true'] {
 .pill.na {
   background: var(--soft);
   color: var(--muted);
+}
+#sgNe tr[aria-current] td {
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  font-weight: 600;
 }
 #tbl tr {
   cursor: pointer;
@@ -1557,6 +1564,7 @@ select.usel {
 .unit {
   display: grid;
   grid-template: auto 34px / 1fr;
+  align-content: start;
   gap: 3px 0;
 }
 .unit:has(input:not([hidden])) {
@@ -1575,16 +1583,36 @@ select.usel {
   background: var(--paper);
   color: var(--ink);
 }
-.unit select {
-  padding-block: 4px;
+.pick {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-width: 0;
+  font: 500 0.95rem var(--f-body);
+  padding: 0 4px 0 8px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
 }
-.unit input:not([hidden]) + select {
-  font-size: 0;
-  padding: 0;
+.pick span {
+  overflow: hidden;
+  white-space: nowrap;
+}
+.pick svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+.unit input:not([hidden]) + .pick {
+  padding: 0 4px;
   border-left: 0;
   border-radius: 0 5px 5px 0;
 }
-
 /* Scaling: the three readings of one signal, side by side also on a phone */
 .sig3 {
   display: grid;
@@ -1643,6 +1671,10 @@ select.usel {
     font-size: 1.1rem;
     padding: 10px 6px;
   }
+  #signal :is(th, td) {
+    padding-inline: 6px;
+    font-size: min(0.84rem, 3.6vw);
+  }
 }
 
 /* Menu: a panel in the corner of its button */
@@ -1659,6 +1691,29 @@ select.usel {
   background: var(--card);
   color: var(--ink);
   overscroll-behavior: contain;
+}
+/* All units stand on one grid of three equal columns */
+.menu.units {
+  inset: 0;
+  height: fit-content;
+  margin: auto;
+  padding-bottom: 16px;
+}
+.u-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 14px 0;
+}
+.u-grid h3 {
+  grid-column: 1 / -1;
+  font: 500 0.84rem var(--f-body);
+  color: var(--muted);
+  margin: 0 0 -2px;
+}
+.units .btn {
+  width: 100%;
+  padding-inline: 2px;
 }
 .menu::backdrop {
   background: rgb(0 0 0 / 0.55);
