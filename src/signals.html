@@ -1,8 +1,5 @@
-<section id="plc" data-view="plc" hidden>
-  <div class="sec-head">
-    <h2>Аналоговый сигнал</h2>
-    <p>Введите ток или напряжение, код ПЛК или значение в своих единицах. Остальные два пересчитаются.</p>
-  </div>
+<section id="signal" data-view="signal" hidden>
+  <h2 class="sr">Масштабирование</h2>
 
   <div class="calc">
     <div class="panel">
@@ -20,9 +17,43 @@
       <div class="wstep">
         <h3>Шкала датчика</h3>
         <div class="fields">
-          <label class="fl" for="sgLo">начало<input type="text" inputmode="decimal" autocomplete="off" id="sgLo" value="0" data-step="1"></label>
-          <label class="fl" for="sgHi">конец<input type="text" inputmode="decimal" autocomplete="off" id="sgHi" value="10" data-step="1"></label>
-          <label class="fl" for="sgUnit">единицы<input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="12" id="sgUnit" value="бар"></label>
+          <label class="fl" for="sgLo">Минимум<input type="text" inputmode="decimal" autocomplete="off" id="sgLo" value="0" data-step="1"></label>
+          <label class="fl" for="sgHi">Максимум<input type="text" inputmode="decimal" autocomplete="off" id="sgHi" value="10" data-step="1"></label>
+          <div class="unit">
+            <label class="fl" for="sgUnit">Единица</label>
+            <input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="12" id="sgOwn" aria-label="Своя единица" hidden>
+            <select id="sgUnit">
+              <optgroup label="Давление">
+                <option value="bar">бар</option>
+                <option value="mbar">мбар</option>
+                <option value="Pa">Па</option>
+                <option value="kPa">кПа</option>
+                <option value="MPa">МПа</option>
+                <option value="at">кгс/см²</option>
+                <option value="mmH2O">мм вод. ст.</option>
+              </optgroup>
+              <optgroup label="Температура">
+                <option value="C">°C</option>
+                <option value="F">°F</option>
+                <option value="K">K</option>
+              </optgroup>
+              <optgroup label="Расход">
+                <option value="m3h">м³/ч</option>
+                <option value="Nm3h">Нм³/ч</option>
+                <option value="lmin">л/мин</option>
+                <option value="th">т/ч</option>
+                <option value="kgh">кг/ч</option>
+              </optgroup>
+              <optgroup label="Уровень">
+                <option value="m">м</option>
+                <option value="mm">мм</option>
+              </optgroup>
+              <optgroup label="Проценты">
+                <option value="pct">%</option>
+              </optgroup>
+              <option value="own">Своя единица</option>
+            </select>
+          </div>
         </div>
       </div>
     </div>
@@ -37,16 +68,6 @@
         <p class="sig-say" role="status"><span class="pill" id="sgPill"></span><span id="sgSay"></span></p>
       </div>
 
-      <div class="card" id="sgCodeBox">
-        <div class="code-head">
-          <h4>Код SCL с этими числами</h4>
-          <button class="btn" id="sgCopy" type="button">Скопировать код</button>
-        </div>
-        <pre class="code" id="sgCode"></pre>
-        <p class="note">Для S7-1200 и S7-1500. Составлен по описанию инструкций, в TIA Portal не компилировался.</p>
-        <p class="note">На S7-300/400 в SCL нет NORM_X, там считайте по формуле: <span class="mono" id="sgForm"></span></p>
-      </div>
-
       <div class="card" id="sgTabBox">
         <h4>Точки для проверки калибратором</h4>
         <div class="tw"><table>
@@ -54,6 +75,16 @@
           <tbody id="sgRows"></tbody>
         </table></div>
       </div>
+
+      <details class="acc" id="sgCodeBox">
+        <summary>Код SCL с этими числами</summary>
+        <div class="acc-body">
+          <pre class="code" id="sgCode"></pre>
+          <div><button class="btn" id="sgCopy" type="button">Скопировать код</button></div>
+          <p class="note">Для S7-1200 и S7-1500. Составлен по описанию инструкций, в TIA Portal не компилировался.</p>
+          <p class="note">На S7-300/400 в SCL нет NORM_X, там считайте по формуле: <span class="mono" id="sgForm"></span></p>
+        </div>
+      </details>
     </div>
   </div>
 </section>

@@ -21,7 +21,7 @@ const n = (s) =>
   const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] });
   const PC = { viewport: { width: 1360, height: 900 } },
     TEL = { viewport: { width: 360, height: 740 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true };
-  const open = async (o, url = page, init) => {
+  const open = async (o, url = page + '#tune', init) => {
     const p = await (await b.newContext(o)).newPage();
     p.setDefaultTimeout(5000);
     p.on('pageerror', (e) => errs.push(e.message));
@@ -49,7 +49,7 @@ const n = (s) =>
   const tabs = async () => {
     const p = await open(PC);
     let v = await view(p);
-    ok('первой открыта «Настройка»', v.v === 'tune' && v.seen === 'tune' && v.cur === 'tune', JSON.stringify(v));
+    ok('открывается «Настройка»', v.v === 'tune' && v.seen === 'tune' && v.cur === 'tune', JSON.stringify(v));
     await p.evaluate(() => scrollTo({ top: 400, behavior: 'instant' }));
     await p.click('[data-tab=ref]');
     v = await view(p);
@@ -73,10 +73,6 @@ const n = (s) =>
               .data.some((x) => x),
         )),
     );
-    await p.goto('about:blank');
-    await p.goto(page);
-    await p.waitForTimeout(300);
-    ok('после возврата открыта последняя вкладка', (await view(p)).seen === 'box');
     const id = await p.evaluate(() => document.querySelector('#ref details.acc[id]')?.id || document.querySelector('#ref details [id]').id);
     await p.goto('about:blank');
     await p.goto(page + '#' + id);
@@ -144,47 +140,6 @@ const n = (s) =>
       'прогон ждёт, пока открыта другая вкладка, и продолжается',
       a === a2 && n(a3) - n(a) < 0.4 && n(await t()) - n(a) > 0.5,
       [a, a2, a3, await t()].join(' / '),
-    );
-  };
-
-  /* The Back button of a phone goes to the previous tab, and only from the first one out of the app */
-  const back = async () => {
-    const p = await open(TEL, page + '#tune');
-    const to = async (f) => {
-      await f();
-      await p.waitForTimeout(150);
-      return view(p);
-    };
-    await p.evaluate(() => scrollTo({ top: 300, behavior: 'instant' }));
-    await p.click('[data-tab=box]');
-    await p.click('[data-tab=ref]');
-    const one = await to(() => p.goBack()),
-      two = await to(() => p.goBack());
-    ok('«Назад» возвращает по вкладкам', one.seen === 'box' && one.cur === 'box' && two.seen === 'tune', one.seen + ' ' + two.seen);
-    ok('и на то же место', Math.abs(two.y - 300) < 2, two.y);
-    const fwd = await to(() => p.goForward());
-    ok('«Вперёд» тоже', fwd.seen === 'box', fwd.seen);
-    await p.click('[data-tab=tune]');
-    await p.evaluate(() => document.querySelector('main a[href="#symptoms"]').click());
-    await p.waitForTimeout(150);
-    const link = await view(p),
-      from = await to(() => p.goBack());
-    ok(
-      'из раздела по ссылке обратно в расчёт',
-      link.seen === 'ref' && link.hash === '#symptoms' && from.seen === 'tune',
-      JSON.stringify([link, from]),
-    );
-    await p.evaluate(() => document.getElementById('toBox').click());
-    const again = await to(() => p.goBack());
-    ok('из песочницы обратно в расчёт', again.seen === 'tune', again.seen);
-    const len = await p.evaluate(() => history.length);
-    await p.click('[data-tab=tune]');
-    ok('та же вкладка не добавляет шаг', (await p.evaluate(() => history.length)) === len);
-    const q = await open(TEL, page + '#symptoms');
-    ok(
-      'открытие по ссылке не добавляет шаг',
-      (await q.evaluate(() => history.length)) === 2 && (await view(q)).seen === 'ref',
-      await q.evaluate(() => history.length),
     );
   };
 
@@ -801,7 +756,7 @@ const n = (s) =>
       await new Promise((z) => setTimeout(z, 2500));
       x.abort();
     });
-    await p.goto(page, { waitUntil: 'commit' });
+    await p.goto(page + '#tune', { waitUntil: 'commit' });
     await p.waitForTimeout(1200);
     const f = await p.evaluate(() => performance.getEntriesByName('first-contentful-paint')[0]?.startTime ?? 1e9);
     ok(
@@ -993,7 +948,7 @@ const n = (s) =>
             : null,
       };
     };
-    const [p, q] = await Promise.all([open(PC, page, init), open(PC, orig, init)]);
+    const [p, q] = await Promise.all([open(PC, page + '#tune', init), open(PC, orig, init)]);
     const f = (g) => g.evaluate(() => (document.getElementById('photoBox').getBoundingClientRect().height > 40 ? 'показан' : 'скрыт'));
     await p.waitForTimeout(300);
     const [x, y] = [await f(p), await f(q)];
@@ -1090,7 +1045,6 @@ const n = (s) =>
     use('search', search),
     use('lazy', lazy),
     use('input', input),
-    use('back', back),
     use('siemens', siemens),
   ]);
   const ax = async (o, dark) => {

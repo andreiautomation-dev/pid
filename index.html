@@ -8,6 +8,7 @@
 <script>
 /* Before the first screen, so it does not blink. Dark unless chosen otherwise, the rest is in menu.js */
 try { var t = localStorage.getItem('pid-ui-theme'); if (t === 'light' || (t === 'auto' && matchMedia('(prefers-color-scheme: light)').matches)) document.documentElement.setAttribute('data-ui', 'light'); } catch (e) {}
+document.documentElement.dataset.view = location.hash.slice(1) || 'home'; /* a section opened by its address does not show the tiles first */
 </script>
 <script>
 /* Each language has its own page. The app always starts from the Russian one, which hands over at once: nothing below runs or shows */
@@ -46,7 +47,7 @@ try { if (document.documentElement.lang === 'ru' && localStorage.getItem('pid-la
 .newver[hidden] { display: none; }
 </style>
 <style>
-/* One app with four tabs: calculator, sandbox, handbook, PLC tools. The sandbox has styles of its own */
+/* The menu of tiles and the sections. The sandbox has styles of its own */
 :root {
   --paper: #f3f6f8;
   --card: #ffffff;
@@ -246,7 +247,7 @@ nav.toc {
 }
 nav.toc .inner {
   display: grid;
-  grid-template-columns: repeat(4, minmax(max-content, 1fr)) auto;
+  grid-template-columns: auto repeat(3, minmax(max-content, 1fr)) auto;
   align-items: center;
   gap: 4px;
   padding-block: 6px;
@@ -268,6 +269,24 @@ nav.toc a {
     font-size: min(0.88rem, 3.9vw);
     padding-inline: 0;
   }
+}
+/* The menu shows the name of the app, the PID section its tabs, any other section its name */
+.logo {
+  width: 32px;
+  height: 32px;
+  margin: 2px;
+}
+#where {
+  grid-column: 2 / 5;
+  font: 600 1.2rem var(--f-display);
+  padding-left: 8px;
+}
+#where:empty,
+:root[data-view='home'] #homeBtn,
+:root:not([data-view='home']) .logo,
+:root:not([data-view='home']) #home,
+:root:not([data-view='tune'], [data-view='box'], [data-view='ref']) nav.toc a {
+  display: none;
 }
 nav.toc a:hover {
   color: var(--ink);
@@ -1500,7 +1519,122 @@ select.usel {
   stroke-linecap: round;
 }
 
-/* PLC: the three readings of one signal, side by side also on a phone */
+/* The menu: one screen of a phone, the tiles grow with it */
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+}
+.tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-height: clamp(108px, 15dvh, 148px);
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--card);
+  color: var(--ink);
+  text-decoration: none;
+  overflow: hidden;
+}
+.tile:hover {
+  border-color: var(--accent);
+}
+.tile b {
+  margin-top: auto;
+  font: 600 min(1.15rem, 3.6vw) / 1.2 var(--f-display);
+}
+.tile span {
+  font-size: 0.8rem;
+  line-height: 1.35;
+  color: var(--muted);
+}
+.tile svg {
+  width: 30px;
+  height: 30px;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.tile.main,
+.tile:last-child:nth-child(even) {
+  grid-column: 1 / -1;
+}
+.tile.main {
+  min-height: clamp(150px, 25dvh, 220px);
+  padding: 18px;
+  border: 0;
+  background: linear-gradient(120deg, #0d6e8c, #1a62cf 60%, #1a4fc4);
+  color: #fff;
+}
+.tile.main b {
+  font-size: 2rem;
+}
+.tile.main span {
+  font-size: 0.92rem;
+  color: #e3f0ff;
+}
+.tile.main svg {
+  position: absolute;
+  top: 14px;
+  right: 18px;
+  width: auto;
+  height: calc(100% - 64px);
+  stroke: #fff;
+  stroke-width: 9;
+}
+.tile.main .sp {
+  stroke-width: 4;
+  stroke-dasharray: 4 14;
+  opacity: 0.7;
+}
+:root[data-view='home'] .pages {
+  padding-block: 16px;
+}
+.lead {
+  color: var(--muted);
+}
+
+/* The unit: a list, and in its place a field for a unit of one's own with the arrow of the list */
+.unit {
+  display: grid;
+  grid-template: auto 34px / 1fr;
+  gap: 3px 0;
+}
+.unit:has(input:not([hidden])) {
+  grid-template-columns: minmax(0, 1fr) 28px;
+}
+.unit label.fl {
+  display: block;
+  grid-column: 1 / -1;
+}
+.unit input {
+  min-width: 0;
+  font: 500 0.95rem var(--f-body);
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: 5px 0 0 5px;
+  background: var(--paper);
+  color: var(--ink);
+}
+.unit select {
+  padding-block: 4px;
+}
+.unit input:not([hidden]) + select {
+  font-size: 0;
+  padding: 0;
+  border-left: 0;
+  border-radius: 0 5px 5px 0;
+}
+
+/* Scaling: the three readings of one signal, side by side also on a phone */
 .sig3 {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1658,11 +1792,13 @@ select.usel {
 
 <nav class="toc gutter" aria-label="Разделы">
   <div class="inner">
+    <svg class="logo" viewBox="0 0 512 512" aria-hidden="true"><defs><linearGradient id="logoG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#21c6cd"/><stop offset=".5" stop-color="#1e91d3"/><stop offset="1" stop-color="#1957dc"/></linearGradient></defs><rect width="512" height="512" rx="112" fill="url(#logoG)"/><g fill="none" stroke="#fff" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"><path d="M76 96V416H430"/><path d="M79 388H100C150 388 170 318 186 253C202 188 214 142 239 142C266 142 277 200 291 253C300 288 310 297 324 297C340 297 349 275 358.5 253C366 236 374 228 385 228C406 228 414 253 436 253"/></g></svg>
+    <button class="iconbtn" id="homeBtn" type="button" data-tab="home" aria-label="Все разделы" title="Все разделы"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 4.500h5.500v5.500h-5.500zM14 4.500h5.500v5.500h-5.500zM4.500 14h5.500v5.500h-5.500zM14 14h5.500v5.500h-5.500z" stroke-linejoin="round"/></svg></button>
+    <b id="where" aria-hidden="true">Наладчик</b>
     <a href="#tune" data-tab="tune">Настройка</a>
-        <a href="#box" data-tab="box">Песочница</a>
-        <a href="#ref" data-tab="ref">Справочник</a>
-        <a href="#plc" data-tab="plc">ПЛК</a>
-        <button class="iconbtn" id="menuBtn" type="button" aria-label="Меню" title="Меню" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <a href="#box" data-tab="box">Песочница</a>
+    <a href="#ref" data-tab="ref">Справочник</a>
+    <button class="iconbtn" id="menuBtn" type="button" aria-label="Меню" title="Меню" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
 </nav>
 
@@ -1689,7 +1825,21 @@ window.addEventListener('error', function (e) {
 });
 </script>
 
-<section id="tune" data-view="tune">
+<section id="home" data-view="home">
+  <h2 class="sr">Наладчик</h2>
+  <div class="tiles">
+    <a class="tile main" href="#tune" data-tab="tune">
+      <svg viewBox="60 120 400 290" aria-hidden="true"><path class="sp" d="M79 253H450"/><path d="M79 388H100C150 388 170 318 186 253C202 188 214 142 239 142C266 142 277 200 291 253C300 288 310 297 324 297C340 297 349 275 358.5 253C366 236 374 228 385 228C406 228 414 253 450 253"/></svg>
+      <b>ПИД</b><span>Настройка, песочница, справочник</span>
+    </a>
+    <a class="tile" href="#signal" data-tab="signal">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16h16M7.500 16.500L18 6"/><circle cx="12.750" cy="11.250" r="1.900"/></svg>
+      <b>Масштабирование</b><span>4–20 мА, 0–10 В и код ПЛК</span>
+    </a>
+  </div>
+</section>
+
+<section id="tune" data-view="tune" hidden>
   <div class="sec-head">
     <h2>Настройка за три шага</h2>
     <p>Сначала здесь пример. Замените его своими данными, страница их запомнит.</p>
@@ -2485,11 +2635,8 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
   </div>
 </section>
 
-<section id="plc" data-view="plc" hidden>
-  <div class="sec-head">
-    <h2>Аналоговый сигнал</h2>
-    <p>Введите ток или напряжение, код ПЛК или значение в своих единицах. Остальные два пересчитаются.</p>
-  </div>
+<section id="signal" data-view="signal" hidden>
+  <h2 class="sr">Масштабирование</h2>
 
   <div class="calc">
     <div class="panel">
@@ -2507,9 +2654,43 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
       <div class="wstep">
         <h3>Шкала датчика</h3>
         <div class="fields">
-          <label class="fl" for="sgLo">начало<input type="text" inputmode="decimal" autocomplete="off" id="sgLo" value="0" data-step="1"></label>
-          <label class="fl" for="sgHi">конец<input type="text" inputmode="decimal" autocomplete="off" id="sgHi" value="10" data-step="1"></label>
-          <label class="fl" for="sgUnit">единицы<input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="12" id="sgUnit" value="бар"></label>
+          <label class="fl" for="sgLo">Минимум<input type="text" inputmode="decimal" autocomplete="off" id="sgLo" value="0" data-step="1"></label>
+          <label class="fl" for="sgHi">Максимум<input type="text" inputmode="decimal" autocomplete="off" id="sgHi" value="10" data-step="1"></label>
+          <div class="unit">
+            <label class="fl" for="sgUnit">Единица</label>
+            <input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="12" id="sgOwn" aria-label="Своя единица" hidden>
+            <select id="sgUnit">
+              <optgroup label="Давление">
+                <option value="bar">бар</option>
+                <option value="mbar">мбар</option>
+                <option value="Pa">Па</option>
+                <option value="kPa">кПа</option>
+                <option value="MPa">МПа</option>
+                <option value="at">кгс/см²</option>
+                <option value="mmH2O">мм вод. ст.</option>
+              </optgroup>
+              <optgroup label="Температура">
+                <option value="C">°C</option>
+                <option value="F">°F</option>
+                <option value="K">K</option>
+              </optgroup>
+              <optgroup label="Расход">
+                <option value="m3h">м³/ч</option>
+                <option value="Nm3h">Нм³/ч</option>
+                <option value="lmin">л/мин</option>
+                <option value="th">т/ч</option>
+                <option value="kgh">кг/ч</option>
+              </optgroup>
+              <optgroup label="Уровень">
+                <option value="m">м</option>
+                <option value="mm">мм</option>
+              </optgroup>
+              <optgroup label="Проценты">
+                <option value="pct">%</option>
+              </optgroup>
+              <option value="own">Своя единица</option>
+            </select>
+          </div>
         </div>
       </div>
     </div>
@@ -2524,16 +2705,6 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
         <p class="sig-say" role="status"><span class="pill" id="sgPill"></span><span id="sgSay"></span></p>
       </div>
 
-      <div class="card" id="sgCodeBox">
-        <div class="code-head">
-          <h4>Код SCL с этими числами</h4>
-          <button class="btn" id="sgCopy" type="button">Скопировать код</button>
-        </div>
-        <pre class="code" id="sgCode"></pre>
-        <p class="note">Для S7-1200 и S7-1500. Составлен по описанию инструкций, в TIA Portal не компилировался.</p>
-        <p class="note">На S7-300/400 в SCL нет NORM_X, там считайте по формуле: <span class="mono" id="sgForm"></span></p>
-      </div>
-
       <div class="card" id="sgTabBox">
         <h4>Точки для проверки калибратором</h4>
         <div class="tw"><table>
@@ -2541,17 +2712,25 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
           <tbody id="sgRows"></tbody>
         </table></div>
       </div>
+
+      <details class="acc" id="sgCodeBox">
+        <summary>Код SCL с этими числами</summary>
+        <div class="acc-body">
+          <pre class="code" id="sgCode"></pre>
+          <div><button class="btn" id="sgCopy" type="button">Скопировать код</button></div>
+          <p class="note">Для S7-1200 и S7-1500. Составлен по описанию инструкций, в TIA Portal не компилировался.</p>
+          <p class="note">На S7-300/400 в SCL нет NORM_X, там считайте по формуле: <span class="mono" id="sgForm"></span></p>
+        </div>
+      </details>
     </div>
   </div>
 </section>
 
 <section id="src" data-view="src" hidden>
-  <div class="sec-head">
-    <h2>Источники</h2>
-    <p>По каким документам сверены данные. Список виден и без интернета, ссылка SIOS открывает документ на сайте Siemens.</p>
-  </div>
+  <h2 class="sr">Источники</h2>
+  <p class="lead">По каким документам сверены данные. Список виден и без интернета, ссылка SIOS открывает документ на сайте Siemens.</p>
   <div class="card">
-    <h3>Аналоговый сигнал</h3>
+    <h3>Масштабирование</h3>
     <ul class="docs">
       <li><b>S7-1500 AI 8xU/I/RTD/TC ST</b><span>Equipment Manual, 11/2026, A5E03484864-AF, <a href="https://support.industry.siemens.com/cs/ww/en/view/59193205" target="_blank" rel="noopener">SIOS 59193205</a></span>
         <p>C.1–C.3: границы диапазонов. 5.3: порог обрыва 1,185 или 3,6 мА.</p></li>
@@ -3531,7 +3710,7 @@ textarea {
       <button class="switch" id="awake" type="button" role="switch" aria-checked="false" aria-labelledby="awakeT"></button>
     </div>
     <div class="m-item m-line">
-      <span>Наладчик<small>Версия 1.8 (23.12.2026)</small><small id="updateMsg" role="status"></small></span>
+      <span>Наладчик<small>Версия 1.9 (23.12.2026)</small><small id="updateMsg" role="status"></small></span>
       <button class="btn" id="update" type="button" hidden>Проверить</button>
     </div>
     <div class="m-item">
@@ -3541,7 +3720,7 @@ textarea {
           <p><b>Настройка.</b> Введите результат шагового теста или модель объекта и получите коэффициенты.</p>
           <p><b>Проверить в песочнице.</b> Кнопка под результатом показывает этот контур в движении: ход клапана и PV.</p>
           <p><b>Справочник.</b> Методы, структуры и признаки плохой настройки, поиск сверху.</p>
-          <p><b>ПЛК.</b> Аналоговый сигнал: мА или В, код ПЛК и ваши единицы, обрыв и выход за диапазон, код SCL.</p>
+          <p><b>Масштабирование.</b> мА или В, код ПЛК и ваши единицы, обрыв и выход за диапазон, код SCL.</p>
         </div>
       </details>
       <details class="mini">
@@ -4134,10 +4313,10 @@ const SCN = [
 ];
 </script>
 <script>
-/* One app, four tabs and a page of sources. This block switches them and carries an object and its settings between the calculator and the sandbox */
+/* A menu of tiles and the sections behind it. This block switches them and carries an object and its settings between the calculator and the sandbox */
 window.pidApp = (() => {
-  const VIEWS = ['tune', 'box', 'ref', 'plc', 'src'],
-    KEY = 'pid-view',
+  const VIEWS = ['home', 'tune', 'box', 'ref', 'signal', 'src'],
+    PID = ['tune', 'box', 'ref'],
     root = document.documentElement;
   const nice = (x) => {
     const m = 10 ** Math.floor(Math.log10(x)),
@@ -4149,13 +4328,19 @@ window.pidApp = (() => {
   const top = (y = 0) => window.scrollTo({ top: y, behavior: 'instant' });
   const scroll = {};
   let view = null,
-    home = 'tune' /* the tab the app has opened with */,
+    depth = 0 /* steps in the history above the menu */,
+    then = null /* the tab to open after a return in the history */,
     source = null; /* source = the sandbox state the calculator was opened from */
 
-  /* step: a tab the person has moved to is a new step for the Back button, otherwise the address is only corrected */
+  function put(how, id, d) {
+    try {
+      history[how]({ depth: d }, '', '#' + id);
+      depth = d;
+    } catch (e) {}
+  }
+  /* step: the Back button returns from here to the former place */
   function show(v, step = true) {
     if (!VIEWS.includes(v) || v === view) return;
-    const first = !view;
     if (view) scroll[view] = window.scrollY;
     view = v;
     root.dataset.view = v;
@@ -4163,30 +4348,37 @@ window.pidApp = (() => {
       e.hidden = e.dataset.view !== v;
     });
     document.getElementById('pages').hidden = v === 'box';
-    document.querySelectorAll('[data-tab]').forEach((e) => {
+    document.getElementById('where').textContent = PID.includes(v) ? '' : document.querySelector(`#${v} h2`).textContent;
+    document.querySelectorAll('nav a').forEach((e) => {
       if (e.dataset.tab === v) e.setAttribute('aria-current', 'page');
       else e.removeAttribute('aria-current');
     });
     window.pidBox?.sleep(v !== 'box');
-    if (v === 'tune') window.pidTune?.shown(first);
+    if (v === 'tune') window.pidTune?.shown();
     else document.getElementById('mbar').hidden = true;
     top(scroll[v]);
-    if (v !== 'src')
-      /* opened from the menu for a moment: the app starts with a tab */
-      try {
-        localStorage.setItem(KEY, v);
-      } catch (e) {}
-    if (step)
-      try {
-        history.pushState(null, '', '#' + v);
-      } catch (e) {}
+    if (step) put('pushState', v, depth + 1);
   }
-  /* Each tab keeps its own place; a reload is left to the browser */
+  /* The menu lies at the bottom of the history. The tabs of one section replace each other, so one Back leads to the menu from any of them */
+  function go(v) {
+    const d = v === 'home' ? 0 : PID.includes(v) && PID.includes(view) ? 1 : depth + 1;
+    if (d < depth) {
+      then = v;
+      history.go(d - depth);
+    } else {
+      show(v, false);
+      put(d > depth ? 'pushState' : 'replaceState', v, d);
+    }
+  }
+  const viewOf = (id) => (VIEWS.includes(id) ? id : (id && document.getElementById(id)?.closest('[data-view]')?.id) || 'home');
+  /* Each view keeps its own place; a reload is left to the browser */
   history.scrollRestoration = 'manual';
   addEventListener('pagehide', () => (history.scrollRestoration = 'auto'));
-  addEventListener('popstate', () => {
-    const id = location.hash.slice(1);
-    show(VIEWS.includes(id) ? id : document.getElementById(id)?.closest('[data-view]')?.id || home, false);
+  addEventListener('popstate', (e) => {
+    depth = e.state?.depth || 0;
+    if (then) put('replaceState', then, depth);
+    then = null;
+    show(viewOf(location.hash.slice(1)), false);
   });
   /* Fonts come after the first screen: a canvas does not repaint its text by itself */
   document.fonts?.addEventListener?.('loadingdone', () => {
@@ -4196,7 +4388,7 @@ window.pidApp = (() => {
   document.querySelectorAll('[data-tab]').forEach((e) =>
     e.addEventListener('click', (ev) => {
       ev.preventDefault();
-      show(e.dataset.tab);
+      go(e.dataset.tab);
     }),
   );
 
@@ -4393,6 +4585,18 @@ window.pidApp = (() => {
     document.querySelector(`.gfx[data-g="${g}"]`).closest('.gcard').append(b);
   }
 
+  /* The first tap on a number selects it, so typing replaces it; the next tap puts the cursor. The browser sets the cursor itself
+     between the two events, so the selection comes last */
+  let fresh = null;
+  addEventListener('pointerdown', (e) => {
+    const el = e.composedPath()[0];
+    fresh = el.matches?.('input[inputmode]:not(:focus)') ? el : null;
+  });
+  addEventListener('click', (e) => {
+    if (fresh && fresh === e.composedPath()[0] && fresh.selectionStart === fresh.selectionEnd) fresh.select();
+    fresh = null;
+  });
+
   /* A table or a listing wider than the screen can be scrolled from the keyboard */
   const wide = new ResizeObserver((l) =>
     l.forEach(({ target: e }) => {
@@ -4406,14 +4610,15 @@ window.pidApp = (() => {
   document.querySelectorAll('.tw, pre.code').forEach((e) => wide.observe(e));
 
   function start() {
-    if (view) return; /* a link to a section has already chosen the tab */
-    let v = location.hash.slice(1);
-    if (!VIEWS.includes(v))
-      try {
-        v = localStorage.getItem(KEY);
-      } catch (e) {}
-    home = VIEWS.includes(v) ? v : 'tune';
-    show(home, false);
+    const id = location.hash.slice(1),
+      v = viewOf(id);
+    if (history.state?.depth >= 0) depth = history.state.depth; /* a reload */
+    else {
+      put('replaceState', 'home', 0);
+      if (v !== 'home') put('pushState', id, 1);
+    }
+    if (v === 'home' || v === id) show(v, false);
+    else window.pidTune.openTarget(id, false);
   }
   return { show, start, canTry, tryOut, calculate, about, dec: root.lang === 'en' ? '.' : ',' };
 })();
@@ -5896,10 +6101,9 @@ window.pidApp = (() => {
   })();
 
   /* ---------- links into collapsed reference sections ---------- */
-  function openTarget(id, step = false) {
-    const el = id && document.getElementById(id),
-      view = el && el.closest('[data-view]');
-    if (!el) return;
+  function openTarget(id, step) {
+    const el = document.getElementById(id),
+      view = el.closest('[data-view]');
     if (view) window.pidApp.show(view.dataset.view, step);
     if (view && view.id === 'ref' && window.pidFind) window.pidFind.clear();
     let d = el.closest('details');
@@ -5913,26 +6117,24 @@ window.pidApp = (() => {
   }
   document.addEventListener('click', (e) => {
     const a = e.target.closest('a[href^="#"]');
-    if (!a) return;
+    if (!a || e.defaultPrevented) return;
     const id = a.getAttribute('href').slice(1);
-    const el = id && document.getElementById(id);
-    if (el && (el.tagName === 'DETAILS' || el.closest('details'))) {
-      e.preventDefault();
-      openTarget(id, true);
-      try {
-        history.replaceState(null, '', `#${id}`);
-      } catch (err) {}
-    }
+    if (!document.getElementById(id)) return;
+    e.preventDefault();
+    openTarget(id, true);
+    try {
+      history.replaceState(history.state, '', `#${id}`);
+    } catch (err) {}
   });
-  if (location.hash && !location.hash.slice(1).match(/^(tune|box|ref)$/)) openTarget(location.hash.slice(1));
 
   /* ---------- links with the sandbox ---------- */
   window.pidTune = {
     goals: GOALS,
-    shown(first) {
-      if (!first) drawChart();
+    openTarget,
+    shown() {
+      drawChart();
       updBar();
-    } /* at the start the chart has just been drawn */,
+    },
     result() {
       return (
         cur && {
@@ -6302,7 +6504,7 @@ END_IF;
 }
 </script>
 <script>
-/* The tab "ПЛК": an analog input as current or voltage, as the code of the module and in engineering units */
+/* Scaling: an analog input as current or voltage, as the code of the module and in engineering units */
 {
   const $ = (id) => document.getElementById(id),
     KEY = 'pid-signals',
@@ -6327,6 +6529,8 @@ END_IF;
   const show = (x, d) => String(+x.toFixed(d)).replace('.', window.pidApp.dec);
   const text = (x, d) => show(x, d).replace('-', '−');
   const get = (id) => toNum($(id).value);
+  const own = () => $('sgUnit').value === 'own';
+  const unit = () => (own() ? $('sgOwn').value.trim() : $('sgUnit').selectedOptions[0].text);
 
   const signalOf = (s, n) => s.lo + ((s.hi - s.lo) * (n - s.zero)) / (FULL - s.zero);
   const codeOf = (s, x) => (x > s.max ? OVER : x < s.min ? UNDER : Math.round(s.zero + ((FULL - s.zero) * (x - s.lo)) / (s.hi - s.lo)));
@@ -6338,7 +6542,10 @@ END_IF;
       hi = get('sgHi'),
       v = get(by);
     if (isNaN(lo) || isNaN(hi) || lo === hi)
-      return { bad: [isNaN(lo) && 'sgLo', (isNaN(hi) || lo === hi) && 'sgHi'], say: 'Начало и конец шкалы должны быть разными числами.' };
+      return {
+        bad: [isNaN(lo) && 'sgLo', (isNaN(hi) || lo === hi) && 'sgHi'],
+        say: 'Минимум и максимум шкалы должны быть разными числами.',
+      };
     if (isNaN(v)) return { bad: [by], say: 'Введите число.' };
     const value = (n) => lo + ((hi - lo) * (n - s.zero)) / (FULL - s.zero);
     let n, x;
@@ -6365,7 +6572,7 @@ END_IF;
   function judge(r) {
     const { s, n, x } = r,
       ma4 = sig === 'ma4',
-      screen = `Без проверки программа покажет ${text(r.value(n), r.digits)} ${$('sgUnit').value}.`;
+      screen = `Без проверки программа покажет ${text(r.value(n), r.digits)} ${unit()}`.trim() + '.';
     if (n > MOST)
       return [
         'bad',
@@ -6401,9 +6608,8 @@ END_IF;
     return /[.e]/.test(t) ? t : t + '.0';
   };
   function program({ s, lo, hi }) {
-    const unit = $('sgUnit').value.trim(),
-      turned = lo > hi; /* SCALE_X needs MIN below MAX */
-    return `// AI ${s.scl} = ${real(lo)} ... ${real(hi)}${unit && ' ' + unit}
+    const turned = lo > hi; /* SCALE_X needs MIN below MAX */
+    return `// AI ${s.scl} = ${real(lo)} ... ${real(hi)} ${unit()}
 // #raw: Int; #norm, #value: Real; #fault: Bool
 #norm := NORM_X(MIN := ${s.zero}, VALUE := #raw, MAX := ${FULL});
 #value := SCALE_X(MIN := ${real(turned ? hi : lo)}, VALUE := ${turned ? '1.0 - ' : ''}#norm, MAX := ${real(turned ? lo : hi)});
@@ -6443,12 +6649,12 @@ END_IF;
 
   function render() {
     const s = SIG[sig],
-      unit = $('sgUnit').value.trim() || 'значение',
       r = solve();
     for (const b of document.querySelectorAll('[data-sig]')) b.setAttribute('aria-pressed', String(b.dataset.sig === sig));
     $('sgDead').hidden = !!s.live;
     $('sgXn').textContent = $('sgTx').textContent = s.u;
-    $('sgYn').textContent = $('sgTy').textContent = unit;
+    $('sgYn').textContent = $('sgTy').textContent = unit() || 'значение';
+    $('sgOwn').hidden = !own();
     for (const id of ['sgLo', 'sgHi', 'sgX', 'sgN', 'sgY']) {
       if (r.bad?.includes(id)) $(id).setAttribute('aria-invalid', 'true');
       else $(id).removeAttribute('aria-invalid');
@@ -6473,9 +6679,8 @@ END_IF;
       table(r);
     }
     try {
-      const v = {};
+      const v = { unit: $('sgUnit').value, own: $('sgOwn').value };
       for (const id of ['sgLo', 'sgHi', by]) v[id] = $(id).value;
-      if ($('sgUnit').value !== $('sgUnit').defaultValue) v.sgUnit = $('sgUnit').value; /* the unit of the example follows the language */
       localStorage.setItem(KEY, JSON.stringify({ sig, by, v }));
     } catch (e) {}
   }
@@ -6487,7 +6692,8 @@ END_IF;
       sig = b.dataset.sig;
       render();
     });
-  for (const id of ['sgLo', 'sgHi', 'sgUnit']) $(id).addEventListener('input', render);
+  for (const id of ['sgLo', 'sgHi', 'sgUnit', 'sgOwn']) $(id).addEventListener('input', render);
+  $('sgUnit').addEventListener('change', () => own() && $('sgOwn').focus());
   for (const id of ['sgX', 'sgN', 'sgY'])
     $(id).addEventListener('input', () => {
       by = id;
@@ -6511,8 +6717,11 @@ END_IF;
     const d = JSON.parse(localStorage.getItem(KEY));
     if (d && Object.hasOwn(SIG, d.sig) && ['sgX', 'sgN', 'sgY'].includes(d.by)) {
       ({ sig, by } = d);
-      for (const id of ['sgLo', 'sgHi', 'sgUnit', by])
-        if (typeof d.v?.[id] === 'string') $(id).value = id === 'sgUnit' ? d.v[id] : d.v[id].replace(/[.,]/, window.pidApp.dec);
+      for (const id of ['sgLo', 'sgHi', by]) if (typeof d.v?.[id] === 'string') $(id).value = d.v[id].replace(/[.,]/, window.pidApp.dec);
+      const was = d.v?.sgUnit; /* 1.8 had a field for any text */
+      $('sgOwn').value = d.v?.own ?? was ?? '';
+      const o = [...$('sgUnit').options].find((o) => o.value === d.v?.unit || o.text === was);
+      if (o || was) $('sgUnit').value = o?.value || 'own';
     }
   } catch (e) {}
   render();
@@ -8016,7 +8225,7 @@ window.pidApp.start();
 <script>
 /* The site as an installed app: opens without a network, takes a new version in the background */
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-  const sw = navigator.serviceWorker, bar = document.getElementById('newVer'), build = 'e89107c9a579';
+  const sw = navigator.serviceWorker, bar = document.getElementById('newVer'), build = '022f95403f3c';
   let checked = Date.now();
   bar.querySelector('button').addEventListener('click', () => location.reload()); /* the inputs are saved, nothing is lost */
   /* The page compares its build with the one that is ready for the next start. The event alone is not enough:
@@ -8192,8 +8401,7 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
     disarm();
     try {
       /* by name: other apps of this address keep their data in the same place */
-      for (const k of ['pid-tuner', 'pid-sandbox-v1', 'pid-sandbox-own', 'pid-signals', 'pid-view']) localStorage.removeItem(k);
-      history.replaceState(null, '', '#tune');
+      for (const k of ['pid-tuner', 'pid-sandbox-v1', 'pid-sandbox-own', 'pid-signals']) localStorage.removeItem(k);
     } catch (e) {}
     location.reload();
   });

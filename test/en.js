@@ -83,7 +83,7 @@ const ok = (n, c, x = '') => {
     const left = new Set(),
       differ = [],
       comma = new Set();
-    const [ru, en] = [await open(at), await open(at + 'en.html')];
+    const [ru, en] = [await open(at + '#tune'), await open(at + 'en.html#tune')];
     const numbers = (list) =>
       list
         .join(' ')
@@ -105,6 +105,7 @@ const ok = (n, c, x = '') => {
         if (x !== y) differ.push(`${name}: ${x} / ${y}`.slice(0, 200));
       }
     }
+    await both('tiles', "window.pidApp.show('home')");
     const text = (sel) => `[...document.querySelectorAll('${sel}')].map((e) => e.textContent)`;
     for (const src of ['step', 'model', 'lvl', 'ult', 'none'])
       for (const goal of ['smooth', 'bal', 'fast'])
@@ -198,7 +199,7 @@ const ok = (n, c, x = '') => {
 
   /* ---------- the switch ---------- */
   const change = async () => {
-    let p = await open(at, { view: { width: 360, height: 740 } });
+    let p = await open(at + '#tune', { view: { width: 360, height: 740 } });
     await p.fill('#u1', '52,5');
     await p.click('#toBox');
     await p.waitForFunction(() => document.documentElement.dataset.view === 'box');
@@ -256,7 +257,7 @@ const ok = (n, c, x = '') => {
     for (const width of [320, 360, 768]) {
       const p = await open(at + 'en.html', { view: { width, height: 740 } });
       const wide = [];
-      for (const v of ['tune', 'box', 'ref']) {
+      for (const v of ['home', 'tune', 'box', 'ref', 'signal', 'src']) {
         await p.evaluate((v) => {
           window.pidApp.show(v);
           document.querySelectorAll('#ref details').forEach((d) => {
@@ -281,8 +282,8 @@ const ok = (n, c, x = '') => {
       ok(`ничего не выходит за край, ${width} px`, !wide.length, wide.join());
       if (width === 360) {
         await p.evaluate(axe);
-        for (const v of ['menu', 'tune', 'box', 'ref']) {
-          if (v === 'tune') await p.evaluate(() => document.getElementById('menu').close());
+        for (const v of ['menu', 'home', 'tune', 'box', 'ref', 'signal', 'src']) {
+          if (v === 'home') await p.evaluate(() => document.getElementById('menu').close());
           if (v !== 'menu') await p.evaluate((v) => window.pidApp.show(v), v);
           await p.waitForTimeout(100);
           const r = await p.evaluate(() => window.axe.run(document, { resultTypes: ['violations'] }));
@@ -295,7 +296,7 @@ const ok = (n, c, x = '') => {
 
   /* ---------- the file for Claude: the English page is inside it ---------- */
   const claude = async () => {
-    let p = await open(at + 'claude/index.html');
+    let p = await open(at + 'claude/index.html#tune');
     await p.evaluate(() => {
       window.kept = 1;
     });

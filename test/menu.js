@@ -65,7 +65,7 @@ const ok = (n, c, x = '') => {
     };
     Object.defineProperty(navigator, 'wakeLock', { value: wakeLock, configurable: true });
   });
-  await p.goto(at);
+  await p.goto(at + '#tune');
   await p.waitForFunction(() => navigator.serviceWorker.controller);
   const open = () => p.evaluate(() => document.getElementById('menu').open),
     light = () => p.evaluate(() => document.documentElement.getAttribute('data-ui') === 'light'),

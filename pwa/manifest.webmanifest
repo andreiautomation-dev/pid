@@ -18,6 +18,6 @@
     { "name": "Настройка", "url": "./#tune", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
     { "name": "Песочница", "url": "./#box", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
     { "name": "Справочник", "url": "./#ref", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
-    { "name": "ПЛК", "url": "./#plc", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] }
+    { "name": "Масштабирование", "url": "./#signal", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] }
   ]
 }

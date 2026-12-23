@@ -3433,15 +3433,6 @@ checking…
 Точно сбросить? Нажмите ещё раз
 Reset for sure? Press again
 
-<a href="#plc" data-tab="plc">ПЛК</a>
-<a href="#plc" data-tab="plc">PLC</a>
-
-Аналоговый сигнал
-Analog signal
-
-Введите ток или напряжение, код ПЛК или значение в своих единицах. Остальные два пересчитаются.
-Enter the current or voltage, the PLC code or the value in your units. The other two follow.
-
 Сигнал датчика
 Sensor signal
 
@@ -3466,15 +3457,6 @@ With this signal the code does not show a broken wire: Wire break diagnostics ex
 Шкала датчика
 Sensor scale
 
-начало
-from
-
-конец
-to
-
-единицы
-units
-
 <b>Код ПЛК</b>
 <b>PLC code</b>
 
@@ -3495,9 +3477,6 @@ mA
 
 В
 V
-
-Начало и конец шкалы должны быть разными числами.
-The scale must start and end at different numbers.
 
 Введите число.
 Enter a number.
@@ -3574,9 +3553,6 @@ Underflow, wire break
 значение
 value
 
-<b>ПЛК.</b> Аналоговый сигнал: мА или В, код ПЛК и ваши единицы, обрыв и выход за диапазон, код SCL.
-<b>PLC.</b> An analog signal: mA or V, the PLC code and your units, wire break and out of range, SCL code.
-
 Расчёт, песочница и пересчёт вернутся к примеру, тема и язык останутся.
 The calculation, the sandbox and the conversion return to the example, the theme and the language stay.
 
@@ -3624,3 +3600,75 @@ There are many modules and firmware versions. Before work on site check the manu
 
 Руководства, по которым сверены данные.
 The manuals the data was checked against.
+
+Все разделы
+All sections
+
+<b id="where" aria-hidden="true">Наладчик</b>
+<b id="where" aria-hidden="true">Commissioning Tool</b>
+
+<b>ПИД</b>
+<b>PID</b>
+
+Настройка, песочница, справочник
+Tuning, sandbox, handbook
+
+<b>Масштабирование</b>
+<b>Scaling</b>
+
+4–20 мА, 0–10 В и код ПЛК
+4–20 mA, 0–10 V and the PLC code
+
+Масштабирование
+Scaling
+
+<b>Масштабирование.</b> мА или В, код ПЛК и ваши единицы, обрыв и выход за диапазон, код SCL.
+<b>Scaling.</b> mA or V, the PLC code and your units, a wire break and out of range, SCL code.
+
+Минимум и максимум шкалы должны быть разными числами.
+Min and Max of the scale must be different numbers.
+
+Своя единица
+Own unit
+
+мбар
+mbar
+
+кПа
+kPa
+
+МПа
+MPa
+
+кгс/см²
+kgf/cm²
+
+мм вод. ст.
+mmH₂O
+
+Нм³/ч
+Nm³/h
+
+л/мин
+l/min
+
+т/ч
+t/h
+
+кг/ч
+kg/h
+
+мм
+mm
+
+Проценты
+Percent
+
+Минимум
+Min
+
+Максимум
+Max
+
+Единица
+Unit

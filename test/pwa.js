@@ -62,6 +62,7 @@ const TYPE = {
     if (!q.url().startsWith(at) && !/^(blob|data):/.test(q.url())) away.push(q.url());
   });
   await p.goto(at);
+  await p.click('#home [data-tab=tune]');
   await p.evaluate(() => navigator.serviceWorker.ready);
   await p.waitForFunction(() => navigator.serviceWorker.controller);
   ok('ничего не просит у чужих сайтов', !away.length, away.slice(0, 3).join());
@@ -106,6 +107,7 @@ const TYPE = {
   const off = async (tag) => {
     await p.goto(at);
     await p.waitForTimeout(400);
+    await p.tap('#home [data-tab=tune]');
     ok(tag + ': открывается', (await p.textContent('#bignums')) === kp && (await p.inputValue('#y1')) === '62', kp.slice(0, 20));
     const f = await p.evaluate(async () => {
       await document.fonts.ready;

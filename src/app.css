@@ -1,4 +1,4 @@
-/* One app with four tabs: calculator, sandbox, handbook, PLC tools. The sandbox has styles of its own */
+/* The menu of tiles and the sections. The sandbox has styles of its own */
 :root {
   --paper: #f3f6f8;
   --card: #ffffff;
@@ -198,7 +198,7 @@ nav.toc {
 }
 nav.toc .inner {
   display: grid;
-  grid-template-columns: repeat(4, minmax(max-content, 1fr)) auto;
+  grid-template-columns: auto repeat(3, minmax(max-content, 1fr)) auto;
   align-items: center;
   gap: 4px;
   padding-block: 6px;
@@ -220,6 +220,24 @@ nav.toc a {
     font-size: min(0.88rem, 3.9vw);
     padding-inline: 0;
   }
+}
+/* The menu shows the name of the app, the PID section its tabs, any other section its name */
+.logo {
+  width: 32px;
+  height: 32px;
+  margin: 2px;
+}
+#where {
+  grid-column: 2 / 5;
+  font: 600 1.2rem var(--f-display);
+  padding-left: 8px;
+}
+#where:empty,
+:root[data-view='home'] #homeBtn,
+:root:not([data-view='home']) .logo,
+:root:not([data-view='home']) #home,
+:root:not([data-view='tune'], [data-view='box'], [data-view='ref']) nav.toc a {
+  display: none;
 }
 nav.toc a:hover {
   color: var(--ink);
@@ -1452,7 +1470,122 @@ select.usel {
   stroke-linecap: round;
 }
 
-/* PLC: the three readings of one signal, side by side also on a phone */
+/* The menu: one screen of a phone, the tiles grow with it */
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+}
+.tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-height: clamp(108px, 15dvh, 148px);
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--card);
+  color: var(--ink);
+  text-decoration: none;
+  overflow: hidden;
+}
+.tile:hover {
+  border-color: var(--accent);
+}
+.tile b {
+  margin-top: auto;
+  font: 600 min(1.15rem, 3.6vw) / 1.2 var(--f-display);
+}
+.tile span {
+  font-size: 0.8rem;
+  line-height: 1.35;
+  color: var(--muted);
+}
+.tile svg {
+  width: 30px;
+  height: 30px;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.tile.main,
+.tile:last-child:nth-child(even) {
+  grid-column: 1 / -1;
+}
+.tile.main {
+  min-height: clamp(150px, 25dvh, 220px);
+  padding: 18px;
+  border: 0;
+  background: linear-gradient(120deg, #0d6e8c, #1a62cf 60%, #1a4fc4);
+  color: #fff;
+}
+.tile.main b {
+  font-size: 2rem;
+}
+.tile.main span {
+  font-size: 0.92rem;
+  color: #e3f0ff;
+}
+.tile.main svg {
+  position: absolute;
+  top: 14px;
+  right: 18px;
+  width: auto;
+  height: calc(100% - 64px);
+  stroke: #fff;
+  stroke-width: 9;
+}
+.tile.main .sp {
+  stroke-width: 4;
+  stroke-dasharray: 4 14;
+  opacity: 0.7;
+}
+:root[data-view='home'] .pages {
+  padding-block: 16px;
+}
+.lead {
+  color: var(--muted);
+}
+
+/* The unit: a list, and in its place a field for a unit of one's own with the arrow of the list */
+.unit {
+  display: grid;
+  grid-template: auto 34px / 1fr;
+  gap: 3px 0;
+}
+.unit:has(input:not([hidden])) {
+  grid-template-columns: minmax(0, 1fr) 28px;
+}
+.unit label.fl {
+  display: block;
+  grid-column: 1 / -1;
+}
+.unit input {
+  min-width: 0;
+  font: 500 0.95rem var(--f-body);
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: 5px 0 0 5px;
+  background: var(--paper);
+  color: var(--ink);
+}
+.unit select {
+  padding-block: 4px;
+}
+.unit input:not([hidden]) + select {
+  font-size: 0;
+  padding: 0;
+  border-left: 0;
+  border-radius: 0 5px 5px 0;
+}
+
+/* Scaling: the three readings of one signal, side by side also on a phone */
 .sig3 {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

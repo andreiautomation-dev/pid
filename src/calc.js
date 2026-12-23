@@ -1475,10 +1475,9 @@
   })();
 
   /* ---------- links into collapsed reference sections ---------- */
-  function openTarget(id, step = false) {
-    const el = id && document.getElementById(id),
-      view = el && el.closest('[data-view]');
-    if (!el) return;
+  function openTarget(id, step) {
+    const el = document.getElementById(id),
+      view = el.closest('[data-view]');
     if (view) window.pidApp.show(view.dataset.view, step);
     if (view && view.id === 'ref' && window.pidFind) window.pidFind.clear();
     let d = el.closest('details');
@@ -1492,26 +1491,24 @@
   }
   document.addEventListener('click', (e) => {
     const a = e.target.closest('a[href^="#"]');
-    if (!a) return;
+    if (!a || e.defaultPrevented) return;
     const id = a.getAttribute('href').slice(1);
-    const el = id && document.getElementById(id);
-    if (el && (el.tagName === 'DETAILS' || el.closest('details'))) {
-      e.preventDefault();
-      openTarget(id, true);
-      try {
-        history.replaceState(null, '', `#${id}`);
-      } catch (err) {}
-    }
+    if (!document.getElementById(id)) return;
+    e.preventDefault();
+    openTarget(id, true);
+    try {
+      history.replaceState(history.state, '', `#${id}`);
+    } catch (err) {}
   });
-  if (location.hash && !location.hash.slice(1).match(/^(tune|box|ref)$/)) openTarget(location.hash.slice(1));
 
   /* ---------- links with the sandbox ---------- */
   window.pidTune = {
     goals: GOALS,
-    shown(first) {
-      if (!first) drawChart();
+    openTarget,
+    shown() {
+      drawChart();
       updBar();
-    } /* at the start the chart has just been drawn */,
+    },
     result() {
       return (
         cur && {

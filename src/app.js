@@ -1,7 +1,7 @@
-/* One app, four tabs and a page of sources. This block switches them and carries an object and its settings between the calculator and the sandbox */
+/* A menu of tiles and the sections behind it. This block switches them and carries an object and its settings between the calculator and the sandbox */
 window.pidApp = (() => {
-  const VIEWS = ['tune', 'box', 'ref', 'plc', 'src'],
-    KEY = 'pid-view',
+  const VIEWS = ['home', 'tune', 'box', 'ref', 'signal', 'src'],
+    PID = ['tune', 'box', 'ref'],
     root = document.documentElement;
   const nice = (x) => {
     const m = 10 ** Math.floor(Math.log10(x)),
@@ -13,13 +13,19 @@ window.pidApp = (() => {
   const top = (y = 0) => window.scrollTo({ top: y, behavior: 'instant' });
   const scroll = {};
   let view = null,
-    home = 'tune' /* the tab the app has opened with */,
+    depth = 0 /* steps in the history above the menu */,
+    then = null /* the tab to open after a return in the history */,
     source = null; /* source = the sandbox state the calculator was opened from */
 
-  /* step: a tab the person has moved to is a new step for the Back button, otherwise the address is only corrected */
+  function put(how, id, d) {
+    try {
+      history[how]({ depth: d }, '', '#' + id);
+      depth = d;
+    } catch (e) {}
+  }
+  /* step: the Back button returns from here to the former place */
   function show(v, step = true) {
     if (!VIEWS.includes(v) || v === view) return;
-    const first = !view;
     if (view) scroll[view] = window.scrollY;
     view = v;
     root.dataset.view = v;
@@ -27,30 +33,37 @@ window.pidApp = (() => {
       e.hidden = e.dataset.view !== v;
     });
     document.getElementById('pages').hidden = v === 'box';
-    document.querySelectorAll('[data-tab]').forEach((e) => {
+    document.getElementById('where').textContent = PID.includes(v) ? '' : document.querySelector(`#${v} h2`).textContent;
+    document.querySelectorAll('nav a').forEach((e) => {
       if (e.dataset.tab === v) e.setAttribute('aria-current', 'page');
       else e.removeAttribute('aria-current');
     });
     window.pidBox?.sleep(v !== 'box');
-    if (v === 'tune') window.pidTune?.shown(first);
+    if (v === 'tune') window.pidTune?.shown();
     else document.getElementById('mbar').hidden = true;
     top(scroll[v]);
-    if (v !== 'src')
-      /* opened from the menu for a moment: the app starts with a tab */
-      try {
-        localStorage.setItem(KEY, v);
-      } catch (e) {}
-    if (step)
-      try {
-        history.pushState(null, '', '#' + v);
-      } catch (e) {}
+    if (step) put('pushState', v, depth + 1);
   }
-  /* Each tab keeps its own place; a reload is left to the browser */
+  /* The menu lies at the bottom of the history. The tabs of one section replace each other, so one Back leads to the menu from any of them */
+  function go(v) {
+    const d = v === 'home' ? 0 : PID.includes(v) && PID.includes(view) ? 1 : depth + 1;
+    if (d < depth) {
+      then = v;
+      history.go(d - depth);
+    } else {
+      show(v, false);
+      put(d > depth ? 'pushState' : 'replaceState', v, d);
+    }
+  }
+  const viewOf = (id) => (VIEWS.includes(id) ? id : (id && document.getElementById(id)?.closest('[data-view]')?.id) || 'home');
+  /* Each view keeps its own place; a reload is left to the browser */
   history.scrollRestoration = 'manual';
   addEventListener('pagehide', () => (history.scrollRestoration = 'auto'));
-  addEventListener('popstate', () => {
-    const id = location.hash.slice(1);
-    show(VIEWS.includes(id) ? id : document.getElementById(id)?.closest('[data-view]')?.id || home, false);
+  addEventListener('popstate', (e) => {
+    depth = e.state?.depth || 0;
+    if (then) put('replaceState', then, depth);
+    then = null;
+    show(viewOf(location.hash.slice(1)), false);
   });
   /* Fonts come after the first screen: a canvas does not repaint its text by itself */
   document.fonts?.addEventListener?.('loadingdone', () => {
@@ -60,7 +73,7 @@ window.pidApp = (() => {
   document.querySelectorAll('[data-tab]').forEach((e) =>
     e.addEventListener('click', (ev) => {
       ev.preventDefault();
-      show(e.dataset.tab);
+      go(e.dataset.tab);
     }),
   );
 
@@ -257,6 +270,18 @@ window.pidApp = (() => {
     document.querySelector(`.gfx[data-g="${g}"]`).closest('.gcard').append(b);
   }
 
+  /* The first tap on a number selects it, so typing replaces it; the next tap puts the cursor. The browser sets the cursor itself
+     between the two events, so the selection comes last */
+  let fresh = null;
+  addEventListener('pointerdown', (e) => {
+    const el = e.composedPath()[0];
+    fresh = el.matches?.('input[inputmode]:not(:focus)') ? el : null;
+  });
+  addEventListener('click', (e) => {
+    if (fresh && fresh === e.composedPath()[0] && fresh.selectionStart === fresh.selectionEnd) fresh.select();
+    fresh = null;
+  });
+
   /* A table or a listing wider than the screen can be scrolled from the keyboard */
   const wide = new ResizeObserver((l) =>
     l.forEach(({ target: e }) => {
@@ -270,14 +295,15 @@ window.pidApp = (() => {
   document.querySelectorAll('.tw, pre.code').forEach((e) => wide.observe(e));
 
   function start() {
-    if (view) return; /* a link to a section has already chosen the tab */
-    let v = location.hash.slice(1);
-    if (!VIEWS.includes(v))
-      try {
-        v = localStorage.getItem(KEY);
-      } catch (e) {}
-    home = VIEWS.includes(v) ? v : 'tune';
-    show(home, false);
+    const id = location.hash.slice(1),
+      v = viewOf(id);
+    if (history.state?.depth >= 0) depth = history.state.depth; /* a reload */
+    else {
+      put('replaceState', 'home', 0);
+      if (v !== 'home') put('pushState', id, 1);
+    }
+    if (v === 'home' || v === id) show(v, false);
+    else window.pidTune.openTarget(id, false);
   }
   return { show, start, canTry, tryOut, calculate, about, dec: root.lang === 'en' ? '.' : ',' };
 })();

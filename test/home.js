@@ -1,0 +1,168 @@
+/* The menu of tiles and the way back to it: node test/home.js folder axe.min.js */
+const { chromium } = require('playwright');
+const fs = require('fs'),
+  path = require('path');
+const dir = 'file://' + path.resolve(process.argv[2] || '.') + '/',
+  at = dir + 'index.html',
+  axe = process.argv[3] && fs.readFileSync(process.argv[3], 'utf8');
+let bad = 0;
+const ok = (n, c, x = '') => {
+  if (!c) bad++;
+  console.log((c ? 'OK   ' : 'FAIL ') + n + (x === '' ? '' : '  [' + x + ']'));
+};
+(async () => {
+  const b = await chromium.launch(),
+    errs = [];
+  const open = async (url, width = 360, height = 640) => {
+    const p = await (await b.newContext({ viewport: { width, height }, isMobile: width < 700, hasTouch: true })).newPage();
+    p.setDefaultTimeout(5000);
+    p.on('pageerror', (e) => errs.push(e.message));
+    await p.goto(url.startsWith('en') ? dir + url : at + url);
+    await p.waitForTimeout(150);
+    return p;
+  };
+  const seen = (p) =>
+    p.evaluate(() =>
+      [...document.querySelectorAll('main [data-view]')]
+        .filter((e) => e.getBoundingClientRect().height)
+        .map((e) => e.id)
+        .join(),
+    );
+  const after = async (p, f) => {
+    await f();
+    await p.waitForTimeout(150);
+    return seen(p);
+  };
+
+  for (const [f, w, h] of [
+    ['', 320, 568],
+    ['', 360, 640],
+    ['en.html', 360, 640],
+    ['', 393, 851],
+    ['', 1280, 800],
+  ]) {
+    const p = await open(f, w, h);
+    const r = await p.evaluate(() => ({
+      over: document.documentElement.scrollHeight > innerHeight || document.documentElement.scrollWidth > innerWidth,
+      cut: [...document.querySelectorAll('.tile, .tile b, .tile span, #where')]
+        .filter((e) => e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== 'inline')
+        .map((e) => e.textContent.trim()),
+      last: document.querySelector('.tile:last-child').getBoundingClientRect().bottom <= innerHeight,
+    }));
+    ok(
+      `${f || 'ru'} ${w}×${h}: всё меню на одном экране`,
+      (await seen(p)) === 'home' && !r.over && !r.cut.length && r.last,
+      JSON.stringify(r),
+    );
+    if (axe && w === 360) {
+      await p.evaluate(axe);
+      for (const ui of ['dark', 'light']) {
+        await p.evaluate((ui) => document.documentElement.setAttribute('data-ui', ui), ui);
+        const v = await p.evaluate(() => window.axe.run(document, { resultTypes: ['violations'] }));
+        ok(`axe, ${ui}`, !v.violations.length, v.violations.map((x) => x.id + ' ' + x.nodes[0].target).join('; '));
+      }
+    }
+    await p.context().close();
+  }
+
+  const p = await open('');
+  const tiles = await p.$$eval('.tile', (l) => l.map((e) => [e.dataset.tab, e.getAttribute('href')]));
+  for (const [v, href] of tiles) {
+    const there = await after(p, () => p.tap(`.tile[data-tab=${v}]`)),
+      hash = await p.evaluate(() => location.hash);
+    ok(`плитка ${v} и «Назад» в меню`, there === v && hash === href && (await after(p, () => p.goBack())) === 'home', there);
+  }
+  await p.tap('.tile[data-tab=tune]');
+  await p.evaluate(() => scrollTo({ top: 300, behavior: 'instant' }));
+  for (const v of ['box', 'ref', 'tune']) await p.evaluate((v) => document.querySelector(`nav [data-tab=${v}]`).click(), v);
+  ok('вкладка помнит место', Math.abs((await p.evaluate(() => scrollY)) - 300) < 2);
+  await p.evaluate(() => document.querySelector('nav [data-tab=ref]').click());
+  ok('после трёх вкладок «Назад» сразу в меню', (await after(p, () => p.goBack())) === 'home');
+  ok('«Вперёд» возвращает в раздел', (await after(p, () => p.goForward())) === 'ref');
+
+  /* a jump by a link inside a section returns to where it was made */
+  await p.tap('nav [data-tab=tune]');
+  await p.evaluate(() => document.querySelector('main a[href="#symptoms"]').click());
+  await p.waitForTimeout(150);
+  ok('ссылка из расчёта в справочник', (await seen(p)) === 'ref' && (await p.evaluate(() => location.hash)) === '#symptoms');
+  ok('«Назад» возвращает в расчёт', (await after(p, () => p.goBack())) === 'tune');
+  ok('ещё раз «Назад»: меню', (await after(p, () => p.goBack())) === 'home');
+  await p.tap('.tile[data-tab=tune]');
+  await p.evaluate(() => document.getElementById('toBox').click());
+  ok('из расчёта в песочницу', (await seen(p)) === 'box');
+  ok('вкладка после перехода', (await after(p, () => p.tap('nav [data-tab=ref]'))) === 'ref');
+  ok('и «Назад» из неё сразу в меню', (await after(p, () => p.goBack())) === 'home');
+  await p.tap('.tile[data-tab=tune]');
+  await p.evaluate(() => document.getElementById('toBox').click());
+  await p.evaluate(() => document.getElementById('box').shadowRoot.getElementById('calc').click());
+  ok('кнопка плиток ведёт в меню из любой глубины', (await after(p, () => p.tap('#homeBtn'))) === 'home');
+  const len = await p.evaluate(() => history.length);
+  await p.tap('.tile[data-tab=tune]');
+  await p.evaluate(() => document.querySelector('#mbar a').click());
+  await p.waitForTimeout(150);
+  ok(
+    'кнопка «Результат» не добавляет шаг',
+    (await p.evaluate(() => history.length)) <= len && (await after(p, () => p.goBack())) === 'home',
+  );
+
+  /* the sources open from the menu above any place */
+  await p.tap('.tile[data-tab=signal]');
+  await p.tap('#menuBtn');
+  ok('источники', (await after(p, () => p.tap('#srcBtn'))) === 'src');
+  ok('из источников обратно в раздел', (await after(p, () => p.goBack())) === 'signal');
+
+  ok('перезагрузка остаётся в разделе', (await after(p, () => p.reload())) === 'signal');
+  ok('и «Назад» из него в меню', (await after(p, () => p.goBack())) === 'home');
+  await p.tap('.tile[data-tab=signal]');
+  await p.goto('about:blank');
+  await p.goto(at);
+  await p.waitForTimeout(150);
+  ok('новый запуск всегда с меню', (await seen(p)) === 'home');
+
+  for (const [hash, v] of [
+    ['#box', 'box'],
+    ['#symptoms', 'ref'],
+    ['#zzz', 'home'],
+  ]) {
+    const q = await open(hash);
+    const first = await seen(q);
+    if (v !== 'home') await q.touchscreen.tap(180, 300);
+    ok(`открытие по адресу ${hash}, «Назад» в меню`, first === v && (v === 'home' || (await after(q, () => q.goBack())) === 'home'), first);
+    await q.context().close();
+  }
+
+  /* The first tap on a number selects it, the second one puts the cursor */
+  const mark = (id) =>
+    p.evaluate((id) => {
+      const e = document.getElementById(id) || document.getElementById('box').shadowRoot.getElementById(id);
+      return [e.selectionStart, e.selectionEnd, e.value.length].join();
+    }, id);
+  await p.tap('.tile[data-tab=signal]');
+  for (const id of ['sgX', 'sgN', 'sgY', 'sgLo', 'sgHi']) {
+    const n = (await p.inputValue('#' + id)).length;
+    await p.tap('#' + id);
+    ok(`касание ${id} выделяет число`, (await mark(id)) === [0, n, n].join(), await mark(id));
+  }
+  await p.tap('#sgN');
+  await p.keyboard.type('6912');
+  ok('ввод заменяет число', (await p.inputValue('#sgN')) === '6912' && (await p.inputValue('#sgX')) === '8', await p.inputValue('#sgN'));
+  await p.tap('#sgN');
+  const [from, to] = (await mark('sgN')).split(',');
+  ok('второе касание ставит курсор', from === to, from + '–' + to);
+  await p.tap('#homeBtn');
+  await p.tap('.tile[data-tab=tune]');
+  await p.click('[data-src=model]');
+  const k = (await p.inputValue('#inK')).length;
+  await p.tap('#inK');
+  ok('в расчёте так же', (await mark('inK')) === [0, k, k].join(), await mark('inK'));
+  await p.tap('nav [data-tab=box]');
+  await p.waitForTimeout(200);
+  await p.locator('#lv-sp').tap();
+  const m = (await mark('lv-sp')).split(',');
+  ok('и в песочнице', m[0] === '0' && m[1] === m[2] && +m[2] > 0, m.join());
+
+  ok('нет ошибок скриптов', !errs.length, errs.join('; '));
+  await b.close();
+  console.log(bad ? `ОШИБОК: ${bad}` : 'ВСЁ ПРОШЛО');
+  process.exit(bad ? 1 : 0);
+})();

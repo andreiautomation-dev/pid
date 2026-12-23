@@ -1,4 +1,4 @@
-/* The tab "ПЛК": node test/plc.js index.html axe.min.js
+/* Scaling: node test/signal.js index.html axe.min.js
    The expected values are written out from the Siemens manuals, not computed by the page */
 const { chromium } = require('playwright');
 const fs = require('fs'),
@@ -66,8 +66,7 @@ const LIMIT = {
     errs = [];
   p.setDefaultTimeout(6000);
   p.on('pageerror', (e) => errs.push(e.message));
-  await p.goto(page);
-  await p.tap('[data-tab=plc]');
+  await p.goto(page + '#signal');
   const v = (id) => p.inputValue('#' + id),
     pill = () => p.textContent('#sgPill'),
     say = () => p.textContent('#sgSay'),
@@ -103,7 +102,7 @@ const LIMIT = {
   await sig('ma4');
   await p.fill('#sgLo', '-50');
   await p.fill('#sgHi', '150');
-  await p.fill('#sgUnit', '°C');
+  await p.selectOption('#sgUnit', 'C');
   await p.fill('#sgY', '50');
   ok('свои единицы в ток и код', (await v('sgX')) === '12' && (await v('sgN')) === '13824');
   await sig('v10');
@@ -154,6 +153,15 @@ const LIMIT = {
   await p.fill('#sgLo', '0');
   await p.fill('#sgHi', '10');
   ok('±10 В: формула', (await p.textContent('#sgForm')) === '5 + 5 · код / 27648', await p.textContent('#sgForm'));
+  ok(
+    'точки калибратора сразу под ответом, код SCL внизу и свёрнут',
+    await p.evaluate(() => {
+      const y = (s) => document.querySelector(s).getBoundingClientRect().top;
+      return y('.sig3') < y('#sgTabBox') && y('#sgTabBox') < y('#sgCodeBox') && !document.querySelector('#sgCodeBox').open;
+    }),
+  );
+  await p.tap('#sgCodeBox summary');
+  ok('код раскрывается по нажатию', (await p.isVisible('#sgCode')) && (await p.isVisible('#sgCopy')));
   ok('таблица точек', (await p.locator('#sgRows tr').count()) === 9);
   await sig('v10');
   ok('0–10 В: без отрицательных точек', (await p.locator('#sgRows tr').count()) === 7);
@@ -175,44 +183,71 @@ const LIMIT = {
     await p.fill(id, x);
     ok(
       `${id} «${x}»: ошибка у поля`,
-      (await p.getAttribute(id, 'aria-invalid')) === 'true' && (await p.locator('#plc [aria-invalid]').count()) === 1,
+      (await p.getAttribute(id, 'aria-invalid')) === 'true' && (await p.locator('#signal [aria-invalid]').count()) === 1,
     );
   }
-  await p.fill('#sgUnit', '<img src=x onerror=alert(1)>'.slice(0, 12));
   await p.fill('#sgX', '10,5');
-  ok('единицы: только текст', (await p.locator('#plc img').count()) === 0);
-  await p.fill('#sgUnit', 'бар');
+  const names = () => p.evaluate(() => document.getElementById('sgYn').textContent + '|' + document.getElementById('sgTy').textContent);
+  const before = await v('sgY');
+  await p.selectOption('#sgUnit', 'th');
+  ok(
+    'единица из списка меняет подписи, числа те же',
+    (await names()) === 'т/ч|т/ч' && (await v('sgY')) === before && /10\.0 \.\.\. |т\/ч/.test(await code()),
+    await names(),
+  );
+  ok('поле своей единицы скрыто', !(await p.isVisible('#sgOwn')));
+  await p.selectOption('#sgUnit', 'own');
+  ok('своя единица: поле на месте списка, курсор в нём', await p.evaluate(() => document.activeElement.id === 'sgOwn'));
+  await p.fill('#sgOwn', '<img src=x o');
+  ok('своя единица: только текст', (await p.locator('#signal img').count()) === 0 && (await names()).startsWith('<img src=x o|'));
+  await p.fill('#sgOwn', '');
+  ok('пустая своя единица', (await names()) === 'значение|значение');
+  await p.fill('#sgOwn', 'об/мин');
+  await p.reload();
+  ok('своя единица сохраняется', (await names()) === 'об/мин|об/мин' && (await p.isVisible('#sgOwn')) && (await v('sgY')) === before);
+  await p.selectOption('#sgUnit', 'bar');
+  ok('и список снова рядом', (await names()) === 'бар|бар' && !(await p.isVisible('#sgOwn')));
+  for (const [was, name] of [
+    ['кПа', 'кПа'],
+    ['л/с', 'л/с'],
+    [undefined, 'бар'],
+  ]) {
+    await p.evaluate(
+      (u) =>
+        localStorage.setItem(
+          'pid-signals',
+          JSON.stringify({ sig: 'ma4', by: 'sgX', v: { sgLo: '0', sgHi: '16', sgX: '10,5', sgUnit: u } }),
+        ),
+      was,
+    );
+    await p.reload();
+    ok(`единица из версии 1.8: ${was}`, (await names()) === `${name}|${name}`, await names());
+  }
   await p.reload();
   ok(
     'после перезапуска всё на месте',
-    (await p.isVisible('#plc')) && (await v('sgX')) === '10,5' && (await v('sgHi')) === '16' && (await v('sgY')) === '6,5',
+    (await p.isVisible('#signal')) && (await v('sgX')) === '10,5' && (await v('sgHi')) === '16' && (await v('sgY')) === '6,5',
     await v('sgY'),
   );
 
   await p.tap('#menuBtn');
   await p.tap('#srcBtn');
-  ok('источники открываются из меню', (await p.isVisible('#src')) && !(await p.isVisible('#menu')) && !(await p.isVisible('#plc')));
+  ok('источники открываются из меню', (await p.isVisible('#src')) && !(await p.isVisible('#menu')) && !(await p.isVisible('#signal')));
   ok(
     'источники: у каждого документа издание',
     await p.evaluate(() => [...document.querySelectorAll('.docs li')].every((e) => /\d\d\/20\d\d/.test(e.textContent))),
   );
   ok('ссылки только здесь', await p.evaluate(() => [...document.querySelectorAll('a[href^=http]')].every((a) => a.closest('#src'))));
   await p.goBack();
-  ok('«Назад» возвращает в раздел', await p.isVisible('#plc'));
-  await p.tap('#menuBtn');
-  await p.tap('#srcBtn');
-  await p.goto('about:blank');
-  await p.goto(page);
-  ok('запуск не с источников', await p.isVisible('#plc'));
-
+  ok('«Назад» возвращает в раздел', await p.isVisible('#signal'));
   for (const w of [320, 360, 393, 768, 1280]) {
     await p.setViewportSize({ width: w, height: 800 });
     const r = await p.evaluate(() => ({
       wide: document.documentElement.scrollWidth > innerWidth,
-      cut: [...document.querySelectorAll('nav.toc a, #plc button, #plc input, #plc label b')]
+      cut: [...document.querySelectorAll('nav.toc a, #signal button, #signal input, #signal label')]
         .filter((e) => e.scrollWidth > e.clientWidth + 1)
         .map((e) => e.textContent || e.id),
-      small: [...document.querySelectorAll('nav.toc a')].filter((e) => e.getBoundingClientRect().height < 32).length,
+      small: [...document.querySelectorAll('nav button')].filter((e) => e.getBoundingClientRect().height < 32).length,
     }));
     ok(`${w} px: ничего не обрезано`, !r.wide && !r.cut.length && !r.small, JSON.stringify(r));
   }

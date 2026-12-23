@@ -1,4 +1,4 @@
-/* The tab "ПЛК": an analog input as current or voltage, as the code of the module and in engineering units */
+/* Scaling: an analog input as current or voltage, as the code of the module and in engineering units */
 {
   const $ = (id) => document.getElementById(id),
     KEY = 'pid-signals',
@@ -23,6 +23,8 @@
   const show = (x, d) => String(+x.toFixed(d)).replace('.', window.pidApp.dec);
   const text = (x, d) => show(x, d).replace('-', '−');
   const get = (id) => toNum($(id).value);
+  const own = () => $('sgUnit').value === 'own';
+  const unit = () => (own() ? $('sgOwn').value.trim() : $('sgUnit').selectedOptions[0].text);
 
   const signalOf = (s, n) => s.lo + ((s.hi - s.lo) * (n - s.zero)) / (FULL - s.zero);
   const codeOf = (s, x) => (x > s.max ? OVER : x < s.min ? UNDER : Math.round(s.zero + ((FULL - s.zero) * (x - s.lo)) / (s.hi - s.lo)));
@@ -34,7 +36,10 @@
       hi = get('sgHi'),
       v = get(by);
     if (isNaN(lo) || isNaN(hi) || lo === hi)
-      return { bad: [isNaN(lo) && 'sgLo', (isNaN(hi) || lo === hi) && 'sgHi'], say: 'Начало и конец шкалы должны быть разными числами.' };
+      return {
+        bad: [isNaN(lo) && 'sgLo', (isNaN(hi) || lo === hi) && 'sgHi'],
+        say: 'Минимум и максимум шкалы должны быть разными числами.',
+      };
     if (isNaN(v)) return { bad: [by], say: 'Введите число.' };
     const value = (n) => lo + ((hi - lo) * (n - s.zero)) / (FULL - s.zero);
     let n, x;
@@ -61,7 +66,7 @@
   function judge(r) {
     const { s, n, x } = r,
       ma4 = sig === 'ma4',
-      screen = `Без проверки программа покажет ${text(r.value(n), r.digits)} ${$('sgUnit').value}.`;
+      screen = `Без проверки программа покажет ${text(r.value(n), r.digits)} ${unit()}`.trim() + '.';
     if (n > MOST)
       return [
         'bad',
@@ -97,9 +102,8 @@
     return /[.e]/.test(t) ? t : t + '.0';
   };
   function program({ s, lo, hi }) {
-    const unit = $('sgUnit').value.trim(),
-      turned = lo > hi; /* SCALE_X needs MIN below MAX */
-    return `// AI ${s.scl} = ${real(lo)} ... ${real(hi)}${unit && ' ' + unit}
+    const turned = lo > hi; /* SCALE_X needs MIN below MAX */
+    return `// AI ${s.scl} = ${real(lo)} ... ${real(hi)} ${unit()}
 // #raw: Int; #norm, #value: Real; #fault: Bool
 #norm := NORM_X(MIN := ${s.zero}, VALUE := #raw, MAX := ${FULL});
 #value := SCALE_X(MIN := ${real(turned ? hi : lo)}, VALUE := ${turned ? '1.0 - ' : ''}#norm, MAX := ${real(turned ? lo : hi)});
@@ -139,12 +143,12 @@
 
   function render() {
     const s = SIG[sig],
-      unit = $('sgUnit').value.trim() || 'значение',
       r = solve();
     for (const b of document.querySelectorAll('[data-sig]')) b.setAttribute('aria-pressed', String(b.dataset.sig === sig));
     $('sgDead').hidden = !!s.live;
     $('sgXn').textContent = $('sgTx').textContent = s.u;
-    $('sgYn').textContent = $('sgTy').textContent = unit;
+    $('sgYn').textContent = $('sgTy').textContent = unit() || 'значение';
+    $('sgOwn').hidden = !own();
     for (const id of ['sgLo', 'sgHi', 'sgX', 'sgN', 'sgY']) {
       if (r.bad?.includes(id)) $(id).setAttribute('aria-invalid', 'true');
       else $(id).removeAttribute('aria-invalid');
@@ -169,9 +173,8 @@
       table(r);
     }
     try {
-      const v = {};
+      const v = { unit: $('sgUnit').value, own: $('sgOwn').value };
       for (const id of ['sgLo', 'sgHi', by]) v[id] = $(id).value;
-      if ($('sgUnit').value !== $('sgUnit').defaultValue) v.sgUnit = $('sgUnit').value; /* the unit of the example follows the language */
       localStorage.setItem(KEY, JSON.stringify({ sig, by, v }));
     } catch (e) {}
   }
@@ -183,7 +186,8 @@
       sig = b.dataset.sig;
       render();
     });
-  for (const id of ['sgLo', 'sgHi', 'sgUnit']) $(id).addEventListener('input', render);
+  for (const id of ['sgLo', 'sgHi', 'sgUnit', 'sgOwn']) $(id).addEventListener('input', render);
+  $('sgUnit').addEventListener('change', () => own() && $('sgOwn').focus());
   for (const id of ['sgX', 'sgN', 'sgY'])
     $(id).addEventListener('input', () => {
       by = id;
@@ -207,8 +211,11 @@
     const d = JSON.parse(localStorage.getItem(KEY));
     if (d && Object.hasOwn(SIG, d.sig) && ['sgX', 'sgN', 'sgY'].includes(d.by)) {
       ({ sig, by } = d);
-      for (const id of ['sgLo', 'sgHi', 'sgUnit', by])
-        if (typeof d.v?.[id] === 'string') $(id).value = id === 'sgUnit' ? d.v[id] : d.v[id].replace(/[.,]/, window.pidApp.dec);
+      for (const id of ['sgLo', 'sgHi', by]) if (typeof d.v?.[id] === 'string') $(id).value = d.v[id].replace(/[.,]/, window.pidApp.dec);
+      const was = d.v?.sgUnit; /* 1.8 had a field for any text */
+      $('sgOwn').value = d.v?.own ?? was ?? '';
+      const o = [...$('sgUnit').options].find((o) => o.value === d.v?.unit || o.text === was);
+      if (o || was) $('sgUnit').value = o?.value || 'own';
     }
   } catch (e) {}
   render();
