@@ -24,7 +24,7 @@
       <button class="switch" id="awake" type="button" role="switch" aria-checked="false" aria-labelledby="awakeT"></button>
     </div>
     <div class="m-item m-line">
-      <span>Версия <!--VERSION--><small id="updateMsg" role="status"></small></span>
+      <span>Наладчик<small>Версия <!--VERSION--></small><small id="updateMsg" role="status"></small></span>
       <button class="btn" id="update" type="button" hidden>Проверить</button>
     </div>
     <div class="m-item">
@@ -34,6 +34,7 @@
           <p><b>Настройка.</b> Введите результат шагового теста или модель объекта и получите коэффициенты.</p>
           <p><b>Проверить в песочнице.</b> Кнопка под результатом показывает этот контур в движении: ход клапана и PV.</p>
           <p><b>Справочник.</b> Методы, структуры и признаки плохой настройки, поиск сверху.</p>
+          <p><b>ПЛК.</b> Аналоговый сигнал: мА или В, код ПЛК и ваши единицы, обрыв и выход за диапазон, код SCL.</p>
         </div>
       </details>
       <details class="mini">
@@ -46,8 +47,12 @@
       </details>
     </div>
     <div class="m-item">
+      <button class="btn" id="srcBtn" type="button" data-tab="src">Источники</button>
+      <small>Руководства, по которым сверены данные.</small>
+    </div>
+    <div class="m-item">
       <button class="btn" id="reset" type="button">Сбросить введённые данные</button>
-      <small>Расчёт и песочница вернутся к примеру, тема и язык останутся.</small>
+      <small>Расчёт, песочница и пересчёт вернутся к примеру, тема и язык останутся.</small>
     </div>
   </div>
 </dialog>

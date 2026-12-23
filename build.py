@@ -4,7 +4,7 @@ claude/index.html: one file for a Claude artifact, which can also read a trend f
 import base64, hashlib, json, shutil
 from pathlib import Path
 from translate import Dictionary
-VERSION = '1.7 (22.12.2026)'  # shown in the menu, change with every release
+VERSION = '1.8 (23.12.2026)'  # shown in the menu, change with every release
 root = Path(__file__).parent
 src, pwa = root / 'src', root / 'pwa'
 read = lambda p: p.read_text(encoding='utf-8').rstrip('\n')
@@ -19,7 +19,7 @@ def fill(page, parts):
 def pages(text):
     """The page of the site and the page for Claude; text(path) reads a source in the language of the page"""
     page = fill(text(src / 'app.html') + '\n', {'/*APP_CSS*/': read(src / 'app.css'), '/*CALC_JS*/': text(src / 'calc.js'), '/*SANDBOX_CSS*/': read(src / 'sandbox.css'), '<!--SANDBOX_HTML-->': text(src / 'sandbox.html'), '/*MODEL*/': text(src / 'model.js'),
-        '/*APP_JS*/': text(src / 'app.js'), '/*SANDBOX_JS*/': text(src / 'sandbox.js'), '/*SEARCH_JS*/': text(src / 'search.js'), '/*SIEMENS_JS*/': text(src / 'siemens.js'),
+        '/*APP_JS*/': text(src / 'app.js'), '/*SANDBOX_JS*/': text(src / 'sandbox.js'), '/*SEARCH_JS*/': text(src / 'search.js'), '/*SIEMENS_JS*/': text(src / 'siemens.js'), '<!--SIGNALS_HTML-->': text(src / 'signals.html'), '/*SIGNALS_JS*/': text(src / 'signals.js'), '<!--SOURCES_HTML-->': text(src / 'sources.html'),
         '<!--MENU_HTML-->': text(src / 'menu.html'), '/*MENU_JS*/': text(src / 'menu.js')})
     page = fill(page, {'<!--VERSION-->': VERSION})
     return (fill(page, {'<!--HEAD-->': fill(text(pwa / 'head.html'), {'/*FONTS*/': read(pwa / 'fonts.css')}), '<!--TAIL-->': text(pwa / 'tail.html')}),

@@ -1,5 +1,5 @@
-ПИД-справочник
-PID handbook
+Наладчик
+Commissioning Tool
 
 Разделы
 Sections
@@ -16,8 +16,8 @@ Sections
 Меню
 Menu
 
-ПИД-справочник: настройка, песочница и методы
-PID handbook: tuning, sandbox and methods
+Наладчик: настройка ПИД, песочница, справочник и пересчёт сигналов
+Commissioning Tool: PID tuning, sandbox, handbook and signal conversion
 
 <b>Расчёт и графики не работают: программа, в которой открыт файл, не выполняет скрипты страницы.</b>
 <b>The calculation and the charts do not work: the program that shows this file does not run page scripts.</b>
@@ -729,9 +729,6 @@ The same in SCL
 
 Скопировать код
 Copy the code
-
-Сверено с руководствами Siemens: PID control для S7-1200 и S7-1500 (09/2016 и онлайн-справка TIA Portal V21), PCS 7 Advanced Process Library V9.1 (01/2021), PCS 7 Standard Library V7.1 (03/2009).
-Checked against Siemens manuals: PID control for S7-1200 and S7-1500 (09/2016 and the online help of TIA Portal V21), PCS 7 Advanced Process Library V9.1 (01/2021), PCS 7 Standard Library V7.1 (03/2009).
 
 Запас устойчивости: M<sub>s</sub>, PM, GM
 Stability margin: M<sub>s</sub>, PM, GM
@@ -2119,20 +2116,11 @@ The data you enter is kept only on this device.
 Сбросить введённые данные
 Reset the entered data
 
-Расчёт и песочница вернутся к примеру, тема и язык останутся.
-The calculation and the sandbox return to the example, the theme and the language stay.
-
-ПИД-регулятор: расчёт Kp, Ti, Td по шаговому тесту, живая песочница с клапаном и справочник. Работает без интернета.
-PID controller: Kp, Ti, Td from a step test, a live sandbox with a valve, and a handbook. Works offline.
-
 Есть новая версия
 A new version is available
 
 Обновить
 Update
-
-Всё о ПИД-регуляторе в одном приложении: расчёт Kp, Ti, Td по кривой разгона, фото тренда или типу контура, живая песочница с клапаном и трендом в реальном времени, справочник с методами, графиками и симптомами. PID tuning, PID simulator, PID handbook на русском языке.
-Everything about the PID controller in one app: Kp, Ti, Td from a step response, a photo of the trend or the loop type, a live sandbox with a valve and a real-time trend, a handbook with methods, charts and symptoms. PID tuning, PID simulator, PID handbook in Russian and English.
 
 Клапан
 Valve
@@ -3444,3 +3432,195 @@ checking…
 
 Точно сбросить? Нажмите ещё раз
 Reset for sure? Press again
+
+<a href="#plc" data-tab="plc">ПЛК</a>
+<a href="#plc" data-tab="plc">PLC</a>
+
+Аналоговый сигнал
+Analog signal
+
+Введите ток или напряжение, код ПЛК или значение в своих единицах. Остальные два пересчитаются.
+Enter the current or voltage, the PLC code or the value in your units. The other two follow.
+
+Сигнал датчика
+Sensor signal
+
+<b>4–20 мА</b>
+<b>4–20 mA</b>
+
+<b>0–20 мА</b>
+<b>0–20 mA</b>
+
+<b>0–10 В</b>
+<b>0–10 V</b>
+
+<b>1–5 В</b>
+<b>1–5 V</b>
+
+<b>±10 В</b>
+<b>±10 V</b>
+
+У этого сигнала обрыв по коду не виден: диагностика Wire break есть только у 4–20 мА и 1–5 В.
+With this signal the code does not show a broken wire: Wire break diagnostics exist only for 4–20 mA and 1–5 V.
+
+Шкала датчика
+Sensor scale
+
+начало
+from
+
+конец
+to
+
+единицы
+units
+
+<b>Код ПЛК</b>
+<b>PLC code</b>
+
+Код SCL с этими числами
+SCL code with these numbers
+
+Точки для проверки калибратором
+Points for a check with a calibrator
+
+Код
+Code
+
+Шкала
+Scale
+
+мА
+mA
+
+В
+V
+
+Начало и конец шкалы должны быть разными числами.
+The scale must start and end at different numbers.
+
+Введите число.
+Enter a number.
+
+Код INT: целое число от −32768 до 32767.
+INT code: a whole number from −32768 to 32767.
+
+Без проверки программа покажет
+Without a check the program will show
+
+Больше
+Above
+
+: код 32767, это уже не измерение.
+: code 32767, no longer a measurement.
+
+Тот же код бывает при обрыве: ET 200SP с диагностикой Wire break, S7-1200 всегда.
+A broken wire gives the same code: ET 200SP with Wire break diagnostics, S7-1200 always.
+
+Похоже на обрыв
+Probably a wire break
+
+Меньше
+Below
+
+: обрыв провода или нет питания датчика.
+: a broken wire or no sensor supply.
+
+ET 200SP даёт код −32768, а с диагностикой Wire break 32767. S7-1200 всегда 32767.
+ET 200SP gives −32768, or 32767 with Wire break diagnostics. S7-1200 always gives 32767.
+
+: проверьте полярность и выбранный диапазон модуля.
+: check the polarity and the range set in the module.
+
+Выше диапазона
+Above the range
+
+Overrange: модуль ещё измеряет, но точность обещана только до
+Overrange: the module still measures, but its accuracy is stated only up to
+
+Ниже диапазона
+Below the range
+
+Не больше 3,6 мА: модуль с порогом обрыва 3,6 мА уже сообщает Wire break, с порогом 1,185 мА ещё измеряет.
+Not above 3.6 mA: a module with the wire break limit of 3.6 mA already reports Wire break, with 1.185 mA it still measures.
+
+Ниже нуля
+Below zero
+
+Вход 0–10 В такого не измеряет, модуль ±10 В даёт отрицательный код. Проверьте полярность.
+A 0–10 V input does not measure this, a ±10 V module gives a negative code. Check the polarity.
+
+Underrange: модуль ещё измеряет, но точность обещана только от
+Underrange: the module still measures, but its accuracy is stated only from
+
+В диапазоне
+In range
+
+% шкалы
+% of scale
+
+· код /
+· code /
+
+верхняя граница
+upper limit
+
+нижняя граница
+lower limit
+
+Underflow, обрыв
+Underflow, wire break
+
+значение
+value
+
+<b>ПЛК.</b> Аналоговый сигнал: мА или В, код ПЛК и ваши единицы, обрыв и выход за диапазон, код SCL.
+<b>PLC.</b> An analog signal: mA or V, the PLC code and your units, wire break and out of range, SCL code.
+
+Расчёт, песочница и пересчёт вернутся к примеру, тема и язык останутся.
+The calculation, the sandbox and the conversion return to the example, the theme and the language stay.
+
+Наладчик: расчёт ПИД по шаговому тесту, живая песочница с клапаном, справочник и пересчёт аналоговых сигналов. Работает без интернета.
+Commissioning Tool: PID tuning from a step test, a live sandbox with a valve, a handbook and conversion of analog signals. Works offline.
+
+Наладчик, помощник инженера АСУ ТП: масштабирование аналоговых сигналов (4–20 мА, 0–27648, единицы, SCL) и всё о ПИД-регуляторе: расчёт Kp, Ti, Td по кривой разгона, фото тренда или типу контура, живая песочница с клапаном и трендом в реальном времени, справочник с методами, графиками и симптомами. PID tuning, PID simulator, PID handbook на русском языке.
+Commissioning Tool for automation engineers: scaling of analog signals (4–20 mA, 0–27648, units, SCL) and everything about the PID controller: Kp, Ti, Td from a step response, a photo of the trend or the loop type, a live sandbox with a valve and a real-time trend, a handbook with methods, charts and symptoms. PID tuning, PID simulator, PID handbook in Russian and English.
+
+Для S7-1200 и S7-1500. Составлен по описанию инструкций, в TIA Portal не компилировался.
+For S7-1200 and S7-1500. Written from the description of the instructions, not compiled in TIA Portal.
+
+На S7-300/400 в SCL нет NORM_X, там считайте по формуле:
+SCL of S7-300/400 has no NORM_X, use the formula there:
+
+Источники
+Sources
+
+По каким документам сверены данные. Список виден и без интернета, ссылка SIOS открывает документ на сайте Siemens.
+The documents the data was checked against. The list works offline, a SIOS link opens the document on the Siemens site.
+
+C.1–C.3: границы диапазонов. 5.3: порог обрыва 1,185 или 3,6 мА.
+C.1–C.3: limits of the ranges. 5.3: wire break limit of 1.185 or 3.6 mA.
+
+B.1, B.2: границы диапазонов. B.3: код при обрыве.
+B.1, B.2: limits of the ranges. B.3: code of a broken wire.
+
+5.1: границы диапазонов. 6.4: порог обрыва 3,6 мА у SM 331 AI 8 x 16 Bit.
+5.1: limits of the ranges. 6.4: wire break limit of 3.6 mA of SM 331 AI 8 x 16 Bit.
+
+Table A-21, A-159, A-160: границы диапазонов и код при обрыве. 8.7.5: NORM_X и SCALE_X.
+Table A-21, A-159, A-160: limits of the ranges and the code of a broken wire. 8.7.5: NORM_X and SCALE_X.
+
+2.14: у каких сигналов есть диагностика Wire break, где действует точность модуля.
+2.14: which signals have Wire break diagnostics, where the accuracy of the module applies.
+
+На каких контроллерах есть NORM_X и SCALE_X.
+Which controllers have NORM_X and SCALE_X.
+
+PID_Compact, PID_3Step, CONT_C. Дополнительно онлайн-справка TIA Portal V21.
+PID_Compact, PID_3Step, CONT_C. Also the online help of TIA Portal V21.
+
+Модулей много, и прошивки бывают разные. Перед работой на объекте проверьте руководство именно вашего модуля.
+There are many modules and firmware versions. Before work on site check the manual of your module.
+
+Руководства, по которым сверены данные.
+The manuals the data was checked against.

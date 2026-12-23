@@ -1,0 +1,33 @@
+<section id="src" data-view="src" hidden>
+  <div class="sec-head">
+    <h2>Источники</h2>
+    <p>По каким документам сверены данные. Список виден и без интернета, ссылка SIOS открывает документ на сайте Siemens.</p>
+  </div>
+  <div class="card">
+    <h3>Аналоговый сигнал</h3>
+    <ul class="docs">
+      <li><b>S7-1500 AI 8xU/I/RTD/TC ST</b><span>Equipment Manual, 11/2026, A5E03484864-AF, <a href="https://support.industry.siemens.com/cs/ww/en/view/59193205" target="_blank" rel="noopener">SIOS 59193205</a></span>
+        <p>C.1–C.3: границы диапазонов. 5.3: порог обрыва 1,185 или 3,6 мА.</p></li>
+      <li><b>ET 200SP AI 4xI 2-/4-wire ST</b><span>Equipment Manual, 09/2026, A5E03551866-AG, <a href="https://support.industry.siemens.com/cs/ww/en/view/59768161" target="_blank" rel="noopener">SIOS 59768161</a></span>
+        <p>B.1, B.2: границы диапазонов. B.3: код при обрыве.</p></li>
+      <li><b>S7-300 Module data</b><span>Equipment Manual, 05/2022, A5E00105505-AK, <a href="https://support.industry.siemens.com/cs/ww/en/view/8859629" target="_blank" rel="noopener">SIOS 8859629</a></span>
+        <p>5.1: границы диапазонов. 6.4: порог обрыва 3,6 мА у SM 331 AI 8 x 16 Bit.</p></li>
+      <li><b>S7-1200 Programmable controller</b><span>System Manual V4.2, 09/2016, A5E02486680-AK, <a href="https://support.industry.siemens.com/cs/ww/en/view/109741593" target="_blank" rel="noopener">SIOS 109741593</a></span>
+        <p>Table A-21, A-159, A-160: границы диапазонов и код при обрыве. 8.7.5: NORM_X и SCALE_X.</p></li>
+      <li><b>Analogwertverarbeitung</b><span>Funktionshandbuch, 06/2014, A5E03461438-AC, <a href="https://support.industry.siemens.com/cs/ww/en/view/67989094" target="_blank" rel="noopener">SIOS 67989094</a></span>
+        <p>2.14: у каких сигналов есть диагностика Wire break, где действует точность модуля.</p></li>
+      <li><b>Comparison list for S7-300, S7-400, S7-1200, S7-1500</b><span>Reference Manual, 12/2017, A5E33284667-AA, <a href="https://support.industry.siemens.com/cs/ww/en/view/86630375" target="_blank" rel="noopener">SIOS 86630375</a></span>
+        <p>На каких контроллерах есть NORM_X и SCALE_X.</p></li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>Куда вводить в Siemens</h3>
+    <ul class="docs">
+      <li><b>S7-1200, S7-1500 PID control</b><span>Function Manual, 09/2016, A5E35300227-AB, <a href="https://support.industry.siemens.com/cs/ww/en/view/108210036" target="_blank" rel="noopener">SIOS 108210036</a></span>
+        <p>PID_Compact, PID_3Step, CONT_C. Дополнительно онлайн-справка TIA Portal V21.</p></li>
+      <li><b>PCS 7 Advanced Process Library V9.1</b><span>Function Manual, 01/2021</span></li>
+      <li><b>PCS 7 Standard Library V7.1</b><span>Function Manual, 03/2009</span></li>
+    </ul>
+  </div>
+  <p class="note">Модулей много, и прошивки бывают разные. Перед работой на объекте проверьте руководство именно вашего модуля.</p>
+</section>

@@ -220,7 +220,7 @@ const ok = (n, c, x = '') => {
     await p.goto(at);
     await p.waitForURL('**/en.html*');
     await p.waitForFunction(() => window.pidBox && document.documentElement.dataset.view);
-    ok('следующий запуск сразу английский', (await p.title()) === 'PID handbook', p.url());
+    ok('следующий запуск сразу английский', (await p.title()) === 'Commissioning Tool', p.url());
     await p.click('#menuBtn');
     await p.click('[data-lang-set=ru]');
     await p.waitForFunction(() => document.documentElement.lang === 'ru' && window.pidBox && document.documentElement.dataset.view);
@@ -299,7 +299,7 @@ const ok = (n, c, x = '') => {
     await p.evaluate(() => {
       window.kept = 1;
     });
-    ok('страница для Claude: по-русски', (await p.title()) === 'ПИД-справочник');
+    ok('страница для Claude: по-русски', (await p.title()) === 'Наладчик');
     await p.fill('#u1', '52,5');
     await p.click('#menuBtn');
     await p.click('[data-lang-set=en]');
@@ -314,7 +314,7 @@ const ok = (n, c, x = '') => {
     }));
     ok(
       'страница для Claude: по-английски, число на месте',
-      c.title === 'PID handbook' && c.u1 === '52.5' && !c.ru.length && !c.plain && /gain/.test(c.res),
+      c.title === 'Commissioning Tool' && c.u1 === '52.5' && !c.ru.length && !c.plain && /gain/.test(c.res),
       JSON.stringify(c).slice(0, 200),
     );
     await p.click('[data-tab=box]');
@@ -358,7 +358,7 @@ const ok = (n, c, x = '') => {
     await p.waitForFunction(() => window.pidBox && document.documentElement.dataset.view);
     await p.goto(at);
     await p.waitForFunction(() => document.documentElement.lang === 'en' && window.pidBox && document.documentElement.dataset.view);
-    ok('без сети переключается и запускается по-английски', (await p.title()) === 'PID handbook');
+    ok('без сети переключается и запускается по-английски', (await p.title()) === 'Commissioning Tool');
     await p.click('#menuBtn');
     await p.click('#update');
     await p.waitForFunction(() => document.getElementById('updateMsg').textContent.length > 12);

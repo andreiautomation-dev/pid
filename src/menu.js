@@ -18,6 +18,7 @@
 
   $('menuBtn').addEventListener('click', () => menu.showModal());
   $('menuX').addEventListener('click', () => menu.close());
+  $('srcBtn').addEventListener('click', () => menu.close());
   menu.addEventListener('click', (e) => {
     if (e.target === menu) menu.close(); /* the backdrop */
   });
@@ -131,7 +132,7 @@
     disarm();
     try {
       /* by name: other apps of this address keep their data in the same place */
-      for (const k of ['pid-tuner', 'pid-sandbox-v1', 'pid-sandbox-own', 'pid-view']) localStorage.removeItem(k);
+      for (const k of ['pid-tuner', 'pid-sandbox-v1', 'pid-sandbox-own', 'pid-signals', 'pid-view']) localStorage.removeItem(k);
       history.replaceState(null, '', '#tune');
     } catch (e) {}
     location.reload();

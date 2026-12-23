@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "ПИД-справочник",
-  "short_name": "ПИД",
-  "description": "Расчёт Kp, Ti, Td, живая песочница и справочник. Работает без интернета.",
+  "name": "Наладчик",
+  "short_name": "Наладчик",
+  "description": "Расчёт ПИД, живая песочница, справочник и пересчёт аналоговых сигналов. Работает без интернета.",
   "lang": "ru",
   "start_url": "./",
   "scope": "./",
@@ -17,6 +17,7 @@
   "shortcuts": [
     { "name": "Настройка", "url": "./#tune", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
     { "name": "Песочница", "url": "./#box", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
-    { "name": "Справочник", "url": "./#ref", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] }
+    { "name": "Справочник", "url": "./#ref", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
+    { "name": "ПЛК", "url": "./#plc", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] }
   ]
 }

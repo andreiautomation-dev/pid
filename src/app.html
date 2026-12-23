@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<title>ПИД-справочник</title>
+<title>Наладчик</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 <script>
@@ -21,12 +21,13 @@ try { var t = localStorage.getItem('pid-ui-theme'); if (t === 'light' || (t === 
     <a href="#tune" data-tab="tune">Настройка</a>
         <a href="#box" data-tab="box">Песочница</a>
         <a href="#ref" data-tab="ref">Справочник</a>
+        <a href="#plc" data-tab="plc">ПЛК</a>
         <button class="iconbtn" id="menuBtn" type="button" aria-label="Меню" title="Меню" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
 </nav>
 
 <main>
-<h1 class="sr">ПИД-справочник: настройка, песочница и методы</h1>
+<h1 class="sr">Наладчик: настройка ПИД, песочница, справочник и пересчёт сигналов</h1>
 <div class="gutter pages" id="pages">
 <div class="inner">
 
@@ -401,7 +402,6 @@ window.addEventListener('error', function (e) {
         </div>
         <pre class="code" id="siCode"></pre>
       </div>
-      <p class="note">Сверено с руководствами Siemens: PID control для S7-1200 и S7-1500 (09/2016 и онлайн-справка TIA Portal V21), PCS 7 Advanced Process Library V9.1 (01/2021), PCS 7 Standard Library V7.1 (03/2009).</p>
     </div></details>
     <details class="acc"><summary><span>Запас устойчивости: M<sub>s</sub>, PM, GM<small>Как понять, насколько контур надёжен</small></span></summary><div class="acc-body">
       <p>M<sub>s</sub> показывает, во сколько раз контур может усилить возмущения в худшем случае. Чем ближе к 1, тем спокойнее и надёжнее контур, тем легче он переносит изменение свойств объекта. Запасы по фазе (PM) и амплитуде (GM) говорят о том же: насколько можно «ухудшить» объект, прежде чем контур начнёт раскачиваться.</p>
@@ -845,6 +845,10 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
   </div>
 </section>
 
+<!--SIGNALS_HTML-->
+
+<!--SOURCES_HTML-->
+
 </div>
 </div>
 <div id="box" data-view="box" hidden></div>
@@ -873,6 +877,9 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
 </script>
 <script>
 /*SIEMENS_JS*/
+</script>
+<script>
+/*SIGNALS_JS*/
 </script>
 <script>
 {

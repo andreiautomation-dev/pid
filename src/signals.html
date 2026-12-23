@@ -1,0 +1,59 @@
+<section id="plc" data-view="plc" hidden>
+  <div class="sec-head">
+    <h2>Аналоговый сигнал</h2>
+    <p>Введите ток или напряжение, код ПЛК или значение в своих единицах. Остальные два пересчитаются.</p>
+  </div>
+
+  <div class="calc">
+    <div class="panel">
+      <div class="wstep">
+        <h3 id="sgT">Сигнал датчика</h3>
+        <div class="choices sig" role="group" aria-labelledby="sgT">
+          <button class="choice" type="button" data-sig="ma4" aria-pressed="true"><b>4–20 мА</b></button>
+          <button class="choice" type="button" data-sig="ma0" aria-pressed="false"><b>0–20 мА</b></button>
+          <button class="choice" type="button" data-sig="v10" aria-pressed="false"><b>0–10 В</b></button>
+          <button class="choice" type="button" data-sig="v1" aria-pressed="false"><b>1–5 В</b></button>
+          <button class="choice" type="button" data-sig="pm10" aria-pressed="false"><b>±10 В</b></button>
+        </div>
+        <p class="hint" id="sgDead" hidden>У этого сигнала обрыв по коду не виден: диагностика Wire break есть только у 4–20 мА и 1–5 В.</p>
+      </div>
+      <div class="wstep">
+        <h3>Шкала датчика</h3>
+        <div class="fields">
+          <label class="fl" for="sgLo">начало<input type="text" inputmode="decimal" autocomplete="off" id="sgLo" value="0" data-step="1"></label>
+          <label class="fl" for="sgHi">конец<input type="text" inputmode="decimal" autocomplete="off" id="sgHi" value="10" data-step="1"></label>
+          <label class="fl" for="sgUnit">единицы<input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="12" id="sgUnit" value="бар"></label>
+        </div>
+      </div>
+    </div>
+
+    <div class="result">
+      <div class="rcard">
+        <div class="sig3">
+          <label class="fl" for="sgX"><b id="sgXn"></b><input type="text" inputmode="decimal" autocomplete="off" id="sgX" data-step="0.1"></label>
+          <label class="fl" for="sgN"><b>Код ПЛК</b><input type="text" inputmode="decimal" autocomplete="off" id="sgN" data-step="1"></label>
+          <label class="fl" for="sgY"><b id="sgYn"></b><input type="text" inputmode="decimal" autocomplete="off" id="sgY" data-step="0.1"></label>
+        </div>
+        <p class="sig-say" role="status"><span class="pill" id="sgPill"></span><span id="sgSay"></span></p>
+      </div>
+
+      <div class="card" id="sgCodeBox">
+        <div class="code-head">
+          <h4>Код SCL с этими числами</h4>
+          <button class="btn" id="sgCopy" type="button">Скопировать код</button>
+        </div>
+        <pre class="code" id="sgCode"></pre>
+        <p class="note">Для S7-1200 и S7-1500. Составлен по описанию инструкций, в TIA Portal не компилировался.</p>
+        <p class="note">На S7-300/400 в SCL нет NORM_X, там считайте по формуле: <span class="mono" id="sgForm"></span></p>
+      </div>
+
+      <div class="card" id="sgTabBox">
+        <h4>Точки для проверки калибратором</h4>
+        <div class="tw"><table>
+          <thead><tr><th class="num" id="sgTx"></th><th class="num">Код</th><th class="num" id="sgTy"></th><th>Шкала</th></tr></thead>
+          <tbody id="sgRows"></tbody>
+        </table></div>
+      </div>
+    </div>
+  </div>
+</section>

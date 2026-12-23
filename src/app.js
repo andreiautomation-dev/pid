@@ -1,6 +1,6 @@
-/* One app, three tabs. This block switches them and carries an object and its settings between the calculator and the sandbox */
+/* One app, four tabs and a page of sources. This block switches them and carries an object and its settings between the calculator and the sandbox */
 window.pidApp = (() => {
-  const VIEWS = ['tune', 'box', 'ref'],
+  const VIEWS = ['tune', 'box', 'ref', 'plc', 'src'],
     KEY = 'pid-view',
     root = document.documentElement;
   const nice = (x) => {
@@ -35,9 +35,11 @@ window.pidApp = (() => {
     if (v === 'tune') window.pidTune?.shown(first);
     else document.getElementById('mbar').hidden = true;
     top(scroll[v]);
-    try {
-      localStorage.setItem(KEY, v);
-    } catch (e) {}
+    if (v !== 'src')
+      /* opened from the menu for a moment: the app starts with a tab */
+      try {
+        localStorage.setItem(KEY, v);
+      } catch (e) {}
     if (step)
       try {
         history.pushState(null, '', '#' + v);

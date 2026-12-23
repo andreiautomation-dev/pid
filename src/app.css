@@ -1,4 +1,4 @@
-/* One app with three tabs: calculator, sandbox, handbook. The sandbox has styles of its own */
+/* One app with four tabs: calculator, sandbox, handbook, PLC tools. The sandbox has styles of its own */
 :root {
   --paper: #f3f6f8;
   --card: #ffffff;
@@ -198,7 +198,7 @@ nav.toc {
 }
 nav.toc .inner {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+  grid-template-columns: repeat(4, minmax(max-content, 1fr)) auto;
   align-items: center;
   gap: 4px;
   padding-block: 6px;
@@ -217,7 +217,7 @@ nav.toc a {
 }
 @media (max-width: 400px) {
   nav.toc a {
-    font-size: min(0.88rem, 4.3vw);
+    font-size: min(0.88rem, 3.9vw);
     padding-inline: 0;
   }
 }
@@ -1450,6 +1450,66 @@ select.usel {
   stroke: currentColor;
   stroke-width: 1.8;
   stroke-linecap: round;
+}
+
+/* PLC: the three readings of one signal, side by side also on a phone */
+.sig3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.sig3 label.fl b {
+  font-size: 0.86rem;
+}
+.sig3 label.fl input {
+  font-size: 1.25rem;
+  padding: 10px;
+}
+.choices.sig {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.choices.sig > :last-child {
+  grid-column: auto !important;
+}
+.choice:not(:has(span)) {
+  text-align: center;
+  padding-inline: 6px;
+}
+.sig-say {
+  font-size: 0.93rem;
+}
+.sig-say .pill {
+  font-family: var(--f-body);
+  font-size: 0.8rem;
+  padding: 2px 9px;
+  margin-right: 8px;
+}
+.docs {
+  list-style: none;
+}
+.card ul.docs {
+  padding: 0;
+  gap: 12px;
+}
+.docs li {
+  display: grid;
+  gap: 2px;
+}
+.docs span {
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+.docs p {
+  font-size: 0.9rem;
+}
+@media (max-width: 560px) {
+  .sig3 {
+    gap: 6px;
+  }
+  .sig3 label.fl input {
+    font-size: 1.1rem;
+    padding: 10px 6px;
+  }
 }
 
 /* Menu: a panel in the corner of its button */

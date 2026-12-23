@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<title>ПИД-справочник</title>
+<title>Наладчик</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 <script>
@@ -14,7 +14,7 @@ try { var t = localStorage.getItem('pid-ui-theme'); if (t === 'light' || (t === 
 window.pidLang = (lang) => location.replace((lang === 'en' ? 'en.html' : './') + location.hash);
 try { if (document.documentElement.lang === 'ru' && localStorage.getItem('pid-lang') === 'en') { document.write('<plaintext hidden>'); window.pidLang('en'); } } catch (e) {}
 </script>
-<meta name="description" content="ПИД-регулятор: расчёт Kp, Ti, Td по шаговому тесту, живая песочница с клапаном и справочник. Работает без интернета.">
+<meta name="description" content="Наладчик: расчёт ПИД по шаговому тесту, живая песочница с клапаном, справочник и пересчёт аналоговых сигналов. Работает без интернета.">
 <meta name="theme-color" content="#0e151a">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -46,7 +46,7 @@ try { if (document.documentElement.lang === 'ru' && localStorage.getItem('pid-la
 .newver[hidden] { display: none; }
 </style>
 <style>
-/* One app with three tabs: calculator, sandbox, handbook. The sandbox has styles of its own */
+/* One app with four tabs: calculator, sandbox, handbook, PLC tools. The sandbox has styles of its own */
 :root {
   --paper: #f3f6f8;
   --card: #ffffff;
@@ -246,7 +246,7 @@ nav.toc {
 }
 nav.toc .inner {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+  grid-template-columns: repeat(4, minmax(max-content, 1fr)) auto;
   align-items: center;
   gap: 4px;
   padding-block: 6px;
@@ -265,7 +265,7 @@ nav.toc a {
 }
 @media (max-width: 400px) {
   nav.toc a {
-    font-size: min(0.88rem, 4.3vw);
+    font-size: min(0.88rem, 3.9vw);
     padding-inline: 0;
   }
 }
@@ -1500,6 +1500,66 @@ select.usel {
   stroke-linecap: round;
 }
 
+/* PLC: the three readings of one signal, side by side also on a phone */
+.sig3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.sig3 label.fl b {
+  font-size: 0.86rem;
+}
+.sig3 label.fl input {
+  font-size: 1.25rem;
+  padding: 10px;
+}
+.choices.sig {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.choices.sig > :last-child {
+  grid-column: auto !important;
+}
+.choice:not(:has(span)) {
+  text-align: center;
+  padding-inline: 6px;
+}
+.sig-say {
+  font-size: 0.93rem;
+}
+.sig-say .pill {
+  font-family: var(--f-body);
+  font-size: 0.8rem;
+  padding: 2px 9px;
+  margin-right: 8px;
+}
+.docs {
+  list-style: none;
+}
+.card ul.docs {
+  padding: 0;
+  gap: 12px;
+}
+.docs li {
+  display: grid;
+  gap: 2px;
+}
+.docs span {
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+.docs p {
+  font-size: 0.9rem;
+}
+@media (max-width: 560px) {
+  .sig3 {
+    gap: 6px;
+  }
+  .sig3 label.fl input {
+    font-size: 1.1rem;
+    padding: 10px 6px;
+  }
+}
+
 /* Menu: a panel in the corner of its button */
 .menu {
   position: fixed;
@@ -1601,12 +1661,13 @@ select.usel {
     <a href="#tune" data-tab="tune">Настройка</a>
         <a href="#box" data-tab="box">Песочница</a>
         <a href="#ref" data-tab="ref">Справочник</a>
+        <a href="#plc" data-tab="plc">ПЛК</a>
         <button class="iconbtn" id="menuBtn" type="button" aria-label="Меню" title="Меню" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
 </nav>
 
 <main>
-<h1 class="sr">ПИД-справочник: настройка, песочница и методы</h1>
+<h1 class="sr">Наладчик: настройка ПИД, песочница, справочник и пересчёт сигналов</h1>
 <div class="gutter pages" id="pages">
 <div class="inner">
 
@@ -1981,7 +2042,6 @@ window.addEventListener('error', function (e) {
         </div>
         <pre class="code" id="siCode"></pre>
       </div>
-      <p class="note">Сверено с руководствами Siemens: PID control для S7-1200 и S7-1500 (09/2016 и онлайн-справка TIA Portal V21), PCS 7 Advanced Process Library V9.1 (01/2021), PCS 7 Standard Library V7.1 (03/2009).</p>
     </div></details>
     <details class="acc"><summary><span>Запас устойчивости: M<sub>s</sub>, PM, GM<small>Как понять, насколько контур надёжен</small></span></summary><div class="acc-body">
       <p>M<sub>s</sub> показывает, во сколько раз контур может усилить возмущения в худшем случае. Чем ближе к 1, тем спокойнее и надёжнее контур, тем легче он переносит изменение свойств объекта. Запасы по фазе (PM) и амплитуде (GM) говорят о том же: насколько можно «ухудшить» объект, прежде чем контур начнёт раскачиваться.</p>
@@ -2423,6 +2483,100 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
       </table></div>
     </div></details>
   </div>
+</section>
+
+<section id="plc" data-view="plc" hidden>
+  <div class="sec-head">
+    <h2>Аналоговый сигнал</h2>
+    <p>Введите ток или напряжение, код ПЛК или значение в своих единицах. Остальные два пересчитаются.</p>
+  </div>
+
+  <div class="calc">
+    <div class="panel">
+      <div class="wstep">
+        <h3 id="sgT">Сигнал датчика</h3>
+        <div class="choices sig" role="group" aria-labelledby="sgT">
+          <button class="choice" type="button" data-sig="ma4" aria-pressed="true"><b>4–20 мА</b></button>
+          <button class="choice" type="button" data-sig="ma0" aria-pressed="false"><b>0–20 мА</b></button>
+          <button class="choice" type="button" data-sig="v10" aria-pressed="false"><b>0–10 В</b></button>
+          <button class="choice" type="button" data-sig="v1" aria-pressed="false"><b>1–5 В</b></button>
+          <button class="choice" type="button" data-sig="pm10" aria-pressed="false"><b>±10 В</b></button>
+        </div>
+        <p class="hint" id="sgDead" hidden>У этого сигнала обрыв по коду не виден: диагностика Wire break есть только у 4–20 мА и 1–5 В.</p>
+      </div>
+      <div class="wstep">
+        <h3>Шкала датчика</h3>
+        <div class="fields">
+          <label class="fl" for="sgLo">начало<input type="text" inputmode="decimal" autocomplete="off" id="sgLo" value="0" data-step="1"></label>
+          <label class="fl" for="sgHi">конец<input type="text" inputmode="decimal" autocomplete="off" id="sgHi" value="10" data-step="1"></label>
+          <label class="fl" for="sgUnit">единицы<input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="12" id="sgUnit" value="бар"></label>
+        </div>
+      </div>
+    </div>
+
+    <div class="result">
+      <div class="rcard">
+        <div class="sig3">
+          <label class="fl" for="sgX"><b id="sgXn"></b><input type="text" inputmode="decimal" autocomplete="off" id="sgX" data-step="0.1"></label>
+          <label class="fl" for="sgN"><b>Код ПЛК</b><input type="text" inputmode="decimal" autocomplete="off" id="sgN" data-step="1"></label>
+          <label class="fl" for="sgY"><b id="sgYn"></b><input type="text" inputmode="decimal" autocomplete="off" id="sgY" data-step="0.1"></label>
+        </div>
+        <p class="sig-say" role="status"><span class="pill" id="sgPill"></span><span id="sgSay"></span></p>
+      </div>
+
+      <div class="card" id="sgCodeBox">
+        <div class="code-head">
+          <h4>Код SCL с этими числами</h4>
+          <button class="btn" id="sgCopy" type="button">Скопировать код</button>
+        </div>
+        <pre class="code" id="sgCode"></pre>
+        <p class="note">Для S7-1200 и S7-1500. Составлен по описанию инструкций, в TIA Portal не компилировался.</p>
+        <p class="note">На S7-300/400 в SCL нет NORM_X, там считайте по формуле: <span class="mono" id="sgForm"></span></p>
+      </div>
+
+      <div class="card" id="sgTabBox">
+        <h4>Точки для проверки калибратором</h4>
+        <div class="tw"><table>
+          <thead><tr><th class="num" id="sgTx"></th><th class="num">Код</th><th class="num" id="sgTy"></th><th>Шкала</th></tr></thead>
+          <tbody id="sgRows"></tbody>
+        </table></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="src" data-view="src" hidden>
+  <div class="sec-head">
+    <h2>Источники</h2>
+    <p>По каким документам сверены данные. Список виден и без интернета, ссылка SIOS открывает документ на сайте Siemens.</p>
+  </div>
+  <div class="card">
+    <h3>Аналоговый сигнал</h3>
+    <ul class="docs">
+      <li><b>S7-1500 AI 8xU/I/RTD/TC ST</b><span>Equipment Manual, 11/2026, A5E03484864-AF, <a href="https://support.industry.siemens.com/cs/ww/en/view/59193205" target="_blank" rel="noopener">SIOS 59193205</a></span>
+        <p>C.1–C.3: границы диапазонов. 5.3: порог обрыва 1,185 или 3,6 мА.</p></li>
+      <li><b>ET 200SP AI 4xI 2-/4-wire ST</b><span>Equipment Manual, 09/2026, A5E03551866-AG, <a href="https://support.industry.siemens.com/cs/ww/en/view/59768161" target="_blank" rel="noopener">SIOS 59768161</a></span>
+        <p>B.1, B.2: границы диапазонов. B.3: код при обрыве.</p></li>
+      <li><b>S7-300 Module data</b><span>Equipment Manual, 05/2022, A5E00105505-AK, <a href="https://support.industry.siemens.com/cs/ww/en/view/8859629" target="_blank" rel="noopener">SIOS 8859629</a></span>
+        <p>5.1: границы диапазонов. 6.4: порог обрыва 3,6 мА у SM 331 AI 8 x 16 Bit.</p></li>
+      <li><b>S7-1200 Programmable controller</b><span>System Manual V4.2, 09/2016, A5E02486680-AK, <a href="https://support.industry.siemens.com/cs/ww/en/view/109741593" target="_blank" rel="noopener">SIOS 109741593</a></span>
+        <p>Table A-21, A-159, A-160: границы диапазонов и код при обрыве. 8.7.5: NORM_X и SCALE_X.</p></li>
+      <li><b>Analogwertverarbeitung</b><span>Funktionshandbuch, 06/2014, A5E03461438-AC, <a href="https://support.industry.siemens.com/cs/ww/en/view/67989094" target="_blank" rel="noopener">SIOS 67989094</a></span>
+        <p>2.14: у каких сигналов есть диагностика Wire break, где действует точность модуля.</p></li>
+      <li><b>Comparison list for S7-300, S7-400, S7-1200, S7-1500</b><span>Reference Manual, 12/2017, A5E33284667-AA, <a href="https://support.industry.siemens.com/cs/ww/en/view/86630375" target="_blank" rel="noopener">SIOS 86630375</a></span>
+        <p>На каких контроллерах есть NORM_X и SCALE_X.</p></li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>Куда вводить в Siemens</h3>
+    <ul class="docs">
+      <li><b>S7-1200, S7-1500 PID control</b><span>Function Manual, 09/2016, A5E35300227-AB, <a href="https://support.industry.siemens.com/cs/ww/en/view/108210036" target="_blank" rel="noopener">SIOS 108210036</a></span>
+        <p>PID_Compact, PID_3Step, CONT_C. Дополнительно онлайн-справка TIA Portal V21.</p></li>
+      <li><b>PCS 7 Advanced Process Library V9.1</b><span>Function Manual, 01/2021</span></li>
+      <li><b>PCS 7 Standard Library V7.1</b><span>Function Manual, 03/2009</span></li>
+    </ul>
+  </div>
+  <p class="note">Модулей много, и прошивки бывают разные. Перед работой на объекте проверьте руководство именно вашего модуля.</p>
 </section>
 
 </div>
@@ -3377,7 +3531,7 @@ textarea {
       <button class="switch" id="awake" type="button" role="switch" aria-checked="false" aria-labelledby="awakeT"></button>
     </div>
     <div class="m-item m-line">
-      <span>Версия 1.7 (22.12.2026)<small id="updateMsg" role="status"></small></span>
+      <span>Наладчик<small>Версия 1.8 (23.12.2026)</small><small id="updateMsg" role="status"></small></span>
       <button class="btn" id="update" type="button" hidden>Проверить</button>
     </div>
     <div class="m-item">
@@ -3387,6 +3541,7 @@ textarea {
           <p><b>Настройка.</b> Введите результат шагового теста или модель объекта и получите коэффициенты.</p>
           <p><b>Проверить в песочнице.</b> Кнопка под результатом показывает этот контур в движении: ход клапана и PV.</p>
           <p><b>Справочник.</b> Методы, структуры и признаки плохой настройки, поиск сверху.</p>
+          <p><b>ПЛК.</b> Аналоговый сигнал: мА или В, код ПЛК и ваши единицы, обрыв и выход за диапазон, код SCL.</p>
         </div>
       </details>
       <details class="mini">
@@ -3399,8 +3554,12 @@ textarea {
       </details>
     </div>
     <div class="m-item">
+      <button class="btn" id="srcBtn" type="button" data-tab="src">Источники</button>
+      <small>Руководства, по которым сверены данные.</small>
+    </div>
+    <div class="m-item">
       <button class="btn" id="reset" type="button">Сбросить введённые данные</button>
-      <small>Расчёт и песочница вернутся к примеру, тема и язык останутся.</small>
+      <small>Расчёт, песочница и пересчёт вернутся к примеру, тема и язык останутся.</small>
     </div>
   </div>
 </dialog>
@@ -3975,9 +4134,9 @@ const SCN = [
 ];
 </script>
 <script>
-/* One app, three tabs. This block switches them and carries an object and its settings between the calculator and the sandbox */
+/* One app, four tabs and a page of sources. This block switches them and carries an object and its settings between the calculator and the sandbox */
 window.pidApp = (() => {
-  const VIEWS = ['tune', 'box', 'ref'],
+  const VIEWS = ['tune', 'box', 'ref', 'plc', 'src'],
     KEY = 'pid-view',
     root = document.documentElement;
   const nice = (x) => {
@@ -4012,9 +4171,11 @@ window.pidApp = (() => {
     if (v === 'tune') window.pidTune?.shown(first);
     else document.getElementById('mbar').hidden = true;
     top(scroll[v]);
-    try {
-      localStorage.setItem(KEY, v);
-    } catch (e) {}
+    if (v !== 'src')
+      /* opened from the menu for a moment: the app starts with a tab */
+      try {
+        localStorage.setItem(KEY, v);
+      } catch (e) {}
     if (step)
       try {
         history.pushState(null, '', '#' + v);
@@ -5813,6 +5974,7 @@ window.pidApp = (() => {
     toast,
     fmt,
     copy: (s) => copyText(s, 'Код скопирован'),
+    toNum,
   };
   $('#toBox').addEventListener('click', () => window.pidApp.tryOut(window.pidTune.result()));
 
@@ -6137,6 +6299,223 @@ END_IF;
   fill(); /* a link may have opened it already */
   document.addEventListener('pid-result', fill);
   document.getElementById('siCopy').addEventListener('click', () => window.pidTune.copy(code.textContent));
+}
+</script>
+<script>
+/* The tab "ПЛК": an analog input as current or voltage, as the code of the module and in engineering units */
+{
+  const $ = (id) => document.getElementById(id),
+    KEY = 'pid-signals',
+    { toNum } = window.pidTune,
+    FULL = 27648;
+  /* lo, hi: the rated range; zero: the code of lo; least, most: the last codes that are still measured, with their signals.
+     The limits are from the tables "Representation of analog values" of the Siemens manuals */
+  const SIG = {
+    ma4: { u: 'мА', lo: 4, hi: 20, zero: 0, least: -4864, min: 1.185, max: 22.81, live: true, scl: '4-20 mA' },
+    ma0: { u: 'мА', lo: 0, hi: 20, zero: 0, least: -4864, min: -3.52, max: 23.52, scl: '0-20 mA' },
+    v10: { u: 'В', lo: 0, hi: 10, zero: 0, least: -32512, min: -11.759, max: 11.759, scl: '0-10 V' },
+    v1: { u: 'В', lo: 1, hi: 5, zero: 0, least: -4864, min: 0.296, max: 5.704, live: true, scl: '1-5 V' },
+    pm10: { u: 'В', lo: -10, hi: 10, zero: -FULL, least: -32512, min: -11.759, max: 11.759, scl: '+/-10 V' },
+  };
+  const MOST = 32511,
+    OVER = 32767,
+    UNDER = -32768;
+  /* by: the field the person typed in, its text is kept as it is */
+  let sig = 'ma4',
+    by = 'sgX';
+
+  const show = (x, d) => String(+x.toFixed(d)).replace('.', window.pidApp.dec);
+  const text = (x, d) => show(x, d).replace('-', '−');
+  const get = (id) => toNum($(id).value);
+
+  const signalOf = (s, n) => s.lo + ((s.hi - s.lo) * (n - s.zero)) / (FULL - s.zero);
+  const codeOf = (s, x) => (x > s.max ? OVER : x < s.min ? UNDER : Math.round(s.zero + ((FULL - s.zero) * (x - s.lo)) / (s.hi - s.lo)));
+
+  /* What the module and the program see. null: the numbers do not give an answer yet */
+  function solve() {
+    const s = SIG[sig],
+      lo = get('sgLo'),
+      hi = get('sgHi'),
+      v = get(by);
+    if (isNaN(lo) || isNaN(hi) || lo === hi)
+      return { bad: [isNaN(lo) && 'sgLo', (isNaN(hi) || lo === hi) && 'sgHi'], say: 'Начало и конец шкалы должны быть разными числами.' };
+    if (isNaN(v)) return { bad: [by], say: 'Введите число.' };
+    const value = (n) => lo + ((hi - lo) * (n - s.zero)) / (FULL - s.zero);
+    let n, x;
+    if (by === 'sgN') {
+      if (v !== Math.round(v) || v > OVER || v < UNDER) return { bad: [by], say: 'Код INT: целое число от −32768 до 32767.' };
+      n = v;
+      x = n > MOST || n < s.least ? null : signalOf(s, n); /* outside the limits the code says nothing about the signal */
+    } else {
+      x = by === 'sgX' ? v : s.lo + ((s.hi - s.lo) * (v - lo)) / (hi - lo);
+      n = codeOf(s, x);
+    }
+    return {
+      s,
+      lo,
+      hi,
+      x,
+      n,
+      value,
+      y: by === 'sgY' ? v : value(n),
+      digits: Math.max(0, Math.ceil(-Math.log10(Math.abs(hi - lo) / FULL)) - 1),
+    };
+  }
+
+  function judge(r) {
+    const { s, n, x } = r,
+      ma4 = sig === 'ma4',
+      screen = `Без проверки программа покажет ${text(r.value(n), r.digits)} ${$('sgUnit').value}.`;
+    if (n > MOST)
+      return [
+        'bad',
+        'Overflow',
+        `Больше ${text(s.max, 3)} ${s.u}: код 32767, это уже не измерение. ${ma4 ? 'Тот же код бывает при обрыве: ET 200SP с диагностикой Wire break, S7-1200 всегда. ' : ''}${screen}`,
+      ];
+    if (n < s.least)
+      return s.live
+        ? [
+            'bad',
+            'Похоже на обрыв',
+            `Меньше ${text(s.min, 3)} ${s.u}: обрыв провода или нет питания датчика. ${ma4 ? 'ET 200SP даёт код −32768, а с диагностикой Wire break 32767. S7-1200 всегда 32767. ' : ''}${screen}`,
+          ]
+        : ['bad', 'Underflow', `Меньше ${text(s.min, 3)} ${s.u}: проверьте полярность и выбранный диапазон модуля. ${screen}`];
+    if (n > FULL) return ['warn', 'Выше диапазона', `Overrange: модуль ещё измеряет, но точность обещана только до ${s.hi} ${s.u}.`];
+    if (n < s.zero) {
+      if (ma4 && x <= 3.6)
+        return [
+          'warn',
+          'Ниже диапазона',
+          'Не больше 3,6 мА: модуль с порогом обрыва 3,6 мА уже сообщает Wire break, с порогом 1,185 мА ещё измеряет.',
+        ];
+      if (sig === 'v10')
+        return ['warn', 'Ниже нуля', 'Вход 0–10 В такого не измеряет, модуль ±10 В даёт отрицательный код. Проверьте полярность.'];
+      return ['warn', 'Ниже диапазона', `Underrange: модуль ещё измеряет, но точность обещана только от ${text(s.lo, 0)} ${s.u}.`];
+    }
+    return ['good', 'В диапазоне', `${text((100 * (n - s.zero)) / (FULL - s.zero), 1)} % шкалы`];
+  }
+
+  /* A REAL constant: a point and at least one decimal */
+  const real = (x) => {
+    const t = String(+x.toPrecision(7));
+    return /[.e]/.test(t) ? t : t + '.0';
+  };
+  function program({ s, lo, hi }) {
+    const unit = $('sgUnit').value.trim(),
+      turned = lo > hi; /* SCALE_X needs MIN below MAX */
+    return `// AI ${s.scl} = ${real(lo)} ... ${real(hi)}${unit && ' ' + unit}
+// #raw: Int; #norm, #value: Real; #fault: Bool
+#norm := NORM_X(MIN := ${s.zero}, VALUE := #raw, MAX := ${FULL});
+#value := SCALE_X(MIN := ${real(turned ? hi : lo)}, VALUE := ${turned ? '1.0 - ' : ''}#norm, MAX := ${real(turned ? lo : hi)});
+// Overflow, underflow or wire break
+#fault := #raw > ${MOST} OR #raw < ${s.least};`;
+  }
+  function formula({ s, lo, hi, digits }) {
+    const from = s.zero ? (lo + hi) / 2 : lo,
+      k = hi - from;
+    return `${from ? `${text(from, digits)} ${k > 0 ? '+' : '−'} ` : k < 0 ? '−' : ''}${text(Math.abs(k), digits)} · код / ${FULL}`;
+  }
+
+  function table({ s, value, digits }) {
+    const rows = [
+      [`> ${text(s.max, 3)}`, OVER, '', 'Overflow'],
+      [text(s.max, 3), MOST, text(value(MOST), digits), 'верхняя граница'],
+      ...[1, 0.75, 0.5, 0.25, 0].map((p) => {
+        const n = s.zero + p * (FULL - s.zero);
+        return [text(signalOf(s, n), 3), n, text(value(n), digits), `${100 * p} %`];
+      }),
+      [text(s.min, 3), s.least, text(value(s.least), digits), 'нижняя граница'],
+      [`< ${text(s.min, 3)}`, UNDER, '', s.live ? 'Underflow, обрыв' : 'Underflow'],
+    ];
+    if (sig === 'v10') rows.splice(-2); /* an input of 0–10 V has no negative values */
+    $('sgRows').replaceChildren(
+      ...rows.map((cells) => {
+        const tr = document.createElement('tr');
+        cells.forEach((c, i) => {
+          const td = tr.insertCell();
+          if (i < 3) td.className = 'num';
+          td.textContent = typeof c === 'number' ? text(c, 0) : c;
+        });
+        return tr;
+      }),
+    );
+  }
+
+  function render() {
+    const s = SIG[sig],
+      unit = $('sgUnit').value.trim() || 'значение',
+      r = solve();
+    for (const b of document.querySelectorAll('[data-sig]')) b.setAttribute('aria-pressed', String(b.dataset.sig === sig));
+    $('sgDead').hidden = !!s.live;
+    $('sgXn').textContent = $('sgTx').textContent = s.u;
+    $('sgYn').textContent = $('sgTy').textContent = unit;
+    for (const id of ['sgLo', 'sgHi', 'sgX', 'sgN', 'sgY']) {
+      if (r.bad?.includes(id)) $(id).setAttribute('aria-invalid', 'true');
+      else $(id).removeAttribute('aria-invalid');
+    }
+    $('sgCodeBox').hidden = $('sgTabBox').hidden = !!r.bad && r.bad[0] !== by;
+    const others = ['sgX', 'sgN', 'sgY'].filter((id) => id !== by);
+    if (r.bad) {
+      for (const id of others) $(id).value = $(id).placeholder = '';
+      $('sgPill').hidden = true;
+      $('sgSay').textContent = r.say;
+    } else {
+      const now = { sgX: r.x === null ? '' : show(r.x, 3), sgN: show(r.n, 0), sgY: show(r.y, r.digits) };
+      for (const id of others) $(id).value = now[id];
+      $('sgX').placeholder = r.x === null ? (r.n > 0 ? `> ${text(s.max, 3)}` : `< ${text(s.min, 3)}`) : '';
+      const [kind, name, say] = judge(r);
+      $('sgPill').hidden = false;
+      $('sgPill').className = 'pill ' + kind;
+      $('sgPill').textContent = name;
+      $('sgSay').textContent = say;
+      $('sgCode').textContent = program(r);
+      $('sgForm').textContent = formula(r);
+      table(r);
+    }
+    try {
+      const v = {};
+      for (const id of ['sgLo', 'sgHi', by]) v[id] = $(id).value;
+      if ($('sgUnit').value !== $('sgUnit').defaultValue) v.sgUnit = $('sgUnit').value; /* the unit of the example follows the language */
+      localStorage.setItem(KEY, JSON.stringify({ sig, by, v }));
+    } catch (e) {}
+  }
+
+  /* Another signal or scale: the reading in engineering units stays, or the signal where only the scale has changed */
+  for (const b of document.querySelectorAll('[data-sig]'))
+    b.addEventListener('click', () => {
+      if (by === 'sgX' && !solve().bad) by = 'sgY';
+      sig = b.dataset.sig;
+      render();
+    });
+  for (const id of ['sgLo', 'sgHi', 'sgUnit']) $(id).addEventListener('input', render);
+  for (const id of ['sgX', 'sgN', 'sgY'])
+    $(id).addEventListener('input', () => {
+      by = id;
+      render();
+    });
+  for (const id of ['sgLo', 'sgHi', 'sgX', 'sgN', 'sgY']) {
+    $(id).addEventListener('keydown', (e) => {
+      const d = { ArrowUp: 1, ArrowDown: -1 }[e.key];
+      if (!d || isNaN(get(id))) return;
+      e.preventDefault();
+      $(id).value = show(get(id) + d * e.target.dataset.step, 6);
+      e.target.dispatchEvent(new Event('input'));
+    });
+    /* The decimal keypad of an iPhone has no minus */
+    if (/iP(hone|ad|od)/.test(navigator.userAgent)) $(id).inputMode = 'text';
+  }
+  $('sgCopy').addEventListener('click', () => window.pidTune.copy($('sgCode').textContent));
+
+  $('sgX').value = '12';
+  try {
+    const d = JSON.parse(localStorage.getItem(KEY));
+    if (d && Object.hasOwn(SIG, d.sig) && ['sgX', 'sgN', 'sgY'].includes(d.by)) {
+      ({ sig, by } = d);
+      for (const id of ['sgLo', 'sgHi', 'sgUnit', by])
+        if (typeof d.v?.[id] === 'string') $(id).value = id === 'sgUnit' ? d.v[id] : d.v[id].replace(/[.,]/, window.pidApp.dec);
+    }
+  } catch (e) {}
+  render();
 }
 </script>
 <script>
@@ -7637,7 +8016,7 @@ window.pidApp.start();
 <script>
 /* The site as an installed app: opens without a network, takes a new version in the background */
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-  const sw = navigator.serviceWorker, bar = document.getElementById('newVer'), build = 'a8a6cd8e7c32';
+  const sw = navigator.serviceWorker, bar = document.getElementById('newVer'), build = 'e89107c9a579';
   let checked = Date.now();
   bar.querySelector('button').addEventListener('click', () => location.reload()); /* the inputs are saved, nothing is lost */
   /* The page compares its build with the one that is ready for the next start. The event alone is not enough:
@@ -7699,6 +8078,7 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
 
   $('menuBtn').addEventListener('click', () => menu.showModal());
   $('menuX').addEventListener('click', () => menu.close());
+  $('srcBtn').addEventListener('click', () => menu.close());
   menu.addEventListener('click', (e) => {
     if (e.target === menu) menu.close(); /* the backdrop */
   });
@@ -7812,7 +8192,7 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
     disarm();
     try {
       /* by name: other apps of this address keep their data in the same place */
-      for (const k of ['pid-tuner', 'pid-sandbox-v1', 'pid-sandbox-own', 'pid-view']) localStorage.removeItem(k);
+      for (const k of ['pid-tuner', 'pid-sandbox-v1', 'pid-sandbox-own', 'pid-signals', 'pid-view']) localStorage.removeItem(k);
       history.replaceState(null, '', '#tune');
     } catch (e) {}
     location.reload();

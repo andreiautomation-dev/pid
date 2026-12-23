@@ -1553,6 +1553,7 @@
     toast,
     fmt,
     copy: (s) => copyText(s, 'Код скопирован'),
+    toNum,
   };
   $('#toBox').addEventListener('click', () => window.pidApp.tryOut(window.pidTune.result()));
 
