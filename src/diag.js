@@ -82,7 +82,7 @@ const pattern = (r, d) =>
   `<p class="pat">${Object.entries(r.l)
     .map(
       ([k, v]) =>
-        `<span><b>${esc(k)}</b> ${[v]
+        `<b>${esc(k)}</b><span>${[v]
           .flat()
           .map((s) => led(s, d.leds.find((l) => l.k === k).c) + ST[s][0])
           .join(' или ')}</span>`,
@@ -157,11 +157,11 @@ function routePage() {
     `<div class="card"><h3>Когда подходит</h3>${list(r.sym)}` +
     (r.own ? '<p class="note">Маршрут составлен по опыту и форуму Siemens, документами не подтверждён.</p>' : '') +
     (r.dev.length
-      ? `<h3>Светодиоды</h3><div class="links">${r.dev.map((id) => `<button class="btn" type="button" data-dev="${id}">${esc(DEV[id].name)}</button>`).join('')}</div>`
+      ? `<h3>Светодиоды</h3><div class="links two">${r.dev.map((id) => `<button class="btn" type="button" data-dev="${id}">${esc(DEV[id].name)}</button>`).join('')}</div>`
       : '') +
     '</div><div class="card"><h3>Вероятные причины</h3><div class="causes" id="dgCauses"></div><p class="note">Оценка инженерная, не из документов.</p></div>' +
     '<ol class="flow" id="dgFlow"></ol>' +
-    '<div class="res-btns"><button class="btn" type="button" data-reset>Сбросить ответы</button><button class="btn" type="button" data-copy>Скопировать</button></div>'
+    '<div class="links two"><button class="btn" type="button" data-reset>Сбросить ответы</button><button class="btn" type="button" data-copy>Скопировать</button></div>'
   );
 }
 function renderRoute() {
@@ -193,7 +193,7 @@ function renderRoute() {
     if (a) seen.push([q, a]);
     tx.push(`? ${q.q} ${a ? a.l : '—'}`);
     let html =
-      `<li class="card ask"><h4>${esc(q.q)}</h4>${q.p ? `<p class="hint">${esc(q.p)}</p>` : ''}<div class="choices" role="group" aria-label="${esc(q.k)}" data-ask="${q.id}">` +
+      `<li class="card ask"><h4>${esc(q.q)}</h4>${q.p ? `<p class="hint">${esc(q.p)}</p>` : ''}<div class="choices${q.o.some((o) => o.l.length + (o.led ? 3 : 0) > 14) ? ' long' : ''}" role="group" aria-label="${esc(q.k)}" data-ask="${q.id}">` +
       q.o
         .map(
           (o) =>
@@ -234,7 +234,7 @@ function renderRoute() {
         `<p>${esc(r.hyp[h][1])}</p>` +
         (why[h] || []).map((t) => `<p>${esc(t)}</p>`).join('') +
         (checks[h]
-          ? `<p class="links">${checks[h].map((k) => `<button class="btn" type="button" data-go="${k}">Шаг ${k}</button>`).join('')}</p>`
+          ? `<p class="links steps">${checks[h].map((k) => `<button class="btn" type="button" data-go="${k}">Шаг ${k}</button>`).join('')}</p>`
           : '') +
         '</div></details>',
     )

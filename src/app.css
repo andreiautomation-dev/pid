@@ -768,6 +768,7 @@ pre.code {
 .choices {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+  grid-auto-rows: 1fr;
   gap: 8px;
 }
 .choice {
@@ -1925,14 +1926,16 @@ select.usel {
   display: grid;
   gap: 10px 8px;
 }
-.leds.two {
+:is(.leds, .links).two {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
-.leds.two > :last-child:nth-child(odd) {
+:is(.leds, .links).two > :last-child:nth-child(odd) {
   grid-column: 1 / -1;
 }
 .leds label.fl {
   text-align: center;
+  grid-template-rows: 1fr auto;
+  align-items: end;
 }
 .state {
   position: relative;
@@ -1998,9 +2001,9 @@ select.usel {
   }
 }
 .pat {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 14px;
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 4px 12px;
   font-size: 0.86rem;
   color: var(--muted);
 }
@@ -2022,13 +2025,26 @@ select.usel {
   display: grid;
   gap: 6px;
 }
+/* Buttons of one group are equal in width and height */
 .links {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-auto-rows: 1fr;
   gap: 8px;
 }
+.links.steps {
+  grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+}
 .links .btn {
-  text-align: left;
+  min-height: 40px;
+  padding-inline: 6px;
+  text-wrap: balance;
+}
+.flow .choice {
+  align-content: center;
+  text-align: center;
+}
+.flow .choices.long {
+  grid-template-columns: minmax(0, 1fr);
 }
 .flow {
   list-style: none;
@@ -2132,6 +2148,7 @@ select.usel {
 }
 :is(.causes, .codes) details > div {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 6px;
   padding-bottom: 12px;
   font-size: 0.88rem;

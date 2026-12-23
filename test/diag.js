@@ -240,12 +240,30 @@ function data() {
                 out.push(id + ' ' + e.className);
             for (const e of document.querySelectorAll('#diag .tw')) if (e.scrollWidth > e.clientWidth + 1) out.push(id + ' table');
             if (document.documentElement.scrollWidth > innerWidth) out.push(id);
+            /* Buttons of one group: one height; one width, or the last one takes the whole row */
+            for (const g of document.querySelectorAll('#diag :is(.links, .choices, .leds)')) {
+              const r = [...g.children].map((e) => e.getBoundingClientRect()).filter((x) => x.width),
+                near = (a, b) => Math.abs(a - b) < 1.5,
+                name = `${id} uneven ${g.className} ${g.firstChild?.textContent.slice(0, 20)}`;
+              if (!r.length) continue;
+              const row = r.filter((x) => near(x.top, r[0].top)).length;
+              if (!r.every((x, i) => near(x.width, r[0].width) || (i === r.length - 1 && near(x.width, g.clientWidth)))) out.push(name);
+              if (!r.every((x, i) => near(x.left, r[i % row].left))) out.push(name + ' columns');
+              if (!g.matches('.leds') && !r.every((x) => near(x.height, r[0].height))) out.push(name + ' heights');
+            }
+            for (const s of document.querySelectorAll('#diag .state')) {
+              const [a, c] = [s.querySelector('.led'), s.querySelector('select')].map((e) => e.getBoundingClientRect());
+              if (Math.abs(a.top + a.height / 2 - c.top - c.height / 2) > 1.5) out.push(id + ' the light is off its field');
+            }
           };
+        look('list');
         for (const id of dev) {
           q(`#dgItems [data-id="${id}"]`).click();
           look(id);
         }
         q('#diag [data-mode=route]').click();
+        q('#diag').classList.add('picking');
+        look('routes');
         for (const id of scn) {
           q(`#dgItems [data-id="${id}"]`).click();
           for (let i = 0; i < 4; i++)
@@ -256,7 +274,7 @@ function data() {
       },
       [Object.keys(DEV), Object.keys(SCN)],
     );
-    ok(`ничего не выходит за край, ${width} px`, !wide.length, [...new Set(wide)].slice(0, 6).join('; '));
+    ok(`ничего не выходит за край, кнопки ровные, ${width} px`, !wide.length, [...new Set(wide)].slice(0, 6).join('; '));
     if (axe && width === 360) {
       await w.evaluate(axe);
       for (const theme of ['dark', 'light'])

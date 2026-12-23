@@ -511,7 +511,7 @@ const DEV = {
   im1532: {
     grp: 'Станции',
     name: 'ET 200M IM 153-2',
-    sub: 'интерфейсный модуль PROFIBUS DP, в том числе в резервированной паре',
+    sub: 'интерфейсный модуль PROFIBUS DP',
     x: [],
     routes: ['pb-line', 'pb-slave'],
     leds: [
@@ -601,7 +601,7 @@ const DEV = {
   },
   g120pn: {
     grp: 'Приводы',
-    name: 'SINAMICS G120 · PROFINET/DP',
+    name: 'SINAMICS G120 PROFINET/DP',
     sub: 'CU240B-2, CU240E-2 (PN, DP, F)',
     x: ['x-g120'],
     routes: ['g120-run', 'pn-device'],
@@ -644,7 +644,7 @@ const DEV = {
   },
   g120rs: {
     grp: 'Приводы',
-    name: 'SINAMICS G120 · USS/Modbus',
+    name: 'SINAMICS G120 USS/Modbus',
     sub: 'CU240B-2, CU240E-2 (RS 485)',
     x: ['x-g120'],
     routes: ['modbus', 'g120-run'],

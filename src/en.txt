@@ -4993,8 +4993,8 @@ Check the cable to the switch or controller and whether the port is disabled
 Ethernet-соединение с партнёром есть
 Ethernet connection to the partner is present
 
-интерфейсный модуль PROFIBUS DP, в том числе в резервированной паре
-PROFIBUS DP interface module, also in a redundant pair
+интерфейсный модуль PROFIBUS DP
+PROFIBUS DP interface module
 
 BF / BF1, шина
 BF / BF1, bus

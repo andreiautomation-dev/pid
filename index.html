@@ -817,6 +817,7 @@ pre.code {
 .choices {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+  grid-auto-rows: 1fr;
   gap: 8px;
 }
 .choice {
@@ -1974,14 +1975,16 @@ select.usel {
   display: grid;
   gap: 10px 8px;
 }
-.leds.two {
+:is(.leds, .links).two {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
-.leds.two > :last-child:nth-child(odd) {
+:is(.leds, .links).two > :last-child:nth-child(odd) {
   grid-column: 1 / -1;
 }
 .leds label.fl {
   text-align: center;
+  grid-template-rows: 1fr auto;
+  align-items: end;
 }
 .state {
   position: relative;
@@ -2047,9 +2050,9 @@ select.usel {
   }
 }
 .pat {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 14px;
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 4px 12px;
   font-size: 0.86rem;
   color: var(--muted);
 }
@@ -2071,13 +2074,26 @@ select.usel {
   display: grid;
   gap: 6px;
 }
+/* Buttons of one group are equal in width and height */
 .links {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-auto-rows: 1fr;
   gap: 8px;
 }
+.links.steps {
+  grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+}
 .links .btn {
-  text-align: left;
+  min-height: 40px;
+  padding-inline: 6px;
+  text-wrap: balance;
+}
+.flow .choice {
+  align-content: center;
+  text-align: center;
+}
+.flow .choices.long {
+  grid-template-columns: minmax(0, 1fr);
 }
 .flow {
   list-style: none;
@@ -2181,6 +2197,7 @@ select.usel {
 }
 :is(.causes, .codes) details > div {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 6px;
   padding-bottom: 12px;
   font-size: 0.88rem;
@@ -2613,13 +2630,13 @@ window.addEventListener('error', function (e) {
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.500h6v6H4zM14 13.500h6v6h-6zM17 4.500v6M15.500 6l1.500-1.500M7 13.500v6M5.500 15L7 13.500"/></svg>
       <b>Типы данных</b><span>REAL, HEX, BIN, BCD и биты</span>
     </a>
-    <a class="tile" href="#wiring" data-tab="wiring">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v10l-4 4H8l-4-4zM8 4v5M12 4v5M16 4v5M12 18v3"/></svg>
-      <b>Расключение</b><span>RJ45, PROFINET, PROFIBUS</span>
-    </a>
     <a class="tile" href="#diag" data-tab="diag">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.500 4a6.500 6.500 0 1 0 0 13a6.500 6.500 0 0 0 0-13zM15.500 15.500L20 20M7.500 10.500h2l1.500-3l1.500 5l1-2"/></svg>
       <b>Диагностика</b><span>Светодиоды и поиск причины</span>
+    </a>
+    <a class="tile" href="#wiring" data-tab="wiring">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v10l-4 4H8l-4-4zM8 4v5M12 4v5M16 4v5M12 18v3"/></svg>
+      <b>Расключение</b><span>RJ45, PROFINET, PROFIBUS</span>
     </a>
   </div>
 </section>
@@ -3784,19 +3801,6 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
     </ul>
   </div>
   <div class="card">
-    <h3>Расключение</h3>
-    <ul class="docs">
-      <li><b>Industrial Ethernet / PROFINET Passive network components</b><span>System Manual, 09/2019, C79000-G8976-C271-03, <a href="https://support.industry.siemens.com/cs/ww/en/view/84922825" target="_blank" rel="noopener">SIOS 84922825</a></span>
-        <p>2.3: вид вилки RJ45 спереди, контакт 1 слева; цвета T568B. 2.4: прямой и перекрёстный патч-корд. 5.3.1: четырёхжильный кабель и IE FC RJ45 Plug. 5.5: Autocrossing.</p></li>
-      <li><b>BusAdapter for Distributed I/O</b><span>Equipment Manual, 10/2021, A5E39261458-AC, <a href="https://support.industry.siemens.com/cs/ww/en/view/109804897" target="_blank" rel="noopener">SIOS 109804897</a></span>
-        <p>A.1: пары жил по EIA/TIA 568A и 568B.</p></li>
-      <li><b>TX6 PLUS Modular Plug T568B &amp; T568A</b><span>Panduit, Installation Instructions PN649A, 2021</span>
-        <p>Порядок всех восьми жил, обе схемы, одинаковые концы кабеля.</p></li>
-      <li><b>PROFIBUS Network Manual</b><span>System Manual, 04/2009, C79000-G8976-C124-03, <a href="https://support.industry.siemens.com/cs/ww/en/view/35222591" target="_blank" rel="noopener">SIOS 35222591</a></span>
-        <p>6.3 и 6.4: жилы A и B, вход и выход, экран, терминатор, контакты D-sub. Рисунок по разъёмам 6ES7 972-0B.12 и 0B.52.</p></li>
-    </ul>
-  </div>
-  <div class="card">
     <h3>Диагностика</h3>
     <ul class="docs">
       <li><b>CPU 31xC and CPU 31x: Installation</b><span>Operating Instructions, 03/2011, A5E00105492-12, <a href="https://support.industry.siemens.com/cs/ww/en/view/13008499" target="_blank" rel="noopener">SIOS 13008499</a></span>
@@ -3845,6 +3849,19 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
         <p>Не документация. Терминатор на последнем узле, watchdog PROFINET, проверка соединения WinCC.</p></li>
     </ul>
     <p class="note">Порядок шагов в маршрутах и оценка причин инженерные, в документах их нет.</p>
+  </div>
+  <div class="card">
+    <h3>Расключение</h3>
+    <ul class="docs">
+      <li><b>Industrial Ethernet / PROFINET Passive network components</b><span>System Manual, 09/2019, C79000-G8976-C271-03, <a href="https://support.industry.siemens.com/cs/ww/en/view/84922825" target="_blank" rel="noopener">SIOS 84922825</a></span>
+        <p>2.3: вид вилки RJ45 спереди, контакт 1 слева; цвета T568B. 2.4: прямой и перекрёстный патч-корд. 5.3.1: четырёхжильный кабель и IE FC RJ45 Plug. 5.5: Autocrossing.</p></li>
+      <li><b>BusAdapter for Distributed I/O</b><span>Equipment Manual, 10/2021, A5E39261458-AC, <a href="https://support.industry.siemens.com/cs/ww/en/view/109804897" target="_blank" rel="noopener">SIOS 109804897</a></span>
+        <p>A.1: пары жил по EIA/TIA 568A и 568B.</p></li>
+      <li><b>TX6 PLUS Modular Plug T568B &amp; T568A</b><span>Panduit, Installation Instructions PN649A, 2021</span>
+        <p>Порядок всех восьми жил, обе схемы, одинаковые концы кабеля.</p></li>
+      <li><b>PROFIBUS Network Manual</b><span>System Manual, 04/2009, C79000-G8976-C124-03, <a href="https://support.industry.siemens.com/cs/ww/en/view/35222591" target="_blank" rel="noopener">SIOS 35222591</a></span>
+        <p>6.3 и 6.4: жилы A и B, вход и выход, экран, терминатор, контакты D-sub. Рисунок по разъёмам 6ES7 972-0B.12 и 0B.52.</p></li>
+    </ul>
   </div>
   <div class="card">
     <h3>Куда вводить в Siemens</h3>
@@ -4812,7 +4829,7 @@ textarea {
       <button class="switch" id="awake" type="button" role="switch" aria-checked="false" aria-labelledby="awakeT"></button>
     </div>
     <div class="m-item m-line">
-      <span>Наладчик<small>Версия 1.17 (24.12.2026)</small><small id="updateMsg" role="status"></small></span>
+      <span>Наладчик<small>Версия 1.18 (24.12.2026)</small><small id="updateMsg" role="status"></small></span>
       <button class="btn" id="update" type="button" hidden>Проверить</button>
     </div>
     <div class="m-item">
@@ -8843,7 +8860,7 @@ const DEV = {
   im1532: {
     grp: 'Станции',
     name: 'ET 200M IM 153-2',
-    sub: 'интерфейсный модуль PROFIBUS DP, в том числе в резервированной паре',
+    sub: 'интерфейсный модуль PROFIBUS DP',
     x: [],
     routes: ['pb-line', 'pb-slave'],
     leds: [
@@ -8933,7 +8950,7 @@ const DEV = {
   },
   g120pn: {
     grp: 'Приводы',
-    name: 'SINAMICS G120 · PROFINET/DP',
+    name: 'SINAMICS G120 PROFINET/DP',
     sub: 'CU240B-2, CU240E-2 (PN, DP, F)',
     x: ['x-g120'],
     routes: ['g120-run', 'pn-device'],
@@ -8976,7 +8993,7 @@ const DEV = {
   },
   g120rs: {
     grp: 'Приводы',
-    name: 'SINAMICS G120 · USS/Modbus',
+    name: 'SINAMICS G120 USS/Modbus',
     sub: 'CU240B-2, CU240E-2 (RS 485)',
     x: ['x-g120'],
     routes: ['modbus', 'g120-run'],
@@ -12030,7 +12047,7 @@ const pattern = (r, d) =>
   `<p class="pat">${Object.entries(r.l)
     .map(
       ([k, v]) =>
-        `<span><b>${esc(k)}</b> ${[v]
+        `<b>${esc(k)}</b><span>${[v]
           .flat()
           .map((s) => led(s, d.leds.find((l) => l.k === k).c) + ST[s][0])
           .join(' или ')}</span>`,
@@ -12105,11 +12122,11 @@ function routePage() {
     `<div class="card"><h3>Когда подходит</h3>${list(r.sym)}` +
     (r.own ? '<p class="note">Маршрут составлен по опыту и форуму Siemens, документами не подтверждён.</p>' : '') +
     (r.dev.length
-      ? `<h3>Светодиоды</h3><div class="links">${r.dev.map((id) => `<button class="btn" type="button" data-dev="${id}">${esc(DEV[id].name)}</button>`).join('')}</div>`
+      ? `<h3>Светодиоды</h3><div class="links two">${r.dev.map((id) => `<button class="btn" type="button" data-dev="${id}">${esc(DEV[id].name)}</button>`).join('')}</div>`
       : '') +
     '</div><div class="card"><h3>Вероятные причины</h3><div class="causes" id="dgCauses"></div><p class="note">Оценка инженерная, не из документов.</p></div>' +
     '<ol class="flow" id="dgFlow"></ol>' +
-    '<div class="res-btns"><button class="btn" type="button" data-reset>Сбросить ответы</button><button class="btn" type="button" data-copy>Скопировать</button></div>'
+    '<div class="links two"><button class="btn" type="button" data-reset>Сбросить ответы</button><button class="btn" type="button" data-copy>Скопировать</button></div>'
   );
 }
 function renderRoute() {
@@ -12141,7 +12158,7 @@ function renderRoute() {
     if (a) seen.push([q, a]);
     tx.push(`? ${q.q} ${a ? a.l : '—'}`);
     let html =
-      `<li class="card ask"><h4>${esc(q.q)}</h4>${q.p ? `<p class="hint">${esc(q.p)}</p>` : ''}<div class="choices" role="group" aria-label="${esc(q.k)}" data-ask="${q.id}">` +
+      `<li class="card ask"><h4>${esc(q.q)}</h4>${q.p ? `<p class="hint">${esc(q.p)}</p>` : ''}<div class="choices${q.o.some((o) => o.l.length + (o.led ? 3 : 0) > 14) ? ' long' : ''}" role="group" aria-label="${esc(q.k)}" data-ask="${q.id}">` +
       q.o
         .map(
           (o) =>
@@ -12182,7 +12199,7 @@ function renderRoute() {
         `<p>${esc(r.hyp[h][1])}</p>` +
         (why[h] || []).map((t) => `<p>${esc(t)}</p>`).join('') +
         (checks[h]
-          ? `<p class="links">${checks[h].map((k) => `<button class="btn" type="button" data-go="${k}">Шаг ${k}</button>`).join('')}</p>`
+          ? `<p class="links steps">${checks[h].map((k) => `<button class="btn" type="button" data-go="${k}">Шаг ${k}</button>`).join('')}</p>`
           : '') +
         '</div></details>',
     )
@@ -13763,7 +13780,7 @@ window.pidApp.start();
 <script>
 /* The site as an installed app: opens without a network, takes a new version in the background */
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-  const sw = navigator.serviceWorker, bar = document.getElementById('newVer'), build = 'b78f7f6c0b36';
+  const sw = navigator.serviceWorker, bar = document.getElementById('newVer'), build = '6093d718355c';
   let checked = Date.now();
   bar.querySelector('button').addEventListener('click', () => location.reload()); /* the inputs are saved, nothing is lost */
   /* The page compares its build with the one that is ready for the next start. The event alone is not enough:
