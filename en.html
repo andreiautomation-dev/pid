@@ -1877,8 +1877,17 @@ select.usel {
 .choices.sig {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
-.choices.sig > :last-child {
+.choices:is(.sig, .five) > :last-child {
   grid-column: auto !important;
+}
+.choices.five {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+}
+.choices.five > .choice {
+  padding: 9px 2px;
+  font: 600 1rem var(--f-display);
+  text-align: center;
 }
 .choice:not(:has(span)) {
   text-align: center;
@@ -3445,6 +3454,9 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
           <label class="fl" for="sgN"><b>PLC code</b><input type="text" inputmode="decimal" autocomplete="off" id="sgN" data-step="1"></label>
           <label class="fl" for="sgY"><b id="sgYn"></b><input type="text" inputmode="decimal" autocomplete="off" id="sgY" data-step="0.1"></label>
         </div>
+        <div class="choices five" id="sgFive" role="group" aria-label="Signal points">
+          <button class="choice" type="button"></button><button class="choice" type="button"></button><button class="choice" type="button"></button><button class="choice" type="button"></button><button class="choice" type="button"></button>
+        </div>
         <p class="sig-say" role="status"><span class="pill" id="sgPill"></span><span id="sgSay"></span></p>
       </div>
 
@@ -4800,7 +4812,7 @@ textarea {
       <button class="switch" id="awake" type="button" role="switch" aria-checked="false" aria-labelledby="awakeT"></button>
     </div>
     <div class="m-item m-line">
-      <span>Commissioning Tool<small>Version 1.16 (24.12.2026)</small><small id="updateMsg" role="status"></small></span>
+      <span>Commissioning Tool<small>Version 1.17 (24.12.2026)</small><small id="updateMsg" role="status"></small></span>
       <button class="btn" id="update" type="button" hidden>Check</button>
     </div>
     <div class="m-item">
@@ -7843,6 +7855,12 @@ END_IF;
       if (r.bad?.includes(id)) $(id).setAttribute('aria-invalid', 'true');
       else $(id).removeAttribute('aria-invalid');
     }
+    [...$('sgFive').children].forEach((b, i) => {
+      const x = s.lo + ((s.hi - s.lo) * i) / 4;
+      b.textContent = text(x, 1);
+      b.value = x;
+      b.setAttribute('aria-pressed', String(Math.abs(r.x - x) < 0.0005 && !r.bad));
+    });
     $('sgCodeBox').hidden = $('sgTabBox').hidden = !!r.bad && r.bad[0] !== by;
     $('sgNeBox').hidden = sig !== 'ma4' || dir === 'out' || !!r.bad;
     const others = ['sgX', 'sgN', 'sgY'].filter((id) => id !== by);
@@ -7931,6 +7949,12 @@ END_IF;
       by = id;
       render();
     });
+  $('sgFive').addEventListener('click', (e) => {
+    if (!e.target.value) return;
+    by = 'sgX';
+    $(by).value = show(+e.target.value, 1);
+    render();
+  });
   for (const id of ['sgLo', 'sgHi', 'sgX', 'sgN', 'sgY']) {
     $(id).addEventListener('keydown', (e) => {
       const d = { ArrowUp: 1, ArrowDown: -1 }[e.key];
@@ -13739,7 +13763,7 @@ window.pidApp.start();
 <script>
 /* The site as an installed app: opens without a network, takes a new version in the background */
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-  const sw = navigator.serviceWorker, bar = document.getElementById('newVer'), build = '67c5f7fbf154';
+  const sw = navigator.serviceWorker, bar = document.getElementById('newVer'), build = 'b78f7f6c0b36';
   let checked = Date.now();
   bar.querySelector('button').addEventListener('click', () => location.reload()); /* the inputs are saved, nothing is lost */
   /* The page compares its build with the one that is ready for the next start. The event alone is not enough:

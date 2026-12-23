@@ -247,6 +247,12 @@
       if (r.bad?.includes(id)) $(id).setAttribute('aria-invalid', 'true');
       else $(id).removeAttribute('aria-invalid');
     }
+    [...$('sgFive').children].forEach((b, i) => {
+      const x = s.lo + ((s.hi - s.lo) * i) / 4;
+      b.textContent = text(x, 1);
+      b.value = x;
+      b.setAttribute('aria-pressed', String(Math.abs(r.x - x) < 0.0005 && !r.bad));
+    });
     $('sgCodeBox').hidden = $('sgTabBox').hidden = !!r.bad && r.bad[0] !== by;
     $('sgNeBox').hidden = sig !== 'ma4' || dir === 'out' || !!r.bad;
     const others = ['sgX', 'sgN', 'sgY'].filter((id) => id !== by);
@@ -335,6 +341,12 @@
       by = id;
       render();
     });
+  $('sgFive').addEventListener('click', (e) => {
+    if (!e.target.value) return;
+    by = 'sgX';
+    $(by).value = show(+e.target.value, 1);
+    render();
+  });
   for (const id of ['sgLo', 'sgHi', 'sgX', 'sgN', 'sgY']) {
     $(id).addEventListener('keydown', (e) => {
       const d = { ArrowUp: 1, ArrowDown: -1 }[e.key];

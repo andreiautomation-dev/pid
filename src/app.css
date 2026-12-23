@@ -1828,8 +1828,17 @@ select.usel {
 .choices.sig {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
-.choices.sig > :last-child {
+.choices:is(.sig, .five) > :last-child {
   grid-column: auto !important;
+}
+.choices.five {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+}
+.choices.five > .choice {
+  padding: 9px 2px;
+  font: 600 1rem var(--f-display);
+  text-align: center;
 }
 .choice:not(:has(span)) {
   text-align: center;

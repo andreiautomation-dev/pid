@@ -79,6 +79,36 @@ const LIMIT = {
   const all = async () =>
     [await v('sgX'), await v('sgN'), await v('sgLo'), await v('sgHi'), await v('sgY'), await p.textContent('#sgYn')].join();
   ok('открывается с 12 мА и шкалой 0–100 %', (await all()) === '12,13824,0,100,50,%', await all());
+  /* The five buttons: the signal, the code and the % of each point, also for the other signals */
+  const FIVE = { ma4: '4 8 12 16 20', ma0: '0 5 10 15 20', v10: '0 2,5 5 7,5 10', v1: '1 2 3 4 5', pm10: '−10 −5 0 5 10' };
+  const five = async (where) => {
+    for (const s of [...Object.keys(FIVE).reverse(), 'ma4']) {
+      await sig(s);
+      const got = [];
+      for (let i = 0; i < 5; i++) {
+        const b = p.locator('#sgFive button').nth(i);
+        await b.tap();
+        const code = s === 'pm10' ? 13824 * (i - 2) : 6912 * i,
+          on = await p.locator('#sgFive [aria-pressed=true]').count();
+        got.push(
+          (await v('sgX')) === (await b.textContent()).replace('−', '-') &&
+            +(await v('sgN')) === code &&
+            +(await v('sgY')) === 25 * i &&
+            on === 1,
+        );
+      }
+      const names = (await p.locator('#sgFive button').allTextContents()).join(' ');
+      ok(`${where} ${s}: кнопки ${FIVE[s]}`, names === FIVE[s] && got.every(Boolean), names + ' ' + got);
+    }
+    ok(
+      where + ': кнопки в одну строку, одной ширины',
+      await p.evaluate(() => {
+        const r = [...document.querySelectorAll('#sgFive button')].map((e) => e.getBoundingClientRect());
+        return r.every((x) => x.top === r[0].top && Math.abs(x.width - r[0].width) < 0.5);
+      }),
+    );
+  };
+  await five('вход');
   /* The example of 0–10 bar of the former versions gives way once, any other scale stays */
   const was = (sgHi, unit, more) => ({ sig: 'ma4', by: 'sgY', v: { sgLo: '0', sgHi, unit, own: '', sgY: '5' }, ...more });
   for (const [name, d, want] of [
@@ -384,6 +414,9 @@ const LIMIT = {
       (await code()).includes('SCALE_X(MIN := 0, VALUE := #norm, MAX := 27648)'),
   );
   ok('выход: формула', (await p.textContent('#sgForm')) === 'значение / 100 · 27648', await p.textContent('#sgForm'));
+  await five('выход');
+  await p.fill('#sgX', '4,8');
+  ok('между точками ни одна не выбрана', !(await p.locator('#sgFive [aria-pressed=true]').count()));
   ok('выход: пять точек', (await p.locator('#sgRows tr').count()) === 5);
   await p.fill('#sgLo', '100');
   await p.fill('#sgHi', '0');

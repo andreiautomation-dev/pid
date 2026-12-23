@@ -7998,3 +7998,6 @@ The order of the steps in the routes and the estimate of causes are engineering,
 
 или BF1, BF2, BF3
 or BF1, BF2, BF3
+
+Точки сигнала
+Signal points
