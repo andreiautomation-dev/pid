@@ -672,7 +672,7 @@ label.fl b {
   color: var(--ink);
   font-weight: 600;
 }
-label.fl input {
+label.fl :is(input, textarea) {
   width: 100%;
   font: 500 0.95rem var(--f-mono);
   padding: 6px 8px;
@@ -685,7 +685,7 @@ label.fl input {
 label.fl input:disabled {
   opacity: 0.6;
 }
-label.fl input[aria-invalid='true'] {
+label.fl :is(input, textarea)[aria-invalid='true'] {
   border-color: var(--bad);
 }
 .pill {
@@ -1760,6 +1760,9 @@ select.usel {
 .duo:has(> [hidden]) > .btn {
   grid-column: 1 / -1;
 }
+#types .card {
+  padding: 16px;
+}
 #tySay:empty {
   display: none;
 }
@@ -1767,13 +1770,12 @@ select.usel {
 .bits {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr)) 4px repeat(4, minmax(0, 1fr));
-  gap: 6px 4px;
-  margin-bottom: 14px;
+  gap: 5px 4px;
 }
 .bits button {
   display: grid;
   justify-items: center;
-  padding: 3px 0;
+  padding: 1px 0;
   border: 1px solid var(--line);
   border-radius: 6px;
   background: var(--paper);
@@ -1811,7 +1813,7 @@ select.usel {
   text-overflow: ellipsis;
 }
 #signal :is(.fl, .fl input, th, td),
-.duo :is(.fl, .fl input) {
+.duo :is(.fl, input, textarea) {
   text-align: center;
 }
 /* Columns of equal width, digits of equal width */
@@ -1837,9 +1839,40 @@ select.usel {
   font-size: 1.25rem;
   padding: 10px;
 }
-.duo label.fl input {
+.duo label.fl :is(input, textarea) {
   font-size: 1.1rem;
-  padding: 10px 4px;
+  padding: 8px 4px;
+}
+.duo textarea {
+  display: block;
+  resize: none;
+  overflow: hidden;
+  line-height: 1.35;
+}
+/* The whole section on one screen of a low phone */
+@media (max-height: 800px) {
+  #types :is(.panel, .card) {
+    padding-block: 10px;
+    gap: 8px;
+  }
+  .duo {
+    row-gap: 6px;
+  }
+  .duo label.fl :is(input, textarea) {
+    padding-block: 3px;
+  }
+  #types .calc {
+    gap: 10px;
+  }
+  .duo textarea {
+    line-height: 1.25;
+  }
+  .bits {
+    row-gap: 4px;
+  }
+  .bits :is(button, small) {
+    line-height: 1.05;
+  }
 }
 .choices.sig {
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1965,6 +1998,9 @@ select.usel {
   border-top: 1px solid var(--line);
   padding-top: 12px;
 }
+:is(.wires, .facts):empty {
+  display: none !important;
+}
 .facts dt {
   color: var(--muted);
 }
@@ -1990,7 +2026,7 @@ select.usel {
   .sig3 {
     gap: 6px;
   }
-  :is(.sig3, .duo) label.fl input {
+  :is(.sig3, .duo) label.fl :is(input, textarea) {
     font-size: min(1.1rem, 4.4vw);
     padding: 10px 4px;
   }
@@ -2169,7 +2205,7 @@ window.addEventListener('error', function (e) {
     </a>
     <a class="tile" href="#types" data-tab="types">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.500h6v6H4zM14 13.500h6v6h-6zM17 4.500v6M15.500 6l1.500-1.500M7 13.500v6M5.500 15L7 13.500"/></svg>
-      <b>Data types</b><span>REAL, HEX, bits, BCD, S5TIME</span>
+      <b>Data types</b><span>REAL, HEX, BIN, BCD and bits</span>
     </a>
     <a class="tile" href="#wiring" data-tab="wiring">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v10l-4 4H8l-4-4zM8 4v5M12 4v5M16 4v5M12 18v3"/></svg>
@@ -3096,7 +3132,7 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
         <label class="fl" for="wI"><b>INT</b><input type="text" inputmode="decimal" autocomplete="off" id="wI"></label>
         <label class="fl" for="wU"><b>UINT</b><input type="text" inputmode="decimal" autocomplete="off" id="wU"></label>
         <label class="fl" for="wB"><b>BCD</b><input type="text" inputmode="decimal" autocomplete="off" id="wB"></label>
-        <label class="fl wide" for="wT"><b>S5TIME</b><input type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" id="wT"></label>
+        <label class="fl wide" for="wN"><b>BIN</b><input type="text" inputmode="numeric" autocomplete="off" id="wN"></label>
       </div>
       <div class="duo" data-of="32">
         <label class="fl wide" for="dR"><b>REAL</b><input type="text" inputmode="decimal" autocomplete="off" id="dR"></label>
@@ -3106,6 +3142,7 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
         <label class="fl" for="dU"><b>UDINT</b><input type="text" inputmode="decimal" autocomplete="off" id="dU"></label>
         <label class="fl" for="dA"><b>High word</b><input type="text" inputmode="decimal" autocomplete="off" id="dA"></label>
         <label class="fl" for="dL"><b>Low word</b><input type="text" inputmode="decimal" autocomplete="off" id="dL"></label>
+        <label class="fl wide" for="dN"><b>BIN</b><textarea rows="2" inputmode="numeric" autocomplete="off" spellcheck="false" id="dN"></textarea></label>
       </div>
       <p class="hint" id="tySay" role="status"></p>
     </div>
@@ -3129,6 +3166,11 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
     <div class="seg" role="group" aria-label="Scheme" data-for="rj45">
       <button type="button" data-std="A">T568A</button>
       <button type="button" data-std="B">T568B</button>
+      <button type="button" data-std="cord">Patch cord</button>
+    </div>
+    <div class="seg" role="group" aria-label="Patch cord" data-for="cord">
+      <button type="button" data-cord="0">Straight</button>
+      <button type="button" data-cord="1">Crossover</button>
     </div>
     <div class="seg" role="group" aria-label="Station" data-for="dp">
       <button type="button" data-end="1">End station</button>
@@ -3172,7 +3214,7 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
     <h3>Data types</h3>
     <ul class="docs">
       <li><b>Programming with STEP 7</b><span>Manual V5.6, 04/2017, A5E41552389-AA, <a href="https://support.industry.siemens.com/cs/ww/en/view/109751825" target="_blank" rel="noopener">SIOS 109751825</a></span>
-        <p>26.3.2.1–26.3.2.5: INT, DINT, REAL, BCD in WORD and DWORD, S5TIME.</p></li>
+        <p>26.3.2.1–26.3.2.4: INT, DINT, REAL, BCD in WORD and DWORD.</p></li>
       <li><b>S7-1200 Programmable controller</b><span>System Manual V4.2, 09/2016, A5E02486680-AK</span>
         <p>5.4: ranges of the types. 8.6.5: SWAP reverses the byte order.</p></li>
     </ul>
@@ -3181,7 +3223,7 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
     <h3>Wiring</h3>
     <ul class="docs">
       <li><b>Industrial Ethernet / PROFINET Passive network components</b><span>System Manual, 09/2019, C79000-G8976-C271-03, <a href="https://support.industry.siemens.com/cs/ww/en/view/84922825" target="_blank" rel="noopener">SIOS 84922825</a></span>
-        <p>2.3: front view of the RJ45 plug, contact 1 on the left; T568B colours. 5.3.1: four-wire cable and the IE FC RJ45 Plug.</p></li>
+        <p>2.3: front view of the RJ45 plug, contact 1 on the left; T568B colours. 2.4: straight and crossover patch cord. 5.3.1: four-wire cable and the IE FC RJ45 Plug. 5.5: autocrossing.</p></li>
       <li><b>BusAdapter for Distributed I/O</b><span>Equipment Manual, 10/2021, A5E39261458-AC, <a href="https://support.industry.siemens.com/cs/ww/en/view/109804897" target="_blank" rel="noopener">SIOS 109804897</a></span>
         <p>A.1: wire pairs to EIA/TIA 568A and 568B.</p></li>
       <li><b>TX6 PLUS Modular Plug T568B &amp; T568A</b><span>Panduit, Installation Instructions PN649A, 2021</span>
@@ -4156,7 +4198,7 @@ textarea {
       <button class="switch" id="awake" type="button" role="switch" aria-checked="false" aria-labelledby="awakeT"></button>
     </div>
     <div class="m-item m-line">
-      <span>Commissioning Tool<small>Version 1.14 (23.12.2026)</small><small id="updateMsg" role="status"></small></span>
+      <span>Commissioning Tool<small>Version 1.15 (23.12.2026)</small><small id="updateMsg" role="status"></small></span>
       <button class="btn" id="update" type="button" hidden>Check</button>
     </div>
     <div class="m-item">
@@ -5036,7 +5078,7 @@ window.pidApp = (() => {
   let fresh = null;
   addEventListener('pointerdown', (e) => {
     const el = e.composedPath()[0];
-    fresh = el.matches?.('input[inputmode]:not(:focus)') ? el : null;
+    fresh = el.matches?.(':is(input, textarea)[inputmode]:not(:focus)') ? el : null;
   });
   addEventListener('click', (e) => {
     if (fresh && fresh === e.composedPath()[0] && fresh.selectionStart === fresh.selectionEnd) fresh.select();
@@ -7366,42 +7408,6 @@ END_IF;
   };
   const toBcd = (v, count) => (isNaN(v) ? NaN : parseInt((v < 0 ? 'F' : '0') + String(Math.abs(v)).padStart(count, '0'), 16));
 
-  /* ---------- S5TIME: bits 12 and 13 are the base, below them 3 digits of BCD, bits 14 and 15 are ignored ---------- */
-  const BASE = [10, 100, 1000, 10000];
-  const UNIT = { MS: 1, МС: 1, МИН: 6e4, H: 36e5, Ч: 36e5, M: 6e4, М: 6e4, S: 1e3, С: 1e3 };
-  const timeOf = (n) => {
-    const v = digitsOf(n, 3);
-    return v === null ? null : v * BASE[(n >> 12) & 3];
-  };
-  function showTime(n) {
-    let ms = timeOf(n);
-    if (ms === null) return null;
-    const out = [];
-    for (const u of ['H', 'M', 'S', 'MS']) {
-      const v = Math.floor(ms / UNIT[u]);
-      if (v) out.push(v + u);
-      ms -= v * UNIT[u];
-    }
-    return 'S5T#' + (out.join('_') || '0MS');
-  }
-  /* 1M_30S, also 1 м 30 с or only seconds */
-  function msOf(t) {
-    const s = t.replace(/^S5T(IME)?#/, '').replace(/,/g, '.');
-    if (/^\d+(\.\d+)?$/.test(s)) return Math.round(s * 1000);
-    let ms = 0;
-    const rest = s.replace(new RegExp(`(\\d+(?:\\.\\d+)?)(${Object.keys(UNIT).join('|')})`, 'g'), (_, v, u) => {
-      ms += v * UNIT[u];
-      return '';
-    });
-    return rest || !s ? NaN : Math.round(ms);
-  }
-  /* The smallest base that is enough; the rest is cut off */
-  function readTime(t) {
-    const ms = msOf(t),
-      b = BASE.findIndex((x) => ms < 1000 * x);
-    return b < 0 || ms > 999 * BASE[3] ? NaN : (b << 12) | toBcd(Math.floor(ms / BASE[b]), 3);
-  }
-
   const HEX = (digits) => ({
     read: (t) => {
       const s = t.replace(/^(D?W?#?16#|0X)/, '');
@@ -7409,6 +7415,17 @@ END_IF;
     },
     show: (n) => hex(n, digits).replace(/(.{4})(?=.)/, '$1 '),
     say: `HEX: up to ${digits} digits 0–9 and A–F.`,
+  });
+  /* 16 bits in a line, by the digits of HEX */
+  const BIN = (count) => ({
+    read: (t) => (new RegExp(`^(2#)?[01]{1,${count}}$`).test(t) ? parseInt(t.replace('2#', ''), 2) : NaN),
+    show: (n) =>
+      n
+        .toString(2)
+        .padStart(count, '0')
+        .replace(/(.{4})(?=.)/g, '$1 ')
+        .replace(/^(.{19}) /, '$1\n'),
+    say: `BIN: up to ${count} digits 0 and 1.`,
   });
   const BCD = (count) => {
     const type = whole(1 - 10 ** count, 10 ** count - 1, 'BCD');
@@ -7422,7 +7439,7 @@ END_IF;
       wI: { ...whole(-32768, 32767, 'INT'), show: (n) => String((n << 16) >> 16) },
       wU: { ...whole(0, 65535, 'UINT'), show: String },
       wB: BCD(3),
-      wT: { read: readTime, show: showTime, say: 'S5TIME: from 0 to 2H_46M_30S, for example 1M_30S.' },
+      wN: BIN(16),
     },
     32: {
       dR: { read: readReal, show: showReal, say: 'REAL: 0 or a number from 1.175495e-38 to 3.402823e+38, with either sign.' },
@@ -7432,10 +7449,11 @@ END_IF;
       dA: { ...WORD, read: (t) => WORD.read(t) * 65536 + (now[32] % 65536), show: (n) => String(n >>> 16) },
       dL: { ...WORD, read: (t) => WORD.read(t) + (now[32] >>> 16) * 65536, show: (n) => String(n % 65536) },
       dB: BCD(7),
+      dN: BIN(32),
     },
   };
-  /* The examples of the manual: 127 s and 10.0 */
-  const now = { 16: 0x2127, 32: 0x41200000 };
+  /* The end of the range of an analog input and the example of the manual, 10.0 */
+  const now = { 16: 27648, 32: 0x41200000 };
   let size = 32;
 
   const bits = $('tyBits');
@@ -7475,18 +7493,10 @@ END_IF;
     });
     $('tyBytes').disabled = $('tyWords').disabled = !!bad;
     $('tyWords').hidden = size === 16;
-    $('tySay').textContent =
-      bad || (size === 16 ? timeSay(n, by) : isFinite(realOf(n)) ? '' : `REAL: ${n << 9 ? 'not a number, NaN' : 'infinity'}.`);
+    $('tySay').textContent = bad || (size === 16 || isFinite(realOf(n)) ? '' : `REAL: ${n << 9 ? 'not a number, NaN' : 'infinity'}.`);
     try {
-      localStorage.setItem(KEY, JSON.stringify({ size, now }));
+      localStorage.setItem(KEY, JSON.stringify({ size, bits: now }));
     } catch (e) {}
-  }
-  function timeSay(n, by) {
-    const v = digitsOf(n, 3),
-      b = BASE[(n >> 12) & 3];
-    if (v === null) return '';
-    const cut = by === 'wT' && msOf(clean($('wT').value)) !== v * b ? ` Rounded down to ${showTime(n)}.` : '';
-    return `S5TIME: base ${b < 1000 ? `${b} ms` : `${b / 1000} s`}, value ${v}.` + cut;
   }
   const clean = (t) => t.replace(/[\s_]/g, '').replace('−', '-').toUpperCase();
 
@@ -7514,7 +7524,7 @@ END_IF;
 
   try {
     const d = JSON.parse(localStorage.getItem(KEY));
-    for (const s of [16, 32]) if (d?.now[s] >= 0 && d.now[s] < 2 ** s) now[s] = Math.floor(d.now[s]);
+    for (const s of [16, 32]) if (d?.bits?.[s] >= 0 && d.bits[s] < 2 ** s) now[s] = Math.floor(d.bits[s]);
     if (d?.size === 16) size = 16;
   } catch (e) {}
   render();
@@ -7543,7 +7553,7 @@ END_IF;
     B: ['wo', 'o', 'wg', 'b', 'wb', 'g', 'wn', 'n'],
     pn: ['y', 'o', 'w', null, null, 'b', null, null],
   };
-  const now = { kind: 'rj45', std: 'B', end: '1' };
+  const now = { kind: 'rj45', std: 'B', cord: '0', end: '1' };
 
   const wire = (id, d) => {
     const [, colour, stripes] = WIRE[id];
@@ -7581,6 +7591,25 @@ END_IF;
     );
   }
 
+  /* Both ends of one cable: a wire goes to the contact that has its colour in the scheme of the other end */
+  function cord(left, right) {
+    const y = (i) => 40 + i * 26;
+    const end = (std, x) =>
+      `<g data-side="${std}"><text x="${x}" y="16">T568${std}</text>` +
+      PLUG[std]
+        .map(
+          (id, i) =>
+            `<g data-pin="${i + 1}"><rect class="pin" x="${x - 14}" y="${y(i) - 7}" width="28" height="14" rx="2"/><text x="${x + (x < 150 ? -26 : 26)}" y="${y(i) + 5}">${i + 1}</text></g>`,
+        )
+        .join('') +
+      '</g>';
+    const run = (id, i) => {
+      const to = y(PLUG[right].indexOf(id));
+      return wire(id, `M58 ${y(i)}H92C150 ${y(i)} 150 ${to} 208 ${to}H242`);
+    };
+    return PLUG[left].map(run).join('') + end(left, 44) + end(right, 256);
+  }
+
   /* The bus connector with the cover to you, D-sub on the right, as in the figures of the manual */
   function bus(end) {
     const x = [84, 108, 148, 172];
@@ -7603,33 +7632,64 @@ END_IF;
     );
   }
 
-  function render() {
-    for (const k of ['kind', 'std', 'end'])
-      for (const b of document.querySelectorAll(`#wiring [data-${k}]`)) b.setAttribute('aria-pressed', String(b.dataset[k] === now[k]));
-    for (const e of document.querySelectorAll('#wiring [data-for]')) e.hidden = e.dataset.for !== now.kind;
-    const dp = now.kind === 'dp',
-      end = now.end === '1',
-      wires = PLUG[now.kind === 'pn' ? 'pn' : now.std];
-    $('wrSide').textContent = dp ? 'Cover towards you, cables at the bottom' : 'Contacts towards you, latch behind';
-    $('wrPlug').innerHTML = dp ? bus(end) : plug(wires, now.kind === 'pn' ? '#4c9f38' : '#8b98a3');
-    $('wrList').innerHTML = dp
-      ? item('A', 'g', ', D-sub contact 8') + item('B', 'r', ', D-sub contact 3')
-      : wires.map((id, i) => (id ? item(i + 1, id) : '')).join('');
-    const facts = dp
-      ? [
+  const SIDE = 'Contacts towards you, latch behind';
+  /* What is shown: [the side we look from, the drawing, the list, the facts] */
+  function view() {
+    const list = (wires) => wires.map((id, i) => (id ? item(i + 1, id) : '')).join('');
+    if (now.kind === 'dp') {
+      const end = now.end === '1';
+      return [
+        'Cover towards you, cables at the bottom',
+        bus(end),
+        item('A', 'g', ', D-sub contact 8') + item('B', 'r', ', D-sub contact 3'),
+        [
           ['Input', 'on the left, A1 and B1'],
           ['Output', end ? 'none' : 'on the right, A2 and B2'],
           ['Shield', 'under the clamp, touching the metal'],
           ['Terminator', end ? 'ON, keep the station powered at all times' : 'OFF. ON disconnects the output'],
+        ],
+      ];
+    }
+    if (now.kind === 'pn') return [SIDE, plug(PLUG.pn, '#4c9f38'), list(PLUG.pn), [['Cable ends', 'both the same']]];
+    if (now.std !== 'cord') return [SIDE, plug(PLUG[now.std], '#8b98a3'), list(PLUG[now.std]), []];
+    return now.cord === '1'
+      ? [
+          'Two ends of one cable',
+          cord('B', 'A'),
+          '',
+          [
+            ['Plugs', 'different: T568B and T568A'],
+            ['Connects', 'equal ports, for example two switches'],
+            ['Autocrossing', 'with it a straight cord works too'],
+          ],
         ]
-      : [['Cable ends', 'both the same']];
+      : [
+          'Two ends of one cable',
+          cord('B', 'B'),
+          '',
+          [
+            ['Plugs', 'the same, both T568B or both T568A'],
+            ['Connects', 'a device and a switch'],
+          ],
+        ];
+  }
+
+  function render() {
+    for (const k in now)
+      for (const b of document.querySelectorAll(`#wiring [data-${k}]`)) b.setAttribute('aria-pressed', String(b.dataset[k] === now[k]));
+    for (const e of document.querySelectorAll('#wiring [data-for]'))
+      e.hidden = e.dataset.for !== now.kind && !(now.kind === 'rj45' && e.dataset.for === now.std);
+    const [side, drawing, list, facts] = view();
+    $('wrSide').textContent = side;
+    $('wrPlug').innerHTML = drawing;
+    $('wrList').innerHTML = list;
     $('wrFacts').innerHTML = facts.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('');
     try {
       localStorage.setItem(KEY, JSON.stringify(now));
     } catch (e) {}
   }
 
-  for (const k of ['kind', 'std', 'end'])
+  for (const k in now)
     for (const b of document.querySelectorAll(`#wiring [data-${k}]`))
       b.addEventListener('click', () => {
         now[k] = b.dataset[k];
@@ -9140,7 +9200,7 @@ window.pidApp.start();
 <script>
 /* The site as an installed app: opens without a network, takes a new version in the background */
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-  const sw = navigator.serviceWorker, bar = document.getElementById('newVer'), build = 'b6fc8784b346';
+  const sw = navigator.serviceWorker, bar = document.getElementById('newVer'), build = 'e116a2bde2ee';
   let checked = Date.now();
   bar.querySelector('button').addEventListener('click', () => location.reload()); /* the inputs are saved, nothing is lost */
   /* The page compares its build with the one that is ready for the next start. The event alone is not enough:

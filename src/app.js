@@ -275,7 +275,7 @@ window.pidApp = (() => {
   let fresh = null;
   addEventListener('pointerdown', (e) => {
     const el = e.composedPath()[0];
-    fresh = el.matches?.('input[inputmode]:not(:focus)') ? el : null;
+    fresh = el.matches?.(':is(input, textarea)[inputmode]:not(:focus)') ? el : null;
   });
   addEventListener('click', (e) => {
     if (fresh && fresh === e.composedPath()[0] && fresh.selectionStart === fresh.selectionEnd) fresh.select();

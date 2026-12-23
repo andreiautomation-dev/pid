@@ -3739,8 +3739,8 @@ Commissioning Tool: PID tuning, sandbox, reference, conversion of signals and da
 <b>Типы данных</b>
 <b>Data types</b>
 
-REAL, HEX, биты, BCD, S5TIME
-REAL, HEX, bits, BCD, S5TIME
+REAL, HEX, BIN, BCD и биты
+REAL, HEX, BIN, BCD and bits
 
 Типы данных
 Data types
@@ -3781,29 +3781,14 @@ digits 0–9 and A–F.
 Слово
 Word
 
-S5TIME: от 0 до 2H_46M_30S, например 1M_30S.
-S5TIME: from 0 to 2H_46M_30S, for example 1M_30S.
-
 REAL: 0 или число по модулю от 1,175495e-38 до 3,402823e+38.
 REAL: 0 or a number from 1.175495e-38 to 3.402823e+38, with either sign.
 
 Бит
 Bit
 
-Округлено вниз:
-Rounded down to
-
-S5TIME: база
-S5TIME: base
-
-мс
-ms
-
-, значение
-, value
-
-26.3.2.1–26.3.2.5: INT, DINT, REAL, BCD в WORD и DWORD, S5TIME.
-26.3.2.1–26.3.2.5: INT, DINT, REAL, BCD in WORD and DWORD, S5TIME.
+26.3.2.1–26.3.2.4: INT, DINT, REAL, BCD в WORD и DWORD.
+26.3.2.1–26.3.2.4: INT, DINT, REAL, BCD in WORD and DWORD.
 
 5.4: границы типов. 8.6.5: SWAP меняет порядок байтов.
 5.4: ranges of the types. 8.6.5: SWAP reverses the byte order.
@@ -3907,8 +3892,8 @@ Cable ends
 оба одинаково
 both the same
 
-2.3: вид вилки RJ45 спереди, контакт 1 слева; цвета T568B. 5.3.1: четырёхжильный кабель и IE FC RJ45 Plug.
-2.3: front view of the RJ45 plug, contact 1 on the left; T568B colours. 5.3.1: four-wire cable and the IE FC RJ45 Plug.
+2.3: вид вилки RJ45 спереди, контакт 1 слева; цвета T568B. 2.4: прямой и перекрёстный патч-корд. 5.3.1: четырёхжильный кабель и IE FC RJ45 Plug. 5.5: Autocrossing.
+2.3: front view of the RJ45 plug, contact 1 on the left; T568B colours. 2.4: straight and crossover patch cord. 5.3.1: four-wire cable and the IE FC RJ45 Plug. 5.5: autocrossing.
 
 A.1: пары жил по EIA/TIA 568A и 568B.
 A.1: wire pairs to EIA/TIA 568A and 568B.
@@ -3918,3 +3903,42 @@ The order of all eight wires, both schemes, equal cable ends.
 
 6.3 и 6.4: жилы A и B, вход и выход, экран, терминатор, контакты D-sub. Рисунок по разъёмам 6ES7 972-0B.12 и 0B.52.
 6.3 and 6.4: wires A and B, input and output, shield, terminator, D-sub contacts. The drawing follows the connectors 6ES7 972-0B.12 and 0B.52.
+
+BIN: до
+BIN: up to
+
+цифр 0 и 1.
+digits 0 and 1.
+
+Патч-корд
+Patch cord
+
+Прямой
+Straight
+
+Кроссовер
+Crossover
+
+Два конца одного кабеля
+Two ends of one cable
+
+Вилки
+Plugs
+
+разные: T568B и T568A
+different: T568B and T568A
+
+одинаковые, обе T568B или обе T568A
+the same, both T568B or both T568A
+
+Соединяет
+Connects
+
+одинаковые порты, например два коммутатора
+equal ports, for example two switches
+
+устройство и коммутатор
+a device and a switch
+
+с ним подходит и прямой
+with it a straight cord works too

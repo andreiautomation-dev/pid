@@ -22,7 +22,7 @@
     B: ['wo', 'o', 'wg', 'b', 'wb', 'g', 'wn', 'n'],
     pn: ['y', 'o', 'w', null, null, 'b', null, null],
   };
-  const now = { kind: 'rj45', std: 'B', end: '1' };
+  const now = { kind: 'rj45', std: 'B', cord: '0', end: '1' };
 
   const wire = (id, d) => {
     const [, colour, stripes] = WIRE[id];
@@ -60,6 +60,25 @@
     );
   }
 
+  /* Both ends of one cable: a wire goes to the contact that has its colour in the scheme of the other end */
+  function cord(left, right) {
+    const y = (i) => 40 + i * 26;
+    const end = (std, x) =>
+      `<g data-side="${std}"><text x="${x}" y="16">T568${std}</text>` +
+      PLUG[std]
+        .map(
+          (id, i) =>
+            `<g data-pin="${i + 1}"><rect class="pin" x="${x - 14}" y="${y(i) - 7}" width="28" height="14" rx="2"/><text x="${x + (x < 150 ? -26 : 26)}" y="${y(i) + 5}">${i + 1}</text></g>`,
+        )
+        .join('') +
+      '</g>';
+    const run = (id, i) => {
+      const to = y(PLUG[right].indexOf(id));
+      return wire(id, `M58 ${y(i)}H92C150 ${y(i)} 150 ${to} 208 ${to}H242`);
+    };
+    return PLUG[left].map(run).join('') + end(left, 44) + end(right, 256);
+  }
+
   /* The bus connector with the cover to you, D-sub on the right, as in the figures of the manual */
   function bus(end) {
     const x = [84, 108, 148, 172];
@@ -82,33 +101,64 @@
     );
   }
 
-  function render() {
-    for (const k of ['kind', 'std', 'end'])
-      for (const b of document.querySelectorAll(`#wiring [data-${k}]`)) b.setAttribute('aria-pressed', String(b.dataset[k] === now[k]));
-    for (const e of document.querySelectorAll('#wiring [data-for]')) e.hidden = e.dataset.for !== now.kind;
-    const dp = now.kind === 'dp',
-      end = now.end === '1',
-      wires = PLUG[now.kind === 'pn' ? 'pn' : now.std];
-    $('wrSide').textContent = dp ? 'Крышка к себе, кабели внизу' : 'Контакты к себе, защёлка сзади';
-    $('wrPlug').innerHTML = dp ? bus(end) : plug(wires, now.kind === 'pn' ? '#4c9f38' : '#8b98a3');
-    $('wrList').innerHTML = dp
-      ? item('A', 'g', ', контакт D-sub 8') + item('B', 'r', ', контакт D-sub 3')
-      : wires.map((id, i) => (id ? item(i + 1, id) : '')).join('');
-    const facts = dp
-      ? [
+  const SIDE = 'Контакты к себе, защёлка сзади';
+  /* What is shown: [the side we look from, the drawing, the list, the facts] */
+  function view() {
+    const list = (wires) => wires.map((id, i) => (id ? item(i + 1, id) : '')).join('');
+    if (now.kind === 'dp') {
+      const end = now.end === '1';
+      return [
+        'Крышка к себе, кабели внизу',
+        bus(end),
+        item('A', 'g', ', контакт D-sub 8') + item('B', 'r', ', контакт D-sub 3'),
+        [
           ['Вход', 'слева, A1 и B1'],
           ['Выход', end ? 'нет' : 'справа, A2 и B2'],
           ['Экран', 'под прижимом, касается металла'],
           ['Терминатор', end ? 'ON, станция всегда под напряжением' : 'OFF. При ON выход отключён'],
+        ],
+      ];
+    }
+    if (now.kind === 'pn') return [SIDE, plug(PLUG.pn, '#4c9f38'), list(PLUG.pn), [['Концы кабеля', 'оба одинаково']]];
+    if (now.std !== 'cord') return [SIDE, plug(PLUG[now.std], '#8b98a3'), list(PLUG[now.std]), []];
+    return now.cord === '1'
+      ? [
+          'Два конца одного кабеля',
+          cord('B', 'A'),
+          '',
+          [
+            ['Вилки', 'разные: T568B и T568A'],
+            ['Соединяет', 'одинаковые порты, например два коммутатора'],
+            ['Autocrossing', 'с ним подходит и прямой'],
+          ],
         ]
-      : [['Концы кабеля', 'оба одинаково']];
+      : [
+          'Два конца одного кабеля',
+          cord('B', 'B'),
+          '',
+          [
+            ['Вилки', 'одинаковые, обе T568B или обе T568A'],
+            ['Соединяет', 'устройство и коммутатор'],
+          ],
+        ];
+  }
+
+  function render() {
+    for (const k in now)
+      for (const b of document.querySelectorAll(`#wiring [data-${k}]`)) b.setAttribute('aria-pressed', String(b.dataset[k] === now[k]));
+    for (const e of document.querySelectorAll('#wiring [data-for]'))
+      e.hidden = e.dataset.for !== now.kind && !(now.kind === 'rj45' && e.dataset.for === now.std);
+    const [side, drawing, list, facts] = view();
+    $('wrSide').textContent = side;
+    $('wrPlug').innerHTML = drawing;
+    $('wrList').innerHTML = list;
     $('wrFacts').innerHTML = facts.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('');
     try {
       localStorage.setItem(KEY, JSON.stringify(now));
     } catch (e) {}
   }
 
-  for (const k of ['kind', 'std', 'end'])
+  for (const k in now)
     for (const b of document.querySelectorAll(`#wiring [data-${k}]`))
       b.addEventListener('click', () => {
         now[k] = b.dataset[k];

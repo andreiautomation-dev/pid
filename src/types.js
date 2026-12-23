@@ -49,42 +49,6 @@
   };
   const toBcd = (v, count) => (isNaN(v) ? NaN : parseInt((v < 0 ? 'F' : '0') + String(Math.abs(v)).padStart(count, '0'), 16));
 
-  /* ---------- S5TIME: bits 12 and 13 are the base, below them 3 digits of BCD, bits 14 and 15 are ignored ---------- */
-  const BASE = [10, 100, 1000, 10000];
-  const UNIT = { MS: 1, МС: 1, МИН: 6e4, H: 36e5, Ч: 36e5, M: 6e4, М: 6e4, S: 1e3, С: 1e3 };
-  const timeOf = (n) => {
-    const v = digitsOf(n, 3);
-    return v === null ? null : v * BASE[(n >> 12) & 3];
-  };
-  function showTime(n) {
-    let ms = timeOf(n);
-    if (ms === null) return null;
-    const out = [];
-    for (const u of ['H', 'M', 'S', 'MS']) {
-      const v = Math.floor(ms / UNIT[u]);
-      if (v) out.push(v + u);
-      ms -= v * UNIT[u];
-    }
-    return 'S5T#' + (out.join('_') || '0MS');
-  }
-  /* 1M_30S, also 1 м 30 с or only seconds */
-  function msOf(t) {
-    const s = t.replace(/^S5T(IME)?#/, '').replace(/,/g, '.');
-    if (/^\d+(\.\d+)?$/.test(s)) return Math.round(s * 1000);
-    let ms = 0;
-    const rest = s.replace(new RegExp(`(\\d+(?:\\.\\d+)?)(${Object.keys(UNIT).join('|')})`, 'g'), (_, v, u) => {
-      ms += v * UNIT[u];
-      return '';
-    });
-    return rest || !s ? NaN : Math.round(ms);
-  }
-  /* The smallest base that is enough; the rest is cut off */
-  function readTime(t) {
-    const ms = msOf(t),
-      b = BASE.findIndex((x) => ms < 1000 * x);
-    return b < 0 || ms > 999 * BASE[3] ? NaN : (b << 12) | toBcd(Math.floor(ms / BASE[b]), 3);
-  }
-
   const HEX = (digits) => ({
     read: (t) => {
       const s = t.replace(/^(D?W?#?16#|0X)/, '');
@@ -92,6 +56,17 @@
     },
     show: (n) => hex(n, digits).replace(/(.{4})(?=.)/, '$1 '),
     say: `HEX: до ${digits} цифр 0–9 и A–F.`,
+  });
+  /* 16 bits in a line, by the digits of HEX */
+  const BIN = (count) => ({
+    read: (t) => (new RegExp(`^(2#)?[01]{1,${count}}$`).test(t) ? parseInt(t.replace('2#', ''), 2) : NaN),
+    show: (n) =>
+      n
+        .toString(2)
+        .padStart(count, '0')
+        .replace(/(.{4})(?=.)/g, '$1 ')
+        .replace(/^(.{19}) /, '$1\n'),
+    say: `BIN: до ${count} цифр 0 и 1.`,
   });
   const BCD = (count) => {
     const type = whole(1 - 10 ** count, 10 ** count - 1, 'BCD');
@@ -105,7 +80,7 @@
       wI: { ...whole(-32768, 32767, 'INT'), show: (n) => String((n << 16) >> 16) },
       wU: { ...whole(0, 65535, 'UINT'), show: String },
       wB: BCD(3),
-      wT: { read: readTime, show: showTime, say: 'S5TIME: от 0 до 2H_46M_30S, например 1M_30S.' },
+      wN: BIN(16),
     },
     32: {
       dR: { read: readReal, show: showReal, say: 'REAL: 0 или число по модулю от 1,175495e-38 до 3,402823e+38.' },
@@ -115,10 +90,11 @@
       dA: { ...WORD, read: (t) => WORD.read(t) * 65536 + (now[32] % 65536), show: (n) => String(n >>> 16) },
       dL: { ...WORD, read: (t) => WORD.read(t) + (now[32] >>> 16) * 65536, show: (n) => String(n % 65536) },
       dB: BCD(7),
+      dN: BIN(32),
     },
   };
-  /* The examples of the manual: 127 s and 10.0 */
-  const now = { 16: 0x2127, 32: 0x41200000 };
+  /* The end of the range of an analog input and the example of the manual, 10.0 */
+  const now = { 16: 27648, 32: 0x41200000 };
   let size = 32;
 
   const bits = $('tyBits');
@@ -158,18 +134,10 @@
     });
     $('tyBytes').disabled = $('tyWords').disabled = !!bad;
     $('tyWords').hidden = size === 16;
-    $('tySay').textContent =
-      bad || (size === 16 ? timeSay(n, by) : isFinite(realOf(n)) ? '' : `REAL: ${n << 9 ? 'не число, NaN' : 'бесконечность'}.`);
+    $('tySay').textContent = bad || (size === 16 || isFinite(realOf(n)) ? '' : `REAL: ${n << 9 ? 'не число, NaN' : 'бесконечность'}.`);
     try {
-      localStorage.setItem(KEY, JSON.stringify({ size, now }));
+      localStorage.setItem(KEY, JSON.stringify({ size, bits: now }));
     } catch (e) {}
-  }
-  function timeSay(n, by) {
-    const v = digitsOf(n, 3),
-      b = BASE[(n >> 12) & 3];
-    if (v === null) return '';
-    const cut = by === 'wT' && msOf(clean($('wT').value)) !== v * b ? ` Округлено вниз: ${showTime(n)}.` : '';
-    return `S5TIME: база ${b < 1000 ? `${b} мс` : `${b / 1000} с`}, значение ${v}.` + cut;
   }
   const clean = (t) => t.replace(/[\s_]/g, '').replace('−', '-').toUpperCase();
 
@@ -197,7 +165,7 @@
 
   try {
     const d = JSON.parse(localStorage.getItem(KEY));
-    for (const s of [16, 32]) if (d?.now[s] >= 0 && d.now[s] < 2 ** s) now[s] = Math.floor(d.now[s]);
+    for (const s of [16, 32]) if (d?.bits?.[s] >= 0 && d.bits[s] < 2 ** s) now[s] = Math.floor(d.bits[s]);
     if (d?.size === 16) size = 16;
   } catch (e) {}
   render();

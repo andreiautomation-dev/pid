@@ -114,6 +114,57 @@ const looks = (name, colours) => {
     );
     ok(`T568${std}: сказано, с какой стороны смотрим`, r.side === 'Контакты к себе, защёлка сзади', r.side);
   }
+  /* The patch cord: a wire must have the colour of the scheme at both ends */
+  for (const [cross, ends] of [
+    [0, 'BB'],
+    [1, 'BA'],
+  ]) {
+    await pick('std=cord');
+    await pick(`cord="${cross}"`);
+    const c = await p.evaluate(() => {
+      const svg = document.getElementById('wrPlug'),
+        at = (e, k) => {
+          const q = e.getPointAtLength(k * e.getTotalLength()),
+            m = e.getScreenCTM();
+          return [m.a * q.x + m.e, m.d * q.y + m.f];
+        };
+      const pins = [...svg.querySelectorAll('[data-side]')].map((g) =>
+        [...g.querySelectorAll('[data-pin]')].map((e) => {
+          const b = e.querySelector('.pin').getBoundingClientRect();
+          return { n: e.textContent, x: b.x, right: b.right, y: b.y + b.height / 2 };
+        }),
+      );
+      const near = (list, [x, y]) => list.find((v) => Math.abs(v.y - y) < 2 && x > v.x - 2 && x < v.right + 2)?.n;
+      return {
+        names: [...svg.querySelectorAll('[data-side] > text')].map((e) => e.textContent).join(),
+        wires: [...svg.querySelectorAll('[data-wire]')].map((g) => {
+          const e = g.querySelector('path');
+          return {
+            from: near(pins[0], at(e, 0)),
+            to: near(pins[1], at(e, 1)),
+            colours: [...g.querySelectorAll('path:not(.w-edge)')].map((e) =>
+              getComputedStyle(e).stroke.match(/\d+/g).slice(0, 3).map(Number),
+            ),
+          };
+        }),
+      };
+    });
+    const names = [...ends].map((s) =>
+      PANDUIT[s]
+        .split(' ')
+        .reverse()
+        .map((x) => RU[x]),
+    );
+    ok(
+      `патч-корд ${ends}: каждая жила на своих контактах`,
+      c.names === [...ends].map((s) => 'T568' + s).join() &&
+        c.wires.length === 8 &&
+        c.wires.every((w) => looks(names[0][w.from - 1], w.colours) && looks(names[1][w.to - 1], w.colours)),
+      JSON.stringify(c),
+    );
+    const map = c.wires.map((w) => w.from + w.to).join(' ');
+    ok(`патч-корд ${ends}: контакты`, map === (cross ? '13 26 31 44 55 62 77 88' : '11 22 33 44 55 66 77 88'), map);
+  }
   await pick('kind=pn');
   let r = await read();
   ok(
@@ -179,7 +230,7 @@ const looks = (name, colours) => {
   for (const w of [320, 360, 412, 1280]) {
     await p.setViewportSize({ width: w, height: 740 });
     const wrong = [];
-    for (const s of ['std=A', 'std=B', 'kind=pn', 'kind=dp', 'end="1"', 'end="0"']) {
+    for (const s of ['std=A', 'std=B', 'std=cord', 'cord="1"', 'cord="0"', 'kind=pn', 'kind=dp', 'end="1"', 'end="0"']) {
       if (s === 'std=A') await pick('kind=rj45');
       await pick(s);
       const e = await p.evaluate(() => {

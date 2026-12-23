@@ -623,7 +623,7 @@ label.fl b {
   color: var(--ink);
   font-weight: 600;
 }
-label.fl input {
+label.fl :is(input, textarea) {
   width: 100%;
   font: 500 0.95rem var(--f-mono);
   padding: 6px 8px;
@@ -636,7 +636,7 @@ label.fl input {
 label.fl input:disabled {
   opacity: 0.6;
 }
-label.fl input[aria-invalid='true'] {
+label.fl :is(input, textarea)[aria-invalid='true'] {
   border-color: var(--bad);
 }
 .pill {
@@ -1711,6 +1711,9 @@ select.usel {
 .duo:has(> [hidden]) > .btn {
   grid-column: 1 / -1;
 }
+#types .card {
+  padding: 16px;
+}
 #tySay:empty {
   display: none;
 }
@@ -1718,13 +1721,12 @@ select.usel {
 .bits {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr)) 4px repeat(4, minmax(0, 1fr));
-  gap: 6px 4px;
-  margin-bottom: 14px;
+  gap: 5px 4px;
 }
 .bits button {
   display: grid;
   justify-items: center;
-  padding: 3px 0;
+  padding: 1px 0;
   border: 1px solid var(--line);
   border-radius: 6px;
   background: var(--paper);
@@ -1762,7 +1764,7 @@ select.usel {
   text-overflow: ellipsis;
 }
 #signal :is(.fl, .fl input, th, td),
-.duo :is(.fl, .fl input) {
+.duo :is(.fl, input, textarea) {
   text-align: center;
 }
 /* Columns of equal width, digits of equal width */
@@ -1788,9 +1790,40 @@ select.usel {
   font-size: 1.25rem;
   padding: 10px;
 }
-.duo label.fl input {
+.duo label.fl :is(input, textarea) {
   font-size: 1.1rem;
-  padding: 10px 4px;
+  padding: 8px 4px;
+}
+.duo textarea {
+  display: block;
+  resize: none;
+  overflow: hidden;
+  line-height: 1.35;
+}
+/* The whole section on one screen of a low phone */
+@media (max-height: 800px) {
+  #types :is(.panel, .card) {
+    padding-block: 10px;
+    gap: 8px;
+  }
+  .duo {
+    row-gap: 6px;
+  }
+  .duo label.fl :is(input, textarea) {
+    padding-block: 3px;
+  }
+  #types .calc {
+    gap: 10px;
+  }
+  .duo textarea {
+    line-height: 1.25;
+  }
+  .bits {
+    row-gap: 4px;
+  }
+  .bits :is(button, small) {
+    line-height: 1.05;
+  }
 }
 .choices.sig {
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1916,6 +1949,9 @@ select.usel {
   border-top: 1px solid var(--line);
   padding-top: 12px;
 }
+:is(.wires, .facts):empty {
+  display: none !important;
+}
 .facts dt {
   color: var(--muted);
 }
@@ -1941,7 +1977,7 @@ select.usel {
   .sig3 {
     gap: 6px;
   }
-  :is(.sig3, .duo) label.fl input {
+  :is(.sig3, .duo) label.fl :is(input, textarea) {
     font-size: min(1.1rem, 4.4vw);
     padding: 10px 4px;
   }

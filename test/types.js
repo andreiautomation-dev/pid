@@ -12,33 +12,20 @@ const ok = (name, good, got = '') => {
 };
 /* The same number in every type, counted here in another way than in the app */
 const bcd = (h) => (/[a-f]/.test(h.slice(1)) ? '' : (h[0] >= '8' ? '-' : '') + Number(h.slice(1)));
-const time = (h) => {
-  if (/[a-f]/.test(h.slice(1))) return '';
-  let cs = Number(h.slice(1)) * 10 ** (parseInt(h[0], 16) % 4); /* hundredths of a second */
-  const part = (k) => {
-    const v = Math.floor(cs / k);
-    cs %= k;
-    return v;
-  };
-  const p = [
-    [part(360000), 'H'],
-    [part(6000), 'M'],
-    [part(100), 'S'],
-    [cs * 10, 'MS'],
-  ];
-  return (
-    'S5T#' +
-    (p
-      .filter((x) => x[0])
-      .map((x) => x.join(''))
-      .join('_') || '0MS')
-  );
-};
+const bin = (b) =>
+  [...b]
+    .map((x) =>
+      x
+        .toString(2)
+        .padStart(8, '0')
+        .replace(/^(....)/, '$1 '),
+    )
+    .join(' ');
 const want16 = (n) => {
   const b = Buffer.alloc(2);
   b.writeUInt16BE(n);
   const h = b.toString('hex');
-  return { wH: h.toUpperCase(), wI: String(b.readInt16BE()), wU: String(n), wB: bcd(h), wT: time(h) };
+  return { wH: h.toUpperCase(), wI: String(b.readInt16BE()), wU: String(n), wB: bcd(h), wN: bin(b) };
 };
 const want32 = (n) => {
   const b = Buffer.alloc(4);
@@ -51,6 +38,7 @@ const want32 = (n) => {
     dA: String(b.readUInt16BE(0)),
     dL: String(b.readUInt16BE(2)),
     dB: bcd(h),
+    dN: bin(b.subarray(0, 2)) + '\n' + bin(b.subarray(2)),
   };
 };
 (async () => {
@@ -63,7 +51,10 @@ const want32 = (n) => {
   await p.goto(page);
   await p.tap('.tile[data-tab=types]');
   const all = (s) =>
-    p.evaluate((s) => Object.fromEntries([...document.querySelectorAll(`[data-of="${s}"] input`)].map((e) => [e.id, e.value])), s);
+    p.evaluate(
+      (s) => Object.fromEntries([...document.querySelectorAll(`[data-of="${s}"] :is(input, textarea)`)].map((e) => [e.id, e.value])),
+      s,
+    );
   const bits = () =>
     p.evaluate(() =>
       parseInt([...document.querySelectorAll('#tyBits button:not([hidden])')].map((e) => e.lastChild.textContent).join(''), 2),
@@ -93,6 +84,9 @@ const want32 = (n) => {
     ['dH', '4B189680', 'dR', '1e+7'],
     ['dH', '38D1B717', 'dR', '0,0001'],
     ['dH', '00000001', 'dR', '1e-45'],
+    ['dR', '10', 'dN', '0100 0001 0010 0000\n0000 0000 0000 0000'],
+    ['dN', '2#0100 0001 0010 0000\n0000 0000 0000 0000', 'dR', '10'],
+    ['dN', '101', 'dU', '5'],
   ]) {
     const wrong = await type(id, t),
       got = (await all(32))[field];
@@ -108,33 +102,30 @@ const want32 = (n) => {
   ok('не число', (await all(32)).dR === '' && /NaN/.test(await say()), await say());
 
   await p.tap('[data-size="16"]');
-  ok('пример: 2127 = 127 с', (await all(16)).wT === 'S5T#2M_7S' && (await say()) === 'S5TIME: база 1 с, значение 127.', await say());
+  ok(
+    'пример: 27648',
+    (await all(16)).wI === '27648' && (await all(16)).wH === '6C00' && (await all(16)).wN === '0110 1100 0000 0000' && !(await say()),
+    await say(),
+  );
   for (const [id, t, field, want] of [
     ['wI', '44', 'wH', '002C'],
     ['wI', '-1', 'wH', 'FFFF'],
     ['wB', '310', 'wH', '0310'],
     ['wB', '-999', 'wH', 'F999'],
     ['wU', '65535', 'wI', '-1'],
-    ['wT', 'S5T#127S', 'wH', '2127'],
-    ['wT', 'S5T#2H_46M_30S', 'wH', '3999'],
-    ['wT', '2h46m30s', 'wH', '3999'],
-    ['wT', '1 м 30 с', 'wH', '1900'],
-    ['wT', '90', 'wH', '1900'],
-    ['wT', '9,99', 'wH', '0999'],
-    ['wT', '10s', 'wH', '1100'],
-    ['wT', '500мс', 'wH', '0050'],
-    ['wT', '0', 'wH', '0000'],
-    ['wH', 'W#16#3999', 'wT', 'S5T#2H_46M_30S'],
-    ['wH', 'E127', 'wT', 'S5T#2M_7S'],
+    ['wN', '0110110000000000', 'wI', '27648'],
+    ['wN', '2#0110_1100_0000_0000', 'wH', '6C00'],
+    ['wN', '1 0000', 'wU', '16'],
+    ['wH', 'W#16#0999', 'wB', '999'],
+    ['wH', 'A5F0', 'wN', '1010 0101 1111 0000'],
   ]) {
     const wrong = await type(id, t),
       got = (await all(16))[field];
     ok(`${id} ${t} → ${want}`, !wrong && got === want, got);
   }
-  await type('wT', '20M_35S');
-  ok('S5TIME: остаток отброшен и сказано', (await all(16)).wH === '3123' && /Округлено вниз: S5T#20M_30S/.test(await say()), await say());
+  await type('wN', '11');
   await p.tap('#wH');
-  ok('после ввода видно, что хранится', (await all(16)).wT === 'S5T#20M_30S', (await all(16)).wT);
+  ok('после ввода видны все биты', (await all(16)).wN === '0000 0000 0000 0011', (await all(16)).wN);
 
   /* Wrong input: the field is marked, the reason is told, the others are empty */
   for (const [size, l] of [
@@ -145,7 +136,7 @@ const want32 = (n) => {
         wI: ['32768', '1,5', '-'],
         wU: ['-1', '65536'],
         wB: ['1000', '-1000'],
-        wT: ['2H_46M_31S', '1X', 'S5T#', '10000'],
+        wN: ['2', '10101010101010101', '2#', '1#1'],
       },
     ],
     [
@@ -157,6 +148,7 @@ const want32 = (n) => {
         dU: ['4294967296'],
         dA: ['65536'],
         dB: ['10000000'],
+        dN: ['12', '1'.repeat(33)],
       },
     ],
   ]) {
@@ -193,7 +185,8 @@ const want32 = (n) => {
           e.value = t;
           e.dispatchEvent(new Event('input'));
         };
-        const read = () => Object.fromEntries([...document.querySelectorAll(`[data-of="${size}"] input`)].map((e) => [e.id, e.value]));
+        const read = () =>
+          Object.fromEntries([...document.querySelectorAll(`[data-of="${size}"] :is(input, textarea)`)].map((e) => [e.id, e.value]));
         return list.map((n) => {
           put(id, n.toString(16));
           const all = read(),
@@ -220,7 +213,7 @@ const want32 = (n) => {
           r = a.dR === '' ? NaN : Math.fround(+a.dR.replace(',', '.'));
         if (isFinite(x) ? !Object.is(r, x) : a.dR !== '') wrong.push(`${w[id]} REAL ${a.dR}`);
       }
-      /* BCD and S5TIME ignore some bits, a denormal REAL is refused: the way back is checked by the value */
+      /* BCD ignores some bits, a denormal REAL is refused: the way back is checked by the value */
       for (const [k, h] of back)
         if (
           h.replace(' ', '') !==
@@ -228,7 +221,7 @@ const want32 = (n) => {
               .toString(16)
               .toUpperCase()
               .padStart(size / 4, '0') &&
-          !['wB', 'dB', 'wT', 'dR'].includes(k)
+          !['wB', 'dB', 'dR'].includes(k)
         )
           wrong.push(`${w[id]} обратно из ${k}: ${h}`);
     }
@@ -257,7 +250,7 @@ const want32 = (n) => {
   ok('запоминается', (await all(16)).wH === '3412' && (await p.isVisible('#wH')));
   await p.tap('[data-size="32"]');
   ok('и у DWORD своё', (await all(32)).dH === '0001 0001');
-  await p.evaluate(() => localStorage.setItem('pid-types', '{"size":7,"now":{"16":-5,"32":"x"}}'));
+  await p.evaluate(() => localStorage.setItem('pid-types', '{"size":7,"bits":{"16":-5,"32":"x"}}'));
   await p.reload();
   ok('испорченная запись не мешает', (await all(32)).dR === '10', (await all(32)).dR);
 
@@ -265,10 +258,11 @@ const want32 = (n) => {
     await p.setViewportSize({ width: w, height: 800 });
     const wrong = [];
     for (const [size, id, t] of [
-      [16, 'wT', '2H_46M_30S'],
+      [16, 'wN', '1111 1111 1111 1111'],
       [16, 'wI', '-32768'],
       [32, 'dR', '-3,4028235e+38'],
       [32, 'dI', '-2147483648'],
+      [32, 'dN', '1000 1000 1000 1000\n1000 1000 1000 1000'],
     ]) {
       await p.tap(`[data-size="${size}"]`);
       await p.fill('#' + id, t);
@@ -279,8 +273,9 @@ const want32 = (n) => {
           seen = (l) => [...l].filter((e) => box(e).height),
           out = [];
         if (document.documentElement.scrollWidth > innerWidth) out.push('шире экрана');
-        for (const e of seen(document.querySelectorAll('#types input, #types button')))
-          if (e.scrollWidth > e.clientWidth + 1) out.push('обрезано ' + e.id + e.textContent);
+        for (const e of seen(document.querySelectorAll('#types input, #types textarea, #types button')))
+          if (e.scrollWidth > e.clientWidth + 1 || (e.tagName === 'TEXTAREA' && e.scrollHeight > e.clientHeight + 1))
+            out.push('обрезано ' + e.id + e.textContent);
         for (const l of seen(document.querySelectorAll('.duo .fl')))
           if (!near([mid(l.children[0]), mid(l.children[1])])) out.push('подпись ' + l.textContent);
         const b = seen(document.querySelectorAll('#tyBits button'));
