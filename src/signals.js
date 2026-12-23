@@ -32,6 +32,7 @@
 
   const show = (x, d) => String(+x.toFixed(d)).replace('.', window.pidApp.dec);
   const text = (x, d) => show(x, d).replace('-', '−');
+  const fixed = (x, d) => (+x.toFixed(d) || 0).toFixed(d).replace('.', window.pidApp.dec).replace('-', '−');
   const get = (id) => toNum($(id).value);
   const own = () => $('sgUnit').value === 'own';
   const unit = () => (own() ? $('sgOwn').value.trim() : document.querySelector(`[data-unit="${$('sgUnit').value}"]`).textContent);
@@ -181,28 +182,37 @@
   }
 
   function table({ s, value, digits }) {
+    const point = (n, name, sign = '') => [
+      sign + fixed(signalOf(s, n), 3),
+      text(sign ? (n > 0 ? OVER : UNDER) : n, 0),
+      sign ? '' : fixed(value(n), digits),
+      name,
+    ];
     const rows = [
-      [`> ${text(s.max, 3)}`, OVER, '', 'Overflow'],
-      [text(s.max, 3), MOST, text(value(MOST), digits), 'верхняя граница'],
-      ...[1, 0.75, 0.5, 0.25, 0].map((p) => {
-        const n = s.zero + p * (FULL - s.zero);
-        return [text(signalOf(s, n), 3), n, text(value(n), digits), `${100 * p} %`];
-      }),
-      [text(s.min, 3), s.least, text(value(s.least), digits), 'нижняя граница'],
-      [`< ${text(s.min, 3)}`, UNDER, '', s.live ? 'Underflow, обрыв' : 'Underflow'],
+      point(MOST, 'Overflow', '>'),
+      point(MOST, 'верхняя граница'),
+      ...[1, 0.75, 0.5, 0.25, 0].map((p) => point(s.zero + p * (FULL - s.zero), `${100 * p} %`)),
+      point(s.least, 'нижняя граница'),
+      point(s.least, s.live ? 'Underflow (обрыв)' : 'Underflow', '<'),
     ];
     if (sig === 'v10') rows.splice(-2); /* an input of 0–10 V has no negative values */
-    if (dir === 'out') rows.splice(0, rows.length, ...rows.slice(2, 7)); /* beyond the scale an output depends on the module */
-    fill($('sgRows'), rows, 3);
+    /* Beyond the scale an output depends on the module, and its values are the % of the scale themselves */
+    const points = dir === 'out' ? rows.slice(2, 7).map(([x, n, y]) => [y, n, x]) : rows;
+    $('sgTx').parentNode.lastElementChild.hidden = dir === 'out';
+    fill($('sgRows'), points, 3);
   }
-  function fill(body, rows, nums) {
+  /* The numbers of a column end at one line, and the column stands in the middle under its heading. A sign > or < hangs outside */
+  function fill(body, rows, nums = 0) {
+    const wide = (i) => Math.max(...rows.map((r) => r[i].replace(/^[<>]/, '').length));
     body.replaceChildren(
       ...rows.map((cells) => {
         const tr = document.createElement('tr');
         cells.forEach((c, i) => {
           const td = tr.insertCell();
-          if (i < nums) td.className = 'num';
-          td.textContent = typeof c === 'number' ? text(c, 0) : c;
+          if (i >= nums) return (td.textContent = c);
+          const box = td.appendChild(document.createElement('span'));
+          box.style.width = wide(i) + 'ch';
+          box.textContent = c;
         });
         return tr;
       }),
@@ -211,15 +221,11 @@
   /* The sensor limits of NAMUR NE 43, for 4–20 mA. Between them the standard says nothing */
   function namur({ s, x, n }) {
     const code = (ma) => text(codeOf(s, ma), 0);
-    fill(
-      $('sgNe'),
-      [
-        ['≥ 21', `≥ ${code(21)}`, 'неисправность'],
-        [`${text(3.8, 1)}…${text(20.5, 1)}`, `${code(3.8)}…${code(20.5)}`, 'измерение'],
-        [`≤ ${text(3.6, 1)}`, `≤ ${code(3.6)}`, 'неисправность'],
-      ],
-      2,
-    );
+    fill($('sgNe'), [
+      [`≥ ${fixed(21, 1)}`, `≥ ${code(21)}`, 'отказ'],
+      [`${fixed(3.8, 1)}…${fixed(20.5, 1)}`, `${code(3.8)}…${code(20.5)}`, 'измерение'],
+      [`≤ ${fixed(3.6, 1)}`, `≤ ${code(3.6)}`, 'отказ'],
+    ]);
     const ma = x ?? (n > 0 ? 24 : 0),
       now = ma >= 21 ? 0 : ma <= 3.6 ? 2 : ma >= 3.8 && ma <= 20.5 ? 1 : -1;
     $('sgNe').rows[now]?.setAttribute('aria-current', 'true');
@@ -281,13 +287,27 @@
     if (b || was) $('sgUnit').value = b?.dataset.unit || 'own';
   }
 
+  /* An output is set in % and reads the other way round: from the value to the terminals */
+  function turn(to) {
+    dir = to;
+    const out = dir === 'out';
+    $('sgUnit').disabled = out;
+    for (const [x, y] of [
+      [$('sgX').parentNode, $('sgY').parentNode],
+      [$('sgTx'), $('sgTy')],
+    ]) {
+      const code = x.parentNode.children[1];
+      code.before(out ? y : x);
+      code.after(out ? x : y);
+    }
+    restore(all[dir]);
+    render();
+  }
   for (const b of document.querySelectorAll('[data-dir]'))
     b.addEventListener('click', () => {
       if (b.dataset.dir === dir) return;
       all[dir] = typed();
-      dir = b.dataset.dir;
-      restore(all[dir]);
-      render();
+      turn(b.dataset.dir);
     });
   /* Another signal or scale: the reading in engineering units stays, or the signal where only the scale has changed */
   for (const b of document.querySelectorAll('[data-sig]'))
@@ -332,14 +352,14 @@
   try {
     const d = JSON.parse(localStorage.getItem(KEY));
     all.in = typed();
-    for (const k of ['in', 'out']) if (d?.[k]) all[k] = d[k];
+    if (d?.in) all.in = d.in;
+    if (d?.out?.v?.unit === 'pct') all.out = d.out;
     if (d?.sig) all.in = d; /* before 1.10 there was only the input */
     if (d?.dir === 'out') dir = 'out';
     /* Before 1.11 the input began with an example of 0–10 bar: where it is left as it was, 0–100 % takes its place */
     const { v } = all.in;
     if (d && !d.percent && v?.sgLo === '0' && v.sgHi === '10' && ['bar', 'бар'].includes(v.unit ?? v.sgUnit))
       all.in = { sig: all.in.sig, by: 'sgX', v: { sgLo: '0', sgHi: '100', unit: 'pct', sgX: '12' } };
-    restore(all[dir]);
   } catch (e) {}
-  render();
+  turn(dir);
 }

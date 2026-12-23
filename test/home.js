@@ -146,6 +146,7 @@ const ok = (n, c, x = '') => {
   await p.tap('#sgN');
   await p.keyboard.type('6912');
   ok('ввод заменяет число', (await p.inputValue('#sgN')) === '6912' && (await p.inputValue('#sgX')) === '8', await p.inputValue('#sgN'));
+  await p.waitForTimeout(600); /* sooner it is a double tap, which selects the word */
   await p.tap('#sgN');
   const [from, to] = (await mark('sgN')).split(',');
   ok('второе касание ставит курсор', from === to, from + '–' + to);

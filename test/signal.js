@@ -87,6 +87,7 @@ const LIMIT = {
     ['1.8', { sig: 'ma4', by: 'sgX', v: { sgLo: '0', sgHi: '10', sgX: '7', sgUnit: 'бар' } }, '12,13824,0,100,50,%'],
     ['1.10, своя шкала', { in: was('16', 'bar'), dir: 'in' }, '9,8640,0,16,5,бар'],
     ['1.9, свои единицы', was('10', 'm'), '12,13824,0,10,5,м'],
+    ['1.11, выход в барах', { out: was('16', 'bar'), dir: 'out', percent: true }, '12,13824,0,100,50,%'],
     ['1.11, выбрано 0–10 бар', { in: was('10', 'bar'), dir: 'in', percent: true }, '12,13824,0,10,5,бар'],
   ]) {
     await p.evaluate((d) => localStorage.setItem('pid-signals', JSON.stringify(d)), d);
@@ -295,6 +296,21 @@ const LIMIT = {
     'выход: пример 50 % = 12 мА',
     (await v('sgY')) === '50' && (await v('sgN')) === '13824' && (await v('sgX')) === '12' && (await names()) === '%|%',
   );
+  const order = () =>
+    p.evaluate(
+      () =>
+        [...document.querySelectorAll('.sig3 b')].map((e) => e.textContent).join() +
+        '|' +
+        [...document.querySelectorAll('#sgTabBox th')]
+          .filter((e) => !e.hidden)
+          .map((e) => e.textContent)
+          .join(),
+    );
+  ok('выход: %, код, мА в полях и в таблице', (await order()) === '%,Код ПЛК,мА|%,Код,мА', await order());
+  ok(
+    'выход: единица только %',
+    (await p.isDisabled('#sgUnit')) && (await p.textContent('#sgUnit')) === '%' && !(await p.isVisible('#sgUnit svg')),
+  );
   ok('у выхода нет порогов NAMUR', !(await p.isVisible('#sgNeBox')) && !(await p.isVisible('#sgDead')));
   const OUT = {
     ma4: [
@@ -379,6 +395,7 @@ const LIMIT = {
   await p.reload();
   ok('выход запоминается', (await v('sgX')) === '4,8' && (await p.getAttribute('[data-dir=out]', 'aria-pressed')) === 'true');
   await p.tap('[data-dir=in]');
+  ok('вход: мА, код, единица', /^мА,Код ПЛК,%\|мА,Код,%,Шкала$/.test(await order()) && !(await p.isDisabled('#sgUnit')), await order());
   ok('у входа свои числа', (await v('sgX')) === '10,5' && (await v('sgHi')) === '16' && (await names()) === '%|%', await v('sgX'));
 
   await p.tap('#menuBtn');
@@ -396,13 +413,68 @@ const LIMIT = {
     const r = await p.evaluate(() => ({
       wide:
         document.documentElement.scrollWidth > innerWidth ||
-        (innerWidth >= 360 && [...document.querySelectorAll('#signal .tw')].some((e) => e.scrollWidth > e.clientWidth)),
+        [...document.querySelectorAll('#signal .tw')].some((e) => e.scrollWidth > e.clientWidth),
       cut: [...document.querySelectorAll('nav.toc a, #signal button, #signal input, #signal label')]
         .filter((e) => e.scrollWidth > e.clientWidth + 1)
         .map((e) => e.textContent || e.id),
       small: [...document.querySelectorAll('nav button')].filter((e) => e.getBoundingClientRect().height < 32).length,
     }));
     ok(`${w} px: ничего не обрезано`, !r.wide && !r.cut.length && !r.small, JSON.stringify(r));
+  }
+  /* Rows of fields and columns of numbers: one height, one width, one middle, the same number of decimals */
+  const uneven = () =>
+    p.evaluate(() => {
+      const seen = (e) => e.getBoundingClientRect().height > 0,
+        mid = (e) => {
+          const g = document.createRange();
+          g.selectNodeContents(e);
+          const r = (e.matches('input, button') ? e : g).getBoundingClientRect();
+          return r.x + r.width / 2;
+        },
+        near = (l) => Math.max(...l) - Math.min(...l) < 1.1,
+        out = [];
+      for (const t of [...document.querySelectorAll('#signal table')].filter(seen)) {
+        const th = [...t.tHead.rows[0].cells].filter(seen);
+        if (!near(th.map((e) => e.getBoundingClientRect().width))) out.push('ширина столбцов');
+        th.forEach((h, i) => {
+          const td = [...t.tBodies[0].rows].map((r) => r.cells[i]).filter((e) => e.textContent);
+          const box = (e) => e.querySelector('span')?.getBoundingClientRect() || { x: mid(e), width: 0 };
+          if (!near([mid(h), ...td.map((e) => box(e).x + box(e).width / 2)])) out.push(`ось: ${h.textContent}`);
+          if (td[0].querySelector('span') && new Set(td.map((e) => e.textContent.split(/[.,]/)[1]?.length)).size > 1)
+            out.push(`знаки: ${h.textContent}`);
+        });
+      }
+      for (const row of ['#signal .fields', '.sig3']) {
+        const l = [...document.querySelectorAll(`${row} > *`)].map((e) => [
+          e.querySelector('b') || (e.matches('label') ? e.firstChild : e.querySelector('label')),
+          e.querySelector('input:not([hidden]), button'),
+        ]);
+        const y = (k) => l.map((x) => (k ? x[1] : x[0].parentNode).getBoundingClientRect().top);
+        if (!near(y(0)) || !near(y(1))) out.push('высота: ' + row);
+        if (row === '.sig3' && !l.every(([b, e]) => near([b.getBoundingClientRect().x + b.getBoundingClientRect().width / 2, mid(e)])))
+          out.push('подписи: ' + row);
+      }
+      return out.join('; ');
+    });
+  for (const w of [320, 360, 412, 1280]) {
+    await p.setViewportSize({ width: w, height: 800 });
+    const bad = [];
+    for (const [dir, u] of [
+      ['in', 'pct'],
+      ['in', 'mmH2O'],
+      ['in', 'own'],
+      ['out', ''],
+    ]) {
+      await p.tap(`[data-dir=${dir}]`);
+      if (u) await unit(u);
+      if (u === 'own') await p.fill('#sgOwn', 'кВт·ч/сутки1');
+      for (const s of ['ma4', 'v10', 'pm10']) {
+        await sig(s);
+        const e = await uneven();
+        if (e) bad.push(`${dir} ${u} ${s}: ${e}`);
+      }
+    }
+    ok(`${w} px: поля и таблицы ровные`, !bad.length, bad.join(' | '));
   }
   if (axe) {
     await p.evaluate(axe);

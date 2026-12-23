@@ -3532,9 +3532,6 @@ upper limit
 нижняя граница
 lower limit
 
-Underflow, обрыв
-Underflow, wire break
-
 значение
 value
 
@@ -3658,9 +3655,6 @@ Sensor limits by NAMUR NE 43
 Датчик
 Sensor
 
-неисправность
-failure
-
 измерение
 measurement
 
@@ -3735,3 +3729,9 @@ PID
 
 Порог обрыва у модуля свой.
 The module has its own wire break limit.
+
+отказ
+failure
+
+Underflow (обрыв)
+Underflow (wire break)

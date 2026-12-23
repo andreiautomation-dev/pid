@@ -167,9 +167,9 @@ const ok = (n, c, x = '') => {
     await p.tap('[data-sig=v10]');
     await p.fill('#sgLo', '-50');
     await p.fill('#sgHi', '150');
-    await p.tap('#sgUnit');
-    await p.tap('[data-unit=C]');
   }
+  await p.tap('#sgUnit');
+  await p.tap('[data-unit=C]');
   await p.tap('#menuBtn');
   await p.tap('#reset');
   ok('первое касание только спрашивает', /ещё раз/.test(await p.textContent('#reset')) && (await p.inputValue('#y1')) === '62');
