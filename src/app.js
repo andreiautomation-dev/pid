@@ -418,5 +418,36 @@ window.pidApp = (() => {
     for (const t of [more].flat()) if (t) about.append(el('p', t));
     return li;
   }
-  return { show, start, choices, choose, chosen, unit, named, fixed, fill, twice, pill, entry, canTry, tryOut, calculate, about, dec };
+  const hex = (n) => n.toString(16).toUpperCase().padStart(2, '0');
+  /* 00 0C 00, 000C00, B#16#00, a dump with addresses before a colon; null where it is not hexadecimal */
+  function bytesOf(typed) {
+    const list = typed
+      .toUpperCase()
+      .replace(/(B|W|DW)?#?16#|\b0X|\b[0-9A-F]+:/g, ' ')
+      .split(/[\s,;.]+/)
+      .filter(Boolean)
+      .flatMap((w) => (w.length < 3 ? [w] : w.match(/..?/g)));
+    return list.every((w) => /^[0-9A-F]{1,2}$/.test(w)) ? list.map((w) => parseInt(w, 16)) : null;
+  }
+  return {
+    show,
+    start,
+    choices,
+    choose,
+    chosen,
+    unit,
+    named,
+    fixed,
+    fill,
+    twice,
+    pill,
+    entry,
+    hex,
+    bytesOf,
+    canTry,
+    tryOut,
+    calculate,
+    about,
+    dec,
+  };
 })();

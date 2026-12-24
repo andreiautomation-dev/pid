@@ -255,6 +255,7 @@ const SIG = { ma4: [4, 20], ma0: [0, 20], v10: [0, 10], v1: [1, 5], pm10: [-10, 
   }
   if (axe) {
     await p.evaluate(axe);
+    await p.waitForFunction(() => getComputedStyle(document.getElementById('toast')).opacity === '0');
     for (const ui of ['dark', 'light']) {
       await p.evaluate((ui) => document.documentElement.setAttribute('data-ui', ui), ui);
       const v = await p.evaluate(() => window.axe.run(document, { resultTypes: ['violations'] }));

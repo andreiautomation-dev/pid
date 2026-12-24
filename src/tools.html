@@ -4,10 +4,13 @@
     <div class="choices sig" role="group" aria-label="Расчёты">
       <button type="button" class="choice" data-tool="units">Единицы</button>
       <button type="button" class="choice" data-tool="gas">Газ, Нм³</button>
+      <button type="button" class="choice" data-tool="flow">Расход</button>
+      <button type="button" class="choice" data-tool="level">Уровень</button>
       <button type="button" class="choice" data-tool="temp">Pt100, ТП</button>
-      <button type="button" class="choice" data-tool="wire">Кабель 24 В</button>
-      <button type="button" class="choice" data-tool="psu">Блок 24 В</button>
+      <button type="button" class="choice" data-tool="dc">24 В</button>
+      <button type="button" class="choice" data-tool="motor">Двигатель</button>
       <button type="button" class="choice" data-tool="ip">IP-подсеть</button>
+      <button type="button" class="choice" data-tool="crc">CRC</button>
     </div>
   </div>
 
@@ -82,6 +85,83 @@
     </dl>
   </div>
 
+  <div class="card slim" data-for="tool=flow">
+    <div class="seg" role="group" aria-label="Где корень">
+      <button type="button" data-root="sensor">Корень в датчике</button>
+      <button type="button" data-root="plc">Корень в ПЛК</button>
+    </div>
+    <div class="duo">
+      <label class="fl" for="fP"><b>Перепад, макс.</b><input type="text" inputmode="decimal" autocomplete="off" id="fP" /></label>
+      <label class="fl" for="fQ"><b>Расход, макс.</b><input type="text" inputmode="decimal" autocomplete="off" id="fQ" /></label>
+    </div>
+    <div class="sig3" data-link="flow">
+      <label class="fl" for="fX"><b>Перепад</b><input type="text" inputmode="decimal" autocomplete="off" id="fX" /></label>
+      <label class="fl" for="fY"><b>Расход</b><input type="text" inputmode="decimal" autocomplete="off" id="fY" /></label>
+      <label class="fl" for="fA"><b>мА</b><input type="text" inputmode="decimal" autocomplete="off" id="fA" /></label>
+    </div>
+    <dl class="facts">
+      <dt>Корень</dt>
+      <dd>только в одном месте: в датчике или в ПЛК</dd>
+      <dt>SITRANS P</dt>
+      <dd>с srli2 до 10 % расхода идёт по прямым, не по корню</dd>
+    </dl>
+  </div>
+  <div class="card slim" data-for="tool=flow">
+    <h3>Точки для проверки калибратором</h3>
+    <div class="tw">
+      <table class="even">
+        <thead>
+          <tr>
+            <th>Перепад</th>
+            <th>Расход</th>
+            <th>мА</th>
+          </tr>
+        </thead>
+        <tbody id="fRows"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card slim" data-for="tool=level">
+    <div class="seg" role="group" aria-label="Минусовая линия">
+      <button type="button" data-leg="dry">Линия сухая</button>
+      <button type="button" data-leg="wet">Линия залита</button>
+    </div>
+    <div class="duo">
+      <label class="fl" for="lLo"><b>Уровень от, м</b><input type="text" inputmode="decimal" autocomplete="off" id="lLo" /></label>
+      <label class="fl" for="lHi"><b>Уровень до, м</b><input type="text" inputmode="decimal" autocomplete="off" id="lHi" /></label>
+      <label class="fl" for="lRho"><b>Среда, кг/м³</b><input type="text" inputmode="decimal" autocomplete="off" id="lRho" /></label>
+      <label class="fl" for="lRho2"><b>Линия, кг/м³</b><input type="text" inputmode="decimal" autocomplete="off" id="lRho2" /></label>
+      <label class="fl wide" for="lH"><b>Высота линии, м</b><input type="text" inputmode="decimal" autocomplete="off" id="lH" /></label>
+    </div>
+    <div class="sig3" data-link="level">
+      <label class="fl" for="lX"><b>Уровень, м</b><input type="text" inputmode="decimal" autocomplete="off" id="lX" /></label>
+      <label class="fl" for="lP"><b>мбар</b><input type="text" inputmode="decimal" autocomplete="off" id="lP" /></label>
+      <label class="fl" for="lA"><b>мА</b><input type="text" inputmode="decimal" autocomplete="off" id="lA" /></label>
+    </div>
+    <dl class="facts">
+      <dt>Уровни</dt>
+      <dd>высота над датчиком</dd>
+      <dt>Сухая</dt>
+      <dd>так же считают открытую ёмкость</dd>
+    </dl>
+  </div>
+  <div class="card slim" data-for="tool=level">
+    <h3>Точки для проверки калибратором</h3>
+    <div class="tw">
+      <table class="even">
+        <thead>
+          <tr>
+            <th>м</th>
+            <th>мбар</th>
+            <th>мА</th>
+          </tr>
+        </thead>
+        <tbody id="lRows"></tbody>
+      </table>
+    </div>
+  </div>
+
   <div class="card slim" data-for="tool=temp">
     <div class="seg" role="group" aria-label="Датчик">
       <button type="button" data-sensor="pt100">Pt100</button>
@@ -122,53 +202,106 @@
     </div>
   </div>
 
-  <div class="card slim" data-for="tool=wire">
-    <div class="sig3">
-      <label class="fl" for="cU"><b>Питание, В</b><input type="text" inputmode="decimal" autocomplete="off" id="cU" /></label>
-      <label class="fl" for="cI"><b>Ток, А</b><input type="text" inputmode="decimal" autocomplete="off" id="cI" /></label>
-      <label class="fl" for="cL"><b>Длина, м</b><input type="text" inputmode="decimal" autocomplete="off" id="cL" /></label>
+  <div class="card slim" data-for="tool=dc">
+    <div class="seg" role="group" aria-label="Питание 24 В">
+      <button type="button" data-dc="wire">Кабель</button>
+      <button type="button" data-dc="psu">Блок питания</button>
     </div>
-    <div class="wstep">
-      <h3 id="cAreaT">Сечение, мм²</h3>
-      <div class="choices eight" role="group" aria-labelledby="cAreaT">
-        <button type="button" class="choice" data-area="0.5">0,5</button>
-        <button type="button" class="choice" data-area="0.75">0,75</button>
-        <button type="button" class="choice" data-area="1">1</button>
-        <button type="button" class="choice" data-area="1.5">1,5</button>
-        <button type="button" class="choice" data-area="2.5">2,5</button>
-        <button type="button" class="choice" data-area="4">4</button>
-        <button type="button" class="choice" data-area="6">6</button>
-        <button type="button" class="choice" data-area="10">10</button>
+    <div class="part" data-for="dc=wire">
+      <div class="sig3">
+        <label class="fl" for="cU"><b>Питание, В</b><input type="text" inputmode="decimal" autocomplete="off" id="cU" /></label>
+        <label class="fl" for="cI"><b>Ток, А</b><input type="text" inputmode="decimal" autocomplete="off" id="cI" /></label>
+        <label class="fl" for="cL"><b>Длина, м</b><input type="text" inputmode="decimal" autocomplete="off" id="cL" /></label>
       </div>
+      <div class="wstep">
+        <h3 id="cAreaT">Сечение, мм²</h3>
+        <div class="choices eight" role="group" aria-labelledby="cAreaT">
+          <button type="button" class="choice" data-area="0.5">0,5</button>
+          <button type="button" class="choice" data-area="0.75">0,75</button>
+          <button type="button" class="choice" data-area="1">1</button>
+          <button type="button" class="choice" data-area="1.5">1,5</button>
+          <button type="button" class="choice" data-area="2.5">2,5</button>
+          <button type="button" class="choice" data-area="4">4</button>
+          <button type="button" class="choice" data-area="6">6</button>
+          <button type="button" class="choice" data-area="10">10</button>
+        </div>
+      </div>
+      <div class="outs" role="status">
+        <div><b>Нагрузка, В</b><output id="cEnd"></output></div>
+        <div><b>Падение, В</b><output id="cDrop"></output></div>
+        <div><b>Падение, %</b><output id="cPart"></output></div>
+      </div>
+      <p class="sig-say" role="status"><span class="pill" id="cPill"></span><span id="cSay"></span></p>
+      <dl class="facts">
+        <dt>Длина</dt>
+        <dd>в одну сторону, обратный провод учтён</dd>
+        <dt>Жила</dt>
+        <dd>медь, гибкая, 20 °C</dd>
+        <dt>До 20,4 В</dt>
+        <dd id="cMax"></dd>
+      </dl>
     </div>
-    <div class="outs" role="status">
-      <div><b>Нагрузка, В</b><output id="cEnd"></output></div>
-      <div><b>Падение, В</b><output id="cDrop"></output></div>
-      <div><b>Падение, %</b><output id="cPart"></output></div>
+    <div class="part" data-for="dc=psu">
+      <label class="fl" for="bA" id="bRated"
+        ><b>Номинал блока, А</b><input type="text" inputmode="decimal" autocomplete="off" id="bA"
+      /></label>
+      <div class="loads" id="bRows"></div>
+      <button class="btn" type="button" id="bAdd">Добавить строку</button>
+      <div class="outs" role="status">
+        <div><b>Нагрузка, А</b><output id="bSum"></output></div>
+        <div><b>Загрузка, %</b><output id="bPart"></output></div>
+        <div><b>Запас, А</b><output id="bRest"></output></div>
+      </div>
+      <p class="sig-say" role="status"><span class="pill" id="bPill"></span><span id="bSay"></span></p>
     </div>
-    <p class="sig-say" role="status"><span class="pill" id="cPill"></span><span id="cSay"></span></p>
-    <dl class="facts">
-      <dt>Длина</dt>
-      <dd>в одну сторону, обратный провод учтён</dd>
-      <dt>Жила</dt>
-      <dd>медь, гибкая, 20 °C</dd>
-      <dt>До 20,4 В</dt>
-      <dd id="cMax"></dd>
-    </dl>
   </div>
 
-  <div class="card slim" data-for="tool=psu">
-    <label class="fl" for="bA" id="bRated"
-      ><b>Номинал блока, А</b><input type="text" inputmode="decimal" autocomplete="off" id="bA"
-    /></label>
-    <div class="loads" id="bRows"></div>
-    <button class="btn" type="button" id="bAdd">Добавить строку</button>
-    <div class="outs" role="status">
-      <div><b>Нагрузка, А</b><output id="bSum"></output></div>
-      <div><b>Загрузка, %</b><output id="bPart"></output></div>
-      <div><b>Запас, А</b><output id="bRest"></output></div>
+  <div class="card slim" data-for="tool=motor">
+    <h3>С таблички</h3>
+    <div class="sig3">
+      <label class="fl" for="mP"><b>кВт</b><input type="text" inputmode="decimal" autocomplete="off" id="mP" /></label>
+      <label class="fl" for="mU"><b>В</b><input type="text" inputmode="decimal" autocomplete="off" id="mU" /></label>
+      <label class="fl" for="mCos"><b>cos φ</b><input type="text" inputmode="decimal" autocomplete="off" id="mCos" /></label>
+      <label class="fl" for="mEta"><b>КПД, %</b><input type="text" inputmode="decimal" autocomplete="off" id="mEta" /></label>
+      <label class="fl" for="mF"><b>Гц</b><input type="text" inputmode="decimal" autocomplete="off" id="mF" /></label>
+      <label class="fl" for="mN"><b>об/мин</b><input type="text" inputmode="decimal" autocomplete="off" id="mN" /></label>
     </div>
-    <p class="sig-say" role="status"><span class="pill" id="bPill"></span><span id="bSay"></span></p>
+    <div class="outs" role="status">
+      <div><b>Ток, А</b><output id="mI"></output></div>
+      <div><b>Момент, Н·м</b><output id="mM"></output></div>
+      <div><b>Скольж., %</b><output id="mS"></output></div>
+    </div>
+    <dl class="facts">
+      <dt>Полюсов</dt>
+      <dd id="mPoles"></dd>
+      <dt>Скольжение</dt>
+      <dd id="mSlip"></dd>
+    </dl>
+  </div>
+  <div class="card slim" data-for="tool=motor">
+    <h3>Скорость от частоты, об/мин</h3>
+    <div class="sig3" data-link="motor">
+      <label class="fl" for="rF"><b>Гц</b><input type="text" inputmode="decimal" autocomplete="off" id="rF" /></label>
+      <label class="fl" for="rS"><b>Синхронная</b><input type="text" inputmode="decimal" autocomplete="off" id="rS" /></label>
+      <label class="fl" for="rN"><b>С нагрузкой</b><input type="text" inputmode="decimal" autocomplete="off" id="rN" /></label>
+    </div>
+    <div class="tw">
+      <table class="even">
+        <thead>
+          <tr>
+            <th>Гц</th>
+            <th>Синхронная</th>
+            <th>С нагрузкой</th>
+          </tr>
+        </thead>
+        <tbody id="mRows"></tbody>
+      </table>
+    </div>
+
+    <dl class="facts">
+      <dt>Нагрузка</dt>
+      <dd>номинальный момент, без slip compensation, до частоты с таблички</dd>
+    </dl>
   </div>
 
   <div class="card slim" data-for="tool=ip">
@@ -180,5 +313,37 @@
     </div>
     <p class="sig-say" role="status"><span class="pill" id="iPill"></span><span id="iSay"></span></p>
     <dl class="facts" id="iFacts"></dl>
+  </div>
+
+  <div class="card slim" data-for="tool=crc">
+    <div class="seg" role="group" aria-label="CRC">
+      <button type="button" data-crc="make">Посчитать</button>
+      <button type="button" data-crc="check">Проверить</button>
+    </div>
+    <div class="duo">
+      <label class="fl wide" for="xB">
+        <b>Телеграмма, HEX</b>
+        <textarea
+          rows="1"
+          autocomplete="off"
+          autocapitalize="characters"
+          spellcheck="false"
+          maxlength="1600"
+          class="grow"
+          id="xB"
+        ></textarea>
+      </label>
+    </div>
+    <div class="outs" role="status">
+      <div><b>CRC, байты</b><output id="xSent"></output></div>
+      <div><b>CRC, слово</b><output id="xWord"></output></div>
+    </div>
+    <p class="sig-say" role="status"><span class="pill" id="xPill"></span><span id="xSay"></span></p>
+    <dl class="facts">
+      <dt>Порядок</dt>
+      <dd>первым идёт младший байт CRC</dd>
+      <dt>Длина</dt>
+      <dd>не больше 256 байт вместе с CRC</dd>
+    </dl>
   </div>
 </section>

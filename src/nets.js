@@ -5,6 +5,7 @@
     KEY = 'pid-nets',
     app = window.pidApp,
     { toNum } = window.pidTune,
+    { bytesOf, hex } = app,
     now = { part: 'dp' },
     START = { ntDp: '', ntName: '', ntUpd: '2', ntMiss: '3' };
 
@@ -93,18 +94,7 @@
 
   const bits = (bytes, names) =>
     bytes.flatMap((b, i) => [0, 1, 2, 3, 4, 5, 6, 7].filter((k) => (b >> k) & 1 && names[8 * i + k]).map((k) => names[8 * i + k]));
-  const hex = (n) => n.toString(16).toUpperCase().padStart(2, '0');
 
-  /* 00 0C 00, 000C00, B#16#00, a dump with addresses before a colon; null where it is not hexadecimal */
-  function bytesOf(typed) {
-    const list = typed
-      .toUpperCase()
-      .replace(/(B|W|DW)?#?16#|\b0X|\b[0-9A-F]+:/g, ' ')
-      .split(/[\s,;.]+/)
-      .filter(Boolean)
-      .flatMap((w) => (w.length < 3 ? [w] : w.match(/..?/g)));
-    return list.every((w) => /^[0-9A-F]{1,2}$/.test(w)) ? list.map((w) => parseInt(w, 16)) : null;
-  }
   const stationRow = ([bit, tag, text, more, own]) => ({ code: `${bit >> 3}.${bit % 8}`, tag, text, more, bad: !own });
   function decode(b) {
     const out = STATION.filter(([bit]) => (b[bit >> 3] >> (bit % 8)) & 1).map(stationRow);

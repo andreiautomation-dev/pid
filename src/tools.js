@@ -1,13 +1,26 @@
-/* Calculations: units, gas under normal conditions, temperature sensors, 24 V supply, IP subnets. What is typed stays as it is, the rest follows */
+/* Calculations: units, gas under normal conditions, flow and level by pressure, temperature sensors, 24 V supply, motor, IP subnets, CRC.
+  What is typed stays as it is, the rest follows */
 {
   const $ = (id) => document.getElementById(id),
     KEY = 'pid-tools',
     { toNum } = window.pidTune,
     app = window.pidApp,
-    { fixed } = app;
-  const now = { tool: 'units', q: 'p', gauge: '1', norm: '0', sensor: 'pt100', tc: 'K', area: '1.5' };
+    { fixed, pill } = app;
+  const now = {
+    tool: 'units',
+    q: 'p',
+    gauge: '1',
+    norm: '0',
+    root: 'plc',
+    leg: 'dry',
+    sensor: 'pt100',
+    tc: 'K',
+    dc: 'wire',
+    area: '1.5',
+    crc: 'make',
+  };
   /* by: the last field typed in of those that follow each other */
-  const by = { p: 'uBar', t: 'uC', f: 'uM3h', gas: 'gQ', temp: 'sT', ip: 'iM' };
+  const by = { p: 'uBar', t: 'uC', f: 'uM3h', gas: 'gQ', flow: 'fY', level: 'lX', temp: 'sT', motor: 'rF', ip: 'iM' };
   const START = {
     uBar: '1',
     uC: '20',
@@ -16,15 +29,32 @@
     gP: '5',
     gT: '20',
     gQ: '100',
+    fP: '100',
+    fQ: '50',
+    fY: '25',
+    lLo: '0',
+    lHi: '5',
+    lRho: '1000',
+    lRho2: '1000',
+    lH: '6',
+    lX: '2.5',
     sT: '100',
     sCold: '0',
     cU: '24',
     cI: '2',
     cL: '50',
     bA: '10',
+    mP: '5.5',
+    mU: '400',
+    mCos: '0.83',
+    mEta: '91.9',
+    mF: '50',
+    mN: '1470',
+    rF: '25',
     iA: '192.168.0.1',
     iM: '255.255.255.0',
     iB: '192.168.0.10',
+    xB: '',
   };
   const loads = [
     ['', '1', '500'],
@@ -38,7 +68,6 @@
     $(id).value = isFinite(x) ? local(String(+x.toPrecision(digits))) : '';
   };
   const bad = (id, on) => (on ? $(id).setAttribute('aria-invalid', 'true') : $(id).removeAttribute('aria-invalid'));
-  const { pill } = app;
 
   /* base = (x − zero) · k; a mass becomes a volume by the density */
   function units() {
@@ -67,6 +96,68 @@
     if (by.gas === 'gQ') put('gN', ok ? get('gQ') * k : NaN);
     else put('gQ', ok ? get('gN') / k : NaN);
     for (const id of ['gQ', 'gN']) bad(id, id === by.gas && !(get(id) >= 0));
+  }
+
+  /* As many decimals as a number of this size needs in a table */
+  const places = (x) => (x <= 10 ? 3 : x <= 100 ? 2 : x <= 1000 ? 1 : 0);
+  /* Fields that follow each other: the one typed in gives x by its "from", the others show their "to" */
+  function follow(q, fields, lo, hi) {
+    const [from] = fields[by[q]],
+      x = from(get(by[q])),
+      ok = x >= lo && x <= hi;
+    for (const id in fields) {
+      if (id !== by[q]) put(id, ok ? fields[id][1](x) : NaN, 5);
+      bad(id, id === by[q] && !ok);
+    }
+  }
+  const positive = (ids) => ids.map((id) => (bad(id, !(get(id) > 0)), get(id) > 0)).every(Boolean);
+  const CHECK = [0, 0.25, 0.5, 0.75, 1];
+
+  /* x is the share of the largest flow; its square is the share of the differential pressure */
+  function flow() {
+    const ok = positive(['fP', 'fQ']),
+      [dp, q] = [get('fP'), get('fQ')],
+      sensor = now.root === 'sensor';
+    const mA = (x) => 4 + 16 * (sensor ? x : x * x),
+      back = (i) => (sensor ? (i - 4) / 16 : Math.sqrt((i - 4) / 16));
+    follow(
+      'flow',
+      { fX: [(p) => Math.sqrt(p / dp), (x) => x * x * dp], fY: [(f) => f / q, (x) => x * q], fA: [back, mA] },
+      0,
+      ok ? 1.05 : -1,
+    );
+    app.fill($('fRows'), ok ? CHECK.map((x) => [fixed(x * x * dp, places(dp)), fixed(x * q, places(q)), fixed(mA(x), 2)]) : [], 0);
+  }
+
+  /* SITRANS P, 4.4.3: Δp = g · (h · ρ − hV · ρ'), a dry line has no second part. In mbar, heights from the transmitter */
+  function level() {
+    const wet = now.leg === 'wet';
+    for (const id of ['lRho2', 'lH']) $(id).closest('label').hidden = !wet;
+    $('lRho').closest('label').classList.toggle('wide', !wet);
+    const [lo, hi, rho] = ['lLo', 'lHi', 'lRho'].map(get),
+      dense = positive(wet ? ['lRho', 'lRho2', 'lH'] : ['lRho']),
+      ok = dense && hi > lo;
+    bad('lLo', isNaN(lo));
+    bad('lHi', !(hi > lo));
+    const mbar = (h) => 0.0980665 * (h * rho - (wet ? get('lH') * get('lRho2') : 0)),
+      zero = mbar(0),
+      mA = (h) => 4 + (16 * (h - lo)) / (hi - lo);
+    follow(
+      'level',
+      {
+        lX: [(h) => h, (h) => h],
+        lP: [(p) => ((p - zero) * (hi - lo)) / (mbar(hi) - mbar(lo)), mbar],
+        lA: [(i) => lo + ((i - 4) / 16) * (hi - lo), mA],
+      },
+      ok ? lo - 0.0125 * (hi - lo) : 1,
+      ok ? hi + 0.03125 * (hi - lo) : 0,
+    ); /* 3.8 to 20.5 mA */
+    const d = places(Math.max(Math.abs(mbar(lo)), Math.abs(mbar(hi))));
+    app.fill(
+      $('lRows'),
+      ok ? CHECK.map((x) => [lo + x * (hi - lo), x]).map(([h, x]) => [fixed(h, 2), fixed(mbar(h), d), fixed(4 + 16 * x, 0)]) : [],
+      0,
+    );
   }
 
   /* IEC 60751: ohms of a platinum resistor of 100 Ω at t °C */
@@ -190,6 +281,37 @@
     );
   }
 
+  /* The plate of an asynchronous motor. The slip in hertz is the same at every frequency while the torque is the rated one: SINAMICS r0330 */
+  function motor() {
+    const [kw, u, cos, eta, f, n] = ['mP', 'mU', 'mCos', 'mEta', 'mF', 'mN'].map(get),
+      power = positive(['mP', 'mU', 'mCos', 'mEta']) && cos <= 1 && eta <= 100,
+      pairs = Math.floor((60 * f) / n + 1e-9),
+      speed = positive(['mF', 'mN']) && pairs > 0;
+    bad('mCos', !(cos > 0 && cos <= 1));
+    bad('mEta', !(eta > 0 && eta <= 100));
+    bad('mN', !(n > 0 && !(pairs < 1)));
+    const amps = (kw * 1e5) / (Math.sqrt(3) * u * cos * eta),
+      torque = (9550 * kw) / n,
+      slip = f - (n * pairs) / 60,
+      rpm = (hz) => (60 * hz) / pairs;
+    $('mI').textContent = power ? fixed(amps, places(10 * amps)) : '';
+    $('mM').textContent = kw > 0 && speed ? fixed(torque, places(10 * torque)) : '';
+    $('mS').textContent = speed ? fixed((100 * slip) / f, 1) : '';
+    $('mPoles').textContent = speed ? `${2 * pairs}, синхронная ${fixed(rpm(f), 0)} об/мин` : '—';
+    $('mSlip').textContent = speed ? `${fixed(slip, 2)} Гц, в SINAMICS это r0330` : '—';
+    follow(
+      'motor',
+      { rF: [(hz) => hz, (hz) => hz], rS: [(x) => (x * pairs) / 60, rpm], rN: [(x) => (x * pairs) / 60 + slip, (hz) => rpm(hz - slip)] },
+      speed ? slip : 1,
+      speed ? f : 0,
+    );
+    app.fill(
+      $('mRows'),
+      speed ? [0.2, 0.4, 0.6, 0.8, 1].map((k) => [fixed(k * f, +(f % 5 > 0)), fixed(rpm(k * f), 0), fixed(rpm(k * f - slip), 0)]) : [],
+      0,
+    );
+  }
+
   /* An address as a number; the keypad of a phone may give a comma for a point */
   const ip = (s) => {
     const m = s
@@ -255,7 +377,37 @@
     );
   }
 
-  const CALC = { units, gas, temp, wire, psu, ip: subnet };
+  /* MODBUS over serial line V1.02, 6.2.2: the low byte of the CRC goes first */
+  function crc() {
+    const bytes = app.bytesOf($('xB').value),
+      check = now.crc === 'check',
+      body = check ? bytes?.slice(0, -2) : bytes,
+      ok = body?.length > 0 && bytes.length + (check ? 0 : 2) <= 256;
+    let c = 0xffff;
+    if (ok)
+      for (const b of body) {
+        c ^= b;
+        for (let i = 0; i < 8; i++) c = c & 1 ? (c >> 1) ^ 0xa001 : c >> 1;
+      }
+    const [lo, hi] = [c & 255, c >> 8];
+    $('xSent').textContent = ok ? app.hex(lo) + ' ' + app.hex(hi) : '';
+    $('xWord').textContent = ok ? '16#' + app.hex(hi) + app.hex(lo) : '';
+    bad('xB', !bytes || (bytes.length > 0 && !ok));
+    pill(
+      'x',
+      !bytes
+        ? ['bad', 'Не HEX', 'Нужны цифры 0–9 и буквы A–F.']
+        : !bytes.length || (ok && !check)
+          ? undefined
+          : !ok
+            ? ['bad', bytes.length > 9 ? 'Много байтов' : 'Мало байтов', `Введено ${bytes.length}.`]
+            : bytes.at(-2) === lo && bytes.at(-1) === hi
+              ? ['good', 'CRC верна', '']
+              : ['bad', 'CRC не та', `В телеграмме ${bytes.slice(-2).map(app.hex).join(' ')}.`],
+    );
+  }
+
+  const CALC = { units, gas, flow, level, temp, dc: () => (wire(), psu()), motor, ip: subnet, crc };
   function render() {
     app.choose('tools', now);
     CALC[now.tool]();
@@ -292,7 +444,7 @@
     render();
   });
   for (const [id, x] of Object.entries(START)) $(id).value = local(x);
-  for (const id of ['iA', 'iM', 'iB']) $(id).value = START[id];
+  for (const id of ['iA', 'iM', 'iB', 'xB']) $(id).value = START[id];
   try {
     const d = JSON.parse(localStorage.getItem(KEY));
     app.chosen('tools', now, d);
@@ -301,7 +453,7 @@
     if (d.loads.length) loads.splice(0, loads.length, ...d.loads.slice(0, 12).map((r) => [0, 1, 2].map((c) => String(r[c] ?? ''))));
   } catch (e) {}
   if (/iP(hone|ad|od)/.test(navigator.userAgent))
-    for (const id of ['uC', 'uF', 'gT', 'sT', 'sR']) $(id).inputMode = 'text'; /* no minus on its keypad */
+    for (const id of ['uC', 'uF', 'gT', 'lLo', 'lHi', 'lX', 'lP', 'sT', 'sR']) $(id).inputMode = 'text'; /* no minus on its keypad */
   rows();
   for (const f of Object.values(CALC)) f();
   render();

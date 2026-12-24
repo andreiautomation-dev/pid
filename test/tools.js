@@ -145,7 +145,7 @@ const TABLE = {
   await type('sT', 100);
 
   /* Voltage: class 5 copper, IEC 60228, Ω/km */
-  await pick('tool=wire');
+  await pick('tool=dc');
   const OHM = { 0.5: 39.0, 0.75: 26.0, 1: 19.5, 1.5: 13.3, 2.5: 7.98, 4: 4.95, 6: 3.3, 10: 1.91 };
   const wrong = [];
   for (const a in OHM) {
@@ -170,7 +170,7 @@ const TABLE = {
     ok(`кабель ${l} м: ${word}`, (await text('cPill')) === word, (await text('cPill')) + ' ' + (await text('cEnd')));
   }
 
-  await pick('tool=psu');
+  await pick('dc=psu');
   const cell = (r, c, x) => p.fill(`#bRows [data-r="${r}"][data-c="${c}"]`, String(x));
   await cell(0, 0, 'ET 200SP');
   await cell(0, 1, 2);
@@ -187,6 +187,191 @@ const TABLE = {
   await cell(3, 1, 1);
   await cell(3, 2, '1000');
   ok('перегрузка', (await text('bPill')) === 'Перегрузка' && (await text('bRest')) === '-0.60', await text('bRest'));
+
+  /* Flow by differential pressure: Q² : Qmax² = Δp : Δpmax. The root is in the sensor or in the PLC */
+  const table = (id) =>
+    p.$$eval(`#${id} tr`, (l) => l.map((r) => [...r.cells].map((c) => c.textContent.replace(',', '.').replace('−', '-')).join(' ')));
+  await pick('tool=flow');
+  for (const [root, dp, q] of [
+    ['plc', 250, 63],
+    ['sensor', 250, 63],
+    ['sensor', 40, 1200],
+  ]) {
+    await pick(`root=${root}`);
+    await type('fP', dp);
+    await type('fQ', q);
+    const amps = (x) => 4 + 16 * (root === 'plc' ? x ** 2 : x);
+    const out = [];
+    for (const x of [0, 0.1, 0.5, 0.8, 1])
+      for (const [id, v] of [
+        ['fX', x * x * dp],
+        ['fY', x * q],
+        ['fA', amps(x)],
+      ]) {
+        await type(id, v);
+        const got = [await num('fX'), await num('fY'), await num('fA')];
+        if (!near(got[0], x * x * dp, 1e-3) || !near(got[1], x * q, 1e-3) || !near(got[2], amps(x), 1e-4))
+          out.push(id + ' ' + x + ': ' + got);
+      }
+    ok(`расход: корень ${root}, ${dp}, ${q}`, !out.length, out.join('; '));
+  }
+  await pick('root=plc');
+  await type('fP', 100);
+  await type('fQ', 50);
+  ok(
+    'расход: точки',
+    (await table('fRows')).join() === '0.00 0.00 4.00,6.25 12.50 5.00,25.00 25.00 8.00,56.25 37.50 13.00,100.00 50.00 20.00',
+    await table('fRows'),
+  );
+  await type('fA', 3);
+  ok('расход: 3 мА ошибка', (await invalid('fA')) === 'true' && (await p.inputValue('#fY')) === '');
+  await type('fY', 25);
+
+  /* Level, SITRANS P 4.4.3: Δp = g · (h · ρ − hV · ρ') in Pa, 100 Pa in a mbar */
+  await pick('tool=level');
+  for (const [leg, lo, hi, rho, rho2, hv] of [
+    ['dry', 0, 5, 1000],
+    ['dry', 0.8, 4.3, 870],
+    ['wet', 0.5, 3.5, 760, 995, 4],
+    ['wet', -1, 6, 1000, 1000, 6],
+  ]) {
+    await pick(`leg=${leg}`);
+    for (const [id, x] of Object.entries({ lLo: lo, lHi: hi, lRho: rho, ...(leg === 'wet' && { lRho2: rho2, lH: hv }) })) await type(id, x);
+    const mbar = (h) => (9.80665 * (h * rho - (leg === 'wet' ? hv * rho2 : 0))) / 100;
+    const out = [];
+    for (const x of [0, 0.3, 1]) {
+      const h = lo + x * (hi - lo),
+        want = [h, mbar(h), 4 + 16 * x];
+      for (const [i, id] of ['lX', 'lP', 'lA'].entries()) {
+        await type(id, want[i]);
+        const got = [await num('lX'), await num('lP'), await num('lA')];
+        if (got.some((g, k) => Math.abs(g - want[k]) > 1e-4 * Math.max(1, Math.abs(want[k])))) out.push(id + ' ' + got + ' | ' + want);
+      }
+    }
+    const rows = (await table('lRows')).map((t) => t.split(' ').map(Number));
+    ok(
+      `уровень: ${leg}, ${lo}–${hi} м`,
+      !out.length &&
+        rows.length === 5 &&
+        rows.every(
+          ([h, m, i], k) =>
+            Math.abs(m - mbar(lo + (k / 4) * (hi - lo))) < 0.06 && i === 4 + 4 * k && Math.abs(h - lo - (k / 4) * (hi - lo)) < 0.006,
+        ),
+      out.concat(rows).join('; '),
+    );
+  }
+  await type('lHi', -2);
+  ok('уровень: верхний ниже нижнего', (await invalid('lHi')) === 'true' && !(await table('lRows')).length);
+  await type('lHi', 6);
+
+  /* Motors 1LE1004 of catalogue D 81.1 2018, pages 2/8: kW, rpm, Nm, efficiency, cos φ, A at 400 V */
+  await pick('tool=motor');
+  await type('mU', 400);
+  await type('mF', 50);
+  const motors = [];
+  for (const [kw, n, nm, eta, cos, amps, poles] of [
+    [2.2, 1465, 14, 89.5, 0.79, 4.5, 4],
+    [5.5, 1470, 36, 91.9, 0.83, 10.4, 4],
+    [7.5, 1470, 49, 92.6, 0.81, 14.4, 4],
+    [15, 1480, 97, 93.9, 0.8, 29, 4],
+    [30, 1475, 194, 94.9, 0.81, 56, 4],
+    [5.5, 2960, 18, 90.9, 0.84, 10.4, 2],
+    [18.5, 2955, 60, 93.7, 0.91, 31.5, 2],
+    [37, 2955, 120, 94.8, 0.88, 64, 2],
+  ]) {
+    for (const [id, x] of Object.entries({ mP: kw, mN: n, mEta: eta, mCos: cos })) await type(id, x);
+    const sync = 6000 / poles,
+      got = [await text('mI'), await text('mM'), await text('mS')].map(Number);
+    if (!near(got[0], amps, 0.015) || Math.abs(got[1] - nm) > 0.6 || Math.abs(got[2] - (100 * (sync - n)) / sync) > 0.051)
+      motors.push(kw + ': ' + got);
+    if (!(await text('mPoles')).startsWith(poles + '. синхронная ' + sync)) motors.push(kw + ': ' + (await text('mPoles')));
+  }
+  ok('двигатели из каталога: ток, момент, скольжение, полюсы', !motors.length, motors.join('; '));
+  for (const [f, n, poles] of [
+    [50, 960, 6],
+    [50, 720, 8],
+    [60, 1750, 4],
+    [87, 2570, 4],
+    [50, 1500, 4],
+  ]) {
+    await type('mF', f);
+    await type('mN', n);
+    const slip = f - (n * poles) / 120,
+      out = [];
+    for (const [id, hz] of [
+      ['rF', f],
+      ['rF', f / 2],
+      ['rS', f / 2],
+      ['rN', f / 2],
+    ]) {
+      const want = [hz, (120 * hz) / poles, (120 * (hz - slip)) / poles];
+      await type(id, want[['rF', 'rS', 'rN'].indexOf(id)]);
+      const got = [await num('rF'), await num('rS'), await num('rN')];
+      if (got.some((g, i) => !near(g, want[i], 1e-3))) out.push(id + ' ' + got + ' | ' + want);
+    }
+    const last = (await table('mRows')).at(-1);
+    ok(
+      `скорость: ${f} Гц, ${n} об/мин`,
+      !out.length && last.split(' ').map(Number).join() === [f, (120 * f) / poles, n].join(),
+      out.join('; ') + last,
+    );
+  }
+  await type('rF', 60);
+  ok('частота выше номинальной: ответа нет', (await invalid('rF')) === 'true' && (await p.inputValue('#rN')) === '');
+  await type('mN', 3100);
+  ok('скорость выше синхронной: ошибка', (await invalid('mN')) === 'true' && (await text('mS')) === '' && (await text('mPoles')) === '—');
+  await type('mN', 1470);
+  await type('mCos', 1.2);
+  ok('cos φ больше 1: ошибка', (await invalid('mCos')) === 'true' && (await text('mI')) === '' && (await text('mM')) !== '');
+  await type('mCos', 0.83);
+  await type('rF', 25);
+
+  /* CRC: 123456789 gives 4B37 for this polynomial; the example of the specification sends 1241 as 41 12 */
+  const crc = (bytes) => {
+    let c = 0xffff;
+    for (const b of bytes) for (let i = 0; i < 8; i++) c = ((c ^ (b >> i)) & 1 ? 0xa001 : 0) ^ (c >> 1);
+    return c;
+  };
+  const hex = (n, w = 2) => n.toString(16).toUpperCase().padStart(w, '0');
+  await pick('tool=crc');
+  ok('CRC: пусто', (await text('xWord')) === '' && !(await p.isVisible('#xPill')));
+  const missed = [];
+  for (const [frame, word] of [
+    ['31 32 33 34 35 36 37 38 39', '4B37'],
+    ['0207', '1241'],
+    ['01 03 00 00 00 0A'],
+    ['11 03 00 6B 00 03'],
+    ['01 10 00 01 00 02 04 00 0A 01 02'],
+    ['00'],
+    ['FF '.repeat(254)],
+  ]) {
+    const bytes = frame.match(/[0-9A-F]{2}/g).map((x) => parseInt(x, 16)),
+      c = crc(bytes);
+    if (word && word !== hex(c, 4)) missed.push('проверка теста ' + word);
+    await pick('crc=make');
+    await p.fill('#xB', frame);
+    const sent = hex(c & 255) + ' ' + hex(c >> 8);
+    if ((await text('xWord')) !== '16#' + hex(c, 4) || (await text('xSent')) !== sent) missed.push(frame + ' ' + (await text('xWord')));
+    await pick('crc=check');
+    await p.fill('#xB', frame + ' ' + sent);
+    if ((await text('xPill')) !== 'CRC верна') missed.push(frame + ' не верна');
+    await p.fill('#xB', frame + ' ' + hex(c >> 8) + ' ' + hex((c & 255) ^ 1));
+    if ((await text('xPill')) !== 'CRC не та' || (await text('xSent')) !== sent) missed.push(frame + ' не замечена');
+  }
+  ok('CRC: посчитать и проверить', !missed.length, missed.join('; '));
+  for (const [frame, word] of [
+    ['C5 CD', 'Мало байтов'],
+    ['FF '.repeat(257), 'Много байтов'],
+    ['01 0G', 'Не HEX'],
+  ]) {
+    await p.fill('#xB', frame);
+    ok(
+      `CRC: ${word}`,
+      (await text('xPill')) === word && (await invalid('xB')) === 'true' && (await text('xWord')) === '',
+      await text('xPill'),
+    );
+  }
+  await p.fill('#xB', '01 03 00 00 00 0A C5 CD');
 
   /* Subnets by strings of bits */
   await pick('tool=ip');
@@ -272,9 +457,15 @@ const TABLE = {
       'tool=temp',
       'sensor=pt100',
       'sensor=tc',
-      'tool=wire',
-      'tool=psu',
+      'tool=flow',
+      'tool=level',
+      'leg=wet',
+      'tool=dc',
+      'dc=wire',
+      'dc=psu',
+      'tool=motor',
       'tool=ip',
+      'tool=crc',
     ]) {
       await pick(s);
       const e = await p.evaluate(() => {
@@ -303,8 +494,19 @@ const TABLE = {
   if (axe) {
     await p.evaluate(axe);
     for (const ui of ['dark', 'light'])
-      for (const k of ['units', 'temp', 'wire', 'psu', 'ip']) {
-        await pick(`tool=${k}`);
+      for (const k of [
+        'tool=units',
+        'tool=flow',
+        'tool=level',
+        'tool=temp',
+        'tool=dc',
+        'dc=wire',
+        'dc=psu',
+        'tool=motor',
+        'tool=ip',
+        'tool=crc',
+      ]) {
+        await pick(k);
         await p.evaluate((ui) => document.documentElement.setAttribute('data-ui', ui), ui);
         const v = await p.evaluate(() => window.axe.run(document, { resultTypes: ['violations'] }));
         ok(`axe, ${ui}, ${k}`, !v.violations.length, v.violations.map((x) => x.id + ' ' + x.nodes[0].target).join('; '));

@@ -8671,9 +8671,6 @@ Units
 Газ, Нм³
 Gas, Nm³
 
-Кабель 24 В
-24 V cable
-
 IP-подсеть
 IP subnet
 
@@ -10039,8 +10036,8 @@ Section
 Порты
 Ports
 
-<b>Диагностика slave, HEX</b
-<b>Slave diagnostics, HEX</b
+<b>Диагностика slave, HEX</b>
+<b>Slave diagnostics, HEX</b>
 
 <b>Имя устройства</b>
 <b>Device name</b>
@@ -10590,3 +10587,195 @@ Syslog, ports of the server: TLS and open
 
 Прочитать
 Read with
+
+Питание 24 В
+24 V supply
+
+Двигатель
+Motor
+
+Где корень
+Where the root is taken
+
+Корень в датчике
+Root in sensor
+
+Корень в ПЛК
+Root in PLC
+
+<b>Перепад, макс.</b>
+<b>Δp, max.</b>
+
+<b>Расход, макс.</b>
+<b>Flow, max.</b>
+
+<b>Перепад</b>
+<b>Δp</b>
+
+<b>мА</b>
+<b>mA</b>
+
+Корень
+Root
+
+только в одном месте: в датчике или в ПЛК
+in one place only: in the sensor or in the PLC
+
+с srli2 до 10 % расхода идёт по прямым, не по корню
+with srli2 follows straight lines up to 10 % of the flow, not the root
+
+Перепад
+Δp
+
+Минусовая линия
+Negative pressure line
+
+Линия сухая
+Dry leg
+
+Линия залита
+Wet leg
+
+<b>Уровень от, м</b>
+<b>Level from, m</b>
+
+<b>Уровень до, м</b>
+<b>Level to, m</b>
+
+<b>Среда, кг/м³</b>
+<b>Medium, kg/m³</b>
+
+<b>Линия, кг/м³</b>
+<b>Leg, kg/m³</b>
+
+<b>Высота линии, м</b>
+<b>Height of the leg, m</b>
+
+<b>Уровень, м</b>
+<b>Level, m</b>
+
+<b>мбар</b>
+<b>mbar</b>
+
+Уровни
+Levels
+
+высота над датчиком
+height above the transmitter
+
+Сухая
+Dry
+
+так же считают открытую ёмкость
+the same for an open container
+
+С таблички
+From the rating plate
+
+<b>кВт</b>
+<b>kW</b>
+
+<b>В</b>
+<b>V</b>
+
+<b>КПД, %</b>
+<b>Eff., %</b>
+
+<b>Гц</b>
+<b>Hz</b>
+
+<b>об/мин</b>
+<b>rpm</b>
+
+<b>Момент, Н·м</b>
+<b>Torque, Nm</b>
+
+<b>Скольж., %</b>
+<b>Slip, %</b>
+
+Полюсов
+Poles
+
+Скольжение
+Slip
+
+Скорость от частоты, об/мин
+Speed by frequency, rpm
+
+<b>Синхронная</b>
+<b>Synchronous</b>
+
+<b>С нагрузкой</b>
+<b>With load</b>
+
+Гц
+Hz
+
+Синхронная
+Synchronous
+
+С нагрузкой
+With load
+
+Нагрузка
+Load
+
+номинальный момент, без slip compensation, до частоты с таблички
+rated torque, no slip compensation, up to the frequency on the plate
+
+Посчитать
+Calculate
+
+<b>Телеграмма, HEX</b>
+<b>Frame, HEX</b>
+
+<b>CRC, байты</b>
+<b>CRC, bytes</b>
+
+<b>CRC, слово</b>
+<b>CRC, word</b>
+
+Порядок
+Order
+
+первым идёт младший байт CRC
+the low byte of the CRC goes first
+
+не больше 256 байт вместе с CRC
+at most 256 bytes with the CRC
+
+, синхронная
+, synchronous
+
+об/мин
+rpm
+
+Гц, в SINAMICS это r0330
+Hz, r0330 in SINAMICS
+
+Много байтов
+Too many bytes
+
+CRC верна
+CRC correct
+
+CRC не та
+CRC wrong
+
+В телеграмме
+In the frame:
+
+Блок питания
+Power supply
+
+4.4.3: давление при нижнем и верхнем уровне, линия сухая и залитая. 6.5.11: корень в датчике и точка его включения.
+4.4.3: pressure at the lower and the upper level, dry and wet leg. 6.5.11: root in the sensor and its application point.
+
+Стр. 1/31: момент по мощности и скорости. Стр. 2/8: формула тока сверена с токами двигателей 1LE1 из таблицы.
+Page 1/31: torque by power and speed. Page 2/8: the formula of the current was compared with the currents of the 1LE1 motors in the table.
+
+r0313: число пар полюсов по табличке. r0330: номинальное скольжение в герцах. p1335: slip compensation.
+r0313: number of pole pairs from the rating plate. r0330: rated slip in hertz. p1335: slip compensation.
+
+6.2.2: расчёт CRC и порядок байтов. 2.5.1: телеграмма RTU не длиннее 256 байт.
+6.2.2: calculation of the CRC and the order of the bytes. 2.5.1: an RTU frame has at most 256 bytes.

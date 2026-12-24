@@ -1722,7 +1722,7 @@ select.usel {
 .duo {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px 8px;
+  gap: 10px;
 }
 .duo > .wide,
 .duo:has(> [hidden]) > .btn {
@@ -1768,6 +1768,9 @@ select.usel {
 }
 .bits button:disabled {
   opacity: 0.5;
+}
+.part {
+  display: contents;
 }
 .sig3 {
   display: grid;
@@ -1910,6 +1913,11 @@ select.usel {
   overflow: hidden;
   line-height: 1.35;
 }
+/* As high as what is typed */
+.duo .grow {
+  field-sizing: content;
+  overflow: auto;
+}
 /* The whole section on one screen of a low phone */
 @media (max-height: 800px) {
   #types :is(.panel, .card) {
@@ -2002,10 +2010,6 @@ select.usel {
 .errs li:last-child {
   padding-bottom: 0;
   border-bottom: 0;
-}
-#ntDp {
-  field-sizing: content;
-  overflow: auto;
 }
 .errs b {
   font: 600 0.95rem var(--f-mono);
@@ -2654,7 +2658,10 @@ h3 + .facts {
 }
 @media (max-width: 560px) {
   .sig3 {
-    gap: 6px;
+    row-gap: 6px;
+  }
+  :is(.sig3, .duo, .outs, .loads) {
+    column-gap: 8px;
   }
   :is(.sig3, .duo) label.fl :is(input, textarea) {
     font-size: min(1.1rem, 4.4vw);
