@@ -127,6 +127,7 @@
         'pid-proto',
         'pid-codes',
         'pid-nets',
+        'pid-dict',
         'pid-diag',
       ])
         localStorage.removeItem(k);

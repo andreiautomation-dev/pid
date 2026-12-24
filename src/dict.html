@@ -1,0 +1,39 @@
+<section id="dict" data-view="dict" hidden>
+  <h2 class="sr">Словарь</h2>
+
+  <div class="card slim" id="dcBar">
+    <div class="seg" role="group" aria-label="Раздел">
+      <button type="button" data-part="terms">Термины</button>
+      <button type="button" data-part="stl">AWL и STL</button>
+    </div>
+    <div class="find">
+      <input
+        type="search"
+        id="dcFind"
+        placeholder="Поиск"
+        aria-label="Поиск"
+        autocomplete="off"
+        autocapitalize="off"
+        spellcheck="false"
+        enterkeyhint="search"
+        maxlength="60"
+      />
+      <p class="hint" id="dcSay" role="status"></p>
+    </div>
+  </div>
+
+  <div class="card slim" id="dcTerms" data-for="part=terms"><dl class="terms"></dl></div>
+
+  <div class="card slim" id="dcStl" data-for="part=stl">
+    <table class="cmds">
+      <thead>
+        <tr>
+          <th>AWL</th>
+          <th>STL</th>
+          <th>Что значит</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</section>

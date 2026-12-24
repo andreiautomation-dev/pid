@@ -1580,6 +1580,7 @@ select.usel {
   font: 600 min(1.15rem, 3.6vw) / 1.2 var(--f-display);
 }
 .tile span {
+  text-wrap: pretty;
   font-size: 0.8rem;
   line-height: 1.35;
   color: var(--muted);
@@ -2722,6 +2723,59 @@ h3 + .facts {
   }
 }
 
+/* Dictionary: the search stays in sight above the long list */
+#dcBar {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 5;
+}
+.terms {
+  margin: 0;
+  font-size: 0.93rem;
+}
+.terms > div {
+  display: grid;
+  gap: 1px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+}
+.terms > div:first-child {
+  padding-top: 0;
+}
+.terms > div:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+.terms dt {
+  font-weight: 600;
+}
+.terms dd {
+  margin: 0;
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr);
+  align-items: baseline;
+}
+.terms small {
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+.cmds {
+  width: 100%;
+  table-layout: fixed;
+  font-size: 0.93rem;
+}
+.cmds :is(th, td):nth-child(-n + 2) {
+  width: 23%;
+  padding-inline: 2px;
+  text-align: center;
+}
+.cmds td:nth-child(-n + 2) {
+  font: 600 0.95rem var(--f-mono);
+}
+.cmds td {
+  vertical-align: baseline;
+}
+
 /* Menu: a panel in the corner of its button */
 .menu {
   position: fixed;
@@ -2916,6 +2970,10 @@ window.addEventListener('error', function (e) {
     <a class="tile" href="#nets" data-tab="nets">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3.500h6v5H9zM3 15.500h6v5H3zM15 15.500h6v5h-6zM12 8.500V12M6 15.500V12h12v3.500"/></svg>
       <b>Сети</b><span>Slave, имена, MRP и порты</span>
+    </a>
+    <a class="tile" href="#dict" data-tab="dict">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.500C10 4.800 7 4.200 3.500 4.500v13.500c3.500-.3 6.500.3 8.500 2c2-1.700 5-2.300 8.500-2V4.500C17 4.200 14 4.800 12 6.500zM12 6.500V20"/></svg>
+      <b>Словарь</b><span>Русский, English, Deutsch</span>
     </a>
   </div>
 </section>
@@ -4940,6 +4998,45 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
 
   <div class="card slim" data-for="part=ports"><ul class="errs" id="ntPorts"></ul></div>
 </section>
+<section id="dict" data-view="dict" hidden>
+  <h2 class="sr">Словарь</h2>
+
+  <div class="card slim" id="dcBar">
+    <div class="seg" role="group" aria-label="Раздел">
+      <button type="button" data-part="terms">Термины</button>
+      <button type="button" data-part="stl">AWL и STL</button>
+    </div>
+    <div class="find">
+      <input
+        type="search"
+        id="dcFind"
+        placeholder="Поиск"
+        aria-label="Поиск"
+        autocomplete="off"
+        autocapitalize="off"
+        spellcheck="false"
+        enterkeyhint="search"
+        maxlength="60"
+      />
+      <p class="hint" id="dcSay" role="status"></p>
+    </div>
+  </div>
+
+  <div class="card slim" id="dcTerms" data-for="part=terms"><dl class="terms"></dl></div>
+
+  <div class="card slim" id="dcStl" data-for="part=stl">
+    <table class="cmds">
+      <thead>
+        <tr>
+          <th>AWL</th>
+          <th>STL</th>
+          <th>Что значит</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</section>
 <section id="diag" data-view="diag" hidden>
   <h2 class="sr">Диагностика</h2>
   <div class="diag">
@@ -5279,6 +5376,21 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
         <p>5.1: время обновления и watchdog. 8.4: правила кольца MRP.</p></li>
       <li><b>Communication</b><span>Function Manual, 11/2026, A5E03735815-AP, <a href="https://support.industry.siemens.com/cs/ww/en/view/59192925" target="_blank" rel="noopener">SIOS 59192925</a></span>
         <p>Table 6-3: порты CPU S7-1500, ET 200 и S7-1200 G2 с версии V4.2.</p></li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>Словарь</h3>
+    <ul class="docs">
+      <li><b>TIA Portal Information System</b><span>онлайн-справка STEP 7, версия V21.1, 11/2026, на английском и немецком</span>
+        <p>Основа словаря: английский и немецкий термин сверены по одним и тем же страницам справки. STL (S7-300, S7-400) и AWL (S7-300, S7-400): команды.</p></li>
+      <li><b>STEP 7, Statement List (STL) for S7-300 and S7-400</b><span>Reference Manual, 04/2017, A5E41492943-AA, <a href="https://support.industry.siemens.com/cs/ww/en/view/109751814" target="_blank" rel="noopener">SIOS 109751814</a></span>
+        <p>A.2: пары английских и немецких команд.</p></li>
+      <li><b>SIRIUS 3RM1</b><span>Manual, 06/2016, на английском и немецком, <a href="https://support.industry.siemens.com/cs/ww/en/view/66295730" target="_blank" rel="noopener">SIOS 66295730</a></span>
+        <p>Термины электрики. Дополнительно немецкое руководство SIRIUS Classic, 05/2017, <a href="https://support.industry.siemens.com/cs/ww/en/view/6009084" target="_blank" rel="noopener">SIOS 6009084</a>.</p></li>
+      <li><b>SINAMICS G120C List Manual</b><span>02/2023 на английском, <a href="https://support.industry.siemens.com/cs/ww/en/view/109817922" target="_blank" rel="noopener">SIOS 109817922</a>, и 09/2020 на немецком, <a href="https://support.industry.siemens.com/cs/ww/en/view/109782304" target="_blank" rel="noopener">SIOS 109782304</a></span>
+        <p>Термины приводов.</p></li>
+      <li><b>Программируемый контроллер S7-1200</b><span>Системное руководство на русском, 11/2009, A5E02669003-02</span>
+        <p>Русские термины. Второй источник: «Программирование с помощью STEP 7 V5.3», 01/2004, A5E00261405-01, <a href="https://support.industry.siemens.com/cs/ww/en/view/18652056" target="_blank" rel="noopener">SIOS 18652056</a>. Чего в них нет, названо так, как принято в наладке.</p></li>
     </ul>
   </div>
   <div class="card">
@@ -6289,7 +6401,7 @@ textarea {
       <button class="switch" id="awake" type="button" role="switch" aria-checked="false" aria-labelledby="awakeT"></button>
     </div>
     <div class="m-item m-line">
-      <span>Наладчик<small>Версия 1.25 (24.12.2026)</small><small id="updateMsg" role="status"></small></span>
+      <span>Наладчик<small>Версия 1.26 (24.12.2026)</small><small id="updateMsg" role="status"></small></span>
       <button class="btn" id="update" type="button" hidden>Проверить</button>
     </div>
     <div class="m-item">
@@ -6894,7 +7006,7 @@ const SCN = [
 <script>
 /* A menu of tiles and the sections behind it. This block switches them and carries an object and its settings between the calculator and the sandbox */
 window.pidApp = (() => {
-  const VIEWS = ['home', 'tune', 'box', 'ref', 'signal', 'types', 'wiring', 'tools', 'proto', 'codes', 'nets', 'diag', 'src'],
+  const VIEWS = ['home', 'tune', 'box', 'ref', 'signal', 'types', 'wiring', 'tools', 'proto', 'codes', 'nets', 'dict', 'diag', 'src'],
     PID = ['tune', 'box', 'ref'],
     root = document.documentElement;
   const nice = (x) => {
@@ -11696,6 +11808,595 @@ const ERRORS = {
     const d = JSON.parse(localStorage.getItem(KEY));
     app.chosen('nets', now, d);
     for (const id in START) if (typeof d.v[id] === 'string') $(id).value = d.v[id];
+  } catch (e) {}
+  render();
+}
+/* Dictionary: the terms of TIA Portal, drives and electrics in three languages, and the German mnemonics of STL.
+   src/dict.txt: Russian|English|German|other names that are only searched; after an empty line German|English mnemonic|Russian|English meaning */
+{
+  const $ = (id) => document.getElementById(id),
+    KEY = 'pid-dict',
+    app = window.pidApp,
+    en = document.documentElement.lang === 'en',
+    now = { part: 'terms' };
+  const [TERMS, CMDS] = `F-периферия|F-I/O|F-Peripherie
+аварийное сообщение (WinCC)|alarm|Meldung|тревога, аларм
+аварийный останов|emergency stop|Not-Halt|аварийная кнопка, грибок
+автоматический выключатель|circuit breaker|Leistungsschalter|автомат
+автоматический повторный пуск|automatic restart|Wiedereinschaltautomatik
+автоматический режим|automatic mode|Automatikbetrieb
+адрес|address|Adresse
+адрес PROFIBUS|PROFIBUS address|PROFIBUS-Adresse
+аккумулятор (ACCU)|accumulator|Akkumulator
+аналоговый вход|analog input|Analogeingang|AI
+аналоговый выход|analog output|Analogausgang|AO, AQ
+аппаратная конфигурация|hardware configuration|Hardwarekonfiguration
+аппаратное прерывание|hardware interrupt|Prozessalarm
+артикул|article number|Artikelnummer|заказной номер, MLFB
+архив|archive|Archiv
+архивировать|archive|archivieren
+базовый модуль ET 200SP|BaseUnit|BaseUnit
+байт|byte|Byte
+безопасное состояние|safe state|sicherer Zustand
+безопасность (safety)|safety|Sicherheit
+библиотека|library|Bibliothek
+бит состояния|status bit|Statusbit
+бит чётности|parity|Parität
+блок данных|data block|Datenbaustein|DB
+блок питания|power supply|Stromversorgung|источник питания, БП
+блокировка|interlock|Verriegelung
+буферизация от батареи|battery backup|Batteriepufferung
+быстродействующий счётчик|high-speed counter|Schneller Zähler|скоростной счётчик, HSC
+быстрый останов OFF3|quick stop|Schnellhalt
+ввод в эксплуатацию|commissioning|Inbetriebnahme|пусконаладка, наладка
+векторное управление|vector control|Vektorregelung
+вентилятор|fan|Lüfter
+версия|version|Version
+верхний предел|high limit|Obergrenze
+включить|switch on|einschalten
+внешняя ошибка|external error|externer Fehler
+внимание (риск для оборудования)|notice|Achtung
+внутренняя ошибка|internal error|interner Fehler
+возмущающее воздействие|disturbance variable|Störgröße
+восстановить|restore|wiederherstellen
+время дифференцирования|derivative action time|Vorhaltzeit|Td
+время интегрирования|integration time|Integrationszeit|Ti
+время контроля (F)|F-monitoring time|F-Überwachungszeit
+время контроля ответа|watchdog time|Ansprechüberwachungszeit|сторожевое время
+время обновления|update time|Aktualisierungszeit
+время разгона|ramp-up time|Hochlaufzeit
+время реакции|response time|Reaktionszeit
+время суток|time of day|Uhrzeit
+время торможения|ramp-down time|Rücklaufzeit
+время цикла|cycle time|Zykluszeit
+вспомогательный контакт|auxiliary switch|Hilfsschalter
+вставить|insert|einfügen
+встроенный|integrated|integriert
+входная задержка|input delay|Eingangsverzögerung
+вызов блока|block call|Bausteinaufruf
+выключатель|switch|Schalter
+выключить|switch off|ausschalten
+вынуть и вставить модуль|remove and insert|Ziehen und Stecken
+выход регулятора|output value|Ausgangswert|CV, LMN
+выше диапазона, переполнение|overflow|Überlauf
+гальваническая развязка|electrical isolation|Potenzialtrennung
+гистерезис|hysteresis|Hysterese
+главная цепь|main circuit|Hauptstromkreis
+главный выключатель|main switch|Hauptschalter
+глобальный блок данных|global data block|Global-Datenbaustein
+горелка|burner|Brenner
+горячий пуск|hot restart|Wiederanlauf
+данные диагностики|diagnostics data|Diagnosedaten
+датчик|sensor|Sensor
+датчик температуры|temperature sensor|Temperatursensor
+двигатель|motor|Motor
+двоичный|binary|binär
+двуручное управление|two-hand monitoring|Zweihandüberwachung
+двухканальный|two-channel|zweikanalig
+двухпозиционный регулятор|two-step controller|Zweipunktregler
+двухпроводный|2-wire|2-Draht
+действительное значение|actual value|Istwert|фактическое значение, текущее значение, PV
+демпфирование|damping|Dämpfung
+дерево проекта|project tree|Projektnavigation
+диагностика|diagnostics|Diagnose
+диагностический буфер|diagnostics buffer|Diagnosepuffer
+диагностическое прерывание|diagnostics interrupt|Diagnosealarm
+диапазон измерения|measuring range|Messbereich
+дискретный вход|digital input|Digitaleingang|цифровой вход, DI
+дискретный выход|digital output|Digitalausgang|цифровой выход, DO
+дифференциальная составляющая|D action|D-Anteil
+длина данных|data length|Datenlänge
+длина кабеля|cable length|Leitungslänge
+длина снятия изоляции|stripping length|Abisolierlänge
+допуск|tolerance|Toleranz
+доступ к периферии|I/O access|Peripheriezugriff
+ёмкость, бак|tank|Behälter|резервуар
+заводские настройки|factory settings|Werkseinstellungen
+загрузить в устройство|download to device|Laden in Gerät
+загрузить из устройства|upload from device|Laden von Gerät
+задвижка|gate valve|Schieber|шибер
+задержка включения|on-delay|Einschaltverzögerung
+задержка выключения|off-delay|Ausschaltverzögerung
+заземление|grounding|Erdung|земля
+закон U/f|U/f control|U/f-Steuerung
+заменяющее значение|substitute value|Ersatzwert
+замкнутый контур|closed loop|geschlossener Regelkreis
+замыкание на землю|ground fault|Erdschluss
+замыкающий контакт|normally open contact|Schließer|нормально открытый, НО
+запас выше диапазона|overrange|Übersteuerungsbereich
+запас ниже диапазона|underrange|Untersteuerungsbereich
+запрошено обслуживание|maintenance demanded|Wartungsanforderung
+защита двигателя|motor protection|Motorschutz
+защита информации (security)|security|Security
+защита ноу-хау|know-how protection|Know-how-Schutz
+защита от записи|write protection|Schreibschutz
+защита от короткого замыкания|short-circuit protection|Kurzschlussschutz|КЗ
+защита от перегрузки|overload protection|Überlastschutz
+защита от переполюсовки|reverse polarity protection|Verpolschutz
+защитная дверь|safety door|Schutztür
+защитный проводник PE|protective conductor|Schutzleiter|земля, заземление
+звено постоянного тока|DC link|Zwischenkreis
+значение по умолчанию|default value|Defaultwert
+зона нечувствительности|deadband|Totzone|мёртвая зона
+идентификация двигателя|motor data identification|Motordatenidentifikation
+изменить значение|modify|steuern
+измеренное значение|measured value|Messwert
+измерительный преобразователь|transmitter|Messumformer
+импульс|pulse|Impuls
+имя устройства|device name|Gerätename
+интегральная составляющая|I action|I-Anteil
+интерфейс|interface|Schnittstelle
+интерфейсный модуль|interface module|Interfacemodul
+исполнительный механизм|actuator|Aktor|актуатор
+кабель, провод|cable|Leitung|жила
+калибровка|calibration|Kalibrierung
+канал|channel|Kanal
+карта памяти|memory card|Memory Card
+каскадное регулирование|cascade control|Kaskadenregelung
+квалифицированный персонал|qualified personnel|qualifiziertes Personal
+квитировать|acknowledge|quittieren|подтвердить
+клапан|valve|Ventil
+клемма|terminal|Klemme
+клеммная колодка|terminal block|Klemmenblock
+кнопка|button|Taster
+кольцевая топология|ring topology|Ringtopologie
+комментарий|comment|Kommentar
+коммуникационный модуль|communications module|Kommunikationsmodul
+коммуникационный процессор|communications processor|Kommunikationsprozessor
+коммутатор|switch|Switch
+компилировать|compile|übersetzen
+конденсатор|capacitor|Kondensator
+константа|constant|Konstante
+контактный план, LAD|ladder logic|Kontaktplan|KOP
+контактор|contactor|Schütz|магнитный пускатель
+контроль времени цикла|cycle time monitoring|Zykluszeitüberwachung|сторожевой таймер
+контрольная сумма|checksum|Prüfsumme
+концевой выключатель|limit switch|Endschalter|концевик
+копировать|copy|kopieren
+короткое замыкание|short circuit|Kurzschluss|КЗ
+коэффициент усиления|gain|Verstärkung
+крутящий момент|torque|Drehmoment
+крышка базового модуля|BU cover|BU-Cover
+лицензия|license|Lizenz
+локальные данные|local data|Lokaldaten
+макрос|macro|Makro
+максимальная скорость|maximum speed|Maximaldrehzahl
+маркировка|labeling|Beschriftung
+маршрутизатор|router|Router
+маска подсети|subnet mask|Subnetzmaske
+масса, M|ground|Masse
+массив|array|Array
+мастер (DP)|master|Master
+масштабировать|scale|skalieren
+менеджер резервирования (MRP)|redundancy manager|Redundanzmanager
+меркер|bit memory|Merker|флаг
+минимальная скорость|minimum speed|Minimaldrehzahl
+модуль|module|Baugruppe
+модуль ввода|input module|Eingabemodul
+модуль вывода|output module|Ausgabemodul
+момент затяжки|tightening torque|Anzugsdrehmoment
+монтажная рейка DIN|DIN rail|Hutschiene|профильная рейка
+мощность|power|Leistung
+наблюдать|monitor|beobachten|мониторинг
+наблюдать и управлять|monitor and modify|Beobachten und Steuern
+нагрев|heating|Heizen
+нагрузка|load|Last
+наконечник жилы|end sleeve|Aderendhülse|гильза, НШВИ
+направление вращения|direction of rotation|Drehrichtung
+направление действия регулятора|control logic|Regelsinn
+напряжение|voltage|Spannung
+напряжение питания|supply voltage|Versorgungsspannung
+напряжение сети|line voltage|Netzspannung
+насос|pump|Pumpe
+настройка регулятора|tuning|Optimierung
+настройки|settings|Einstellungen
+начальное значение|start value|Startwert
+начальный адрес|start address|Anfangsadresse
+незаземлённый|ungrounded|ungeerdet
+неисправность|fault|Störung|авария
+нейтраль|neutral conductor|Neutralleiter|нулевой провод
+непрерывный регулятор|continuous controller|kontinuierlicher Regler
+ниже диапазона|underflow|Unterlauf
+нижний предел|low limit|Untergrenze
+номер слота|slot number|Steckplatznummer
+номинальная мощность двигателя|rated motor power|Motor-Bemessungsleistung
+номинальная скорость двигателя|rated motor speed|Motor-Bemessungsdrehzahl
+номинальное напряжение|rated voltage|Nennspannung
+номинальный ток|rated current|Nennstrom
+номинальный ток двигателя|rated motor current|Motor-Bemessungsstrom
+обмен данными|data exchange|Datenaustausch
+обновление прошивки|firmware update|Firmware-Update
+обозначение места|location identifier|Ortskennzeichen
+обработка сигнала|signal processing|Signalverarbeitung
+образ процесса|process image|Prozessabbild|PII, PIQ, PAE, PAA
+обратная связь (подтверждение)|feedback|Rückmeldung
+обрыв провода|wire break|Drahtbruch
+обрыв связи|communication error|Kommunikationsfehler|ошибка связи
+общая сигнатура F|collective F-signature|F-Gesamtsignatur
+общий сброс памяти|memory reset|Urlöschen|MRES
+объект управления|controlled system|Regelstrecke
+ограничение|limitation|Begrenzung
+окно Inspector|Inspector window|Inspektorfenster
+окружающие условия|ambient conditions|Umgebungsbedingungen
+опасность|danger|Gefahr
+операнд|operand|Operand
+опорный потенциал|reference potential|Bezugspotenzial
+организационный блок|organization block|Organisationsbaustein|OB
+освобождение, разрешение|enable|Freigabe
+останов выбегом OFF2|coast down|austrudeln
+осторожно|caution|Vorsicht
+ответвление|spur line|Stichleitung
+отказ|failure|Ausfall
+отказ стойки|rack failure|Baugruppenträgerausfall
+отклонение регулирования|control deviation|Regeldifferenz|рассогласование, ошибка регулирования
+открыть|open|öffnen
+отладка, тест|test|Test
+оффлайн и онлайн|offline and online|offline und online
+охлаждение|cooling|Kühlen
+оценка датчиков 1oo2|1oo2 evaluation|1oo2-Auswertung
+ошибка|error|Fehler
+ошибка доступа к периферии|I/O access error|Peripheriezugriffsfehler
+ошибка программирования|programming error|Programmierfehler
+память загрузки|load memory|Ladespeicher
+панель оператора|HMI device|Bediengerät
+пар|steam|Dampf
+параметр блока|block parameter|Bausteinparameter
+параметрировать|assign parameters|parametrieren
+пароль|password|Passwort
+пассивация|passivation|Passivierung
+перегрев|overtemperature|Übertemperatur
+перегрузка|overload|Überlast
+передача данных|data transfer|Datenübertragung
+перейти в онлайн|go online|Online verbinden
+переключатель режимов|mode selector|Betriebsartenschalter
+переключение без удара|bumpless|stoßfrei
+перекрёстное замыкание|cross circuit|Querschluss
+перекрёстные ссылки|cross-reference|Querverweis
+переменная, тег|tag|Variable
+перерегулирование|overshoot|Überschwingen
+переход|jump|Sprung
+период дискретизации|sampling time|Abtastzeit
+периферия|I/O|Peripherie
+печать|print|drucken
+ПИД-регулятор|PID controller|PID-Regler
+питание датчика|encoder supply|Geberversorgung
+плавный пуск|soft start|Sanftanlauf
+ПЛК|controller|Steuerung|контроллер, PLC, SPS
+подавление частоты помех|interference frequency suppression|Störfrequenzunterdrückung
+подключить провода|wire|verdrahten
+подсеть|subnet|Subnetz
+подхват вращающегося двигателя|flying restart|Fangen
+поиск|search|Suche
+полевая шина|fieldbus|Feldbus
+положение|position|Position
+постоянная времени|time constant|Zeitkonstante
+потенциальная группа|potential group|Potenzialgruppe
+потребляемый ток|current consumption|Stromaufnahme
+предварительная настройка|pretuning|Erstoptimierung
+предел сигнализации|alarm limit|Alarmgrenze
+предельное значение|limit value|Grenzwert
+предохранитель|fuse|Sicherung|плавкая вставка
+представление устройств|device view|Gerätesicht
+предупреждение|warning|Warnung
+предупреждение привода (SINAMICS)|alarm|Warnung
+преобразователь частоты|frequency converter|Frequenzumrichter|частотник, частотный преобразователь, инвертор
+прерывание|interrupt|Alarm
+прерывание «модуль вынут или вставлен»|pull/plug interrupt|Ziehen/Stecken-Alarm
+прерывание по времени суток|time-of-day interrupt|Uhrzeitalarm
+прерывание с задержкой|time-delay interrupt|Verzögerungsalarm
+привод|drive|Antrieb
+приёмка|acceptance|Abnahme
+примечание|note|Hinweis
+причина|cause|Ursache
+проверка согласованности|consistency check|Konsistenzprüfung
+провод, линия|line|Leitung
+программа пользователя|user program|Anwenderprogramm
+программатор|programming device|Programmiergerät|PG
+проект|project|Projekt
+прокладка кабеля|cable routing|Leitungsführung
+промежуточное реле|coupling relay|Koppelrelais|интерфейсное реле
+пропорциональный коэффициент|proportional gain|Proportionalverstärkung|Kp
+прошивка|firmware|Firmware|микропрограмма
+пуск, запуск|startup|Anlauf
+пускатель двигателя|motor starter|Motorstarter
+пустой слот|empty slot|leerer Steckplatz
+путь, маршрут|path|Pfad
+рабочая память|work memory|Arbeitsspeicher
+размыкающий контакт|normally closed contact|Öffner|нормально закрытый, НЗ
+разность потенциалов|potential difference|Potenzialdifferenz
+разрешение (АЦП)|resolution|Auflösung
+разъём|connector|Stecker|штекер, вилка
+разъём PROFIBUS|bus connector|Busanschlussstecker
+рампа|ramp|Rampe
+распределённая периферия|distributed I/O|Dezentrale Peripherie|удалённая периферия, децентрализованная
+расход|flow|Durchfluss
+расходомер|flowmeter|Durchflussmesser
+расхождение каналов (F)|discrepancy|Diskrepanz
+реверс|reversing|Reversieren
+реверсивный пускатель|reversing starter|Wendestarter
+регистр|register|Register
+регулирование|closed-loop control|Regelung
+регулятор|controller|Regler
+регулятор температуры|temperature controller|Temperaturregler
+режим работы (RUN, STOP)|operating mode|Betriebszustand
+резервирование|redundancy|Redundanz
+резервированная система|redundant system|redundantes System
+резервированный|redundant|redundant
+резервная копия|backup|Backup|бэкап
+результат логики, RLO|result of logic operation|Verknüpfungsergebnis|VKE
+реинтеграция|reintegration|Wiedereingliederung
+реле|relay|Relais
+реле перегрузки|overload relay|Überlastrelais|тепловое реле
+ремонт|repair|Reparatur
+ручной режим|manual mode|Handbetrieb
+сброс|reset|Zurücksetzen
+световая завеса|light curtain|Lichtvorhang
+светодиод|LED|LED
+свойства|properties|Eigenschaften
+связь|communication|Kommunikation
+сглаживание|smoothing|Glättung
+сегмент|segment|Segment
+серийный номер|serial number|Seriennummer
+сетевое представление|network view|Netzsicht
+сеть|network|Netz
+сеть программы (Network)|network|Netzwerk|цепь
+сечение провода|conductor cross-section|Leiterquerschnitt
+сигнал|signal|Signal
+сигнальный модуль|signal module|Signalmodul
+силовая часть|power unit|Leistungsteil
+символьное имя|symbolic name|symbolischer Name
+синхронизация ввода-вывода|isochronous mode|Taktsynchronität
+синхронизация времени|time synchronization|Uhrzeitsynchronisation
+система ввода-вывода|I/O system|Peripheriesystem
+системное время|system time|Systemzeit
+скольжение|slip|Schlupf
+скорость в бодах|baud rate|Baudrate
+скорость вращения|speed|Drehzahl|обороты, частота вращения
+скорость передачи|transmission rate|Übertragungsgeschwindigkeit
+слово|word|Wort
+слово состояния|status word|Statuswort
+слово управления|control word|Steuerwort
+слот|slot|Steckplatz
+сменить устройство|replace device|Gerät tauschen
+согласующий резистор, терминатор|terminating resistor|Abschlusswiderstand
+соединение|connection|Verbindung
+сообщение|message|Meldung
+сообщение об ошибке|error message|Fehlermeldung
+сопротивление|resistance|Widerstand
+сопротивление изоляции|insulation resistance|Isolationswiderstand
+соседнее устройство|neighbor|Nachbar
+состояние|status|Status
+состояние сигнала|signal state|Signalzustand
+сохранить|save|speichern
+сохраняемая память|retentive memory|remanenter Speicher
+сохраняемость при выключении|retentivity|Remanenz
+сохраняемый|retentive|remanent
+список команд, STL|statement list|Anweisungsliste|AWL
+сравнить|compare|vergleichen
+срок службы|service life|Lebensdauer
+станция|station|Station
+степень защиты IP|degree of protection|Schutzart
+стойка, рейка|rack|Baugruppenträger|корзина
+строка|string|String
+структура|structure|Struktur
+схема подключения|wiring diagram|Prinzipschaltbild
+схема электрическая|circuit diagram|Schaltplan
+счётчик|counter|Zähler
+таблица наблюдения|watch table|Beobachtungstabelle
+таблица принудительных значений|force table|Forcetabelle
+таблица тегов|tag table|Variablentabelle
+таймер|timer|Zeit
+тактовый меркер|clock memory|Taktmerker
+телеграмма|frame|Telegramm
+температура окружающей среды|ambient temperature|Umgebungstemperatur
+тёплый пуск|warm restart|Warmstart|перезапуск
+термопара|thermocouple|Thermoelement
+термосопротивление|resistance thermometer|Widerstandsthermometer|термометр сопротивления, RTD, Pt100
+техническое обслуживание|maintenance|Instandhaltung
+тип данных|data type|Datentyp
+ток|current|Strom
+топливо|fuel|Brennstoff
+топология|topology|Topologie
+тормоз|brake|Bremse
+тормозной резистор|braking resistor|Bremswiderstand
+точка измерения|measuring point|Messstelle
+точка останова|breakpoint|Haltepunkt
+точная настройка|fine tuning|Nachoptimierung
+точность|accuracy|Genauigkeit
+требуется обслуживание|maintenance required|Wartungsbedarf
+трёхпозиционный регулятор|three-step controller|Dreipunktregler
+удалить|delete|löschen
+узел сети|node|Teilnehmer
+указатель|pointer|Pointer
+управление без обратной связи|open-loop control|Steuerung
+управляющее воздействие|manipulated variable|Stellgröße|MV
+уравнивание потенциалов|equipotential bonding|Potenzialausgleich
+уровень|level|Füllstand
+уровень доступа|access level|Zugriffsstufe
+уставка|setpoint|Sollwert|задание, SP
+уставка скорости|speed setpoint|Drehzahlsollwert
+установить бит|set|setzen
+устройство|device|Gerät
+устройство плавного пуска|soft starter|Sanftstarter|УПП, софтстартер
+фаза|phase|Phase
+файл GSD|GSD file|GSD-Datei|файл описания устройства, GSDML
+фильтр|filter|Filter
+форсировать|force|forcen
+фронт отрицательный|falling edge|fallende Flanke
+фронт положительный|rising edge|steigende Flanke
+фронт сигнала|edge|Flanke
+фронтштекер|front connector|Frontstecker|фронтальный соединитель
+функциональный блок|function block|Funktionsbaustein|FB
+функциональный план, FBD|function block diagram|Funktionsplan|FUP
+функция|function|Funktion|FC
+характеристика, кривая|characteristic curve|Kennlinie
+холодный пуск|cold restart|Kaltstart
+холодный спай|reference junction|Vergleichsstelle
+целое число|integer|Ganzzahl
+цепь управления|control circuit|Steuerstromkreis
+циклическое прерывание|cyclic interrupt|Weckalarm
+частота|frequency|Frequenz
+чередование фаз|phase sequence|Phasenfolge
+четырёхпроводный|4-wire|4-Draht
+число с плавающей точкой|floating-point number|Gleitpunktzahl
+шаблон|template|Vorlage
+шаг|step|Schritt
+шаговый регулятор|step controller|Schrittregler
+шина|bus|Bus
+шинный кабель|bus cable|Busleitung
+широтно-импульсная модуляция|pulse width modulation|Pulsweitenmodulation|ШИМ, PWM
+шкаф управления|control cabinet|Schaltschrank|щит
+шлюз|gateway|Gateway
+шум сигнала|noise|Rauschen
+экземплярный блок данных|instance data block|Instanz-Datenbaustein|instance DB, iDB
+экран HMI|screen|Bild|картинка, изображение
+экран кабеля|shield|Schirm
+экранированный|shielded|geschirmt
+электромагнитная совместимость|electromagnetic compatibility|elektromagnetische Verträglichkeit|ЭМС, EMC, EMV
+электромагнитный клапан|solenoid valve|Magnetventil|соленоид
+элемент управления|operator control|Bedienelement
+энкодер|encoder|Geber|датчик положения, шифратор
+
+A|Q|выход|output
+AB|QB|байт выходов|output byte
+AD|QD|двойное слово выходов|output double word
+AUF|OPN|открыть блок данных|open a data block
+AUFDI|OPNDI|открыть экземплярный блок данных|open an instance data block
+AW|QW|слово выходов|output word
+BEA|BEU|конец блока, безусловно|block end, unconditional
+BEB|BEC|конец блока при RLO = 1|block end if RLO = 1
+BIE|BR|бит двоичного результата|binary result bit
+E|I|вход|input
+EB|IB|байт входов|input byte
+ED|ID|двойное слово входов|input double word
+EW|IW|слово входов|input word
+PAB|PQB|байт периферии, выход|peripheral output byte
+PAD|PQD|двойное слово периферии, выход|peripheral output double word
+PAW|PQW|слово периферии, выход|peripheral output word
+PEB|PIB|байт периферии, вход|peripheral input byte
+PED|PID|двойное слово периферии, вход|peripheral input double word
+PEW|PIW|слово периферии, вход|peripheral input word
+SA|SF|таймер, задержка выключения|off-delay timer
+SE|SD|таймер, задержка включения|on-delay timer
+SI|SP|таймер, импульс|pulse timer
+SPA|JU|переход без условия|jump, unconditional
+SPB|JC|переход при RLO = 1|jump if RLO = 1
+SPBB|JCB|переход при RLO = 1, RLO сохраняется в BR|jump if RLO = 1, RLO is saved in BR
+SPBI|JBI|переход при BR = 1|jump if BR = 1
+SPBIN|JNBI|переход при BR = 0|jump if BR = 0
+SPBN|JCN|переход при RLO = 0|jump if RLO = 0
+SPBNB|JNB|переход при RLO = 0, RLO сохраняется в BR|jump if RLO = 0, RLO is saved in BR
+SPL|JL|переход по списку|jump list
+SPM|JM|переход, если результат меньше 0|jump if the result is below 0
+SPMZ|JMZ|переход, если результат меньше или равен 0|jump if the result is below or equal to 0
+SPN|JN|переход, если результат не 0|jump if the result is not 0
+SPO|JO|переход при OV = 1|jump if OV = 1
+SPP|JP|переход, если результат больше 0|jump if the result is above 0
+SPPZ|JPZ|переход, если результат больше или равен 0|jump if the result is above or equal to 0
+SPS|JOS|переход при OS = 1|jump if OS = 1
+SPU|JUO|переход, если результат недопустимый|jump if the result is invalid
+SPZ|JZ|переход, если результат 0|jump if the result is 0
+SV|SE|таймер, продлённый импульс|extended pulse timer
+TAD|CAD|обратный порядок байтов в ACCU 1|reverse the bytes in ACCU 1
+TAR|CAR|обмен AR1 и AR2|swap AR1 and AR2
+TAW|CAW|обмен байтов младшего слова ACCU 1|swap the bytes of the low word of ACCU 1
+TDB|CDB|обмен регистров DB и DI|swap the registers DB and DI
+U|A|И|AND
+U(|A(|И со скобкой|AND with a bracket
+UD|AD|И, двойное слово|AND, double word
+UN|AN|И-НЕ|AND NOT
+UN(|AN(|И-НЕ со скобкой|AND NOT with a bracket
+UW|AW|И, слово|AND, word
+VKE|RLO|результат логики|result of logic operation
+Z|C|счётчик|counter
+ZR|CD|счёт вниз|count down
+ZV|CU|счёт вверх|count up`.split('\n\n').map((part) => part.split('\n').map((line) => line.split('|')));
+
+  const el = (name, text, lang) => Object.assign(document.createElement(name), { textContent: text }, lang && { lang });
+  /* The language of the page first, the other two under it */
+  function term([ru, eng, de]) {
+    const row = el('div', ''),
+      line = (code, text) => {
+        const dd = el('dd', text, code.toLowerCase());
+        dd.prepend(el('small', code));
+        return dd;
+      };
+    row.append(el('dt', en ? eng : ru), ...(en ? [line('DE', de), line('RU', ru)] : [line('EN', eng), line('DE', de)]));
+    return row;
+  }
+  function command([de, eng, ru, meaning]) {
+    const row = el('tr', '');
+    row.append(el('td', de), el('td', eng), el('td', (en ? meaning : ru).replace(/ = /g, '\u00a0=\u00a0')));
+    return row;
+  }
+
+  /* ё is е, ß is ss, ä is a or ae, a hyphen is a space */
+  const plain = (s) =>
+    s
+      .toLowerCase()
+      .replace(/ß/g, 'ss')
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/[\s-]+/g, ' ')
+      .trim();
+  const keys = (texts) => texts.flatMap((s) => [plain(s), plain(s.replace(/[äöü]/gi, '$&e'))]);
+  const by = (list) => list.sort((a, b) => a.name.localeCompare(b.name, en ? 'en' : 'ru'));
+  const LIST = {
+    terms: by(TERMS.map((t) => ({ name: t[en ? 1 : 0], keys: keys([...t.slice(0, 3), ...(t[3]?.split(', ') ?? [])]), row: term(t) }))),
+    stl: CMDS.map((c) => ({ keys: keys([c[0], c[1], c[en ? 3 : 2]]), row: command(c) })),
+  };
+  /* Every word of the request stands in the row. First what is called so, then what begins with it, then where a word or another name does */
+  function find(part, q) {
+    const rows = LIST[part].filter((r) => q.split(' ').every((w) => r.keys.some((k) => k.includes(w)))),
+      starts = (list, x) => list.some((k) => k.startsWith(x));
+    const place = (r) =>
+      r.keys.includes(q) ? 0 : starts(r.keys.slice(0, 6), q) ? 1 : starts(r.keys, q) || r.keys.some((k) => k.includes(' ' + q)) ? 2 : 3;
+    return q ? rows.sort((a, b) => place(a) - place(b)) : rows;
+  }
+
+  function render(typed) {
+    const q = plain($('dcFind').value),
+      other = now.part === 'stl' ? 'terms' : 'stl';
+    /* What is found only in the other part is shown at once */
+    if (typed === true && !find(now.part, q).length && find(other, q).length) now.part = other;
+    const rows = find(now.part, q);
+    app.choose('dict', now);
+    $('dcSay').textContent = rows.length ? '' : 'Ничего не найдено.';
+    $(now.part === 'stl' ? 'dcStl' : 'dcTerms').hidden = !rows.length;
+    document.querySelector(now.part === 'stl' ? '#dcStl tbody' : '#dcTerms dl').replaceChildren(...rows.map((r) => r.row));
+    try {
+      localStorage.setItem(KEY, JSON.stringify({ ...now, find: $('dcFind').value }));
+    } catch (e) {}
+  }
+  $('dcFind').addEventListener('input', () => {
+    render(true);
+    scrollTo({ top: 0, behavior: 'instant' });
+  });
+  app.choices('dict', now, render);
+  try {
+    const d = JSON.parse(localStorage.getItem(KEY));
+    app.chosen('dict', now, d);
+    $('dcFind').value = String(d.find ?? '');
   } catch (e) {}
   render();
 }
@@ -17135,7 +17836,7 @@ window.pidApp.start();
 <script>
 /* The site as an installed app: opens without a network, takes a new version in the background */
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-  const sw = navigator.serviceWorker, bar = document.getElementById('newVer'), build = 'f121dcabf836';
+  const sw = navigator.serviceWorker, bar = document.getElementById('newVer'), build = '3841fe3edaa7';
   let checked = Date.now();
   bar.querySelector('button').addEventListener('click', () => location.reload()); /* the inputs are saved, nothing is lost */
   /* The page compares its build with the one that is ready for the next start. The event alone is not enough:
@@ -17306,6 +18007,7 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
         'pid-proto',
         'pid-codes',
         'pid-nets',
+        'pid-dict',
         'pid-diag',
       ])
         localStorage.removeItem(k);

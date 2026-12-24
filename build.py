@@ -4,7 +4,7 @@ claude/index.html: one file for a Claude artifact, which can also read a trend f
 import base64, hashlib, json, re, shutil
 from pathlib import Path
 from translate import Dictionary
-VERSION = '1.25 (24.12.2026)'  # shown in the menu, change with every release
+VERSION = '1.26 (24.12.2026)'  # shown in the menu, change with every release
 root = Path(__file__).parent
 src, pwa = root / 'src', root / 'pwa'
 read = lambda p: p.read_text(encoding='utf-8').rstrip('\n')
@@ -23,7 +23,7 @@ def pages(text):
     # <!--TOOLS_HTML--> is the place of src/tools.html, /*TOOLS_JS*/ of src/tools.js
     parts = {m[0]: text(src / f'{(m[1] or m[2]).lower()}.{"html" if m[1] else "js"}') for m in re.finditer(r'<!--(\w+)_HTML-->|/\*(\w+)_JS\*/', page)}
     page = fill(page, styles | parts)
-    page = fill(page, {'<!--VERSION-->': VERSION})
+    page = fill(page, {'<!--VERSION-->': VERSION, '/*WORDS*/': read(src / 'dict.txt')})
     return (fill(page, {'<!--HEAD-->': fill(text(pwa / 'head.html'), {'/*FONTS*/': read(pwa / 'fonts.css')}), '<!--TAIL-->': text(pwa / 'tail.html')}),
             fill(page, {'<!--HEAD-->': text(src / 'head_claude.html'), '<!--TAIL-->\n': ''}))
 

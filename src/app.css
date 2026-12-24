@@ -1531,6 +1531,7 @@ select.usel {
   font: 600 min(1.15rem, 3.6vw) / 1.2 var(--f-display);
 }
 .tile span {
+  text-wrap: pretty;
   font-size: 0.8rem;
   line-height: 1.35;
   color: var(--muted);
@@ -2671,6 +2672,59 @@ h3 + .facts {
     padding-inline: 4px;
     font-size: min(0.84rem, 3.6vw);
   }
+}
+
+/* Dictionary: the search stays in sight above the long list */
+#dcBar {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 5;
+}
+.terms {
+  margin: 0;
+  font-size: 0.93rem;
+}
+.terms > div {
+  display: grid;
+  gap: 1px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+}
+.terms > div:first-child {
+  padding-top: 0;
+}
+.terms > div:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+.terms dt {
+  font-weight: 600;
+}
+.terms dd {
+  margin: 0;
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr);
+  align-items: baseline;
+}
+.terms small {
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+.cmds {
+  width: 100%;
+  table-layout: fixed;
+  font-size: 0.93rem;
+}
+.cmds :is(th, td):nth-child(-n + 2) {
+  width: 23%;
+  padding-inline: 2px;
+  text-align: center;
+}
+.cmds td:nth-child(-n + 2) {
+  font: 600 0.95rem var(--f-mono);
+}
+.cmds td {
+  vertical-align: baseline;
 }
 
 /* Menu: a panel in the corner of its button */

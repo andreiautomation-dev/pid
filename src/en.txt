@@ -10779,3 +10779,54 @@ r0313: number of pole pairs from the rating plate. r0330: rated slip in hertz. p
 
 6.2.2: расчёт CRC и порядок байтов. 2.5.1: телеграмма RTU не длиннее 256 байт.
 6.2.2: calculation of the CRC and the order of the bytes. 2.5.1: an RTU frame has at most 256 bytes.
+
+<b>Словарь</b>
+<b>Dictionary</b>
+
+Русский, English, Deutsch
+English, German, Russian
+
+Словарь
+Dictionary
+
+Термины
+Terms
+
+AWL и STL
+AWL and STL
+
+онлайн-справка STEP 7, версия V21.1, 11/2026, на английском и немецком
+STEP 7 online help, version V21.1, 11/2026, in English and German
+
+Основа словаря: английский и немецкий термин сверены по одним и тем же страницам справки. STL (S7-300, S7-400) и AWL (S7-300, S7-400): команды.
+The basis of the dictionary: the English and the German term are compared on the same pages of the help. STL (S7-300, S7-400) and AWL (S7-300, S7-400): the instructions.
+
+A.2: пары английских и немецких команд.
+A.2: pairs of English and German mnemonics.
+
+Manual, 06/2016, на английском и немецком, <a href="https://support.industry.siemens.com/cs/ww/en/view/66295730" target="_blank" rel="noopener">SIOS 66295730</a>
+Manual, 06/2016, in English and German, <a href="https://support.industry.siemens.com/cs/ww/en/view/66295730" target="_blank" rel="noopener">SIOS 66295730</a>
+
+Термины электрики. Дополнительно немецкое руководство SIRIUS Classic, 05/2017, <a href="https://support.industry.siemens.com/cs/ww/en/view/6009084" target="_blank" rel="noopener">SIOS 6009084</a>.
+Electrical terms. In addition the German manual SIRIUS Classic, 05/2017, <a href="https://support.industry.siemens.com/cs/ww/en/view/6009084" target="_blank" rel="noopener">SIOS 6009084</a>.
+
+02/2023 на английском, <a href="https://support.industry.siemens.com/cs/ww/en/view/109817922" target="_blank" rel="noopener">SIOS 109817922</a>, и 09/2020 на немецком, <a href="https://support.industry.siemens.com/cs/ww/en/view/109782304" target="_blank" rel="noopener">SIOS 109782304</a>
+02/2023 in English, <a href="https://support.industry.siemens.com/cs/ww/en/view/109817922" target="_blank" rel="noopener">SIOS 109817922</a>, and 09/2020 in German, <a href="https://support.industry.siemens.com/cs/ww/en/view/109782304" target="_blank" rel="noopener">SIOS 109782304</a>
+
+Термины приводов.
+Terms of drives.
+
+<b>Программируемый контроллер S7-1200</b>
+<b>S7-1200 Programmable controller</b>
+
+Системное руководство на русском, 11/2009, A5E02669003-02
+System Manual in Russian, 11/2009, A5E02669003-02
+
+Русские термины. Второй источник: «Программирование с помощью STEP 7 V5.3», 01/2004, A5E00261405-01, <a href="https://support.industry.siemens.com/cs/ww/en/view/18652056" target="_blank" rel="noopener">SIOS 18652056</a>. Чего в них нет, названо так, как принято в наладке.
+Russian terms. The second source: “Programming with STEP 7 V5.3” in Russian, 01/2004, A5E00261405-01, <a href="https://support.industry.siemens.com/cs/ww/en/view/18652056" target="_blank" rel="noopener">SIOS 18652056</a>. What they do not name is called as is usual in commissioning.
+
+Ничего не найдено.
+Nothing found.
+
+Что значит
+Meaning

@@ -46,7 +46,7 @@ const ok = (n, c, x = '') => {
         while (w.nextNode()) {
           const n = w.currentNode;
           if (n.nodeType === 3) {
-            if (!n.parentElement?.closest('script, style')) out.push(n.data);
+            if (!n.parentElement?.closest('script, style, #dict [lang=ru]')) out.push(n.data);
           } else {
             for (const a of ['aria-label', 'placeholder', 'title', 'alt', 'label']) if (n.hasAttribute(a)) out.push(n.getAttribute(a));
             if (n.matches('input:not([type=checkbox])')) out.push(n.value);
@@ -300,7 +300,22 @@ const ok = (n, c, x = '') => {
     for (const width of [320, 360, 768]) {
       const p = await open(at + 'en.html', { view: { width, height: 740 } });
       const wide = [];
-      for (const v of ['home', 'tune', 'box', 'ref', 'signal', 'types', 'wiring', 'tools', 'proto', 'codes', 'nets', 'diag', 'src']) {
+      for (const v of [
+        'home',
+        'tune',
+        'box',
+        'ref',
+        'signal',
+        'types',
+        'wiring',
+        'tools',
+        'proto',
+        'codes',
+        'nets',
+        'dict',
+        'diag',
+        'src',
+      ]) {
         await p.evaluate((v) => {
           window.pidApp.show(v);
           document.querySelectorAll('#ref details').forEach((d) => {
@@ -338,6 +353,7 @@ const ok = (n, c, x = '') => {
           'proto',
           'codes',
           'nets',
+          'dict',
           'diag',
           'src',
         ]) {
