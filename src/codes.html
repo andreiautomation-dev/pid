@@ -1,0 +1,21 @@
+<section id="codes" data-view="codes" hidden>
+  <h2 class="sr">Коды ошибок</h2>
+
+  <div class="card slim">
+    <div class="choices pair" role="group" aria-label="Инструкция">
+      <button class="choice" type="button" data-set="s7"><b>PUT, GET</b></button>
+      <button class="choice" type="button" data-set="ouc"><b>TSEND, TRCV, TCON</b></button>
+      <button class="choice" type="button" data-set="rtu"><b>Modbus RTU</b></button>
+      <button class="choice" type="button" data-set="tcp"><b>Modbus TCP</b></button>
+      <button class="choice" type="button" data-set="rec"><b>RDREC, WRREC</b></button>
+      <button class="choice" type="button" data-set="ret"><b>RET_VAL</b></button>
+    </div>
+    <label class="fl" for="ecCode"
+      ><b>Код</b><input type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="16" id="ecCode"
+    /></label>
+    <p class="hint" id="ecSay" role="status"></p>
+    <div class="choices pair" id="ecElse" role="group" aria-label="Инструкция"></div>
+  </div>
+
+  <div class="card slim" id="ecCard"><ul class="errs" id="ecList"></ul></div>
+</section>

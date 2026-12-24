@@ -1989,6 +1989,16 @@ select.usel {
 .choices:is(.sig, .five) > :last-child {
   grid-column: auto !important;
 }
+.choices.pair {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.choices.pair b {
+  font-size: min(1rem, 4.1vw);
+  white-space: nowrap;
+}
+#ecSay:empty {
+  display: none;
+}
 .choices.five {
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 6px;
@@ -2019,6 +2029,43 @@ select.usel {
 }
 .docs {
   list-style: none;
+}
+/* Error codes: the code on the left, its meaning and what to check on the right */
+.card .errs {
+  list-style: none;
+  padding: 0;
+}
+.errs li {
+  display: grid;
+  align-items: first baseline;
+  grid-template-columns: 56px minmax(0, 1fr);
+  gap: 12px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.93rem;
+}
+.errs li:first-child {
+  padding-top: 0;
+}
+.errs li:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+.errs b {
+  font: 600 0.95rem var(--f-mono);
+}
+.errs small {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+.errs b small {
+  font-weight: 400;
+  font-size: 0.72rem;
+}
+.errs p + p {
+  color: var(--muted);
+  font-size: 0.88rem;
 }
 /* Diagnostics: the list stands on the left, on a phone it folds into one button */
 :root {
@@ -2849,6 +2896,10 @@ window.addEventListener('error', function (e) {
     <a class="tile" href="#proto" data-tab="proto">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.500H5.500V21h13V4.500H15M9 3h6v3H9zM8.500 13.500l2.500 2.500l4.500-5"/></svg>
       <b>Протокол</b><span>Проверка контура по точкам</span>
+    </a>
+    <a class="tile" href="#codes" data-tab="codes">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4L21 19.500H3zM12 10v4.500M12 17v.01"/></svg>
+      <b>Коды ошибок</b><span>STATUS и RET_VAL Siemens</span>
     </a>
   </div>
 </section>
@@ -4598,6 +4649,27 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
 
   <div class="acc-list slim" id="pcSaved"></div>
 </section>
+<section id="codes" data-view="codes" hidden>
+  <h2 class="sr">Коды ошибок</h2>
+
+  <div class="card slim">
+    <div class="choices pair" role="group" aria-label="Инструкция">
+      <button class="choice" type="button" data-set="s7"><b>PUT, GET</b></button>
+      <button class="choice" type="button" data-set="ouc"><b>TSEND, TRCV, TCON</b></button>
+      <button class="choice" type="button" data-set="rtu"><b>Modbus RTU</b></button>
+      <button class="choice" type="button" data-set="tcp"><b>Modbus TCP</b></button>
+      <button class="choice" type="button" data-set="rec"><b>RDREC, WRREC</b></button>
+      <button class="choice" type="button" data-set="ret"><b>RET_VAL</b></button>
+    </div>
+    <label class="fl" for="ecCode"
+      ><b>Код</b><input type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="16" id="ecCode"
+    /></label>
+    <p class="hint" id="ecSay" role="status"></p>
+    <div class="choices pair" id="ecElse" role="group" aria-label="Инструкция"></div>
+  </div>
+
+  <div class="card slim" id="ecCard"><ul class="errs" id="ecList"></ul></div>
+</section>
 <section id="diag" data-view="diag" hidden>
   <h2 class="sr">Диагностика</h2>
   <div class="diag">
@@ -4905,6 +4977,17 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
         <p>Table 2, упрощённая проверка: пять точек 0, 25, 50, 75 и 100 %. 4.1.6: ошибка каждой точки в % от шкалы выхода. Обратный ход, который есть в стандарте, в протокол не записывается.</p></li>
       <li><b>Loop check</b><span>IEC 62382, издание 3, 08/2024</span>
         <p>Стандарт описывает, что проверять в контуре. Допуск берут из проекта, значение 0,5 % в поле только пример.</p></li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>Коды ошибок</h3>
+    <ul class="docs">
+      <li><b>TIA Portal Information System</b><span>онлайн-справка STEP 7, версия V21.1, 11/2026</span>
+        <p>S7 communication: GET, PUT. Open User Communication: TSEND_C, TRCV_C, TCON, TDISCON, TSEND, TRCV. MODBUS (RTU): Error messages, у прежних блоков MB_COMM_LOAD, MB_MASTER, MB_SLAVE их описания. MODBUS (TCP): MB_CLIENT и MB_SERVER, Parameter STATUS. Extended instructions: Parameter STATUS у RDREC, WRREC и RALRM, а также DPRD_DAT и DPWR_DAT. Для S7-300/400 взяты их отдельные главы.</p></li>
+      <li><b>System Software for S7-300/400, System and Standard Functions</b><span>Reference Manual, 05/2010, A5E02789976-01, <a href="https://support.industry.siemens.com/cs/ww/en/view/44240604" target="_blank" rel="noopener">SIOS 44240604</a></span>
+        <p>2.1: общие коды RET_VAL от 8x01 до 8x7F, номер параметра вместо x.</p></li>
+      <li><b>S7-1200 Programmable controller</b><span>System Manual, V4.7, 12/2024, A5E02486680-AQ, <a href="https://support.industry.siemens.com/cs/ww/en/view/109977302" target="_blank" rel="noopener">SIOS 109977302</a></span>
+        <p>10.12, Table 10-237: на S7-1200 подтверждены общие коды 8x22–8x25, 8x28–8x30 и 8x3A.</p></li>
     </ul>
   </div>
   <div class="card">
@@ -5915,7 +5998,7 @@ textarea {
       <button class="switch" id="awake" type="button" role="switch" aria-checked="false" aria-labelledby="awakeT"></button>
     </div>
     <div class="m-item m-line">
-      <span>Наладчик<small>Версия 1.22 (24.12.2026)</small><small id="updateMsg" role="status"></small></span>
+      <span>Наладчик<small>Версия 1.23 (24.12.2026)</small><small id="updateMsg" role="status"></small></span>
       <button class="btn" id="update" type="button" hidden>Проверить</button>
     </div>
     <div class="m-item">
@@ -6520,7 +6603,7 @@ const SCN = [
 <script>
 /* A menu of tiles and the sections behind it. This block switches them and carries an object and its settings between the calculator and the sandbox */
 window.pidApp = (() => {
-  const VIEWS = ['home', 'tune', 'box', 'ref', 'signal', 'types', 'wiring', 'tools', 'proto', 'diag', 'src'],
+  const VIEWS = ['home', 'tune', 'box', 'ref', 'signal', 'types', 'wiring', 'tools', 'proto', 'codes', 'diag', 'src'],
     PID = ['tune', 'box', 'ref'],
     root = document.documentElement;
   const nice = (x) => {
@@ -10423,6 +10506,457 @@ const TC = {
   const list = load(KEPT);
   if (Array.isArray(list)) saved = list.filter(good);
   $('pcSaved').append(...saved.map(record));
+  render();
+}
+/* Error codes of Siemens instructions by groups: code, instruction or CPU, meaning, what to check.
+   The codes of PUT and GET are decimal, the others hexadecimal. In a code x stands for any digit, in 8xNN for the number of the parameter */
+const ERRORS = {
+  s7: [
+    ['0', '', 'Нет ни ошибки, ни предупреждения.'],
+    [
+      '1',
+      '',
+      'Нет связи с партнёром.',
+      'Соединение не загружено или не установлено, оборван кабель, CPU выключен, CP в STOP. На S7-300 также: слишком много заданий одновременно.',
+    ],
+    [
+      '2',
+      '',
+      'Партнёр отказался выполнять функцию.',
+      'На CPU партнёра разрешите доступ PUT/GET. Ответ на GET не должен быть длиннее допустимого.',
+    ],
+    ['4', '', 'Ошибка в указателях RD_i или SD_i.', 'Типы данных и длина RD_i, SD_i и ADDR_i должны подходить друг другу.'],
+    ['8', '', 'Ошибка доступа на CPU партнёра.', 'Например, DB не загружен или защищён от записи.'],
+    ['10', '', 'Нет доступа к своей памяти.', 'Например, DB удалён.'],
+    ['11', '', 'Новое задание не запущено: прежнее ещё выполняется. Это предупреждение, ERROR = 0.'],
+    ['12', 'S7-300/400', 'Неверный instance DB.', 'Указан чужой или глобальный DB, либо DB не загружен.'],
+    [
+      '20',
+      '',
+      'Слишком много заданий одновременно.',
+      'На S7-400 этот код означает нехватку рабочей памяти. На S7-300 он бывает и после загрузки instance DB в RUN: переведите CPU в STOP и снова в RUN.',
+    ],
+    ['25', '', 'Связь началась, задание выполняется. ERROR = 0.'],
+    ['27', 'S7-300', 'В CPU нет этой функции.'],
+    ['80C3', 'S7-1500', 'Слишком много заданий одновременно.'],
+  ],
+  ouc: [
+    ['0000', '', 'Выполнено без ошибок.'],
+    ['0001', 'TSEND_C, TRCV_C', 'Соединение установлено.'],
+    ['0003', 'TSEND_C, TRCV_C', 'Соединение закрыто.'],
+    ['7000', '', 'Задания нет.', 'У TRCV: приём не включён.'],
+    ['7001', '', 'Задание запущено.', 'У TRCV: блок готов к приёму.'],
+    ['7002', '', 'Задание выполняется.', 'У TCON, TSEND_C и TRCV_C в это время устанавливается соединение.'],
+    ['7003', 'TSEND_C, TRCV_C', 'Соединение разрывается.'],
+    ['7004', 'TSEND_C, TRCV_C', 'Соединение установлено, задания нет.'],
+    ['7005', 'TSEND_C', 'Данные передаются.'],
+    ['7006', 'TRCV_C', 'Соединение установлено, ожидаются данные.'],
+    [
+      '8085',
+      'TSEND, TRCV',
+      'Неверная длина LEN.',
+      'Наибольшая длина по TCP: S7-1200 8192 байта, S7-1500 65536 байт. LEN и DATA не должны быть нулевыми оба, у TRCV их нельзя менять после первого вызова.',
+    ],
+    ['8085', 'TCON', 'ID уже занят соединением из конфигурации.'],
+    ['8086', '', 'ID вне допустимого диапазона.'],
+    ['8087', 'TCON', 'Достигнуто наибольшее число соединений.'],
+    ['8088', 'TSEND, TRCV', 'LEN больше области DATA.'],
+    ['8089', 'TCON', 'CONNECT не указывает на описание соединения, или его структура неверна.'],
+    ['8090', 'TCON', 'Подготовленное соединение не подходит протоколу или интерфейсу из CONNECT.'],
+    ['8091', 'TSEND_C, TRCV_C', 'Превышена глубина вложения вызовов.'],
+    ['809A', 'TCON', 'Структура CONNECT не подходит интерфейсу или имеет неверную длину.'],
+    ['809B', 'TCON', 'InterfaceId не указывает на интерфейс CPU или CP.', 'В структурах TCON_xxx значение 0 недопустимо.'],
+    ['809C', 'TCON', 'UDP Multicast: InterfaceId = 0 недопустим.'],
+    ['80A0', 'TCON, S7-300/400', 'Общая ошибка для 80A1 и 80A2.'],
+    ['80A1', 'TSEND, TRCV', 'Соединения нет: оно не установлено, разрывается, или интерфейс запускается заново.'],
+    ['80A1', 'TCON', 'Соединение или локальный порт уже заняты.'],
+    ['80A2', 'TCON', 'Локальный порт занят системой.'],
+    ['80A3', 'TCON', 'ID занят соединением с тем же описанием CONNECT.', 'На S7-300/400: соединение уже установлено.'],
+    ['80A3', 'TDISCON', 'Соединения нет, или оно уже разорвано.'],
+    ['80A3', 'TSEND_C, TRCV_C', 'Встроенный T_DIAG сообщил, что соединение закрыто.'],
+    ['80A4', 'TCON', 'IP-адрес партнёра неверный или совпадает со своим.'],
+    ['80A7', 'TCON', 'TDISCON вызван раньше, чем TCON закончил работу.'],
+    ['80A7', 'TSEND_C, TRCV_C', 'COM_RST = 1 до конца задания.'],
+    ['80AA', 'TSEND_C, TRCV_C', 'Другой блок устанавливает соединение с тем же ID.', 'Повторите задание новым фронтом REQ или EN_R.'],
+    ['80B1', 'TSEND, TRCV', 'DATA изменён до конца задания.'],
+    ['80B2', 'TCON, S7-300/400', 'CONNECT указывает на DB с признаком UNLINKED.'],
+    ['80B3', 'TSEND, TRCV', 'Соединение типа UDP.', 'Для UDP нужны TUSEND и TURCV.'],
+    ['80B3', 'TSEND_C, TRCV_C', 'Ошибка в описании соединения.', 'Для UDP пуст ADDR, или локальный порт занят другим описанием.'],
+    ['80B3', 'TCON, S7-300/400', 'Параметры соединения не согласованы.', 'Общая ошибка для 80A0–80A2, 80A4 и 80B4–80B9.'],
+    ['80B4', 'TCON', 'ISO-on-TCP: неверный локальный TSAP (T selector).'],
+    ['80B5', 'TCON', 'UDP: допустимо только пассивное соединение.'],
+    ['80B6', 'TCON', 'Неверный тип соединения (ConnectionType).'],
+    [
+      '80B7',
+      'TCON',
+      'Неверный порт или IP-адрес партнёра в описании соединения.',
+      'Порт 0 и адрес 0.0.0.0 недопустимы, T selector не длиннее 32 байт.',
+    ],
+    ['80B8', 'TCON', 'ID в описании соединения и ID инструкции разные.'],
+    ['80C3', '', 'Заняты все ресурсы соединений, или блок с этим ID уже работает в другом приоритете.'],
+    [
+      '80C4',
+      '',
+      'Временная ошибка связи: сейчас соединение невозможно.',
+      'Порты закрыты на firewall, интерфейс получает параметры, партнёр не готов к приёму, H-система синхронизируется.',
+    ],
+    ['80C5', '', 'Партнёр разорвал соединение или отказал в нём.'],
+    ['80C6', '', 'Партнёр недоступен: ошибка сети.'],
+    ['80C7', '', 'Истекло время выполнения.'],
+    ['80C8', 'TCON', 'ID занят соединением из программы с другими параметрами CONNECT.'],
+    ['80C9', 'TCON', 'Соединение запросил не тот партнёр, что задан в CONNECT.'],
+    ['80C9', 'TRCV', 'Область приёма короче отправленных данных.'],
+    ['80CE', 'TCON', 'IP-адрес своего интерфейса 0.0.0.0.'],
+    ['80D0', 'TCON', 'Имя партнёра remote_qdn пустое.'],
+    ['80D1', 'TCON', 'Имя партнёра remote_qdn неполное.', 'Возможно, нет точки в конце.'],
+    ['80D2', 'TCON', 'Не задан адрес DNS-сервера.'],
+    ['80D3', 'TCON', 'Имя партнёра не найдено через DNS.', 'DNS-сервер недоступен, порт закрыт на firewall, или в ответе нет IPv4-адреса.'],
+    ['80E0', 'TCON, TLS', 'Получено неподходящее сообщение.'],
+    ['80E1', 'TCON, TLS', 'Ошибка handshake.', 'Версия TLS не поддерживается, защита недостаточна, или имя хоста не прошло проверку.'],
+    ['80E2', 'TCON, TLS', 'Сертификат не подходит, неверен или отсутствует.', 'Проверьте дату и время модуля.'],
+    ['80E3', 'TCON, TLS', 'Сертификат отклонён.'],
+    ['80E4', 'TCON, TLS', 'Не найден действительный центр сертификации.'],
+    ['80E5', 'TCON, TLS', 'Срок сертификата истёк.'],
+    ['80E6', 'TCON, TLS', 'Нарушена целостность в протоколе TLS.'],
+    ['80E7', 'TCON, TLS', 'Расширение сертификата X.509-V3 не поддерживается.'],
+    ['80E9', 'TCON, TLS', 'TLS-сервер без своего сертификата не поддерживается.'],
+    ['80EA', 'TCON, TLS', 'DTLS (UDP) не поддерживается.'],
+    ['80EB', 'TCON, TLS', 'Клиент не может запросить сертификат клиента.'],
+    ['80EC', 'TCON, TLS', 'Сервер не может проверять subjectAlternateName.'],
+    ['80ED', 'TCON, TLS', 'Неверный ID сертификата TLSServerCertRef.'],
+    ['80EE', 'TSEND, TRCV', 'Handshake ещё не закончен.'],
+    ['8722', 'TSEND_C, TRCV_C', 'CONNECT: такой области нет в DB.'],
+    ['873A', 'TSEND_C, TRCV_C', 'CONNECT: нет доступа к описанию, например нет DB.'],
+    ['877F', 'TSEND_C, TRCV_C', 'CONNECT: внутренняя ошибка.'],
+    ['8822', 'TSEND_C', 'DATA: такой области нет в DB.'],
+    ['8824', 'TSEND_C', 'DATA: ошибка области в указателе.'],
+    ['8832', 'TSEND_C', 'DATA: номер DB слишком большой.'],
+    ['883A', 'TSEND_C', 'DATA: нет доступа к данным, например нет DB.'],
+    ['887F', 'TSEND_C', 'DATA: внутренняя ошибка.'],
+    ['893A', 'TSEND_C', 'ADDR: нет доступа к данным, например нет DB.'],
+    ['8922', 'TRCV_C', 'DATA: такой области нет в DB.'],
+    ['8924', 'TRCV_C', 'DATA: ошибка области в указателе.'],
+    ['8932', 'TRCV_C', 'DATA: номер DB слишком большой.'],
+    ['893A', 'TRCV_C', 'DATA: нет доступа к данным, например нет DB.'],
+    ['897F', 'TRCV_C', 'DATA: внутренняя ошибка.'],
+    ['8A3A', 'TRCV_C', 'ADDR: нет доступа к данным, например нет DB.'],
+  ],
+  rtu: [
+    ['0000', '', 'Выполнено без ошибок.'],
+    ['80C8', 'MB_SLAVE', 'Задано нулевое время ожидания ответа.'],
+    ['80C8', 'Master', 'Slave не ответил за заданное время.', 'Проверьте скорость, чётность и подключение slave.'],
+    [
+      '80C9',
+      'Master',
+      'Slave не ответил за время Blocked_Proc_Timeout.',
+      'Проверьте, выполнен ли Modbus_Comm_Load. После отключения питания или замены модуля его вызывают снова.',
+    ],
+    ['80D1', 'Master, Slave', 'Не дождались XON или CTS.', 'Партнёр неисправен, работает медленно или отключён.'],
+    ['80D2', 'Master, Slave', 'Передача прервана: пропал сигнал DSR.'],
+    ['80E0', 'Master, Slave', 'Кадр прерван: переполнен буфер или кадр слишком длинный.'],
+    ['80E1', 'Master, Slave', 'Ошибка чётности.', 'Проверьте линию, скорость, чётность и stop bit у обоих устройств.'],
+    ['80E2', 'Master, Slave', 'Ошибка кадра символа.', 'Проверьте start bit, data bits, чётность, скорость и stop bit.'],
+    ['80E3', 'Master, Slave', 'Переполнение при приёме символов.', 'Проверьте число данных в кадре партнёра.'],
+    ['80E4', 'Master, Slave', 'Кадр длиннее допустимого.', 'Уменьшите длину кадра у партнёра.'],
+    ['8180', 'MB_COMM_LOAD, MB_MASTER, MB_SLAVE', 'Неверный идентификатор порта.'],
+    ['8180', 'Master', 'Неверный MB_DB у Modbus_Comm_Load.', 'MB_DB должен указывать на instance DB этого Master или Slave.'],
+    ['8181', 'Comm_Load', 'Модуль не поддерживает эту скорость.', 'Проверьте BAUD.'],
+    ['8182', 'Comm_Load', 'Модуль не поддерживает эту чётность.', 'PARITY: 0 нет, 1 odd, 2 even.'],
+    ['8183', 'Comm_Load', 'Модуль не поддерживает это управление потоком.', 'Проверьте FLOW_CTRL.'],
+    ['8184', 'Comm_Load', 'Неверное время ожидания ответа.', 'RESP_TO: от 1 до 65535 мс, у MB_COMM_LOAD не меньше 25 мс.'],
+    ['8185', 'MB_COMM_LOAD', 'MB_DB не указывает на instance DB MB_MASTER или MB_SLAVE.'],
+    ['8186', 'Master, Slave', 'Неверный адрес станции.', 'MB_ADDR: 1–247, при расширенной адресации 1–65535. Адрес 0 занят для broadcast.'],
+    ['8187', 'Slave', 'Неверный указатель MB_HOLD_REG.', 'Область не короче 16 бит.'],
+    ['8188', 'Master, Slave', 'Неверный MODE, или broadcast с MODE не равным 1.'],
+    ['8189', 'Master', 'Неверный адрес данных DATA_ADDR.'],
+    ['818A', 'Master', 'Неверная длина данных DATA_LEN.'],
+    ['818B', 'Master', 'Неверный указатель DATA_PTR.', 'Нужен адрес M или DB подходящей длины.'],
+    ['818C', 'Master', 'DATA_PTR подключён неверно.', 'У MB_MASTER нужен DB без оптимизации.'],
+    ['818C', 'Slave', 'MB_HOLD_REG должен указывать на DB или M.', 'У MB_SLAVE нужен DB без оптимизации.'],
+    ['818D', 'Master', 'DATA_PTR длиннее DB, или область мала для этих данных.'],
+    ['8200', 'Master', 'Интерфейс занят прежним запросом.', 'Запускайте новый запрос после DONE или ERROR прежнего.'],
+    ['8280', '', 'Модуль отказал при чтении.', 'Проверьте PORT. Причина записана в RDREC.STATUS внутри instance DB.'],
+    ['8281', '', 'Модуль отказал при записи.', 'Проверьте PORT. Причина записана в WRREC.STATUS внутри instance DB.'],
+    ['8282', 'Comm_Load', 'Модуль недоступен.', 'Проверьте PORT и связь с модулем.'],
+    ['8380', 'Master, Slave', 'Ошибка CRC.', 'Контрольная сумма кадра не сошлась. Проверьте партнёра.'],
+    ['8381', 'Master', 'Slave не поддерживает эту функцию (исключение 01).'],
+    ['8381', 'Slave', 'Функция не поддерживается или недопустима для broadcast.'],
+    ['8382', 'Master', 'Slave сообщил о неверной длине (исключение 03).'],
+    ['8382', 'Slave', 'Неверная длина в запросе.'],
+    ['8383', 'Master', 'Slave сообщил о неверном адресе данных (исключение 02).', 'Проверьте DATA_ADDR.'],
+    ['8383', 'Slave', 'Неверный адрес данных в запросе.'],
+    ['8384', 'Master', 'Slave сообщил об ошибке в значении данных.'],
+    ['8384', 'Slave', 'Неверное значение данных в запросе.'],
+    ['8385', 'Master, Slave', 'Код диагностики не поддерживается (функция 08).', 'Modbus_Slave поддерживает только 16#0000 и 16#000A.'],
+    ['8386', 'Master', 'Код функции в ответе не совпал с запросом.'],
+    ['8387', 'Master', 'Ответил не тот slave.', 'Проверьте адреса slave.'],
+    ['8388', 'Master', 'Ошибка в ответе slave на запись.'],
+    ['8389', 'Slave', 'Неверное описание областей данных.', 'DB нет или он с оптимизацией, длина неверна, области пересекаются.'],
+    ['8428', 'Slave, S7-300/400', 'MB_HOLD_REG начинается не с целого байта.'],
+    ['8452', 'Slave, S7-300/400', 'MB_HOLD_REG указывает не на DB и не на M.'],
+    ['8453', 'Slave, S7-300/400', 'MB_HOLD_REG должен быть типа BOOL или WORD.'],
+    ['8454', 'Slave, S7-300/400', 'MB_HOLD_REG длиннее DB, или область мала для этих данных.'],
+    ['8455', 'Slave, S7-300/400', 'MB_HOLD_REG указывает на DB с защитой от записи.'],
+    ['8456', 'Slave, S7-300/400', 'Ошибка при вызове SFC 51.', 'Причина записана в SFCSTATUS.'],
+    ['8828', 'Master, S7-300/400', 'DATA_PTR начинается не с целого байта.'],
+    ['8852', 'Master, S7-300/400', 'DATA_PTR указывает не на DB и не на M.'],
+    ['8853', 'Master, S7-300/400', 'DATA_PTR должен быть типа BOOL или WORD.'],
+    ['8855', 'Master, S7-300/400', 'DATA_PTR указывает на DB с защитой от записи.'],
+    ['8856', 'Master, S7-300/400', 'Ошибка при вызове SFC 51.', 'Вызовите Modbus_Master ещё раз.'],
+    ['8FFF', '', 'Модуль временно не готов: идёт перезапуск.', 'Повторите запрос.'],
+  ],
+  tcp: [
+    ['0000', '', 'Выполнено без ошибок.'],
+    ['0001', '', 'Соединение установлено.'],
+    ['0003', '', 'Соединение закрыто.'],
+    ['7000', '', 'Задания и соединения нет.'],
+    ['7001', '', 'Начато установление соединения.'],
+    ['7002', '', 'Соединение устанавливается.'],
+    ['7003', '', 'Соединение разрывается.'],
+    ['7004', 'Client', 'Соединение установлено, задания нет.'],
+    ['7005', '', 'Данные передаются.'],
+    ['7006', '', 'Данные принимаются.'],
+    ['80A1', '', 'Соединения нет: ещё не установлено или прервано.', 'Код пришёл от TCON, TSEND или TRCV внутри блока.'],
+    ['80B6', 'Client', 'Неверный тип соединения: допустим только TCP.'],
+    ['80BB', '', 'Неверный ActiveEstablished.', 'MB_CLIENT устанавливает соединение активно (TRUE), MB_SERVER пассивно (FALSE).'],
+    ['80C4', '', 'Временная ошибка связи, соединение прервано.'],
+    ['80C5', '', 'Партнёр разорвал соединение.'],
+    ['80C8', 'Client', 'Server не ответил за заданное время.', 'Код выдаётся после всех повторов. Проверьте связь с server.'],
+    ['8187', 'Server', 'Неверный указатель MB_HOLD_REG, или область слишком мала.'],
+    ['8188', 'Client', 'Неверный MB_MODE.'],
+    ['8189', 'Client', 'Неверный адрес данных MB_DATA_ADDR.'],
+    ['818A', 'Client', 'Неверная длина MB_DATA_LEN.'],
+    ['818B', 'Client', 'Неверный указатель MB_DATA_PTR.', 'Проверьте также MB_DATA_ADDR и MB_DATA_LEN.'],
+    [
+      '818C',
+      'Client',
+      'Неверное время BLOCKED_PROC_TIMEOUT или RCV_TIMEOUT.',
+      'Допустимо от 0,5 до 55 с. В старых версиях блока код означает также DB с оптимизацией.',
+    ],
+    ['818C', 'Server', 'Старые версии блока: MB_HOLD_REG указывает на DB с оптимизацией, или истекли 55 с.'],
+    [
+      '818D',
+      'Client',
+      'Заполнен параметр, который эта функция не использует.',
+      'Для MB_MODE = 123 нужны только параметры RD_ и WR_, для остальных режимов они пустые.',
+    ],
+    ['8200', 'Client', 'Порт занят другим запросом Modbus.', 'Другой instance MB_CLIENT работает с тем же соединением.'],
+    ['8380', '', 'Кадр Modbus неверного формата или слишком короткий.'],
+    ['8381', '', 'Функция не поддерживается (исключение 01).'],
+    ['8382', '', 'Длина кадра не совпала с числом принятых байт (исключение 03).'],
+    ['8383', 'Client', 'Ошибка доступа к данным: за пределами MB_DATA_PTR или области server (исключение 02).'],
+    ['8383', 'Server', 'Ошибка адреса: за пределами MB_HOLD_REG (исключение 02).'],
+    [
+      '8384',
+      'Client',
+      'Неверный код исключения, или вернулось не то значение, что записали.',
+      'Для функции 05: ошибка в значении данных (исключение 03).',
+    ],
+    ['8384', 'Server', 'Ошибка в значении данных, функция 05 (исключение 03).'],
+    ['8385', '', 'Код диагностики не поддерживается (функция 08).'],
+    ['8386', 'Client', 'Код функции в ответе не совпал с запросом.'],
+    ['8387', 'Client', 'Protocol ID в кадре не равен 0.', 'В старых версиях блока: сменился ID соединения у того же instance DB.'],
+    ['8388', 'Client', 'Server вернул не ту длину данных, что запросили.', 'Только функции 05, 06, 15 и 16.'],
+    ['8389', 'Server', 'Неверное описание областей данных.', 'DB нет или он с оптимизацией, длина неверна, области пересекаются.'],
+  ],
+  rec: [
+    ['0000', '', 'Нет ни ошибки, ни предупреждения.'],
+    ['7000', '', 'Первый вызов, передача не идёт.'],
+    ['7001', '', 'Первый вызов, передача началась.'],
+    ['7002', '', 'Передача идёт.'],
+    ['8081', 'RALRM', 'Тип данных TINFO не подходит этому OB.'],
+    ['8090', '', 'Неверный адрес модуля.', 'На S7-1500R/H также: CPU партнёра в STOP.'],
+    ['8091', 'RDREC, WRREC', 'Недопустимый INDEX для модуля CPU.'],
+    ['8092', '', 'Недопустимый тип указателя RECORD.'],
+    ['8093', '', 'Устройство с этим ID не сконфигурировано.'],
+    ['8095', 'RALRM, S7-300/400', 'Не удалось прочитать дополнительную информацию прерывания.'],
+    ['8096', 'RALRM', 'Нет данных о запуске OB и о прерывании.'],
+    ['80A0', '', 'Модуль отказал при чтении.'],
+    ['80A1', '', 'Модуль отказал при записи.'],
+    ['80A2', '', 'Ошибка протокола DP на уровне 2.', 'Например, отказ slave или неисправность шины.'],
+    ['80A3', '', 'Ошибка связи, или устройство недоступно.'],
+    ['80A4', '', 'Нарушена связь по шине модулей.'],
+    ['80A7', '', 'Устройство занято.', 'Ошибка временная, повторите запрос.'],
+    ['80A8', '', 'Несовместимые версии.'],
+    ['80A9', '', 'Устройство не поддерживает эту функцию.'],
+    ['80AA–80AF', '', 'Ошибка изготовителя в работе устройства.', 'Смотрите документацию устройства.'],
+    ['80B0', '', 'Модуль не знает такой data record.', 'Проверьте INDEX. На PROFIBUS он меньше 256.'],
+    ['80B1', '', 'Неверная длина.', 'RDREC: MLEN, WRREC: LEN, RALRM: AINFO.'],
+    ['80B2', '', 'Слот не занят, или устройство недоступно.'],
+    ['80B3', '', 'Установлен не тот тип модуля.'],
+    ['80B4', '', 'Доступ к недопустимой области.'],
+    ['80B5', '', 'Устройство не готово.'],
+    ['80B6', '', 'Устройство отказало в доступе.'],
+    ['80B7', '', 'Недопустимый диапазон параметра или значения.'],
+    ['80B8', '', 'Недопустимый параметр.'],
+    ['80B9', '', 'Недопустимый тип, или буфер слишком мал.'],
+    ['80BA', 'S7-1500R/H', 'Во время передачи отказала primary AR.', 'Задание само не повторяется.'],
+    ['80BB–80BF', '', 'Ошибка изготовителя при доступе.', 'Смотрите документацию устройства.'],
+    ['80C0', '', 'Запись возможна только в STOP. При чтении: данных нет, или они доступны только в STOP.'],
+    ['80C1', '', 'Модуль ещё не обработал прежнюю запись этого data record.'],
+    ['80C2', '', 'Модуль уже обрабатывает наибольшее число заданий.'],
+    ['80C3', '', 'Нужные ресурсы заняты.'],
+    ['80C4', '', 'Временная внутренняя ошибка.', 'Повторите задание. Если код появляется часто, ищите источник помех.'],
+    ['80C5', '', 'Устройство недоступно.'],
+    ['80C6', '', 'Передача отменена из-за смены приоритета.'],
+    ['80C7', '', 'Задание прервано перезапуском DP master.'],
+    ['80C8–80CF', '', 'Ошибка ресурсов, код изготовителя.', 'Смотрите документацию устройства.'],
+    ['80Dx, 80Ex', '', 'Код изготовителя.', 'Смотрите документацию устройства.'],
+  ],
+  ret: [
+    ['0000', '', 'Выполнено без ошибок.'],
+    [
+      '8090',
+      'DPRD_DAT, DPWR_DAT',
+      'LADDR: модуль не сконфигурирован, или нарушено правило длины данных.',
+      'На S7-300/400 адрес задают в hex.',
+    ],
+    ['8092', 'DPRD_DAT, DPWR_DAT', 'Недопустимый тип данных RECORD.', 'На S7-300/400 нужен BYTE.'],
+    [
+      '8093',
+      'DPRD_DAT, DPWR_DAT',
+      'По адресу LADDR нет устройства DP или PROFINET IO.',
+      'Код бывает и тогда, когда у модуля нет входов для чтения или выходов для записи.',
+    ],
+    ['80A0', 'DPRD_DAT', 'Ошибка доступа при чтении периферии.'],
+    ['80A1', 'DPWR_DAT', 'Ошибка доступа при записи в периферию.'],
+    ['80B0', 'S7-300/400', 'Отказ slave на внешнем интерфейсе DP.', 'S7-400 с версии V6.0: также доступ к неконсистентным данным.'],
+    [
+      '80B1',
+      'DPRD_DAT, DPWR_DAT',
+      'Длина RECORD не подходит сконфигурированной.',
+      'S7-1200 и S7-1500: RECORD не короче, S7-300/400: длина равна.',
+    ],
+    ['80B2, 80B3, 80C2', 'S7-300/400', 'Системная ошибка внешнего интерфейса DP.'],
+    ['808x, 80Fx, 87xy', 'S7-300/400', 'Системная ошибка внешнего интерфейса DP.'],
+    ['80C0', 'DPRD_DAT', 'Модуль ещё не прочитал данные.'],
+    ['80C1', 'DPWR_DAT', 'Модуль ещё не обработал прежнюю запись.'],
+    ['8x01', '', 'Неверный syntax ID в указателе ANY.'],
+    ['8x22', '', 'Чтение: параметр выходит за пределы области.'],
+    ['8x23', '', 'Запись: параметр выходит за пределы области.'],
+    ['8x24', '', 'Чтение: недопустимая область.'],
+    ['8x25', '', 'Запись: недопустимая область.'],
+    ['8x26', '', 'Номер таймера слишком большой.'],
+    ['8x27', '', 'Номер счётчика слишком большой.'],
+    ['8x28', '', 'Чтение: адрес начинается не с целого байта.'],
+    ['8x29', '', 'Запись: адрес начинается не с целого байта.'],
+    ['8x30', '', 'Параметр лежит в глобальном DB с защитой от записи.'],
+    ['8x31', '', 'Параметр лежит в instance DB с защитой от записи.'],
+    ['8x32', '', 'Номер DB слишком большой.'],
+    ['8x34', '', 'Номер FC слишком большой.'],
+    ['8x35', '', 'Номер FB слишком большой.'],
+    ['8x3A', '', 'DB не загружен.'],
+    ['8x3C', '', 'FC не загружена.'],
+    ['8x3E', '', 'FB не загружен.'],
+    ['8x42', '', 'Ошибка доступа при чтении входов периферии.'],
+    ['8x43', '', 'Ошибка доступа при записи выходов периферии.'],
+    ['8x44', '', 'Повторная ошибка доступа при чтении.'],
+    ['8x45', '', 'Повторная ошибка доступа при записи.'],
+    ['8x7F', '', 'Внутренняя ошибка на параметре.'],
+  ],
+};
+/* Error codes: a group of instructions and its table from ERRORS, a typed code leaves only the rows that fit */
+{
+  const $ = (id) => document.getElementById(id),
+    KEY = 'pid-codes',
+    app = window.pidApp,
+    now = { set: 's7' };
+  const hex = (n, digits) => n.toString(16).toUpperCase().padStart(digits, '0');
+
+  /* Every code of a row on its own: a range and a list are taken apart */
+  const TABLE = {};
+  for (const set in ERRORS)
+    TABLE[set] = ERRORS[set].map(([code, tag, text, check]) => ({
+      code,
+      tag,
+      text,
+      check,
+      all: code.split(', ').flatMap((c) => {
+        const [a, b] = c.split('–').map((x) => parseInt(x, 16));
+        if (b) return Array.from({ length: b - a + 1 }, (_, i) => hex(a + i, 4));
+        return set === 's7' && c.length < 4 ? hex(+c, 4) : c;
+      }),
+    }));
+
+  const clean = (typed) => typed.toUpperCase().replace(/[\s_]/g, '').replace('−', '-');
+  /* What is typed as hexadecimal digits: 80C8, 16#80C8, W#16#80C8, the decimal −32568 and 32968.
+     Of a double word (STATUS of RDREC: DE80_B000) the two middle bytes are the code */
+  function digits(typed) {
+    const s = clean(typed),
+      h = s.replace(/^((D?W#)?16#|0X)/, '');
+    if (s[0] === '-' && s.length < 6) return ''; /* not all typed yet */
+    const decimal = s === h && /^(-\d+|\d{5}|\d{9,10})$/.test(s),
+      long = decimal && (s.length > 6 || +s < -32768);
+    const d = decimal ? hex(long ? s >>> 0 : s & 0xffff, long ? 8 : 4) : h;
+    return d.length > 4 || /^(DE|DF|C0)/.test(d) ? d.slice(2, 6) : d;
+  }
+  /* The second digit of a common code is the number of a parameter, and that is never 0 */
+  const fits = (code, d) => d.length < 5 && [...d].every((c, i) => c === code[i] || ('xy'.includes(code[i]) && !(i === 1 && c === '0')));
+  function find(set, typed, d) {
+    const rows = TABLE[set];
+    if (!d) return rows;
+    if (set === 's7') {
+      const n = typed.trim(),
+        same = rows.filter((r) => r.code === n);
+      if (same.length) return same;
+      const full = rows.filter((r) => r.all[0] === d.padStart(4, '0'));
+      if (full.length) return full;
+    }
+    return rows.filter((r) => r.all.some((c) => fits(c, d)));
+  }
+
+  const el = (tag, text) => Object.assign(document.createElement(tag), { textContent: text });
+  function row(r, d) {
+    const li = document.createElement('li'),
+      code = li.appendChild(el('b', r.code)),
+      about = li.appendChild(document.createElement('div'));
+    if (now.set === 's7' && r.code.length < 4) code.append(el('small', '16#' + r.all[0]));
+    if (r.tag) about.append(el('small', r.tag));
+    about.append(el('p', r.text));
+    if (r.check) about.append(el('p', r.check));
+    if (r.code[1] === 'x' && d.length > 1) about.append(el('p', `Номер параметра: ${parseInt(d[1], 16)}`));
+    return li;
+  }
+  function render() {
+    const typed = $('ecCode').value,
+      d = digits(typed),
+      rows = find(now.set, typed, d),
+      others = rows.length ? [] : Object.keys(TABLE).filter((set) => find(set, typed, d).length);
+    app.choose('codes', now);
+    $('ecSay').textContent = rows.length
+      ? d && !clean(typed).includes(d)
+        ? '16#' + d
+        : ''
+      : others.length
+        ? 'В этой группе такого кода нет. Он есть здесь:'
+        : 'Такого кода нет в таблицах.';
+    $('ecElse').hidden = !others.length;
+    $('ecElse').replaceChildren(
+      ...others.map((set) => {
+        const b = document.querySelector(`#codes [data-set="${set}"]`).cloneNode(true);
+        b.removeAttribute('aria-pressed');
+        b.addEventListener('click', () => pick(set));
+        return b;
+      }),
+    );
+    $('ecCard').hidden = !rows.length;
+    $('ecList').replaceChildren(...rows.map((r) => row(r, d)));
+    try {
+      localStorage.setItem(KEY, JSON.stringify({ ...now, code: typed }));
+    } catch (e) {}
+  }
+  function pick(set) {
+    now.set = set;
+    render();
+  }
+
+  $('ecCode').addEventListener('input', render);
+  app.choices('codes', now, render);
+  try {
+    const d = JSON.parse(localStorage.getItem(KEY));
+    app.chosen('codes', now, d);
+    $('ecCode').value = String(d.code ?? '');
+  } catch (e) {}
   render();
 }
 </script>
@@ -15861,7 +16395,7 @@ window.pidApp.start();
 <script>
 /* The site as an installed app: opens without a network, takes a new version in the background */
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-  const sw = navigator.serviceWorker, bar = document.getElementById('newVer'), build = '821a5ec75d23';
+  const sw = navigator.serviceWorker, bar = document.getElementById('newVer'), build = '146a67e88858';
   let checked = Date.now();
   bar.querySelector('button').addEventListener('click', () => location.reload()); /* the inputs are saved, nothing is lost */
   /* The page compares its build with the one that is ready for the next start. The event alone is not enough:
@@ -16030,6 +16564,7 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
         'pid-wiring',
         'pid-tools',
         'pid-proto',
+        'pid-codes',
         'pid-diag',
       ])
         localStorage.removeItem(k);

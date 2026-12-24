@@ -1940,6 +1940,16 @@ select.usel {
 .choices:is(.sig, .five) > :last-child {
   grid-column: auto !important;
 }
+.choices.pair {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.choices.pair b {
+  font-size: min(1rem, 4.1vw);
+  white-space: nowrap;
+}
+#ecSay:empty {
+  display: none;
+}
 .choices.five {
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 6px;
@@ -1970,6 +1980,43 @@ select.usel {
 }
 .docs {
   list-style: none;
+}
+/* Error codes: the code on the left, its meaning and what to check on the right */
+.card .errs {
+  list-style: none;
+  padding: 0;
+}
+.errs li {
+  display: grid;
+  align-items: first baseline;
+  grid-template-columns: 56px minmax(0, 1fr);
+  gap: 12px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.93rem;
+}
+.errs li:first-child {
+  padding-top: 0;
+}
+.errs li:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+.errs b {
+  font: 600 0.95rem var(--f-mono);
+}
+.errs small {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+.errs b small {
+  font-weight: 400;
+  font-size: 0.72rem;
+}
+.errs p + p {
+  color: var(--muted);
+  font-size: 0.88rem;
 }
 /* Diagnostics: the list stands on the left, on a phone it folds into one button */
 :root {

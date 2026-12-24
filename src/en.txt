@@ -9036,3 +9036,990 @@ IEC 62382, edition 3, 08/2024
 
 Стандарт описывает, что проверять в контуре. Допуск берут из проекта, значение 0,5 % в поле только пример.
 The standard says what to check in a loop. The tolerance comes from the project, the 0.5 % in the field is only an example.
+
+Нет ни ошибки, ни предупреждения.
+Neither an error nor a warning.
+
+Нет связи с партнёром.
+No connection to the partner.
+
+Соединение не загружено или не установлено, оборван кабель, CPU выключен, CP в STOP. На S7-300 также: слишком много заданий одновременно.
+The connection is not loaded or not established, the cable is broken, the CPU is off, the CP is in STOP. On the S7-300 also: too many jobs at the same time.
+
+Партнёр отказался выполнять функцию.
+The partner refused the function.
+
+На CPU партнёра разрешите доступ PUT/GET. Ответ на GET не должен быть длиннее допустимого.
+Permit PUT/GET access on the partner CPU. The answer to GET must not be longer than allowed.
+
+Ошибка в указателях RD_i или SD_i.
+Error in the pointers RD_i or SD_i.
+
+Типы данных и длина RD_i, SD_i и ADDR_i должны подходить друг другу.
+The data types and lengths of RD_i, SD_i and ADDR_i must match.
+
+Ошибка доступа на CPU партнёра.
+Access error on the partner CPU.
+
+Например, DB не загружен или защищён от записи.
+For example, the DB is not loaded or write-protected.
+
+Нет доступа к своей памяти.
+No access to the local memory.
+
+Например, DB удалён.
+For example, the DB was deleted.
+
+Новое задание не запущено: прежнее ещё выполняется. Это предупреждение, ERROR = 0.
+The new job is not started: the previous one is still running. This is a warning, ERROR = 0.
+
+Неверный instance DB.
+Wrong instance DB.
+
+Указан чужой или глобальный DB, либо DB не загружен.
+It belongs to another block, is a global DB or is not loaded.
+
+Слишком много заданий одновременно.
+Too many jobs at the same time.
+
+На S7-400 этот код означает нехватку рабочей памяти. На S7-300 он бывает и после загрузки instance DB в RUN: переведите CPU в STOP и снова в RUN.
+On the S7-400 this code means not enough work memory. On the S7-300 it also comes after an instance DB was loaded in RUN: set the CPU to STOP and to RUN again.
+
+Связь началась, задание выполняется. ERROR = 0.
+Communication has started, the job is running. ERROR = 0.
+
+В CPU нет этой функции.
+The CPU does not have this function.
+
+Выполнено без ошибок.
+Done without errors.
+
+Соединение установлено.
+Connection established.
+
+Соединение закрыто.
+Connection closed.
+
+Задания нет.
+No job.
+
+У TRCV: приём не включён.
+With TRCV: receiving is not enabled.
+
+Задание запущено.
+The job has started.
+
+У TRCV: блок готов к приёму.
+With TRCV: the block is ready to receive.
+
+Задание выполняется.
+The job is running.
+
+У TCON, TSEND_C и TRCV_C в это время устанавливается соединение.
+With TCON, TSEND_C and TRCV_C the connection is being established.
+
+Соединение разрывается.
+The connection is being terminated.
+
+Соединение установлено, задания нет.
+Connection established, no job.
+
+Данные передаются.
+Data is being sent.
+
+Соединение установлено, ожидаются данные.
+Connection established, waiting for data.
+
+Неверная длина LEN.
+Wrong length LEN.
+
+Наибольшая длина по TCP: S7-1200 8192 байта, S7-1500 65536 байт. LEN и DATA не должны быть нулевыми оба, у TRCV их нельзя менять после первого вызова.
+The maximum with TCP: S7-1200 8192 bytes, S7-1500 65536 bytes. LEN and DATA must not both be zero, with TRCV they must not change after the first call.
+
+ID уже занят соединением из конфигурации.
+The ID is already used by a configured connection.
+
+ID вне допустимого диапазона.
+The ID is out of range.
+
+Достигнуто наибольшее число соединений.
+The maximum number of connections is reached.
+
+LEN больше области DATA.
+LEN is larger than the area DATA.
+
+CONNECT не указывает на описание соединения, или его структура неверна.
+CONNECT does not point to a connection description, or its structure is wrong.
+
+Подготовленное соединение не подходит протоколу или интерфейсу из CONNECT.
+The prepared connection does not fit the protocol or interface in CONNECT.
+
+Превышена глубина вложения вызовов.
+The nesting depth is exceeded.
+
+Структура CONNECT не подходит интерфейсу или имеет неверную длину.
+The structure in CONNECT does not fit the interface or has a wrong length.
+
+InterfaceId не указывает на интерфейс CPU или CP.
+InterfaceId does not point to an interface of the CPU or CP.
+
+В структурах TCON_xxx значение 0 недопустимо.
+In the TCON_xxx structures the value 0 is not allowed.
+
+UDP Multicast: InterfaceId = 0 недопустим.
+UDP multicast: InterfaceId = 0 is not allowed.
+
+Общая ошибка для 80A1 и 80A2.
+Group error for 80A1 and 80A2.
+
+Соединения нет: оно не установлено, разрывается, или интерфейс запускается заново.
+No connection: it is not established, is being terminated, or the interface is restarting.
+
+Соединение или локальный порт уже заняты.
+The connection or the local port is already in use.
+
+Локальный порт занят системой.
+The local port is used by the system.
+
+ID занят соединением с тем же описанием CONNECT.
+The ID is used by a connection with the same description CONNECT.
+
+На S7-300/400: соединение уже установлено.
+On the S7-300/400: the connection already exists.
+
+Соединения нет, или оно уже разорвано.
+There is no connection, or it is already terminated.
+
+Встроенный T_DIAG сообщил, что соединение закрыто.
+The built-in T_DIAG reported a closed connection.
+
+IP-адрес партнёра неверный или совпадает со своим.
+The IP address of the partner is wrong or equals the own one.
+
+TDISCON вызван раньше, чем TCON закончил работу.
+TDISCON was called before TCON had finished.
+
+COM_RST = 1 до конца задания.
+COM_RST = 1 before the end of the job.
+
+Другой блок устанавливает соединение с тем же ID.
+Another block is establishing a connection with the same ID.
+
+Повторите задание новым фронтом REQ или EN_R.
+Repeat the job with a new edge at REQ or EN_R.
+
+DATA изменён до конца задания.
+DATA was changed before the end of the job.
+
+CONNECT указывает на DB с признаком UNLINKED.
+CONNECT points to a DB with the attribute UNLINKED.
+
+Соединение типа UDP.
+The connection is of the type UDP.
+
+Для UDP нужны TUSEND и TURCV.
+UDP needs TUSEND and TURCV.
+
+Ошибка в описании соединения.
+Error in the connection description.
+
+Для UDP пуст ADDR, или локальный порт занят другим описанием.
+ADDR is empty for UDP, or the local port is used by another description.
+
+Параметры соединения не согласованы.
+The connection parameters are inconsistent.
+
+Общая ошибка для 80A0–80A2, 80A4 и 80B4–80B9.
+Group error for 80A0–80A2, 80A4 and 80B4–80B9.
+
+ISO-on-TCP: неверный локальный TSAP (T selector).
+ISO-on-TCP: wrong local TSAP (T selector).
+
+UDP: допустимо только пассивное соединение.
+UDP: only a passive connection is allowed.
+
+Неверный тип соединения (ConnectionType).
+Wrong connection type (ConnectionType).
+
+Неверный порт или IP-адрес партнёра в описании соединения.
+Wrong port or partner IP address in the connection description.
+
+Порт 0 и адрес 0.0.0.0 недопустимы, T selector не длиннее 32 байт.
+Port 0 and address 0.0.0.0 are not allowed, a T selector has at most 32 bytes.
+
+ID в описании соединения и ID инструкции разные.
+The ID in the connection description differs from the ID of the instruction.
+
+Заняты все ресурсы соединений, или блок с этим ID уже работает в другом приоритете.
+All connection resources are in use, or a block with this ID is running in another priority class.
+
+Временная ошибка связи: сейчас соединение невозможно.
+Temporary communication error: no connection is possible now.
+
+Порты закрыты на firewall, интерфейс получает параметры, партнёр не готов к приёму, H-система синхронизируется.
+The ports are closed on a firewall, the interface is getting parameters, the partner is not ready to receive, the H system is synchronizing.
+
+Партнёр разорвал соединение или отказал в нём.
+The partner terminated or refused the connection.
+
+Партнёр недоступен: ошибка сети.
+The partner cannot be reached: network error.
+
+Истекло время выполнения.
+Execution timeout.
+
+ID занят соединением из программы с другими параметрами CONNECT.
+The ID is used by a connection of the program with other settings in CONNECT.
+
+Соединение запросил не тот партнёр, что задан в CONNECT.
+The connection was requested by a partner other than the one in CONNECT.
+
+Область приёма короче отправленных данных.
+The receive area is shorter than the data sent.
+
+IP-адрес своего интерфейса 0.0.0.0.
+The IP address of the local interface is 0.0.0.0.
+
+Имя партнёра remote_qdn пустое.
+The partner name remote_qdn is empty.
+
+Имя партнёра remote_qdn неполное.
+The partner name remote_qdn is not fully qualified.
+
+Возможно, нет точки в конце.
+The dot at the end may be missing.
+
+Не задан адрес DNS-сервера.
+No DNS server address is configured.
+
+Имя партнёра не найдено через DNS.
+DNS did not resolve the partner name.
+
+DNS-сервер недоступен, порт закрыт на firewall, или в ответе нет IPv4-адреса.
+The DNS server cannot be reached, the port is closed on a firewall, or the answer has no IPv4 address.
+
+Получено неподходящее сообщение.
+An unsuitable message was received.
+
+Ошибка handshake.
+Error during the handshake.
+
+Версия TLS не поддерживается, защита недостаточна, или имя хоста не прошло проверку.
+The TLS version is not supported, the security is not high enough, or the host name failed the check.
+
+Сертификат не подходит, неверен или отсутствует.
+The certificate is not supported, invalid or missing.
+
+Проверьте дату и время модуля.
+Check the date and time of the module.
+
+Сертификат отклонён.
+The certificate was rejected.
+
+Не найден действительный центр сертификации.
+No valid certification authority was found.
+
+Срок сертификата истёк.
+The certificate has expired.
+
+Нарушена целостность в протоколе TLS.
+Integrity error in the TLS protocol.
+
+Расширение сертификата X.509-V3 не поддерживается.
+An extension of the X.509-V3 certificate is not supported.
+
+TLS-сервер без своего сертификата не поддерживается.
+A TLS server without a server certificate is not supported.
+
+DTLS (UDP) не поддерживается.
+DTLS (UDP) is not supported.
+
+Клиент не может запросить сертификат клиента.
+A client cannot request a client certificate.
+
+Сервер не может проверять subjectAlternateName.
+A server cannot check the subjectAlternateName.
+
+Неверный ID сертификата TLSServerCertRef.
+Wrong certificate ID TLSServerCertRef.
+
+Handshake ещё не закончен.
+The handshake is not completed yet.
+
+CONNECT: такой области нет в DB.
+CONNECT: the DB has no such area.
+
+CONNECT: нет доступа к описанию, например нет DB.
+CONNECT: no access to the description, for example no DB.
+
+CONNECT: внутренняя ошибка.
+CONNECT: internal error.
+
+DATA: такой области нет в DB.
+DATA: the DB has no such area.
+
+DATA: ошибка области в указателе.
+DATA: area error in the pointer.
+
+DATA: номер DB слишком большой.
+DATA: the DB number is too high.
+
+DATA: нет доступа к данным, например нет DB.
+DATA: no access to the data, for example no DB.
+
+DATA: внутренняя ошибка.
+DATA: internal error.
+
+ADDR: нет доступа к данным, например нет DB.
+ADDR: no access to the data, for example no DB.
+
+Задано нулевое время ожидания ответа.
+The response timeout is set to 0.
+
+Slave не ответил за заданное время.
+The slave did not answer in the set time.
+
+Проверьте скорость, чётность и подключение slave.
+Check the baud rate, the parity and the wiring of the slave.
+
+Slave не ответил за время Blocked_Proc_Timeout.
+The slave did not answer in the time Blocked_Proc_Timeout.
+
+Проверьте, выполнен ли Modbus_Comm_Load. После отключения питания или замены модуля его вызывают снова.
+Check that Modbus_Comm_Load was executed. After a power loss or a module change it is called again.
+
+Не дождались XON или CTS.
+XON or CTS did not come in time.
+
+Партнёр неисправен, работает медленно или отключён.
+The partner is faulty, too slow or offline.
+
+Передача прервана: пропал сигнал DSR.
+Sending was cancelled: the DSR signal went off.
+
+Кадр прерван: переполнен буфер или кадр слишком длинный.
+The frame was aborted: buffer overflow or the frame is too long.
+
+Ошибка чётности.
+Parity error.
+
+Проверьте линию, скорость, чётность и stop bit у обоих устройств.
+Check the line, the baud rate, the parity and the stop bit on both devices.
+
+Ошибка кадра символа.
+Character frame error.
+
+Проверьте start bit, data bits, чётность, скорость и stop bit.
+Check the start bit, the data bits, the parity, the baud rate and the stop bit.
+
+Переполнение при приёме символов.
+Character overrun.
+
+Проверьте число данных в кадре партнёра.
+Check the amount of data in the frame of the partner.
+
+Кадр длиннее допустимого.
+The frame is longer than allowed.
+
+Уменьшите длину кадра у партнёра.
+Make the frame of the partner shorter.
+
+Неверный идентификатор порта.
+Wrong port ID.
+
+Неверный MB_DB у Modbus_Comm_Load.
+Wrong MB_DB at Modbus_Comm_Load.
+
+MB_DB должен указывать на instance DB этого Master или Slave.
+MB_DB must point to the instance DB of this Master or Slave.
+
+Модуль не поддерживает эту скорость.
+The module does not support this baud rate.
+
+Проверьте BAUD.
+Check BAUD.
+
+Модуль не поддерживает эту чётность.
+The module does not support this parity.
+
+PARITY: 0 нет, 1 odd, 2 even.
+PARITY: 0 none, 1 odd, 2 even.
+
+Модуль не поддерживает это управление потоком.
+The module does not support this flow control.
+
+Проверьте FLOW_CTRL.
+Check FLOW_CTRL.
+
+Неверное время ожидания ответа.
+Wrong response timeout.
+
+RESP_TO: от 1 до 65535 мс, у MB_COMM_LOAD не меньше 25 мс.
+RESP_TO: 1 to 65535 ms, with MB_COMM_LOAD at least 25 ms.
+
+MB_DB не указывает на instance DB MB_MASTER или MB_SLAVE.
+MB_DB does not point to the instance DB of MB_MASTER or MB_SLAVE.
+
+Неверный адрес станции.
+Wrong station address.
+
+MB_ADDR: 1–247, при расширенной адресации 1–65535. Адрес 0 занят для broadcast.
+MB_ADDR: 1–247, with extended addressing 1–65535. Address 0 is for broadcast.
+
+Неверный указатель MB_HOLD_REG.
+Wrong pointer MB_HOLD_REG.
+
+Область не короче 16 бит.
+The area has at least 16 bits.
+
+Неверный MODE, или broadcast с MODE не равным 1.
+Wrong MODE, or broadcast with a MODE other than 1.
+
+Неверный адрес данных DATA_ADDR.
+Wrong data address DATA_ADDR.
+
+Неверная длина данных DATA_LEN.
+Wrong data length DATA_LEN.
+
+Неверный указатель DATA_PTR.
+Wrong pointer DATA_PTR.
+
+Нужен адрес M или DB подходящей длины.
+It must be an M or DB address of a suitable length.
+
+DATA_PTR подключён неверно.
+DATA_PTR is connected wrongly.
+
+У MB_MASTER нужен DB без оптимизации.
+MB_MASTER needs a DB without optimized access.
+
+MB_HOLD_REG должен указывать на DB или M.
+MB_HOLD_REG must point to a DB or M.
+
+У MB_SLAVE нужен DB без оптимизации.
+MB_SLAVE needs a DB without optimized access.
+
+DATA_PTR длиннее DB, или область мала для этих данных.
+DATA_PTR is longer than the DB, or the area is too small for the data.
+
+Интерфейс занят прежним запросом.
+The interface is busy with an earlier request.
+
+Запускайте новый запрос после DONE или ERROR прежнего.
+Start a new request after DONE or ERROR of the earlier one.
+
+Модуль отказал при чтении.
+The module refused reading.
+
+Проверьте PORT. Причина записана в RDREC.STATUS внутри instance DB.
+Check PORT. The cause is in RDREC.STATUS inside the instance DB.
+
+Модуль отказал при записи.
+The module refused writing.
+
+Проверьте PORT. Причина записана в WRREC.STATUS внутри instance DB.
+Check PORT. The cause is in WRREC.STATUS inside the instance DB.
+
+Модуль недоступен.
+The module is not available.
+
+Проверьте PORT и связь с модулем.
+Check PORT and the link to the module.
+
+Ошибка CRC.
+CRC error.
+
+Контрольная сумма кадра не сошлась. Проверьте партнёра.
+The checksum of the frame is wrong. Check the partner.
+
+Slave не поддерживает эту функцию (исключение 01).
+The slave does not support this function (exception 01).
+
+Функция не поддерживается или недопустима для broadcast.
+The function is not supported or not allowed for broadcast.
+
+Slave сообщил о неверной длине (исключение 03).
+The slave reported a wrong length (exception 03).
+
+Неверная длина в запросе.
+Wrong length in the request.
+
+Slave сообщил о неверном адресе данных (исключение 02).
+The slave reported a wrong data address (exception 02).
+
+Проверьте DATA_ADDR.
+Check DATA_ADDR.
+
+Неверный адрес данных в запросе.
+Wrong data address in the request.
+
+Slave сообщил об ошибке в значении данных.
+The slave reported an error in the data value.
+
+Неверное значение данных в запросе.
+Wrong data value in the request.
+
+Код диагностики не поддерживается (функция 08).
+The diagnostic code is not supported (function 08).
+
+Modbus_Slave поддерживает только 16#0000 и 16#000A.
+Modbus_Slave supports only 16#0000 and 16#000A.
+
+Код функции в ответе не совпал с запросом.
+The function code of the answer differs from the request.
+
+Ответил не тот slave.
+A wrong slave answered.
+
+Проверьте адреса slave.
+Check the slave addresses.
+
+Ошибка в ответе slave на запись.
+Error in the answer of the slave to a write request.
+
+Неверное описание областей данных.
+Wrong definition of the data areas.
+
+DB нет или он с оптимизацией, длина неверна, области пересекаются.
+The DB is missing or has optimized access, the length is wrong, the areas overlap.
+
+MB_HOLD_REG начинается не с целого байта.
+MB_HOLD_REG does not start at a whole byte.
+
+MB_HOLD_REG указывает не на DB и не на M.
+MB_HOLD_REG points neither to a DB nor to M.
+
+MB_HOLD_REG должен быть типа BOOL или WORD.
+MB_HOLD_REG must be of the type BOOL or WORD.
+
+MB_HOLD_REG длиннее DB, или область мала для этих данных.
+MB_HOLD_REG is longer than the DB, or the area is too small for the data.
+
+MB_HOLD_REG указывает на DB с защитой от записи.
+MB_HOLD_REG points to a write-protected DB.
+
+Ошибка при вызове SFC 51.
+Error during the call of SFC 51.
+
+Причина записана в SFCSTATUS.
+The cause is in SFCSTATUS.
+
+DATA_PTR начинается не с целого байта.
+DATA_PTR does not start at a whole byte.
+
+DATA_PTR указывает не на DB и не на M.
+DATA_PTR points neither to a DB nor to M.
+
+DATA_PTR должен быть типа BOOL или WORD.
+DATA_PTR must be of the type BOOL or WORD.
+
+DATA_PTR указывает на DB с защитой от записи.
+DATA_PTR points to a write-protected DB.
+
+Вызовите Modbus_Master ещё раз.
+Call Modbus_Master again.
+
+Модуль временно не готов: идёт перезапуск.
+The module is not ready for a moment: it is resetting.
+
+Повторите запрос.
+Repeat the request.
+
+Задания и соединения нет.
+No job and no connection.
+
+Начато установление соединения.
+The connection is being initiated.
+
+Соединение устанавливается.
+The connection is being established.
+
+Данные принимаются.
+Data is being received.
+
+Соединения нет: ещё не установлено или прервано.
+No connection: not established yet or interrupted.
+
+Код пришёл от TCON, TSEND или TRCV внутри блока.
+The code comes from TCON, TSEND or TRCV inside the block.
+
+Неверный тип соединения: допустим только TCP.
+Wrong connection type: only TCP is allowed.
+
+Неверный ActiveEstablished.
+Wrong ActiveEstablished.
+
+MB_CLIENT устанавливает соединение активно (TRUE), MB_SERVER пассивно (FALSE).
+MB_CLIENT establishes the connection actively (TRUE), MB_SERVER passively (FALSE).
+
+Временная ошибка связи, соединение прервано.
+Temporary communication error, the connection is down.
+
+Партнёр разорвал соединение.
+The partner terminated the connection.
+
+Server не ответил за заданное время.
+The server did not answer in the set time.
+
+Код выдаётся после всех повторов. Проверьте связь с server.
+The code comes after all retries. Check the connection to the server.
+
+Неверный указатель MB_HOLD_REG, или область слишком мала.
+Wrong pointer MB_HOLD_REG, or the area is too small.
+
+Неверный MB_MODE.
+Wrong MB_MODE.
+
+Неверный адрес данных MB_DATA_ADDR.
+Wrong data address MB_DATA_ADDR.
+
+Неверная длина MB_DATA_LEN.
+Wrong length MB_DATA_LEN.
+
+Неверный указатель MB_DATA_PTR.
+Wrong pointer MB_DATA_PTR.
+
+Проверьте также MB_DATA_ADDR и MB_DATA_LEN.
+Check MB_DATA_ADDR and MB_DATA_LEN too.
+
+Неверное время BLOCKED_PROC_TIMEOUT или RCV_TIMEOUT.
+Wrong time BLOCKED_PROC_TIMEOUT or RCV_TIMEOUT.
+
+Допустимо от 0,5 до 55 с. В старых версиях блока код означает также DB с оптимизацией.
+0.5 to 55 s are allowed. In older versions of the block the code also means a DB with optimized access.
+
+Старые версии блока: MB_HOLD_REG указывает на DB с оптимизацией, или истекли 55 с.
+Older versions of the block: MB_HOLD_REG points to a DB with optimized access, or 55 s have passed.
+
+Заполнен параметр, который эта функция не использует.
+A parameter is set that this function does not use.
+
+Для MB_MODE = 123 нужны только параметры RD_ и WR_, для остальных режимов они пустые.
+MB_MODE = 123 needs only the parameters RD_ and WR_, in the other modes they are empty.
+
+Порт занят другим запросом Modbus.
+The port is busy with another Modbus request.
+
+Другой instance MB_CLIENT работает с тем же соединением.
+Another instance of MB_CLIENT uses the same connection.
+
+Кадр Modbus неверного формата или слишком короткий.
+The Modbus frame has a wrong format or is too short.
+
+Функция не поддерживается (исключение 01).
+The function is not supported (exception 01).
+
+Длина кадра не совпала с числом принятых байт (исключение 03).
+The frame length differs from the number of received bytes (exception 03).
+
+Ошибка доступа к данным: за пределами MB_DATA_PTR или области server (исключение 02).
+Data access error: outside MB_DATA_PTR or the area of the server (exception 02).
+
+Ошибка адреса: за пределами MB_HOLD_REG (исключение 02).
+Address error: outside MB_HOLD_REG (exception 02).
+
+Неверный код исключения, или вернулось не то значение, что записали.
+Wrong exception code, or the value returned differs from the value written.
+
+Для функции 05: ошибка в значении данных (исключение 03).
+For function 05: error in the data value (exception 03).
+
+Ошибка в значении данных, функция 05 (исключение 03).
+Error in the data value, function 05 (exception 03).
+
+Protocol ID в кадре не равен 0.
+The protocol ID in the frame is not 0.
+
+В старых версиях блока: сменился ID соединения у того же instance DB.
+In older versions of the block: the connection ID of the same instance DB has changed.
+
+Server вернул не ту длину данных, что запросили.
+The server returned a data length other than requested.
+
+Только функции 05, 06, 15 и 16.
+Only functions 05, 06, 15 and 16.
+
+Первый вызов, передача не идёт.
+First call, no transfer.
+
+Первый вызов, передача началась.
+First call, the transfer has started.
+
+Передача идёт.
+The transfer is running.
+
+Тип данных TINFO не подходит этому OB.
+The data type of TINFO does not fit this OB.
+
+Неверный адрес модуля.
+Wrong address of the module.
+
+На S7-1500R/H также: CPU партнёра в STOP.
+On the S7-1500R/H also: the partner CPU is in STOP.
+
+Недопустимый INDEX для модуля CPU.
+The INDEX is not allowed for the CPU module.
+
+Недопустимый тип указателя RECORD.
+The type of the pointer RECORD is not allowed.
+
+Устройство с этим ID не сконфигурировано.
+The device with this ID is not configured.
+
+Не удалось прочитать дополнительную информацию прерывания.
+The additional interrupt information could not be read.
+
+Нет данных о запуске OB и о прерывании.
+No start information of the OB and no interrupt information.
+
+Ошибка протокола DP на уровне 2.
+DP protocol error at layer 2.
+
+Например, отказ slave или неисправность шины.
+For example, a slave failure or a bus fault.
+
+Ошибка связи, или устройство недоступно.
+Communication error, or the device cannot be reached.
+
+Нарушена связь по шине модулей.
+Communication on the module bus is disrupted.
+
+Устройство занято.
+The device is busy.
+
+Ошибка временная, повторите запрос.
+The error is temporary, repeat the request.
+
+Несовместимые версии.
+Incompatible versions.
+
+Устройство не поддерживает эту функцию.
+The device does not support this function.
+
+Ошибка изготовителя в работе устройства.
+Manufacturer-specific error in the application of the device.
+
+Смотрите документацию устройства.
+See the documentation of the device.
+
+Модуль не знает такой data record.
+The module does not know this data record.
+
+Проверьте INDEX. На PROFIBUS он меньше 256.
+Check INDEX. On PROFIBUS it is below 256.
+
+Неверная длина.
+Wrong length.
+
+Слот не занят, или устройство недоступно.
+The slot is empty, or the device cannot be reached.
+
+Установлен не тот тип модуля.
+The module type differs from the configured one.
+
+Доступ к недопустимой области.
+Access to an invalid area.
+
+Устройство не готово.
+The device is not ready.
+
+Устройство отказало в доступе.
+The device denied access.
+
+Недопустимый диапазон параметра или значения.
+Invalid range of a parameter or value.
+
+Недопустимый параметр.
+Invalid parameter.
+
+Недопустимый тип, или буфер слишком мал.
+Invalid type, or the buffer is too small.
+
+Во время передачи отказала primary AR.
+The primary AR failed during the transfer.
+
+Задание само не повторяется.
+The job is not repeated by itself.
+
+Ошибка изготовителя при доступе.
+Manufacturer-specific error during access.
+
+Запись возможна только в STOP. При чтении: данных нет, или они доступны только в STOP.
+Writing is possible only in STOP. When reading: no data, or it is available only in STOP.
+
+Модуль ещё не обработал прежнюю запись этого data record.
+The module has not yet processed the previous write job of this data record.
+
+Модуль уже обрабатывает наибольшее число заданий.
+The module is already processing the maximum number of jobs.
+
+Нужные ресурсы заняты.
+The required resources are in use.
+
+Временная внутренняя ошибка.
+Temporary internal error.
+
+Повторите задание. Если код появляется часто, ищите источник помех.
+Repeat the job. If the code comes often, look for a source of interference.
+
+Устройство недоступно.
+The device is not available.
+
+Передача отменена из-за смены приоритета.
+The transfer was cancelled by a change of the priority class.
+
+Задание прервано перезапуском DP master.
+The job was aborted by a restart of the DP master.
+
+Ошибка ресурсов, код изготовителя.
+Resource error, manufacturer-specific.
+
+Код изготовителя.
+Manufacturer-specific code.
+
+LADDR: модуль не сконфигурирован, или нарушено правило длины данных.
+LADDR: no module is configured, or the rule for the data length is violated.
+
+На S7-300/400 адрес задают в hex.
+On the S7-300/400 the address is given in hex.
+
+Недопустимый тип данных RECORD.
+The data type of RECORD is not supported.
+
+На S7-300/400 нужен BYTE.
+The S7-300/400 needs BYTE.
+
+По адресу LADDR нет устройства DP или PROFINET IO.
+There is no DP or PROFINET IO device at the address LADDR.
+
+Код бывает и тогда, когда у модуля нет входов для чтения или выходов для записи.
+The code also comes when the module has no inputs to read or no outputs to write.
+
+Ошибка доступа при чтении периферии.
+Access error when reading the I/O.
+
+Ошибка доступа при записи в периферию.
+Access error when writing to the I/O.
+
+Отказ slave на внешнем интерфейсе DP.
+Slave failure on an external DP interface.
+
+S7-400 с версии V6.0: также доступ к неконсистентным данным.
+S7-400 from V6.0: also access to non-consistent data.
+
+Длина RECORD не подходит сконфигурированной.
+The length of RECORD does not fit the configured one.
+
+S7-1200 и S7-1500: RECORD не короче, S7-300/400: длина равна.
+S7-1200 and S7-1500: RECORD is not shorter, S7-300/400: the length is equal.
+
+Системная ошибка внешнего интерфейса DP.
+System error of the external DP interface.
+
+Модуль ещё не прочитал данные.
+The module has not read the data yet.
+
+Модуль ещё не обработал прежнюю запись.
+The module has not yet processed the previous write job.
+
+Неверный syntax ID в указателе ANY.
+Wrong syntax ID in the ANY pointer.
+
+Чтение: параметр выходит за пределы области.
+Reading: the parameter exceeds the area.
+
+Запись: параметр выходит за пределы области.
+Writing: the parameter exceeds the area.
+
+Чтение: недопустимая область.
+Reading: the area is not allowed.
+
+Запись: недопустимая область.
+Writing: the area is not allowed.
+
+Номер таймера слишком большой.
+The timer number is too high.
+
+Номер счётчика слишком большой.
+The counter number is too high.
+
+Чтение: адрес начинается не с целого байта.
+Reading: the address does not start at a whole byte.
+
+Запись: адрес начинается не с целого байта.
+Writing: the address does not start at a whole byte.
+
+Параметр лежит в глобальном DB с защитой от записи.
+The parameter is in a write-protected global DB.
+
+Параметр лежит в instance DB с защитой от записи.
+The parameter is in a write-protected instance DB.
+
+Номер DB слишком большой.
+The DB number is too high.
+
+Номер FC слишком большой.
+The FC number is too high.
+
+Номер FB слишком большой.
+The FB number is too high.
+
+DB не загружен.
+The DB is not loaded.
+
+FC не загружена.
+The FC is not loaded.
+
+FB не загружен.
+The FB is not loaded.
+
+Ошибка доступа при чтении входов периферии.
+Access error when reading the peripheral inputs.
+
+Ошибка доступа при записи выходов периферии.
+Access error when writing the peripheral outputs.
+
+Повторная ошибка доступа при чтении.
+Repeated access error when reading.
+
+Повторная ошибка доступа при записи.
+Repeated access error when writing.
+
+Внутренняя ошибка на параметре.
+Internal error at the parameter.
+
+Коды ошибок
+Error codes
+
+STATUS и RET_VAL Siemens
+Siemens STATUS and RET_VAL
+
+Инструкция
+Instruction
+
+В этой группе такого кода нет. Он есть здесь:
+This group has no such code. It is here:
+
+Такого кода нет в таблицах.
+The tables have no such code.
+
+<b>Коды ошибок</b>
+<b>Error codes</b>
+
+<b>Код</b>
+<b>Code</b>
+
+Номер параметра:
+Parameter number:
+
+онлайн-справка STEP 7, версия V21.1, 11/2026
+STEP 7 online help, version V21.1, 11/2026
+
+S7 communication: GET, PUT. Open User Communication: TSEND_C, TRCV_C, TCON, TDISCON, TSEND, TRCV. MODBUS (RTU): Error messages, у прежних блоков MB_COMM_LOAD, MB_MASTER, MB_SLAVE их описания. MODBUS (TCP): MB_CLIENT и MB_SERVER, Parameter STATUS. Extended instructions: Parameter STATUS у RDREC, WRREC и RALRM, а также DPRD_DAT и DPWR_DAT. Для S7-300/400 взяты их отдельные главы.
+S7 communication: GET, PUT. Open User Communication: TSEND_C, TRCV_C, TCON, TDISCON, TSEND, TRCV. MODBUS (RTU): Error messages, for the former blocks MB_COMM_LOAD, MB_MASTER, MB_SLAVE their descriptions. MODBUS (TCP): MB_CLIENT and MB_SERVER, Parameter STATUS. Extended instructions: Parameter STATUS of RDREC, WRREC and RALRM, and also DPRD_DAT and DPWR_DAT. The S7-300/400 have chapters of their own.
+
+2.1: общие коды RET_VAL от 8x01 до 8x7F, номер параметра вместо x.
+2.1: common codes of RET_VAL from 8x01 to 8x7F, the number of the parameter in place of x.
+
+10.12, Table 10-237: на S7-1200 подтверждены общие коды 8x22–8x25, 8x28–8x30 и 8x3A.
+10.12, Table 10-237: on the S7-1200 the common codes 8x22–8x25, 8x28–8x30 and 8x3A are confirmed.

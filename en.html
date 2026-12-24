@@ -1989,6 +1989,16 @@ select.usel {
 .choices:is(.sig, .five) > :last-child {
   grid-column: auto !important;
 }
+.choices.pair {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.choices.pair b {
+  font-size: min(1rem, 4.1vw);
+  white-space: nowrap;
+}
+#ecSay:empty {
+  display: none;
+}
 .choices.five {
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 6px;
@@ -2019,6 +2029,43 @@ select.usel {
 }
 .docs {
   list-style: none;
+}
+/* Error codes: the code on the left, its meaning and what to check on the right */
+.card .errs {
+  list-style: none;
+  padding: 0;
+}
+.errs li {
+  display: grid;
+  align-items: first baseline;
+  grid-template-columns: 56px minmax(0, 1fr);
+  gap: 12px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.93rem;
+}
+.errs li:first-child {
+  padding-top: 0;
+}
+.errs li:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+.errs b {
+  font: 600 0.95rem var(--f-mono);
+}
+.errs small {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+.errs b small {
+  font-weight: 400;
+  font-size: 0.72rem;
+}
+.errs p + p {
+  color: var(--muted);
+  font-size: 0.88rem;
 }
 /* Diagnostics: the list stands on the left, on a phone it folds into one button */
 :root {
@@ -2849,6 +2896,10 @@ window.addEventListener('error', function (e) {
     <a class="tile" href="#proto" data-tab="proto">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.500H5.500V21h13V4.500H15M9 3h6v3H9zM8.500 13.500l2.500 2.500l4.500-5"/></svg>
       <b>Protocol</b><span>Loop check by points</span>
+    </a>
+    <a class="tile" href="#codes" data-tab="codes">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4L21 19.500H3zM12 10v4.500M12 17v.01"/></svg>
+      <b>Error codes</b><span>Siemens STATUS and RET_VAL</span>
     </a>
   </div>
 </section>
@@ -4598,6 +4649,27 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
 
   <div class="acc-list slim" id="pcSaved"></div>
 </section>
+<section id="codes" data-view="codes" hidden>
+  <h2 class="sr">Error codes</h2>
+
+  <div class="card slim">
+    <div class="choices pair" role="group" aria-label="Instruction">
+      <button class="choice" type="button" data-set="s7"><b>PUT, GET</b></button>
+      <button class="choice" type="button" data-set="ouc"><b>TSEND, TRCV, TCON</b></button>
+      <button class="choice" type="button" data-set="rtu"><b>Modbus RTU</b></button>
+      <button class="choice" type="button" data-set="tcp"><b>Modbus TCP</b></button>
+      <button class="choice" type="button" data-set="rec"><b>RDREC, WRREC</b></button>
+      <button class="choice" type="button" data-set="ret"><b>RET_VAL</b></button>
+    </div>
+    <label class="fl" for="ecCode"
+      ><b>Code</b><input type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="16" id="ecCode"
+    /></label>
+    <p class="hint" id="ecSay" role="status"></p>
+    <div class="choices pair" id="ecElse" role="group" aria-label="Instruction"></div>
+  </div>
+
+  <div class="card slim" id="ecCard"><ul class="errs" id="ecList"></ul></div>
+</section>
 <section id="diag" data-view="diag" hidden>
   <h2 class="sr">Diagnostics</h2>
   <div class="diag">
@@ -4905,6 +4977,17 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
         <p>Table 2, simplified test: five points 0, 25, 50, 75 and 100 %. 4.1.6: the error of each point in % of the output span. The way back, which the standard has, is not written in the protocol.</p></li>
       <li><b>Loop check</b><span>IEC 62382, edition 3, 08/2024</span>
         <p>The standard says what to check in a loop. The tolerance comes from the project, the 0.5 % in the field is only an example.</p></li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>Error codes</h3>
+    <ul class="docs">
+      <li><b>TIA Portal Information System</b><span>STEP 7 online help, version V21.1, 11/2026</span>
+        <p>S7 communication: GET, PUT. Open User Communication: TSEND_C, TRCV_C, TCON, TDISCON, TSEND, TRCV. MODBUS (RTU): Error messages, for the former blocks MB_COMM_LOAD, MB_MASTER, MB_SLAVE their descriptions. MODBUS (TCP): MB_CLIENT and MB_SERVER, Parameter STATUS. Extended instructions: Parameter STATUS of RDREC, WRREC and RALRM, and also DPRD_DAT and DPWR_DAT. The S7-300/400 have chapters of their own.</p></li>
+      <li><b>System Software for S7-300/400, System and Standard Functions</b><span>Reference Manual, 05/2010, A5E02789976-01, <a href="https://support.industry.siemens.com/cs/ww/en/view/44240604" target="_blank" rel="noopener">SIOS 44240604</a></span>
+        <p>2.1: common codes of RET_VAL from 8x01 to 8x7F, the number of the parameter in place of x.</p></li>
+      <li><b>S7-1200 Programmable controller</b><span>System Manual, V4.7, 12/2024, A5E02486680-AQ, <a href="https://support.industry.siemens.com/cs/ww/en/view/109977302" target="_blank" rel="noopener">SIOS 109977302</a></span>
+        <p>10.12, Table 10-237: on the S7-1200 the common codes 8x22–8x25, 8x28–8x30 and 8x3A are confirmed.</p></li>
     </ul>
   </div>
   <div class="card">
@@ -5915,7 +5998,7 @@ textarea {
       <button class="switch" id="awake" type="button" role="switch" aria-checked="false" aria-labelledby="awakeT"></button>
     </div>
     <div class="m-item m-line">
-      <span>Commissioning Tool<small>Version 1.22 (24.12.2026)</small><small id="updateMsg" role="status"></small></span>
+      <span>Commissioning Tool<small>Version 1.23 (24.12.2026)</small><small id="updateMsg" role="status"></small></span>
       <button class="btn" id="update" type="button" hidden>Check</button>
     </div>
     <div class="m-item">
@@ -6520,7 +6603,7 @@ const SCN = [
 <script>
 /* A menu of tiles and the sections behind it. This block switches them and carries an object and its settings between the calculator and the sandbox */
 window.pidApp = (() => {
-  const VIEWS = ['home', 'tune', 'box', 'ref', 'signal', 'types', 'wiring', 'tools', 'proto', 'diag', 'src'],
+  const VIEWS = ['home', 'tune', 'box', 'ref', 'signal', 'types', 'wiring', 'tools', 'proto', 'codes', 'diag', 'src'],
     PID = ['tune', 'box', 'ref'],
     root = document.documentElement;
   const nice = (x) => {
@@ -10423,6 +10506,457 @@ const TC = {
   const list = load(KEPT);
   if (Array.isArray(list)) saved = list.filter(good);
   $('pcSaved').append(...saved.map(record));
+  render();
+}
+/* Error codes of Siemens instructions by groups: code, instruction or CPU, meaning, what to check.
+   The codes of PUT and GET are decimal, the others hexadecimal. In a code x stands for any digit, in 8xNN for the number of the parameter */
+const ERRORS = {
+  s7: [
+    ['0', '', 'Neither an error nor a warning.'],
+    [
+      '1',
+      '',
+      'No connection to the partner.',
+      'The connection is not loaded or not established, the cable is broken, the CPU is off, the CP is in STOP. On the S7-300 also: too many jobs at the same time.',
+    ],
+    [
+      '2',
+      '',
+      'The partner refused the function.',
+      'Permit PUT/GET access on the partner CPU. The answer to GET must not be longer than allowed.',
+    ],
+    ['4', '', 'Error in the pointers RD_i or SD_i.', 'The data types and lengths of RD_i, SD_i and ADDR_i must match.'],
+    ['8', '', 'Access error on the partner CPU.', 'For example, the DB is not loaded or write-protected.'],
+    ['10', '', 'No access to the local memory.', 'For example, the DB was deleted.'],
+    ['11', '', 'The new job is not started: the previous one is still running. This is a warning, ERROR = 0.'],
+    ['12', 'S7-300/400', 'Wrong instance DB.', 'It belongs to another block, is a global DB or is not loaded.'],
+    [
+      '20',
+      '',
+      'Too many jobs at the same time.',
+      'On the S7-400 this code means not enough work memory. On the S7-300 it also comes after an instance DB was loaded in RUN: set the CPU to STOP and to RUN again.',
+    ],
+    ['25', '', 'Communication has started, the job is running. ERROR = 0.'],
+    ['27', 'S7-300', 'The CPU does not have this function.'],
+    ['80C3', 'S7-1500', 'Too many jobs at the same time.'],
+  ],
+  ouc: [
+    ['0000', '', 'Done without errors.'],
+    ['0001', 'TSEND_C, TRCV_C', 'Connection established.'],
+    ['0003', 'TSEND_C, TRCV_C', 'Connection closed.'],
+    ['7000', '', 'No job.', 'With TRCV: receiving is not enabled.'],
+    ['7001', '', 'The job has started.', 'With TRCV: the block is ready to receive.'],
+    ['7002', '', 'The job is running.', 'With TCON, TSEND_C and TRCV_C the connection is being established.'],
+    ['7003', 'TSEND_C, TRCV_C', 'The connection is being terminated.'],
+    ['7004', 'TSEND_C, TRCV_C', 'Connection established, no job.'],
+    ['7005', 'TSEND_C', 'Data is being sent.'],
+    ['7006', 'TRCV_C', 'Connection established, waiting for data.'],
+    [
+      '8085',
+      'TSEND, TRCV',
+      'Wrong length LEN.',
+      'The maximum with TCP: S7-1200 8192 bytes, S7-1500 65536 bytes. LEN and DATA must not both be zero, with TRCV they must not change after the first call.',
+    ],
+    ['8085', 'TCON', 'The ID is already used by a configured connection.'],
+    ['8086', '', 'The ID is out of range.'],
+    ['8087', 'TCON', 'The maximum number of connections is reached.'],
+    ['8088', 'TSEND, TRCV', 'LEN is larger than the area DATA.'],
+    ['8089', 'TCON', 'CONNECT does not point to a connection description, or its structure is wrong.'],
+    ['8090', 'TCON', 'The prepared connection does not fit the protocol or interface in CONNECT.'],
+    ['8091', 'TSEND_C, TRCV_C', 'The nesting depth is exceeded.'],
+    ['809A', 'TCON', 'The structure in CONNECT does not fit the interface or has a wrong length.'],
+    ['809B', 'TCON', 'InterfaceId does not point to an interface of the CPU or CP.', 'In the TCON_xxx structures the value 0 is not allowed.'],
+    ['809C', 'TCON', 'UDP multicast: InterfaceId = 0 is not allowed.'],
+    ['80A0', 'TCON, S7-300/400', 'Group error for 80A1 and 80A2.'],
+    ['80A1', 'TSEND, TRCV', 'No connection: it is not established, is being terminated, or the interface is restarting.'],
+    ['80A1', 'TCON', 'The connection or the local port is already in use.'],
+    ['80A2', 'TCON', 'The local port is used by the system.'],
+    ['80A3', 'TCON', 'The ID is used by a connection with the same description CONNECT.', 'On the S7-300/400: the connection already exists.'],
+    ['80A3', 'TDISCON', 'There is no connection, or it is already terminated.'],
+    ['80A3', 'TSEND_C, TRCV_C', 'The built-in T_DIAG reported a closed connection.'],
+    ['80A4', 'TCON', 'The IP address of the partner is wrong or equals the own one.'],
+    ['80A7', 'TCON', 'TDISCON was called before TCON had finished.'],
+    ['80A7', 'TSEND_C, TRCV_C', 'COM_RST = 1 before the end of the job.'],
+    ['80AA', 'TSEND_C, TRCV_C', 'Another block is establishing a connection with the same ID.', 'Repeat the job with a new edge at REQ or EN_R.'],
+    ['80B1', 'TSEND, TRCV', 'DATA was changed before the end of the job.'],
+    ['80B2', 'TCON, S7-300/400', 'CONNECT points to a DB with the attribute UNLINKED.'],
+    ['80B3', 'TSEND, TRCV', 'The connection is of the type UDP.', 'UDP needs TUSEND and TURCV.'],
+    ['80B3', 'TSEND_C, TRCV_C', 'Error in the connection description.', 'ADDR is empty for UDP, or the local port is used by another description.'],
+    ['80B3', 'TCON, S7-300/400', 'The connection parameters are inconsistent.', 'Group error for 80A0–80A2, 80A4 and 80B4–80B9.'],
+    ['80B4', 'TCON', 'ISO-on-TCP: wrong local TSAP (T selector).'],
+    ['80B5', 'TCON', 'UDP: only a passive connection is allowed.'],
+    ['80B6', 'TCON', 'Wrong connection type (ConnectionType).'],
+    [
+      '80B7',
+      'TCON',
+      'Wrong port or partner IP address in the connection description.',
+      'Port 0 and address 0.0.0.0 are not allowed, a T selector has at most 32 bytes.',
+    ],
+    ['80B8', 'TCON', 'The ID in the connection description differs from the ID of the instruction.'],
+    ['80C3', '', 'All connection resources are in use, or a block with this ID is running in another priority class.'],
+    [
+      '80C4',
+      '',
+      'Temporary communication error: no connection is possible now.',
+      'The ports are closed on a firewall, the interface is getting parameters, the partner is not ready to receive, the H system is synchronizing.',
+    ],
+    ['80C5', '', 'The partner terminated or refused the connection.'],
+    ['80C6', '', 'The partner cannot be reached: network error.'],
+    ['80C7', '', 'Execution timeout.'],
+    ['80C8', 'TCON', 'The ID is used by a connection of the program with other settings in CONNECT.'],
+    ['80C9', 'TCON', 'The connection was requested by a partner other than the one in CONNECT.'],
+    ['80C9', 'TRCV', 'The receive area is shorter than the data sent.'],
+    ['80CE', 'TCON', 'The IP address of the local interface is 0.0.0.0.'],
+    ['80D0', 'TCON', 'The partner name remote_qdn is empty.'],
+    ['80D1', 'TCON', 'The partner name remote_qdn is not fully qualified.', 'The dot at the end may be missing.'],
+    ['80D2', 'TCON', 'No DNS server address is configured.'],
+    ['80D3', 'TCON', 'DNS did not resolve the partner name.', 'The DNS server cannot be reached, the port is closed on a firewall, or the answer has no IPv4 address.'],
+    ['80E0', 'TCON, TLS', 'An unsuitable message was received.'],
+    ['80E1', 'TCON, TLS', 'Error during the handshake.', 'The TLS version is not supported, the security is not high enough, or the host name failed the check.'],
+    ['80E2', 'TCON, TLS', 'The certificate is not supported, invalid or missing.', 'Check the date and time of the module.'],
+    ['80E3', 'TCON, TLS', 'The certificate was rejected.'],
+    ['80E4', 'TCON, TLS', 'No valid certification authority was found.'],
+    ['80E5', 'TCON, TLS', 'The certificate has expired.'],
+    ['80E6', 'TCON, TLS', 'Integrity error in the TLS protocol.'],
+    ['80E7', 'TCON, TLS', 'An extension of the X.509-V3 certificate is not supported.'],
+    ['80E9', 'TCON, TLS', 'A TLS server without a server certificate is not supported.'],
+    ['80EA', 'TCON, TLS', 'DTLS (UDP) is not supported.'],
+    ['80EB', 'TCON, TLS', 'A client cannot request a client certificate.'],
+    ['80EC', 'TCON, TLS', 'A server cannot check the subjectAlternateName.'],
+    ['80ED', 'TCON, TLS', 'Wrong certificate ID TLSServerCertRef.'],
+    ['80EE', 'TSEND, TRCV', 'The handshake is not completed yet.'],
+    ['8722', 'TSEND_C, TRCV_C', 'CONNECT: the DB has no such area.'],
+    ['873A', 'TSEND_C, TRCV_C', 'CONNECT: no access to the description, for example no DB.'],
+    ['877F', 'TSEND_C, TRCV_C', 'CONNECT: internal error.'],
+    ['8822', 'TSEND_C', 'DATA: the DB has no such area.'],
+    ['8824', 'TSEND_C', 'DATA: area error in the pointer.'],
+    ['8832', 'TSEND_C', 'DATA: the DB number is too high.'],
+    ['883A', 'TSEND_C', 'DATA: no access to the data, for example no DB.'],
+    ['887F', 'TSEND_C', 'DATA: internal error.'],
+    ['893A', 'TSEND_C', 'ADDR: no access to the data, for example no DB.'],
+    ['8922', 'TRCV_C', 'DATA: the DB has no such area.'],
+    ['8924', 'TRCV_C', 'DATA: area error in the pointer.'],
+    ['8932', 'TRCV_C', 'DATA: the DB number is too high.'],
+    ['893A', 'TRCV_C', 'DATA: no access to the data, for example no DB.'],
+    ['897F', 'TRCV_C', 'DATA: internal error.'],
+    ['8A3A', 'TRCV_C', 'ADDR: no access to the data, for example no DB.'],
+  ],
+  rtu: [
+    ['0000', '', 'Done without errors.'],
+    ['80C8', 'MB_SLAVE', 'The response timeout is set to 0.'],
+    ['80C8', 'Master', 'The slave did not answer in the set time.', 'Check the baud rate, the parity and the wiring of the slave.'],
+    [
+      '80C9',
+      'Master',
+      'The slave did not answer in the time Blocked_Proc_Timeout.',
+      'Check that Modbus_Comm_Load was executed. After a power loss or a module change it is called again.',
+    ],
+    ['80D1', 'Master, Slave', 'XON or CTS did not come in time.', 'The partner is faulty, too slow or offline.'],
+    ['80D2', 'Master, Slave', 'Sending was cancelled: the DSR signal went off.'],
+    ['80E0', 'Master, Slave', 'The frame was aborted: buffer overflow or the frame is too long.'],
+    ['80E1', 'Master, Slave', 'Parity error.', 'Check the line, the baud rate, the parity and the stop bit on both devices.'],
+    ['80E2', 'Master, Slave', 'Character frame error.', 'Check the start bit, the data bits, the parity, the baud rate and the stop bit.'],
+    ['80E3', 'Master, Slave', 'Character overrun.', 'Check the amount of data in the frame of the partner.'],
+    ['80E4', 'Master, Slave', 'The frame is longer than allowed.', 'Make the frame of the partner shorter.'],
+    ['8180', 'MB_COMM_LOAD, MB_MASTER, MB_SLAVE', 'Wrong port ID.'],
+    ['8180', 'Master', 'Wrong MB_DB at Modbus_Comm_Load.', 'MB_DB must point to the instance DB of this Master or Slave.'],
+    ['8181', 'Comm_Load', 'The module does not support this baud rate.', 'Check BAUD.'],
+    ['8182', 'Comm_Load', 'The module does not support this parity.', 'PARITY: 0 none, 1 odd, 2 even.'],
+    ['8183', 'Comm_Load', 'The module does not support this flow control.', 'Check FLOW_CTRL.'],
+    ['8184', 'Comm_Load', 'Wrong response timeout.', 'RESP_TO: 1 to 65535 ms, with MB_COMM_LOAD at least 25 ms.'],
+    ['8185', 'MB_COMM_LOAD', 'MB_DB does not point to the instance DB of MB_MASTER or MB_SLAVE.'],
+    ['8186', 'Master, Slave', 'Wrong station address.', 'MB_ADDR: 1–247, with extended addressing 1–65535. Address 0 is for broadcast.'],
+    ['8187', 'Slave', 'Wrong pointer MB_HOLD_REG.', 'The area has at least 16 bits.'],
+    ['8188', 'Master, Slave', 'Wrong MODE, or broadcast with a MODE other than 1.'],
+    ['8189', 'Master', 'Wrong data address DATA_ADDR.'],
+    ['818A', 'Master', 'Wrong data length DATA_LEN.'],
+    ['818B', 'Master', 'Wrong pointer DATA_PTR.', 'It must be an M or DB address of a suitable length.'],
+    ['818C', 'Master', 'DATA_PTR is connected wrongly.', 'MB_MASTER needs a DB without optimized access.'],
+    ['818C', 'Slave', 'MB_HOLD_REG must point to a DB or M.', 'MB_SLAVE needs a DB without optimized access.'],
+    ['818D', 'Master', 'DATA_PTR is longer than the DB, or the area is too small for the data.'],
+    ['8200', 'Master', 'The interface is busy with an earlier request.', 'Start a new request after DONE or ERROR of the earlier one.'],
+    ['8280', '', 'The module refused reading.', 'Check PORT. The cause is in RDREC.STATUS inside the instance DB.'],
+    ['8281', '', 'The module refused writing.', 'Check PORT. The cause is in WRREC.STATUS inside the instance DB.'],
+    ['8282', 'Comm_Load', 'The module is not available.', 'Check PORT and the link to the module.'],
+    ['8380', 'Master, Slave', 'CRC error.', 'The checksum of the frame is wrong. Check the partner.'],
+    ['8381', 'Master', 'The slave does not support this function (exception 01).'],
+    ['8381', 'Slave', 'The function is not supported or not allowed for broadcast.'],
+    ['8382', 'Master', 'The slave reported a wrong length (exception 03).'],
+    ['8382', 'Slave', 'Wrong length in the request.'],
+    ['8383', 'Master', 'The slave reported a wrong data address (exception 02).', 'Check DATA_ADDR.'],
+    ['8383', 'Slave', 'Wrong data address in the request.'],
+    ['8384', 'Master', 'The slave reported an error in the data value.'],
+    ['8384', 'Slave', 'Wrong data value in the request.'],
+    ['8385', 'Master, Slave', 'The diagnostic code is not supported (function 08).', 'Modbus_Slave supports only 16#0000 and 16#000A.'],
+    ['8386', 'Master', 'The function code of the answer differs from the request.'],
+    ['8387', 'Master', 'A wrong slave answered.', 'Check the slave addresses.'],
+    ['8388', 'Master', 'Error in the answer of the slave to a write request.'],
+    ['8389', 'Slave', 'Wrong definition of the data areas.', 'The DB is missing or has optimized access, the length is wrong, the areas overlap.'],
+    ['8428', 'Slave, S7-300/400', 'MB_HOLD_REG does not start at a whole byte.'],
+    ['8452', 'Slave, S7-300/400', 'MB_HOLD_REG points neither to a DB nor to M.'],
+    ['8453', 'Slave, S7-300/400', 'MB_HOLD_REG must be of the type BOOL or WORD.'],
+    ['8454', 'Slave, S7-300/400', 'MB_HOLD_REG is longer than the DB, or the area is too small for the data.'],
+    ['8455', 'Slave, S7-300/400', 'MB_HOLD_REG points to a write-protected DB.'],
+    ['8456', 'Slave, S7-300/400', 'Error during the call of SFC 51.', 'The cause is in SFCSTATUS.'],
+    ['8828', 'Master, S7-300/400', 'DATA_PTR does not start at a whole byte.'],
+    ['8852', 'Master, S7-300/400', 'DATA_PTR points neither to a DB nor to M.'],
+    ['8853', 'Master, S7-300/400', 'DATA_PTR must be of the type BOOL or WORD.'],
+    ['8855', 'Master, S7-300/400', 'DATA_PTR points to a write-protected DB.'],
+    ['8856', 'Master, S7-300/400', 'Error during the call of SFC 51.', 'Call Modbus_Master again.'],
+    ['8FFF', '', 'The module is not ready for a moment: it is resetting.', 'Repeat the request.'],
+  ],
+  tcp: [
+    ['0000', '', 'Done without errors.'],
+    ['0001', '', 'Connection established.'],
+    ['0003', '', 'Connection closed.'],
+    ['7000', '', 'No job and no connection.'],
+    ['7001', '', 'The connection is being initiated.'],
+    ['7002', '', 'The connection is being established.'],
+    ['7003', '', 'The connection is being terminated.'],
+    ['7004', 'Client', 'Connection established, no job.'],
+    ['7005', '', 'Data is being sent.'],
+    ['7006', '', 'Data is being received.'],
+    ['80A1', '', 'No connection: not established yet or interrupted.', 'The code comes from TCON, TSEND or TRCV inside the block.'],
+    ['80B6', 'Client', 'Wrong connection type: only TCP is allowed.'],
+    ['80BB', '', 'Wrong ActiveEstablished.', 'MB_CLIENT establishes the connection actively (TRUE), MB_SERVER passively (FALSE).'],
+    ['80C4', '', 'Temporary communication error, the connection is down.'],
+    ['80C5', '', 'The partner terminated the connection.'],
+    ['80C8', 'Client', 'The server did not answer in the set time.', 'The code comes after all retries. Check the connection to the server.'],
+    ['8187', 'Server', 'Wrong pointer MB_HOLD_REG, or the area is too small.'],
+    ['8188', 'Client', 'Wrong MB_MODE.'],
+    ['8189', 'Client', 'Wrong data address MB_DATA_ADDR.'],
+    ['818A', 'Client', 'Wrong length MB_DATA_LEN.'],
+    ['818B', 'Client', 'Wrong pointer MB_DATA_PTR.', 'Check MB_DATA_ADDR and MB_DATA_LEN too.'],
+    [
+      '818C',
+      'Client',
+      'Wrong time BLOCKED_PROC_TIMEOUT or RCV_TIMEOUT.',
+      '0.5 to 55 s are allowed. In older versions of the block the code also means a DB with optimized access.',
+    ],
+    ['818C', 'Server', 'Older versions of the block: MB_HOLD_REG points to a DB with optimized access, or 55 s have passed.'],
+    [
+      '818D',
+      'Client',
+      'A parameter is set that this function does not use.',
+      'MB_MODE = 123 needs only the parameters RD_ and WR_, in the other modes they are empty.',
+    ],
+    ['8200', 'Client', 'The port is busy with another Modbus request.', 'Another instance of MB_CLIENT uses the same connection.'],
+    ['8380', '', 'The Modbus frame has a wrong format or is too short.'],
+    ['8381', '', 'The function is not supported (exception 01).'],
+    ['8382', '', 'The frame length differs from the number of received bytes (exception 03).'],
+    ['8383', 'Client', 'Data access error: outside MB_DATA_PTR or the area of the server (exception 02).'],
+    ['8383', 'Server', 'Address error: outside MB_HOLD_REG (exception 02).'],
+    [
+      '8384',
+      'Client',
+      'Wrong exception code, or the value returned differs from the value written.',
+      'For function 05: error in the data value (exception 03).',
+    ],
+    ['8384', 'Server', 'Error in the data value, function 05 (exception 03).'],
+    ['8385', '', 'The diagnostic code is not supported (function 08).'],
+    ['8386', 'Client', 'The function code of the answer differs from the request.'],
+    ['8387', 'Client', 'The protocol ID in the frame is not 0.', 'In older versions of the block: the connection ID of the same instance DB has changed.'],
+    ['8388', 'Client', 'The server returned a data length other than requested.', 'Only functions 05, 06, 15 and 16.'],
+    ['8389', 'Server', 'Wrong definition of the data areas.', 'The DB is missing or has optimized access, the length is wrong, the areas overlap.'],
+  ],
+  rec: [
+    ['0000', '', 'Neither an error nor a warning.'],
+    ['7000', '', 'First call, no transfer.'],
+    ['7001', '', 'First call, the transfer has started.'],
+    ['7002', '', 'The transfer is running.'],
+    ['8081', 'RALRM', 'The data type of TINFO does not fit this OB.'],
+    ['8090', '', 'Wrong address of the module.', 'On the S7-1500R/H also: the partner CPU is in STOP.'],
+    ['8091', 'RDREC, WRREC', 'The INDEX is not allowed for the CPU module.'],
+    ['8092', '', 'The type of the pointer RECORD is not allowed.'],
+    ['8093', '', 'The device with this ID is not configured.'],
+    ['8095', 'RALRM, S7-300/400', 'The additional interrupt information could not be read.'],
+    ['8096', 'RALRM', 'No start information of the OB and no interrupt information.'],
+    ['80A0', '', 'The module refused reading.'],
+    ['80A1', '', 'The module refused writing.'],
+    ['80A2', '', 'DP protocol error at layer 2.', 'For example, a slave failure or a bus fault.'],
+    ['80A3', '', 'Communication error, or the device cannot be reached.'],
+    ['80A4', '', 'Communication on the module bus is disrupted.'],
+    ['80A7', '', 'The device is busy.', 'The error is temporary, repeat the request.'],
+    ['80A8', '', 'Incompatible versions.'],
+    ['80A9', '', 'The device does not support this function.'],
+    ['80AA–80AF', '', 'Manufacturer-specific error in the application of the device.', 'See the documentation of the device.'],
+    ['80B0', '', 'The module does not know this data record.', 'Check INDEX. On PROFIBUS it is below 256.'],
+    ['80B1', '', 'Wrong length.', 'RDREC: MLEN, WRREC: LEN, RALRM: AINFO.'],
+    ['80B2', '', 'The slot is empty, or the device cannot be reached.'],
+    ['80B3', '', 'The module type differs from the configured one.'],
+    ['80B4', '', 'Access to an invalid area.'],
+    ['80B5', '', 'The device is not ready.'],
+    ['80B6', '', 'The device denied access.'],
+    ['80B7', '', 'Invalid range of a parameter or value.'],
+    ['80B8', '', 'Invalid parameter.'],
+    ['80B9', '', 'Invalid type, or the buffer is too small.'],
+    ['80BA', 'S7-1500R/H', 'The primary AR failed during the transfer.', 'The job is not repeated by itself.'],
+    ['80BB–80BF', '', 'Manufacturer-specific error during access.', 'See the documentation of the device.'],
+    ['80C0', '', 'Writing is possible only in STOP. When reading: no data, or it is available only in STOP.'],
+    ['80C1', '', 'The module has not yet processed the previous write job of this data record.'],
+    ['80C2', '', 'The module is already processing the maximum number of jobs.'],
+    ['80C3', '', 'The required resources are in use.'],
+    ['80C4', '', 'Temporary internal error.', 'Repeat the job. If the code comes often, look for a source of interference.'],
+    ['80C5', '', 'The device is not available.'],
+    ['80C6', '', 'The transfer was cancelled by a change of the priority class.'],
+    ['80C7', '', 'The job was aborted by a restart of the DP master.'],
+    ['80C8–80CF', '', 'Resource error, manufacturer-specific.', 'See the documentation of the device.'],
+    ['80Dx, 80Ex', '', 'Manufacturer-specific code.', 'See the documentation of the device.'],
+  ],
+  ret: [
+    ['0000', '', 'Done without errors.'],
+    [
+      '8090',
+      'DPRD_DAT, DPWR_DAT',
+      'LADDR: no module is configured, or the rule for the data length is violated.',
+      'On the S7-300/400 the address is given in hex.',
+    ],
+    ['8092', 'DPRD_DAT, DPWR_DAT', 'The data type of RECORD is not supported.', 'The S7-300/400 needs BYTE.'],
+    [
+      '8093',
+      'DPRD_DAT, DPWR_DAT',
+      'There is no DP or PROFINET IO device at the address LADDR.',
+      'The code also comes when the module has no inputs to read or no outputs to write.',
+    ],
+    ['80A0', 'DPRD_DAT', 'Access error when reading the I/O.'],
+    ['80A1', 'DPWR_DAT', 'Access error when writing to the I/O.'],
+    ['80B0', 'S7-300/400', 'Slave failure on an external DP interface.', 'S7-400 from V6.0: also access to non-consistent data.'],
+    [
+      '80B1',
+      'DPRD_DAT, DPWR_DAT',
+      'The length of RECORD does not fit the configured one.',
+      'S7-1200 and S7-1500: RECORD is not shorter, S7-300/400: the length is equal.',
+    ],
+    ['80B2, 80B3, 80C2', 'S7-300/400', 'System error of the external DP interface.'],
+    ['808x, 80Fx, 87xy', 'S7-300/400', 'System error of the external DP interface.'],
+    ['80C0', 'DPRD_DAT', 'The module has not read the data yet.'],
+    ['80C1', 'DPWR_DAT', 'The module has not yet processed the previous write job.'],
+    ['8x01', '', 'Wrong syntax ID in the ANY pointer.'],
+    ['8x22', '', 'Reading: the parameter exceeds the area.'],
+    ['8x23', '', 'Writing: the parameter exceeds the area.'],
+    ['8x24', '', 'Reading: the area is not allowed.'],
+    ['8x25', '', 'Writing: the area is not allowed.'],
+    ['8x26', '', 'The timer number is too high.'],
+    ['8x27', '', 'The counter number is too high.'],
+    ['8x28', '', 'Reading: the address does not start at a whole byte.'],
+    ['8x29', '', 'Writing: the address does not start at a whole byte.'],
+    ['8x30', '', 'The parameter is in a write-protected global DB.'],
+    ['8x31', '', 'The parameter is in a write-protected instance DB.'],
+    ['8x32', '', 'The DB number is too high.'],
+    ['8x34', '', 'The FC number is too high.'],
+    ['8x35', '', 'The FB number is too high.'],
+    ['8x3A', '', 'The DB is not loaded.'],
+    ['8x3C', '', 'The FC is not loaded.'],
+    ['8x3E', '', 'The FB is not loaded.'],
+    ['8x42', '', 'Access error when reading the peripheral inputs.'],
+    ['8x43', '', 'Access error when writing the peripheral outputs.'],
+    ['8x44', '', 'Repeated access error when reading.'],
+    ['8x45', '', 'Repeated access error when writing.'],
+    ['8x7F', '', 'Internal error at the parameter.'],
+  ],
+};
+/* Error codes: a group of instructions and its table from ERRORS, a typed code leaves only the rows that fit */
+{
+  const $ = (id) => document.getElementById(id),
+    KEY = 'pid-codes',
+    app = window.pidApp,
+    now = { set: 's7' };
+  const hex = (n, digits) => n.toString(16).toUpperCase().padStart(digits, '0');
+
+  /* Every code of a row on its own: a range and a list are taken apart */
+  const TABLE = {};
+  for (const set in ERRORS)
+    TABLE[set] = ERRORS[set].map(([code, tag, text, check]) => ({
+      code,
+      tag,
+      text,
+      check,
+      all: code.split(', ').flatMap((c) => {
+        const [a, b] = c.split('–').map((x) => parseInt(x, 16));
+        if (b) return Array.from({ length: b - a + 1 }, (_, i) => hex(a + i, 4));
+        return set === 's7' && c.length < 4 ? hex(+c, 4) : c;
+      }),
+    }));
+
+  const clean = (typed) => typed.toUpperCase().replace(/[\s_]/g, '').replace('−', '-');
+  /* What is typed as hexadecimal digits: 80C8, 16#80C8, W#16#80C8, the decimal −32568 and 32968.
+     Of a double word (STATUS of RDREC: DE80_B000) the two middle bytes are the code */
+  function digits(typed) {
+    const s = clean(typed),
+      h = s.replace(/^((D?W#)?16#|0X)/, '');
+    if (s[0] === '-' && s.length < 6) return ''; /* not all typed yet */
+    const decimal = s === h && /^(-\d+|\d{5}|\d{9,10})$/.test(s),
+      long = decimal && (s.length > 6 || +s < -32768);
+    const d = decimal ? hex(long ? s >>> 0 : s & 0xffff, long ? 8 : 4) : h;
+    return d.length > 4 || /^(DE|DF|C0)/.test(d) ? d.slice(2, 6) : d;
+  }
+  /* The second digit of a common code is the number of a parameter, and that is never 0 */
+  const fits = (code, d) => d.length < 5 && [...d].every((c, i) => c === code[i] || ('xy'.includes(code[i]) && !(i === 1 && c === '0')));
+  function find(set, typed, d) {
+    const rows = TABLE[set];
+    if (!d) return rows;
+    if (set === 's7') {
+      const n = typed.trim(),
+        same = rows.filter((r) => r.code === n);
+      if (same.length) return same;
+      const full = rows.filter((r) => r.all[0] === d.padStart(4, '0'));
+      if (full.length) return full;
+    }
+    return rows.filter((r) => r.all.some((c) => fits(c, d)));
+  }
+
+  const el = (tag, text) => Object.assign(document.createElement(tag), { textContent: text });
+  function row(r, d) {
+    const li = document.createElement('li'),
+      code = li.appendChild(el('b', r.code)),
+      about = li.appendChild(document.createElement('div'));
+    if (now.set === 's7' && r.code.length < 4) code.append(el('small', '16#' + r.all[0]));
+    if (r.tag) about.append(el('small', r.tag));
+    about.append(el('p', r.text));
+    if (r.check) about.append(el('p', r.check));
+    if (r.code[1] === 'x' && d.length > 1) about.append(el('p', `Parameter number: ${parseInt(d[1], 16)}`));
+    return li;
+  }
+  function render() {
+    const typed = $('ecCode').value,
+      d = digits(typed),
+      rows = find(now.set, typed, d),
+      others = rows.length ? [] : Object.keys(TABLE).filter((set) => find(set, typed, d).length);
+    app.choose('codes', now);
+    $('ecSay').textContent = rows.length
+      ? d && !clean(typed).includes(d)
+        ? '16#' + d
+        : ''
+      : others.length
+        ? 'This group has no such code. It is here:'
+        : 'The tables have no such code.';
+    $('ecElse').hidden = !others.length;
+    $('ecElse').replaceChildren(
+      ...others.map((set) => {
+        const b = document.querySelector(`#codes [data-set="${set}"]`).cloneNode(true);
+        b.removeAttribute('aria-pressed');
+        b.addEventListener('click', () => pick(set));
+        return b;
+      }),
+    );
+    $('ecCard').hidden = !rows.length;
+    $('ecList').replaceChildren(...rows.map((r) => row(r, d)));
+    try {
+      localStorage.setItem(KEY, JSON.stringify({ ...now, code: typed }));
+    } catch (e) {}
+  }
+  function pick(set) {
+    now.set = set;
+    render();
+  }
+
+  $('ecCode').addEventListener('input', render);
+  app.choices('codes', now, render);
+  try {
+    const d = JSON.parse(localStorage.getItem(KEY));
+    app.chosen('codes', now, d);
+    $('ecCode').value = String(d.code ?? '');
+  } catch (e) {}
   render();
 }
 </script>
@@ -15861,7 +16395,7 @@ window.pidApp.start();
 <script>
 /* The site as an installed app: opens without a network, takes a new version in the background */
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-  const sw = navigator.serviceWorker, bar = document.getElementById('newVer'), build = '821a5ec75d23';
+  const sw = navigator.serviceWorker, bar = document.getElementById('newVer'), build = '146a67e88858';
   let checked = Date.now();
   bar.querySelector('button').addEventListener('click', () => location.reload()); /* the inputs are saved, nothing is lost */
   /* The page compares its build with the one that is ready for the next start. The event alone is not enough:
@@ -16030,6 +16564,7 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
         'pid-wiring',
         'pid-tools',
         'pid-proto',
+        'pid-codes',
         'pid-diag',
       ])
         localStorage.removeItem(k);
