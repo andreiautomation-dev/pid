@@ -48,18 +48,14 @@
     return rows.filter((r) => r.all.some((c) => fits(c, d)));
   }
 
-  const el = (tag, text) => Object.assign(document.createElement(tag), { textContent: text });
-  function row(r, d) {
-    const li = document.createElement('li'),
-      code = li.appendChild(el('b', r.code)),
-      about = li.appendChild(document.createElement('div'));
-    if (now.set === 's7' && r.code.length < 4) code.append(el('small', '16#' + r.all[0]));
-    if (r.tag) about.append(el('small', r.tag));
-    about.append(el('p', r.text));
-    if (r.check) about.append(el('p', r.check));
-    if (r.code[1] === 'x' && d.length > 1) about.append(el('p', `Номер параметра: ${parseInt(d[1], 16)}`));
-    return li;
-  }
+  const row = (r, d) =>
+    app.entry({
+      code: r.code,
+      sub: now.set === 's7' && r.code.length < 4 && '16#' + r.all[0],
+      tag: r.tag,
+      text: r.text,
+      more: [r.check, r.code[1] === 'x' && d.length > 1 && `Номер параметра: ${parseInt(d[1], 16)}`],
+    });
   function render() {
     const typed = $('ecCode').value,
       d = digits(typed),

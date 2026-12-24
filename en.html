@@ -59,7 +59,7 @@ try { if (document.documentElement.lang === 'ru' && localStorage.getItem('pid-la
   --accent-ink: #ffffff;
   --amber: #b86e00;
   --good: #1f7a4a;
-  --warn: #a86200;
+  --warn: #9c5a00;
   --bad: #b3261e;
   --good-bg: #e2f3e9;
   --warn-bg: #fbeed8;
@@ -118,7 +118,7 @@ try { if (document.documentElement.lang === 'ru' && localStorage.getItem('pid-la
   --accent-ink: #ffffff;
   --amber: #b86e00;
   --good: #1f7a4a;
-  --warn: #a86200;
+  --warn: #9c5a00;
   --bad: #b3261e;
   --good-bg: #e2f3e9;
   --warn-bg: #fbeed8;
@@ -645,7 +645,7 @@ ol.steps li::before {
   cursor: pointer;
 }
 .seg button:last-child {
-  border-right: 0;
+  border-right-color: transparent;
 }
 .seg button[aria-pressed='true'] {
   background: var(--ink);
@@ -1836,7 +1836,8 @@ select.usel {
 /* Results that are only read: a caption above a number, as at the fields */
 .outs {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
   gap: 10px;
   text-align: center;
 }
@@ -2050,6 +2051,10 @@ select.usel {
 .errs li:last-child {
   padding-bottom: 0;
   border-bottom: 0;
+}
+#ntDp {
+  field-sizing: content;
+  overflow: auto;
 }
 .errs b {
   font: 600 0.95rem var(--f-mono);
@@ -2900,6 +2905,10 @@ window.addEventListener('error', function (e) {
     <a class="tile" href="#codes" data-tab="codes">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4L21 19.500H3zM12 10v4.500M12 17v.01"/></svg>
       <b>Error codes</b><span>Siemens STATUS and RET_VAL</span>
+    </a>
+    <a class="tile" href="#nets" data-tab="nets">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3.500h6v5H9zM3 15.500h6v5H3zM15 15.500h6v5h-6zM12 8.500V12M6 15.500V12h12v3.500"/></svg>
+      <b>Networks</b><span>Slave, names, MRP and ports</span>
     </a>
   </div>
 </section>
@@ -4670,6 +4679,87 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
 
   <div class="card slim" id="ecCard"><ul class="errs" id="ecList"></ul></div>
 </section>
+<section id="nets" data-view="nets" hidden>
+  <h2 class="sr">Networks</h2>
+
+  <div class="card slim">
+    <div class="seg" role="group" aria-label="Section">
+      <button type="button" data-part="dp">PROFIBUS</button>
+      <button type="button" data-part="pn">PROFINET</button>
+      <button type="button" data-part="ports">Ports</button>
+    </div>
+  </div>
+
+  <div class="card slim" data-for="part=dp">
+    <div class="duo">
+      <label class="fl wide" for="ntDp"
+        ><b>Slave diagnostics, HEX</b
+        ><textarea rows="2" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="800" id="ntDp"></textarea>
+      </label>
+    </div>
+    <p class="sig-say" role="status"><span class="pill" id="ntDpPill"></span><span id="ntDpSay"></span></p>
+    <dl class="facts">
+      <dt>Read with</dt>
+      <dd>DPNRM_DG (SFC 13)</dd>
+    </dl>
+  </div>
+
+  <div class="card slim" data-for="part=dp"><ul class="errs" id="ntDpList"></ul></div>
+
+  <div class="card slim" data-for="part=pn">
+    <div class="duo">
+      <label class="fl wide" for="ntName"
+        ><b>Device name</b><input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="300" id="ntName"
+      /></label>
+    </div>
+    <p class="sig-say" role="status"><span class="pill" id="ntNamePill"></span><span id="ntNameSay"></span></p>
+    <dl class="facts">
+      <dt>Characters</dt>
+      <dd>a–z, 0–9, hyphen and dot</dd>
+      <dt>Length</dt>
+      <dd>up to 240, between dots up to 63</dd>
+      <dt>Start</dt>
+      <dd>no digit and no hyphen, no hyphen at the end either</dd>
+      <dt>Not allowed</dt>
+      <dd>the form 1.2.3.4 and a start with port-001</dd>
+      <dt>STEP 7</dt>
+      <dd>changes a wrong name by itself, the device gets the Converted name</dd>
+    </dl>
+  </div>
+
+  <div class="card slim" data-for="part=pn">
+    <h3>Watchdog</h3>
+    <div class="duo">
+      <label class="fl" for="ntUpd"><b>Update time, ms</b><input type="text" inputmode="decimal" autocomplete="off" id="ntUpd" /></label>
+      <label class="fl" for="ntMiss"
+        ><b>Missed cycles</b><input type="text" inputmode="numeric" autocomplete="off" id="ntMiss"
+      /></label>
+    </div>
+    <div class="outs" role="status">
+      <div><b>Watchdog, ms</b><output id="ntWd"></output></div>
+      <div><b>Cycles for MRP</b><output id="ntMrp"></output></div>
+    </div>
+    <p class="sig-say" role="status"><span class="pill" id="ntWdPill"></span><span id="ntWdSay"></span></p>
+  </div>
+
+  <div class="card slim" data-for="part=pn">
+    <h3>MRP ring</h3>
+    <dl class="facts">
+      <dt>Devices</dt>
+      <dd>up to 50, connected by their ring ports</dd>
+      <dt>Manager</dt>
+      <dd>one Manager. Or one or several Manager (auto), then no Manager. The others are Client</dd>
+      <dt>Break</dt>
+      <dd>the connection is restored typically in less than 200 ms</dd>
+      <dt>Download</dt>
+      <dd>open the ring, load all devices, wait for the data exchange, close it</dd>
+      <dt>IRT</dt>
+      <dd>not together with MRP, use MRPD for it</dd>
+    </dl>
+  </div>
+
+  <div class="card slim" data-for="part=ports"><ul class="errs" id="ntPorts"></ul></div>
+</section>
 <section id="diag" data-view="diag" hidden>
   <h2 class="sr">Diagnostics</h2>
   <div class="diag">
@@ -4988,6 +5078,19 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
         <p>2.1: common codes of RET_VAL from 8x01 to 8x7F, the number of the parameter in place of x.</p></li>
       <li><b>S7-1200 Programmable controller</b><span>System Manual, V4.7, 12/2024, A5E02486680-AQ, <a href="https://support.industry.siemens.com/cs/ww/en/view/109977302" target="_blank" rel="noopener">SIOS 109977302</a></span>
         <p>10.12, Table 10-237: on the S7-1200 the common codes 8x22–8x25, 8x28–8x30 and 8x3A are confirmed.</p></li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>Networks</h3>
+    <ul class="docs">
+      <li><b>ET 200M</b><span>Operating Instructions, 04/2022, EWA-4NEB7806006-09, <a href="https://support.industry.siemens.com/cs/ww/en/view/1142798" target="_blank" rel="noopener">SIOS 1142798</a></span>
+        <p>9.1.3: diagnostic bytes of a slave, slot numbers, channel errors (tables 9-8 and 9-9), H status, interrupts. With a slave of another manufacturer the bytes from 6 on may mean something else.</p></li>
+      <li><b>TIA Portal Information System</b><span>STEP 7 online help, version V21.1, 11/2026</span>
+        <p>DP slave diagnostics: names of the bits. Assigning addresses and names to PROFINET devices: rules of a name. Setting the watchdog time: at most 1.92 s. What you should know about media redundancy: a watchdog over 200 ms.</p></li>
+      <li><b>PROFINET with STEP 7</b><span>Function Manual, 11/2026, A5E03444486-AR, <a href="https://support.industry.siemens.com/cs/ww/en/view/49948856" target="_blank" rel="noopener">SIOS 49948856</a></span>
+        <p>5.1: update time and watchdog. 8.4: rules of an MRP ring.</p></li>
+      <li><b>Communication</b><span>Function Manual, 11/2026, A5E03735815-AP, <a href="https://support.industry.siemens.com/cs/ww/en/view/59192925" target="_blank" rel="noopener">SIOS 59192925</a></span>
+        <p>Table 6-3: ports of the CPUs S7-1500, ET 200 and S7-1200 G2 from V4.2.</p></li>
     </ul>
   </div>
   <div class="card">
@@ -5998,7 +6101,7 @@ textarea {
       <button class="switch" id="awake" type="button" role="switch" aria-checked="false" aria-labelledby="awakeT"></button>
     </div>
     <div class="m-item m-line">
-      <span>Commissioning Tool<small>Version 1.23 (24.12.2026)</small><small id="updateMsg" role="status"></small></span>
+      <span>Commissioning Tool<small>Version 1.24 (24.12.2026)</small><small id="updateMsg" role="status"></small></span>
       <button class="btn" id="update" type="button" hidden>Check</button>
     </div>
     <div class="m-item">
@@ -6603,7 +6706,7 @@ const SCN = [
 <script>
 /* A menu of tiles and the sections behind it. This block switches them and carries an object and its settings between the calculator and the sandbox */
 window.pidApp = (() => {
-  const VIEWS = ['home', 'tune', 'box', 'ref', 'signal', 'types', 'wiring', 'tools', 'proto', 'codes', 'diag', 'src'],
+  const VIEWS = ['home', 'tune', 'box', 'ref', 'signal', 'types', 'wiring', 'tools', 'proto', 'codes', 'nets', 'diag', 'src'],
     PID = ['tune', 'box', 'ref'],
     root = document.documentElement;
   const nice = (x) => {
@@ -7001,7 +7104,27 @@ window.pidApp = (() => {
     });
     return disarm;
   }
-  return { show, start, choices, choose, chosen, unit, named, fixed, fill, twice, canTry, tryOut, calculate, about, dec };
+  /* The verdict under the fields: a coloured word and a sentence, hidden while there is nothing to say */
+  function pill(id, [kind, name, say] = ['', '', '']) {
+    const p = document.getElementById(id + 'Pill');
+    p.className = 'pill ' + kind;
+    p.textContent = name;
+    document.getElementById(id + 'Say').textContent = say;
+    p.parentNode.hidden = !name;
+  }
+  /* A line of a list: a code with something small under it, then a tag, the meaning and more in grey. "S7-1500" is not broken at its hyphen */
+  function entry({ code, sub, tag, text, more }) {
+    const el = (name, t) => Object.assign(document.createElement(name), { textContent: t.replace(/(S7-)(?=\d)/g, '$1\u2060') });
+    const li = document.createElement('li'),
+      about = document.createElement('div');
+    li.append(el('b', code), about);
+    if (sub) li.firstChild.append(el('small', sub));
+    if (tag) about.append(el('small', tag));
+    about.append(el('p', text));
+    for (const t of [more].flat()) if (t) about.append(el('p', t));
+    return li;
+  }
+  return { show, start, choices, choose, chosen, unit, named, fixed, fill, twice, pill, entry, canTry, tryOut, calculate, about, dec };
 })();
 </script>
 <script>
@@ -9997,12 +10120,7 @@ const TC = {
     $(id).value = isFinite(x) ? local(String(+x.toPrecision(digits))) : '';
   };
   const bad = (id, on) => (on ? $(id).setAttribute('aria-invalid', 'true') : $(id).removeAttribute('aria-invalid'));
-  const pill = (id, [kind, name, say] = ['', '', '']) => {
-    $(id + 'Pill').className = 'pill ' + kind;
-    $(id + 'Pill').textContent = name;
-    $(id + 'Say').textContent = say;
-    $(id + 'Pill').parentNode.hidden = !name;
-  };
+  const { pill } = app;
 
   /* base = (x − zero) · k; a mass becomes a volume by the density */
   function units() {
@@ -10905,18 +11023,14 @@ const ERRORS = {
     return rows.filter((r) => r.all.some((c) => fits(c, d)));
   }
 
-  const el = (tag, text) => Object.assign(document.createElement(tag), { textContent: text });
-  function row(r, d) {
-    const li = document.createElement('li'),
-      code = li.appendChild(el('b', r.code)),
-      about = li.appendChild(document.createElement('div'));
-    if (now.set === 's7' && r.code.length < 4) code.append(el('small', '16#' + r.all[0]));
-    if (r.tag) about.append(el('small', r.tag));
-    about.append(el('p', r.text));
-    if (r.check) about.append(el('p', r.check));
-    if (r.code[1] === 'x' && d.length > 1) about.append(el('p', `Parameter number: ${parseInt(d[1], 16)}`));
-    return li;
-  }
+  const row = (r, d) =>
+    app.entry({
+      code: r.code,
+      sub: now.set === 's7' && r.code.length < 4 && '16#' + r.all[0],
+      tag: r.tag,
+      text: r.text,
+      more: [r.check, r.code[1] === 'x' && d.length > 1 && `Parameter number: ${parseInt(d[1], 16)}`],
+    });
   function render() {
     const typed = $('ecCode').value,
       d = digits(typed),
@@ -10956,6 +11070,271 @@ const ERRORS = {
     const d = JSON.parse(localStorage.getItem(KEY));
     app.chosen('codes', now, d);
     $('ecCode').value = String(d.code ?? '');
+  } catch (e) {}
+  render();
+}
+/* Networks: the diagnostic bytes of a PROFIBUS slave in words, the rules of PROFINET names, the watchdog against MRP, ports of a CPU.
+   The bytes are from "ET 200M Operating Instructions", 9.1.3; the names of the bits are those of STEP 7 */
+{
+  const $ = (id) => document.getElementById(id),
+    KEY = 'pid-nets',
+    app = window.pidApp,
+    { toNum } = window.pidTune,
+    now = { part: 'dp' },
+    START = { ntDp: '', ntName: '', ntUpd: '2', ntMiss: '3' };
+
+  /* ---------- PROFIBUS ---------- */
+  /* Station status 1 to 3, [bit, name, meaning, what to do, own]: "own" are the bits that are seen while all is well */
+  const STATION = [
+    [0, 'StationNonExistent', 'The slave does not answer on the bus.', 'Check the address, the connector, the power supply, the repeater.'],
+    [1, 'StationNotReady', 'The slave is not ready for data exchange.', 'Wait until it has started up.'],
+    [2, 'SlaveConfigCheckFault', 'The configuration in the project differs from the slave.', 'Compare the station type and the modules.'],
+    [3, 'ExtDiagMessage', 'There is detailed diagnostic data.', 'See the bytes from 6 on.'],
+    [4, 'ServiceNotSupported', 'The slave does not support this function.', 'Check the project: SYNC, FREEZE.'],
+    [5, 'InvalidSlaveResponse', 'The master did not understand the answer of the slave.', 'Check the bus.'],
+    [6, 'ParameterFault', 'The slave did not accept the parameters.', 'Compare the station type and the parameters.'],
+    [7, 'MasterLock', 'Another master assigned the parameters of the slave.', 'Its address is in byte 3. If a programming device reads the bytes, the bit is always 1.'],
+    [8, 'ParameterRequest', 'The slave waits for new parameters.'],
+    [9, 'StaticDiag', 'The slave is starting up and does not transfer data yet.'],
+    [10, 'StatusFromSlave', 'The bytes were read from the slave.', '', 'own'],
+    [11, 'WatchdogOn', 'The watchdog is on.', '', 'own'],
+    [12, 'FreezeMode', 'The command FREEZE was received: the inputs are frozen.', '', 'own'],
+    [13, 'SyncMode', 'The command SYNC was received: the outputs change on command.', '', 'own'],
+    [15, 'SlaveDeactivated', 'The slave is deactivated, the master does not poll it.'],
+    [23, 'ExtDataOverflow', 'There are more messages than the diagnostic data can hold.'],
+  ];
+  const TYPE = { 0x801d: 'IM 153, IM 153-1', 0x801e: 'IM 153-2', 0x8071: 'IM 153-2 FO' };
+  /* Error types of a channel, tables 9-8 and 9-9 */
+  const FAULT = {
+    1: ['short circuit', 'Check the wires of the sensor or the output.'],
+    2: ['supply voltage below the tolerance', 'Check the power supply.'],
+    3: ['supply voltage above the tolerance', 'Check the power supply.'],
+    4: ['overload of the output', 'Compare the load with the module.'],
+    5: ['overtemperature of the output', 'Compare the load with the module.'],
+    6: ['wire break', 'Check the wires of the sensor or the load.'],
+    7: ['value above the range', 'Compare the sensor and the range of the module.'],
+    8: ['value below the range', 'Compare the sensor and the range of the module.'],
+    9: ['fault', 'Check the supply of the load and the sensor, and the shield. If they are fine, replace the module.'],
+    16: ['parameter error', 'Check the parameters and the calibration of the module.'],
+    17: ['encoder or load voltage missing', 'Check the external supply of the module.'],
+    18: ['fuse blown', 'Replace the fuse.'],
+    19: ['PROFIsafe communication error', 'Check the communication path to the F-CPU.'],
+    20: ['ground error', 'Check the M wire and the potential difference.'],
+    21: ['reference channel error', 'Replace the module with the reference channel.'],
+    22: ['hardware interrupt lost', 'The interrupts come faster than they are processed.'],
+    23: ['warning: close to a limit', 'For example, speed or load current.'],
+    24: ['switch-off', 'Remove the cause and acknowledge.'],
+    25: ['fail-safe switch-off', 'Remove the cause of the switch-off.'],
+    26: ['external error', 'Check the sensor, the actuator and the wires.'],
+    27: ['unclear error'],
+  };
+  /* Data record 0 of a diagnostic interrupt, figure 9-9: bits of its four bytes */
+  const RECORD = {
+    0: 'module faulty',
+    1: 'internal error',
+    2: 'external error',
+    3: 'channel error',
+    4: 'external supply missing',
+    5: 'front connector missing',
+    6: 'module without parameters',
+    7: 'wrong parameters',
+    16: 'range module or memory module missing or wrong',
+    17: 'communication disturbed',
+    18: 'module in STOP',
+    19: 'cycle monitoring tripped',
+    20: 'internal supply failed',
+    21: 'battery exhausted',
+    22: 'backup supply failed',
+    24: 'rack failure',
+    25: 'processor failure',
+    26: 'EPROM error',
+    27: 'RAM error',
+    28: 'ADC or DAC error',
+    29: 'fuse blown',
+    30: 'hardware interrupt lost',
+  };
+  const REDUNDANT = [
+    'disabled',
+    'enabled',
+    'faulty',
+    'in data exchange',
+    'master state CLEAR',
+    'baud rate found',
+    'output hold time running',
+  ];
+  const MODULE = ['', 'faulty', 'wrong module', 'no module'];
+  const INTERRUPT = { 1: 'Diagnostic interrupt', 2: 'Hardware interrupt', 3: 'Module removed', 4: 'Module inserted' };
+  const SIDE = { 1: 'input', 2: 'output', 3: 'input and output' };
+
+  const bits = (bytes, names) =>
+    bytes.flatMap((b, i) => [0, 1, 2, 3, 4, 5, 6, 7].filter((k) => (b >> k) & 1 && names[8 * i + k]).map((k) => names[8 * i + k]));
+  const hex = (n) => n.toString(16).toUpperCase().padStart(2, '0');
+
+  /* 00 0C 00, 000C00, B#16#00, a dump with addresses before a colon; null where it is not hexadecimal */
+  function bytesOf(typed) {
+    const list = typed
+      .toUpperCase()
+      .replace(/(B|W|DW)?#?16#|\b0X|\b[0-9A-F]+:/g, ' ')
+      .split(/[\s,;.]+/)
+      .filter(Boolean)
+      .flatMap((w) => (w.length < 3 ? [w] : w.match(/..?/g)));
+    return list.every((w) => /^[0-9A-F]{1,2}$/.test(w)) ? list.map((w) => parseInt(w, 16)) : null;
+  }
+  const stationRow = ([bit, tag, text, more, own]) => ({ code: `${bit >> 3}.${bit % 8}`, tag, text, more, bad: !own });
+  function decode(b) {
+    const out = STATION.filter(([bit]) => (b[bit >> 3] >> (bit % 8)) & 1).map(stationRow);
+    const add = (from, to, text, more, bad = true) => out.push({ code: from === to ? `${from}` : `${from}–${to}`, text, more, bad });
+    if (b.length > 3) add(3, 3, b[3] === 255 ? 'No master has assigned parameters to the slave.' : `Address of the master: ${b[3]}`, '', b[3] === 255);
+    if (b.length > 5) {
+      const id = 256 * b[4] + b[5];
+      add(4, 5, `Slave type: ${hex(b[4])}${hex(b[5])}${TYPE[id] ? ', ' + TYPE[id] : ''}`, '', false);
+    }
+    /* Blocks: the two high bits of the first byte tell the kind, the others the length */
+    for (let i = 6; i < b.length;) {
+      const kind = b[i] >> 6,
+        size = kind === 2 ? 3 : kind === 3 ? 1 : b[i] & 63,
+        end = i + size - 1,
+        x = b.slice(i, end + 1);
+      if (!size || end >= b.length) {
+        add(i, b.length - 1, 'The block is incomplete: fewer bytes than its start says.');
+        break;
+      }
+      if (kind === 1) {
+        const slots = x.slice(1).flatMap((v, j) => [0, 1, 2, 3, 4, 5, 6, 7].filter((k) => (v >> k) & 1).map((k) => 8 * j + k + 1));
+        if (slots.length) add(i, end, `Error in the slots: ${slots.join(', ')}`, 'A module is removed, wrong, not available or reports an error.');
+        else add(i, end, 'No errors at the modules.', '', false);
+      } else if (kind === 2) {
+        const [name, more] = FAULT[x[2] & 31] || [`error code ${x[2] & 31}`];
+        add(i, end, `Slot ${(x[0] & 63) + 1}, channel ${x[1] & 63}${SIDE[x[1] >> 6] ? ', ' + SIDE[x[1] >> 6] : ''}: ${name}`, more);
+      } else if (kind === 0 && x[1] === 0x82) {
+        const states = x.slice(4).flatMap((v, j) => [0, 1, 2, 3].map((k) => [4 * j + k + 1, (v >> (2 * k)) & 3]));
+        const wrong = states.filter(([, s]) => s);
+        if (wrong.length)
+          add(i, end, wrong.map(([slot, s]) => `Slot ${slot}: ${MODULE[s]}`).join('. '), 'The data of these modules is invalid.');
+        else add(i, end, 'Module status: all are fine.', '', false);
+      } else if (kind === 0 && (x[1] === 0x9e || x[1] === 0x9f) && size > 7) {
+        const im = (v) => bits([v], REDUNDANT).join(', ') || 'no data';
+        const from = x[7] & 1 ? 'left' : 'right';
+        add(i, end, `IM 153-2 (${from}): ${im(x[5])}`, `The other IM 153-2: ${im(x[6])}`, !!((x[5] | x[6]) & 4));
+      } else if (kind === 0 && INTERRUPT[x[1]] && size > 3) {
+        const gone = x[1] === 1 && (x[3] & 3) === 2,
+          cause = x[1] === 1 ? bits(x.slice(4, 8), RECORD).join(', ') : '';
+        add(i, end, `${INTERRUPT[x[1]]}, slot ${x[2]}${gone ? ': error gone' : ''}`, cause && 'Cause: ' + cause, x[1] === 1 && !gone);
+      } else if (kind < 3) add(i, end, `Data of the manufacturer: ${x.slice(1).map(hex).join(' ')}`, 'See the documentation of the device.', false);
+      i = end + 1;
+    }
+    return out;
+  }
+  function slave() {
+    const typed = $('ntDp').value,
+      b = bytesOf(typed),
+      wrong = typed.trim() && (!b || b.length < 6);
+    if (wrong) $('ntDp').setAttribute('aria-invalid', 'true');
+    else $('ntDp').removeAttribute('aria-invalid');
+    const rows = b?.length ? decode(b) : STATION.map(stationRow);
+    app.pill(
+      'ntDp',
+      !typed.trim()
+        ? undefined
+        : !b
+          ? ['bad', 'Not HEX', 'Only the digits 0–9 and the letters A–F are allowed.']
+          : b.length < 6
+            ? ['warn', 'Too few bytes', `Entered: ${b.length}, at least 6 are needed.`]
+            : rows.some((r) => r.bad)
+              ? ['bad', 'Error', '']
+              : ['good', 'No errors', ''],
+    );
+    $('ntDpList').replaceChildren(...rows.map(app.entry));
+  }
+
+  /* ---------- PROFINET ---------- */
+  /* What breaks the rules of a name (IEC 61158-6-10 as the help of STEP 7 gives them) */
+  function faultsOf(name) {
+    const out = [],
+      parts = name.split('.');
+    if (/\p{Lu}/u.test(name)) out.push('capital letters');
+    if (/\p{Script=Cyrillic}/u.test(name)) out.push('Cyrillic letters');
+    if (/_/.test(name)) out.push('underscore');
+    if (/\s/.test(name)) out.push('space');
+    if (/[^\w\p{Script=Cyrillic}.\s-]/u.test(name)) out.push('other characters');
+    if (/^\d/.test(name)) out.push('starts with a digit');
+    if (/^-|-$/.test(name)) out.push('hyphen at an end');
+    if (parts.some((p) => !p)) out.push('nothing between dots');
+    if (name.length > 240) out.push(`length ${name.length}`);
+    if (parts.some((p) => p.length > 63)) out.push('a part is longer than 63');
+    if (/^\d{1,3}(\.\d{1,3}){3}$/.test(name)) out.push('looks like an IP address');
+    if (/^port-\d{3}(-\d{5})?/.test(name)) out.push('start with port-');
+    return out;
+  }
+  function name() {
+    const n = $('ntName').value.trim(),
+      wrong = faultsOf(n);
+    app.pill('ntName', !n ? undefined : wrong.length ? ['bad', 'Not valid', wrong.join(', ')] : ['good', 'Valid', '']);
+  }
+  /* A ring needs up to 200 ms to close, and a watchdog is at most 1.92 s */
+  function watchdog() {
+    const upd = toNum($('ntUpd').value),
+      miss = toNum($('ntMiss').value),
+      okUpd = upd > 0 && upd <= 512,
+      okMiss = Number.isInteger(miss) && miss > 0 && miss < 256,
+      t = +(upd * miss).toFixed(3);
+    for (const [id, good] of [
+      ['ntUpd', okUpd],
+      ['ntMiss', okMiss],
+    ])
+      if (good) $(id).removeAttribute('aria-invalid');
+      else $(id).setAttribute('aria-invalid', 'true');
+    $('ntWd').textContent = okUpd && okMiss ? String(t).replace('.', app.dec) : '—';
+    const need = Math.floor(200 / upd + 1e-9) + 1;
+    $('ntMrp').textContent = okUpd ? String(need) : '—';
+    app.pill(
+      'ntWd',
+      !okUpd || !okMiss
+        ? undefined
+        : t > 1920
+          ? ['bad', 'Too high', 'The watchdog cannot be longer than 1920 ms.']
+          : t > 200
+            ? ['good', 'Enough for MRP', 'A break of the ring will not interrupt the exchange.']
+            : ['warn', 'Too short for MRP', 'A ring needs more than 200 ms.'],
+    );
+  }
+
+  /* ---------- ports of an S7-1500 CPU: "Communication", table 6-3 ---------- */
+  const PORTS = [
+    ['102', 'TCP', 'TIA Portal and HMI over the S7 protocol', 'Always on.'],
+    ['102', 'TCP', 'PUT and GET', 'Off, switched on in the CPU properties.'],
+    ['443', 'TCP', 'Web server, HTTPS', 'Off, switched on in the CPU properties.'],
+    ['80', 'TCP', 'Web server, HTTP', 'Off, switched on in the CPU properties.'],
+    ['502', 'TCP', 'Modbus TCP', 'Off, opened by MB_SERVER and MB_CLIENT.'],
+    ['4840', 'TCP', 'OPC UA', 'Off, switched on in the CPU properties.'],
+    ['2000–5000', 'TCP, UDP', 'TSEND, TRCV and others, the recommended range', 'Opened by the program or the project.'],
+    ['34964', 'UDP', 'PROFINET, discovery and connection', 'Always on, from V4.2 only together with PROFINET IO.'],
+    ['49152–65535', 'TCP, UDP', 'Ports the CPU chooses by itself', 'For connections without a local port of their own.'],
+    ['161', 'UDP', 'SNMP', 'Off from V3.0, on before.'],
+    ['123', 'UDP', 'NTP, port of the server', 'Off, switched on in the CPU properties.'],
+    ['53', 'UDP', 'DNS, port of the server', 'Off, switched on in the CPU properties.'],
+    ['67, 68', 'UDP', 'DHCP, ports of the server and the CPU', 'Off, switched on in the CPU properties.'],
+    ['25, 465, 587', 'TCP', 'E-mail, ports of the server: open, TLS, STARTTLS', 'Opened by TMAIL_C.'],
+    ['6514, 514', 'TCP, UDP', 'Syslog, ports of the server: TLS and open', 'Off, switched on in the CPU properties.'],
+  ];
+  $('ntPorts').replaceChildren(...PORTS.map(([code, tag, text, more]) => app.entry({ code, tag, text, more })));
+
+  function render() {
+    app.choose('nets', now);
+    slave();
+    name();
+    watchdog();
+    try {
+      localStorage.setItem(KEY, JSON.stringify({ ...now, v: Object.fromEntries(Object.keys(START).map((id) => [id, $(id).value])) }));
+    } catch (e) {}
+  }
+  $('nets').addEventListener('input', render);
+  app.choices('nets', now, render);
+  for (const id in START) $(id).value = START[id];
+  try {
+    const d = JSON.parse(localStorage.getItem(KEY));
+    app.chosen('nets', now, d);
+    for (const id in START) if (typeof d.v[id] === 'string') $(id).value = d.v[id];
   } catch (e) {}
   render();
 }
@@ -16395,7 +16774,7 @@ window.pidApp.start();
 <script>
 /* The site as an installed app: opens without a network, takes a new version in the background */
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-  const sw = navigator.serviceWorker, bar = document.getElementById('newVer'), build = '146a67e88858';
+  const sw = navigator.serviceWorker, bar = document.getElementById('newVer'), build = 'dbe47bf97fd4';
   let checked = Date.now();
   bar.querySelector('button').addEventListener('click', () => location.reload()); /* the inputs are saved, nothing is lost */
   /* The page compares its build with the one that is ready for the next start. The event alone is not enough:
@@ -16565,6 +16944,7 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
         'pid-tools',
         'pid-proto',
         'pid-codes',
+        'pid-nets',
         'pid-diag',
       ])
         localStorage.removeItem(k);

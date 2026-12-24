@@ -10023,3 +10023,570 @@ S7 communication: GET, PUT. Open User Communication: TSEND_C, TRCV_C, TCON, TDIS
 
 10.12, Table 10-237: на S7-1200 подтверждены общие коды 8x22–8x25, 8x28–8x30 и 8x3A.
 10.12, Table 10-237: on the S7-1200 the common codes 8x22–8x25, 8x28–8x30 and 8x3A are confirmed.
+
+<b>Сети</b>
+<b>Networks</b>
+
+Slave, имена, MRP и порты
+Slave, names, MRP and ports
+
+Сети
+Networks
+
+Раздел
+Section
+
+Порты
+Ports
+
+<b>Диагностика slave, HEX</b
+<b>Slave diagnostics, HEX</b
+
+<b>Имя устройства</b>
+<b>Device name</b>
+
+Символы
+Characters
+
+a–z, 0–9, дефис и точка
+a–z, 0–9, hyphen and dot
+
+до 240, между точками до 63
+up to 240, between dots up to 63
+
+Начало
+Start
+
+не цифра и не дефис, в конце тоже не дефис
+no digit and no hyphen, no hyphen at the end either
+
+Нельзя
+Not allowed
+
+вид 1.2.3.4 и начало port-001
+the form 1.2.3.4 and a start with port-001
+
+неподходящее имя меняет сам, в устройство идёт Converted name
+changes a wrong name by itself, the device gets the Converted name
+
+Контроль связи
+Watchdog
+
+<b>Обновление, мс</b>
+<b>Update time, ms</b>
+
+<b>Циклов без данных</b>
+<b>Missed cycles</b>
+
+<b>Watchdog, мс</b>
+<b>Watchdog, ms</b>
+
+<b>Циклов для MRP</b>
+<b>Cycles for MRP</b>
+
+Кольцо MRP
+MRP ring
+
+до 50, соединены кольцевыми портами
+up to 50, connected by their ring ports
+
+Менеджер
+Manager
+
+один Manager. Или один или несколько Manager (auto), тогда без Manager. Остальные Client
+one Manager. Or one or several Manager (auto), then no Manager. The others are Client
+
+Обрыв
+Break
+
+связь восстанавливается обычно меньше чем за 200 мс
+the connection is restored typically in less than 200 ms
+
+Загрузка
+Download
+
+разомкнуть кольцо, загрузить все устройства, дождаться обмена, замкнуть
+open the ring, load all devices, wait for the data exchange, close it
+
+вместе с MRP нельзя, для него есть MRPD
+not together with MRP, use MRPD for it
+
+9.1.3: байты диагностики slave, номера слотов, ошибки каналов (таблицы 9-8 и 9-9), H status, прерывания. У slave другого изготовителя байты с 6 могут значить другое.
+9.1.3: diagnostic bytes of a slave, slot numbers, channel errors (tables 9-8 and 9-9), H status, interrupts. With a slave of another manufacturer the bytes from 6 on may mean something else.
+
+DP slave diagnostics: названия битов. Assigning addresses and names to PROFINET devices: правила имени. Setting the watchdog time: не больше 1,92 с. What you should know about media redundancy: watchdog больше 200 мс.
+DP slave diagnostics: names of the bits. Assigning addresses and names to PROFINET devices: rules of a name. Setting the watchdog time: at most 1.92 s. What you should know about media redundancy: a watchdog over 200 ms.
+
+5.1: время обновления и watchdog. 8.4: правила кольца MRP.
+5.1: update time and watchdog. 8.4: rules of an MRP ring.
+
+Table 6-3: порты CPU S7-1500, ET 200 и S7-1200 G2 с версии V4.2.
+Table 6-3: ports of the CPUs S7-1500, ET 200 and S7-1200 G2 from V4.2.
+
+Slave не отвечает на шине.
+The slave does not answer on the bus.
+
+Проверьте адрес, разъём, питание, повторитель.
+Check the address, the connector, the power supply, the repeater.
+
+Slave не готов к обмену.
+The slave is not ready for data exchange.
+
+Подождите, пока он запустится.
+Wait until it has started up.
+
+Конфигурация в проекте не совпала со slave.
+The configuration in the project differs from the slave.
+
+Сверьте тип станции и модули.
+Compare the station type and the modules.
+
+Есть подробная диагностика.
+There is detailed diagnostic data.
+
+Смотрите байты с 6.
+See the bytes from 6 on.
+
+Slave не поддерживает эту функцию.
+The slave does not support this function.
+
+Проверьте проект: SYNC, FREEZE.
+Check the project: SYNC, FREEZE.
+
+Мастер не понял ответ slave.
+The master did not understand the answer of the slave.
+
+Проверьте шину.
+Check the bus.
+
+Slave не принял параметры.
+The slave did not accept the parameters.
+
+Сверьте тип станции и параметры.
+Compare the station type and the parameters.
+
+Параметры slave загрузил другой мастер.
+Another master assigned the parameters of the slave.
+
+Его адрес в байте 3. Если байты читает программатор, бит всегда 1.
+Its address is in byte 3. If a programming device reads the bytes, the bit is always 1.
+
+Slave ждёт новых параметров.
+The slave waits for new parameters.
+
+Slave запускается, данные пока не передаёт.
+The slave is starting up and does not transfer data yet.
+
+Байты прочитаны из slave.
+The bytes were read from the slave.
+
+Контроль связи включён.
+The watchdog is on.
+
+Принята команда FREEZE: входы заморожены.
+The command FREEZE was received: the inputs are frozen.
+
+Принята команда SYNC: выходы меняются по команде.
+The command SYNC was received: the outputs change on command.
+
+Slave отключён, мастер его не опрашивает.
+The slave is deactivated, the master does not poll it.
+
+Сообщений больше, чем помещается в диагностику.
+There are more messages than the diagnostic data can hold.
+
+короткое замыкание
+short circuit
+
+Проверьте провода датчика или выхода.
+Check the wires of the sensor or the output.
+
+напряжение питания ниже допуска
+supply voltage below the tolerance
+
+Проверьте питание.
+Check the power supply.
+
+напряжение питания выше допуска
+supply voltage above the tolerance
+
+перегрузка выхода
+overload of the output
+
+Сверьте нагрузку с модулем.
+Compare the load with the module.
+
+перегрев выхода
+overtemperature of the output
+
+обрыв провода
+wire break
+
+Проверьте провода датчика или нагрузки.
+Check the wires of the sensor or the load.
+
+значение выше диапазона
+value above the range
+
+Сверьте датчик и диапазон модуля.
+Compare the sensor and the range of the module.
+
+значение ниже диапазона
+value below the range
+
+неисправность
+fault
+
+Проверьте питание нагрузки и датчика, экран. Если они в порядке, замените модуль.
+Check the supply of the load and the sensor, and the shield. If they are fine, replace the module.
+
+ошибка параметров
+parameter error
+
+Проверьте параметры модуля и калибровку.
+Check the parameters and the calibration of the module.
+
+нет напряжения датчика или нагрузки
+encoder or load voltage missing
+
+Проверьте внешнее питание модуля.
+Check the external supply of the module.
+
+перегорел предохранитель
+fuse blown
+
+Замените предохранитель.
+Replace the fuse.
+
+ошибка связи PROFIsafe
+PROFIsafe communication error
+
+Проверьте путь связи с F-CPU.
+Check the communication path to the F-CPU.
+
+ошибка заземления
+ground error
+
+Проверьте провод M и разность потенциалов.
+Check the M wire and the potential difference.
+
+ошибка опорного канала
+reference channel error
+
+Замените модуль с опорным каналом.
+Replace the module with the reference channel.
+
+потеряно hardware interrupt
+hardware interrupt lost
+
+Прерывания приходят чаще, чем обрабатываются.
+The interrupts come faster than they are processed.
+
+предупреждение: близко к пределу
+warning: close to a limit
+
+Например, скорость или ток нагрузки.
+For example, speed or load current.
+
+отключение
+switch-off
+
+Устраните причину и квитируйте.
+Remove the cause and acknowledge.
+
+безопасное отключение
+fail-safe switch-off
+
+Устраните причину отключения.
+Remove the cause of the switch-off.
+
+Проверьте датчик, исполнительный механизм и провода.
+Check the sensor, the actuator and the wires.
+
+неясная ошибка
+unclear error
+
+модуль неисправен
+module faulty
+
+ошибка канала
+channel error
+
+нет внешнего питания
+external supply missing
+
+нет фронтштекера
+front connector missing
+
+модуль не параметрирован
+module without parameters
+
+неверные параметры
+wrong parameters
+
+нет или не тот модуль диапазона, модуль памяти
+range module or memory module missing or wrong
+
+нарушена связь
+communication disturbed
+
+модуль в STOP
+module in STOP
+
+сработал контроль цикла
+cycle monitoring tripped
+
+нет внутреннего питания
+internal supply failed
+
+разряжена батарея
+battery exhausted
+
+отказ буферного питания
+backup supply failed
+
+отказ стойки
+rack failure
+
+отказ процессора
+processor failure
+
+ошибка EPROM
+EPROM error
+
+ошибка RAM
+RAM error
+
+ошибка АЦП или ЦАП
+ADC or DAC error
+
+отключён
+disabled
+
+включён
+enabled
+
+неисправен
+faulty
+
+в обмене данными
+in data exchange
+
+скорость шины найдена
+baud rate found
+
+идёт удержание выходов
+output hold time running
+
+не тот модуль
+wrong module
+
+модуля нет
+no module
+
+Модуль вынут
+Module removed
+
+Модуль вставлен
+Module inserted
+
+вход
+input
+
+вход и выход
+input and output
+
+Ни один мастер slave не параметрировал.
+No master has assigned parameters to the slave.
+
+Адрес мастера:
+Address of the master:
+
+Тип slave:
+Slave type:
+
+Блок не полный: байтов меньше, чем указано в его начале.
+The block is incomplete: fewer bytes than its start says.
+
+Ошибка в слотах:
+Error in the slots:
+
+Модуль вынут, не тот, недоступен или сообщает об ошибке.
+A module is removed, wrong, not available or reports an error.
+
+По модулям ошибок нет.
+No errors at the modules.
+
+код ошибки
+error code
+
+Слот
+Slot
+
+, канал
+, channel
+
+Данные этих модулей недействительны.
+The data of these modules is invalid.
+
+Состояние модулей: все исправны.
+Module status: all are fine.
+
+нет данных
+no data
+
+левый
+left
+
+правый
+right
+
+Второй IM 153-2:
+The other IM 153-2:
+
+, слот
+, slot
+
+: ошибка ушла
+: error gone
+
+Причина:
+Cause:
+
+Данные изготовителя:
+Data of the manufacturer:
+
+Не HEX
+Not HEX
+
+Нужны цифры 0–9 и буквы A–F.
+Only the digits 0–9 and the letters A–F are allowed.
+
+Мало байтов
+Too few bytes
+
+Введено
+Entered:
+
+, нужно не меньше 6.
+, at least 6 are needed.
+
+Есть ошибка
+Error
+
+Ошибок нет
+No errors
+
+заглавные буквы
+capital letters
+
+русские буквы
+Cyrillic letters
+
+подчёркивание
+underscore
+
+пробел
+space
+
+другие символы
+other characters
+
+начинается с цифры
+starts with a digit
+
+дефис с краю
+hyphen at an end
+
+пусто между точками
+nothing between dots
+
+длина
+length
+
+часть длиннее 63
+a part is longer than 63
+
+похоже на IP-адрес
+looks like an IP address
+
+начало port-
+start with port-
+
+Не подходит
+Not valid
+
+Подходит
+Valid
+
+Watchdog не может быть больше 1920 мс.
+The watchdog cannot be longer than 1920 ms.
+
+Для MRP хватает
+Enough for MRP
+
+Обрыв кольца не прервёт обмен.
+A break of the ring will not interrupt the exchange.
+
+Для MRP мало
+Too short for MRP
+
+В кольце нужно больше 200 мс.
+A ring needs more than 200 ms.
+
+TIA Portal и HMI по протоколу S7
+TIA Portal and HMI over the S7 protocol
+
+Включён всегда.
+Always on.
+
+PUT и GET
+PUT and GET
+
+Выключен, включается в свойствах CPU.
+Off, switched on in the CPU properties.
+
+Выключен, открывают MB_SERVER и MB_CLIENT.
+Off, opened by MB_SERVER and MB_CLIENT.
+
+TSEND, TRCV и другие, рекомендованный диапазон
+TSEND, TRCV and others, the recommended range
+
+Открывает программа или проект.
+Opened by the program or the project.
+
+PROFINET, поиск и соединение
+PROFINET, discovery and connection
+
+Включён всегда, с версии V4.2 только вместе с PROFINET IO.
+Always on, from V4.2 only together with PROFINET IO.
+
+Порты, которые CPU выбирает сам
+Ports the CPU chooses by itself
+
+Для соединений, где свой порт не задан.
+For connections without a local port of their own.
+
+С версии V3.0 выключен, раньше включён.
+Off from V3.0, on before.
+
+NTP, порт сервера
+NTP, port of the server
+
+DNS, порт сервера
+DNS, port of the server
+
+DHCP, порты сервера и CPU
+DHCP, ports of the server and the CPU
+
+Почта, порты сервера: открытый, TLS, STARTTLS
+E-mail, ports of the server: open, TLS, STARTTLS
+
+Открывает TMAIL_C.
+Opened by TMAIL_C.
+
+Syslog, порты сервера: TLS и открытый
+Syslog, ports of the server: TLS and open
+
+Прочитать
+Read with

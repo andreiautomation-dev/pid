@@ -10,7 +10,7 @@
   --accent-ink: #ffffff;
   --amber: #b86e00;
   --good: #1f7a4a;
-  --warn: #a86200;
+  --warn: #9c5a00;
   --bad: #b3261e;
   --good-bg: #e2f3e9;
   --warn-bg: #fbeed8;
@@ -69,7 +69,7 @@
   --accent-ink: #ffffff;
   --amber: #b86e00;
   --good: #1f7a4a;
-  --warn: #a86200;
+  --warn: #9c5a00;
   --bad: #b3261e;
   --good-bg: #e2f3e9;
   --warn-bg: #fbeed8;
@@ -596,7 +596,7 @@ ol.steps li::before {
   cursor: pointer;
 }
 .seg button:last-child {
-  border-right: 0;
+  border-right-color: transparent;
 }
 .seg button[aria-pressed='true'] {
   background: var(--ink);
@@ -1787,7 +1787,8 @@ select.usel {
 /* Results that are only read: a caption above a number, as at the fields */
 .outs {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
   gap: 10px;
   text-align: center;
 }
@@ -2001,6 +2002,10 @@ select.usel {
 .errs li:last-child {
   padding-bottom: 0;
   border-bottom: 0;
+}
+#ntDp {
+  field-sizing: content;
+  overflow: auto;
 }
 .errs b {
   font: 600 0.95rem var(--f-mono);

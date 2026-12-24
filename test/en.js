@@ -209,7 +209,7 @@ const ok = (n, c, x = '') => {
     ok('дробные числа с точкой', !comma.size, [...comma].slice(0, 8).join(' | '));
     ok('числа те же, что на русской странице', !differ.length, differ.slice(0, 9).join(' | '));
     const kept = await ru.evaluate(() => {
-      const docs = document.getElementById('src').textContent;
+      const docs = document.getElementById('src').textContent + document.getElementById('ntDpList').textContent; /* editions, bits */
       return window.said().filter((s) => /\d\.\d/.test(s) && !docs.includes(s)).length;
     });
     ok('на русской странице запятая осталась', kept < 40, kept + ' строк с точкой: версии и адреса блоков');
@@ -300,7 +300,7 @@ const ok = (n, c, x = '') => {
     for (const width of [320, 360, 768]) {
       const p = await open(at + 'en.html', { view: { width, height: 740 } });
       const wide = [];
-      for (const v of ['home', 'tune', 'box', 'ref', 'signal', 'types', 'wiring', 'tools', 'proto', 'codes', 'diag', 'src']) {
+      for (const v of ['home', 'tune', 'box', 'ref', 'signal', 'types', 'wiring', 'tools', 'proto', 'codes', 'nets', 'diag', 'src']) {
         await p.evaluate((v) => {
           window.pidApp.show(v);
           document.querySelectorAll('#ref details').forEach((d) => {
@@ -325,7 +325,22 @@ const ok = (n, c, x = '') => {
       ok(`ничего не выходит за край, ${width} px`, !wide.length, wide.join());
       if (width === 360) {
         await p.evaluate(axe);
-        for (const v of ['menu', 'home', 'tune', 'box', 'ref', 'signal', 'types', 'wiring', 'tools', 'proto', 'codes', 'diag', 'src']) {
+        for (const v of [
+          'menu',
+          'home',
+          'tune',
+          'box',
+          'ref',
+          'signal',
+          'types',
+          'wiring',
+          'tools',
+          'proto',
+          'codes',
+          'nets',
+          'diag',
+          'src',
+        ]) {
           if (v === 'home') await p.evaluate(() => document.getElementById('menu').close());
           if (v !== 'menu') await p.evaluate((v) => window.pidApp.show(v), v);
           await p.waitForTimeout(100);

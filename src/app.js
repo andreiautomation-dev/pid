@@ -1,6 +1,6 @@
 /* A menu of tiles and the sections behind it. This block switches them and carries an object and its settings between the calculator and the sandbox */
 window.pidApp = (() => {
-  const VIEWS = ['home', 'tune', 'box', 'ref', 'signal', 'types', 'wiring', 'tools', 'proto', 'codes', 'diag', 'src'],
+  const VIEWS = ['home', 'tune', 'box', 'ref', 'signal', 'types', 'wiring', 'tools', 'proto', 'codes', 'nets', 'diag', 'src'],
     PID = ['tune', 'box', 'ref'],
     root = document.documentElement;
   const nice = (x) => {
@@ -398,5 +398,25 @@ window.pidApp = (() => {
     });
     return disarm;
   }
-  return { show, start, choices, choose, chosen, unit, named, fixed, fill, twice, canTry, tryOut, calculate, about, dec };
+  /* The verdict under the fields: a coloured word and a sentence, hidden while there is nothing to say */
+  function pill(id, [kind, name, say] = ['', '', '']) {
+    const p = document.getElementById(id + 'Pill');
+    p.className = 'pill ' + kind;
+    p.textContent = name;
+    document.getElementById(id + 'Say').textContent = say;
+    p.parentNode.hidden = !name;
+  }
+  /* A line of a list: a code with something small under it, then a tag, the meaning and more in grey. "S7-1500" is not broken at its hyphen */
+  function entry({ code, sub, tag, text, more }) {
+    const el = (name, t) => Object.assign(document.createElement(name), { textContent: t.replace(/(S7-)(?=\d)/g, '$1\u2060') });
+    const li = document.createElement('li'),
+      about = document.createElement('div');
+    li.append(el('b', code), about);
+    if (sub) li.firstChild.append(el('small', sub));
+    if (tag) about.append(el('small', tag));
+    about.append(el('p', text));
+    for (const t of [more].flat()) if (t) about.append(el('p', t));
+    return li;
+  }
+  return { show, start, choices, choose, chosen, unit, named, fixed, fill, twice, pill, entry, canTry, tryOut, calculate, about, dec };
 })();

@@ -1,0 +1,81 @@
+<section id="nets" data-view="nets" hidden>
+  <h2 class="sr">Сети</h2>
+
+  <div class="card slim">
+    <div class="seg" role="group" aria-label="Раздел">
+      <button type="button" data-part="dp">PROFIBUS</button>
+      <button type="button" data-part="pn">PROFINET</button>
+      <button type="button" data-part="ports">Порты</button>
+    </div>
+  </div>
+
+  <div class="card slim" data-for="part=dp">
+    <div class="duo">
+      <label class="fl wide" for="ntDp"
+        ><b>Диагностика slave, HEX</b
+        ><textarea rows="2" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="800" id="ntDp"></textarea>
+      </label>
+    </div>
+    <p class="sig-say" role="status"><span class="pill" id="ntDpPill"></span><span id="ntDpSay"></span></p>
+    <dl class="facts">
+      <dt>Прочитать</dt>
+      <dd>DPNRM_DG (SFC 13)</dd>
+    </dl>
+  </div>
+
+  <div class="card slim" data-for="part=dp"><ul class="errs" id="ntDpList"></ul></div>
+
+  <div class="card slim" data-for="part=pn">
+    <div class="duo">
+      <label class="fl wide" for="ntName"
+        ><b>Имя устройства</b><input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="300" id="ntName"
+      /></label>
+    </div>
+    <p class="sig-say" role="status"><span class="pill" id="ntNamePill"></span><span id="ntNameSay"></span></p>
+    <dl class="facts">
+      <dt>Символы</dt>
+      <dd>a–z, 0–9, дефис и точка</dd>
+      <dt>Длина</dt>
+      <dd>до 240, между точками до 63</dd>
+      <dt>Начало</dt>
+      <dd>не цифра и не дефис, в конце тоже не дефис</dd>
+      <dt>Нельзя</dt>
+      <dd>вид 1.2.3.4 и начало port-001</dd>
+      <dt>STEP 7</dt>
+      <dd>неподходящее имя меняет сам, в устройство идёт Converted name</dd>
+    </dl>
+  </div>
+
+  <div class="card slim" data-for="part=pn">
+    <h3>Контроль связи</h3>
+    <div class="duo">
+      <label class="fl" for="ntUpd"><b>Обновление, мс</b><input type="text" inputmode="decimal" autocomplete="off" id="ntUpd" /></label>
+      <label class="fl" for="ntMiss"
+        ><b>Циклов без данных</b><input type="text" inputmode="numeric" autocomplete="off" id="ntMiss"
+      /></label>
+    </div>
+    <div class="outs" role="status">
+      <div><b>Watchdog, мс</b><output id="ntWd"></output></div>
+      <div><b>Циклов для MRP</b><output id="ntMrp"></output></div>
+    </div>
+    <p class="sig-say" role="status"><span class="pill" id="ntWdPill"></span><span id="ntWdSay"></span></p>
+  </div>
+
+  <div class="card slim" data-for="part=pn">
+    <h3>Кольцо MRP</h3>
+    <dl class="facts">
+      <dt>Устройств</dt>
+      <dd>до 50, соединены кольцевыми портами</dd>
+      <dt>Менеджер</dt>
+      <dd>один Manager. Или один или несколько Manager (auto), тогда без Manager. Остальные Client</dd>
+      <dt>Обрыв</dt>
+      <dd>связь восстанавливается обычно меньше чем за 200 мс</dd>
+      <dt>Загрузка</dt>
+      <dd>разомкнуть кольцо, загрузить все устройства, дождаться обмена, замкнуть</dd>
+      <dt>IRT</dt>
+      <dd>вместе с MRP нельзя, для него есть MRPD</dd>
+    </dl>
+  </div>
+
+  <div class="card slim" data-for="part=ports"><ul class="errs" id="ntPorts"></ul></div>
+</section>

@@ -24,6 +24,8 @@
 
 **Коды ошибок**: STATUS и RET_VAL инструкций PUT и GET, TSEND, TRCV и TCON, Modbus RTU и TCP, RDREC и WRREC, DPRD_DAT и DPWR_DAT и общие коды 8x01–8x7F: что значит код и что проверить.
 
+**Сети**: байты диагностики PROFIBUS slave словами, проверка имени PROFINET, watchdog и кольцо MRP, порты CPU.
+
 Язык, русский или английский, выбирают в меню. In English: open the menu ☰ and press English.
 
 Модель упрощённая. Коэффициенты нельзя переносить на работающий контур без шагового теста на нём. Параметры процессов в песочнице типовые, это не данные реальных установок. Приложение не связано с Siemens AG.
@@ -57,6 +59,7 @@
 | `src/proto.html`, `src/proto.js` | раздел «Протокол»: `solve` считает и черновик, и сохранённые записи; в `pid-proto-saved` лежат только факты |
 | `src/codes.html`, `src/codes.js` | раздел «Коды ошибок»: `digits` приводит введённое к шестнадцатеричному коду, `find` отбирает строки группы |
 | `src/codes_data.js` | коды по группам инструкций `ERRORS`: код, инструкция или CPU, значение, что проверить |
+| `src/nets.html`, `src/nets.js` | раздел «Сети»: `decode` разбирает диагностику slave по блокам, `faultsOf` проверяет имя |
 | `src/units.html` | список единиц, общий для «Масштабирования» и «Протокола» |
 | `src/diag.html`, `src/diag.js` | раздел «Диагностика»; таблицы по устройствам лежат в `<template>` |
 | `src/diag_data.js` | состояния светодиодов `ST`, устройства с правилами `DEV`, неисправности G120 `FAULTS` |
@@ -97,6 +100,7 @@ node test/wiring.js index.html axe.min.js                           # раскл
 node test/tools.js index.html axe.min.js                            # расчёты: таблицы стандартов и формулы, записанные заново
 node test/proto.js index.html axe.min.js                            # протокол: ошибка по точкам, сохранение, удаление
 node test/codes.js index.html axe.min.js                            # коды ошибок: отбор по коду, виды записи, соседние группы
+node test/nets.js index.html axe.min.js                             # сети: телеграммы из руководства, имена, watchdog
 node test/diag.js index.html axe.min.js                             # диагностика: каждое правило, каждый ответ маршрутов, поиск
 node test/menu.js . axe.min.js                                      # меню
 node test/en.js . axe.min.js                                        # английский язык: перевод, те же числа, переключение

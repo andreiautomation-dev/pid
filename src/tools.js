@@ -38,12 +38,7 @@
     $(id).value = isFinite(x) ? local(String(+x.toPrecision(digits))) : '';
   };
   const bad = (id, on) => (on ? $(id).setAttribute('aria-invalid', 'true') : $(id).removeAttribute('aria-invalid'));
-  const pill = (id, [kind, name, say] = ['', '', '']) => {
-    $(id + 'Pill').className = 'pill ' + kind;
-    $(id + 'Pill').textContent = name;
-    $(id + 'Say').textContent = say;
-    $(id + 'Pill').parentNode.hidden = !name;
-  };
+  const { pill } = app;
 
   /* base = (x − zero) · k; a mass becomes a volume by the density */
   function units() {
