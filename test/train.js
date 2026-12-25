@@ -11,7 +11,7 @@ const ok = (name, good, got = '') => {
   console.log((good ? 'OK   ' : 'FAIL ') + name, good ? '' : ` [${got}]`);
 };
 const src = (f) => fs.readFileSync(path.join(__dirname, '../src', f), 'utf8');
-const topics = ['data', 'sig', 'cpu', 'net', 'loop', 'drv', 'red', 'pcs'].map((t) => src(`train_${t}.js`)).join('\n');
+const topics = ['data', 'sig', 'pwr', 'cpu', 'net', 'loop', 'drv', 'red', 'pcs'].map((t) => src(`train_${t}.js`)).join('\n');
 const { TOPICS, CASES } = new Function(topics + 'return { TOPICS, CASES }')(),
   { SCN } = new Function(src('diag_data.js') + src('diag_routes.js') + 'return { SCN }')();
 const total = (c, ids) => ids.reduce((n, k) => n + c.checks[k].min, 0);
@@ -97,6 +97,49 @@ const total = (c, ids) => ids.reduce((n, k) => n + c.checks[k].min, 0);
     if (sp) is(f + ' mA', num(said('pos', f, 'cur')), Math.round((4 + 0.16 * sp[1]) * 10) / 10);
   }
   ok('Modbus, скорость G120 и ток позиционера: числа сходятся', !errs.length, errs.join('; '));
+}
+/* The analog output, pulses, totalizer, cable, boiler balance and PID_Compact: the numbers in the texts against own calculations */
+{
+  const errs = [],
+    nums = (s) => (s.match(/\d+(,\d+)?/g) || []).map((x) => +x.replace(',', '.')),
+    said = (id, f, k) => nums(CASES[id].faults[f].find[k] ?? CASES[id].checks[k].ok),
+    seen = (id, f) => nums(CASES[id].faults[f].sees[0])[0],
+    near = (name, got, want, tol) => Math.abs(got - want) <= tol || errs.push(`${name}: ${got}, must be ${want.toFixed(3)}`);
+  for (const f of ['load', 'rng', 'scale', 'pos']) {
+    const share = said('ao', f, 'raw')[0] / 27648,
+      set = f === 'rng' ? 20 * share : 4 + 16 * share,
+      mA = said('ao', f, 'cur')[0];
+    if (f === 'load') near('ao load', mA * said('ao', f, 'ohm')[0] <= 22000 && mA < set, true, 0);
+    else near('ao mA ' + f, mA, set, 0.051);
+    near('ao travel ' + f, seen('ao', f), f === 'pos' ? mA * 5 : ((mA - 4) / 16) * 100, 0.51);
+  }
+  /* 72 m³/h, 10 l a pulse: 2 pulses a second */
+  near('pulses a second', nums(CASES.cnt.checks.osc.ok)[0], 72000 / 3600 / 10, 0);
+  near('cnt cyc', seen('cnt', 'cyc'), (72 * said('cnt', 'cyc', 'wid')[0]) / 25, 0.5);
+  near('cnt wgt', seen('cnt', 'wgt'), 7.2, 0);
+  near('cnt filt', said('cnt', 'filt', 'wid')[0] < said('cnt', 'filt', 'wid')[1], true, 0);
+  const total = seen('sum', 'real'),
+    step = said('sum', 'real', 'type')[0];
+  near('sum step', step, 90 / 3600, 0);
+  near('sum stands', Math.fround(total + Math.fround(step)), total, 0);
+  near('sum counter', seen('sum', 'ctu'), 2 ** 15 - 1, 0);
+  /* 100 m there and back, class 5 copper of IEC 60228 */
+  const ohm = { 0.5: 39, 1.5: 13.3 };
+  for (const f of ['thin', 'box', 'pow', 'low']) {
+    const [area] = said('coil', f, 'sec'),
+      [u, w] = said('coil', f, 'plt'),
+      r = u ** 2 / w,
+      extra = f === 'box' ? 6 : 0,
+      i = said('coil', f, 'cab')[0] / (r + 0.2 * ohm[area] + extra);
+    near('coil ' + f, said('coil', f, 'end')[0], i * r, 0.051);
+    if (extra) near('coil terminal', said('coil', f, 'box')[0], i * extra, 0.051);
+    if (i * r >= 21.6) errs.push(f + ' is enough for the coil');
+  }
+  const out = said('pidc', 'per', 'out');
+  near('Output_PER', out[1], (out[0] / 100) * 27648, 0.5);
+  const [steam, water] = said('drum', 'blow', 'bal');
+  near('blowdown', water - steam, nums(CASES.drum.faults.blow.why)[0], 0);
+  ok('выход, импульсы, сумматор, кабель, котёл и PID_Compact: числа сходятся', !errs.length, errs.join('; '));
 }
 /* The numbers of the other signal situations against the physics, calculated here on their own */
 {

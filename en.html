@@ -5846,19 +5846,31 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
       <li><b>PCS 7 Advanced Process Library (V9.0 SP1), controllers</b><span>Function Manual, 12/2017, A5E39147331-AB, <a href="https://support.industry.siemens.com/cs/ww/en/view/109754967" target="_blank" rel="noopener">SIOS 109754967</a></span>
         <p>2.1.2.4: switchover from MAN to AUTO of PIDConL, SP_TrkPV. 2.1.9.73: Feature bit 18. The MV limits in AUTO and in MAN are set separately.</p></li>
       <li><b>SINAMICS G120, CU240B-2 and CU240E-2</b><span>List Manual, 02/2023, A5E33839529, <a href="https://support.industry.siemens.com/cs/ww/en/view/109817919" target="_blank" rel="noopener">SIOS 109817919</a></span>
-        <p>Parameters p0601, p0640, p1080, p1082, p1110, p1120, p1121, p1240, p1280, p1800, p1820, p2000, r0046. Faults F07011, F30001, F30002, F30004, F30027.</p></li>
+        <p>Parameters p0601, p0640, p1080, p1082, p1110, p1120, p1121, p1240, p1280, p1800, p1820, p2000, p2040, p2047, r0046. Faults F01910, F07011, F30001, F30002, F30004, F30027.</p></li>
       <li><b>S7-400H</b><span>System Manual, 11/2025, A5E00267695-AP, <a href="https://support.industry.siemens.com/cs/ww/en/view/109997299" target="_blank" rel="noopener">SIOS 109997299</a></span>
         <p>6.5, 11.3 and 12.3: firmware, load memory, link-up and update, ten attempts. 13.2 and 13.3: one-sided and switched I/O, the time of F modules. Table 17-1: what can be changed in RUN.</p></li>
       <li><b>S7 F/FH Systems, Configuring and Programming V6.4</b><span>Programming and Operating Manual, 06/2021, A5E50557762-AA, <a href="https://support.industry.siemens.com/cs/ww/en/view/109802562" target="_blank" rel="noopener">SIOS 109802562</a></span>
         <p>ACK_REQ, PASS_ON, PASS_OUT, SIM_ON and the DIAG output of the F drivers, PROFIsafe address, Discrepancy time.</p></li>
       <li><b>PCS 7 Advanced Process Library (V9.0 SP1), motors and messages</b><span>Function Manual, 12/2017, A5E39147331-AB, <a href="https://support.industry.siemens.com/cs/ww/en/view/109754967" target="_blank" rel="noopener">SIOS 109754967</a></span>
-        <p>2.1.1.4 and 2.1.4.1: Permission, Interlock, Protection. FbkStart, MonTiDynamic, Control error. 2.1.11.7: MsgLock.</p></li>
+        <p>2.1.1.4 and 2.1.4.1: Permission, Interlock, Protection. FbkStart, MonTiDynamic, Control error. 2.1.11.7: MsgLock. ModLiOp and OS_Perm.</p></li>
       <li><b>PCS 7 Operator Station V9.1 SP2, download and messages</b><span>Configuration Manual, 07/2022, A5E50302515-AC, <a href="https://support.industry.siemens.com/cs/ww/en/view/109812494" target="_blank" rel="noopener">SIOS 109812494</a></span>
-        <p>11.7: locking and hiding messages. 13: time. 18 and 19: full download and Download changes.</p></li>
+        <p>8.1 and 8.6: operator rights, Local operator permission. 11.7: locking and hiding messages. 13: time. 18 and 19: full download and Download changes.</p></li>
       <li><b>WinCC V7.5 SP2, redundancy</b><span>System Manual, 11/2020, A5E50503017-AA, <a href="https://support.industry.siemens.com/cs/ww/en/view/109792611" target="_blank" rel="noopener">SIOS 109792611</a></span>
         <p>4: synchronization of the archives, message 1012209.</p></li>
       <li><b>WinCC V7.5 SP2, load</b><span>System Manual, 11/2020, A5E50503017-AA, <a href="https://support.industry.siemens.com/cs/ww/en/view/109792613" target="_blank" rel="noopener">SIOS 109792613</a></span>
         <p>Message load, ActionOverflow, APDiag, antivirus.</p></li>
+      <li><b>SITOP PSE200U, SEL1200, SEL1400</b><span>Brochure, 06/2023, <a href="https://support.industry.siemens.com/cs/ww/en/view/109766409" target="_blank" rel="noopener">SIOS 109766409</a></span>
+        <p>Why circuit breakers do not trip in a short circuit behind an electronic power supply. Characteristic of the PSE200U.</p></li>
+      <li><b>SITOP UPS1600, UPS1100</b><span>Manual, 05/2016, A5E37775406-6-76, <a href="https://support.industry.siemens.com/cs/ww/en/view/84977415" target="_blank" rel="noopener">SIOS 84977415</a></span>
+        <p>2.3: Buffer time, ON/OFF contact. 2.4: LEDs.</p></li>
+      <li><b>DP/DP Coupler</b><span>Manual, 02/2006, A5E00224669-03, <a href="https://support.industry.siemens.com/cs/ww/en/view/1179382" target="_blank" rel="noopener">SIOS 1179382</a></span>
+        <p>4.2: ADDR and DIA. 4.3: slots of the two sides. 6.1: LEDs.</p></li>
+      <li><b>S7-400 Module Data</b><span>Reference Manual, 08/2020, A5E00850736-AJ, <a href="https://support.industry.siemens.com/cs/ww/en/view/109781595" target="_blank" rel="noopener">SIOS 109781595</a></span>
+        <p>3.4: BAF, BATTF and the FMR button.</p></li>
+      <li><b>TIA Portal Information System, signals and blocks</b><span>online help for S7-1200, S7-1500 and ET 200SP, 12/2026</span>
+        <p>AQ 4xU/I ST: load impedance. AI 4xI: permissible potential difference. Digital input filter times and Pulse catch. CTU: counting limit. TRCV_C: LEN, ADHOC, EN_R. PID_Compact V2: State, Mode, ErrorBits.</p></li>
+      <li><b>WinCC V7.5 SP2, licenses</b><span>System Manual, 11/2020, A5E50503017-AA, <a href="https://support.industry.siemens.com/cs/ww/en/view/109792613" target="_blank" rel="noopener">SIOS 109792613</a></span>
+        <p>1.1.4 and 6: demo mode, external tags and archive tags, Automation License Manager.</p></li>
     </ul>
     <p class="note">LEDs, codes and buffer events are taken from the documents of “Diagnostics” and “Error codes”. The situations themselves are for training, the minutes of the checks are nominal.</p>
   </div>
@@ -7077,7 +7089,7 @@ textarea {
       <button class="switch" id="awake" type="button" role="switch" aria-checked="false" aria-labelledby="awakeT"></button>
     </div>
     <div class="m-item m-line">
-      <span>Commissioning Tool<small>Version 1.48 (25.12.2026)</small><small id="updateMsg" role="status"></small></span>
+      <span>Commissioning Tool<small>Version 1.49 (26.12.2026)</small><small id="updateMsg" role="status"></small></span>
       <button class="btn" id="update" type="button" hidden>Check</button>
     </div>
     <div class="m-item">
@@ -19384,6 +19396,20 @@ const TOPICS = {
       'The module shows whether the channel LED is on. If it is on but the program differs, check the address, Force and Cross-references.',
       'Flow is the root of the differential pressure: at 60 % flow it is 36 %. The root is taken once, in the transmitter or in the program.',
       'Level from pressure: 1 m of water is 9.81 kPa. Density, mounting height and the low-pressure leg affect it.',
+      'An analog output has a limit for the circuit resistance. The AQ 4xU/I ST of the S7-1500 is made for 750 Ω.',
+      'The input filter of an S7-1200 is 6.4 ms by default. Not even an HSC sees a shorter pulse.',
+    ],
+  },
+  pwr: {
+    name: '24 V supply',
+    know: [
+      'The voltage is measured under load and right at the consumer. Without a current the drop in the cable is not visible.',
+      'The cable counts there and back: flexible copper of 1.5 mm² has 13.3 Ω per kilometre of core. The calculation is in “Calculations”.',
+      'A circuit breaker needs several times its rated current to trip quickly. The power supply does not give that much, and 24 V drops for everyone.',
+      'A selectivity module switches off only the faulty circuit. With a SITOP PSE200U, above 150 % of the set value this takes about 100 ms, below it about 5 s.',
+      'Valves and relays are fed separately from the CPU and the modules.',
+      'A SITOP UPS1600 runs from the battery only if the ON/OFF contact is closed and Buffer time is not set to OFF.',
+      'A red alarm on a UPS1600 means that battery operation is not possible now or the output is overloaded.',
     ],
   },
   cpu: {
@@ -19398,6 +19424,8 @@ const TOPICS = {
       'A startup keeps only data with Retain, all other data get their start values.',
       'Every timer has its own instance. It counts only while it is called.',
       'The CPU clock runs in UTC. RD_SYS_T reads it, RD_LOC_T reads the local time.',
+      'Only 6 digits of a REAL are accurate. Large totals are kept in LREAL or DINT.',
+      'S7-400: INTF means an error in the program or parameters, EXTF a cause outside the CPU. The CPU can still run.',
     ],
   },
   net: {
@@ -19414,6 +19442,8 @@ const TOPICS = {
       'An MRP ring survives one break and takes up to 200 ms to reconfigure. The watchdog of the stations must be longer.',
       'Modbus: 80C8 means no answer. Codes 8381 and 8383 were sent by the device itself: the communication works, the request is wrong.',
       'IO-Link sends its data through pin 4. C1–C4 on a CM 4xIO-Link flash when the device is missing or is not the right one.',
+      'The active partner opens a TCP connection, the other one listens on its port.',
+      'DP/DP Coupler: the inputs of one network are the outputs of the other, slot by slot. BF on: no master. BF flashing: the address or the configuration is wrong.',
     ],
   },
   loop: {
@@ -19429,6 +19459,7 @@ const TOPICS = {
       'The output, the current, the actuator pressure and the stem travel are compared in this order. The fault is where they differ first.',
       'In a cascade the inner loop is several times faster than the outer one. It is tuned first, with a constant setpoint.',
       'The longer the dead time, the lower Kp. The sensor is placed close to where the PV changes.',
+      'PID_Compact: State 0 is Inactive, 3 automatic mode, 4 manual mode, 5 the substitute value during an error.',
     ],
   },
   drv: {
@@ -19442,6 +19473,7 @@ const TOPICS = {
       'A PTC trips at 1650 Ω. A break in its circuit looks like motor overtemperature.',
       'During braking the motor feeds energy to the DC link. The shorter p1121, the higher the voltage.',
       'After switching off the supply, wait until the capacitors discharge. The time is in the manual of the power module.',
+      'F01910: the drive no longer receives the setpoint over the bus. First check whether it happened to all drives and what the CPU recorded.',
     ],
   },
   red: {
@@ -19472,6 +19504,8 @@ const TOPICS = {
       'After a failure a server takes the missing archive from the other one. Until message 1012209 the other server is not switched off.',
       'WinCC is designed for 10 messages a second continuously. A flood of messages slows down the whole station.',
       'The operator does not see locked messages. Their list is checked at every shift handover.',
+      'Grey buttons: the rights of the user, Local operator permission, ModLiOp and OS_Perm.',
+      'WinCC counts external tags and archive tags separately. A license takes effect after a restart of WinCC.',
     ],
   },
 };
@@ -19480,7 +19514,7 @@ const CASES = {}; /* filled by train_sig.js and the others, one file for a topic
 Object.assign(CASES, {
   ma: {
     topic: 'sig',
-    name: '4–20 mA transmitter shows a wrong value',
+    name: 'A 4–20 mA transmitter is wrong',
     route: 'ai-420',
     sees: ['The local pressure gauge shows 8.0 bar.', 'Two-wire transmitter 0–10 bar, powered from the module channel. The channel reports no errors.'],
     noise: ['Yesterday terminals were tightened in the cabinet.', 'The AI module is in its twelfth year of service.'],
@@ -19980,7 +20014,7 @@ Object.assign(CASES, {
   },
   dq: {
     topic: 'sig',
-    name: 'The output is on, the valve does not move',
+    name: 'The output is on, the valve is still',
     route: 'dio',
     sees: [
       'The command to open the valve is on the screen, the valve is closed.',
@@ -20234,6 +20268,394 @@ Object.assign(CASES, {
       },
     },
   },
+  ao: {
+    topic: 'sig',
+    name: 'The valve is not at 80 %',
+    route: null,
+    sees: ['S7-1500, AQ 4xU/I ST. The screen shows an output of 80 %.'],
+    noise: ['The air supply of the positioner is normal.', 'A barrier was fitted in the cabinet recently.', 'The positioner was replaced a month ago.'],
+    checks: {
+      raw: { grp: 'look', min: 3, name: 'Output word of the module', ok: '22118.' },
+      cfg: { grp: 'look', min: 5, name: 'Output range of the channel', ok: '4..20 mA.' },
+      cur: { grp: 'meas', min: 10, name: 'Current in the circuit', ok: '16.8 mA.' },
+      ohm: { grp: 'meas', min: 15, name: 'Resistance of the circuit without the module', ok: '410 Ω.' },
+      pos: { grp: 'meas', min: 10, name: 'Input current set in the positioner', ok: '4–20 mA.' },
+      par: {
+        grp: 'act',
+        min: 5,
+        name: 'Raise the output until it is at 80 %',
+        ok: 'The valve is at 80 %, the screen has another number.',
+        risk: 'The controller no longer knows the travel of the valve, and the output limit acts too early.',
+      },
+      vol: {
+        grp: 'act',
+        min: 10,
+        name: 'Switch the channel to 0..10 V',
+        ok: 'The valve closed.',
+        risk: 'The positioner needs a current. The valve went to its end position in a running plant.',
+      },
+    },
+    faults: {
+      load: {
+        name: 'The circuit resistance is too high',
+        sees: ['The valve is at 49 %.'],
+        find: { cur: '11.9 mA.', ohm: '1800 Ω.' },
+        path: ['raw', 'cfg', 'cur', 'ohm'],
+        proof: ['ohm', 'cur'],
+        why: 'The module is allowed up to 750 Ω. The barrier has added its resistance, and the voltage of the module is no longer enough for 16.8 mA.',
+        fix: 'Fit a barrier with a lower resistance or an active signal isolator.',
+      },
+      rng: {
+        name: 'The channel is set to 0..20 mA',
+        sees: ['The valve is at 75 %.'],
+        find: { cfg: '0..20 mA.', cur: '16.0 mA.' },
+        path: ['raw', 'cfg'],
+        proof: ['cfg', 'cur'],
+        why: '80 % of 20 mA is 16 mA, but the positioner expects 16.8 mA. A fully open valve is correct all the same.',
+        fix: 'Set 4..20 mA and check the valve at five points.',
+      },
+      scale: {
+        name: 'A wrong scale in the program',
+        sees: ['The valve is at 64 %.'],
+        find: { raw: '17695.', cur: '14.2 mA.' },
+        path: ['raw'],
+        proof: ['raw', 'cur'],
+        why: '80 % is 22118. The block calculates with a range of 0–125 %, so it writes less to the module.',
+        fix: 'Correct the limits of the scale to 0 and 100, check 0, 50 and 100 %.',
+      },
+      pos: {
+        name: 'The positioner is set to 0–20 mA',
+        sees: ['The valve is at 84 %.'],
+        find: { pos: '0–20 mA.' },
+        path: ['raw', 'cfg', 'cur', 'pos'],
+        proof: ['pos'],
+        why: 'The current is right, but the positioner counts from zero: 16.8 of 20 mA is 84 %. At 4 mA the valve is slightly open.',
+        fix: 'Set 4–20 mA in the positioner and repeat its initialization.',
+      },
+    },
+  },
+  cnt: {
+    topic: 'sig',
+    name: 'The flow from pulses is wrong',
+    route: 'dio',
+    sees: ['S7-1200, a flow meter with a pulse output. Its display has 72 m³/h.'],
+    noise: ['The flow meter is new, from the same manufacturer.', 'Its cable was laid anew.', 'Two pumps were added to the program.'],
+    checks: {
+      wgt: { grp: 'look', min: 5, name: 'Pulse weight: meter and program', ok: '10 l in both.' },
+      how: { grp: 'look', min: 5, name: 'Where the pulses are counted', ok: 'In OB 1 by the edge, the cycle is 25 ms.' },
+      wid: { grp: 'look', min: 10, name: 'Pulse width and input filter', ok: '100 ms, filter 6.4 ms.' },
+      osc: { grp: 'meas', min: 15, name: 'Signal at the input, oscilloscope', ok: 'Clean pulses, 2 a second.' },
+      fit: {
+        grp: 'act',
+        min: 5,
+        name: 'Fit the pulse weight',
+        ok: 'The numbers match now.',
+        risk: 'With another flow the error returns, and the totals become wrong for no visible reason.',
+      },
+      all: {
+        grp: 'act',
+        min: 10,
+        name: 'Set the filter of all inputs to 0.1 µs',
+        ok: 'The limit switches give extra edges.',
+        risk: 'Without a filter the bounce of any contact becomes a command. Siemens gives an explicit warning about it.',
+      },
+    },
+    faults: {
+      filt: {
+        name: 'The input filter blocks the pulse',
+        sees: ['The program shows 0 m³/h.'],
+        find: { how: 'With a high-speed counter HSC.', wid: '5 ms, filter 6.4 ms.' },
+        path: ['wgt', 'wid'],
+        proof: ['wid'],
+        why: 'The input does not notice a signal shorter than 6.4 ms. The filter also stands before the HSC, so the fast counter did not help.',
+        fix: 'Reduce the filter of this input or set a longer pulse in the flow meter.',
+      },
+      cyc: {
+        name: 'The pulse is shorter than the CPU cycle',
+        sees: ['The program shows 29 m³/h, the number jumps.'],
+        find: { wid: '10 ms, filter 6.4 ms.' },
+        path: ['wgt', 'wid', 'how'],
+        proof: ['wid'],
+        why: 'OB 1 sees the input every 25 ms. A pulse of 10 ms is caught only in four cases out of ten.',
+        fix: 'Count with an HSC. Pulse catch helps while no more than one pulse comes in one cycle.',
+      },
+      wgt: {
+        name: 'Different pulse weights',
+        sees: ['The program shows 7.2 m³/h.'],
+        find: { wgt: '10 l in the meter, 1 l in the program.' },
+        path: ['wgt'],
+        proof: ['wgt'],
+        why: 'The number is exactly 10 times smaller. The pulses are counted correctly, the weight is wrong.',
+        fix: 'Set the weight of the meter in the program, recalculate the accumulated total.',
+      },
+      emc: {
+        name: 'Interference adds pulses',
+        sees: ['The program shows 103 m³/h, after the flow stops still 31.'],
+        find: { osc: 'Spikes between the pulses, together with the drive.' },
+        path: ['wgt', 'wid', 'osc'],
+        proof: ['osc'],
+        why: 'It counts without any flow. The cable lies next to a motor cable, its shield is not connected.',
+        fix: 'Separate the cables, connect the shield. Choose an input filter longer than the interference but shorter than the pulse.',
+      },
+    },
+  },
+  jump: {
+    topic: 'sig',
+    name: 'The level jumps when the pump starts',
+    route: 'ai-420',
+    sees: ['The pump starts, and the level on the screen falls from 62 to 57 %. The pump stops, and the number returns.'],
+    noise: [
+      'The pump has a frequency converter.',
+      'The level transmitter is two-wire, the module is an AI 4xI ST.',
+      'The tank is large, its level changes slowly.',
+    ],
+    checks: {
+      gls: { grp: 'look', min: 5, name: 'Transmitter and tapping on the tank', ok: 'The tapping is far from the pump nozzle.' },
+      v24: { grp: 'meas', min: 10, name: 'Voltage at the transmitter at the start', ok: '21.5 V, it does not change.' },
+      gnd: { grp: 'meas', min: 10, name: 'Transmitter housing and cabinet ground', ok: 'Below 0.1 V.' },
+      cut: { grp: 'meas', min: 15, name: 'A calibrator instead of the transmitter', ok: 'The reading does not jump.' },
+      flt: {
+        grp: 'act',
+        min: 5,
+        name: 'Set a filter of 60 s',
+        ok: 'The number creeps instead of jumping.',
+        risk: 'The error is still there, and the level protection of the pump is now a minute late.',
+      },
+      pe: {
+        grp: 'act',
+        min: 10,
+        name: 'Disconnect the PE from the transmitter',
+        ok: 'The jump is different, but it is still there.',
+        risk: 'A housing without protective earth is dangerous to people. The PE is not disconnected for the sake of a measurement.',
+      },
+    },
+    faults: {
+      real: {
+        name: 'The transmitter is at the pump suction',
+        find: { gls: 'The tapping is in the suction pipe.' },
+        path: ['gls'],
+        proof: ['gls'],
+        why: 'The transmitter tells the truth: when liquid flows through the pipe, the pressure at this point is lower. But this is no longer the level.',
+        fix: 'Move the tapping to the tank wall, away from the nozzles.',
+      },
+      sup: {
+        name: 'The transmitter lacks 24 V at the start',
+        find: { v24: 'It falls from 21.5 to 9 V.' },
+        path: ['gls', 'v24'],
+        proof: ['v24'],
+        why: 'One thin cable supplies both the valve and the transmitter. The valve switches on together with the pump, the voltage falls, and the transmitter cannot give the right current.',
+        fix: 'Give the transmitter its own supply. Its data sheet states the lowest voltage.',
+      },
+      pot: {
+        name: 'There is no equipotential bonding',
+        find: { gnd: '14 V while the pump runs.', cut: 'No jump as long as the calibrator is not grounded.' },
+        path: ['gls', 'v24', 'gnd'],
+        proof: ['gnd'],
+        why: 'The transmitter is grounded at the tank, the module in the cabinet. There are 14 V between the grounds, the module allows 10 V, and the measurement is distorted.',
+        fix: 'Lay an equipotential bonding cable. If this is impossible, fit a signal isolator.',
+      },
+      emc: {
+        name: 'Interference from the motor cable',
+        find: { cut: 'It jumps with the calibrator too.' },
+        path: ['gls', 'v24', 'gnd', 'cut'],
+        proof: ['cut'],
+        why: 'The signal is spoiled on its way: with a calibrator in place of the transmitter the jump is the same. The cable lies in one tray with the motor cable.',
+        fix: 'Move the transmitter cable to another tray, connect the shield with a wide clamp in the cabinet.',
+      },
+    },
+  },
+});
+/* Trainer, 24 V supply: the format is described in train_data.js */
+Object.assign(CASES, {
+  psu: {
+    topic: 'pwr',
+    name: '24 V drops and the CPU restarts',
+    route: null,
+    sees: [
+      'A 24 V, 20 A power supply feeds the CPU, the modules and the valves. Several times a day the voltage drops, and the CPU restarts.',
+      'The C10 circuit breakers in the 24 V circuits are on.',
+    ],
+    noise: ['The power supply is three years old.', 'Four valves and a panel were added to the cabinet.', 'The cabinet is hot in summer.'],
+    checks: {
+      log: { grp: 'look', min: 5, name: 'When it happens', ok: 'At different times.' },
+      amp: { grp: 'meas', min: 10, name: 'Operating current of the power supply', ok: '11 A.' },
+      ohm: { grp: 'meas', min: 20, name: 'Resistance of every valve circuit', ok: 'All above 28 Ω.' },
+      peak: { grp: 'meas', min: 15, name: 'Inrush current of the new panel', ok: 'Small, 24 V does not change.' },
+      ac: { grp: 'meas', min: 10, name: 'Recording of the 230 V voltage', ok: 'Steady.' },
+      big: {
+        grp: 'act',
+        min: 15,
+        name: 'Fit C32 circuit breakers',
+        ok: 'The CPU still restarts.',
+        risk: 'The thin wire is no longer protected by anything and will burn in a short circuit.',
+      },
+      up: {
+        grp: 'act',
+        min: 3,
+        name: 'Turn 24 V up to the stop',
+        ok: 'It drops less often.',
+        risk: 'Sensors and modules run hot at their upper limit, and the cause is still there.',
+      },
+    },
+    faults: {
+      sum: {
+        name: 'The load exceeds the power supply',
+        find: { amp: '16 A, and 22 A with all valves open.' },
+        path: ['log', 'amp'],
+        proof: ['amp'],
+        why: 'New valves were added to the old ones, and nobody added up the currents. The unit limits the current, and the voltage falls for everyone at once.',
+        fix: 'Give the valves their own power supply. Keep the CPU and the modules on theirs.',
+      },
+      shrt: {
+        name: 'A short circuit that trips no breaker',
+        find: { log: 'Every time valve 7 is switched on.', ohm: 'Valve 7 has only 1.6 Ω.' },
+        path: ['log', 'ohm'],
+        proof: ['ohm', 'log'],
+        why: 'The long cable has limited the current to 15 A. A C10 breaker needs several times more to trip quickly, but the power supply is already overloaded.',
+        fix: 'Replace the cable of valve 7. Fit an electronic selectivity module: it switches off only the faulty circuit.',
+      },
+      rush: {
+        name: 'The new panel overloads the power supply',
+        find: { log: 'When the panel is switched on.', peak: 'Far above 20 A, 24 V falls to 15 V.' },
+        path: ['log', 'peak'],
+        proof: ['peak', 'log'],
+        why: 'In the first milliseconds the panel charges its capacitors. In operation it takes little, so the calculation was fine.',
+        fix: 'Switch the panel on through a selectivity module or from a separate power supply.',
+      },
+      ac: {
+        name: 'The 230 V mains dips',
+        find: { log: 'When the compressor starts.', ac: 'It falls to 150 V for half a second.' },
+        path: ['log', 'ac'],
+        proof: ['ac', 'log'],
+        why: 'The compressor is started directly on the same line. A power supply without a buffer cannot bridge half a second.',
+        fix: 'Feed the cabinet from another line or through a UPS, give the compressor a soft start.',
+      },
+    },
+  },
+  coil: {
+    topic: 'pwr',
+    name: 'The far valve does not open',
+    route: null,
+    sees: ['A coil of 24 V ±10 %, 20 W, a cable of 100 m. The relay switches on, the valve sometimes clicks, but does not open.'],
+    noise: ['Without the coil there are exactly 24 V at the end of the cable.', 'The valve is new.', 'The next valve near the cabinet works.'],
+    checks: {
+      cab: { grp: 'meas', min: 5, name: '24 V in the cabinet with the relay on', ok: '24.0 V.' },
+      end: { grp: 'meas', min: 10, name: 'Voltage at the coil under load', ok: '22.0 V.' },
+      sec: { grp: 'look', min: 5, name: 'Cross-section of the cable', ok: '1.5 mm².' },
+      plt: { grp: 'look', min: 5, name: 'Nameplate of the coil', ok: '24 V, 20 W.' },
+      box: { grp: 'meas', min: 15, name: 'Drop across the terminal in the box', ok: 'Below 0.1 V.' },
+      up: {
+        grp: 'act',
+        min: 3,
+        name: 'Raise the power supply to 28 V',
+        ok: 'The valve opens.',
+        risk: 'The coils near the cabinet get more than the permitted 26.4 V and overheat.',
+      },
+      two: {
+        grp: 'act',
+        min: 20,
+        name: 'Feed 24 V from the next cabinet',
+        ok: 'The valve opens.',
+        risk: 'A cabinet that is switched off stays live, and its protection is in another one.',
+      },
+    },
+    faults: {
+      thin: {
+        name: 'The cable is too thin',
+        find: { end: '18.9 V.', sec: '0.5 mm².' },
+        path: ['cab', 'end', 'sec'],
+        proof: ['sec', 'end'],
+        why: '100 m there and back at 0.5 mm² are 7.8 Ω. The cable takes 5.1 V, but the coil needs at least 21.6 V.',
+        fix: 'Lay 1.5 mm² or fit a coil of lower power.',
+      },
+      box: {
+        name: 'A corroded terminal in the box',
+        find: { end: '18.5 V.', box: '3.8 V.' },
+        path: ['cab', 'end', 'sec', 'box'],
+        proof: ['box', 'end'],
+        why: 'The terminal has 6 Ω. Without a current nothing drops across it, so without the coil there are exactly 24 V.',
+        fix: 'Replace the terminal, strip the wires and seal the entry of the box.',
+      },
+      pow: {
+        name: 'The new coil needs more power',
+        find: { end: '20.3 V.', plt: '24 V, 40 W.' },
+        path: ['cab', 'end', 'plt'],
+        proof: ['plt', 'end'],
+        why: 'The current is twice as high, and the drop in the same cable is almost twice as high too.',
+        fix: 'Fit a coil of 20 W as in the project, or increase the cross-section.',
+      },
+      low: {
+        name: '24 V is low in the cabinet already',
+        find: { cab: '20.4 V.', end: '18.7 V.' },
+        path: ['cab'],
+        proof: ['cab', 'end'],
+        why: 'The cable takes its 1.7 V, but 3.6 V are missing before it. For the next valve without a cable this is still enough.',
+        fix: 'Find where the voltage is lost: the power supply is overloaded or a common terminal gets hot.',
+      },
+    },
+  },
+  ups: {
+    topic: 'pwr',
+    name: 'The UPS did not hold the controller',
+    route: null,
+    sees: ['SITOP UPS1600 with a battery. The 230 V failed, and the CPU switched off, although it should have run for 10 minutes.'],
+    noise: ['The UPS was fitted four years ago.', 'In summer the cabinet reaches 45 °C.', 'The cabinet was rewired recently.'],
+    checks: {
+      whn: { grp: 'look', min: 3, name: 'How soon the CPU switched off', ok: 'At once.' },
+      led: { grp: 'look', min: 3, name: 'LEDs of the UPS with 230 V on', ok: 'O.K. and BAT >85 % are green, no red ones.' },
+      sw: { grp: 'look', min: 3, name: 'Rotary switch Buffer time', ok: 'MAX.' },
+      jmp: { grp: 'meas', min: 5, name: 'ON/OFF contact, terminals 9 and 10', ok: 'Closed.' },
+      wir: { grp: 'look', min: 10, name: 'Where the CPU is fed from', ok: 'From the output of the UPS.' },
+      try: {
+        grp: 'act',
+        min: 5,
+        name: 'Switch 230 V off again',
+        ok: 'The CPU switched off again, and so did the process.',
+        risk: 'The plant was running. A UPS is tested during a shutdown and after the cause has been found.',
+      },
+      sht: {
+        grp: 'act',
+        min: 3,
+        name: 'Test the battery by shorting it',
+        ok: 'A spark, the fuse has blown.',
+        risk: 'A battery gives hundreds of amperes. Burns and fire, and it says nothing about its condition.',
+      },
+    },
+    faults: {
+      bat: {
+        name: 'The battery is defective',
+        find: { led: 'The red battery LED is on, BAT >85 % is off.' },
+        path: ['whn', 'led'],
+        proof: ['led'],
+        why: 'A lead battery ages faster in the heat. The UPS had shown this for a long time, but nobody looked at its LEDs.',
+        fix: 'Replace the battery, connect the ready contact of the UPS to the controller and show a message.',
+      },
+      jmp: {
+        name: 'The ON/OFF contact is open',
+        find: { led: 'O.K. is green, alarm is red.', jmp: 'Open, there is no jumper.' },
+        path: ['whn', 'led', 'jmp'],
+        proof: ['jmp', 'led'],
+        why: 'Without the jumper between 9 and 10 battery operation is not permitted. It was removed when the cabinet was rewired.',
+        fix: 'Put back the jumper or the contact that permits battery operation.',
+      },
+      time: {
+        name: 'The buffer time is set too short',
+        find: { whn: 'After 30 s.', sw: '0.5 minutes.' },
+        path: ['whn', 'sw'],
+        proof: ['sw', 'whn'],
+        why: 'The UPS did what it was set to: after 30 s it switched the voltage off itself.',
+        fix: 'Set 10 minutes or MAX and make sure that the battery capacity is enough.',
+      },
+      wir: {
+        name: 'The CPU bypasses the UPS',
+        find: { wir: 'From the power supply, before the UPS.' },
+        path: ['whn', 'led', 'sw', 'jmp', 'wir'],
+        proof: ['wir'],
+        why: 'The UPS is fine and held its output, but the CPU was not fed from it.',
+        fix: 'Move the CPU and the network to the output of the UPS. Leave the valves and the lighting before it.',
+      },
+    },
+  },
 });
 /* Trainer, controllers: the format is described in train_data.js */
 Object.assign(CASES, {
@@ -20406,7 +20828,7 @@ Object.assign(CASES, {
   },
   start: {
     topic: 'cpu',
-    name: 'The CPU does not go to RUN after a replacement',
+    name: 'A new CPU does not go to RUN',
     route: 'cpu-stop',
     sees: ['A burnt S7-1500 CPU was replaced with the same type and powered up.', 'The new CPU stays in STOP.'],
     noise: ['The modules were moved around and the cabinet was cleaned at the same time.', 'The power supply is new too.'],
@@ -20890,12 +21312,199 @@ Object.assign(CASES, {
       },
     },
   },
+  sum: {
+    topic: 'cpu',
+    name: 'The flow totalizer has stopped',
+    route: null,
+    sees: ['S7-1500. The flow is 90 m³/h, but the accumulated total does not change.'],
+    noise: ['The block has been running since the plant start, unchanged.', 'The flow meter was calibrated in spring.', 'The screen rounds the total to whole numbers.'],
+    checks: {
+      flow: { grp: 'look', min: 3, name: 'Flow at the block input', ok: '90.0 m³/h.' },
+      rst: { grp: 'look', min: 3, name: 'Reset input of the block', ok: '0.' },
+      call: { grp: 'look', min: 5, name: 'The block online', ok: 'It is executed once a second.' },
+      type: { grp: 'look', min: 5, name: 'Type of the total and its increment', ok: 'LREAL, 0.025 m³ each time.' },
+      man: {
+        grp: 'act',
+        min: 5,
+        name: 'Enter the total by hand',
+        ok: 'The total stands still again.',
+        risk: 'The previous reading is lost, although it is used for accounting. First the total is written down.',
+      },
+      ini: {
+        grp: 'act',
+        min: 10,
+        name: 'Download the DB with initialization',
+        ok: 'All totalizers of the plant were set to zero.',
+        risk: 'This DB holds the totals of all flow meters. They cannot be recovered.',
+      },
+    },
+    faults: {
+      real: {
+        name: 'REAL is not accurate enough',
+        sees: ['The screen shows 524288 m³.'],
+        find: { type: 'REAL, 0.025 m³ each time.' },
+        path: ['flow', 'rst', 'call', 'type'],
+        proof: ['type'],
+        why: 'Only 6 digits of a REAL are accurate. Near 524288 its step is 0.0625, so an increment of 0.025 disappears completely.',
+        fix: 'Keep the total in LREAL. In an S7-300 or S7-400 collect the small parts separately, the whole cubic metres in a DINT.',
+      },
+      ctu: {
+        name: 'The counter has reached the INT limit',
+        sees: ['The screen shows 32767 m³.'],
+        find: { type: 'CTU of type INT, 1 m³ each time.' },
+        path: ['flow', 'rst', 'call', 'type'],
+        proof: ['type'],
+        why: '32767 is the largest number of an INT. Once CTU has reached it, it counts no more.',
+        fix: 'Use a CTU of type DINT, transfer the previous total.',
+      },
+      call: {
+        name: 'The block is no longer called',
+        sees: ['The screen shows 48210 m³.'],
+        find: { call: 'It is not executed: the condition of its call is false.' },
+        path: ['flow', 'rst', 'call'],
+        proof: ['call'],
+        why: 'The block is called only while pump 1 runs. Pump 2 is running now.',
+        fix: 'Always call the totalizer and take the pumps into account inside it.',
+      },
+      rst: {
+        name: 'Reset is always 1',
+        sees: ['The screen shows 0 m³.'],
+        find: { rst: '1, the button on the panel has stayed on.' },
+        path: ['flow', 'rst'],
+        proof: ['rst'],
+        why: 'The block clears the total in every call. The panel set the bit but did not reset it: the connection was interrupted.',
+        fix: 'Clear the total by an edge, reset the command bit in the program itself.',
+      },
+    },
+  },
+  cmd: {
+    topic: 'cpu',
+    name: 'A command works only sometimes',
+    route: null,
+    sees: ['S7-1500. The operator presses Start on the panel, but the pump does not switch on every time.'],
+    noise: ['The panel was recently replaced by a larger one.', 'Two people extended the program.', 'The pump has no interlocks.'],
+    checks: {
+      bit: { grp: 'look', min: 5, name: 'Command bit in a table, 10 presses', ok: 'It comes 10 times.' },
+      ref: { grp: 'look', min: 5, name: 'Cross-references of the pump output', ok: 'One write access.' },
+      edg: { grp: 'look', min: 10, name: 'Where the edge memory is kept', ok: 'In Static, each edge has its own.' },
+      ob: { grp: 'look', min: 10, name: 'What resets the command, what reads it', ok: 'Everything in OB 1.' },
+      frc: {
+        grp: 'act',
+        min: 5,
+        name: 'Switch the output on with Force',
+        ok: 'The pump runs and does not switch off.',
+        risk: 'Force is stronger than the program. The protections no longer stop the pump.',
+      },
+      set: {
+        grp: 'act',
+        min: 10,
+        name: 'Replace the coil with Set without Reset',
+        ok: 'The pump switches on, but does not stop.',
+        risk: 'The Stop button no longer works.',
+      },
+    },
+    faults: {
+      two: {
+        name: 'The output is written in two places',
+        find: { ref: 'Two write accesses: Network 12 and Network 40.' },
+        path: ['bit', 'ref'],
+        proof: ['ref'],
+        why: 'The last write access of the cycle wins. When the condition in Network 40 is false, it erases the command from Network 12.',
+        fix: 'Collect all conditions in one place and write the output once.',
+      },
+      tmp: {
+        name: 'The edge memory is in Temp',
+        find: { edg: 'In Temp, the block is not optimized.' },
+        path: ['bit', 'ref', 'edg'],
+        proof: ['edg'],
+        why: 'In a block without optimization Temp is random in every call. The edge is detected by comparing the command with a random bit.',
+        fix: 'Move the edge memory to Static or use R_TRIG with an instance.',
+      },
+      ob: {
+        name: 'The command is shorter than its reading',
+        find: { ob: 'OB 1 resets it after a cycle, 10 ms. OB 30 reads it every 100 ms.' },
+        path: ['bit', 'ref', 'edg', 'ob'],
+        proof: ['ob'],
+        why: 'OB 30 finds the bit only sometimes, in about one case out of ten.',
+        fix: 'Reset the command where it has been read.',
+      },
+      hmi: {
+        name: 'The command does not arrive from the panel',
+        find: { bit: 'It comes 6 times out of 10.' },
+        path: ['bit'],
+        proof: ['bit'],
+        why: 'The program has nothing to do with it: the bit does not change. On the new panel the button is at the edge of the screen, and the touch does not always hit it.',
+        fix: 'Enlarge the button, calibrate the screen. Show the operator that the command has been accepted.',
+      },
+    },
+  },
+  red4: {
+    topic: 'cpu',
+    name: 'An S7-400 runs, but a red LED is on',
+    route: null,
+    sees: ['A CPU 416 is in RUN, the process is normal. A red LED is on at the CPU.'],
+    noise: ['A calculation was added to the program yesterday.', 'The power supply has been there since 2012.', 'An analog module was replaced in the cabinet.'],
+    checks: {
+      led: { grp: 'look', min: 2, name: 'INTF, EXTF and BUS1F', ok: 'EXTF is on.' },
+      ps: { grp: 'look', min: 2, name: 'LEDs of the power supply', ok: 'DC5V and DC24V are on, no red ones.' },
+      mod: { grp: 'look', min: 3, name: 'LEDs of the modules', ok: 'No red ones.' },
+      buf: { grp: 'look', min: 5, name: 'Diagnostic buffer of the CPU', ok: 'The last entry is a month old.' },
+      mres: {
+        grp: 'act',
+        min: 10,
+        name: 'Reset the memory, MRES',
+        ok: 'The CPU is in STOP, there is no program.',
+        risk: 'The process stopped. A red LED in RUN is no reason to erase the program.',
+      },
+      bat: {
+        grp: 'act',
+        min: 5,
+        name: 'Switch the power off and change the battery',
+        ok: 'After switching on the data in the DBs are gone.',
+        risk: 'The battery is changed with the power on. Without it the RAM is not retained.',
+      },
+    },
+    faults: {
+      bat: {
+        name: 'The battery is flat',
+        find: { ps: 'BAF and BATTF are on.', buf: 'OB 81 was called, the backup voltage is missing.' },
+        path: ['led', 'ps'],
+        proof: ['ps', 'buf'],
+        why: 'The battery is needed only while the power is off, so the process runs. The next power failure will erase the program in the RAM.',
+        fix: 'Change the battery with the power on and press FMR.',
+      },
+      prg: {
+        name: 'An error in the new calculation',
+        find: { led: 'INTF is on.', buf: 'OB 121 is called in every cycle, an error in FC 210.' },
+        path: ['led', 'buf'],
+        proof: ['led', 'buf'],
+        why: 'INTF means an error in the program. OB 121 is loaded, so the CPU did not go to STOP, but the calculation is wrong.',
+        fix: 'Open the block from the buffer entry and correct the access.',
+      },
+      ai: {
+        name: 'A module reports a wire break',
+        find: { mod: 'EXTF is on at the new analog one.', buf: 'OB 82 was called, a wire break in channel 6.' },
+        path: ['led', 'ps', 'mod', 'buf'],
+        proof: ['mod', 'buf'],
+        why: 'Channel 6 is not used, but its wire break diagnostics are on. The CPU received the message and stayed in RUN.',
+        fix: 'Deactivate the unused channel in HW Config, download it at a convenient time.',
+      },
+      dp: {
+        name: 'A PROFIBUS station does not respond',
+        find: { led: 'EXTF is on, BUS1F flashes.', buf: 'OB 86 was called, station 14 failed.' },
+        path: ['led', 'buf'],
+        proof: ['led', 'buf'],
+        why: 'A flashing BUS1F means that at least one station does not respond. The others work, so the process seems normal.',
+        fix: 'Go to station 14: supply, connector, address.',
+      },
+    },
+  },
 });
 /* Trainer, networks: the format is described in train_data.js */
 Object.assign(CASES, {
   pn: {
     topic: 'net',
-    name: 'PROFINET station did not return after a replacement',
+    name: 'A replaced station stays offline',
     route: 'pn-device',
     sees: [
       'S7-1500 and an ET 200SP station with 18 modules in it. The interface module was replaced at night.',
@@ -21096,7 +21705,7 @@ Object.assign(CASES, {
   },
   dev: {
     topic: 'net',
-    name: 'A new PROFIBUS station does not answer',
+    name: 'A new PROFIBUS station is silent',
     route: 'pb-slave',
     sees: ['A burnt ET 200M station with address 7 was rebuilt from spare parts.', 'It is unavailable, the other stations of the line work.'],
     noise: ['The spare IM 153-2 had been in the store for six years.', 'The connector was made anew: the old one had melted.'],
@@ -21169,7 +21778,7 @@ Object.assign(CASES, {
   },
   pnf: {
     topic: 'net',
-    name: 'A PROFINET station drops out for seconds',
+    name: 'A PROFINET station drops out briefly',
     route: 'pn-device',
     sees: ['S7-1500 and ET 200SP. Several times a day the station fails and returns by itself.', 'The other stations work.'],
     noise: [
@@ -21245,7 +21854,7 @@ Object.assign(CASES, {
   },
   ring: {
     topic: 'net',
-    name: 'The MRP ring did not survive a cable break',
+    name: 'The MRP ring did not hold',
     route: null,
     sees: [
       'MRP ring: a switch as manager and six stations. One cable broke, and the process stopped.',
@@ -21599,6 +22208,129 @@ Object.assign(CASES, {
       },
     },
   },
+  tcp: {
+    topic: 'net',
+    name: 'No data arrive over TCP',
+    route: null,
+    sees: ['An S7-1500 receives a string from a scale with TRCV_C. NDR does not come.'],
+    noise: ['The scale is connected through a new switch.', 'The scale worked with a laptop.', 'The program was taken from another project.'],
+    checks: {
+      ping: { grp: 'look', min: 3, name: 'Ping to the scale', ok: 'It answers.' },
+      con: { grp: 'look', min: 5, name: 'Connection in Online & diagnostics', ok: 'Established.' },
+      prm: { grp: 'look', min: 5, name: 'Port and active partner', ok: 'Port 4001 as in the scale. The CPU is active, the scale waits.' },
+      len: { grp: 'look', min: 5, name: 'LEN, ADHOC and length of the string', ok: 'LEN 0, ADHOC 1, the string has 18 bytes.' },
+      en: { grp: 'look', min: 5, name: 'EN_R and the call of the block', ok: 'EN_R 1, called in every cycle.' },
+      fw: {
+        grp: 'act',
+        min: 10,
+        name: 'Open all ports in the firewall',
+        ok: 'Nothing changed.',
+        risk: 'The control network is open to everyone. Only the needed port between two addresses is allowed.',
+      },
+      ip: {
+        grp: 'act',
+        min: 10,
+        name: 'Change the address of the CPU',
+        ok: 'The panel and the stations were disconnected.',
+        risk: 'The others use this address. It is not changed because of one scale.',
+      },
+    },
+    faults: {
+      port: {
+        name: 'A wrong port number',
+        find: { con: 'Not established.', prm: '2000 in the CPU, 4001 in the scale. The CPU is active, the scale waits.' },
+        path: ['ping', 'con', 'prm'],
+        proof: ['prm'],
+        why: 'Ping proves only that the address is right. Port 2000 came from the former project, the scale does not listen on it.',
+        fix: 'Set the port from the manual of the scale.',
+      },
+      act: {
+        name: 'Both partners wait for a connection',
+        find: { con: 'Not established.', prm: 'Port 4001 as in the scale. The CPU and the scale both wait.' },
+        path: ['ping', 'con', 'prm'],
+        proof: ['prm'],
+        why: 'The active partner opens a TCP connection. Here both are passive, and nobody starts.',
+        fix: 'Make the CPU active if the scale works as a server.',
+      },
+      len: {
+        name: 'The block waits for more bytes than come',
+        find: { len: 'LEN 100, ADHOC 0, the string has 18 bytes.' },
+        path: ['ping', 'con', 'len'],
+        proof: ['len'],
+        why: 'Without ADHOC the block waits for all 100 bytes. The scale sends 18 each time, and NDR comes only with the sixth string, with mixed data.',
+        fix: 'Set ADHOC and call the block in every cycle. Find the start and the end of the string in the program.',
+      },
+      en: {
+        name: 'Receiving is not enabled',
+        find: { en: 'EN_R 0: its condition comes from the other project.' },
+        path: ['ping', 'con', 'len', 'en'],
+        proof: ['en'],
+        why: 'The connection is there, but the block does not receive data while EN_R = 0.',
+        fix: 'Keep EN_R at 1 and take the finished data when NDR comes.',
+      },
+    },
+  },
+  dpc: {
+    topic: 'net',
+    name: 'DP/DP Coupler exchange fails',
+    route: null,
+    sees: ['Two controllers exchange data through a DP/DP Coupler. Ours is on network 1, and the data from the neighbour is wrong.'],
+    noise: ['The partner is a controller of another manufacturer.', 'The coupler was replaced last week.', 'The partners changed their program recently.'],
+    checks: {
+      led: { grp: 'look', min: 3, name: 'LEDs of the coupler', ok: 'ON 1 and ON 2 are on, no red ones.' },
+      dil: { grp: 'look', min: 10, name: 'Addresses, ADDR and DIA', ok: 'The addresses are as in the projects, DIA = OFF.' },
+      cfg: { grp: 'look', min: 15, name: 'Slots of the coupler in both projects', ok: 'The inputs of one network are the outputs of the other.' },
+      dat: { grp: 'look', min: 5, name: 'Our inputs bit by bit', ok: 'They do not change.' },
+      swp: {
+        grp: 'act',
+        min: 20,
+        name: 'Join the two networks with a cable',
+        ok: 'Both networks are gone.',
+        risk: 'One network now has duplicate addresses and two foreign masters. Both plants stopped.',
+      },
+      adr: {
+        grp: 'act',
+        min: 5,
+        name: 'Set an address at random',
+        ok: 'The address matched that of a drive, and the drive is gone.',
+        risk: 'Two devices with one address disturb the whole line.',
+      },
+    },
+    faults: {
+      mst: {
+        name: 'The controller of the partner is in STOP',
+        find: { led: 'ON 1 and ON 2 are on, BF 2 is on.' },
+        path: ['led'],
+        proof: ['led'],
+        why: 'BF 2 on means that there is no connection to the master on network 2. Our network is fine.',
+        fix: 'Call the partners. In our program check the connection and keep a safe value.',
+      },
+      adr: {
+        name: 'The address of the new coupler is not set',
+        find: { led: 'ON 1 and ON 2 are on, BF 1 flashes.', dil: 'Side 1 has address 126, our project has 40.' },
+        path: ['led', 'dil'],
+        proof: ['dil', 'led'],
+        why: 'BF 1 flashing means that there is no data exchange with the master: the address and the configuration are checked. 126 is the factory address.',
+        fix: 'Switch off 24 V, set address 40, put ADDR to OFF and switch the supply on.',
+      },
+      cfg: {
+        name: 'The slots of the two sides do not match',
+        find: { led: 'ON 1 and ON 2 are on, SF 1 and SF 2 are on.', cfg: 'We have 16 bytes of inputs, the partner has 8 bytes of outputs.' },
+        path: ['led', 'dil', 'cfg'],
+        proof: ['cfg', 'led'],
+        why: 'As many inputs as one side has in a slot, as many outputs the other has in the same slot. The partners changed their slot and did not tell us.',
+        fix: 'Agree the exchange table slot by slot and download both sides.',
+      },
+      dia: {
+        name: 'A bit is used for data validity',
+        find: { dil: 'The addresses are as in the projects, DIA = ON.', dat: 'They change, but the very first bit is always 1.' },
+        path: ['led', 'dil', 'dat'],
+        proof: ['dil', 'dat'],
+        why: 'With DIA = ON the first bit of the inputs says that the data are valid. The partners send a command in it, and we always see it.',
+        fix: 'Send no data in the first byte and use the bit as the sign of the connection.',
+      },
+    },
+  },
 });
 /* Trainer, loops and valves: the format is described in train_data.js */
 Object.assign(CASES, {
@@ -21684,7 +22416,7 @@ Object.assign(CASES, {
   },
   offs: {
     topic: 'loop',
-    name: 'The temperature does not reach the setpoint',
+    name: 'Temperature stays off the setpoint',
     route: null,
     sees: ['A steam heater. The setpoint is 80 °C, it has been at 71 °C for an hour.', 'The controller is in AUTO, there are no alarms.'],
     noise: ['The temperature sensor was calibrated last week.', 'The water flow is normal.'],
@@ -21751,7 +22483,7 @@ Object.assign(CASES, {
   },
   rev: {
     topic: 'loop',
-    name: 'After the repair the loop runs to its limit',
+    name: 'The loop runs to its limit',
     route: null,
     sees: [
       'Level in a tank, the valve is at the tank outlet.',
@@ -22032,7 +22764,7 @@ Object.assign(CASES, {
   },
   casc: {
     topic: 'loop',
-    name: 'The temperature – flow cascade oscillates',
+    name: 'The temperature cascade oscillates',
     route: null,
     sees: ['The temperature controller gives the setpoint to the steam flow controller.', 'The temperature oscillates with a period of 6 minutes.'],
     noise: [
@@ -22097,7 +22829,7 @@ Object.assign(CASES, {
   },
   dead: {
     topic: 'loop',
-    name: 'The temperature now responds late',
+    name: 'The temperature responds late',
     route: null,
     sees: [
       'Water after a heat exchanger. The temperature used to respond to an output step after 20 s, now it takes 90 s.',
@@ -22227,7 +22959,7 @@ Object.assign(CASES, {
   },
   bump: {
     topic: 'loop',
-    name: 'The valve jumps when AUTO is switched on',
+    name: 'The valve jumps on going to AUTO',
     route: null,
     sees: [
       'PCS 7, PIDConL. The operator switches the controller from MAN to AUTO, and the valve moves by 20–30 % at once.',
@@ -22281,12 +23013,208 @@ Object.assign(CASES, {
       },
     },
   },
+  pidc: {
+    topic: 'loop',
+    name: 'PID_Compact does not control the valve',
+    route: null,
+    sees: ['S7-1500, PID_Compact V2. The temperature is below the setpoint, but the steam valve is closed.'],
+    noise: ['The loop is started for the first time after a repair.', 'The temperature sensor is new.', 'The valve was checked by hand, it moves.'],
+    checks: {
+      st: { grp: 'look', min: 3, name: 'State and Mode', ok: 'State 3, Mode 3.' },
+      err: { grp: 'look', min: 3, name: 'ErrorBits', ok: '16#0000_0000.' },
+      out: { grp: 'look', min: 3, name: 'Output, Output_PER and the word of the module', ok: 'Output and Output_PER are 0, the module has 0.' },
+      man: { grp: 'look', min: 3, name: 'ManualEnable and ManualValue', ok: 'ManualEnable 0.' },
+      lim: { grp: 'look', min: 5, name: 'PV limits in the configuration', ok: '0–150 °C.' },
+      gain: {
+        grp: 'act',
+        min: 5,
+        name: 'Raise Gain 5 times',
+        ok: 'The valve is still closed.',
+        risk: 'The coefficient stays in the memory. When the cause is found, the loop will run away.',
+      },
+      off: {
+        grp: 'act',
+        min: 5,
+        name: 'Set the PV limits to ±10000',
+        ok: 'There are no limit errors any more.',
+        risk: 'A sensor break now looks like a cold medium, and the controller will open the steam fully.',
+      },
+    },
+    faults: {
+      lim: {
+        name: 'PV has gone beyond the limits',
+        find: { st: 'State 0, Mode 3.', err: '16#0000_0001.', lim: '20–150 °C, now it is 17 °C.' },
+        path: ['st', 'err', 'lim'],
+        proof: ['err', 'lim'],
+        why: 'The medium has cooled below the lower limit. The block went to Inactive and outputs 0, this is how its reaction to an error is set.',
+        fix: 'Set the limit below any possible temperature. Then Reset, Mode = 3 and an edge at ModeActivate.',
+      },
+      man: {
+        name: 'Manual mode is on',
+        find: { st: 'State 4, Mode 3.', man: 'ManualEnable 1, ManualValue 0.' },
+        path: ['st', 'man'],
+        proof: ['st', 'man'],
+        why: 'ManualEnable is stronger than Mode. The bit was set to 1 for the repair and forgotten.',
+        fix: 'Reset ManualEnable. The block returns to its former mode by itself.',
+      },
+      per: {
+        name: 'Output is written to the module, not Output_PER',
+        find: { out: 'Output 62.0, Output_PER 17142, the module has 62.' },
+        path: ['st', 'out'],
+        proof: ['out'],
+        why: 'The module needs a number of 0–27648. For the module 62 is almost 4 mA, so the valve is closed.',
+        fix: 'Connect Output_PER to the module address and keep Output for the screen.',
+      },
+      ai: {
+        name: 'An invalid value at Input_PER',
+        find: { st: 'State 5, Mode 3.', err: '16#0000_0002.' },
+        path: ['st', 'err'],
+        proof: ['st', 'err'],
+        why: 'The channel of the sensor reports an error. The block holds SubstituteOutput, which is 0.',
+        fix: 'Check the sensor and its channel. When the error is gone, the block returns to AUTO by itself.',
+      },
+    },
+  },
+  splt: {
+    topic: 'loop',
+    name: 'Heating and cooling fight each other',
+    route: null,
+    sees: [
+      'A reactor: one controller for two valves. 0–50 % is cooling, 50–100 % is heating.',
+      'With the output near 50 % the temperature swings, or the water and steam consumption grows.',
+    ],
+    noise: ['The recipe was changed a month ago.', 'The positioners were replaced in summer.', 'The temperature sensor was checked.'],
+    checks: {
+      tr: { grp: 'look', min: 5, name: 'Temperature and output over an hour', ok: 'They are steady, the output is 50 %.' },
+      zero: { grp: 'look', min: 10, name: 'Travel of the valves at an output of 50 %', ok: 'Both are closed.' },
+      half: { grp: 'look', min: 10, name: 'Travel at an output of 45 and 55 %', ok: 'Cooling 10 %, heating 10 %.' },
+      pipe: { grp: 'meas', min: 10, name: 'Pipe behind the closed valves', ok: 'Cooled down behind the steam valve, not cold behind the water valve.' },
+      hand: {
+        grp: 'act',
+        min: 10,
+        name: 'Shut the water with the gate valve',
+        ok: 'No swings.',
+        risk: 'The reactor is left without cooling. With a heat-producing reaction this is an accident.',
+      },
+      ti: {
+        grp: 'act',
+        min: 5,
+        name: 'Switch off the I action',
+        ok: 'The temperature stopped away from the setpoint.',
+        risk: 'The recipe needs an exact temperature, the batch is spoiled.',
+      },
+    },
+    faults: {
+      over: {
+        name: 'The valves are open at the same time',
+        find: { zero: 'Water 12 %, steam 15 %.', pipe: 'Hot behind the steam valve, cold behind the water valve.' },
+        path: ['tr', 'zero'],
+        proof: ['zero'],
+        why: 'The ranges of the positioners overlap. The steam heats the water, the temperature is kept, but energy is wasted.',
+        fix: 'Set them so that both valves are closed at 50 %, and check the travel at five points.',
+      },
+      dead: {
+        name: 'The dead band is too wide',
+        find: { tr: 'They swing, the output moves from 38 to 62 %.', half: 'Both are still closed.' },
+        path: ['tr', 'zero', 'half'],
+        proof: ['half'],
+        why: 'From 40 to 60 % neither valve is open. While the output crosses this zone the temperature drifts away, and everything repeats in the other direction.',
+        fix: 'Narrow the zone to 1–2 %.',
+      },
+      leak: {
+        name: 'The steam valve leaks',
+        find: { tr: 'The temperature is steady, the output stays at 41 %.', pipe: 'Hot behind the steam valve, not cold behind the water valve.' },
+        path: ['tr', 'zero', 'half', 'pipe'],
+        proof: ['pipe'],
+        why: 'The stem is closed, but the steam passes the worn seat. The controller keeps cooling the extra heat away.',
+        fix: 'Repair the seat. Until then close the shut-off valve when no heating is needed.',
+      },
+      gain: {
+        name: 'Cooling is much stronger than heating',
+        find: { tr: 'They swing only below 50 %, above it is calm.' },
+        path: ['tr'],
+        proof: ['tr'],
+        why: 'The same step of the output cools several times more than it heats. One Kp for both halves is not enough.',
+        fix: 'Use different coefficients for heating and cooling or shift the split point.',
+      },
+    },
+  },
+  drum: {
+    topic: 'loop',
+    name: 'The level in the boiler drum drifts away',
+    route: null,
+    sees: ['A drum boiler, a three-element controller. After a load increase the level is not held.'],
+    noise: ['The steam consumer switched on abruptly.', 'The flow transmitters were checked in spring.', 'The water was analysed this week.'],
+    checks: {
+      tr: { grp: 'look', min: 5, name: 'Level right after the step', ok: 'It swelled and began to fall after 2 minutes.' },
+      bal: { grp: 'look', min: 5, name: 'Steam and feedwater flow', ok: 'Steam 40 t/h, water 40 t/h.' },
+      vlv: { grp: 'look', min: 3, name: 'Feedwater valve', ok: 'Open at 55 %.' },
+      gls: { grp: 'look', min: 5, name: 'Gauge glass', ok: 'It agrees with the screen.' },
+      mode: { grp: 'look', min: 3, name: 'Controller mode', ok: 'Three-element.' },
+      fill: {
+        grp: 'act',
+        min: 3,
+        name: 'Open the water to 100 % by hand',
+        ok: 'The level rose to the protection.',
+        risk: 'Water will get into the steam line. The high level protection stopped the boiler.',
+      },
+      trip: {
+        grp: 'act',
+        min: 5,
+        name: 'Disable the level protection',
+        ok: 'The protection will not act.',
+        risk: 'A lost level destroys the boiler. The protection is not disabled to keep the load.',
+      },
+    },
+    faults: {
+      one: {
+        name: 'The controller stayed in single-element mode',
+        find: { bal: 'Steam 40 t/h, water 24 t/h.', mode: 'Single-element, since the boiler start.', vlv: 'It closed to 20 %, then began to open.' },
+        path: ['bal', 'vlv', 'mode'],
+        proof: ['mode', 'vlv'],
+        why: 'The level swelled, and the controller reduced the water, although more steam is leaving. The level alone is not enough for the controller.',
+        fix: 'Change to three-element control. Keep single-element for the start and low load.',
+      },
+      flow: {
+        name: 'The steam flow is wrong',
+        find: { bal: 'Steam 27 t/h and unchanged, water 27 t/h.' },
+        path: ['tr', 'bal'],
+        proof: ['bal'],
+        why: 'The load has grown, but the steam flow on the screen stands still. The impulse line is frozen, and the water is fed for the old load.',
+        fix: 'Change to level control, warm and blow the line, repair its heating.',
+      },
+      pump: {
+        name: 'The feedwater pressure is too low',
+        find: { bal: 'Steam 40 t/h, water 33 t/h.', vlv: 'Open at 100 %.' },
+        path: ['bal', 'vlv'],
+        proof: ['vlv', 'bal'],
+        why: 'The controller has done all it can: the valve is fully open. There is less water because the pump does not give the pressure.',
+        fix: 'Start the standby feed pump, reduce the load, then look for the cause at the first one.',
+      },
+      dens: {
+        name: 'The level has no pressure compensation',
+        find: { tr: 'It moved at once and stays there.', gls: 'The glass is normal, the screen is 20 mm higher.' },
+        path: ['tr', 'bal', 'gls'],
+        proof: ['gls', 'tr'],
+        why: 'The pressure has fallen from 10 to 6 MPa, the water is denser, the steam is lighter. The differential pressure was converted with the old densities.',
+        fix: 'Add a compensation by the drum pressure. The formula is in “Calculations”, “Drum level”.',
+      },
+      blow: {
+        name: 'The blowdown is open',
+        find: { bal: 'Steam 40 t/h, water 46 t/h.', vlv: 'Open at 72 %.' },
+        path: ['tr', 'bal'],
+        proof: ['bal', 'vlv'],
+        why: 'More water is fed than steam leaves, but the level does not rise. 6 t/h leave through the blowdown: it was opened after the analysis and forgotten.',
+        fix: 'Close the blowdown to its calculated flow and enter it in the shift log.',
+      },
+    },
+  },
 });
 /* Trainer, drives: the format is described in train_data.js */
 Object.assign(CASES, {
   drun: {
     topic: 'drv',
-    name: 'A G120 does not start from the controller',
+    name: 'The CPU does not start the G120',
     route: 'g120-run',
     sees: ['Telegram 1, the communication works, there are no faults.', 'The program gives the start command, the motor stands still.'],
     noise: [
@@ -22358,7 +23286,7 @@ Object.assign(CASES, {
   },
   dspd: {
     topic: 'drv',
-    name: 'The motor runs at the wrong speed',
+    name: 'The motor runs at a wrong speed',
     route: null,
     sees: ['A pump with a G120. The operator set 50 %, it should be 750 rpm.'],
     noise: ['The converter was commissioned last week.', 'The communication works, there are no alarms.'],
@@ -22621,7 +23549,7 @@ Object.assign(CASES, {
   },
   drev: {
     topic: 'drv',
-    name: 'The pump runs but gives almost no pressure',
+    name: 'The pump runs without pressure',
     route: null,
     sees: ['A centrifugal pump with a G120, first start after the repair.', 'The converter works without faults.'],
     noise: ['The motor and its cable were replaced.', 'The drive program was reworked.', 'The system was filled with water this morning.'],
@@ -22743,12 +23671,74 @@ Object.assign(CASES, {
       },
     },
   },
+  dcom: {
+    topic: 'drv',
+    name: 'A G120 stops with F01910',
+    route: 'g120-run',
+    sees: ['Six G120 on PROFIBUS. At night drive 4 stopped with F01910, Setpoint timeout.', 'After acknowledging it works.'],
+    noise: ['Drive 4 is the farthest one.', 'The lighting in the cabinet was replaced that night.', 'The load of the pump is normal.'],
+    checks: {
+      who: { grp: 'look', min: 3, name: 'F01910 at the other drives', ok: 'None.' },
+      cpu: { grp: 'look', min: 5, name: 'CPU buffer of the night', ok: 'Station 4 failed and returned.' },
+      mon: { grp: 'look', min: 5, name: 'Response monitoring in HW Config', ok: 'On, the same as for the others.' },
+      plg: { grp: 'look', min: 10, name: 'Connector and cable at drive 4', ok: 'Tight, the shield is connected.' },
+      dpv: { grp: 'look', min: 10, name: 'DP alarm mode of the drive', ok: 'The line has no Y-Link, irrelevant.' },
+      off: {
+        grp: 'act',
+        min: 3,
+        name: 'Switch the monitoring off, p2040 = 0',
+        ok: 'F01910 does not come any more.',
+        risk: 'When the communication breaks, the motor keeps turning with the last setpoint and cannot be stopped by the program.',
+      },
+      aut: {
+        grp: 'act',
+        min: 10,
+        name: 'Acknowledge every second',
+        ok: 'The drive starts by itself.',
+        risk: 'The motor starts unattended, after any other fault as well.',
+      },
+    },
+    faults: {
+      stop: {
+        name: 'The CPU was in STOP for a short time',
+        find: { who: 'At all six, in the same second.', cpu: 'STOP from the programming device, RUN a minute later.' },
+        path: ['who', 'cpu'],
+        proof: ['cpu', 'who'],
+        why: 'The drives stopped correctly: the master was in STOP, there was no setpoint. Five of them were acknowledged at once, the fourth was noticed in the morning.',
+        fix: 'Find out who stopped the CPU. Agree downloads with the operators.',
+      },
+      plg: {
+        name: 'A bad contact in the connector',
+        find: { cpu: 'Drive 4 was lost five times that night.', plg: 'Core A hangs by one strand.' },
+        path: ['who', 'cpu', 'plg'],
+        proof: ['plg', 'cpu'],
+        why: 'One station is lost, many times. The vibration of the pump opens and closes the contact.',
+        fix: 'Strip the cable again and assemble the connector. Check the terminator: the drive is the last one on the line.',
+      },
+      mon: {
+        name: 'The response monitoring is too short',
+        find: { cpu: 'No station failures.', mon: 'Drive 4 has its own time, 10 ms.' },
+        path: ['who', 'cpu', 'mon'],
+        proof: ['mon', 'cpu'],
+        why: 'One delay on the bus is enough for the drive to decide that there is no master. The others wait longer.',
+        fix: 'Set the same time as for the others. p2047 bridges short interruptions on PROFIBUS.',
+      },
+      ylk: {
+        name: 'A drive behind a Y-Link without DPV1',
+        find: { cpu: 'A master changeover of the S7-400H in the same second.', dpv: 'The line is behind a Y-Link, drive 4 has DPV0, the others DPV1.' },
+        path: ['who', 'cpu', 'dpv'],
+        proof: ['dpv', 'cpu'],
+        why: 'During the changeover the line behind the Y-Link freezes for a short time. For this Siemens requires a G120 to have DP alarm mode = DPV1.',
+        fix: 'Set DPV1 in the device parameters of the drive in HW Config and repeat the changeover test.',
+      },
+    },
+  },
 });
 /* Trainer, S7-400H and F: the format is described in train_data.js */
 Object.assign(CASES, {
   bus1f: {
     topic: 'red',
-    name: 'BUS1F on both CPUs, the process is running',
+    name: 'BUS1F on both CPUs in operation',
     route: 'pb-line',
     sees: [
       'S7-400H, two PROFIBUS lines. On both CPUs BUS1F is flashing, EXTF and REDF are on, the faults come and go.',
@@ -22842,7 +23832,7 @@ Object.assign(CASES, {
   },
   ylink: {
     topic: 'red',
-    name: 'A device behind the Y-Link cannot be read',
+    name: 'A Y-Link device cannot be read',
     route: 'ylink-lower',
     sees: ['S7-400H and a Y-Link with a pair of IM 153-2. The supply is present, both devices behind the Y-Link are unavailable.', 'There are two slaves on the subordinate bus.'],
     noise: ['The IM 153-2 and the bus modules are new, they came from the store yesterday.', 'A week ago a second slave was added to the subordinate bus.'],
@@ -22990,7 +23980,7 @@ Object.assign(CASES, {
   },
   fmod: {
     topic: 'red',
-    name: 'A new F module is passivated as a whole',
+    name: 'A new F module is passivated',
     route: 'f-passiv',
     sees: ['ET 200M, an F module with a DIP switch for its address. It was replaced during operation.', 'All channels of the new module give 0.'],
     noise: ['The old module burnt out because of a short circuit in the field.', 'The new module was taken from another project.', 'The electrician on duty replaced it at night.'],
@@ -23052,7 +24042,7 @@ Object.assign(CASES, {
   },
   fdis: {
     topic: 'red',
-    name: 'The door sometimes passivates an F channel',
+    name: 'The door passivates an F channel',
     route: 'f-passiv',
     sees: ['Two switches on the door are connected as a 1oo2 pair.', 'Sometimes a Discrepancy error comes after the door is closed, the channel gives 0.'],
     noise: [
@@ -23109,7 +24099,7 @@ Object.assign(CASES, {
   },
   stby: {
     topic: 'red',
-    name: 'The standby CPU does not go to Redundant',
+    name: 'The standby CPU does not join',
     route: 'h-linkup',
     sees: ['S7-400H. The standby CPU was replaced, it starts the link-up and goes to STOP.', 'The master works, REDF is on.'],
     noise: ['The CPU came from the store, the article number is the same.', 'The synchronization modules were taken out during the replacement.', 'Archives were added on the OS recently.'],
@@ -23171,7 +24161,7 @@ Object.assign(CASES, {
   },
   side: {
     topic: 'red',
-    name: 'One CPU was stopped, signals are gone',
+    name: 'A CPU was stopped, signals are gone',
     route: null,
     sees: ['S7-400H, a redundancy test: CPU 0 was stopped, CPU 1 became the master.', 'The process runs, but some of the signals are gone.'],
     noise: ['The system was Redundant before the test.', 'Station 9 was added a year ago.', 'The test is done once a year.'],
@@ -23233,7 +24223,7 @@ Object.assign(CASES, {
   },
   olm: {
     topic: 'red',
-    name: 'The optical OLM ring has opened',
+    name: 'The OLM ring has opened',
     route: null,
     sees: ['A PROFIBUS line with an optical ring of six OLM V4. The signaling contact of OLM 3 has operated.', 'The process runs.'],
     noise: [
@@ -23364,7 +24354,7 @@ Object.assign(CASES, {
   },
   mot: {
     topic: 'pcs',
-    name: 'The motor does not start from its faceplate',
+    name: 'The faceplate does not start a motor',
     route: null,
     sees: ['PCS 7, MotL. The operator presses Start, the motor stands still.'],
     noise: ['The pump seal was replaced at night.', 'The process engineer says that all conditions are met.', 'Yesterday the motor was running.'],
@@ -23737,6 +24727,129 @@ Object.assign(CASES, {
         proof: ['pic'],
         why: 'Everything is downloaded correctly, but the label is not linked to anything. Other screens may have the same.',
         fix: 'Link the label to the block and go through the other screens of this transmitter.',
+      },
+    },
+  },
+  grey: {
+    topic: 'pcs',
+    name: 'The faceplate buttons do not respond',
+    route: null,
+    sees: ['PCS 7, a valve with APL. The values on the faceplate are live, but Open and Close are grey.'],
+    noise: ['The shift has just changed.', 'A recipe ended at night.', 'The station was updated this week.'],
+    checks: {
+      oth: { grp: 'look', min: 2, name: 'Other valves on this station', ok: 'They can be operated.' },
+      sta: { grp: 'look', min: 3, name: 'The same valve on another station', ok: 'Grey as well.' },
+      usr: { grp: 'look', min: 5, name: 'Rights of the user', ok: 'Process controls is there.' },
+      mode: { grp: 'look', min: 2, name: 'Mode of the block and ModLiOp', ok: 'Manual, ModLiOp 0.' },
+      perm: { grp: 'look', min: 5, name: 'OS_Perm in the CFC', ok: 'The bits for Open and Close are 1.' },
+      adm: {
+        grp: 'act',
+        min: 3,
+        name: 'Work as administrator',
+        ok: 'Even the controller parameters are accessible.',
+        risk: 'The whole shift works with full rights, and the log does not show who did what.',
+      },
+      cfc: {
+        grp: 'act',
+        min: 5,
+        name: 'Open the valve from the CFC online',
+        ok: 'The valve opened.',
+        risk: 'The valve was opened past the operator, with no entry in the log.',
+      },
+    },
+    faults: {
+      usr: {
+        name: 'The user has too few rights',
+        find: { oth: 'Grey as well.', sta: 'They work, another user is logged on there.', usr: 'No Process controls, view only.' },
+        path: ['oth', 'usr'],
+        proof: ['usr', 'oth'],
+        why: 'The new shift logged on with a view-only name. The rights come from the user and the plant area, not from the station.',
+        fix: 'Log on with the own name. The rights are changed in the User Administrator by the person responsible.',
+      },
+      loc: {
+        name: 'Another station has the permission',
+        find: { sta: 'They can be operated at the station by the panel.' },
+        path: ['oth', 'usr', 'sta'],
+        proof: ['sta'],
+        why: 'Local operator permission is configured for this valve. It outranks the rights of the user.',
+        fix: 'Operate from the permitted station or hand over the permission as the project intends.',
+      },
+      mode: {
+        name: 'The program controls the mode',
+        find: { mode: 'Automatic, ModLiOp 1.' },
+        path: ['oth', 'mode'],
+        proof: ['mode'],
+        why: 'With ModLiOp = 1 the mode is chosen by the interconnection in the CFC or SFC, not by the operator. The recipe ended but did not release it.',
+        fix: 'End the SFC so that it resets ModLiOp on the abort path as well.',
+      },
+      perm: {
+        name: 'Disabled in OS_Perm',
+        find: { perm: 'The bits for Open and Close are 0.' },
+        path: ['oth', 'mode', 'usr', 'perm'],
+        proof: ['perm'],
+        why: 'OS_Perm disables single actions of one block. This is done when only the program may open the valve.',
+        fix: 'Ask the process engineer why it was done. Change the CFC only if the restriction is a mistake.',
+      },
+    },
+  },
+  lic: {
+    topic: 'pcs',
+    name: 'WinCC reports a missing license',
+    route: null,
+    sees: ['WinCC V7.5 is in operation. A window asking for a license comes every 10 minutes.', 'The screens and archives work.'],
+    noise: ['The station was moved to a new computer.', 'A cabinet was added, 300 tags.', 'The licenses were bought, the certificates are there.'],
+    checks: {
+      alm: { grp: 'look', min: 5, name: 'Automation License Manager', ok: 'WinCC RT 2048 on this computer.' },
+      cnt: { grp: 'look', min: 5, name: 'External tags in the project', ok: '1640.' },
+      arc: { grp: 'look', min: 5, name: 'Archive tags and the archive license', ok: '480 of 512.' },
+      run: { grp: 'look', min: 3, name: 'When WinCC was started', ok: 'After the licenses were installed.' },
+      cpy: {
+        grp: 'act',
+        min: 15,
+        name: 'Copy the license folder',
+        ok: 'The license can no longer be read anywhere.',
+        risk: 'A key is transferred only with the Automation License Manager. Copying destroys it.',
+      },
+      fmt: {
+        grp: 'act',
+        min: 30,
+        name: 'Wipe the disk of the old computer',
+        ok: 'The old computer is empty.',
+        risk: 'If the license was still there, it is gone together with the disk.',
+      },
+    },
+    faults: {
+      miss: {
+        name: 'The license stayed on the old PC',
+        find: { alm: 'There is no WinCC RT on this computer.' },
+        path: ['alm'],
+        proof: ['alm'],
+        why: 'Neither a disk image nor the WinCC installation transfers the license. Without it WinCC runs in demo mode.',
+        fix: 'Transfer the key with the Automation License Manager and restart WinCC.',
+      },
+      tag: {
+        name: 'More external tags than licensed',
+        find: { cnt: '2210.' },
+        path: ['alm', 'cnt'],
+        proof: ['cnt'],
+        why: 'The license is for 2048 external tags, with the new cabinet there are 2210.',
+        fix: 'Delete unused tags or buy a Powerpack.',
+      },
+      arc: {
+        name: 'The archive license is too small',
+        find: { arc: '640 of 512.' },
+        path: ['alm', 'cnt', 'arc'],
+        proof: ['arc'],
+        why: 'Archive tags are counted separately. The new cabinet added trends, and 512 are no longer enough.',
+        fix: 'Remove what is not needed from the archive or buy a larger archive license.',
+      },
+      run: {
+        name: 'WinCC was not restarted',
+        find: { run: 'Yesterday, before the licenses were installed.' },
+        path: ['alm', 'cnt', 'arc', 'run'],
+        proof: ['run'],
+        why: 'The license is in place, but WinCC takes it into account only after a restart.',
+        fix: 'Make sure that the other server is running, and restart WinCC on this one.',
       },
     },
   },
@@ -25581,7 +26694,7 @@ window.pidApp.start();
 <script>
 /* The site as an installed app: opens without a network, takes a new version in the background */
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-  const sw = navigator.serviceWorker, bar = document.getElementById('newVer'), build = '5ef53044c950';
+  const sw = navigator.serviceWorker, bar = document.getElementById('newVer'), build = 'da609f0152e0';
   let checked = Date.now();
   bar.querySelector('button').addEventListener('click', () => location.reload()); /* the inputs are saved, nothing is lost */
   /* The page compares its build with the one that is ready for the next start. The event alone is not enough:
