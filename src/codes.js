@@ -1,4 +1,4 @@
-/* Error codes: a group of instructions and its table from ERRORS, a typed code leaves only the rows that fit */
+/* Error codes: a group and its table from ERRORS, a typed code leaves only the rows that fit */
 {
   const $ = (id) => document.getElementById(id),
     KEY = 'pid-codes',
@@ -45,16 +45,25 @@
       const full = rows.filter((r) => r.all[0] === d.padStart(4, '0'));
       if (full.length) return full;
     }
-    return rows.filter((r) => r.all.some((c) => fits(c, d)));
+    const left = rows.filter((r) => r.all.some((c) => fits(c, d)));
+    /* WinCC shows a status as a decimal number: 128 is 16#80 */
+    return left.length || set !== 'apl' ? left : rows.filter((r) => String(parseInt(r.code, 16)) === typed.trim());
   }
 
+  /* The second digit: the number of the parameter, in the diagnostic buffer an odd one means that the event has come */
+  function second(r, d) {
+    if (r.code[1] !== 'x' || d.length < 2) return '';
+    const n = parseInt(d[1], 16);
+    if (now.set !== 'buf') return `Номер параметра: ${n}`;
+    return n % 2 ? 'Событие пришло.' : 'Событие ушло.';
+  }
   const row = (r, d) =>
     app.entry({
       code: r.code,
-      sub: now.set === 's7' && r.code.length < 4 && '16#' + r.all[0],
+      sub: r.code.length < 4 && (now.set === 's7' ? '16#' + r.all[0] : String(parseInt(r.code, 16))),
       tag: r.tag,
       text: r.text,
-      more: [r.check, r.code[1] === 'x' && d.length > 1 && `Номер параметра: ${parseInt(d[1], 16)}`],
+      more: [r.check, second(r, d)],
     });
   function render() {
     const typed = $('ecCode').value,

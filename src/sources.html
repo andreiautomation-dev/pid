@@ -175,9 +175,13 @@
     <h3>Коды ошибок</h3>
     <ul class="docs">
       <li><b>TIA Portal Information System</b><span>онлайн-справка STEP 7, версия V21.1, 11/2026</span>
-        <p>S7 communication: GET, PUT. Open User Communication: TSEND_C, TRCV_C, TCON, TDISCON, TSEND, TRCV. MODBUS (RTU): Error messages, у прежних блоков MB_COMM_LOAD, MB_MASTER, MB_SLAVE их описания. MODBUS (TCP): MB_CLIENT и MB_SERVER, Parameter STATUS. Extended instructions: Parameter STATUS у RDREC, WRREC и RALRM, а также DPRD_DAT и DPWR_DAT. Для S7-300/400 взяты их отдельные главы.</p></li>
+        <p>S7 communication: GET, PUT. Open User Communication: TSEND_C, TRCV_C, TCON, TDISCON, TSEND, TRCV. MODBUS (RTU): Error messages, у прежних блоков MB_COMM_LOAD, MB_MASTER, MB_SLAVE их описания. MODBUS (TCP): MB_CLIENT и MB_SERVER, Parameter STATUS. Extended instructions: Parameter STATUS у RDREC, WRREC и RALRM, а также DPRD_DAT и DPWR_DAT. Для S7-300/400 взяты их отдельные главы. Коды буфера: Functional description of S7-300/400 CPUs, Event class 1–6, 8 и 9.</p></li>
       <li><b>System Software for S7-300/400, System and Standard Functions</b><span>Reference Manual, 05/2010, A5E02789976-01, <a href="https://support.industry.siemens.com/cs/ww/en/view/44240604" target="_blank" rel="noopener">SIOS 44240604</a></span>
-        <p>2.1: общие коды RET_VAL от 8x01 до 8x7F, номер параметра вместо x.</p></li>
+        <p>2.1: общие коды RET_VAL от 8x01 до 8x7F, номер параметра вместо x. Глава 1 и 35 (Volume 2/2): события OB и коды буфера, для S7-400H и F-систем только здесь. Где онлайн-справка даёт другой код, показаны оба.</p></li>
+      <li><b>S7-400H</b><span>System Manual, 11/2025, A5E00267695-AP, <a href="https://support.industry.siemens.com/cs/ww/en/view/109997299" target="_blank" rel="noopener">SIOS 109997299</a></span>
+        <p>Коды 16#39C3, 16#39C4, 16#6523, 16#6547, 16#72A3 и 16#73A3 у S7-400H.</p></li>
+      <li><b>PCS 7 Advanced Process Library (V9.0 SP1)</b><span>Function Manual, 12/2017, A5E39147331-AB, <a href="https://support.industry.siemens.com/cs/ww/en/view/109754967" target="_blank" rel="noopener">SIOS 109754967</a></span>
+        <p>2.1.4 и 2.1.5: статус сигнала, его влияние на блокировки, статусы канальных блоков.</p></li>
       <li><b>S7-1200 Programmable controller</b><span>System Manual, V4.7, 12/2024, A5E02486680-AQ, <a href="https://support.industry.siemens.com/cs/ww/en/view/109977302" target="_blank" rel="noopener">SIOS 109977302</a></span>
         <p>10.12, Table 10-237: на S7-1200 подтверждены общие коды 8x22–8x25, 8x28–8x30 и 8x3A.</p></li>
     </ul>
