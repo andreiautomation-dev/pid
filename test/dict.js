@@ -1,4 +1,4 @@
-/* Dictionary: the data, the search in three languages, the mnemonics of STL: node test/dict.js index.html axe.min.js */
+/* Dictionary: the data, the search in two languages, the mnemonics of STL: node test/dict.js index.html axe.min.js */
 const { chromium } = require('playwright'),
   path = require('path'),
   fs = require('fs');
@@ -26,16 +26,10 @@ const CASES = [
   ['обрыв', 'обрыв провода'],
   ['ОБРЫВ ПРОВОДА', 'обрыв провода'],
   ['wire break', 'обрыв провода'],
-  ['Drahtbruch', 'обрыв провода'],
+  ['Drahtbruch', null],
   ['pump', 'насос'],
-  ['Messumformer', 'измерительный преобразователь'],
-  ['Störung', 'неисправность'],
-  ['storung', 'неисправность'],
-  ['stoerung', 'неисправность'],
-  ['Prüfsumme', 'контрольная сумма'],
-  ['pruefsumme', 'контрольная сумма'],
-  ['schliesser', 'замыкающий контакт'],
-  ['Öffner', 'размыкающий контакт'],
+  ['checksum', 'контрольная сумма'],
+  ['НО', 'замыкающий контакт'],
   ['счетчик', 'счётчик'],
   ['трёхпозиционный', 'трёхпозиционный регулятор'],
   ['трехпозиционный', 'трёхпозиционный регулятор'],
@@ -45,7 +39,8 @@ const CASES = [
   ['DI', 'дискретный вход'],
   ['частотник', 'преобразователь частоты'],
   ['КЗ', 'защита от короткого замыкания'],
-  ['SPS', 'ПЛК'],
+  ['PLC', 'ПЛК'],
+  ['Störung', null],
   ['on delay', 'задержка включения'],
   ['on-delay', 'задержка включения'],
   ['  насос ', 'насос'],
@@ -61,11 +56,10 @@ const CASES = [
   p.on('pageerror', (e) => errs.push(e.message));
 
   /* ---------- data ---------- */
-  ok('в каждой строке термин на трёх языках', !TERMS.some((t) => t.length < 3 || t.length > 4 || t.some((x) => !x || x !== x.trim())));
+  ok('в каждой строке термин на двух языках', !TERMS.some((t) => t.length < 2 || t.length > 3 || t.some((x) => !x || x !== x.trim())));
   const twice = (l) => l.filter((x, i) => l.indexOf(x) !== i);
   ok('термины не повторяются', !twice(TERMS.map((t) => t[0])).length, twice(TERMS.map((t) => t[0])).join());
-  ok('пары не повторяются', !twice(TERMS.map((t) => t[1] + '|' + t[2])).length, twice(TERMS.map((t) => t[1] + '|' + t[2])).join());
-  const mixed = TERMS.filter((t) => /[А-Яа-яЁё]/.test(t[1] + t[2]) || /[äöüß]/.test(t[1]) || !/[А-Яа-яЁё]/.test(t[0]));
+  const mixed = TERMS.filter((t) => /[А-Яа-яЁё]/.test(t[1]) || /[äöüß]/i.test(t.join()) || !/[А-Яа-яЁё]/.test(t[0]));
   ok('языки не перепутаны', !mixed.length, mixed.join(' / '));
   const pairs = CMDS.map((c) => c[0] + ' ' + c[1]);
   ok('команды AWL и STL как в справке', !HELP.filter((h) => !pairs.includes(h)).length, HELP.filter((h) => !pairs.includes(h)).join());
@@ -87,10 +81,10 @@ const CASES = [
     all.length === TERMS.length && all.join() === [...all].sort((a, b) => a.localeCompare(b, 'ru')).join(),
   );
   ok(
-    'под термином английский и немецкий',
+    'рядом с термином английский',
     (await p.$eval('#dcTerms dl', (e) =>
       [...e.children].find((r) => r.firstChild.textContent === 'насос').innerText.replace(/\s+/g, ' '),
-    )) === 'насос EN pump DE Pumpe',
+    )) === 'насос pump',
   );
   for (const [typed, first] of CASES) {
     await type(typed);
@@ -154,7 +148,7 @@ const CASES = [
   await type('насос');
   ok(
     'английская страница: сначала английский',
-    (await p.$eval('#dcTerms dl', (e) => e.firstChild.innerText.replace(/\s+/g, ' '))) === 'pump DE Pumpe RU насос',
+    (await p.$eval('#dcTerms dl', (e) => e.firstChild.innerText.replace(/\s+/g, ' '))) === 'pump насос',
   );
   await type('');
   const eng = await names();

@@ -1509,23 +1509,25 @@ select.usel {
   stroke-linecap: round;
 }
 
-/* The menu: one screen of a phone, equal rows share its height */
+/* The menu: one screen of a phone, a low screen makes the rows lower */
 .tiles {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  grid-auto-rows: minmax(0, 1fr);
+  grid-auto-rows: minmax(0, 86px);
+  align-content: start;
   gap: 10px;
   width: 100%;
   max-width: 760px;
   height: calc(100dvh - var(--bar) - 32px);
-  max-height: 860px;
   margin: 0 auto;
 }
 .tile {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  padding: 10px 12px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-content: center;
+  align-items: center;
+  gap: 4px 6px;
+  padding: 8px 11px;
   border: 1px solid var(--line);
   border-radius: 16px;
   background: var(--card);
@@ -1536,50 +1538,36 @@ select.usel {
 .tile:hover {
   border-color: var(--accent);
 }
-.tile:last-child:nth-child(even) {
-  grid-column: 1 / -1;
-}
 .tile b {
-  margin-top: auto;
-  font: 600 min(1.15rem, 3.6vw) / 1.2 var(--f-body);
+  font: 600 min(1.15rem, 3.3vw) / 1.2 var(--f-body);
 }
 .tile span {
+  grid-column: 1 / -1;
+  min-height: 2.7em; /* two lines, so the names of a row stand at one height */
   text-wrap: pretty;
   font-size: 0.8rem;
   line-height: 1.35;
   color: var(--muted);
 }
+.tile:last-child:nth-child(even) {
+  grid-column: 1 / -1;
+}
+.tile:last-child:nth-child(even) span {
+  min-height: 0;
+}
+@media (min-width: 700px) {
+  .tile span {
+    min-height: 0;
+  }
+}
 .tile svg {
-  flex: none;
-  width: 26px;
-  height: 26px;
+  width: 22px;
+  height: 22px;
   fill: none;
   stroke: var(--accent);
   stroke-width: 1.7;
   stroke-linecap: round;
   stroke-linejoin: round;
-}
-/* A low screen: the icon stands beside the name */
-@media (max-height: 735px) {
-  .tile {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    align-content: center;
-    align-items: center;
-    gap: 4px 6px;
-    padding-inline: 11px;
-  }
-  .tile b {
-    margin: 0;
-    font-size: min(1.15rem, 3.3vw);
-  }
-  .tile span {
-    grid-column: 1 / -1;
-  }
-  .tile svg {
-    width: 22px;
-    height: 22px;
-  }
 }
 @media (max-width: 380px) {
   .tile span {
@@ -1589,7 +1577,6 @@ select.usel {
 @media (max-height: 610px) and (max-width: 349px) {
   .tile {
     grid-template-columns: 1fr;
-    padding: 6px 12px;
   }
   .tile svg {
     display: none;
@@ -1599,9 +1586,10 @@ select.usel {
   position: relative;
   grid-column: 1 / -1;
   display: flex;
+  flex-direction: column;
   align-items: flex-start;
   justify-content: center;
-  padding-inline: 16px;
+  gap: 2px;
   border-color: transparent;
   background: linear-gradient(120deg, #0d6e8c, #1a62cf 60%, #1a4fc4) border-box;
   color: #fff;
@@ -1611,6 +1599,7 @@ select.usel {
   font-size: 1.5rem;
 }
 .tile.main span {
+  min-height: 0;
   color: #e3f0ff;
 }
 .tile.main svg {
@@ -2670,7 +2659,8 @@ h3 + .facts {
 }
 .terms > div {
   display: grid;
-  gap: 1px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
   padding: 9px 0;
   border-bottom: 1px solid var(--line);
 }
@@ -2684,15 +2674,14 @@ h3 + .facts {
 .terms dt {
   font-weight: 600;
 }
+@media (max-width: 380px) {
+  .terms > div {
+    grid-template-columns: 1fr;
+    gap: 1px;
+  }
+}
 .terms dd {
   margin: 0;
-  display: grid;
-  grid-template-columns: 26px minmax(0, 1fr);
-  align-items: baseline;
-}
-.terms small {
-  font-size: 0.72rem;
-  color: var(--muted);
 }
 .cmds {
   width: 100%;

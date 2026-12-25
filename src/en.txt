@@ -10678,8 +10678,8 @@ r0313: number of pole pairs from the rating plate. r0330: rated slip in hertz. p
 <b>Словарь</b>
 <b>Dictionary</b>
 
-Русский, English, Deutsch
-English, German, Russian
+Русский и английский
+English and Russian
 
 Словарь
 Dictionary
@@ -10693,8 +10693,8 @@ AWL and STL
 онлайн-справка STEP 7, версия V21.1, 11/2026, на английском и немецком
 STEP 7 online help, version V21.1, 11/2026, in English and German
 
-Основа словаря: английский и немецкий термин сверены по одним и тем же страницам справки. STL (S7-300, S7-400) и AWL (S7-300, S7-400): команды.
-The basis of the dictionary: the English and the German term are compared on the same pages of the help. STL (S7-300, S7-400) and AWL (S7-300, S7-400): the instructions.
+Основа словаря: английские термины. STL (S7-300, S7-400) и AWL (S7-300, S7-400): команды.
+The basis of the dictionary: the English terms. STL (S7-300, S7-400) and AWL (S7-300, S7-400): the instructions.
 
 A.2: пары английских и немецких команд.
 A.2: pairs of English and German mnemonics.

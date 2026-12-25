@@ -1,460 +1,460 @@
-F-периферия|F-I/O|F-Peripherie
-аварийное сообщение (WinCC)|alarm|Meldung|тревога, аларм
-аварийный останов|emergency stop|Not-Halt|аварийная кнопка, грибок
-автоматический выключатель|circuit breaker|Leistungsschalter|автомат
-автоматический повторный пуск|automatic restart|Wiedereinschaltautomatik
-автоматический режим|automatic mode|Automatikbetrieb
-адрес|address|Adresse
-адрес PROFIBUS|PROFIBUS address|PROFIBUS-Adresse
-аккумулятор (ACCU)|accumulator|Akkumulator
-аналоговый вход|analog input|Analogeingang|AI
-аналоговый выход|analog output|Analogausgang|AO, AQ
-аппаратная конфигурация|hardware configuration|Hardwarekonfiguration
-аппаратное прерывание|hardware interrupt|Prozessalarm
-артикул|article number|Artikelnummer|заказной номер, MLFB
-архив|archive|Archiv
-архивировать|archive|archivieren
-базовый модуль ET 200SP|BaseUnit|BaseUnit
-байт|byte|Byte
-безопасное состояние|safe state|sicherer Zustand
-безопасность (safety)|safety|Sicherheit
-библиотека|library|Bibliothek
-бит состояния|status bit|Statusbit
-бит чётности|parity|Parität
-блок данных|data block|Datenbaustein|DB
-блок питания|power supply|Stromversorgung|источник питания, БП
-блокировка|interlock|Verriegelung
-буферизация от батареи|battery backup|Batteriepufferung
-быстродействующий счётчик|high-speed counter|Schneller Zähler|скоростной счётчик, HSC
-быстрый останов OFF3|quick stop|Schnellhalt
-ввод в эксплуатацию|commissioning|Inbetriebnahme|пусконаладка, наладка
-векторное управление|vector control|Vektorregelung
-вентилятор|fan|Lüfter
-версия|version|Version
-верхний предел|high limit|Obergrenze
-включить|switch on|einschalten
-внешняя ошибка|external error|externer Fehler
-внимание (риск для оборудования)|notice|Achtung
-внутренняя ошибка|internal error|interner Fehler
-возмущающее воздействие|disturbance variable|Störgröße
-восстановить|restore|wiederherstellen
-время дифференцирования|derivative action time|Vorhaltzeit|Td
-время интегрирования|integration time|Integrationszeit|Ti
-время контроля (F)|F-monitoring time|F-Überwachungszeit
-время контроля ответа|watchdog time|Ansprechüberwachungszeit|сторожевое время
-время обновления|update time|Aktualisierungszeit
-время разгона|ramp-up time|Hochlaufzeit
-время реакции|response time|Reaktionszeit
-время суток|time of day|Uhrzeit
-время торможения|ramp-down time|Rücklaufzeit
-время цикла|cycle time|Zykluszeit
-вспомогательный контакт|auxiliary switch|Hilfsschalter
-вставить|insert|einfügen
-встроенный|integrated|integriert
-входная задержка|input delay|Eingangsverzögerung
-вызов блока|block call|Bausteinaufruf
-выключатель|switch|Schalter
-выключить|switch off|ausschalten
-вынуть и вставить модуль|remove and insert|Ziehen und Stecken
-выход регулятора|output value|Ausgangswert|CV, LMN
-выше диапазона, переполнение|overflow|Überlauf
-гальваническая развязка|electrical isolation|Potenzialtrennung
-гистерезис|hysteresis|Hysterese
-главная цепь|main circuit|Hauptstromkreis
-главный выключатель|main switch|Hauptschalter
-глобальный блок данных|global data block|Global-Datenbaustein
-горелка|burner|Brenner
-горячий пуск|hot restart|Wiederanlauf
-данные диагностики|diagnostics data|Diagnosedaten
-датчик|sensor|Sensor
-датчик температуры|temperature sensor|Temperatursensor
-двигатель|motor|Motor
-двоичный|binary|binär
-двуручное управление|two-hand monitoring|Zweihandüberwachung
-двухканальный|two-channel|zweikanalig
-двухпозиционный регулятор|two-step controller|Zweipunktregler
-двухпроводный|2-wire|2-Draht
-действительное значение|actual value|Istwert|фактическое значение, текущее значение, PV
-демпфирование|damping|Dämpfung
-дерево проекта|project tree|Projektnavigation
-диагностика|diagnostics|Diagnose
-диагностический буфер|diagnostics buffer|Diagnosepuffer
-диагностическое прерывание|diagnostics interrupt|Diagnosealarm
-диапазон измерения|measuring range|Messbereich
-дискретный вход|digital input|Digitaleingang|цифровой вход, DI
-дискретный выход|digital output|Digitalausgang|цифровой выход, DO
-дифференциальная составляющая|D action|D-Anteil
-длина данных|data length|Datenlänge
-длина кабеля|cable length|Leitungslänge
-длина снятия изоляции|stripping length|Abisolierlänge
-допуск|tolerance|Toleranz
-доступ к периферии|I/O access|Peripheriezugriff
-ёмкость, бак|tank|Behälter|резервуар
-заводские настройки|factory settings|Werkseinstellungen
-загрузить в устройство|download to device|Laden in Gerät
-загрузить из устройства|upload from device|Laden von Gerät
-задвижка|gate valve|Schieber|шибер
-задержка включения|on-delay|Einschaltverzögerung
-задержка выключения|off-delay|Ausschaltverzögerung
-заземление|grounding|Erdung|земля
-закон U/f|U/f control|U/f-Steuerung
-заменяющее значение|substitute value|Ersatzwert
-замкнутый контур|closed loop|geschlossener Regelkreis
-замыкание на землю|ground fault|Erdschluss
-замыкающий контакт|normally open contact|Schließer|нормально открытый, НО
-запас выше диапазона|overrange|Übersteuerungsbereich
-запас ниже диапазона|underrange|Untersteuerungsbereich
-запрошено обслуживание|maintenance demanded|Wartungsanforderung
-защита двигателя|motor protection|Motorschutz
-защита информации (security)|security|Security
-защита ноу-хау|know-how protection|Know-how-Schutz
-защита от записи|write protection|Schreibschutz
-защита от короткого замыкания|short-circuit protection|Kurzschlussschutz|КЗ
-защита от перегрузки|overload protection|Überlastschutz
-защита от переполюсовки|reverse polarity protection|Verpolschutz
-защитная дверь|safety door|Schutztür
-защитный проводник PE|protective conductor|Schutzleiter|земля, заземление
-звено постоянного тока|DC link|Zwischenkreis
-значение по умолчанию|default value|Defaultwert
-зона нечувствительности|deadband|Totzone|мёртвая зона
-идентификация двигателя|motor data identification|Motordatenidentifikation
-изменить значение|modify|steuern
-измеренное значение|measured value|Messwert
-измерительный преобразователь|transmitter|Messumformer
-импульс|pulse|Impuls
-имя устройства|device name|Gerätename
-интегральная составляющая|I action|I-Anteil
-интерфейс|interface|Schnittstelle
-интерфейсный модуль|interface module|Interfacemodul
-исполнительный механизм|actuator|Aktor|актуатор
-кабель, провод|cable|Leitung|жила
-калибровка|calibration|Kalibrierung
-канал|channel|Kanal
-карта памяти|memory card|Memory Card
-каскадное регулирование|cascade control|Kaskadenregelung
-квалифицированный персонал|qualified personnel|qualifiziertes Personal
-квитировать|acknowledge|quittieren|подтвердить
-клапан|valve|Ventil
-клемма|terminal|Klemme
-клеммная колодка|terminal block|Klemmenblock
-кнопка|button|Taster
-кольцевая топология|ring topology|Ringtopologie
-комментарий|comment|Kommentar
-коммуникационный модуль|communications module|Kommunikationsmodul
-коммуникационный процессор|communications processor|Kommunikationsprozessor
-коммутатор|switch|Switch
-компилировать|compile|übersetzen
-конденсатор|capacitor|Kondensator
-константа|constant|Konstante
-контактный план, LAD|ladder logic|Kontaktplan|KOP
-контактор|contactor|Schütz|магнитный пускатель
-контроль времени цикла|cycle time monitoring|Zykluszeitüberwachung|сторожевой таймер
-контрольная сумма|checksum|Prüfsumme
-концевой выключатель|limit switch|Endschalter|концевик
-копировать|copy|kopieren
-короткое замыкание|short circuit|Kurzschluss|КЗ
-коэффициент усиления|gain|Verstärkung
-крутящий момент|torque|Drehmoment
-крышка базового модуля|BU cover|BU-Cover
-лицензия|license|Lizenz
-локальные данные|local data|Lokaldaten
-макрос|macro|Makro
-максимальная скорость|maximum speed|Maximaldrehzahl
-маркировка|labeling|Beschriftung
-маршрутизатор|router|Router
-маска подсети|subnet mask|Subnetzmaske
-масса, M|ground|Masse
-массив|array|Array
-мастер (DP)|master|Master
-масштабировать|scale|skalieren
-менеджер резервирования (MRP)|redundancy manager|Redundanzmanager
-меркер|bit memory|Merker|флаг
-минимальная скорость|minimum speed|Minimaldrehzahl
-модуль|module|Baugruppe
-модуль ввода|input module|Eingabemodul
-модуль вывода|output module|Ausgabemodul
-момент затяжки|tightening torque|Anzugsdrehmoment
-монтажная рейка DIN|DIN rail|Hutschiene|профильная рейка
-мощность|power|Leistung
-наблюдать|monitor|beobachten|мониторинг
-наблюдать и управлять|monitor and modify|Beobachten und Steuern
-нагрев|heating|Heizen
-нагрузка|load|Last
-наконечник жилы|end sleeve|Aderendhülse|гильза, НШВИ
-направление вращения|direction of rotation|Drehrichtung
-направление действия регулятора|control logic|Regelsinn
-напряжение|voltage|Spannung
-напряжение питания|supply voltage|Versorgungsspannung
-напряжение сети|line voltage|Netzspannung
-насос|pump|Pumpe
-настройка регулятора|tuning|Optimierung
-настройки|settings|Einstellungen
-начальное значение|start value|Startwert
-начальный адрес|start address|Anfangsadresse
-незаземлённый|ungrounded|ungeerdet
-неисправность|fault|Störung|авария
-нейтраль|neutral conductor|Neutralleiter|нулевой провод
-непрерывный регулятор|continuous controller|kontinuierlicher Regler
-ниже диапазона|underflow|Unterlauf
-нижний предел|low limit|Untergrenze
-номер слота|slot number|Steckplatznummer
-номинальная мощность двигателя|rated motor power|Motor-Bemessungsleistung
-номинальная скорость двигателя|rated motor speed|Motor-Bemessungsdrehzahl
-номинальное напряжение|rated voltage|Nennspannung
-номинальный ток|rated current|Nennstrom
-номинальный ток двигателя|rated motor current|Motor-Bemessungsstrom
-обмен данными|data exchange|Datenaustausch
-обновление прошивки|firmware update|Firmware-Update
-обозначение места|location identifier|Ortskennzeichen
-обработка сигнала|signal processing|Signalverarbeitung
-образ процесса|process image|Prozessabbild|PII, PIQ, PAE, PAA
-обратная связь (подтверждение)|feedback|Rückmeldung
-обрыв провода|wire break|Drahtbruch
-обрыв связи|communication error|Kommunikationsfehler|ошибка связи
-общая сигнатура F|collective F-signature|F-Gesamtsignatur
-общий сброс памяти|memory reset|Urlöschen|MRES
-объект управления|controlled system|Regelstrecke
-ограничение|limitation|Begrenzung
-окно Inspector|Inspector window|Inspektorfenster
-окружающие условия|ambient conditions|Umgebungsbedingungen
-опасность|danger|Gefahr
-операнд|operand|Operand
-опорный потенциал|reference potential|Bezugspotenzial
-организационный блок|organization block|Organisationsbaustein|OB
-освобождение, разрешение|enable|Freigabe
-останов выбегом OFF2|coast down|austrudeln
-осторожно|caution|Vorsicht
-ответвление|spur line|Stichleitung
-отказ|failure|Ausfall
-отказ стойки|rack failure|Baugruppenträgerausfall
-отклонение регулирования|control deviation|Regeldifferenz|рассогласование, ошибка регулирования
-открыть|open|öffnen
-отладка, тест|test|Test
-оффлайн и онлайн|offline and online|offline und online
-охлаждение|cooling|Kühlen
-оценка датчиков 1oo2|1oo2 evaluation|1oo2-Auswertung
-ошибка|error|Fehler
-ошибка доступа к периферии|I/O access error|Peripheriezugriffsfehler
-ошибка программирования|programming error|Programmierfehler
-память загрузки|load memory|Ladespeicher
-панель оператора|HMI device|Bediengerät
-пар|steam|Dampf
-параметр блока|block parameter|Bausteinparameter
-параметрировать|assign parameters|parametrieren
-пароль|password|Passwort
-пассивация|passivation|Passivierung
-перегрев|overtemperature|Übertemperatur
-перегрузка|overload|Überlast
-передача данных|data transfer|Datenübertragung
-перейти в онлайн|go online|Online verbinden
-переключатель режимов|mode selector|Betriebsartenschalter
-переключение без удара|bumpless|stoßfrei
-перекрёстное замыкание|cross circuit|Querschluss
-перекрёстные ссылки|cross-reference|Querverweis
-переменная, тег|tag|Variable
-перерегулирование|overshoot|Überschwingen
-переход|jump|Sprung
-период дискретизации|sampling time|Abtastzeit
-периферия|I/O|Peripherie
-печать|print|drucken
-ПИД-регулятор|PID controller|PID-Regler
-питание датчика|encoder supply|Geberversorgung
-плавный пуск|soft start|Sanftanlauf
-ПЛК|controller|Steuerung|контроллер, PLC, SPS
-подавление частоты помех|interference frequency suppression|Störfrequenzunterdrückung
-подключить провода|wire|verdrahten
-подсеть|subnet|Subnetz
-подхват вращающегося двигателя|flying restart|Fangen
-поиск|search|Suche
-полевая шина|fieldbus|Feldbus
-положение|position|Position
-постоянная времени|time constant|Zeitkonstante
-потенциальная группа|potential group|Potenzialgruppe
-потребляемый ток|current consumption|Stromaufnahme
-предварительная настройка|pretuning|Erstoptimierung
-предел сигнализации|alarm limit|Alarmgrenze
-предельное значение|limit value|Grenzwert
-предохранитель|fuse|Sicherung|плавкая вставка
-представление устройств|device view|Gerätesicht
-предупреждение|warning|Warnung
-предупреждение привода (SINAMICS)|alarm|Warnung
-преобразователь частоты|frequency converter|Frequenzumrichter|частотник, частотный преобразователь, инвертор
-прерывание|interrupt|Alarm
-прерывание «модуль вынут или вставлен»|pull/plug interrupt|Ziehen/Stecken-Alarm
-прерывание по времени суток|time-of-day interrupt|Uhrzeitalarm
-прерывание с задержкой|time-delay interrupt|Verzögerungsalarm
-привод|drive|Antrieb
-приёмка|acceptance|Abnahme
-примечание|note|Hinweis
-причина|cause|Ursache
-проверка согласованности|consistency check|Konsistenzprüfung
-провод, линия|line|Leitung
-программа пользователя|user program|Anwenderprogramm
-программатор|programming device|Programmiergerät|PG
-проект|project|Projekt
-прокладка кабеля|cable routing|Leitungsführung
-промежуточное реле|coupling relay|Koppelrelais|интерфейсное реле
-пропорциональный коэффициент|proportional gain|Proportionalverstärkung|Kp
-прошивка|firmware|Firmware|микропрограмма
-пуск, запуск|startup|Anlauf
-пускатель двигателя|motor starter|Motorstarter
-пустой слот|empty slot|leerer Steckplatz
-путь, маршрут|path|Pfad
-рабочая память|work memory|Arbeitsspeicher
-размыкающий контакт|normally closed contact|Öffner|нормально закрытый, НЗ
-разность потенциалов|potential difference|Potenzialdifferenz
-разрешение (АЦП)|resolution|Auflösung
-разъём|connector|Stecker|штекер, вилка
-разъём PROFIBUS|bus connector|Busanschlussstecker
-рампа|ramp|Rampe
-распределённая периферия|distributed I/O|Dezentrale Peripherie|удалённая периферия, децентрализованная
-расход|flow|Durchfluss
-расходомер|flowmeter|Durchflussmesser
-расхождение каналов (F)|discrepancy|Diskrepanz
-реверс|reversing|Reversieren
-реверсивный пускатель|reversing starter|Wendestarter
-регистр|register|Register
-регулирование|closed-loop control|Regelung
-регулятор|controller|Regler
-регулятор температуры|temperature controller|Temperaturregler
-режим работы (RUN, STOP)|operating mode|Betriebszustand
-резервирование|redundancy|Redundanz
-резервированная система|redundant system|redundantes System
-резервированный|redundant|redundant
-резервная копия|backup|Backup|бэкап
-результат логики, RLO|result of logic operation|Verknüpfungsergebnis|VKE
-реинтеграция|reintegration|Wiedereingliederung
-реле|relay|Relais
-реле перегрузки|overload relay|Überlastrelais|тепловое реле
-ремонт|repair|Reparatur
-ручной режим|manual mode|Handbetrieb
-сброс|reset|Zurücksetzen
-световая завеса|light curtain|Lichtvorhang
-светодиод|LED|LED
-свойства|properties|Eigenschaften
-связь|communication|Kommunikation
-сглаживание|smoothing|Glättung
-сегмент|segment|Segment
-серийный номер|serial number|Seriennummer
-сетевое представление|network view|Netzsicht
-сеть|network|Netz
-сеть программы (Network)|network|Netzwerk|цепь
-сечение провода|conductor cross-section|Leiterquerschnitt
-сигнал|signal|Signal
-сигнальный модуль|signal module|Signalmodul
-силовая часть|power unit|Leistungsteil
-символьное имя|symbolic name|symbolischer Name
-синхронизация ввода-вывода|isochronous mode|Taktsynchronität
-синхронизация времени|time synchronization|Uhrzeitsynchronisation
-система ввода-вывода|I/O system|Peripheriesystem
-системное время|system time|Systemzeit
-скольжение|slip|Schlupf
-скорость в бодах|baud rate|Baudrate
-скорость вращения|speed|Drehzahl|обороты, частота вращения
-скорость передачи|transmission rate|Übertragungsgeschwindigkeit
-слово|word|Wort
-слово состояния|status word|Statuswort
-слово управления|control word|Steuerwort
-слот|slot|Steckplatz
-сменить устройство|replace device|Gerät tauschen
-согласующий резистор, терминатор|terminating resistor|Abschlusswiderstand
-соединение|connection|Verbindung
-сообщение|message|Meldung
-сообщение об ошибке|error message|Fehlermeldung
-сопротивление|resistance|Widerstand
-сопротивление изоляции|insulation resistance|Isolationswiderstand
-соседнее устройство|neighbor|Nachbar
-состояние|status|Status
-состояние сигнала|signal state|Signalzustand
-сохранить|save|speichern
-сохраняемая память|retentive memory|remanenter Speicher
-сохраняемость при выключении|retentivity|Remanenz
-сохраняемый|retentive|remanent
-список команд, STL|statement list|Anweisungsliste|AWL
-сравнить|compare|vergleichen
-срок службы|service life|Lebensdauer
-станция|station|Station
-степень защиты IP|degree of protection|Schutzart
-стойка, рейка|rack|Baugruppenträger|корзина
-строка|string|String
-структура|structure|Struktur
-схема подключения|wiring diagram|Anschlussbild
-схема электрическая|circuit diagram|Schaltplan
-счётчик|counter|Zähler
-таблица наблюдения|watch table|Beobachtungstabelle
-таблица принудительных значений|force table|Forcetabelle
-таблица тегов|tag table|Variablentabelle
-таймер|timer|Zeit
-тактовый меркер|clock memory|Taktmerker
-телеграмма|frame|Telegramm
-температура окружающей среды|ambient temperature|Umgebungstemperatur
-тёплый пуск|warm restart|Warmstart|перезапуск
-термопара|thermocouple|Thermoelement
-термосопротивление|resistance thermometer|Widerstandsthermometer|термометр сопротивления, RTD, Pt100
-техническое обслуживание|maintenance|Instandhaltung
-тип данных|data type|Datentyp
-ток|current|Strom
-топливо|fuel|Brennstoff
-топология|topology|Topologie
-тормоз|brake|Bremse
-тормозной резистор|braking resistor|Bremswiderstand
-точка измерения|measuring point|Messstelle
-точка останова|breakpoint|Haltepunkt
-точная настройка|fine tuning|Nachoptimierung
-точность|accuracy|Genauigkeit
-требуется обслуживание|maintenance required|Wartungsbedarf
-трёхпозиционный регулятор|three-step controller|Dreipunktregler
-удалить|delete|löschen
-узел сети|node|Teilnehmer
-указатель|pointer|Pointer
-управление без обратной связи|open-loop control|Steuerung
-управляющее воздействие|manipulated variable|Stellgröße|MV
-уравнивание потенциалов|equipotential bonding|Potenzialausgleich
-уровень|level|Füllstand
-уровень доступа|access level|Zugriffsstufe
-уставка|setpoint|Sollwert|задание, SP
-уставка скорости|speed setpoint|Drehzahlsollwert
-установить бит|set|setzen
-устройство|device|Gerät
-устройство плавного пуска|soft starter|Sanftstarter|УПП, софтстартер
-фаза|phase|Phase
-файл GSD|GSD file|GSD-Datei|файл описания устройства, GSDML
-фильтр|filter|Filter
-форсировать|force|forcen
-фронт отрицательный|falling edge|fallende Flanke
-фронт положительный|rising edge|steigende Flanke
-фронт сигнала|edge|Flanke
-фронтштекер|front connector|Frontstecker|фронтальный соединитель
-функциональный блок|function block|Funktionsbaustein|FB
-функциональный план, FBD|function block diagram|Funktionsplan|FUP
-функция|function|Funktion|FC
-характеристика, кривая|characteristic curve|Kennlinie
-холодный пуск|cold restart|Kaltstart
-холодный спай|reference junction|Vergleichsstelle
-целое число|integer|Ganzzahl
-цепь управления|control circuit|Steuerstromkreis
-циклическое прерывание|cyclic interrupt|Weckalarm
-частота|frequency|Frequenz
-чередование фаз|phase sequence|Phasenfolge
-четырёхпроводный|4-wire|4-Draht
-число с плавающей точкой|floating-point number|Gleitpunktzahl
-шаблон|template|Vorlage
-шаг|step|Schritt
-шаговый регулятор|step controller|Schrittregler
-шина|bus|Bus
-шинный кабель|bus cable|Busleitung
-широтно-импульсная модуляция|pulse width modulation|Pulsweitenmodulation|ШИМ, PWM
-шкаф управления|control cabinet|Schaltschrank|щит
-шлюз|gateway|Gateway
-шум сигнала|noise|Rauschen
-экземплярный блок данных|instance data block|Instanz-Datenbaustein|instance DB, iDB
-экран HMI|screen|Bild|картинка, изображение
-экран кабеля|shield|Schirm
-экранированный|shielded|geschirmt
-электромагнитная совместимость|electromagnetic compatibility|elektromagnetische Verträglichkeit|ЭМС, EMC, EMV
-электромагнитный клапан|solenoid valve|Magnetventil|соленоид
-элемент управления|operator control|Bedienelement
-энкодер|encoder|Geber|датчик положения, шифратор
+F-периферия|F-I/O
+аварийное сообщение (WinCC)|alarm|тревога, аларм
+аварийный останов|emergency stop|аварийная кнопка, грибок
+автоматический выключатель|circuit breaker|автомат
+автоматический повторный пуск|automatic restart
+автоматический режим|automatic mode
+адрес|address
+адрес PROFIBUS|PROFIBUS address
+аккумулятор (ACCU)|accumulator
+аналоговый вход|analog input|AI
+аналоговый выход|analog output|AO, AQ
+аппаратная конфигурация|hardware configuration
+аппаратное прерывание|hardware interrupt
+артикул|article number|заказной номер, MLFB
+архив|archive
+архивировать|archive
+базовый модуль ET 200SP|BaseUnit
+байт|byte
+безопасное состояние|safe state
+безопасность (safety)|safety
+библиотека|library
+бит состояния|status bit
+бит чётности|parity
+блок данных|data block|DB
+блок питания|power supply|источник питания, БП
+блокировка|interlock
+буферизация от батареи|battery backup
+быстродействующий счётчик|high-speed counter|скоростной счётчик, HSC
+быстрый останов OFF3|quick stop
+ввод в эксплуатацию|commissioning|пусконаладка, наладка
+векторное управление|vector control
+вентилятор|fan
+версия|version
+верхний предел|high limit
+включить|switch on
+внешняя ошибка|external error
+внимание (риск для оборудования)|notice
+внутренняя ошибка|internal error
+возмущающее воздействие|disturbance variable
+восстановить|restore
+время дифференцирования|derivative action time|Td
+время интегрирования|integration time|Ti
+время контроля (F)|F-monitoring time
+время контроля ответа|watchdog time|сторожевое время
+время обновления|update time
+время разгона|ramp-up time
+время реакции|response time
+время суток|time of day
+время торможения|ramp-down time
+время цикла|cycle time
+вспомогательный контакт|auxiliary switch
+вставить|insert
+встроенный|integrated
+входная задержка|input delay
+вызов блока|block call
+выключатель|switch
+выключить|switch off
+вынуть и вставить модуль|remove and insert
+выход регулятора|output value|CV, LMN
+выше диапазона, переполнение|overflow
+гальваническая развязка|electrical isolation
+гистерезис|hysteresis
+главная цепь|main circuit
+главный выключатель|main switch
+глобальный блок данных|global data block
+горелка|burner
+горячий пуск|hot restart
+данные диагностики|diagnostics data
+датчик|sensor
+датчик температуры|temperature sensor
+двигатель|motor
+двоичный|binary
+двуручное управление|two-hand monitoring
+двухканальный|two-channel
+двухпозиционный регулятор|two-step controller
+двухпроводный|2-wire
+действительное значение|actual value|фактическое значение, текущее значение, PV
+демпфирование|damping
+дерево проекта|project tree
+диагностика|diagnostics
+диагностический буфер|diagnostics buffer
+диагностическое прерывание|diagnostics interrupt
+диапазон измерения|measuring range
+дискретный вход|digital input|цифровой вход, DI
+дискретный выход|digital output|цифровой выход, DO
+дифференциальная составляющая|D action
+длина данных|data length
+длина кабеля|cable length
+длина снятия изоляции|stripping length
+допуск|tolerance
+доступ к периферии|I/O access
+ёмкость, бак|tank|резервуар
+заводские настройки|factory settings
+загрузить в устройство|download to device
+загрузить из устройства|upload from device
+задвижка|gate valve|шибер
+задержка включения|on-delay
+задержка выключения|off-delay
+заземление|grounding|земля
+закон U/f|U/f control
+заменяющее значение|substitute value
+замкнутый контур|closed loop
+замыкание на землю|ground fault
+замыкающий контакт|normally open contact|нормально открытый, НО
+запас выше диапазона|overrange
+запас ниже диапазона|underrange
+запрошено обслуживание|maintenance demanded
+защита двигателя|motor protection
+защита информации (security)|security
+защита ноу-хау|know-how protection
+защита от записи|write protection
+защита от короткого замыкания|short-circuit protection|КЗ
+защита от перегрузки|overload protection
+защита от переполюсовки|reverse polarity protection
+защитная дверь|safety door
+защитный проводник PE|protective conductor|земля, заземление
+звено постоянного тока|DC link
+значение по умолчанию|default value
+зона нечувствительности|deadband|мёртвая зона
+идентификация двигателя|motor data identification
+изменить значение|modify
+измеренное значение|measured value
+измерительный преобразователь|transmitter
+импульс|pulse
+имя устройства|device name
+интегральная составляющая|I action
+интерфейс|interface
+интерфейсный модуль|interface module
+исполнительный механизм|actuator|актуатор
+кабель, провод|cable|жила
+калибровка|calibration
+канал|channel
+карта памяти|memory card
+каскадное регулирование|cascade control
+квалифицированный персонал|qualified personnel
+квитировать|acknowledge|подтвердить
+клапан|valve
+клемма|terminal
+клеммная колодка|terminal block
+кнопка|button
+кольцевая топология|ring topology
+комментарий|comment
+коммуникационный модуль|communications module
+коммуникационный процессор|communications processor
+коммутатор|switch
+компилировать|compile
+конденсатор|capacitor
+константа|constant
+контактный план, LAD|ladder logic
+контактор|contactor|магнитный пускатель
+контроль времени цикла|cycle time monitoring|сторожевой таймер
+контрольная сумма|checksum
+концевой выключатель|limit switch|концевик
+копировать|copy
+короткое замыкание|short circuit|КЗ
+коэффициент усиления|gain
+крутящий момент|torque
+крышка базового модуля|BU cover
+лицензия|license
+локальные данные|local data
+макрос|macro
+максимальная скорость|maximum speed
+маркировка|labeling
+маршрутизатор|router
+маска подсети|subnet mask
+масса, M|ground
+массив|array
+мастер (DP)|master
+масштабировать|scale
+менеджер резервирования (MRP)|redundancy manager
+меркер|bit memory|флаг
+минимальная скорость|minimum speed
+модуль|module
+модуль ввода|input module
+модуль вывода|output module
+момент затяжки|tightening torque
+монтажная рейка DIN|DIN rail|профильная рейка
+мощность|power
+наблюдать|monitor|мониторинг
+наблюдать и управлять|monitor and modify
+нагрев|heating
+нагрузка|load
+наконечник жилы|end sleeve|гильза, НШВИ
+направление вращения|direction of rotation
+направление действия регулятора|control logic
+напряжение|voltage
+напряжение питания|supply voltage
+напряжение сети|line voltage
+насос|pump
+настройка регулятора|tuning
+настройки|settings
+начальное значение|start value
+начальный адрес|start address
+незаземлённый|ungrounded
+неисправность|fault|авария
+нейтраль|neutral conductor|нулевой провод
+непрерывный регулятор|continuous controller
+ниже диапазона|underflow
+нижний предел|low limit
+номер слота|slot number
+номинальная мощность двигателя|rated motor power
+номинальная скорость двигателя|rated motor speed
+номинальное напряжение|rated voltage
+номинальный ток|rated current
+номинальный ток двигателя|rated motor current
+обмен данными|data exchange
+обновление прошивки|firmware update
+обозначение места|location identifier
+обработка сигнала|signal processing
+образ процесса|process image|PII, PIQ
+обратная связь (подтверждение)|feedback
+обрыв провода|wire break
+обрыв связи|communication error|ошибка связи
+общая сигнатура F|collective F-signature
+общий сброс памяти|memory reset|MRES
+объект управления|controlled system
+ограничение|limitation
+окно Inspector|Inspector window
+окружающие условия|ambient conditions
+опасность|danger
+операнд|operand
+опорный потенциал|reference potential
+организационный блок|organization block|OB
+освобождение, разрешение|enable
+останов выбегом OFF2|coast down
+осторожно|caution
+ответвление|spur line
+отказ|failure
+отказ стойки|rack failure
+отклонение регулирования|control deviation|рассогласование, ошибка регулирования
+открыть|open
+отладка, тест|test
+оффлайн и онлайн|offline and online
+охлаждение|cooling
+оценка датчиков 1oo2|1oo2 evaluation
+ошибка|error
+ошибка доступа к периферии|I/O access error
+ошибка программирования|programming error
+память загрузки|load memory
+панель оператора|HMI device
+пар|steam
+параметр блока|block parameter
+параметрировать|assign parameters
+пароль|password
+пассивация|passivation
+перегрев|overtemperature
+перегрузка|overload
+передача данных|data transfer
+перейти в онлайн|go online
+переключатель режимов|mode selector
+переключение без удара|bumpless
+перекрёстное замыкание|cross circuit
+перекрёстные ссылки|cross-reference
+переменная, тег|tag
+перерегулирование|overshoot
+переход|jump
+период дискретизации|sampling time
+периферия|I/O
+печать|print
+ПИД-регулятор|PID controller
+питание датчика|encoder supply
+плавный пуск|soft start
+ПЛК|controller|контроллер, PLC
+подавление частоты помех|interference frequency suppression
+подключить провода|wire
+подсеть|subnet
+подхват вращающегося двигателя|flying restart
+поиск|search
+полевая шина|fieldbus
+положение|position
+постоянная времени|time constant
+потенциальная группа|potential group
+потребляемый ток|current consumption
+предварительная настройка|pretuning
+предел сигнализации|alarm limit
+предельное значение|limit value
+предохранитель|fuse|плавкая вставка
+представление устройств|device view
+предупреждение|warning
+предупреждение привода (SINAMICS)|alarm
+преобразователь частоты|frequency converter|частотник, частотный преобразователь, инвертор
+прерывание|interrupt
+прерывание «модуль вынут или вставлен»|pull/plug interrupt
+прерывание по времени суток|time-of-day interrupt
+прерывание с задержкой|time-delay interrupt
+привод|drive
+приёмка|acceptance
+примечание|note
+причина|cause
+проверка согласованности|consistency check
+провод, линия|line
+программа пользователя|user program
+программатор|programming device|PG
+проект|project
+прокладка кабеля|cable routing
+промежуточное реле|coupling relay|интерфейсное реле
+пропорциональный коэффициент|proportional gain|Kp
+прошивка|firmware|микропрограмма
+пуск, запуск|startup
+пускатель двигателя|motor starter
+пустой слот|empty slot
+путь, маршрут|path
+рабочая память|work memory
+размыкающий контакт|normally closed contact|нормально закрытый, НЗ
+разность потенциалов|potential difference
+разрешение (АЦП)|resolution
+разъём|connector|штекер, вилка
+разъём PROFIBUS|bus connector
+рампа|ramp
+распределённая периферия|distributed I/O|удалённая периферия, децентрализованная
+расход|flow
+расходомер|flowmeter
+расхождение каналов (F)|discrepancy
+реверс|reversing
+реверсивный пускатель|reversing starter
+регистр|register
+регулирование|closed-loop control
+регулятор|controller
+регулятор температуры|temperature controller
+режим работы (RUN, STOP)|operating mode
+резервирование|redundancy
+резервированная система|redundant system
+резервированный|redundant
+резервная копия|backup|бэкап
+результат логики, RLO|result of logic operation
+реинтеграция|reintegration
+реле|relay
+реле перегрузки|overload relay|тепловое реле
+ремонт|repair
+ручной режим|manual mode
+сброс|reset
+световая завеса|light curtain
+светодиод|LED
+свойства|properties
+связь|communication
+сглаживание|smoothing
+сегмент|segment
+серийный номер|serial number
+сетевое представление|network view
+сеть|network
+сеть программы (Network)|network|цепь
+сечение провода|conductor cross-section
+сигнал|signal
+сигнальный модуль|signal module
+силовая часть|power unit
+символьное имя|symbolic name
+синхронизация ввода-вывода|isochronous mode
+синхронизация времени|time synchronization
+система ввода-вывода|I/O system
+системное время|system time
+скольжение|slip
+скорость в бодах|baud rate
+скорость вращения|speed|обороты, частота вращения
+скорость передачи|transmission rate
+слово|word
+слово состояния|status word
+слово управления|control word
+слот|slot
+сменить устройство|replace device
+согласующий резистор, терминатор|terminating resistor
+соединение|connection
+сообщение|message
+сообщение об ошибке|error message
+сопротивление|resistance
+сопротивление изоляции|insulation resistance
+соседнее устройство|neighbor
+состояние|status
+состояние сигнала|signal state
+сохранить|save
+сохраняемая память|retentive memory
+сохраняемость при выключении|retentivity
+сохраняемый|retentive
+список команд, STL|statement list
+сравнить|compare
+срок службы|service life
+станция|station
+степень защиты IP|degree of protection
+стойка, рейка|rack|корзина
+строка|string
+структура|structure
+схема подключения|wiring diagram
+схема электрическая|circuit diagram
+счётчик|counter
+таблица наблюдения|watch table
+таблица принудительных значений|force table
+таблица тегов|tag table
+таймер|timer
+тактовый меркер|clock memory
+телеграмма|frame
+температура окружающей среды|ambient temperature
+тёплый пуск|warm restart|перезапуск
+термопара|thermocouple
+термосопротивление|resistance thermometer|термометр сопротивления, RTD, Pt100
+техническое обслуживание|maintenance
+тип данных|data type
+ток|current
+топливо|fuel
+топология|topology
+тормоз|brake
+тормозной резистор|braking resistor
+точка измерения|measuring point
+точка останова|breakpoint
+точная настройка|fine tuning
+точность|accuracy
+требуется обслуживание|maintenance required
+трёхпозиционный регулятор|three-step controller
+удалить|delete
+узел сети|node
+указатель|pointer
+управление без обратной связи|open-loop control
+управляющее воздействие|manipulated variable|MV
+уравнивание потенциалов|equipotential bonding
+уровень|level
+уровень доступа|access level
+уставка|setpoint|задание, SP
+уставка скорости|speed setpoint
+установить бит|set
+устройство|device
+устройство плавного пуска|soft starter|УПП, софтстартер
+фаза|phase
+файл GSD|GSD file|файл описания устройства, GSDML
+фильтр|filter
+форсировать|force
+фронт отрицательный|falling edge
+фронт положительный|rising edge
+фронт сигнала|edge
+фронтштекер|front connector|фронтальный соединитель
+функциональный блок|function block|FB
+функциональный план, FBD|function block diagram
+функция|function|FC
+характеристика, кривая|characteristic curve
+холодный пуск|cold restart
+холодный спай|reference junction
+целое число|integer
+цепь управления|control circuit
+циклическое прерывание|cyclic interrupt
+частота|frequency
+чередование фаз|phase sequence
+четырёхпроводный|4-wire
+число с плавающей точкой|floating-point number
+шаблон|template
+шаг|step
+шаговый регулятор|step controller
+шина|bus
+шинный кабель|bus cable
+широтно-импульсная модуляция|pulse width modulation|ШИМ, PWM
+шкаф управления|control cabinet|щит
+шлюз|gateway
+шум сигнала|noise
+экземплярный блок данных|instance data block|instance DB, iDB
+экран HMI|screen|картинка, изображение
+экран кабеля|shield
+экранированный|shielded
+электромагнитная совместимость|electromagnetic compatibility|ЭМС, EMC
+электромагнитный клапан|solenoid valve|соленоид
+элемент управления|operator control
+энкодер|encoder|датчик положения, шифратор
 
 A|Q|выход|output
 AB|QB|байт выходов|output byte
