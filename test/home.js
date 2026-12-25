@@ -95,7 +95,7 @@ const ok = (n, c, x = '') => {
   const tiles = await p.$$eval('.tile', (l) => l.map((e) => [e.dataset.tab, e.getAttribute('href')]));
   ok(
     'порядок плиток',
-    tiles.map((t) => t[0]).join(' ') === 'tune signal types diag wiring nets scan tools codes dict train',
+    tiles.map((t) => t[0]).join(' ') === 'tune signal types diag train wiring nets scan tools codes dict',
     tiles.map((t) => t[0]).join(' '),
   );
   for (const [v, href] of tiles) {

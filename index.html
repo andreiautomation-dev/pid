@@ -3076,6 +3076,10 @@ window.addEventListener('error', function (e) {
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.500 4a6.500 6.500 0 1 0 0 13a6.500 6.500 0 0 0 0-13zM15.500 15.500L20 20M7.500 10.500h2l1.500-3l1.500 5l1-2"/></svg>
       <b>Диагностика</b><span>Светодиоды и поиск причины</span>
     </a>
+    <a class="tile" href="#train" data-tab="train">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5L2.500 9.500L12 14l9.500-4.500zM6.500 11.500V16c3 2.300 8 2.300 11 0v-4.500M21.500 9.500V15"/></svg>
+      <b>Тренажёр</b><span>Учебный поиск неисправностей</span>
+    </a>
     <a class="tile" href="#wiring" data-tab="wiring">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v10l-4 4H8l-4-4zM8 4v5M12 4v5M16 4v5M12 18v3"/></svg>
       <b>Расключение</b><span>Сети, разъёмы и датчики</span>
@@ -3099,10 +3103,6 @@ window.addEventListener('error', function (e) {
     <a class="tile" href="#dict" data-tab="dict">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.500C10 4.800 7 4.200 3.500 4.500v13.500c3.500-.3 6.500.3 8.500 2c2-1.700 5-2.300 8.500-2V4.500C17 4.200 14 4.800 12 6.500zM12 6.500V20"/></svg>
       <b>Словарь</b><span>Русский и английский</span>
-    </a>
-    <a class="tile" href="#train" data-tab="train">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5L2.500 9.500L12 14l9.500-4.500zM6.500 11.500V16c3 2.300 8 2.300 11 0v-4.500M21.500 9.500V15"/></svg>
-      <b>Тренажёр</b><span>Учебный поиск неисправностей</span>
     </a>
   </div>
 </section>
@@ -6979,7 +6979,7 @@ textarea {
       <button class="switch" id="awake" type="button" role="switch" aria-checked="false" aria-labelledby="awakeT"></button>
     </div>
     <div class="m-item m-line">
-      <span>Наладчик<small>Версия 1.40 (25.12.2026)</small><small id="updateMsg" role="status"></small></span>
+      <span>Наладчик<small>Версия 1.41 (25.12.2026)</small><small id="updateMsg" role="status"></small></span>
       <button class="btn" id="update" type="button" hidden>Проверить</button>
     </div>
     <div class="m-item">
@@ -21404,7 +21404,7 @@ window.pidApp.start();
 <script>
 /* The site as an installed app: opens without a network, takes a new version in the background */
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-  const sw = navigator.serviceWorker, bar = document.getElementById('newVer'), build = '97c263f3920b';
+  const sw = navigator.serviceWorker, bar = document.getElementById('newVer'), build = '8db8c8d00ca3';
   let checked = Date.now();
   bar.querySelector('button').addEventListener('click', () => location.reload()); /* the inputs are saved, nothing is lost */
   /* The page compares its build with the one that is ready for the next start. The event alone is not enough:
