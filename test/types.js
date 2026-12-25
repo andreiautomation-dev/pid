@@ -42,7 +42,7 @@ const want32 = (n) => {
   };
 };
 (async () => {
-  const b = await chromium.launch(),
+  const b = await chromium.launch({ args: ['--font-render-hinting=none'] }),
     ctx = await b.newContext({ viewport: { width: 360, height: 740 }, isMobile: true, hasTouch: true }),
     p = await ctx.newPage(),
     errs = [];

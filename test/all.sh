@@ -16,5 +16,5 @@ run node test/regress.js index.html test/model_v1.js
 dump=$(mktemp)
 run node test/dump.js index.html "$dump"
 run python3 test/check_model.py "$dump"
-echo "=== ${failed:+failed:$failed}${failed:-all passed}"
+echo "=== ${failed:+failed:}${failed:-all passed}"
 [ -z "$failed" ]

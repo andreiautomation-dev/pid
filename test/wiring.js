@@ -46,7 +46,7 @@ const looks = (name, colours) => {
   return LOOK[a](...colours[0]) && (b ? colours.length === 2 && LOOK[b](...colours[1]) : colours.length === 1);
 };
 (async () => {
-  const b = await chromium.launch(),
+  const b = await chromium.launch({ args: ['--font-render-hinting=none'] }),
     ctx = await b.newContext({ viewport: { width: 360, height: 740 }, isMobile: true, hasTouch: true }),
     p = await ctx.newPage(),
     errs = [];

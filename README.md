@@ -114,7 +114,7 @@ node test/regress.js index.html test/model_v1.js                    # модел
 node test/dump.js index.html dump.json && python3 test/check_model.py dump.json   # независимый расчёт, допуск 0,5 %
 ```
 
-Всё подряд, около 6 минут: `bash test/all.sh axe.min.js`. GitHub Actions запускает это при каждом обновлении `main` (`.github/workflows/test.yml`) и сверяет собранные файлы с исходниками.
+Всё подряд, около 6 минут: `bash test/all.sh axe.min.js`. GitHub Actions запускает это при каждом обновлении `main` (`.github/workflows/test.yml`) и сверяет собранные файлы с исходниками. Флаг `--font-render-hinting=none` рисует буквы как на телефоне: Linux подгоняет их под пиксели, и надписи выходят шире.
 
 Части `app.js` задаёт четвёртый аргумент: `tabs,same,carry,phone,photo,level,search,lazy,input,siemens`.
 

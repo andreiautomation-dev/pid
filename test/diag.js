@@ -66,7 +66,7 @@ function data() {
 
 (async () => {
   data();
-  const b = await chromium.launch(),
+  const b = await chromium.launch({ args: ['--font-render-hinting=none'] }),
     errs = [];
   const open = async (opt) => {
     const ctx = await b.newContext({ viewport: { width: 360, height: 740 }, ...opt }),

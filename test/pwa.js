@@ -45,7 +45,7 @@ const TYPE = {
     })
     .listen(0);
   const at = `http://localhost:${srv.address().port}/pid/`,
-    b = await chromium.launch({ executablePath: '/usr/bin/google-chrome' });
+    b = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--font-render-hinting=none'] });
   const ctx = await b.newContext({
       viewport: { width: 360, height: 740 },
       deviceScaleFactor: 2,

@@ -17,7 +17,7 @@ const n = (s) =>
 (async () => {
   const url = 'file://' + path.resolve(process.argv[2]) + '#box',
     axe = fs.readFileSync(process.argv[3], 'utf8');
-  const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] });
+  const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox', '--font-render-hinting=none'] });
   const errs = [];
   const open = async (o) => {
     const c = await b.newContext(o);

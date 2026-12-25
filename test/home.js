@@ -11,7 +11,7 @@ const ok = (n, c, x = '') => {
   console.log((c ? 'OK   ' : 'FAIL ') + n + (x === '' ? '' : '  [' + x + ']'));
 };
 (async () => {
-  const b = await chromium.launch(),
+  const b = await chromium.launch({ args: ['--font-render-hinting=none'] }),
     errs = [];
   const open = async (url, width = 360, height = 640) => {
     const p = await (await b.newContext({ viewport: { width, height }, isMobile: width < 700, hasTouch: true })).newPage();

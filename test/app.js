@@ -18,7 +18,7 @@ const n = (s) =>
   const [page, orig] = [2, 3].map((i) => 'file://' + path.resolve(process.argv[i])),
     axe = fs.readFileSync(process.argv[4], 'utf8'),
     errs = [];
-  const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] });
+  const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox', '--font-render-hinting=none'] });
   const PC = { viewport: { width: 1360, height: 900 } },
     TEL = { viewport: { width: 360, height: 740 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true };
   const open = async (o, url = page + '#tune', init) => {

@@ -37,7 +37,7 @@ const ok = (n, c, x = '') => {
     })
     .listen(0);
   const at = `http://localhost:${srv.address().port}/`,
-    b = await chromium.launch(),
+    b = await chromium.launch({ args: ['--font-render-hinting=none'] }),
     ctx = await b.newContext({
       viewport: { width: 320, height: 568 },
       isMobile: true,

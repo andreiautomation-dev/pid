@@ -55,7 +55,7 @@ const CASES = [
   ['8C24', 'ret', '8x24', /Номер параметра: 12/],
 ];
 (async () => {
-  const b = await chromium.launch(),
+  const b = await chromium.launch({ args: ['--font-render-hinting=none'] }),
     p = await (await b.newContext({ viewport: { width: 360, height: 740 }, isMobile: true, hasTouch: true })).newPage(),
     errs = [];
   p.setDefaultTimeout(6000);

@@ -11,7 +11,7 @@ const ok = (name, good, got = '') => {
 };
 const SIG = { ma4: [4, 20], ma0: [0, 20], v10: [0, 10], v1: [1, 5], pm10: [-10, 10] };
 (async () => {
-  const b = await chromium.launch(),
+  const b = await chromium.launch({ args: ['--font-render-hinting=none'] }),
     p = await (await b.newContext({ viewport: { width: 360, height: 740 }, isMobile: true, hasTouch: true })).newPage(),
     errs = [];
   p.setDefaultTimeout(6000);

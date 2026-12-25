@@ -29,7 +29,7 @@ const ok = (n, c, x = '') => {
     })
     .listen(0);
   const at = `http://localhost:${srv.address().port}/`,
-    b = await chromium.launch(),
+    b = await chromium.launch({ args: ['--font-render-hinting=none'] }),
     errs = [];
   /* Everything the page says: texts, names for a screen reader, hints in the fields, letters on the canvas */
   const init = () => {

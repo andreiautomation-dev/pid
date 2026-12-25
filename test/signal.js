@@ -60,7 +60,7 @@ const LIMIT = {
   pm10: ['-11,759', '11,759'],
 };
 (async () => {
-  const b = await chromium.launch(),
+  const b = await chromium.launch({ args: ['--font-render-hinting=none'] }),
     ctx = await b.newContext({ viewport: { width: 360, height: 740 }, isMobile: true, hasTouch: true }),
     p = await ctx.newPage(),
     errs = [];
