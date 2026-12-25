@@ -5843,6 +5843,8 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
         <p>Media redundancy with ring topologies: ring ports, manager, 200 ms and the watchdog of the stations. Wiring rules for disabled autonegotiation. CM 4xIO-Link: LEDs and Diagnostic alarms. Configuring protection of the HMI connection.</p></li>
       <li><b>Programming Guideline for S7-1200/1500</b><span>V1.6, 12/2018, <a href="https://support.industry.siemens.com/cs/ww/en/view/81318674" target="_blank" rel="noopener">SIOS 81318674</a></span>
         <p>2.13: when the panel must be downloaded too after a change of tags.</p></li>
+      <li><b>PCS 7 Advanced Process Library (V9.0 SP1), controllers</b><span>Function Manual, 12/2017, A5E39147331-AB, <a href="https://support.industry.siemens.com/cs/ww/en/view/109754967" target="_blank" rel="noopener">SIOS 109754967</a></span>
+        <p>2.1.2.4: switchover from MAN to AUTO of PIDConL, SP_TrkPV. 2.1.9.73: Feature bit 18. The MV limits in AUTO and in MAN are set separately.</p></li>
     </ul>
     <p class="note">LEDs, codes and buffer events are taken from the documents of “Diagnostics” and “Error codes”. The situations themselves are for training, the minutes of the checks are nominal.</p>
   </div>
@@ -7061,7 +7063,7 @@ textarea {
       <button class="switch" id="awake" type="button" role="switch" aria-checked="false" aria-labelledby="awakeT"></button>
     </div>
     <div class="m-item m-line">
-      <span>Commissioning Tool<small>Version 1.45 (25.12.2026)</small><small id="updateMsg" role="status"></small></span>
+      <span>Commissioning Tool<small>Version 1.46 (25.12.2026)</small><small id="updateMsg" role="status"></small></span>
       <button class="btn" id="update" type="button" hidden>Check</button>
     </div>
     <div class="m-item">
@@ -19408,6 +19410,11 @@ const TOPICS = {
       'A sticking valve: the output moves as a sawtooth, PV jumps in steps. Check with output steps of 0.5–1 % in MAN.',
       'A valve should work within 10–90 % of its travel. Near the closed position a small movement changes the flow a lot.',
       'Change one parameter at a time and look at the trend after each change.',
+      'The PV does not reach the setpoint and the output is at its limit: the controller lacks medium or valve travel. Coefficients do not correct this.',
+      'While the output is at its limit, the integral collects too much, and then the PV overshoots. The controller limits are made equal to the valve travel.',
+      'The output, the current, the actuator pressure and the stem travel are compared in this order. The fault is where they differ first.',
+      'In a cascade the inner loop is several times faster than the outer one. It is tuned first, with a constant setpoint.',
+      'The longer the dead time, the lower Kp. The sensor is placed close to where the PV changes.',
     ],
   },
   red: {
@@ -21630,6 +21637,605 @@ Object.assign(CASES, {
       },
     },
   },
+  offs: {
+    topic: 'loop',
+    name: 'The temperature does not reach the setpoint',
+    route: null,
+    sees: ['A steam heater. The setpoint is 80 °C, it has been at 71 °C for an hour.', 'The controller is in AUTO, there are no alarms.'],
+    noise: ['The temperature sensor was calibrated last week.', 'The water flow is normal.'],
+    checks: {
+      out: { grp: 'look', min: 2, name: 'Controller output', ok: '100 %, at its limit.', draw: true },
+      lim: { grp: 'look', min: 3, name: 'Output limits', ok: '0 and 100 %.' },
+      set: { grp: 'look', min: 3, name: 'Kp and Ti', ok: 'Kp 2.0 and Ti 120 s.' },
+      arch: { grp: 'look', min: 5, name: 'Output a month ago at the same load', ok: '70 % was enough.' },
+      pres: { grp: 'look', min: 5, name: 'Steam pressure before the strainer', ok: '6.0 bar, as usual.' },
+      dp: { grp: 'meas', min: 10, name: 'Pressure drop of the steam strainer', ok: '0.1 bar.' },
+      kp: {
+        grp: 'act',
+        min: 3,
+        name: 'Double Kp',
+        ok: 'The temperature is the same.',
+        risk: 'A coefficient does not add steam. The cause remains, and later the loop will oscillate.',
+      },
+      by: {
+        grp: 'act',
+        min: 5,
+        name: 'Open the valve bypass',
+        ok: 'The temperature went up and passed the setpoint.',
+        risk: 'Nobody controls the bypass. When the load drops, the water will overheat.',
+      },
+    },
+    faults: {
+      filt: {
+        name: 'The strainer before the valve is clogged',
+        trend: 'short',
+        find: { dp: '2.6 bar.' },
+        path: ['out', 'lim', 'pres', 'dp'],
+        proof: ['dp'],
+        why: 'The controller did all it could: the valve is fully open. There is little steam because its pressure is lost in the strainer.',
+        fix: 'Clean the strainer and add a message for an output that stays at its limit for long.',
+      },
+      lim: {
+        name: 'The output is limited in the controller',
+        trend: 'flat',
+        find: { out: '60 %, steady.', lim: '0 and 60 %.' },
+        path: ['out', 'lim', 'arch'],
+        proof: ['lim'],
+        why: 'This load needs 70 %, but the limit of 60 % was left after the startup. The valve could open further, but it is not allowed to.',
+        fix: 'Ask the process engineer why the limit was set and return it to 100 %.',
+      },
+      p: {
+        name: 'The controller works without I',
+        trend: 'flat',
+        find: { out: '52 %, steady.', set: 'Kp 2.0, I is switched off.', kp: 'The temperature rose to 75 °C.' },
+        path: ['out', 'lim', 'set'],
+        proof: ['set'],
+        why: 'The P part alone always leaves a deviation: without it there is no output. Only I removes it.',
+        fix: 'Switch I on with the Ti from the commissioning record.',
+      },
+      pres: {
+        name: 'The steam pressure has dropped',
+        trend: 'short',
+        find: { pres: '3.1 bar.' },
+        path: ['out', 'lim', 'pres'],
+        proof: ['pres'],
+        why: 'The valve is fully open, but less steam passes through it: the pressure before it is low.',
+        fix: 'Look for the cause in the boiler house or at the other steam consumers. The controller is fine.',
+      },
+    },
+  },
+  rev: {
+    topic: 'loop',
+    name: 'After the repair the loop runs to its limit',
+    route: null,
+    sees: [
+      'Level in a tank, the valve is at the tank outlet.',
+      'In AUTO the level leaves the setpoint, the output goes to its limit. In MAN everything is calm.',
+    ],
+    noise: ['During the repair the positioner and the level transmitter were replaced and the program was downloaded.', 'A pump feeds the tank with a constant flow.'],
+    checks: {
+      tr: { grp: 'look', min: 3, name: 'Where the level and the output went' },
+      dir: { grp: 'look', min: 3, name: 'Direction of the controller action', ok: 'Higher level, higher output.' },
+      fb: { grp: 'look', min: 10, name: 'Valve travel at an output of 30 %', ok: '30 % open.' },
+      lt: { grp: 'look', min: 10, name: 'Level in the sight glass and on the screen', ok: '38 % in the glass, 38 % on the screen.' },
+      st: { grp: 'act', min: 10, name: 'Output plus 5 % in MAN', ok: 'The valve opened further, the level went down.' },
+      inv: {
+        grp: 'act',
+        min: 3,
+        name: 'Reverse the direction at once',
+        ok: 'The output went the other way.',
+        risk: 'If the valve or the signal is reversed, this hides the mistake. First find out what is reversed.',
+      },
+      kp: {
+        grp: 'act',
+        min: 3,
+        name: 'Halve Kp',
+        ok: 'The level goes more slowly, but the same way.',
+        risk: 'The controller pushes the level the wrong way. Coefficients do not correct this.',
+      },
+    },
+    faults: {
+      sign: {
+        name: 'Wrong direction of the controller',
+        find: { tr: 'Level up, output to 0 %.', dir: 'Higher level, lower output.' },
+        path: ['tr', 'dir', 'st'],
+        proof: ['dir'],
+        why: 'The valve is at the outlet: with a high level it has to open, but the controller closes it.',
+        fix: 'Reverse the direction of the action and check it with a setpoint step of 2–3 %.',
+      },
+      valve: {
+        name: 'The positioner is set the other way round',
+        find: {
+          tr: 'Level up, output to 100 %.',
+          fb: '70 % open.',
+          st: 'The valve closed a little, the level went up.',
+        },
+        path: ['tr', 'dir', 'fb'],
+        proof: ['fb', 'st'],
+        why: 'The controller acts correctly, but at 30 % the new positioner opens the valve to 70 %.',
+        fix: 'Set the direction in the positioner. Check where the valve goes without air and without a signal.',
+      },
+      lt: {
+        name: 'The level signal is reversed',
+        find: {
+          tr: 'Level on the screen down, output to 0 %.',
+          lt: '38 % in the glass, 62 % on the screen.',
+          st: 'The valve opened further, but the level on the screen went up.',
+        },
+        path: ['tr', 'dir', 'lt'],
+        proof: ['lt', 'st'],
+        why: 'The new transmitter gives 20 mA with an empty tank. The controller trusts the screen and closes the valve when the tank is full.',
+        fix: 'Set the transmitter: 4 mA empty tank, 20 mA full. The level protections saw the wrong number too, check them.',
+      },
+    },
+  },
+  wind: {
+    topic: 'loop',
+    name: 'Overshoot after every startup',
+    route: null,
+    sees: [
+      'The setpoint is 120 °C. After every startup the temperature goes to 145 °C and returns slowly.',
+      'In operation the loop is calm and keeps the setpoint well.',
+    ],
+    noise: ['There are two startups a week.', 'The operators always open the manual steam gate valve themselves.'],
+    checks: {
+      tr: { grp: 'look', min: 5, name: 'Trend of the startup', ok: 'The output stays high for long and falls only after the setpoint has been passed.', draw: true },
+      mode: { grp: 'look', min: 5, name: 'Controller mode before the startup', ok: 'MAN, output 0 %.' },
+      sp: { grp: 'look', min: 5, name: 'Setpoint during the startup', ok: 'It rises by 2 °C a minute.' },
+      lim: { grp: 'look', min: 5, name: 'Output limits and valve travel', ok: 'Both 0–100 %.' },
+      seq: { grp: 'look', min: 10, name: 'Startup step in the program', ok: 'It does not control the output of the controller.' },
+      kp: {
+        grp: 'act',
+        min: 3,
+        name: 'Halve Kp',
+        ok: 'The overshoot after the startup is still there.',
+        risk: 'Normal operation was good, now the loop is slow.',
+      },
+      man: {
+        grp: 'act',
+        min: 60,
+        name: 'Run the startups by hand',
+        ok: 'One startup went smoothly, the other did not.',
+        risk: 'The cause remains, and now the startup depends on who is on shift.',
+      },
+    },
+    faults: {
+      auto: {
+        name: 'AUTO with the manual gate valve closed',
+        trend: 'wind',
+        find: { mode: 'AUTO an hour before the startup, output 100 %.' },
+        path: ['tr', 'mode'],
+        proof: ['mode'],
+        why: 'The controller was opening the valve for an hour without any steam. The integral reached its limit and took long to return after the startup.',
+        fix: 'Keep MAN with an output of 0 % until the gate valve opens. Better let the program switch it by the limit switch of the gate valve.',
+      },
+      step: {
+        name: 'The setpoint is given as a step',
+        trend: 'wind',
+        find: { sp: 'In one step from 20 to 120 °C.' },
+        path: ['tr', 'mode', 'sp'],
+        proof: ['sp'],
+        why: 'With a deviation of 100 °C the output goes to its limit at once. While the temperature rises, the integral collects too much.',
+        fix: 'Raise the setpoint with a ramp at a rate the heater can follow.',
+      },
+      lim: {
+        name: 'The limit is higher than the valve travel',
+        trend: 'wind',
+        find: { lim: 'The limit is 100 %, but the valve travel is limited to 60 %.' },
+        path: ['tr', 'mode', 'sp', 'lim'],
+        proof: ['lim'],
+        why: 'From 60 to 100 % the valve stands still, but the integral grows. Then the output takes long to get back to 60 %, with steam flowing all the time.',
+        fix: 'Set the same limit in the controller, 60 %. Then the integral stops together with the valve.',
+      },
+      seq: {
+        name: 'The program hands over control too late',
+        trend: 'wind',
+        find: { seq: 'It holds the output at 80 % until the temperature reaches the setpoint.' },
+        path: ['tr', 'mode', 'sp', 'lim', 'seq'],
+        proof: ['seq'],
+        why: 'The controller takes over when there is already too much heat in the heater.',
+        fix: 'Hand over earlier, for example at 100 °C, and without a jump of the output.',
+      },
+    },
+  },
+  nois: {
+    topic: 'loop',
+    name: 'The valve twitches for no reason',
+    route: null,
+    sees: ['The pressure is near the setpoint, but the output jumps by 5–8 % every second.', 'The packing of the valve was replaced twice in a year.'],
+    noise: ['The analog module was replaced recently.', 'A new power cable was laid nearby.', 'An engineer adjusted the coefficients a month ago.'],
+    checks: {
+      zoom: {
+        grp: 'look',
+        min: 3,
+        name: 'Zoom in on the trend',
+        ok: 'The PV has slight noise, the output repeats it several times stronger.',
+        draw: true,
+      },
+      set: { grp: 'look', min: 3, name: 'Kp, Ti and Td', ok: 'Kp 0.8, Ti 20 s, D is off.' },
+      flt: { grp: 'look', min: 5, name: 'PV filter', ok: 'On, 1 s.' },
+      loc: { grp: 'look', min: 5, name: 'Local pressure gauge', ok: 'The pointer trembles slightly.' },
+      cur: { grp: 'meas', min: 10, name: 'Transmitter current, MIN and MAX', ok: 'The difference is 0.16 mA.' },
+      db: {
+        grp: 'act',
+        min: 3,
+        name: 'Set a dead band of 5 %',
+        ok: 'The valve is quiet, the pressure is off by 4 %.',
+        risk: 'The controller no longer sees real deviations either.',
+      },
+      big: {
+        grp: 'act',
+        min: 3,
+        name: 'Set the PV filter to 60 s',
+        ok: 'The valve is quiet, but the loop began to oscillate.',
+        risk: 'A long filter is a delay. A fast loop becomes unstable with it.',
+      },
+    },
+    faults: {
+      d: {
+        name: 'D on a noisy signal',
+        trend: 'noise',
+        find: { set: 'Kp 0.8, Ti 20 s, Td 5 s.' },
+        path: ['zoom', 'set'],
+        proof: ['set'],
+        why: 'D responds to the rate of change. Noise has a high rate, so the output jumps at every trifle.',
+        fix: 'Switch D off: pressure and flow usually do not need it.',
+      },
+      kp: {
+        name: 'Kp is too high',
+        trend: 'noise',
+        find: { set: 'Kp 8, Ti 20 s, D is off.' },
+        path: ['zoom', 'set'],
+        proof: ['set'],
+        why: 'P multiplies both the deviation and the noise by Kp. With Kp 8, noise of 1 % of the span gives 8 % of valve travel.',
+        fix: 'Return Kp from the record and check the loop with a setpoint step.',
+      },
+      flt: {
+        name: 'The PV filter is gone',
+        trend: 'rough',
+        find: {
+          zoom: 'The PV is very noisy, the output repeats its noise.',
+          flt: 'Off, but the record has 1 s.',
+          loc: 'The pointer trembles: the pump causes pulsation.',
+          cur: 'The difference is 1.2 mA.',
+        },
+        path: ['zoom', 'flt'],
+        proof: ['flt'],
+        why: 'The pump makes the pressure pulsate, the filter used to remove this. The parameters of the new module are still the factory ones.',
+        fix: 'Return the filter from the record and check the other parameters of the module.',
+      },
+      emc: {
+        name: 'Interference in the transmitter cable',
+        trend: 'rough',
+        find: { zoom: 'The PV is very noisy, the output repeats its noise.', cur: 'The difference is 2.4 mA.', loc: 'The pointer is still.' },
+        path: ['zoom', 'flt', 'cur', 'loc'],
+        proof: ['loc', 'cur'],
+        why: 'The pressure is calm, but the current jumps: the new power cable disturbs the signal cable.',
+        fix: 'Separate the cables, check the shield and its connection. Do not change the coefficients.',
+      },
+    },
+  },
+  pos: {
+    topic: 'loop',
+    name: 'The valve does not follow the output',
+    route: null,
+    sees: ['The controller output is 60 %, but the valve feedback shows 22 %.', 'There is a message about a position deviation.'],
+    noise: ['Mechanics serviced the valve this morning.', 'It rained hard at night.', 'A compressor is being repaired in the next shop.'],
+    checks: {
+      disp: { grp: 'look', min: 5, name: 'Display of the positioner', ok: 'AUTO, setpoint 60 %, travel 22 %.' },
+      stem: { grp: 'look', min: 5, name: 'Scale on the stem', ok: '22 %.' },
+      air: { grp: 'look', min: 5, name: 'Supply air gauge', ok: '5.5 bar.' },
+      cur: { grp: 'meas', min: 5, name: 'Current at the positioner terminals', ok: '13.6 mA.' },
+      act: { grp: 'meas', min: 10, name: 'Pressure in the actuator', ok: 'About 2 bar.' },
+      hit: {
+        grp: 'act',
+        min: 3,
+        name: 'Tap the stem',
+        ok: 'The stem did not move.',
+        risk: 'A jammed stem breaks loose over the whole travel: a shock for the process and a danger for hands.',
+      },
+      init: {
+        grp: 'act',
+        min: 10,
+        name: 'Initialize the positioner',
+        ok: 'The initialization stopped with an error.',
+        risk: 'It moves the valve over its whole travel. It is not started during operation.',
+      },
+    },
+    faults: {
+      air: {
+        name: 'Not enough air',
+        find: { air: '1.6 bar.', act: '1.6 bar, there is no more.' },
+        path: ['disp', 'air'],
+        proof: ['air'],
+        why: 'The positioner gives the actuator all it has, but this compresses the spring only by 22 %.',
+        fix: 'Check the filter regulator, the tube and the main line. Bring the air pressure into the program.',
+      },
+      jam: {
+        name: 'The stem is jammed',
+        find: { act: '5.5 bar, but the stem stands still.' },
+        path: ['disp', 'air', 'act'],
+        proof: ['act'],
+        why: 'The positioner applied the full pressure, and the valve still does not move. In the morning the mechanics overtightened the packing.',
+        fix: 'Isolate the valve and loosen the packing according to its manual, then run the whole travel.',
+      },
+      fb: {
+        name: 'The feedback is wrong',
+        find: { disp: 'AUTO, setpoint 60 %, travel 60 %.', stem: '60 %.' },
+        path: ['disp', 'stem'],
+        proof: ['stem', 'disp'],
+        why: 'The valve is where it should be. Only the separate position transmitter is wrong: its lever was knocked during the service.',
+        fix: 'Fasten the lever and set the position transmitter at two points, 0 and 100 %.',
+      },
+      man: {
+        name: 'The positioner was left in manual mode',
+        find: { disp: 'MAN, travel 22 %.' },
+        path: ['disp'],
+        proof: ['disp'],
+        why: 'In manual mode the positioner ignores 4–20 mA. The mechanics moved the valve with the buttons and did not return the mode.',
+        fix: 'Set the controller to MAN with an output of 22 %, return the positioner to AUTO and move smoothly to the operating point.',
+      },
+      leak: {
+        name: 'The current bypasses the positioner',
+        find: { disp: 'AUTO, setpoint 22 %, travel 22 %.', cur: '7.5 mA.' },
+        path: ['disp', 'cur'],
+        proof: ['cur', 'disp'],
+        why: 'The module outputs 13.6 mA, 7.5 mA reach the positioner. The rest flows through the water in the junction box.',
+        fix: 'Dry the box, replace the terminals, correct the cable gland.',
+      },
+    },
+  },
+  casc: {
+    topic: 'loop',
+    name: 'The temperature – flow cascade oscillates',
+    route: null,
+    sees: ['The temperature controller gives the setpoint to the steam flow controller.', 'The temperature oscillates with a period of 6 minutes.'],
+    noise: [
+      'The flow transmitter was replaced recently.',
+      'The steam valve has had no service for three years.',
+      'The tuning was “slightly corrected” last week.',
+    ],
+    checks: {
+      inn: { grp: 'look', min: 5, name: 'Flow and its setpoint on the trend', ok: 'The flow follows its setpoint within 10 s.' },
+      set: { grp: 'look', min: 5, name: 'Tuning of the temperature controller', ok: 'As in the record: Kp 1.5 and Ti 300 s.' },
+      scl: { grp: 'look', min: 5, name: 'Range of the flow setpoint', ok: 'An output of 0–100 % is 0–50 t/h, as in the record.' },
+      sep: { grp: 'act', min: 20, name: 'Give the flow a constant setpoint', ok: 'The flow is steady, the temperature has calmed down.' },
+      two: {
+        grp: 'act',
+        min: 10,
+        name: 'Retune both controllers at once',
+        ok: 'The period changed, the oscillation remains.',
+        risk: 'It is not clear what had an effect. First the inner loop is tuned, then the outer one.',
+      },
+      one: {
+        grp: 'act',
+        min: 15,
+        name: 'Remove the flow loop from the cascade',
+        ok: 'The temperature oscillates more.',
+        risk: 'Now every change of the steam pressure reaches the temperature.',
+      },
+    },
+    faults: {
+      slow: {
+        name: 'The inner loop is too slow',
+        find: { inn: 'The flow follows its setpoint within 4 minutes.' },
+        path: ['inn'],
+        proof: ['inn'],
+        why: 'The outer controller expects the flow to settle almost at once. But it lags, and the corrections come at the wrong time.',
+        fix: 'Tune the flow separately, with a constant setpoint. It must be several times faster than the temperature.',
+      },
+      stick: {
+        name: 'Valve is sticking',
+        find: { inn: 'The flow moves in steps around its setpoint.', sep: 'The flow moves in steps even with a constant setpoint.' },
+        path: ['inn', 'sep'],
+        proof: ['sep', 'inn'],
+        why: 'With a constant setpoint the temperature no longer affects the flow, but the steps remain. They come from the valve.',
+        fix: 'Check the packing and the positioner. Do not touch the tuning until the valve is healthy.',
+      },
+      outer: {
+        name: 'Aggressive temperature tuning',
+        find: { set: 'Kp 5 and Ti 60 s, the record has Kp 1.5 and Ti 300 s.' },
+        path: ['inn', 'set'],
+        proof: ['set'],
+        why: 'The flow works well. The outer controller causes the swing: it acts faster than the temperature can change.',
+        fix: 'Return the values from the record. Write down every change: who, when and why.',
+      },
+      scl: {
+        name: 'The setpoint range does not match',
+        find: { scl: 'An output of 0–100 % is now 0–150 t/h.' },
+        path: ['inn', 'set', 'scl'],
+        proof: ['scl'],
+        why: 'With the new transmitter the range was made three times wider. Every percent of the output now changes the flow three times more, as if Kp had been raised by 3.',
+        fix: 'Return the range to 0–50 t/h. If the new one is needed, reduce Kp of the outer controller by the same factor.',
+      },
+    },
+  },
+  dead: {
+    topic: 'loop',
+    name: 'The temperature now responds late',
+    route: null,
+    sees: [
+      'Water after a heat exchanger. The temperature used to respond to an output step after 20 s, now it takes 90 s.',
+      'The loop began to oscillate slowly.',
+    ],
+    noise: ['A section of the pipe and the sensor were replaced during the shutdown.', 'The program was downloaded on the same day.', 'The plant runs in a new mode.'],
+    checks: {
+      place: { grp: 'look', min: 10, name: 'Where the sensor is', ok: '2 m after the heat exchanger, as in the drawing.' },
+      flt: { grp: 'look', min: 5, name: 'PV filter', ok: 'On, 1 s.' },
+      flow: { grp: 'look', min: 2, name: 'Water flow', ok: '40 t/h, as usual.' },
+      well: { grp: 'meas', min: 20, name: 'Seating of the sensor in the thermowell', ok: 'It touches the bottom of the thermowell.' },
+      st: { grp: 'act', min: 15, name: 'Output step in MAN', ok: 'The temperature begins to change after 90 s.' },
+      d: {
+        grp: 'act',
+        min: 5,
+        name: 'Add the D component',
+        ok: 'The output started to tremble, the oscillation remained.',
+        risk: 'D does not see what has not reached the sensor yet. It does not remove a dead time.',
+      },
+      kp: {
+        grp: 'act',
+        min: 3,
+        name: 'Double Kp',
+        ok: 'The oscillation grew.',
+        risk: 'The longer the dead time, the lower the permissible Kp. It should have been reduced.',
+      },
+    },
+    faults: {
+      place: {
+        name: 'The sensor is too far away',
+        find: { place: '30 m after the heat exchanger.' },
+        path: ['flow', 'flt', 'place'],
+        proof: ['place'],
+        why: 'The hot water reaches the sensor later, this is a transport delay. The old tuning is too aggressive for it.',
+        fix: 'Return the sensor to the heat exchanger. Until then reduce Kp and increase Ti.',
+      },
+      well: {
+        name: 'The sensor does not reach the well bottom',
+        find: { well: 'It is 40 mm too short, with air inside.' },
+        path: ['flow', 'flt', 'place', 'well'],
+        proof: ['well'],
+        why: 'Air conducts heat badly. The sensor heats up slowly and shows the temperature late.',
+        fix: 'Fit a sensor of the right length, pressed to the bottom by a spring.',
+      },
+      flt: {
+        name: 'The PV filter is too long',
+        find: { flt: 'On, 60 s.' },
+        path: ['flow', 'flt'],
+        proof: ['flt'],
+        why: 'The sensor responds in time, but the filter in the program delays its signal.',
+        fix: 'Return it to 1 s. A filter is for noise, not for a nice trend.',
+      },
+      flow: {
+        name: 'The water flow is several times lower',
+        find: { flow: '10 t/h: the new mode.' },
+        path: ['flow'],
+        proof: ['flow'],
+        why: 'The water moves through the pipe four times slower, and the dead time has grown. Nothing is broken, the process has changed.',
+        fix: 'Find a tuning for the low flow and switch the sets by the load.',
+      },
+    },
+  },
+  pair: {
+    topic: 'loop',
+    name: 'Two loops oscillate together',
+    route: null,
+    sees: ['Two loops on one pipeline: pressure and flow.', 'Both oscillate with the same period.'],
+    noise: ['Each loop was tuned separately with a good result.', 'The valves of both loops are of the same model.'],
+    checks: {
+      set: { grp: 'look', min: 5, name: 'How fast each loop responds', ok: 'Flow within 10 s, pressure within 60 s.' },
+      src: { grp: 'look', min: 5, name: 'Pressure at the pipeline inlet', ok: 'Steady.' },
+      mf: { grp: 'act', min: 10, name: 'Flow in MAN for 5 minutes', ok: 'Both calmed down.' },
+      mp: { grp: 'act', min: 10, name: 'Pressure in MAN for 5 minutes', ok: 'Both calmed down.' },
+      kp: {
+        grp: 'act',
+        min: 5,
+        name: 'Reduce Kp of both',
+        ok: 'They oscillate less and more slowly.',
+        risk: 'The cause was not found, and both loops became slow.',
+      },
+      gate: {
+        grp: 'act',
+        min: 5,
+        name: 'Throttle the manual gate valve',
+        ok: 'Less oscillation, but not enough flow.',
+        risk: 'The gate valve took the reserve of the control valve. The operator will notice it when the load grows.',
+      },
+    },
+    faults: {
+      both: {
+        name: 'The loops disturb each other',
+        find: { set: 'Both within about 15 s.' },
+        path: ['mf', 'mp', 'set'],
+        proof: ['set'],
+        why: 'Each valve changes both the pressure and the flow. The loops are equally fast and keep correcting each other. Stop either one, and the other calms down.',
+        fix: 'Keep the important loop fast, make the other one 3–5 times slower.',
+      },
+      flow: {
+        name: 'The flow oscillates, the pressure follows',
+        find: { mp: 'The flow oscillates as before.' },
+        path: ['mf', 'mp'],
+        proof: ['mp'],
+        why: 'Without the pressure loop the flow still oscillates. So it is the source, and the pressure only repeats it.',
+        fix: 'Examine the flow loop separately: the valve with steps of 0.5 % in MAN, then the tuning.',
+      },
+      pres: {
+        name: 'The pressure oscillates, the flow follows',
+        find: { mf: 'The pressure oscillates as before.' },
+        path: ['mf', 'mp'],
+        proof: ['mf'],
+        why: 'Without the flow loop the pressure still oscillates. It is the source.',
+        fix: 'Examine the pressure loop separately: first the valve and the transmitter, then the tuning.',
+      },
+      ext: {
+        name: 'The oscillation comes from outside',
+        find: {
+          src: 'It oscillates with the same period.',
+          mf: 'Both oscillate as before.',
+          mp: 'Both oscillate as before.',
+        },
+        path: ['mf', 'src'],
+        proof: ['src', 'mf'],
+        why: 'The valve stands still, but the oscillation remains and is the same at the inlet. Both loops only respond to it.',
+        fix: 'Look for the source before the pipeline: a pump, a compressor, a controller of the next plant.',
+      },
+    },
+  },
+  bump: {
+    topic: 'loop',
+    name: 'The valve jumps when AUTO is switched on',
+    route: null,
+    sees: [
+      'PCS 7, PIDConL. The operator switches the controller from MAN to AUTO, and the valve moves by 20–30 % at once.',
+      'A few minutes later the loop calms down.',
+    ],
+    noise: ['The neighbouring controllers switch over without a jump.', 'Today the valve was moved from the local panel.'],
+    checks: {
+      pos: { grp: 'look', min: 5, name: 'Output and valve before the switchover', ok: 'Output 55 %, valve 55 %.' },
+      feat: { grp: 'look', min: 5, name: 'Feature bit 18 of PIDConL', ok: '0, without a P step.' },
+      sp: { grp: 'look', min: 3, name: 'SP and PV before the switchover', ok: 'SP 62 t/h, PV 60 t/h.' },
+      lim: { grp: 'look', min: 5, name: 'MV limits in AUTO and in MAN', ok: 'The same, 0–100 %.' },
+      kp: {
+        grp: 'act',
+        min: 3,
+        name: 'Reduce Gain to a third',
+        ok: 'The loop became slow.',
+        risk: 'The jump happens only at the switchover, but normal operation was spoiled.',
+      },
+      man: {
+        grp: 'act',
+        min: 3,
+        name: 'Leave the controller in MAN',
+        ok: 'There is no jump, the operator holds the flow.',
+        risk: 'The cause remains, and nobody controls the loop now.',
+      },
+    },
+    faults: {
+      feat: {
+        name: 'The P step at the switchover is enabled',
+        find: { feat: '1, with a P step.', sp: 'SP 75 t/h, PV 60 t/h.' },
+        path: ['pos', 'sp', 'feat'],
+        proof: ['feat'],
+        why: 'With this bit PIDConL adds the P part at once at the switchover. With a large deviation this is seen as a jump.',
+        fix: 'Set the bit back to 0 or switch SP_TrkPV on: in MAN the setpoint will follow the PV.',
+      },
+      loc: {
+        name: 'The valve was moved from the local panel',
+        find: { pos: 'Output 30 %, valve 55 %.' },
+        path: ['pos'],
+        proof: ['pos'],
+        why: 'The controller did not know where the valve was. It started from its old output, and the valve jumped to it.',
+        fix: 'Bring the valve position to the controller, so that the output follows it during local operation.',
+      },
+      lim: {
+        name: 'Different limits in AUTO and in MAN',
+        find: { lim: '0–100 % in MAN, 80–100 % in AUTO.' },
+        path: ['pos', 'sp', 'feat', 'lim'],
+        proof: ['lim'],
+        why: 'The operator held 55 %, but in AUTO the output cannot be below 80 %. At the switchover it went to the limit at once.',
+        fix: 'Find out why the lower limit of 80 % is needed. If it is a protection, set it in MAN too, if it is left from commissioning, remove it.',
+      },
+    },
+  },
 });
 /* Trainer, S7-400H and F: the format is described in train_data.js */
 Object.assign(CASES, {
@@ -21878,19 +22484,29 @@ function begin(id) {
   window.scrollTo({ top: 0, behavior: 'instant' });
 }
 
-/* ---------- the trend: the flow above, the output of the controller below ---------- */
+/* ---------- the trend: PV around the setpoint above, the output of the controller in % below ---------- */
+const wave = (t, shift = 0) => Math.sin(2 * Math.PI * (t + shift)),
+  noise = (t) => (wave(7.3 * t) + wave(11.9 * t, 0.3) + wave(17.1 * t, 0.7)) / 3,
+  TRENDS = {
+    sine: [wave, (t) => 50 + 22 * wave(t, 0.4)],
+    low: [wave, (t) => 7.6 + 5.4 * wave(t, 0.4)],
+    stick: [(t) => (t % 1 < 0.5 ? -1 : 1), (t) => 72 - 88 * Math.abs((t % 1) - 0.5)],
+    noise: [(t) => 0.25 * noise(t), (t) => 50 + 25 * noise(t)],
+    rough: [noise, (t) => 50 + 25 * noise(t)],
+    short: [() => -1, () => 100],
+    flat: [() => -1, () => 56],
+    wind: [
+      (t) => (t < 2.1 ? 3.1 * Math.sin((Math.PI * t) / 4.2) ** 2 - 1.7 : 1.4 * Math.exp(-(((t - 2.1) / 0.8) ** 2))),
+      (t) => (t < 1.7 ? 100 : 45 + 55 * Math.exp(1.36 - 0.8 * t) * Math.cos(2 * t - 3.4)),
+    ],
+  };
 function trend(kind) {
-  const line = (f, y0, h) =>
-    Array.from({ length: 241 }, (_, i) => `${i ? 'L' : 'M'}${52 + i} ${(y0 - h * f((i / 240) * 4)).toFixed(1)}`).join('');
-  const wave = (shift) => (t) => Math.sin(2 * Math.PI * (t + shift)),
-    stick = kind === 'stick',
-    flow = stick ? (t) => (t % 1 < 0.5 ? -1 : 1) : wave(0),
-    out = stick ? (t) => 1 - 4 * Math.abs((t % 1) - 0.5) : wave(0.4);
+  const line = (f, y) => Array.from({ length: 241 }, (_, i) => `${i ? 'L' : 'M'}${52 + i} ${y(f(i / 60)).toFixed(1)}`).join('');
   return (
-    '<svg class="trend" viewBox="0 0 300 120" role="img" aria-label="Trend of the flow and the controller output">' +
+    '<svg class="trend" viewBox="0 0 300 120" role="img" aria-label="Trend of the PV and the controller output">' +
     '<path class="sp" d="M52 32H292"/><path class="ax" d="M52 116H292M52 70H292"/>' +
-    `<path class="pv" d="${line(flow, 32, 16)}"/><path class="out" d="${line(out, kind === 'low' ? 112.5 : 93, kind === 'low' ? 2.5 : 10)}"/>` +
-    '<text x="0" y="36">Flow</text><text x="0" y="73">100 %</text><text x="0" y="96">Output</text><text x="0" y="119">0 %</text></svg>'
+    `<path class="pv" d="${line(TRENDS[kind][0], (v) => 32 - 16 * v)}"/><path class="out" d="${line(TRENDS[kind][1], (v) => 116 - 0.46 * v)}"/>` +
+    '<text x="0" y="36">PV</text><text x="0" y="73">100 %</text><text x="0" y="96">Output</text><text x="0" y="119">0 %</text></svg>'
   );
 }
 
@@ -23645,7 +24261,7 @@ window.pidApp.start();
 <script>
 /* The site as an installed app: opens without a network, takes a new version in the background */
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-  const sw = navigator.serviceWorker, bar = document.getElementById('newVer'), build = '8c2c7c801d8d';
+  const sw = navigator.serviceWorker, bar = document.getElementById('newVer'), build = 'd499007c4d11';
   let checked = Date.now();
   bar.querySelector('button').addEventListener('click', () => location.reload()); /* the inputs are saved, nothing is lost */
   /* The page compares its build with the one that is ready for the next start. The event alone is not enough:

@@ -61,19 +61,29 @@ function begin(id) {
   window.scrollTo({ top: 0, behavior: 'instant' });
 }
 
-/* ---------- the trend: the flow above, the output of the controller below ---------- */
+/* ---------- the trend: PV around the setpoint above, the output of the controller in % below ---------- */
+const wave = (t, shift = 0) => Math.sin(2 * Math.PI * (t + shift)),
+  noise = (t) => (wave(7.3 * t) + wave(11.9 * t, 0.3) + wave(17.1 * t, 0.7)) / 3,
+  TRENDS = {
+    sine: [wave, (t) => 50 + 22 * wave(t, 0.4)],
+    low: [wave, (t) => 7.6 + 5.4 * wave(t, 0.4)],
+    stick: [(t) => (t % 1 < 0.5 ? -1 : 1), (t) => 72 - 88 * Math.abs((t % 1) - 0.5)],
+    noise: [(t) => 0.25 * noise(t), (t) => 50 + 25 * noise(t)],
+    rough: [noise, (t) => 50 + 25 * noise(t)],
+    short: [() => -1, () => 100],
+    flat: [() => -1, () => 56],
+    wind: [
+      (t) => (t < 2.1 ? 3.1 * Math.sin((Math.PI * t) / 4.2) ** 2 - 1.7 : 1.4 * Math.exp(-(((t - 2.1) / 0.8) ** 2))),
+      (t) => (t < 1.7 ? 100 : 45 + 55 * Math.exp(1.36 - 0.8 * t) * Math.cos(2 * t - 3.4)),
+    ],
+  };
 function trend(kind) {
-  const line = (f, y0, h) =>
-    Array.from({ length: 241 }, (_, i) => `${i ? 'L' : 'M'}${52 + i} ${(y0 - h * f((i / 240) * 4)).toFixed(1)}`).join('');
-  const wave = (shift) => (t) => Math.sin(2 * Math.PI * (t + shift)),
-    stick = kind === 'stick',
-    flow = stick ? (t) => (t % 1 < 0.5 ? -1 : 1) : wave(0),
-    out = stick ? (t) => 1 - 4 * Math.abs((t % 1) - 0.5) : wave(0.4);
+  const line = (f, y) => Array.from({ length: 241 }, (_, i) => `${i ? 'L' : 'M'}${52 + i} ${y(f(i / 60)).toFixed(1)}`).join('');
   return (
-    '<svg class="trend" viewBox="0 0 300 120" role="img" aria-label="Тренд расхода и выхода регулятора">' +
+    '<svg class="trend" viewBox="0 0 300 120" role="img" aria-label="Тренд PV и выхода регулятора">' +
     '<path class="sp" d="M52 32H292"/><path class="ax" d="M52 116H292M52 70H292"/>' +
-    `<path class="pv" d="${line(flow, 32, 16)}"/><path class="out" d="${line(out, kind === 'low' ? 112.5 : 93, kind === 'low' ? 2.5 : 10)}"/>` +
-    '<text x="0" y="36">Расход</text><text x="0" y="73">100 %</text><text x="0" y="96">Выход</text><text x="0" y="119">0 %</text></svg>'
+    `<path class="pv" d="${line(TRENDS[kind][0], (v) => 32 - 16 * v)}"/><path class="out" d="${line(TRENDS[kind][1], (v) => 116 - 0.46 * v)}"/>` +
+    '<text x="0" y="36">PV</text><text x="0" y="73">100 %</text><text x="0" y="96">Выход</text><text x="0" y="119">0 %</text></svg>'
   );
 }
 

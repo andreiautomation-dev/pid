@@ -14800,8 +14800,8 @@ of
 , лучшее
 , best
 
-Тренд расхода и выхода регулятора
-Trend of the flow and the controller output
+Тренд PV и выхода регулятора
+Trend of the PV and the controller output
 
 Нет, причина не в этом. Плюс
 No, this is not the cause. Plus
@@ -18216,3 +18216,1020 @@ Media redundancy with ring topologies: ring ports, manager, 200 ms and the watch
 
 2.13: когда после правки тегов загружают и панель.
 2.13: when the panel must be downloaded too after a change of tags.
+
+Температура не доходит до задания
+The temperature does not reach the setpoint
+
+Паровой подогреватель. Задание 80 °C, уже час стоит 71 °C.
+A steam heater. The setpoint is 80 °C, it has been at 71 °C for an hour.
+
+Регулятор в AUTO, тревог нет.
+The controller is in AUTO, there are no alarms.
+
+Датчик температуры поверили на прошлой неделе.
+The temperature sensor was calibrated last week.
+
+Расход воды обычный.
+The water flow is normal.
+
+100 %, стоит на пределе.
+100 %, at its limit.
+
+Пределы выхода
+Output limits
+
+0 и 100 %.
+0 and 100 %.
+
+Kp и Ti
+Kp and Ti
+
+Kp 2,0 и Ti 120 с.
+Kp 2.0 and Ti 120 s.
+
+Выход месяц назад при той же нагрузке
+Output a month ago at the same load
+
+Хватало 70 %.
+70 % was enough.
+
+Давление пара до фильтра
+Steam pressure before the strainer
+
+6,0 бар, как обычно.
+6.0 bar, as usual.
+
+Перепад на фильтре пара
+Pressure drop of the steam strainer
+
+0,1 бар.
+0.1 bar.
+
+Увеличить Kp вдвое
+Double Kp
+
+Температура прежняя.
+The temperature is the same.
+
+Коэффициент не добавит пара. Причина останется, а контур потом начнёт качаться.
+A coefficient does not add steam. The cause remains, and later the loop will oscillate.
+
+Температура пошла вверх и прошла задание.
+The temperature went up and passed the setpoint.
+
+Байпас никто не регулирует. При снижении нагрузки воду перегреет.
+Nobody controls the bypass. When the load drops, the water will overheat.
+
+Забит фильтр перед клапаном
+The strainer before the valve is clogged
+
+2,6 бар.
+2.6 bar.
+
+Регулятор сделал всё, что мог: клапан открыт полностью. Пара мало, потому что его давление теряется на фильтре.
+The controller did all it could: the valve is fully open. There is little steam because its pressure is lost in the strainer.
+
+Почистить сетку фильтра и вывести сообщение, когда выход долго стоит на пределе.
+Clean the strainer and add a message for an output that stays at its limit for long.
+
+Выход ограничен в регуляторе
+The output is limited in the controller
+
+60 %, стоит.
+60 %, steady.
+
+0 и 60 %.
+0 and 60 %.
+
+Для этой нагрузки нужно 70 %, а предел 60 % остался после пуска. Клапан мог бы открыться, но ему не дают.
+This load needs 70 %, but the limit of 60 % was left after the startup. The valve could open further, but it is not allowed to.
+
+Узнать у технолога, зачем стоял предел, и вернуть 100 %.
+Ask the process engineer why the limit was set and return it to 100 %.
+
+Регулятор работает без I
+The controller works without I
+
+52 %, стоит.
+52 %, steady.
+
+Kp 2,0, I отключена.
+Kp 2.0, I is switched off.
+
+Температура поднялась до 75 °C.
+The temperature rose to 75 °C.
+
+Одна P-часть всегда оставляет отклонение: без него у неё нет выхода. Убирает его только I.
+The P part alone always leaves a deviation: without it there is no output. Only I removes it.
+
+Включить I с Ti из протокола наладки.
+Switch I on with the Ti from the commissioning record.
+
+Упало давление пара
+The steam pressure has dropped
+
+3,1 бар.
+3.1 bar.
+
+Клапан открыт полностью, но через него проходит меньше пара: перед ним мало давления.
+The valve is fully open, but less steam passes through it: the pressure before it is low.
+
+Искать причину в котельной или у других потребителей пара. Регулятор исправен.
+Look for the cause in the boiler house or at the other steam consumers. The controller is fine.
+
+После ремонта контур уходит в предел
+After the repair the loop runs to its limit
+
+Уровень в баке, клапан стоит на выходе из бака.
+Level in a tank, the valve is at the tank outlet.
+
+В AUTO уровень уходит от задания, выход доходит до предела. В MAN всё спокойно.
+In AUTO the level leaves the setpoint, the output goes to its limit. In MAN everything is calm.
+
+В ремонт меняли позиционер, датчик уровня и загружали программу.
+During the repair the positioner and the level transmitter were replaced and the program was downloaded.
+
+Насос подаёт в бак постоянный расход.
+A pump feeds the tank with a constant flow.
+
+Куда ушли уровень и выход
+Where the level and the output went
+
+Направление действия регулятора
+Direction of the controller action
+
+Уровень выше, выход больше.
+Higher level, higher output.
+
+Ход клапана при выходе 30 %
+Valve travel at an output of 30 %
+
+Открыт на 30 %.
+30 % open.
+
+Уровень по стеклу и на экране
+Level in the sight glass and on the screen
+
+По стеклу 38 %, на экране 38 %.
+38 % in the glass, 38 % on the screen.
+
+Выход плюс 5 % в MAN
+Output plus 5 % in MAN
+
+Клапан открылся больше, уровень пошёл вниз.
+The valve opened further, the level went down.
+
+Сразу сменить направление
+Reverse the direction at once
+
+Выход пошёл в другую сторону.
+The output went the other way.
+
+Если перевёрнут клапан или сигнал, это спрячет ошибку. Сначала находят, что перевёрнуто.
+If the valve or the signal is reversed, this hides the mistake. First find out what is reversed.
+
+Снизить Kp вдвое
+Halve Kp
+
+Уровень уходит медленнее, но туда же.
+The level goes more slowly, but the same way.
+
+Регулятор толкает уровень не в ту сторону. Коэффициенты этого не исправят.
+The controller pushes the level the wrong way. Coefficients do not correct this.
+
+Неверное направление регулятора
+Wrong direction of the controller
+
+Уровень вверх, выход к 0 %.
+Level up, output to 0 %.
+
+Уровень выше, выход меньше.
+Higher level, lower output.
+
+Клапан стоит на выходе из бака: при высоком уровне он должен открываться, а регулятор его закрывает.
+The valve is at the outlet: with a high level it has to open, but the controller closes it.
+
+Сменить направление действия и проверить его шагом задания на 2–3 %.
+Reverse the direction of the action and check it with a setpoint step of 2–3 %.
+
+Позиционер настроен наоборот
+The positioner is set the other way round
+
+Уровень вверх, выход к 100 %.
+Level up, output to 100 %.
+
+Открыт на 70 %.
+70 % open.
+
+Клапан прикрылся, уровень пошёл вверх.
+The valve closed a little, the level went up.
+
+Регулятор действует верно, но новый позиционер на 30 % открывает клапан на 70 %.
+The controller acts correctly, but at 30 % the new positioner opens the valve to 70 %.
+
+Настроить направление в позиционере. Проверить, куда клапан идёт без воздуха и без сигнала.
+Set the direction in the positioner. Check where the valve goes without air and without a signal.
+
+Сигнал уровня перевёрнут
+The level signal is reversed
+
+Уровень на экране вниз, выход к 0 %.
+Level on the screen down, output to 0 %.
+
+По стеклу 38 %, на экране 62 %.
+38 % in the glass, 62 % on the screen.
+
+Клапан открылся больше, а уровень на экране пошёл вверх.
+The valve opened further, but the level on the screen went up.
+
+Новый датчик выдаёт 20 мА на пустой бак. Регулятор верит экрану и закрывает клапан, когда бак полон.
+The new transmitter gives 20 mA with an empty tank. The controller trusts the screen and closes the valve when the tank is full.
+
+Перенастроить датчик: 4 мА пустой бак, 20 мА полный. Защиты по уровню тоже видели неверное число, их проверить.
+Set the transmitter: 4 mA empty tank, 20 mA full. The level protections saw the wrong number too, check them.
+
+После пуска проскакивает задание
+Overshoot after every startup
+
+Задание 120 °C. После каждого пуска температура уходит до 145 °C и долго возвращается.
+The setpoint is 120 °C. After every startup the temperature goes to 145 °C and returns slowly.
+
+В работе контур спокоен и хорошо держит задание.
+In operation the loop is calm and keeps the setpoint well.
+
+Пусков бывает два в неделю.
+There are two startups a week.
+
+Операторы всегда открывают ручную задвижку пара сами.
+The operators always open the manual steam gate valve themselves.
+
+Тренд пуска
+Trend of the startup
+
+Выход долго стоит высоко и спадает, когда задание уже пройдено.
+The output stays high for long and falls only after the setpoint has been passed.
+
+Режим регулятора до пуска
+Controller mode before the startup
+
+MAN, выход 0 %.
+MAN, output 0 %.
+
+Задание во время пуска
+Setpoint during the startup
+
+Растёт на 2 °C в минуту.
+It rises by 2 °C a minute.
+
+Пределы выхода и ход клапана
+Output limits and valve travel
+
+Оба 0–100 %.
+Both 0–100 %.
+
+Шаг пуска в программе
+Startup step in the program
+
+Выходом регулятора не управляет.
+It does not control the output of the controller.
+
+После пуска проскок остался.
+The overshoot after the startup is still there.
+
+Обычная работа была хорошей, а теперь контур вялый.
+Normal operation was good, now the loop is slow.
+
+Вести пуски вручную
+Run the startups by hand
+
+Один пуск прошёл ровно, другой нет.
+One startup went smoothly, the other did not.
+
+Причина осталась, а пуск теперь зависит от того, кто на смене.
+The cause remains, and now the startup depends on who is on shift.
+
+AUTO при закрытой ручной задвижке
+AUTO with the manual gate valve closed
+
+AUTO за час до пуска, выход 100 %.
+AUTO an hour before the startup, output 100 %.
+
+Регулятор час открывал клапан, а пара не было. Интеграл дошёл до предела и после пуска долго возвращался.
+The controller was opening the valve for an hour without any steam. The integral reached its limit and took long to return after the startup.
+
+До открытия задвижки держать MAN с выходом 0 %. Лучше переключать самой программой по концевому выключателю задвижки.
+Keep MAN with an output of 0 % until the gate valve opens. Better let the program switch it by the limit switch of the gate valve.
+
+Задание подают скачком
+The setpoint is given as a step
+
+Скачком с 20 на 120 °C.
+In one step from 20 to 120 °C.
+
+При отклонении 100 °C выход сразу уходит в предел. Пока температура растёт, интеграл набирает лишнее.
+With a deviation of 100 °C the output goes to its limit at once. While the temperature rises, the integral collects too much.
+
+Поднимать задание рампой с такой скоростью, какую держит подогреватель.
+Raise the setpoint with a ramp at a rate the heater can follow.
+
+Предел регулятора больше хода клапана
+The limit is higher than the valve travel
+
+Предел 100 %, а ход клапана ограничен на 60 %.
+The limit is 100 %, but the valve travel is limited to 60 %.
+
+От 60 до 100 % клапан стоит, а интеграл растёт. Потом выход долго идёт назад к 60 %, и пар всё это время подаётся.
+From 60 to 100 % the valve stands still, but the integral grows. Then the output takes long to get back to 60 %, with steam flowing all the time.
+
+Поставить в регуляторе такой же предел, 60 %. Тогда интеграл остановится вместе с клапаном.
+Set the same limit in the controller, 60 %. Then the integral stops together with the valve.
+
+Программа поздно отдаёт управление
+The program hands over control too late
+
+Держит выход 80 %, пока температура не дойдёт до задания.
+It holds the output at 80 % until the temperature reaches the setpoint.
+
+Регулятор получает управление, когда тепла в подогревателе уже слишком много.
+The controller takes over when there is already too much heat in the heater.
+
+Отдавать управление раньше, например при 100 °C, и без скачка выхода.
+Hand over earlier, for example at 100 °C, and without a jump of the output.
+
+Клапан дёргается без причины
+The valve twitches for no reason
+
+Давление около задания, а выход прыгает на 5–8 % каждую секунду.
+The pressure is near the setpoint, but the output jumps by 5–8 % every second.
+
+Сальник клапана меняли дважды за год.
+The packing of the valve was replaced twice in a year.
+
+Недавно меняли аналоговый модуль.
+The analog module was replaced recently.
+
+Рядом проложили новый силовой кабель.
+A new power cable was laid nearby.
+
+Наладчик подбирал коэффициенты месяц назад.
+An engineer adjusted the coefficients a month ago.
+
+PV слегка шумит, выход повторяет шум в несколько раз сильнее.
+The PV has slight noise, the output repeats it several times stronger.
+
+Kp, Ti и Td
+Kp, Ti and Td
+
+Kp 0,8, Ti 20 с, D отключена.
+Kp 0.8, Ti 20 s, D is off.
+
+Включён, 1 с.
+On, 1 s.
+
+Манометр по месту
+Local pressure gauge
+
+Стрелка чуть дрожит.
+The pointer trembles slightly.
+
+Ток датчика, MIN и MAX
+Transmitter current, MIN and MAX
+
+Разница 0,16 мА.
+The difference is 0.16 mA.
+
+Поставить зону нечувствительности 5 %
+Set a dead band of 5 %
+
+Клапан затих, давление ушло на 4 %.
+The valve is quiet, the pressure is off by 4 %.
+
+Регулятор перестал видеть и настоящие отклонения.
+The controller no longer sees real deviations either.
+
+Поставить фильтр PV на 60 с
+Set the PV filter to 60 s
+
+Клапан затих, но контур начал качаться.
+The valve is quiet, but the loop began to oscillate.
+
+Большой фильтр это запаздывание. Быстрый контур с ним теряет устойчивость.
+A long filter is a delay. A fast loop becomes unstable with it.
+
+D по шумному сигналу
+D on a noisy signal
+
+Kp 0,8, Ti 20 с, Td 5 с.
+Kp 0.8, Ti 20 s, Td 5 s.
+
+D отвечает на скорость изменения. У шума она большая, поэтому выход прыгает от каждой мелочи.
+D responds to the rate of change. Noise has a high rate, so the output jumps at every trifle.
+
+Отключить D: давлению и расходу она обычно не нужна.
+Switch D off: pressure and flow usually do not need it.
+
+Слишком большой Kp
+Kp is too high
+
+Kp 8, Ti 20 с, D отключена.
+Kp 8, Ti 20 s, D is off.
+
+P умножает на Kp и отклонение, и шум. При Kp 8 шум в 1 % шкалы даёт 8 % хода клапана.
+P multiplies both the deviation and the noise by Kp. With Kp 8, noise of 1 % of the span gives 8 % of valve travel.
+
+Вернуть Kp из протокола и проверить контур шагом задания.
+Return Kp from the record and check the loop with a setpoint step.
+
+Пропал фильтр PV
+The PV filter is gone
+
+Выключен, а в протоколе 1 с.
+Off, but the record has 1 s.
+
+Давление пульсирует от насоса, раньше это убирал фильтр. Параметры нового модуля остались заводскими.
+The pump makes the pressure pulsate, the filter used to remove this. The parameters of the new module are still the factory ones.
+
+Вернуть фильтр из протокола и сверить остальные параметры модуля.
+Return the filter from the record and check the other parameters of the module.
+
+Помеха в кабеле датчика
+Interference in the transmitter cable
+
+Разница 2,4 мА.
+The difference is 2.4 mA.
+
+Разница 1,2 мА.
+The difference is 1.2 mA.
+
+PV шумит сильно, выход повторяет его шум.
+The PV is very noisy, the output repeats its noise.
+
+Стрелка дрожит: насос даёт пульсации.
+The pointer trembles: the pump causes pulsation.
+
+Стрелка стоит.
+The pointer is still.
+
+Давление спокойно, а ток скачет: помеха попадает в кабель от нового силового.
+The pressure is calm, but the current jumps: the new power cable disturbs the signal cable.
+
+Развести кабели, проверить экран и его соединение. Коэффициенты не менять.
+Separate the cables, check the shield and its connection. Do not change the coefficients.
+
+Клапан не идёт за выходом
+The valve does not follow the output
+
+Выход регулятора 60 %, а обратная связь клапана показывает 22 %.
+The controller output is 60 %, but the valve feedback shows 22 %.
+
+Пришло сообщение о расхождении положения.
+There is a message about a position deviation.
+
+Утром клапан обслуживали механики.
+Mechanics serviced the valve this morning.
+
+Ночью был сильный дождь.
+It rained hard at night.
+
+В соседнем цехе ремонтируют компрессор.
+A compressor is being repaired in the next shop.
+
+Дисплей позиционера
+Display of the positioner
+
+AUTO, задание 60 %, ход 22 %.
+AUTO, setpoint 60 %, travel 22 %.
+
+Шкала на штоке
+Scale on the stem
+
+Манометр воздуха питания
+Supply air gauge
+
+5,5 бар.
+5.5 bar.
+
+Ток на клеммах позиционера
+Current at the positioner terminals
+
+13,6 мА.
+13.6 mA.
+
+Давление в приводе
+Pressure in the actuator
+
+Около 2 бар.
+About 2 bar.
+
+Постучать по штоку
+Tap the stem
+
+Шток не сдвинулся.
+The stem did not move.
+
+Зажатый шток срывается сразу на весь ход: удар по процессу и опасность для рук.
+A jammed stem breaks loose over the whole travel: a shock for the process and a danger for hands.
+
+Настройка прервалась с ошибкой.
+The initialization stopped with an error.
+
+Она двигает клапан на весь ход. В работе её не запускают.
+It moves the valve over its whole travel. It is not started during operation.
+
+Мало воздуха
+Not enough air
+
+1,6 бар.
+1.6 bar.
+
+1,6 бар, больше нет.
+1.6 bar, there is no more.
+
+Позиционер отдал в привод всё, что есть, но пружину это сжимает только на 22 %.
+The positioner gives the actuator all it has, but this compresses the spring only by 22 %.
+
+Проверить редуктор с фильтром, трубку и магистраль. Вывести давление воздуха в программу.
+Check the filter regulator, the tube and the main line. Bring the air pressure into the program.
+
+Шток зажат
+The stem is jammed
+
+5,5 бар, а шток стоит.
+5.5 bar, but the stem stands still.
+
+Позиционер подал полное давление, и клапан всё равно не идёт. Утром механики перетянули сальник.
+The positioner applied the full pressure, and the valve still does not move. In the morning the mechanics overtightened the packing.
+
+Отсечь клапан и ослабить сальник по инструкции, затем пройти весь ход.
+Isolate the valve and loosen the packing according to its manual, then run the whole travel.
+
+Врёт обратная связь
+The feedback is wrong
+
+AUTO, задание 60 %, ход 60 %.
+AUTO, setpoint 60 %, travel 60 %.
+
+Клапан стоит правильно. Неверно только показание отдельного датчика положения: его рычаг сбили при обслуживании.
+The valve is where it should be. Only the separate position transmitter is wrong: its lever was knocked during the service.
+
+Закрепить рычаг и настроить датчик положения по двум точкам, 0 и 100 %.
+Fasten the lever and set the position transmitter at two points, 0 and 100 %.
+
+Позиционер остался в ручном режиме
+The positioner was left in manual mode
+
+MAN, ход 22 %.
+MAN, travel 22 %.
+
+В ручном режиме позиционер не слушает 4–20 мА. Механики двигали клапан кнопками и не вернули режим.
+In manual mode the positioner ignores 4–20 mA. The mechanics moved the valve with the buttons and did not return the mode.
+
+Перевести регулятор в MAN с выходом 22 %, вернуть позиционеру AUTO и плавно выйти на режим.
+Set the controller to MAN with an output of 22 %, return the positioner to AUTO and move smoothly to the operating point.
+
+Ток уходит мимо позиционера
+The current bypasses the positioner
+
+AUTO, задание 22 %, ход 22 %.
+AUTO, setpoint 22 %, travel 22 %.
+
+7,5 мА.
+7.5 mA.
+
+Модуль выдаёт 13,6 мА, до позиционера доходит 7,5 мА. Остальное течёт через воду в клеммной коробке.
+The module outputs 13.6 mA, 7.5 mA reach the positioner. The rest flows through the water in the junction box.
+
+Высушить коробку, заменить клеммы, поправить ввод кабеля.
+Dry the box, replace the terminals, correct the cable gland.
+
+Каскад температура – расход качается
+The temperature – flow cascade oscillates
+
+Регулятор температуры даёт задание регулятору расхода пара.
+The temperature controller gives the setpoint to the steam flow controller.
+
+Температура качается с периодом 6 минут.
+The temperature oscillates with a period of 6 minutes.
+
+Датчик расхода недавно заменили.
+The flow transmitter was replaced recently.
+
+Клапан пара стоит без ремонта три года.
+The steam valve has had no service for three years.
+
+Настройку на прошлой неделе «немного поправили».
+The tuning was “slightly corrected” last week.
+
+Расход и его задание на тренде
+Flow and its setpoint on the trend
+
+Расход догоняет задание за 10 с.
+The flow follows its setpoint within 10 s.
+
+Настройка регулятора температуры
+Tuning of the temperature controller
+
+Как в протоколе: Kp 1,5 и Ti 300 с.
+As in the record: Kp 1.5 and Ti 300 s.
+
+Шкала задания расхода
+Range of the flow setpoint
+
+Выход 0–100 % это 0–50 т/ч, как в протоколе.
+An output of 0–100 % is 0–50 t/h, as in the record.
+
+Дать расходу постоянное задание
+Give the flow a constant setpoint
+
+Расход ровный, температура успокоилась.
+The flow is steady, the temperature has calmed down.
+
+Подстроить оба регулятора сразу
+Retune both controllers at once
+
+Период изменился, колебания остались.
+The period changed, the oscillation remains.
+
+Непонятно, что подействовало. Сначала настраивают внутренний контур, потом внешний.
+It is not clear what had an effect. First the inner loop is tuned, then the outer one.
+
+Убрать контур расхода из каскада
+Remove the flow loop from the cascade
+
+Температура качается сильнее.
+The temperature oscillates more.
+
+Теперь каждое изменение давления пара доходит до температуры.
+Now every change of the steam pressure reaches the temperature.
+
+Внутренний контур слишком медленный
+The inner loop is too slow
+
+Расход догоняет задание за 4 минуты.
+The flow follows its setpoint within 4 minutes.
+
+Внешний регулятор ждёт, что расход встанет почти сразу. А тот отстаёт, и поправки приходят не вовремя.
+The outer controller expects the flow to settle almost at once. But it lags, and the corrections come at the wrong time.
+
+Настроить расход отдельно, с постоянным заданием. Он должен быть в несколько раз быстрее температуры.
+Tune the flow separately, with a constant setpoint. It must be several times faster than the temperature.
+
+Расход идёт ступенями вокруг задания.
+The flow moves in steps around its setpoint.
+
+Расход и с постоянным заданием идёт ступенями.
+The flow moves in steps even with a constant setpoint.
+
+С постоянным заданием температура уже не влияет на расход, а ступени остались. Они рождаются в клапане.
+With a constant setpoint the temperature no longer affects the flow, but the steps remain. They come from the valve.
+
+Проверить сальник и позиционер. Настройку не трогать, пока клапан не исправен.
+Check the packing and the positioner. Do not touch the tuning until the valve is healthy.
+
+Резкая настройка температуры
+Aggressive temperature tuning
+
+Kp 5 и Ti 60 с, в протоколе Kp 1,5 и Ti 300 с.
+Kp 5 and Ti 60 s, the record has Kp 1.5 and Ti 300 s.
+
+Расход работает хорошо. Раскачивает внешний регулятор: он отвечает быстрее, чем успевает измениться температура.
+The flow works well. The outer controller causes the swing: it acts faster than the temperature can change.
+
+Вернуть значения из протокола. Записывать каждую правку: кто, когда и зачем.
+Return the values from the record. Write down every change: who, when and why.
+
+Шкала задания не совпадает
+The setpoint range does not match
+
+Выход 0–100 % стал 0–150 т/ч.
+An output of 0–100 % is now 0–150 t/h.
+
+С новым датчиком шкалу расширили втрое. Каждый процент выхода теперь меняет расход втрое сильнее, будто Kp подняли в 3 раза.
+With the new transmitter the range was made three times wider. Every percent of the output now changes the flow three times more, as if Kp had been raised by 3.
+
+Вернуть шкалу 0–50 т/ч. Если нужна новая, во столько же раз уменьшить Kp внешнего регулятора.
+Return the range to 0–50 t/h. If the new one is needed, reduce Kp of the outer controller by the same factor.
+
+Температура стала отвечать с опозданием
+The temperature now responds late
+
+Вода после теплообменника. Раньше на шаг выхода температура отвечала через 20 с, теперь через 90 с.
+Water after a heat exchanger. The temperature used to respond to an output step after 20 s, now it takes 90 s.
+
+Контур начал медленно качаться.
+The loop began to oscillate slowly.
+
+В остановку меняли участок трубы и датчик.
+A section of the pipe and the sensor were replaced during the shutdown.
+
+Программу загружали в тот же день.
+The program was downloaded on the same day.
+
+Установка работает на новом режиме.
+The plant runs in a new mode.
+
+Где стоит датчик
+Where the sensor is
+
+В 2 м за теплообменником, как на схеме.
+2 m after the heat exchanger, as in the drawing.
+
+Расход воды
+Water flow
+
+40 т/ч, как обычно.
+40 t/h, as usual.
+
+Посадка датчика в гильзе
+Seating of the sensor in the thermowell
+
+Касается дна гильзы.
+It touches the bottom of the thermowell.
+
+Шаг выхода в MAN
+Output step in MAN
+
+Температура начинает меняться через 90 с.
+The temperature begins to change after 90 s.
+
+D не видит того, что ещё не дошло до датчика. Запаздывание она не уберёт.
+D does not see what has not reached the sensor yet. It does not remove a dead time.
+
+Колебания выросли.
+The oscillation grew.
+
+Чем больше запаздывание, тем меньше допустимый Kp. Его нужно было снижать.
+The longer the dead time, the lower the permissible Kp. It should have been reduced.
+
+Датчик стоит слишком далеко
+The sensor is too far away
+
+В 30 м за теплообменником.
+30 m after the heat exchanger.
+
+Горячая вода доходит до датчика позже, это транспортное запаздывание. С ним прежняя настройка слишком резкая.
+The hot water reaches the sensor later, this is a transport delay. The old tuning is too aggressive for it.
+
+Вернуть датчик к теплообменнику. До этого уменьшить Kp и увеличить Ti.
+Return the sensor to the heat exchanger. Until then reduce Kp and increase Ti.
+
+Датчик не достаёт до дна гильзы
+The sensor does not reach the well bottom
+
+Короче на 40 мм, внутри воздух.
+It is 40 mm too short, with air inside.
+
+Воздух плохо передаёт тепло. Датчик греется медленно и показывает температуру с опозданием.
+Air conducts heat badly. The sensor heats up slowly and shows the temperature late.
+
+Поставить датчик нужной длины, прижатый к дну пружиной.
+Fit a sensor of the right length, pressed to the bottom by a spring.
+
+Слишком большой фильтр PV
+The PV filter is too long
+
+Включён, 60 с.
+On, 60 s.
+
+Датчик отвечает вовремя, а фильтр в программе задерживает его сигнал.
+The sensor responds in time, but the filter in the program delays its signal.
+
+Вернуть 1 с. Фильтр нужен против шума, а не для красивого тренда.
+Return it to 1 s. A filter is for noise, not for a nice trend.
+
+Расход воды упал в несколько раз
+The water flow is several times lower
+
+10 т/ч: новый режим.
+10 t/h: the new mode.
+
+Вода идёт по трубе вчетверо медленнее, и запаздывание выросло. Ничего не сломалось, изменился процесс.
+The water moves through the pipe four times slower, and the dead time has grown. Nothing is broken, the process has changed.
+
+Подобрать настройку для малого расхода и переключать наборы по нагрузке.
+Find a tuning for the low flow and switch the sets by the load.
+
+Два контура качаются вместе
+Two loops oscillate together
+
+На одном трубопроводе два контура: давление и расход.
+Two loops on one pipeline: pressure and flow.
+
+Оба качаются с одним периодом.
+Both oscillate with the same period.
+
+По отдельности каждый контур настраивали с хорошим результатом.
+Each loop was tuned separately with a good result.
+
+Клапаны обоих контуров одной модели.
+The valves of both loops are of the same model.
+
+Как быстро отвечает каждый контур
+How fast each loop responds
+
+Расход за 10 с, давление за 60 с.
+Flow within 10 s, pressure within 60 s.
+
+Давление на входе трубопровода
+Pressure at the pipeline inlet
+
+Ровное.
+Steady.
+
+Расход в MAN на 5 минут
+Flow in MAN for 5 minutes
+
+Успокоились оба.
+Both calmed down.
+
+Давление в MAN на 5 минут
+Pressure in MAN for 5 minutes
+
+Снизить Kp у обоих
+Reduce Kp of both
+
+Качаются слабее и медленнее.
+They oscillate less and more slowly.
+
+Причину не нашли, а оба контура стали вялыми.
+The cause was not found, and both loops became slow.
+
+Прикрыть ручную задвижку
+Throttle the manual gate valve
+
+Колебания меньше, но расхода не хватает.
+Less oscillation, but not enough flow.
+
+Задвижка забрала запас клапана. Оператор узнает об этом, когда вырастет нагрузка.
+The gate valve took the reserve of the control valve. The operator will notice it when the load grows.
+
+Контуры мешают друг другу
+The loops disturb each other
+
+Оба примерно за 15 с.
+Both within about 15 s.
+
+Каждый клапан меняет и давление, и расход. Контуры одинаково быстрые и всё время исправляют друг друга. Стоит остановить любой, и второй успокаивается.
+Each valve changes both the pressure and the flow. The loops are equally fast and keep correcting each other. Stop either one, and the other calms down.
+
+Важный контур оставить быстрым, второй сделать в 3–5 раз медленнее.
+Keep the important loop fast, make the other one 3–5 times slower.
+
+Качается расход, давление за ним
+The flow oscillates, the pressure follows
+
+Расход качается, как раньше.
+The flow oscillates as before.
+
+Без контура давления расход всё равно качается. Значит, источник в нём, а давление только повторяет.
+Without the pressure loop the flow still oscillates. So it is the source, and the pressure only repeats it.
+
+Разбирать контур расхода отдельно: клапан шагами по 0,5 % в MAN, потом настройка.
+Examine the flow loop separately: the valve with steps of 0.5 % in MAN, then the tuning.
+
+Качается давление, расход за ним
+The pressure oscillates, the flow follows
+
+Давление качается, как раньше.
+The pressure oscillates as before.
+
+Без контура расхода давление всё равно качается. Источник в нём.
+Without the flow loop the pressure still oscillates. It is the source.
+
+Разбирать контур давления отдельно: сначала клапан и датчик, потом настройка.
+Examine the pressure loop separately: first the valve and the transmitter, then the tuning.
+
+Колебания приходят извне
+The oscillation comes from outside
+
+Качается с тем же периодом.
+It oscillates with the same period.
+
+Качаются оба, как раньше.
+Both oscillate as before.
+
+Клапан стоит, а колебания остались, и на входе они те же. Оба контура только отвечают на них.
+The valve stands still, but the oscillation remains and is the same at the inlet. Both loops only respond to it.
+
+Искать источник до трубопровода: насос, компрессор, регулятор соседней установки.
+Look for the source before the pipeline: a pump, a compressor, a controller of the next plant.
+
+При включении AUTO клапан прыгает
+The valve jumps when AUTO is switched on
+
+PCS 7, PIDConL. Оператор переводит регулятор из MAN в AUTO, и клапан сразу уходит на 20–30 %.
+PCS 7, PIDConL. The operator switches the controller from MAN to AUTO, and the valve moves by 20–30 % at once.
+
+Через несколько минут контур успокаивается.
+A few minutes later the loop calms down.
+
+Соседние регуляторы переключаются без скачка.
+The neighbouring controllers switch over without a jump.
+
+Сегодня клапан двигали с местного пульта.
+Today the valve was moved from the local panel.
+
+Выход и клапан до переключения
+Output and valve before the switchover
+
+Выход 55 %, клапан 55 %.
+Output 55 %, valve 55 %.
+
+0, без скачка P.
+0, without a P step.
+
+SP и PV до переключения
+SP and PV before the switchover
+
+SP 62 т/ч, PV 60 т/ч.
+SP 62 t/h, PV 60 t/h.
+
+Пределы MV в AUTO и в MAN
+MV limits in AUTO and in MAN
+
+Одинаковые, 0–100 %.
+The same, 0–100 %.
+
+Снизить Gain втрое
+Reduce Gain to a third
+
+Контур стал вялым.
+The loop became slow.
+
+Скачок бывает только при переключении, а испортили обычную работу.
+The jump happens only at the switchover, but normal operation was spoiled.
+
+Оставить регулятор в MAN
+Leave the controller in MAN
+
+Скачка нет, расход держит оператор.
+There is no jump, the operator holds the flow.
+
+Причина осталась, а контур теперь никто не регулирует.
+The cause remains, and nobody controls the loop now.
+
+Включён скачок P при переходе
+The P step at the switchover is enabled
+
+1, со скачком P.
+1, with a P step.
+
+SP 75 т/ч, PV 60 т/ч.
+SP 75 t/h, PV 60 t/h.
+
+С этим битом PIDConL при переходе сразу добавляет P-часть. При большом отклонении это видно как прыжок.
+With this bit PIDConL adds the P part at once at the switchover. With a large deviation this is seen as a jump.
+
+Вернуть бит в 0 или включить SP_TrkPV: в MAN задание пойдёт за PV.
+Set the bit back to 0 or switch SP_TrkPV on: in MAN the setpoint will follow the PV.
+
+Клапан вели с местного пульта
+The valve was moved from the local panel
+
+Выход 30 %, клапан 55 %.
+Output 30 %, valve 55 %.
+
+Регулятор не знал, где стоит клапан. Он начал со своего старого выхода, и клапан прыгнул к нему.
+The controller did not know where the valve was. It started from its old output, and the valve jumped to it.
+
+Завести положение клапана в регулятор, чтобы выход следовал за ним при местном управлении.
+Bring the valve position to the controller, so that the output follows it during local operation.
+
+Пределы в AUTO и в MAN разные
+Different limits in AUTO and in MAN
+
+В MAN 0–100 %, в AUTO 80–100 %.
+0–100 % in MAN, 80–100 % in AUTO.
+
+Оператор держал 55 %, а в AUTO выход не может быть меньше 80 %. При переходе он сразу встал на предел.
+The operator held 55 %, but in AUTO the output cannot be below 80 %. At the switchover it went to the limit at once.
+
+Узнать, зачем нужен нижний предел 80 %. Если это защита, поставить его и в MAN, если остаток наладки, убрать.
+Find out why the lower limit of 80 % is needed. If it is a protection, set it in MAN too, if it is left from commissioning, remove it.
+
+Feature bit 18 у PIDConL
+Feature bit 18 of PIDConL
+
+PV не доходит до задания, а выход стоит на пределе: регулятору не хватает среды или хода клапана. Коэффициенты этого не исправят.
+The PV does not reach the setpoint and the output is at its limit: the controller lacks medium or valve travel. Coefficients do not correct this.
+
+Пока выход на пределе, интеграл набирает лишнее, и потом PV проскакивает задание. Пределы регулятора делают такими же, как ход клапана.
+While the output is at its limit, the integral collects too much, and then the PV overshoots. The controller limits are made equal to the valve travel.
+
+Выход, ток, давление в приводе и ход штока сравнивают по порядку. Неисправность там, где они расходятся впервые.
+The output, the current, the actuator pressure and the stem travel are compared in this order. The fault is where they differ first.
+
+В каскаде внутренний контур в несколько раз быстрее внешнего. Его настраивают первым, с постоянным заданием.
+In a cascade the inner loop is several times faster than the outer one. It is tuned first, with a constant setpoint.
+
+Чем больше запаздывание, тем меньше Kp. Датчик ставят близко к месту, где меняется PV.
+The longer the dead time, the lower Kp. The sensor is placed close to where the PV changes.
+
+<b>PCS 7 Advanced Process Library (V9.0 SP1), регуляторы</b>
+<b>PCS 7 Advanced Process Library (V9.0 SP1), controllers</b>
+
+2.1.2.4: переход из MAN в AUTO у PIDConL, SP_TrkPV. 2.1.9.73: Feature bit 18. Пределы MV в AUTO и в MAN задаются отдельно.
+2.1.2.4: switchover from MAN to AUTO of PIDConL, SP_TrkPV. 2.1.9.73: Feature bit 18. The MV limits in AUTO and in MAN are set separately.
+
+Автонастройка позиционера
+Initialize the positioner
