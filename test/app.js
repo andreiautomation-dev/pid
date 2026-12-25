@@ -291,8 +291,8 @@ const n = (s) =>
       far[pct ? 0 : 1] = Math.max(far[pct ? 0 : 1], d || 0);
       return d <= (pct ? 1.5 : 2);
     };
-    const cut = (s) => s.split('|')[0].replace(/(Перерегулирование|Установление) ≈ [\d,]+/g, '$1'),
-      get = (s, w) => s.match(new RegExp(w + ' ≈ ([\\d,]+)'))?.[1];
+    const cut = (s) => s.split('|')[0].replace(/(Перерегулирование|Установление) [≈<] [\d,]+/g, '$1'),
+      get = (s, w) => s.match(new RegExp(w + ' [≈<] ([\\d,]+)'))?.[1];
     const both = async (f) => {
       await Promise.all([f(p), f(q)]);
       await p.waitForTimeout(80);
@@ -442,7 +442,7 @@ const n = (s) =>
           const m = want.txt.match(rx);
           return m ? n(m[1]) : NaN;
         },
-        os = num(/регулирование ≈? ?([\d,]+)/),
+        os = num(/регулирование [≈<]? ?([\d,]+)/),
         ts = num(/становление ≈? ?([\d,]+)/) * k,
         near = Math.abs(got.m.os - os) < 2.5 && Math.abs(got.m.ts - ts) < Math.max(0.12 * ts, 0.3 * L * k),
         free = got.m.umax < 100 && got.m.umin > 0;

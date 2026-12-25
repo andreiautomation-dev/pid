@@ -36,7 +36,8 @@
   };
   /* Every word of the request stands in the row. First what is called so, then what begins with it, then where a word or another name does */
   function find(part, q) {
-    const rows = LIST[part].filter((r) => q.split(' ').every((w) => r.keys.some((k) => k.includes(w)))),
+    const all = part === 'stl' && ['awl', 'stl'].includes(q) /* the name of the table itself */,
+      rows = LIST[part].filter((r) => all || q.split(' ').every((w) => r.keys.some((k) => k.includes(w)))),
       starts = (list, x) => list.some((k) => k.startsWith(x));
     const place = (r) =>
       r.keys.includes(q) ? 0 : starts(r.keys.slice(0, 2), q) ? 1 : starts(r.keys, q) || r.keys.some((k) => k.includes(' ' + q)) ? 2 : 3;

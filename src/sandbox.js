@@ -208,6 +208,7 @@ $('ctl').innerHTML =
       one('act.u0') +
       one('act.dur'),
   );
+window.pidApp.minus($('lv-d'), ...[...root.querySelectorAll('[data-f]')].filter((e) => def(e.dataset.f).lo < 0));
 
 /* ---------- state ---------- */
 let S,

@@ -1555,11 +1555,11 @@ select.usel {
   stroke-linecap: round;
 }
 
-/* The menu: one screen of a phone, a low screen makes the rows lower */
+/* The menu: one screen of a phone, a low screen makes the rows lower but never lower than the words */
 .tiles {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  grid-auto-rows: minmax(0, 86px);
+  grid-auto-rows: minmax(min-content, 86px);
   align-content: start;
   gap: 10px;
   width: 100%;
@@ -1618,6 +1618,37 @@ select.usel {
 @media (max-width: 380px) {
   .tile span {
     font-size: 0.75rem;
+  }
+}
+@media (max-height: 620px) {
+  .tile {
+    padding-block: 3px;
+  }
+}
+/* A phone on its side: three rows of four, the first tile takes two places */
+@media (max-height: 550px) and (min-width: 700px) {
+  .tiles {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .tile b {
+    font-size: min(0.85rem, 1.7vw);
+  }
+  .tile span {
+    min-height: 2.7em;
+  }
+  .tiles .tile.main {
+    grid-column: span 2;
+  }
+}
+/* Half of a screen: only the names */
+@media (max-height: 550px) and (max-width: 699px), (max-height: 310px) {
+  .tiles .tile span {
+    display: none;
+  }
+}
+@media (max-height: 420px) and (max-width: 699px) {
+  .tiles .tile.main svg {
+    display: none;
   }
 }
 @media (max-height: 610px) and (max-width: 349px) {
@@ -2866,6 +2897,13 @@ h3 + .facts {
   :is(input, select, textarea) {
     font-size: 16px !important;
   }
+  .loads.points {
+    column-gap: 4px;
+  }
+  .loads.points input {
+    padding-inline: 0;
+    letter-spacing: -0.5px;
+  }
 }
 </style>
 </head>
@@ -2953,7 +2991,7 @@ window.addEventListener('error', function (e) {
     </a>
     <a class="tile" href="#scan" data-tab="scan">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12L18.400 5.600A9 9 0 1 0 21 12M15.200 8.800A4.500 4.500 0 1 0 16.500 12"/></svg>
-      <b>Scanner</b><span>IP, MAC and PROFINET names on the network</span>
+      <b>Scanner</b><span>IP, MAC and PROFINET names</span>
     </a>
   </div>
 </section>
@@ -4128,6 +4166,8 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
       <dd>up to 9 between two nodes</dd>
       <dt>Spur lines</dt>
       <dd>not allowed from 3 Mbit/s, at 500 kbit/s up to 30 m in total per segment</dd>
+      <dt>Node weight</dt>
+      <dd>at 1.5 Mbit/s: terminal with a spur line 1.5, connector 0.1, PG cable 0.5. Up to 25 in total per segment, up to 5 in a group standing close together</dd>
     </dl>
   </div>
   <div class="card slim" data-for="kind=dp">
@@ -4984,7 +5024,7 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
   </div>
 
   <div class="card slim" data-for="part=ports">
-    <h3>CPU S7-1500, ET&nbsp;200, S7-1200&nbsp;G2</h3>
+    <h3>CPU S7-1500, CPU ET&nbsp;200, S7-1200&nbsp;G2 from V4.2</h3>
     <ul class="errs" id="ntPorts"></ul>
   </div>
 </section>
@@ -5088,13 +5128,13 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
 <tr><td>SM, FM or CP module failed: direct access / image update</td><td class="c">OB122 / OB85</td><td class="c">EXTF</td><td>OB is called, entry in the buffer</td></tr>
 <tr><td>Cycle time exceeded, OB request error, time-of-day error</td><td class="c">OB80</td><td class="c">INTF</td><td><span class="pill bad">STOP</span></td></tr>
 <tr><td>Power supply: battery, backup voltage, 24 V</td><td class="c">OB81</td><td class="c">EXTF</td><td><span class="pill good">RUN</span></td></tr>
-<tr><td>Diagnostic interrupt</td><td class="c">OB82</td><td class="c">EXTF</td><td><span class="pill bad">STOP</span></td></tr>
-<tr><td>SM removed or inserted, wrong module type</td><td class="c">OB83</td><td class="c">EXTF</td><td><span class="pill bad">STOP</span></td></tr>
+<tr><td>Diagnostic interrupt of a module, on a V6 CPU also of a sync module</td><td class="c">OB82</td><td class="c">EXTF</td><td><span class="pill bad">STOP</span></td></tr>
+<tr><td>SM removed or inserted, wrong module type, on a V6 CPU also a sync module removed</td><td class="c">OB83</td><td class="c">EXTF</td><td><span class="pill bad">STOP</span></td></tr>
 <tr><td>I/O redundancy error: failure of the DP master, loss of redundancy on a DP slave</td><td class="c">OB70</td><td class="c">REDF</td><td><span class="pill good">RUN</span></td></tr>
 <tr><td>CPU redundancy error: one CPU dropped out, master changeover, sync module fault</td><td class="c">OB72</td><td class="c">EXTF</td><td><span class="pill good">RUN</span></td></tr>
-<tr><td>CPU hardware fault; transfer errors on the redundant link</td><td class="c">OB84</td><td class="c">INTF</td><td><span class="pill good">RUN</span></td></tr>
+<tr><td>CPU hardware fault; before V6 also transfer errors on the redundant link</td><td class="c">OB84</td><td class="c">INTF</td><td><span class="pill good">RUN</span></td></tr>
 <tr><td>Priority class without its OB, instance DB of an SFB</td><td class="c">OB85</td><td class="c">INTF</td><td><span class="pill bad">STOP</span></td></tr>
-<tr><td>Rack or station failure: power of an expansion rack, PROFIBUS subnet, communication segment</td><td class="c">OB86</td><td class="c">EXTF</td><td><span class="pill bad">STOP</span></td></tr>
+<tr><td>Rack or station failure: power of an expansion rack, PROFIBUS subnet, on a V6 CPU also PROFINET, communication segment</td><td class="c">OB86</td><td class="c">EXTF</td><td><span class="pill bad">STOP</span></td></tr>
 <tr><td>Communication error (time synchronization, DB access)</td><td class="c">OB87</td><td class="c">INTF</td><td><span class="pill good">RUN</span></td></tr>
 <tr><td>Execution aborted (nesting depth, stacks, local data)</td><td class="c">OB88</td><td class="c">INTF</td><td><span class="pill bad">STOP</span></td></tr>
 <tr><td>Program error</td><td class="c">OB121</td><td class="c">INTF</td><td><span class="pill bad">STOP</span></td></tr>
@@ -5283,9 +5323,11 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
       <li><b>PROFIBUS-Netze</b><span>Handbuch, 05/2000, <a href="https://support.industry.siemens.com/cs/ww/en/view/1971286" target="_blank" rel="noopener">SIOS 1971286</a></span>
         <p>3.1.2: segment length and number of nodes.</p></li>
       <li><b>PROFIBUS OLM V4.0</b><span>Safety Instructions V2.0, 09/2010, <a href="https://support.industry.siemens.com/cs/ww/en/view/46469702" target="_blank" rel="noopener">SIOS 46469702</a></span>
-        <p>DIP switches and modes.</p></li>
+        <p>DIP switches and modes. Operating Instructions, 07/2008, A2B00065774O, <a href="https://support.industry.siemens.com/cs/ww/en/view/24164176" target="_blank" rel="noopener">SIOS 24164176</a>, 4.2.3.4: modes of CH2 and CH3.</p></li>
+      <li><b>BT 200</b><span>Physical Bus Test Device for PROFIBUS-DP, 04/2000, <a href="https://support.industry.siemens.com/cs/ww/en/view/2415604" target="_blank" rel="noopener">SIOS 2415604</a></span>
+        <p>Cable test, a break of the wires and of the shield.</p></li>
       <li><b>DP/PA Coupler, DP/PA Link and Y Link</b><span>Operating Instructions, 07/2011, A5E00193841-17, <a href="https://support.industry.siemens.com/cs/ww/en/view/1142696" target="_blank" rel="noopener">SIOS 1142696</a></span>
-        <p>LEDs and design of the Y-Link.</p></li>
+        <p>Table 13-4: LEDs of the Y-Coupler. Design of the Y-Link.</p></li>
       <li><b>How is the Y link structured?</b><span>FAQ, <a href="https://support.industry.siemens.com/cs/ww/en/view/43688632" target="_blank" rel="noopener">SIOS 43688632</a></span>
         <p>Y-Link composition by version.</p></li>
       <li><b>Siemens forum</b><span><a href="https://sieportal.siemens.com/en-ww/support/forum/posts/profibus-terminator/114648" target="_blank" rel="noopener">PROFIBUS terminator</a>, <a href="https://support.industry.siemens.com/tf/ww/en/posts/107292" target="_blank" rel="noopener">PROFINET watchdog time</a>, <a href="https://support.industry.siemens.com/forum/WW/en/posts/wincc-7-2-commans-to-check-connection/182082" target="_blank" rel="noopener">WinCC 7.2 check connection</a>, <a href="https://support.industry.siemens.com/forum/WW/en/posts/simatic-s7-protocol-suite/183267" target="_blank" rel="noopener">SIMATIC S7 Protocol Suite</a></span>
@@ -5303,7 +5345,7 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
       <li><b>TX6 PLUS Modular Plug T568B &amp; T568A</b><span>Panduit, Installation Instructions PN649A, 2021</span>
         <p>The order of all eight wires, both schemes, equal cable ends.</p></li>
       <li><b>PROFIBUS Network Manual</b><span>System Manual, 04/2009, C79000-G8976-C124-03, <a href="https://support.industry.siemens.com/cs/ww/en/view/35222591" target="_blank" rel="noopener">SIOS 35222591</a></span>
-        <p>3.1: segment length, terminator, repeaters, spur lines. 4.1.3: separate terminator. 6.3 and 6.4: wires A and B, input and output, shield, D-sub contacts. The drawing follows the connectors 6ES7 972-0B.12 and 0B.52.</p></li>
+        <p>3.1: segment length, terminator, repeaters, spur lines, table 3-4: node weight. 4.1.3: separate terminator. 6.3 and 6.4: wires A and B, input and output, shield, D-sub contacts. The drawing follows the connectors 6ES7 972-0B.12 and 0B.52.</p></li>
       <li><b>S7-1200 Programmable controller</b><span>System Manual V4.2, 09/2016, A5E02486680-AK</span>
         <p>11.2.12: PROFINET name and IP address. 11.3.3.3: PROFIBUS addresses. 13.2: terminator resistances. A.10 and A.11: SM 1231, terminals and sensor wiring, table A-175: the Pt100 bridge. A.16.4: CM 1241 and CB 1241, pins and cable length.</p></li>
       <li><b>Analog value processing</b><span>Function Manual, 06/2014, A5E03461439-AC, <a href="https://support.industry.siemens.com/cs/ww/en/view/67989094" target="_blank" rel="noopener">SIOS 67989094</a></span>
@@ -6310,8 +6352,11 @@ textarea {
   font-size: 0.92rem;
 }
 @supports (-webkit-touch-callout: none) {
-  :is(input, select, textarea) {
+  :is(input, select, textarea):not(.k3 input) {
     font-size: 16px !important;
+  }
+  #spd {
+    width: 148px;
   }
 }
 </style>
@@ -6433,7 +6478,7 @@ textarea {
       <button class="switch" id="awake" type="button" role="switch" aria-checked="false" aria-labelledby="awakeT"></button>
     </div>
     <div class="m-item m-line">
-      <span>Commissioning Tool<small>Version 1.31 (25.12.2026)</small><small id="updateMsg" role="status"></small></span>
+      <span>Commissioning Tool<small>Version 1.32 (25.12.2026)</small><small id="updateMsg" role="status"></small></span>
       <button class="btn" id="update" type="button" hidden>Check</button>
     </div>
     <div class="m-item">
@@ -8185,7 +8230,7 @@ window.pidApp = (() => {
           s.back === null ? '' : `<span>It will return in ≈ <b class="mono">${fmt(s.back)} ${U().n}</b></span>`
         }${over ? '<span class="pill warn">exceeds the tolerance: the dead time is in the way</span>' : ''}`;
       } else if (!s.unstable)
-        v += `<span>Overshoot ≈ <b class="mono">${fmt(s.os, 2)} %</b></span><span>Settling time ${
+        v += `<span>Overshoot ${s.os < 0.1 ? '&lt;' : '≈'} <b class="mono">${s.os < 0.1 ? fmt(0.1) : fmt(s.os, 2)} %</b></span><span>Settling time ${
           s.ts !== null ? '≈' : 'over'
         } <b class="mono">${fmt(s.ts ?? s.tDist)} ${U().n}</b></span>`;
     } else if (m.none) {
@@ -8258,7 +8303,7 @@ window.pidApp = (() => {
           os = `${fmt(s.dev, 2)} %`;
           ts = s.back === null ? `&gt; ${fmt(s.H)}` : fmt(s.back);
         } else if (!s.unstable) {
-          os = `${fmt(s.os, 2)} %`;
+          os = s.os < 0.1 ? `&lt; ${fmt(0.1)} %` : `${fmt(s.os, 2)} %`;
           ts = s.ts !== null ? fmt(s.ts) : `&gt; ${fmt(s.tDist)}`;
         }
       }
@@ -10943,7 +10988,10 @@ const TC = {
     for (const id in d.v) if ($(id)) $(id).value = String(d.v[id]);
     if (d.loads.length) loads.splice(0, loads.length, ...d.loads.slice(0, 12).map((r) => [0, 1, 2].map((c) => String(r[c] ?? ''))));
   } catch (e) {}
-  app.minus(...['uC', 'uF', 'gP', 'gT', 'lLo', 'lHi', 'lX', 'lP', 'sT', 'sR', 'sCold'].map($));
+  app.minus(
+    ...document.querySelectorAll('#tools [data-link=p] input'),
+    ...['uC', 'uF', 'gP', 'gT', 'lLo', 'lHi', 'lX', 'lP', 'sT', 'sR', 'sCold'].map($),
+  );
   rows();
   for (const f of Object.values(CALC)) f();
   render();
@@ -12465,7 +12513,8 @@ ZV|CU|счёт вверх|count up`.split('\n\n').map((part) => part.split('\n')
   };
   /* Every word of the request stands in the row. First what is called so, then what begins with it, then where a word or another name does */
   function find(part, q) {
-    const rows = LIST[part].filter((r) => q.split(' ').every((w) => r.keys.some((k) => k.includes(w)))),
+    const all = part === 'stl' && ['awl', 'stl'].includes(q) /* the name of the table itself */,
+      rows = LIST[part].filter((r) => all || q.split(' ').every((w) => r.keys.some((k) => k.includes(w)))),
       starts = (list, x) => list.some((k) => k.startsWith(x));
     const place = (r) =>
       r.keys.includes(q) ? 0 : starts(r.keys.slice(0, 2), q) ? 1 : starts(r.keys, q) || r.keys.some((k) => k.includes(' ' + q)) ? 2 : 3;
@@ -12584,7 +12633,10 @@ const H_RULES = [
   {
     l: { REDF: 'on' },
     m: 'System is redundant, but there is an I/O redundancy error',
-    a: ['Failure of a DP master, partial or complete failure of a DP master system', 'Loss of redundancy on a DP slave'],
+    a: [
+      'Failure of a DP master, partial or complete failure of a DP master system',
+      'Loss of redundancy at a DP slave, on a V6 CPU also at a PROFINET IO device',
+    ],
   },
 ];
 
@@ -12795,11 +12847,12 @@ const DEV = {
         {
           l: { ['LINK' + n + ' OK']: 'fl' },
           m: `The link through sync module ${n} is unreliable, the signal is disturbed`,
-          a: [
-            'Check the connectors and cables, the routing of the fiber optics',
-            'Check whether the sync module works in the other CPU',
-            'If the LED is off, the link is broken or there is too little light: check the same',
-          ],
+          a: ['Check the connectors and cables, the routing of the fiber optics', 'Check whether the sync module works in the other CPU'],
+        },
+        {
+          l: { ['LINK' + n + ' OK']: 'off' },
+          m: `The link through sync module ${n} is broken, or there is too little light`,
+          a: ['Check the connectors and cables, the routing of the fiber optics', 'Check whether the sync module works in the other CPU'],
         },
       ]),
     ],
@@ -14144,6 +14197,7 @@ const SCN = {
         chk: ['P3', 'P2'],
         li: [
           'With a BT200 tester on the cable taken off the devices: break and short circuit of wires A and B, short to the shield, shield continuity, number of terminators.',
+          'Disconnect the shield from earth for the test, otherwise the BT200 does not show its break.',
           'Without a tester: set the switch on the connector of a station in the middle of the line to ON (its device is powered), the station becomes the end of the line. Find the half with the defect and divide further.',
           'After the test return the switches to their original positions.',
         ],
@@ -14443,7 +14497,7 @@ const SCN = {
                 h: 'Compare the OLMs of line A',
                 chk: ['H3', 'H1'],
                 li: [
-                  'DIP S0–S7 of all OLMs: both OLMs on one fiber in the same mode (S1/S2 on OLM V4) and the same as the pair of line B.',
+                  'DIP S0–S7 of all OLMs: the two channels on one fibre in the same mode and the same as the pair of line B. On OLM V4 S1 and S2 set the mode of CH2, S3 and S4 the mode of CH3.',
                   'S7 = 0 on all OLMs: with S7 = 1 the OLM V4 works in the mode compatible with SINEC L2FO and the DIP switches have other meanings. On OLM V3.x S5 and S6 = 0.',
                   'Change the mode only with the OLM switched off. If the OLM was replaced, take the 24 V terminal block from the set of the new OLM.',
                   'Channel LEDs of the OLM; is there power at the remote OLMs?',
@@ -14705,6 +14759,7 @@ const SCN = {
                 li: [
                   'Take line A off all devices, including the CPU interface: the stations work only through line B.',
                   'Look for a break and a short circuit of the wires, a short to the shield, shield continuity, the number of terminators.',
+                  'Disconnect the shield from earth for the test, otherwise the BT200 does not show its break.',
                 ],
               },
             ],
@@ -14808,7 +14863,7 @@ const SCN = {
         chk: ['Y1', 'Y3', 'Y4'],
         li: [
           'Both IM 153-2: SF, BF1 (bus to the H CPU), BF2 (subordinate bus), ACT, ON.',
-          'Y-Coupler: DP1 and DP2. Slaves of the subordinate bus: BF.',
+          'Y-Coupler: ON (power), DP1 (internal bus) and DP2 (subordinate bus). Slaves of the subordinate bus: BF.',
           'HW Config online: is the Y-Link accessible, which slaves have failed. CPU buffer: External error, Slave with address … failed.',
           'The DIL address on both IMs equals the Y-Link address in HW Config.',
           'Compare the article numbers of all Y-Link modules with the Y-Link composition table.',
@@ -14817,33 +14872,73 @@ const SCN = {
       {
         t: 'ask',
         id: 'dp',
-        k: 'DP1 and DP2',
-        q: 'Are DP1 and DP2 on the Y-Coupler on?',
-        p: 'DP1 and DP2 are on while the internal bus exchanges data with the subordinate DP network.',
+        k: 'Y-Coupler',
+        q: 'What do ON, DP1 and DP2 on the Y-Coupler show?',
+        p: 'DP1 and DP2 flash when the exchange with the subordinate network runs at a low speed. This is not an error.',
         def: 'unk',
         o: [
           {
-            v: 'off',
-            l: 'Off',
+            v: 'dark',
+            l: 'ON is off',
             led: ['off', 'g'],
-            up: { Y1: 4, Y2: 3 },
+            up: { Y1: 4 },
+            flow: [
+              {
+                t: 'step',
+                id: 'dp-dark',
+                tag: 'look',
+                h: 'Y-Coupler without power',
+                chk: ['Y1'],
+                li: [
+                  'The Y-Coupler is powered by the IM 153-2: check 24 V at both IMs.',
+                  'The IM has power, but ON is off: the internal power supply of the IM is faulty, replace the IM 153-2.',
+                ],
+              },
+            ],
+          },
+          {
+            v: 'off',
+            l: 'ON is on, DP1 and DP2 are off',
+            led: ['on', 'g'],
+            up: { Y3: 4, Y2: 3, Y1: 3 },
             flow: [
               {
                 t: 'step',
                 id: 'dp-off',
-                tag: 'note',
-                h: 'The subordinate bus is not served',
+                tag: 'look',
+                h: 'No exchange with the subordinate bus',
+                chk: ['Y3', 'Y2', 'Y1'],
                 li: [
-                  'The CPU sees the Y-Link, but there is no exchange with the subordinate bus. Both IM 153-2 can be faulty at once and still show no obvious errors.',
-                  'Check the pair of IMs first, then the Y-Coupler and the bus modules.',
+                  'First the connector and the cable of the subordinate bus: is the connector plugged in, is there a break.',
+                  'Then the bus modules: are all of them connected correctly.',
+                  'If they are all right, check the pair of IM 153-2: both can be faulty at once and still show no obvious errors.',
+                ],
+              },
+            ],
+          },
+          {
+            v: 'dp1',
+            l: 'DP1 is on, DP2 is off',
+            led: ['on', 'y'],
+            up: { Y3: 4 },
+            flow: [
+              {
+                t: 'step',
+                id: 'dp-one',
+                tag: 'look',
+                h: 'No telegrams from the subordinate bus',
+                chk: ['Y3'],
+                li: [
+                  'The connector of the subordinate bus is plugged in, the terminators are switched on at both its ends.',
+                  'Slaves of the subordinate bus: power, address, does at least one answer.',
                 ],
               },
             ],
           },
           {
             v: 'on',
-            l: 'Both on',
-            led: ['on', 'g'],
+            l: 'DP2 is on or flashes',
+            led: ['on', 'y'],
             up: { Y3: 4 },
             max: { Y2: 1 },
             flow: [
@@ -14869,8 +14964,12 @@ const SCN = {
                 t: 'step',
                 id: 'dp-unk',
                 tag: 'look',
-                h: 'Look at DP1 and DP2',
-                li: ['Off: suspect the pair of IM 153-2. On: the subordinate bus and the slave.'],
+                h: 'Look at ON, DP1 and DP2',
+                li: [
+                  'ON is off: power of the IM 153-2 or the IM itself.',
+                  'DP2 is off: connector, cable and terminators of the subordinate bus, then the bus modules and the pair of IMs.',
+                  'DP2 is on or flashes: the exchange runs, search on the subordinate bus and in the slave.',
+                ],
               },
             ],
           },
@@ -14953,7 +15052,7 @@ const SCN = {
         h: 'Remedy and check',
         li: [
           'Replace the faulty module. Replace an IM 153-2 with the power off, set the DIL address before switching the 24 V on.',
-          'Criterion: DP1 and DP2 on the Y-Coupler are on, BF at the slaves is off, the slaves are accessible in HW Config online.',
+          'Criterion: DP1 and DP2 on the Y-Coupler are on or flash, BF at the slaves is off, the slaves are accessible in HW Config online.',
           'Mark the faulty modules and take them out of the spare parts.',
         ],
       },
@@ -15208,7 +15307,7 @@ const SCN = {
                 h: 'Overflow, error or disabled channel',
                 chk: ['A1', 'A2'],
                 li: [
-                  'S7-300 analog inputs give 7FFF at overflow, on an error and for a disabled channel. On the S7-1500 with Wire break diagnostics enabled 7FFF also means a wire break.',
+                  'S7-300 analog inputs give 7FFF at overflow, on an error and for a disabled channel. On the S7-1500 with Wire break diagnostics enabled 7FFF also means a wire break, on the S7-1200 a wire break always gives 7FFF.',
                   'Measure the loop current: more than 22.81 mA means the sensor signals a fault current or a short circuit; about zero means a break.',
                   'In HW Config the channel is enabled, the measurement type and range match the wiring; on the SM 331 the range module is in the right position.',
                   'Module diagnostics: no L+, parameter error, wire break.',
@@ -16713,6 +16812,7 @@ $('ctl').innerHTML =
       one('act.u0') +
       one('act.dur'),
   );
+window.pidApp.minus($('lv-d'), ...[...root.querySelectorAll('[data-f]')].filter((e) => def(e.dataset.f).lo < 0));
 
 /* ---------- state ---------- */
 let S,
@@ -17999,7 +18099,7 @@ window.pidApp.start();
 <script>
 /* The site as an installed app: opens without a network, takes a new version in the background */
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-  const sw = navigator.serviceWorker, bar = document.getElementById('newVer'), build = 'f29252841713';
+  const sw = navigator.serviceWorker, bar = document.getElementById('newVer'), build = '8c6426241487';
   let checked = Date.now();
   bar.querySelector('button').addEventListener('click', () => location.reload()); /* the inputs are saved, nothing is lost */
   /* The page compares its build with the one that is ready for the next start. The event alone is not enough:

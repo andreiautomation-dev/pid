@@ -455,7 +455,10 @@
     for (const id in d.v) if ($(id)) $(id).value = String(d.v[id]);
     if (d.loads.length) loads.splice(0, loads.length, ...d.loads.slice(0, 12).map((r) => [0, 1, 2].map((c) => String(r[c] ?? ''))));
   } catch (e) {}
-  app.minus(...['uC', 'uF', 'gP', 'gT', 'lLo', 'lHi', 'lX', 'lP', 'sT', 'sR', 'sCold'].map($));
+  app.minus(
+    ...document.querySelectorAll('#tools [data-link=p] input'),
+    ...['uC', 'uF', 'gP', 'gT', 'lLo', 'lHi', 'lX', 'lP', 'sT', 'sR', 'sCold'].map($),
+  );
   rows();
   for (const f of Object.values(CALC)) f();
   render();

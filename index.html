@@ -1555,11 +1555,11 @@ select.usel {
   stroke-linecap: round;
 }
 
-/* The menu: one screen of a phone, a low screen makes the rows lower */
+/* The menu: one screen of a phone, a low screen makes the rows lower but never lower than the words */
 .tiles {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  grid-auto-rows: minmax(0, 86px);
+  grid-auto-rows: minmax(min-content, 86px);
   align-content: start;
   gap: 10px;
   width: 100%;
@@ -1618,6 +1618,37 @@ select.usel {
 @media (max-width: 380px) {
   .tile span {
     font-size: 0.75rem;
+  }
+}
+@media (max-height: 620px) {
+  .tile {
+    padding-block: 3px;
+  }
+}
+/* A phone on its side: three rows of four, the first tile takes two places */
+@media (max-height: 550px) and (min-width: 700px) {
+  .tiles {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .tile b {
+    font-size: min(0.85rem, 1.7vw);
+  }
+  .tile span {
+    min-height: 2.7em;
+  }
+  .tiles .tile.main {
+    grid-column: span 2;
+  }
+}
+/* Half of a screen: only the names */
+@media (max-height: 550px) and (max-width: 699px), (max-height: 310px) {
+  .tiles .tile span {
+    display: none;
+  }
+}
+@media (max-height: 420px) and (max-width: 699px) {
+  .tiles .tile.main svg {
+    display: none;
   }
 }
 @media (max-height: 610px) and (max-width: 349px) {
@@ -2865,6 +2896,13 @@ h3 + .facts {
 @supports (-webkit-touch-callout: none) {
   :is(input, select, textarea) {
     font-size: 16px !important;
+  }
+  .loads.points {
+    column-gap: 4px;
+  }
+  .loads.points input {
+    padding-inline: 0;
+    letter-spacing: -0.5px;
   }
 }
 </style>
@@ -4128,6 +4166,8 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
       <dd>до 9 между двумя узлами</dd>
       <dt>Ответвления</dt>
       <dd>с 3 Мбит/с запрещены, при 500 кбит/с до 30 м в сумме на сегмент</dd>
+      <dt>Вес узлов</dt>
+      <dd>при 1,5 Мбит/с: терминал с ответвлением 1,5, штекер 0,1, PG-кабель 0,5. В сегменте в сумме до 25, в группе стоящих вплотную до 5</dd>
     </dl>
   </div>
   <div class="card slim" data-for="kind=dp">
@@ -4984,7 +5024,7 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
   </div>
 
   <div class="card slim" data-for="part=ports">
-    <h3>CPU S7-1500, ET&nbsp;200, S7-1200&nbsp;G2</h3>
+    <h3>CPU S7-1500, CPU ET&nbsp;200, S7-1200&nbsp;G2 от V4.2</h3>
     <ul class="errs" id="ntPorts"></ul>
   </div>
 </section>
@@ -5088,13 +5128,13 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
 <tr><td>Отказ модуля SM/FM/CP: прямой доступ / обновление образа</td><td class="c">OB122 / OB85</td><td class="c">EXTF</td><td>Вызов OB, запись в буфер</td></tr>
 <tr><td>Превышено время цикла, ошибка запроса OB, ошибка time-of-day</td><td class="c">OB80</td><td class="c">INTF</td><td><span class="pill bad">STOP</span></td></tr>
 <tr><td>Блок питания: батарея, резервное напряжение, 24 В</td><td class="c">OB81</td><td class="c">EXTF</td><td><span class="pill good">RUN</span></td></tr>
-<tr><td>Диагностическое прерывание</td><td class="c">OB82</td><td class="c">EXTF</td><td><span class="pill bad">STOP</span></td></tr>
-<tr><td>Снятие/установка SM, неверный тип модуля</td><td class="c">OB83</td><td class="c">EXTF</td><td><span class="pill bad">STOP</span></td></tr>
+<tr><td>Диагностическое прерывание модуля, у CPU V6 также sync-модуля</td><td class="c">OB82</td><td class="c">EXTF</td><td><span class="pill bad">STOP</span></td></tr>
+<tr><td>Снятие/установка SM, неверный тип модуля, у CPU V6 также снятие sync-модуля</td><td class="c">OB83</td><td class="c">EXTF</td><td><span class="pill bad">STOP</span></td></tr>
 <tr><td>Ошибка резервирования I/O: отказ DP master, потеря резервирования на DP slave</td><td class="c">OB70</td><td class="c">REDF</td><td><span class="pill good">RUN</span></td></tr>
 <tr><td>Ошибка резервирования CPU: один CPU выпал, смена master, ошибка sync-модуля</td><td class="c">OB72</td><td class="c">EXTF</td><td><span class="pill good">RUN</span></td></tr>
-<tr><td>Аппаратная ошибка CPU; ошибки передачи по redundant link</td><td class="c">OB84</td><td class="c">INTF</td><td><span class="pill good">RUN</span></td></tr>
+<tr><td>Аппаратная ошибка CPU; до V6 также ошибки передачи по redundant link</td><td class="c">OB84</td><td class="c">INTF</td><td><span class="pill good">RUN</span></td></tr>
 <tr><td>Класс приоритета без OB, instance DB SFB</td><td class="c">OB85</td><td class="c">INTF</td><td><span class="pill bad">STOP</span></td></tr>
-<tr><td>Отказ стойки/станции: питание стойки расширения, подсеть PROFIBUS, сегмент связи</td><td class="c">OB86</td><td class="c">EXTF</td><td><span class="pill bad">STOP</span></td></tr>
+<tr><td>Отказ стойки/станции: питание стойки расширения, подсеть PROFIBUS, у CPU V6 также PROFINET, сегмент связи</td><td class="c">OB86</td><td class="c">EXTF</td><td><span class="pill bad">STOP</span></td></tr>
 <tr><td>Ошибка связи (синхронизация времени, доступ к DB)</td><td class="c">OB87</td><td class="c">INTF</td><td><span class="pill good">RUN</span></td></tr>
 <tr><td>Прерывание выполнения (глубина вложенности, стеки, локальные данные)</td><td class="c">OB88</td><td class="c">INTF</td><td><span class="pill bad">STOP</span></td></tr>
 <tr><td>Ошибка программы</td><td class="c">OB121</td><td class="c">INTF</td><td><span class="pill bad">STOP</span></td></tr>
@@ -5283,9 +5323,11 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
       <li><b>PROFIBUS-Netze</b><span>Handbuch, 05/2000, <a href="https://support.industry.siemens.com/cs/ww/en/view/1971286" target="_blank" rel="noopener">SIOS 1971286</a></span>
         <p>3.1.2: длина сегмента и число узлов.</p></li>
       <li><b>PROFIBUS OLM V4.0</b><span>Safety Instructions V2.0, 09/2010, <a href="https://support.industry.siemens.com/cs/ww/en/view/46469702" target="_blank" rel="noopener">SIOS 46469702</a></span>
-        <p>DIP-переключатели и режимы.</p></li>
+        <p>DIP-переключатели и режимы. Operating Instructions, 07/2008, A2B00065774O, <a href="https://support.industry.siemens.com/cs/ww/en/view/24164176" target="_blank" rel="noopener">SIOS 24164176</a>, 4.2.3.4: режимы CH2 и CH3.</p></li>
+      <li><b>BT 200</b><span>Physical Bus Test Device for PROFIBUS-DP, 04/2000, <a href="https://support.industry.siemens.com/cs/ww/en/view/2415604" target="_blank" rel="noopener">SIOS 2415604</a></span>
+        <p>Проверка кабеля, обрыв жил и экрана.</p></li>
       <li><b>DP/PA Coupler, DP/PA Link and Y Link</b><span>Operating Instructions, 07/2011, A5E00193841-17, <a href="https://support.industry.siemens.com/cs/ww/en/view/1142696" target="_blank" rel="noopener">SIOS 1142696</a></span>
-        <p>Светодиоды и устройство Y-Link.</p></li>
+        <p>Таблица 13-4: светодиоды Y-Coupler. Устройство Y-Link.</p></li>
       <li><b>How is the Y link structured?</b><span>FAQ, <a href="https://support.industry.siemens.com/cs/ww/en/view/43688632" target="_blank" rel="noopener">SIOS 43688632</a></span>
         <p>Состав Y-Link по исполнениям.</p></li>
       <li><b>Форум Siemens</b><span><a href="https://sieportal.siemens.com/en-ww/support/forum/posts/profibus-terminator/114648" target="_blank" rel="noopener">PROFIBUS terminator</a>, <a href="https://support.industry.siemens.com/tf/ww/en/posts/107292" target="_blank" rel="noopener">PROFINET watchdog time</a>, <a href="https://support.industry.siemens.com/forum/WW/en/posts/wincc-7-2-commans-to-check-connection/182082" target="_blank" rel="noopener">WinCC 7.2 check connection</a>, <a href="https://support.industry.siemens.com/forum/WW/en/posts/simatic-s7-protocol-suite/183267" target="_blank" rel="noopener">SIMATIC S7 Protocol Suite</a></span>
@@ -5303,7 +5345,7 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
       <li><b>TX6 PLUS Modular Plug T568B &amp; T568A</b><span>Panduit, Installation Instructions PN649A, 2021</span>
         <p>Порядок всех восьми жил, обе схемы, одинаковые концы кабеля.</p></li>
       <li><b>PROFIBUS Network Manual</b><span>System Manual, 04/2009, C79000-G8976-C124-03, <a href="https://support.industry.siemens.com/cs/ww/en/view/35222591" target="_blank" rel="noopener">SIOS 35222591</a></span>
-        <p>3.1: длина сегмента, терминатор, повторители, ответвления. 4.1.3: отдельный терминатор. 6.3 и 6.4: жилы A и B, вход и выход, экран, контакты D-sub. Рисунок по разъёмам 6ES7 972-0B.12 и 0B.52.</p></li>
+        <p>3.1: длина сегмента, терминатор, повторители, ответвления, таблица 3-4: вес узлов. 4.1.3: отдельный терминатор. 6.3 и 6.4: жилы A и B, вход и выход, экран, контакты D-sub. Рисунок по разъёмам 6ES7 972-0B.12 и 0B.52.</p></li>
       <li><b>S7-1200 Programmable controller</b><span>System Manual V4.2, 09/2016, A5E02486680-AK</span>
         <p>11.2.12: имя и IP-адрес PROFINET. 11.3.3.3: адреса PROFIBUS. 13.2: сопротивления терминатора. A.10 и A.11: SM 1231, клеммы и схемы датчиков, таблица A-175: перемычка Pt100. A.16.4: CM 1241 и CB 1241, контакты и длина кабеля.</p></li>
       <li><b>Analog value processing</b><span>Function Manual, 06/2014, A5E03461439-AC, <a href="https://support.industry.siemens.com/cs/ww/en/view/67989094" target="_blank" rel="noopener">SIOS 67989094</a></span>
@@ -6310,8 +6352,11 @@ textarea {
   font-size: 0.92rem;
 }
 @supports (-webkit-touch-callout: none) {
-  :is(input, select, textarea) {
+  :is(input, select, textarea):not(.k3 input) {
     font-size: 16px !important;
+  }
+  #spd {
+    width: 148px;
   }
 }
 </style>
@@ -6433,7 +6478,7 @@ textarea {
       <button class="switch" id="awake" type="button" role="switch" aria-checked="false" aria-labelledby="awakeT"></button>
     </div>
     <div class="m-item m-line">
-      <span>Наладчик<small>Версия 1.31 (25.12.2026)</small><small id="updateMsg" role="status"></small></span>
+      <span>Наладчик<small>Версия 1.32 (25.12.2026)</small><small id="updateMsg" role="status"></small></span>
       <button class="btn" id="update" type="button" hidden>Проверить</button>
     </div>
     <div class="m-item">
@@ -8185,7 +8230,7 @@ window.pidApp = (() => {
           s.back === null ? '' : `<span>Вернётся за ≈ <b class="mono">${fmt(s.back)} ${U().n}</b></span>`
         }${over ? '<span class="pill warn">в допуск не укладывается: мешает запаздывание</span>' : ''}`;
       } else if (!s.unstable)
-        v += `<span>Перерегулирование ≈ <b class="mono">${fmt(s.os, 2)} %</b></span><span>Установление ${
+        v += `<span>Перерегулирование ${s.os < 0.1 ? '&lt;' : '≈'} <b class="mono">${s.os < 0.1 ? fmt(0.1) : fmt(s.os, 2)} %</b></span><span>Установление ${
           s.ts !== null ? '≈' : 'дольше'
         } <b class="mono">${fmt(s.ts ?? s.tDist)} ${U().n}</b></span>`;
     } else if (m.none) {
@@ -8258,7 +8303,7 @@ window.pidApp = (() => {
           os = `${fmt(s.dev, 2)} %`;
           ts = s.back === null ? `&gt; ${fmt(s.H)}` : fmt(s.back);
         } else if (!s.unstable) {
-          os = `${fmt(s.os, 2)} %`;
+          os = s.os < 0.1 ? `&lt; ${fmt(0.1)} %` : `${fmt(s.os, 2)} %`;
           ts = s.ts !== null ? fmt(s.ts) : `&gt; ${fmt(s.tDist)}`;
         }
       }
@@ -10943,7 +10988,10 @@ const TC = {
     for (const id in d.v) if ($(id)) $(id).value = String(d.v[id]);
     if (d.loads.length) loads.splice(0, loads.length, ...d.loads.slice(0, 12).map((r) => [0, 1, 2].map((c) => String(r[c] ?? ''))));
   } catch (e) {}
-  app.minus(...['uC', 'uF', 'gP', 'gT', 'lLo', 'lHi', 'lX', 'lP', 'sT', 'sR', 'sCold'].map($));
+  app.minus(
+    ...document.querySelectorAll('#tools [data-link=p] input'),
+    ...['uC', 'uF', 'gP', 'gT', 'lLo', 'lHi', 'lX', 'lP', 'sT', 'sR', 'sCold'].map($),
+  );
   rows();
   for (const f of Object.values(CALC)) f();
   render();
@@ -12465,7 +12513,8 @@ ZV|CU|счёт вверх|count up`.split('\n\n').map((part) => part.split('\n')
   };
   /* Every word of the request stands in the row. First what is called so, then what begins with it, then where a word or another name does */
   function find(part, q) {
-    const rows = LIST[part].filter((r) => q.split(' ').every((w) => r.keys.some((k) => k.includes(w)))),
+    const all = part === 'stl' && ['awl', 'stl'].includes(q) /* the name of the table itself */,
+      rows = LIST[part].filter((r) => all || q.split(' ').every((w) => r.keys.some((k) => k.includes(w)))),
       starts = (list, x) => list.some((k) => k.startsWith(x));
     const place = (r) =>
       r.keys.includes(q) ? 0 : starts(r.keys.slice(0, 2), q) ? 1 : starts(r.keys, q) || r.keys.some((k) => k.includes(' ' + q)) ? 2 : 3;
@@ -12584,7 +12633,10 @@ const H_RULES = [
   {
     l: { REDF: 'on' },
     m: 'Система резервирована, но есть ошибка резервирования I/O',
-    a: ['Отказ DP master, частичный или полный отказ системы DP master', 'Потеря резервирования на DP slave'],
+    a: [
+      'Отказ DP master, частичный или полный отказ системы DP master',
+      'Потеря резервирования на DP slave, у CPU V6 также на PROFINET IO device',
+    ],
   },
 ];
 
@@ -12795,11 +12847,12 @@ const DEV = {
         {
           l: { ['LINK' + n + ' OK']: 'fl' },
           m: `Связь через sync-модуль ${n} ненадёжна, сигнал с помехами`,
-          a: [
-            'Проверить разъёмы и кабели, прокладку оптики',
-            'Проверить, работает ли sync-модуль в другом CPU',
-            'Если светодиод не горит, связь прервана или света мало: проверить то же самое',
-          ],
+          a: ['Проверить разъёмы и кабели, прокладку оптики', 'Проверить, работает ли sync-модуль в другом CPU'],
+        },
+        {
+          l: { ['LINK' + n + ' OK']: 'off' },
+          m: `Связь через sync-модуль ${n} прервана, или света мало`,
+          a: ['Проверить разъёмы и кабели, прокладку оптики', 'Проверить, работает ли sync-модуль в другом CPU'],
         },
       ]),
     ],
@@ -14144,6 +14197,7 @@ const SCN = {
         chk: ['P3', 'P2'],
         li: [
           'Тестером BT200 на кабеле, снятом с устройств: обрыв и КЗ жил A и B, замыкание на экран, целостность экрана, число терминаторов.',
+          'Экран на время проверки отсоединить от земли, иначе его обрыв BT200 не покажет.',
           'Без тестера: поставить переключатель на штекере станции в середине линии в ON (её устройство под питанием), станция станет концом линии. Найти половину с дефектом и делить дальше.',
           'После теста вернуть переключатели в исходное положение.',
         ],
@@ -14443,7 +14497,7 @@ const SCN = {
                 h: 'Сверить OLM линии A',
                 chk: ['H3', 'H1'],
                 li: [
-                  'DIP S0–S7 всех OLM: оба OLM на одном волокне в одном режиме (у OLM V4 это S1/S2) и так же, как пара линии B.',
+                  'DIP S0–S7 всех OLM: два канала на одном волокне в одном режиме и так же, как пара линии B. У OLM V4 режим CH2 задают S1 и S2, режим CH3 задают S3 и S4.',
                   'S7 = 0 на всех OLM: при S7 = 1 OLM V4 работает в режиме совместимости с SINEC L2FO, и DIP значат другое. У OLM V3.x S5 и S6 = 0.',
                   'Режим менять только на выключенном OLM. Если OLM меняли, клеммник 24 В взять из комплекта нового OLM.',
                   'Светодиоды каналов OLM; есть ли питание на удалённых OLM.',
@@ -14705,6 +14759,7 @@ const SCN = {
                 li: [
                   'Линию A снять со всех устройств, включая интерфейс CPU: станции работают только через линию B.',
                   'Искать обрыв и КЗ жил, замыкание на экран, целостность экрана, число терминаторов.',
+                  'Экран на время проверки отсоединить от земли, иначе его обрыв BT200 не покажет.',
                 ],
               },
             ],
@@ -14808,7 +14863,7 @@ const SCN = {
         chk: ['Y1', 'Y3', 'Y4'],
         li: [
           'Оба IM 153-2: SF, BF1 (шина к H-CPU), BF2 (подчинённая шина), ACT, ON.',
-          'Y-Coupler: DP1 и DP2. Слейвы подчинённой шины: BF.',
+          'Y-Coupler: ON (питание), DP1 (внутренняя шина) и DP2 (подчинённая шина). Слейвы подчинённой шины: BF.',
           'HW Config online: доступен ли Y-Link, какие слейвы отказали. Буфер CPU: External error, Slave with address … failed.',
           'DIL-адрес на обоих IM равен адресу Y-Link в HW Config.',
           'Заказные номера всех модулей Y-Link сверить с таблицей состава Y-Link.',
@@ -14817,33 +14872,73 @@ const SCN = {
       {
         t: 'ask',
         id: 'dp',
-        k: 'DP1 и DP2',
-        q: 'Горят DP1 и DP2 на Y-Coupler?',
-        p: 'DP1 и DP2 горят, когда идёт обмен внутренней шины с подчинённой DP-сетью.',
+        k: 'Y-Coupler',
+        q: 'Что показывают ON, DP1 и DP2 на Y-Coupler?',
+        p: 'DP1 и DP2 мигают, когда обмен с подчинённой сетью идёт на низкой скорости. Это не ошибка.',
         def: 'unk',
         o: [
           {
-            v: 'off',
-            l: 'Не горят',
+            v: 'dark',
+            l: 'ON не горит',
             led: ['off', 'g'],
-            up: { Y1: 4, Y2: 3 },
+            up: { Y1: 4 },
+            flow: [
+              {
+                t: 'step',
+                id: 'dp-dark',
+                tag: 'look',
+                h: 'Y-Coupler без питания',
+                chk: ['Y1'],
+                li: [
+                  'Y-Coupler питается от IM 153-2: проверить 24 В обоих IM.',
+                  'Питание IM включено, а ON не горит: неисправен внутренний источник IM, заменить IM 153-2.',
+                ],
+              },
+            ],
+          },
+          {
+            v: 'off',
+            l: 'ON горит, DP1 и DP2 не горят',
+            led: ['on', 'g'],
+            up: { Y3: 4, Y2: 3, Y1: 3 },
             flow: [
               {
                 t: 'step',
                 id: 'dp-off',
-                tag: 'note',
-                h: 'Подчинённая шина не обслуживается',
+                tag: 'look',
+                h: 'Обмена с подчинённой шиной нет',
+                chk: ['Y3', 'Y2', 'Y1'],
                 li: [
-                  'Y-Link виден CPU, а обмена с подчинённой шиной нет. Неисправными могут быть и оба IM 153-2 сразу, при этом явных ошибок они не показывают.',
-                  'Проверять сначала пару IM, затем Y-Coupler и шинные модули.',
+                  'Сначала штекер и кабель подчинённой шины: вставлен ли штекер, нет ли обрыва.',
+                  'Затем шинные модули: все ли соединены правильно.',
+                  'Если они в порядке, проверить пару IM 153-2: неисправными могут быть и оба сразу, при этом явных ошибок они не показывают.',
+                ],
+              },
+            ],
+          },
+          {
+            v: 'dp1',
+            l: 'Горит DP1, не горит DP2',
+            led: ['on', 'y'],
+            up: { Y3: 4 },
+            flow: [
+              {
+                t: 'step',
+                id: 'dp-one',
+                tag: 'look',
+                h: 'От подчинённой шины нет телеграмм',
+                chk: ['Y3'],
+                li: [
+                  'Штекер подчинённой шины вставлен, терминаторы включены на двух её концах.',
+                  'Слейвы подчинённой шины: питание, адрес, отвечает ли хотя бы один.',
                 ],
               },
             ],
           },
           {
             v: 'on',
-            l: 'Горят',
-            led: ['on', 'g'],
+            l: 'DP2 горит или мигает',
+            led: ['on', 'y'],
             up: { Y3: 4 },
             max: { Y2: 1 },
             flow: [
@@ -14869,8 +14964,12 @@ const SCN = {
                 t: 'step',
                 id: 'dp-unk',
                 tag: 'look',
-                h: 'Посмотреть DP1 и DP2',
-                li: ['Не горят — подозревать пару IM 153-2. Горят — подчинённую шину и слейв.'],
+                h: 'Посмотреть ON, DP1 и DP2',
+                li: [
+                  'ON не горит: питание IM 153-2 или сам IM.',
+                  'DP2 не горит: штекер, кабель и терминаторы подчинённой шины, затем шинные модули и пара IM.',
+                  'DP2 горит или мигает: обмен идёт, искать на подчинённой шине и в слейве.',
+                ],
               },
             ],
           },
@@ -14953,7 +15052,7 @@ const SCN = {
         h: 'Устранение и проверка',
         li: [
           'Заменить неисправный модуль. IM 153-2 менять обесточенным, DIL-адрес выставить до подачи 24 В.',
-          'Критерий: DP1 и DP2 на Y-Coupler горят, BF на слейвах погас, в HW Config online слейвы доступны.',
+          'Критерий: DP1 и DP2 на Y-Coupler горят или мигают, BF на слейвах погас, в HW Config online слейвы доступны.',
           'Неисправные модули пометить и убрать из запаса.',
         ],
       },
@@ -15208,7 +15307,7 @@ const SCN = {
                 h: 'Переполнение, ошибка или выключенный канал',
                 chk: ['A1', 'A2'],
                 li: [
-                  'Аналоговые входы S7-300 выдают 7FFF при переполнении, ошибке и выключенном канале. У S7-1500 при включённой диагностике Wire break 7FFF означает и обрыв.',
+                  'Аналоговые входы S7-300 выдают 7FFF при переполнении, ошибке и выключенном канале. У S7-1500 при включённой диагностике Wire break 7FFF означает и обрыв, у S7-1200 обрыв всегда даёт 7FFF.',
                   'Измерить ток петли: больше 22,81 мА — датчик выдаёт аварийный ток или КЗ; около нуля — обрыв.',
                   'В HW Config канал включён, тип и диапазон измерения совпадают с подключением; у SM 331 модуль диапазона в нужном положении.',
                   'Диагностика модуля: нет L+, ошибка параметров, обрыв.',
@@ -16713,6 +16812,7 @@ $('ctl').innerHTML =
       one('act.u0') +
       one('act.dur'),
   );
+window.pidApp.minus($('lv-d'), ...[...root.querySelectorAll('[data-f]')].filter((e) => def(e.dataset.f).lo < 0));
 
 /* ---------- state ---------- */
 let S,
@@ -17999,7 +18099,7 @@ window.pidApp.start();
 <script>
 /* The site as an installed app: opens without a network, takes a new version in the background */
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-  const sw = navigator.serviceWorker, bar = document.getElementById('newVer'), build = 'f29252841713';
+  const sw = navigator.serviceWorker, bar = document.getElementById('newVer'), build = '8c6426241487';
   let checked = Date.now();
   bar.querySelector('button').addEventListener('click', () => location.reload()); /* the inputs are saved, nothing is lost */
   /* The page compares its build with the one that is ready for the next start. The event alone is not enough:

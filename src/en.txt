@@ -2455,9 +2455,6 @@ It will return in ≈ <b class="mono">
 в допуск не укладывается: мешает запаздывание
 exceeds the tolerance: the dead time is in the way
 
-Перерегулирование ≈ <b class="mono">
-Overshoot ≈ <b class="mono">
-
 Установление
 Settling time
 
@@ -3844,8 +3841,8 @@ A.1: wire pairs to EIA/TIA 568A and 568B.
 Порядок всех восьми жил, обе схемы, одинаковые концы кабеля.
 The order of all eight wires, both schemes, equal cable ends.
 
-3.1: длина сегмента, терминатор, повторители, ответвления. 4.1.3: отдельный терминатор. 6.3 и 6.4: жилы A и B, вход и выход, экран, контакты D-sub. Рисунок по разъёмам 6ES7 972-0B.12 и 0B.52.
-3.1: segment length, terminator, repeaters, spur lines. 4.1.3: separate terminator. 6.3 and 6.4: wires A and B, input and output, shield, D-sub contacts. The drawing follows the connectors 6ES7 972-0B.12 and 0B.52.
+3.1: длина сегмента, терминатор, повторители, ответвления, таблица 3-4: вес узлов. 4.1.3: отдельный терминатор. 6.3 и 6.4: жилы A и B, вход и выход, экран, контакты D-sub. Рисунок по разъёмам 6ES7 972-0B.12 и 0B.52.
+3.1: segment length, terminator, repeaters, spur lines, table 3-4: node weight. 4.1.3: separate terminator. 6.3 and 6.4: wires A and B, input and output, shield, D-sub contacts. The drawing follows the connectors 6ES7 972-0B.12 and 0B.52.
 
 BIN: до
 BIN: up to
@@ -4024,14 +4021,8 @@ Power supply: battery, backup voltage, 24 V
 Диагностическое прерывание
 Diagnostic interrupt
 
-Аппаратная ошибка CPU; ошибки передачи по redundant link
-CPU hardware fault; transfer errors on the redundant link
-
 Класс приоритета без OB, instance DB SFB
 Priority class without its OB, instance DB of an SFB
-
-Отказ стойки/станции: питание стойки расширения, подсеть PROFIBUS, сегмент связи
-Rack or station failure: power of an expansion rack, PROFIBUS subnet, communication segment
 
 Ошибка связи (синхронизация времени, доступ к DB)
 Communication error (time synchronization, DB access)
@@ -4638,9 +4629,6 @@ System is redundant, but there is an I/O redundancy error
 
 Отказ DP master, частичный или полный отказ системы DP master
 Failure of a DP master, partial or complete failure of a DP master system
-
-Потеря резервирования на DP slave
-Loss of redundancy on a DP slave
 
 Питание выключено
 Power is off
@@ -6280,9 +6268,6 @@ An OLM was set or replaced
 Сверить OLM линии A
 Compare the OLMs of line A
 
-DIP S0–S7 всех OLM: оба OLM на одном волокне в одном режиме (у OLM V4 это S1/S2) и так же, как пара линии B.
-DIP S0–S7 of all OLMs: both OLMs on one fiber in the same mode (S1/S2 on OLM V4) and the same as the pair of line B.
-
 S7 = 0 на всех OLM: при S7 = 1 OLM V4 работает в режиме совместимости с SINEC L2FO, и DIP значат другое. У OLM V3.x S5 и S6 = 0.
 S7 = 0 on all OLMs: with S7 = 1 the OLM V4 works in the mode compatible with SINEC L2FO and the DIP switches have other meanings. On OLM V3.x S5 and S6 = 0.
 
@@ -6586,9 +6571,6 @@ Agree the swap of modules from a working Y-Link with the process engineer: the r
 Оба IM 153-2: SF, BF1 (шина к H-CPU), BF2 (подчинённая шина), ACT, ON.
 Both IM 153-2: SF, BF1 (bus to the H CPU), BF2 (subordinate bus), ACT, ON.
 
-Y-Coupler: DP1 и DP2. Слейвы подчинённой шины: BF.
-Y-Coupler: DP1 and DP2. Slaves of the subordinate bus: BF.
-
 HW Config online: доступен ли Y-Link, какие слейвы отказали. Буфер CPU: External error, Slave with address … failed.
 HW Config online: is the Y-Link accessible, which slaves have failed. CPU buffer: External error, Slave with address … failed.
 
@@ -6597,27 +6579,6 @@ The DIL address on both IMs equals the Y-Link address in HW Config.
 
 Заказные номера всех модулей Y-Link сверить с таблицей состава Y-Link.
 Compare the article numbers of all Y-Link modules with the Y-Link composition table.
-
-DP1 и DP2
-DP1 and DP2
-
-Горят DP1 и DP2 на Y-Coupler?
-Are DP1 and DP2 on the Y-Coupler on?
-
-DP1 и DP2 горят, когда идёт обмен внутренней шины с подчинённой DP-сетью.
-DP1 and DP2 are on while the internal bus exchanges data with the subordinate DP network.
-
-Подчинённая шина не обслуживается
-The subordinate bus is not served
-
-Y-Link виден CPU, а обмена с подчинённой шиной нет. Неисправными могут быть и оба IM 153-2 сразу, при этом явных ошибок они не показывают.
-The CPU sees the Y-Link, but there is no exchange with the subordinate bus. Both IM 153-2 can be faulty at once and still show no obvious errors.
-
-Проверять сначала пару IM, затем Y-Coupler и шинные модули.
-Check the pair of IMs first, then the Y-Coupler and the bus modules.
-
-Горят
-Both on
 
 Проверить подчинённую шину и слейв
 Check the subordinate bus and the slave
@@ -6630,12 +6591,6 @@ Subordinate bus: terminators at both ends, connectors, cable.
 
 Слейв: адрес, питание, BF, конфигурация; у DP/DP Coupler — обе стороны.
 Slave: address, power supply, BF, configuration; on a DP/DP Coupler both sides.
-
-Посмотреть DP1 и DP2
-Look at DP1 and DP2
-
-Не горят — подозревать пару IM 153-2. Горят — подчинённую шину и слейв.
-Off: suspect the pair of IM 153-2. On: the subordinate bus and the slave.
 
 Модули со склада
 Modules from storage
@@ -6684,9 +6639,6 @@ Replace them with the power off, set the DIL address before switching the 24 V o
 
 Заменить неисправный модуль. IM 153-2 менять обесточенным, DIL-адрес выставить до подачи 24 В.
 Replace the faulty module. Replace an IM 153-2 with the power off, set the DIL address before switching the 24 V on.
-
-Критерий: DP1 и DP2 на Y-Coupler горят, BF на слейвах погас, в HW Config online слейвы доступны.
-Criterion: DP1 and DP2 on the Y-Coupler are on, BF at the slaves is off, the slaves are accessible in HW Config online.
 
 Неисправные модули пометить и убрать из запаса.
 Mark the faulty modules and take them out of the spare parts.
@@ -6948,9 +6900,6 @@ Compare with the loop current measured on site.
 
 Переполнение, ошибка или выключенный канал
 Overflow, error or disabled channel
-
-Аналоговые входы S7-300 выдают 7FFF при переполнении, ошибке и выключенном канале. У S7-1500 при включённой диагностике Wire break 7FFF означает и обрыв.
-S7-300 analog inputs give 7FFF at overflow, on an error and for a disabled channel. On the S7-1500 with Wire break diagnostics enabled 7FFF also means a wire break.
 
 Измерить ток петли: больше 22,81 мА — датчик выдаёт аварийный ток или КЗ; около нуля — обрыв.
 Measure the loop current: more than 22.81 mA means the sensor signals a fault current or a short circuit; about zero means a break.
@@ -7890,12 +7839,6 @@ F and A codes: cause and remedy.
 
 3.1.2: длина сегмента и число узлов.
 3.1.2: segment length and number of nodes.
-
-DIP-переключатели и режимы.
-DIP switches and modes.
-
-Светодиоды и устройство Y-Link.
-LEDs and design of the Y-Link.
 
 Состав Y-Link по исполнениям.
 Y-Link composition by version.
@@ -10951,9 +10894,6 @@ Check the connectors and cables, the routing of the fiber optics
 Проверить, работает ли sync-модуль в другом CPU
 Check whether the sync module works in the other CPU
 
-Если светодиод не горит, связь прервана или света мало: проверить то же самое
-If the LED is off, the link is broken or there is too little light: check the same
-
 Мигание только 3 секунды: ошибка уже прошла, например часы сбросились после потери питания
 Flashing for only 3 seconds: the error is already gone, for example the clock was reset by a power failure
 
@@ -11027,7 +10967,7 @@ Scanner
 <b>Scanner</b>
 
 IP, MAC и имена PROFINET в сети
-IP, MAC and PROFINET names on the network
+IP, MAC and PROFINET names
 
 Нужно приложение «Сканер сети»
 The network scanner app is needed
@@ -11037,3 +10977,114 @@ It runs on a phone with Android 13 or newer and a USB-C network adapter. If it i
 
 На iPhone и компьютере сканера нет: браузер не даёт доступа к сетевой карте.
 There is no scanner on an iPhone or a computer: the browser gives no access to the network adapter.
+
+Вес узлов
+Node weight
+
+при 1,5 Мбит/с: терминал с ответвлением 1,5, штекер 0,1, PG-кабель 0,5. В сегменте в сумме до 25, в группе стоящих вплотную до 5
+at 1.5 Mbit/s: terminal with a spur line 1.5, connector 0.1, PG cable 0.5. Up to 25 in total per segment, up to 5 in a group standing close together
+
+CPU S7-1500, CPU ET&nbsp;200, S7-1200&nbsp;G2 от V4.2
+CPU S7-1500, CPU ET&nbsp;200, S7-1200&nbsp;G2 from V4.2
+
+Диагностическое прерывание модуля, у CPU V6 также sync-модуля
+Diagnostic interrupt of a module, on a V6 CPU also of a sync module
+
+Снятие/установка SM, неверный тип модуля, у CPU V6 также снятие sync-модуля
+SM removed or inserted, wrong module type, on a V6 CPU also a sync module removed
+
+Аппаратная ошибка CPU; до V6 также ошибки передачи по redundant link
+CPU hardware fault; before V6 also transfer errors on the redundant link
+
+Отказ стойки/станции: питание стойки расширения, подсеть PROFIBUS, у CPU V6 также PROFINET, сегмент связи
+Rack or station failure: power of an expansion rack, PROFIBUS subnet, on a V6 CPU also PROFINET, communication segment
+
+DIP-переключатели и режимы. Operating Instructions, 07/2008, A2B00065774O, <a href="https://support.industry.siemens.com/cs/ww/en/view/24164176" target="_blank" rel="noopener">SIOS 24164176</a>, 4.2.3.4: режимы CH2 и CH3.
+DIP switches and modes. Operating Instructions, 07/2008, A2B00065774O, <a href="https://support.industry.siemens.com/cs/ww/en/view/24164176" target="_blank" rel="noopener">SIOS 24164176</a>, 4.2.3.4: modes of CH2 and CH3.
+
+Проверка кабеля, обрыв жил и экрана.
+Cable test, a break of the wires and of the shield.
+
+Таблица 13-4: светодиоды Y-Coupler. Устройство Y-Link.
+Table 13-4: LEDs of the Y-Coupler. Design of the Y-Link.
+
+Потеря резервирования на DP slave, у CPU V6 также на PROFINET IO device
+Loss of redundancy at a DP slave, on a V6 CPU also at a PROFINET IO device
+
+прервана, или света мало
+is broken, or there is too little light
+
+Экран на время проверки отсоединить от земли, иначе его обрыв BT200 не покажет.
+Disconnect the shield from earth for the test, otherwise the BT200 does not show its break.
+
+DIP S0–S7 всех OLM: два канала на одном волокне в одном режиме и так же, как пара линии B. У OLM V4 режим CH2 задают S1 и S2, режим CH3 задают S3 и S4.
+DIP S0–S7 of all OLMs: the two channels on one fibre in the same mode and the same as the pair of line B. On OLM V4 S1 and S2 set the mode of CH2, S3 and S4 the mode of CH3.
+
+Y-Coupler: ON (питание), DP1 (внутренняя шина) и DP2 (подчинённая шина). Слейвы подчинённой шины: BF.
+Y-Coupler: ON (power), DP1 (internal bus) and DP2 (subordinate bus). Slaves of the subordinate bus: BF.
+
+Что показывают ON, DP1 и DP2 на Y-Coupler?
+What do ON, DP1 and DP2 on the Y-Coupler show?
+
+DP1 и DP2 мигают, когда обмен с подчинённой сетью идёт на низкой скорости. Это не ошибка.
+DP1 and DP2 flash when the exchange with the subordinate network runs at a low speed. This is not an error.
+
+ON не горит
+ON is off
+
+Y-Coupler без питания
+Y-Coupler without power
+
+Y-Coupler питается от IM 153-2: проверить 24 В обоих IM.
+The Y-Coupler is powered by the IM 153-2: check 24 V at both IMs.
+
+Питание IM включено, а ON не горит: неисправен внутренний источник IM, заменить IM 153-2.
+The IM has power, but ON is off: the internal power supply of the IM is faulty, replace the IM 153-2.
+
+ON горит, DP1 и DP2 не горят
+ON is on, DP1 and DP2 are off
+
+Обмена с подчинённой шиной нет
+No exchange with the subordinate bus
+
+Сначала штекер и кабель подчинённой шины: вставлен ли штекер, нет ли обрыва.
+First the connector and the cable of the subordinate bus: is the connector plugged in, is there a break.
+
+Затем шинные модули: все ли соединены правильно.
+Then the bus modules: are all of them connected correctly.
+
+Если они в порядке, проверить пару IM 153-2: неисправными могут быть и оба сразу, при этом явных ошибок они не показывают.
+If they are all right, check the pair of IM 153-2: both can be faulty at once and still show no obvious errors.
+
+Горит DP1, не горит DP2
+DP1 is on, DP2 is off
+
+От подчинённой шины нет телеграмм
+No telegrams from the subordinate bus
+
+Штекер подчинённой шины вставлен, терминаторы включены на двух её концах.
+The connector of the subordinate bus is plugged in, the terminators are switched on at both its ends.
+
+Слейвы подчинённой шины: питание, адрес, отвечает ли хотя бы один.
+Slaves of the subordinate bus: power, address, does at least one answer.
+
+DP2 горит или мигает
+DP2 is on or flashes
+
+Посмотреть ON, DP1 и DP2
+Look at ON, DP1 and DP2
+
+ON не горит: питание IM 153-2 или сам IM.
+ON is off: power of the IM 153-2 or the IM itself.
+
+DP2 не горит: штекер, кабель и терминаторы подчинённой шины, затем шинные модули и пара IM.
+DP2 is off: connector, cable and terminators of the subordinate bus, then the bus modules and the pair of IMs.
+
+DP2 горит или мигает: обмен идёт, искать на подчинённой шине и в слейве.
+DP2 is on or flashes: the exchange runs, search on the subordinate bus and in the slave.
+
+Критерий: DP1 и DP2 на Y-Coupler горят или мигают, BF на слейвах погас, в HW Config online слейвы доступны.
+Criterion: DP1 and DP2 on the Y-Coupler are on or flash, BF at the slaves is off, the slaves are accessible in HW Config online.
+
+Аналоговые входы S7-300 выдают 7FFF при переполнении, ошибке и выключенном канале. У S7-1500 при включённой диагностике Wire break 7FFF означает и обрыв, у S7-1200 обрыв всегда даёт 7FFF.
+S7-300 analog inputs give 7FFF at overflow, on an error and for a disabled channel. On the S7-1500 with Wire break diagnostics enabled 7FFF also means a wire break, on the S7-1200 a wire break always gives 7FFF.

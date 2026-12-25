@@ -674,7 +674,7 @@
           s.back === null ? '' : `<span>Вернётся за ≈ <b class="mono">${fmt(s.back)} ${U().n}</b></span>`
         }${over ? '<span class="pill warn">в допуск не укладывается: мешает запаздывание</span>' : ''}`;
       } else if (!s.unstable)
-        v += `<span>Перерегулирование ≈ <b class="mono">${fmt(s.os, 2)} %</b></span><span>Установление ${
+        v += `<span>Перерегулирование ${s.os < 0.1 ? '&lt;' : '≈'} <b class="mono">${s.os < 0.1 ? fmt(0.1) : fmt(s.os, 2)} %</b></span><span>Установление ${
           s.ts !== null ? '≈' : 'дольше'
         } <b class="mono">${fmt(s.ts ?? s.tDist)} ${U().n}</b></span>`;
     } else if (m.none) {
@@ -747,7 +747,7 @@
           os = `${fmt(s.dev, 2)} %`;
           ts = s.back === null ? `&gt; ${fmt(s.H)}` : fmt(s.back);
         } else if (!s.unstable) {
-          os = `${fmt(s.os, 2)} %`;
+          os = s.os < 0.1 ? `&lt; ${fmt(0.1)} %` : `${fmt(s.os, 2)} %`;
           ts = s.ts !== null ? fmt(s.ts) : `&gt; ${fmt(s.tDist)}`;
         }
       }

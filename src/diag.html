@@ -59,13 +59,13 @@
 <tr><td>Отказ модуля SM/FM/CP: прямой доступ / обновление образа</td><td class="c">OB122 / OB85</td><td class="c">EXTF</td><td>Вызов OB, запись в буфер</td></tr>
 <tr><td>Превышено время цикла, ошибка запроса OB, ошибка time-of-day</td><td class="c">OB80</td><td class="c">INTF</td><td><span class="pill bad">STOP</span></td></tr>
 <tr><td>Блок питания: батарея, резервное напряжение, 24 В</td><td class="c">OB81</td><td class="c">EXTF</td><td><span class="pill good">RUN</span></td></tr>
-<tr><td>Диагностическое прерывание</td><td class="c">OB82</td><td class="c">EXTF</td><td><span class="pill bad">STOP</span></td></tr>
-<tr><td>Снятие/установка SM, неверный тип модуля</td><td class="c">OB83</td><td class="c">EXTF</td><td><span class="pill bad">STOP</span></td></tr>
+<tr><td>Диагностическое прерывание модуля, у CPU V6 также sync-модуля</td><td class="c">OB82</td><td class="c">EXTF</td><td><span class="pill bad">STOP</span></td></tr>
+<tr><td>Снятие/установка SM, неверный тип модуля, у CPU V6 также снятие sync-модуля</td><td class="c">OB83</td><td class="c">EXTF</td><td><span class="pill bad">STOP</span></td></tr>
 <tr><td>Ошибка резервирования I/O: отказ DP master, потеря резервирования на DP slave</td><td class="c">OB70</td><td class="c">REDF</td><td><span class="pill good">RUN</span></td></tr>
 <tr><td>Ошибка резервирования CPU: один CPU выпал, смена master, ошибка sync-модуля</td><td class="c">OB72</td><td class="c">EXTF</td><td><span class="pill good">RUN</span></td></tr>
-<tr><td>Аппаратная ошибка CPU; ошибки передачи по redundant link</td><td class="c">OB84</td><td class="c">INTF</td><td><span class="pill good">RUN</span></td></tr>
+<tr><td>Аппаратная ошибка CPU; до V6 также ошибки передачи по redundant link</td><td class="c">OB84</td><td class="c">INTF</td><td><span class="pill good">RUN</span></td></tr>
 <tr><td>Класс приоритета без OB, instance DB SFB</td><td class="c">OB85</td><td class="c">INTF</td><td><span class="pill bad">STOP</span></td></tr>
-<tr><td>Отказ стойки/станции: питание стойки расширения, подсеть PROFIBUS, сегмент связи</td><td class="c">OB86</td><td class="c">EXTF</td><td><span class="pill bad">STOP</span></td></tr>
+<tr><td>Отказ стойки/станции: питание стойки расширения, подсеть PROFIBUS, у CPU V6 также PROFINET, сегмент связи</td><td class="c">OB86</td><td class="c">EXTF</td><td><span class="pill bad">STOP</span></td></tr>
 <tr><td>Ошибка связи (синхронизация времени, доступ к DB)</td><td class="c">OB87</td><td class="c">INTF</td><td><span class="pill good">RUN</span></td></tr>
 <tr><td>Прерывание выполнения (глубина вложенности, стеки, локальные данные)</td><td class="c">OB88</td><td class="c">INTF</td><td><span class="pill bad">STOP</span></td></tr>
 <tr><td>Ошибка программы</td><td class="c">OB121</td><td class="c">INTF</td><td><span class="pill bad">STOP</span></td></tr>

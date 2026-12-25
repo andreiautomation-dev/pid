@@ -58,6 +58,12 @@ function data() {
     walk(r.flow);
     for (const h of Object.keys(r.hyp)) if (!used.has(h)) E('never checked: ' + h);
   }
+  /* tables of the manuals: every state of an OK LED has a meaning, the Y coupler has five of them */
+  for (const k of ['LINK1 OK', 'LINK2 OK'])
+    for (const v of ['on', 'fl', 'off']) if (!DEV.s7400h6.rules.some((r) => r.l[k] === v)) errs.push(`s7400h6: ${k}=${v} without a rule`);
+  const y = JSON.stringify(SCN['ylink-lower']);
+  for (const x of ['ON не горит', 'ON горит, DP1 и DP2 не горят', 'Горит DP1, не горит DP2', 'DP2 горит или мигает'])
+    if (!y.includes(x)) errs.push('ylink-lower: no answer ' + x);
   ok(`данные: ${Object.keys(DEV).length} устройств, ${Object.keys(SCN).length} маршрутов, ссылки и уровни`, !errs.length, errs.join('; '));
   const all = ['diag.html', 'diag_data.js', 'diag_routes.js'].map(src).join('\n'),
     trace = all.match(/https?:|SIOS|\u0440\u0430\u0437\u0434\.|\b\d{1,2}\.\d{1,2}\.(?:20)?\d\d\b|A5E\d{5}|claude/gi);

@@ -43,6 +43,14 @@ const ok = (n, c, x = '') => {
     ['', 393, 851],
     ['', 412, 915],
     ['', 1280, 800],
+    /* a phone on its side, half of a screen */
+    ['', 740, 360],
+    ['en.html', 740, 360],
+    ['', 844, 390],
+    ['', 667, 375],
+    ['', 568, 320],
+    ['', 393, 500],
+    ['en.html', 393, 500],
   ]) {
     const p = await open(f, w, h);
     const r = await p.evaluate(() => ({
@@ -51,14 +59,25 @@ const ok = (n, c, x = '') => {
         .filter((e) => e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== 'inline')
         .map((e) => e.textContent.trim()),
       low: [...document.querySelectorAll('.tile')].filter((e) => e.scrollHeight > e.clientHeight + 1).map((e) => e.textContent.trim()),
+      /* the words stay inside their tile, a grid can press it lower than they are */
+      out: [...document.querySelectorAll('.tile')]
+        .filter((t) => {
+          const a = t.getBoundingClientRect();
+          return [...t.querySelectorAll('b, span')].some((e) => {
+            const q = e.getBoundingClientRect();
+            return q.height && (q.top < a.top || q.bottom > a.bottom + 0.5 || q.right > a.right);
+          });
+        })
+        .map((t) => t.textContent.trim()),
       curve:
+        !document.querySelector('.tile.main svg').getClientRects().length ||
         document.querySelector('.tile.main svg').getBoundingClientRect().left >
-        Math.max(...[...document.querySelectorAll('.tile.main :is(b, span)')].map((e) => e.getBoundingClientRect().right)),
+          Math.max(...[...document.querySelectorAll('.tile.main :is(b, span)')].map((e) => e.getBoundingClientRect().right)),
       last: document.querySelector('.tile:last-child').getBoundingClientRect().bottom <= innerHeight,
     }));
     ok(
       `${f || 'ru'} ${w}×${h}: всё меню на одном экране`,
-      (await seen(p)) === 'home' && !r.over && !r.cut.length && !r.low.length && r.curve && r.last,
+      (await seen(p)) === 'home' && !r.over && !r.cut.length && !r.low.length && !r.out.length && r.curve && r.last,
       JSON.stringify(r),
     );
     if (axe && w === 360 && h === 640) {

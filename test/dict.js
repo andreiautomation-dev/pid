@@ -111,6 +111,8 @@ const CASES = [
     (await cmds()).slice(0, 2).join() === 'SE,SD,таймер, задержка включения,SV,SE,таймер, продлённый импульс',
     (await cmds()).slice(0, 3).join(' / '),
   );
+  await type('AWL');
+  ok('AWL: вся таблица команд', (await cmds()).length === CMDS.length, (await cmds()).length);
   await type('spb');
   ok('spb: сначала SPB', (await cmds())[0][1] === 'JC' && (await cmds()).length === 6, (await cmds()).join(' / '));
   await type('насос');
