@@ -3267,9 +3267,51 @@ window.addEventListener('error', function (e) {
   </table></div>
 
     </div></details>
-    <details class="acc" id="siemens"><summary><span>Куда вводить в Siemens<small>PID_Compact, PID_3Step, CONT_C и PCS 7: имена параметров, единицы, ваши числа</small></span></summary><div class="acc-body">
+    <details class="acc" id="siemens"><summary><span>Куда вводить в Siemens<small>PID_Compact, PID_3Step, CONT_C и PCS 7: ваши числа, пересчёт готовых Kp, Ki и PB</small></span></summary><div class="acc-body">
+      <div class="seg" role="group" aria-label="Откуда коэффициенты">
+        <button type="button" data-from="calc">Из «Настройки»</button>
+        <button type="button" data-from="own">Свои K<sub>p</sub>, K<sub>i</sub>, PB</button>
+      </div>
+      <div class="card" data-for="from=own">
+        <div class="seg" role="group" aria-label="Форма записи">
+          <button type="button" data-kind="isa">K<sub>p</sub>, T<sub>i</sub>, T<sub>d</sub></button>
+          <button type="button" data-kind="par">K<sub>p</sub>, K<sub>i</sub>, K<sub>d</sub></button>
+          <button type="button" data-kind="pb">PB, T<sub>i</sub>, T<sub>d</sub></button>
+        </div>
+        <div class="seg" role="group" aria-label="Время">
+          <button type="button" data-time="s">Время, с</button>
+          <button type="button" data-time="min">Время, мин</button>
+        </div>
+        <div class="sig3" data-for="kind=isa">
+          <label class="fl" for="oK"><b>K<sub>p</sub></b><input type="text" inputmode="decimal" autocomplete="off" id="oK"></label>
+          <label class="fl" for="oTi"><b>T<sub>i</sub></b><input type="text" inputmode="decimal" autocomplete="off" id="oTi"></label>
+          <label class="fl" for="oTd"><b>T<sub>d</sub></b><input type="text" inputmode="decimal" autocomplete="off" id="oTd"></label>
+        </div>
+        <div class="sig3" data-for="kind=par">
+          <label class="fl" for="oKp"><b>K<sub>p</sub></b><input type="text" inputmode="decimal" autocomplete="off" id="oKp"></label>
+          <label class="fl" for="oKi"><b>K<sub>i</sub></b><input type="text" inputmode="decimal" autocomplete="off" id="oKi"></label>
+          <label class="fl" for="oKd"><b>K<sub>d</sub></b><input type="text" inputmode="decimal" autocomplete="off" id="oKd"></label>
+        </div>
+        <div class="sig3" data-for="kind=pb">
+          <label class="fl" for="oPb"><b>PB, %</b><input type="text" inputmode="decimal" autocomplete="off" id="oPb"></label>
+          <label class="fl" for="oPi"><b>T<sub>i</sub></b><input type="text" inputmode="decimal" autocomplete="off" id="oPi"></label>
+          <label class="fl" for="oPd"><b>T<sub>d</sub></b><input type="text" inputmode="decimal" autocomplete="off" id="oPd"></label>
+        </div>
+        <div class="seg" role="group" aria-label="Масштаб усиления" id="oScale">
+          <button type="button" data-scale="pct">K<sub>p</sub> в % на %</button>
+          <button type="button" data-scale="unit">K<sub>p</sub> в % на ед. PV</button>
+        </div>
+        <div class="duo">
+          <label class="fl" for="oLo"><b>PV, минимум</b><input type="text" inputmode="decimal" autocomplete="off" id="oLo"></label>
+          <label class="fl" for="oHi"><b>PV, максимум</b><input type="text" inputmode="decimal" autocomplete="off" id="oHi"></label>
+        </div>
+        <div class="seg" role="group" aria-label="Действие объекта">
+          <button type="button" data-act="up">Выход ↑, PV ↑</button>
+          <button type="button" data-act="down">Выход ↑, PV ↓</button>
+        </div>
+      </div>
       <p id="siNote"></p>
-      <div class="card">
+      <div class="card" data-for="from=calc">
         <h4>Масштаб K<sub>p</sub>: здесь ошибаются чаще всего</h4>
         <p>Блоки понимают K<sub>p</sub> по-разному: в % выхода на единицу PV (%/ед.) или на % её шкалы (%/%). Если PV в «Настройке» введена не в тех единицах, контур будет во много раз резче или вялее расчёта.</p>
         <div class="tw"><table class="par">
@@ -3304,6 +3346,8 @@ window.addEventListener('error', function (e) {
         <p class="note">S7-1500, а на S7-300/400 это FB 41 и SFB 41. Время в формате TIME.</p>
         <div class="tw"><table class="par"><thead><tr><th>Параметр</th><th>Значение</th><th>Пояснение</th></tr></thead><tbody>
           <tr><td class="f">GAIN</td><td class="f" data-v="signed">—</td><td>K<sub>p</sub>, % выхода на единицу PV_IN; для обратного действия со знаком минус</td></tr>
+          <tr data-for="from=own"><td class="f">GAIN при PV_PER</td><td class="f" data-v="share">—</td><td>вместо GAIN выше, если PVPER_ON = TRUE и PV_FAC = 1: PV внутри блока в % шкалы</td></tr>
+          <tr><td class="f">I_SEL</td><td class="f" data-v="isel">—</td><td>включает I; по умолчанию TRUE</td></tr>
           <tr><td class="f">TI</td><td class="f" data-v="tiT">—</td><td>T<sub>i</sub>, не меньше CYCLE</td></tr>
           <tr><td class="f">TD</td><td class="f" data-v="tdT">—</td><td>T<sub>d</sub>, не меньше CYCLE</td></tr>
           <tr><td class="f">TM_LAG</td><td class="f" data-v="lagT">—</td><td>фильтр D, равен T<sub>d</sub>/N, не меньше CYCLE/2</td></tr>
@@ -3318,6 +3362,7 @@ window.addEventListener('error', function (e) {
         <p class="note">Advanced Process Library. Время в секундах.</p>
         <div class="tw"><table class="par"><thead><tr><th>Параметр</th><th>Значение</th><th>Пояснение</th></tr></thead><tbody>
           <tr><td class="f">Gain</td><td class="f" data-v="gain">—</td><td>K<sub>p</sub>, % выхода на единицу PV</td></tr>
+          <tr data-for="from=own"><td class="f">Gain при NormPV</td><td class="f" data-v="part">—</td><td>вместо Gain выше, если в NormPV шкала PV, а в NormMV 0…100</td></tr>
           <tr><td class="f">TI</td><td class="f" data-v="ti">—</td><td>T<sub>i</sub>; 0 отключает I</td></tr>
           <tr><td class="f">TD</td><td class="f" data-v="td">—</td><td>T<sub>d</sub>; 0 отключает D</td></tr>
           <tr><td class="f">DiffGain</td><td class="f" data-v="dgain">—</td><td>фильтр D, равен N, от 1 до 10; по умолчанию 5</td></tr>
@@ -3329,7 +3374,7 @@ window.addEventListener('error', function (e) {
         <h4>PCS 7: CTRL_PID</h4>
         <p class="note">Прежняя PCS 7 Standard Library. Время в секундах.</p>
         <div class="tw"><table class="par"><thead><tr><th>Параметр</th><th>Значение</th><th>Пояснение</th></tr></thead><tbody>
-          <tr><td class="f">GAIN</td><td class="f" data-v="signed">—</td><td>K<sub>p</sub>, % на %; для обратного действия со знаком минус</td></tr>
+          <tr><td class="f">GAIN</td><td class="f" data-v="share">—</td><td>K<sub>p</sub>, % на %; для обратного действия со знаком минус</td></tr>
           <tr><td class="f">TN</td><td class="f" data-v="ti">—</td><td>T<sub>i</sub>; 0 отключает I</td></tr>
           <tr><td class="f">TV</td><td class="f" data-v="td">—</td><td>T<sub>d</sub>; 0 отключает D</td></tr>
           <tr><td class="f">TM_LAG</td><td class="f" data-v="lag">—</td><td>фильтр D, равен T<sub>d</sub>/N, не меньше SAMPLE_T/2</td></tr>
@@ -5587,7 +5632,7 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
     <h3>Куда вводить в Siemens</h3>
     <ul class="docs">
       <li><b>S7-1200, S7-1500 PID control</b><span>Function Manual, 09/2016, A5E35300227-AB, <a href="https://support.industry.siemens.com/cs/ww/en/view/108210036" target="_blank" rel="noopener">SIOS 108210036</a></span>
-        <p>PID_Compact, PID_3Step, CONT_C. Дополнительно онлайн-справка TIA Portal V21.</p></li>
+        <p>PID_Compact, PID_3Step, CONT_C. Дополнительно онлайн-справка TIA Portal V21: Description of PID_Compact V3 (форма регулятора, единицы), Static tags of PID_Compact (Gain, Ti, Td, InvertControl), Input parameter CONT_C, How CONT_C works (PV_PER, PV_FAC).</p></li>
       <li><b>PCS 7 Advanced Process Library V9.1</b><span>Function Manual, 01/2021</span></li>
       <li><b>PCS 7 Standard Library V7.1</b><span>Function Manual, 03/2009</span></li>
     </ul>
@@ -6602,7 +6647,7 @@ textarea {
       <button class="switch" id="awake" type="button" role="switch" aria-checked="false" aria-labelledby="awakeT"></button>
     </div>
     <div class="m-item m-line">
-      <span>Наладчик<small>Версия 1.35 (25.12.2026)</small><small id="updateMsg" role="status"></small></span>
+      <span>Наладчик<small>Версия 1.36 (25.12.2026)</small><small id="updateMsg" role="status"></small></span>
       <button class="btn" id="update" type="button" hidden>Проверить</button>
     </div>
     <div class="m-item">
@@ -9452,13 +9497,18 @@ window.pidFind = (() => {
 })();
 </script>
 <script>
-/* The section "Куда вводить в Siemens": the last result of the calculator in the notation of the blocks */
+/* The section "Куда вводить в Siemens": the last result of the calculator, or coefficients of another controller, in the notation of the blocks */
 {
   const box = document.getElementById('siemens'),
     note = document.getElementById('siNote'),
-    code = document.getElementById('siCode');
+    code = document.getElementById('siCode'),
+    KEY = 'pid-siemens',
+    app = window.pidApp,
+    now = { from: 'calc', kind: 'isa', time: 's', scale: 'pct', act: 'up' },
+    /* The same controller in the three notations */
+    START = { oK: '2', oTi: '40', oTd: '0', oKp: '2', oKi: '0.05', oKd: '0', oPb: '50', oPi: '40', oPd: '0', oLo: '0', oHi: '100' };
   /* A REAL as TIA Portal shows it: a point and at least one decimal */
-  const round = (x) => Number(window.pidTune.fmt(x).replace(',', '.'));
+  const round = (x) => (now.from === 'own' ? +x.toPrecision(6) : Number(window.pidTune.fmt(x).replace(',', '.')));
   const real = (x) => {
     const s = String(round(x));
     return /[.e]/.test(s) ? s : s + '.0';
@@ -9481,6 +9531,30 @@ window.pidFind = (() => {
     return 'T#' + (out.join('_') || '0ms');
   };
 
+  /* C = Kp · (1 + 1/(Ti·s) + Td·s) in % per unit of PV; without an integral Ti is infinite */
+  function own() {
+    const field = (id, good) => {
+      const e = document.getElementById(id),
+        x = window.pidTune.toNum(e.value);
+      if (good(x)) e.removeAttribute('aria-invalid');
+      else e.setAttribute('aria-invalid', 'true');
+      return good(x) ? x : NaN;
+    };
+    const [a, b, c] = { isa: ['oK', 'oTi', 'oTd'], par: ['oKp', 'oKi', 'oKd'], pb: ['oPb', 'oPi', 'oPd'] }[now.kind],
+      gain = field(a, (x) => x > 0),
+      i = field(b, (x) => x >= 0),
+      d = field(c, (x) => x >= 0),
+      lo = field('oLo', isFinite),
+      span = field('oHi', (x) => x > lo) - lo,
+      par = now.kind === 'par',
+      Kp = now.kind === 'pb' ? 100 / gain : gain,
+      perUnit = now.kind !== 'pb' && now.scale === 'unit' ? 1 : 100 / span,
+      p = { Kp: Kp * perUnit, Ti: i ? (par ? gain / i : i) : Infinity, Td: par ? d / gain : d };
+    if (isNaN(p.Kp + i + p.Td + span)) return null;
+    /* N = 5: the filter that PID_Compact and PIDConL have by default */
+    return { p, unit: now.time, m: { N: 5, sign: now.act === 'up' ? 1 : -1 }, share: (p.Kp * span) / 100 };
+  }
+
   function values(r) {
     const sec = { s: 1, min: 60, h: 3600 }[r.unit],
       { Kp, Td } = r.p,
@@ -9492,22 +9566,25 @@ window.pidFind = (() => {
       bool = (x) => (x ? 'TRUE' : 'FALSE'),
       onlyD = (x) => (d ? x : '—');
     /* CONT_C: TI and TD not below CYCLE, TM_LAG not below CYCLE/2 */
-    const least = d ? Math.min(ti, td, (2 * td) / N) : ti,
+    const least = Math.min(ti || Infinity, ...(d ? [td, (2 * td) / N] : [])),
       cycle = [100, 50, 20, 10, 5, 2].find((c) => least * 1000 >= c) || 1;
     return {
       gain: real(Kp),
       signed: real(back ? -Kp : Kp),
+      part: real(r.share ?? Kp),
+      share: real((back ? -1 : 1) * (r.share ?? Kp)),
       ti: real(ti),
       td: real(td),
       ratio: onlyD(real(1 / N)),
       dgain: onlyD(real(Math.min(N, 10))),
       lag: onlyD(real(td / N)),
-      tiT: time(ti),
+      tiT: ti ? time(ti) : '—',
       tdT: onlyD(time(td)),
       lagT: onlyD(time(td / N)),
       cycle: time(cycle / 1000),
       dw: onlyD('0.0'),
       fb: onlyD('1'),
+      isel: bool(ti),
       dsel: bool(d),
       inv: bool(back),
       neg: back ? '1' : '0',
@@ -9533,7 +9610,12 @@ END_IF;
             SP_INT := #setpoint,
             PV_IN := #processValue,
             GAIN := ${v.signed},
-            TI := ${v.tiT},${
+            I_SEL := ${v.isel},${
+              v.tiT === '—'
+                ? ''
+                : `
+            TI := ${v.tiT},`
+            }${
               v.tdT === '—'
                 ? ''
                 : `
@@ -9546,9 +9628,13 @@ END_IF;
 
   function fill() {
     if (!box.open) return;
-    const r = window.pidTune.result(),
+    const mine = now.from === 'own',
+      r = mine ? own() : window.pidTune.result(),
       v = r && values(r);
     for (const e of box.querySelectorAll('[data-v]')) e.textContent = v ? v[e.dataset.v] : '—';
+    app.choose('siemens', now);
+    document.getElementById('oScale').hidden = now.kind === 'pb';
+    note.hidden = mine;
     note.textContent = v
       ? (r.example
           ? 'Пока это числа примера. Введите свои данные во вкладке «Настройка».'
@@ -9558,6 +9644,29 @@ END_IF;
     code.parentElement.hidden = !v;
     if (v) code.textContent = program(v);
   }
+  function change() {
+    fill();
+    try {
+      localStorage.setItem(
+        KEY,
+        JSON.stringify({ ...now, v: Object.fromEntries(Object.keys(START).map((id) => [id, document.getElementById(id).value])) }),
+      );
+    } catch (e) {}
+  }
+  app.choices('siemens', now, change);
+  for (const id in START) document.getElementById(id).value = START[id].replace('.', app.dec);
+  try {
+    const d = JSON.parse(localStorage.getItem(KEY));
+    app.chosen('siemens', now, d);
+    for (const id in START) if (typeof d.v[id] === 'string') document.getElementById(id).value = d.v[id];
+  } catch (e) {}
+  for (const id in START) document.getElementById(id).addEventListener('input', change);
+  app.minus(...['oLo', 'oHi'].map((id) => document.getElementById(id)));
+  /* The link next to a result leads to the numbers of this result */
+  document.querySelector('.res-btns a').addEventListener('click', () => {
+    now.from = 'calc';
+    change();
+  });
   box.addEventListener('toggle', fill);
   fill(); /* a link may have opened it already */
   document.addEventListener('pid-result', fill);
@@ -19053,7 +19162,7 @@ window.pidApp.start();
 <script>
 /* The site as an installed app: opens without a network, takes a new version in the background */
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-  const sw = navigator.serviceWorker, bar = document.getElementById('newVer'), build = '4257b48e01f9';
+  const sw = navigator.serviceWorker, bar = document.getElementById('newVer'), build = '8d96fd10a341';
   let checked = Date.now();
   bar.querySelector('button').addEventListener('click', () => location.reload()); /* the inputs are saved, nothing is lost */
   /* The page compares its build with the one that is ready for the next start. The event alone is not enough:
@@ -19221,6 +19330,7 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
         'pid-types',
         'pid-wiring',
         'pid-tools',
+        'pid-siemens',
         'pid-proto',
         'pid-codes',
         'pid-nets',

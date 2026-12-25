@@ -327,9 +327,51 @@ window.addEventListener('error', function (e) {
   </table></div>
 
     </div></details>
-    <details class="acc" id="siemens"><summary><span>Куда вводить в Siemens<small>PID_Compact, PID_3Step, CONT_C и PCS 7: имена параметров, единицы, ваши числа</small></span></summary><div class="acc-body">
+    <details class="acc" id="siemens"><summary><span>Куда вводить в Siemens<small>PID_Compact, PID_3Step, CONT_C и PCS 7: ваши числа, пересчёт готовых Kp, Ki и PB</small></span></summary><div class="acc-body">
+      <div class="seg" role="group" aria-label="Откуда коэффициенты">
+        <button type="button" data-from="calc">Из «Настройки»</button>
+        <button type="button" data-from="own">Свои K<sub>p</sub>, K<sub>i</sub>, PB</button>
+      </div>
+      <div class="card" data-for="from=own">
+        <div class="seg" role="group" aria-label="Форма записи">
+          <button type="button" data-kind="isa">K<sub>p</sub>, T<sub>i</sub>, T<sub>d</sub></button>
+          <button type="button" data-kind="par">K<sub>p</sub>, K<sub>i</sub>, K<sub>d</sub></button>
+          <button type="button" data-kind="pb">PB, T<sub>i</sub>, T<sub>d</sub></button>
+        </div>
+        <div class="seg" role="group" aria-label="Время">
+          <button type="button" data-time="s">Время, с</button>
+          <button type="button" data-time="min">Время, мин</button>
+        </div>
+        <div class="sig3" data-for="kind=isa">
+          <label class="fl" for="oK"><b>K<sub>p</sub></b><input type="text" inputmode="decimal" autocomplete="off" id="oK"></label>
+          <label class="fl" for="oTi"><b>T<sub>i</sub></b><input type="text" inputmode="decimal" autocomplete="off" id="oTi"></label>
+          <label class="fl" for="oTd"><b>T<sub>d</sub></b><input type="text" inputmode="decimal" autocomplete="off" id="oTd"></label>
+        </div>
+        <div class="sig3" data-for="kind=par">
+          <label class="fl" for="oKp"><b>K<sub>p</sub></b><input type="text" inputmode="decimal" autocomplete="off" id="oKp"></label>
+          <label class="fl" for="oKi"><b>K<sub>i</sub></b><input type="text" inputmode="decimal" autocomplete="off" id="oKi"></label>
+          <label class="fl" for="oKd"><b>K<sub>d</sub></b><input type="text" inputmode="decimal" autocomplete="off" id="oKd"></label>
+        </div>
+        <div class="sig3" data-for="kind=pb">
+          <label class="fl" for="oPb"><b>PB, %</b><input type="text" inputmode="decimal" autocomplete="off" id="oPb"></label>
+          <label class="fl" for="oPi"><b>T<sub>i</sub></b><input type="text" inputmode="decimal" autocomplete="off" id="oPi"></label>
+          <label class="fl" for="oPd"><b>T<sub>d</sub></b><input type="text" inputmode="decimal" autocomplete="off" id="oPd"></label>
+        </div>
+        <div class="seg" role="group" aria-label="Масштаб усиления" id="oScale">
+          <button type="button" data-scale="pct">K<sub>p</sub> в % на %</button>
+          <button type="button" data-scale="unit">K<sub>p</sub> в % на ед. PV</button>
+        </div>
+        <div class="duo">
+          <label class="fl" for="oLo"><b>PV, минимум</b><input type="text" inputmode="decimal" autocomplete="off" id="oLo"></label>
+          <label class="fl" for="oHi"><b>PV, максимум</b><input type="text" inputmode="decimal" autocomplete="off" id="oHi"></label>
+        </div>
+        <div class="seg" role="group" aria-label="Действие объекта">
+          <button type="button" data-act="up">Выход ↑, PV ↑</button>
+          <button type="button" data-act="down">Выход ↑, PV ↓</button>
+        </div>
+      </div>
       <p id="siNote"></p>
-      <div class="card">
+      <div class="card" data-for="from=calc">
         <h4>Масштаб K<sub>p</sub>: здесь ошибаются чаще всего</h4>
         <p>Блоки понимают K<sub>p</sub> по-разному: в % выхода на единицу PV (%/ед.) или на % её шкалы (%/%). Если PV в «Настройке» введена не в тех единицах, контур будет во много раз резче или вялее расчёта.</p>
         <div class="tw"><table class="par">
@@ -364,6 +406,8 @@ window.addEventListener('error', function (e) {
         <p class="note">S7-1500, а на S7-300/400 это FB 41 и SFB 41. Время в формате TIME.</p>
         <div class="tw"><table class="par"><thead><tr><th>Параметр</th><th>Значение</th><th>Пояснение</th></tr></thead><tbody>
           <tr><td class="f">GAIN</td><td class="f" data-v="signed">—</td><td>K<sub>p</sub>, % выхода на единицу PV_IN; для обратного действия со знаком минус</td></tr>
+          <tr data-for="from=own"><td class="f">GAIN при PV_PER</td><td class="f" data-v="share">—</td><td>вместо GAIN выше, если PVPER_ON = TRUE и PV_FAC = 1: PV внутри блока в % шкалы</td></tr>
+          <tr><td class="f">I_SEL</td><td class="f" data-v="isel">—</td><td>включает I; по умолчанию TRUE</td></tr>
           <tr><td class="f">TI</td><td class="f" data-v="tiT">—</td><td>T<sub>i</sub>, не меньше CYCLE</td></tr>
           <tr><td class="f">TD</td><td class="f" data-v="tdT">—</td><td>T<sub>d</sub>, не меньше CYCLE</td></tr>
           <tr><td class="f">TM_LAG</td><td class="f" data-v="lagT">—</td><td>фильтр D, равен T<sub>d</sub>/N, не меньше CYCLE/2</td></tr>
@@ -378,6 +422,7 @@ window.addEventListener('error', function (e) {
         <p class="note">Advanced Process Library. Время в секундах.</p>
         <div class="tw"><table class="par"><thead><tr><th>Параметр</th><th>Значение</th><th>Пояснение</th></tr></thead><tbody>
           <tr><td class="f">Gain</td><td class="f" data-v="gain">—</td><td>K<sub>p</sub>, % выхода на единицу PV</td></tr>
+          <tr data-for="from=own"><td class="f">Gain при NormPV</td><td class="f" data-v="part">—</td><td>вместо Gain выше, если в NormPV шкала PV, а в NormMV 0…100</td></tr>
           <tr><td class="f">TI</td><td class="f" data-v="ti">—</td><td>T<sub>i</sub>; 0 отключает I</td></tr>
           <tr><td class="f">TD</td><td class="f" data-v="td">—</td><td>T<sub>d</sub>; 0 отключает D</td></tr>
           <tr><td class="f">DiffGain</td><td class="f" data-v="dgain">—</td><td>фильтр D, равен N, от 1 до 10; по умолчанию 5</td></tr>
@@ -389,7 +434,7 @@ window.addEventListener('error', function (e) {
         <h4>PCS 7: CTRL_PID</h4>
         <p class="note">Прежняя PCS 7 Standard Library. Время в секундах.</p>
         <div class="tw"><table class="par"><thead><tr><th>Параметр</th><th>Значение</th><th>Пояснение</th></tr></thead><tbody>
-          <tr><td class="f">GAIN</td><td class="f" data-v="signed">—</td><td>K<sub>p</sub>, % на %; для обратного действия со знаком минус</td></tr>
+          <tr><td class="f">GAIN</td><td class="f" data-v="share">—</td><td>K<sub>p</sub>, % на %; для обратного действия со знаком минус</td></tr>
           <tr><td class="f">TN</td><td class="f" data-v="ti">—</td><td>T<sub>i</sub>; 0 отключает I</td></tr>
           <tr><td class="f">TV</td><td class="f" data-v="td">—</td><td>T<sub>d</sub>; 0 отключает D</td></tr>
           <tr><td class="f">TM_LAG</td><td class="f" data-v="lag">—</td><td>фильтр D, равен T<sub>d</sub>/N, не меньше SAMPLE_T/2</td></tr>

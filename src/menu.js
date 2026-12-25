@@ -124,6 +124,7 @@
         'pid-types',
         'pid-wiring',
         'pid-tools',
+        'pid-siemens',
         'pid-proto',
         'pid-codes',
         'pid-nets',

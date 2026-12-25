@@ -246,6 +246,160 @@ const n = (s) =>
     ok('пример назван примером', /примера/.test(await q.textContent('#siNote')) && /пример:/.test(await q.textContent('#verdict')));
   };
 
+  /* Ready coefficients of another controller in the blocks. The expected numbers are worked out by hand */
+  const own = async () => {
+    const p = await open(TEL, page + '#siemens');
+    const pick = (x) => p.click(`#siemens [data-${x}]`);
+    const read = () =>
+      p.evaluate(() =>
+        Object.fromEntries(
+          [...document.querySelectorAll('#siemens [data-v]')]
+            .filter((e) => e.getClientRects().length)
+            .map((e) => [e.dataset.v, e.textContent]),
+        ),
+      );
+    const check = async (name, want) => {
+      const v = await read(),
+        c = await p.textContent('#siCode'),
+        wrong = Object.keys(want).filter((k) => v[k] !== want[k]);
+      ok(
+        'свои: ' + name,
+        !wrong.length &&
+          c.includes(`Gain := ${v.gain};`) &&
+          c.includes(`GAIN := ${v.signed},`) &&
+          c.includes(`I_SEL := ${v.isel},`) &&
+          c.includes('TI :=') === (v.tiT !== '—') &&
+          c.includes('TD :=') === (v.tdT !== '—'),
+        wrong.map((k) => `${k} ${v[k]} вместо ${want[k]}`).join() || c,
+      );
+    };
+    ok('сначала числа из «Настройки»', (await p.isHidden('#oK')) && (await p.isVisible('#siNote')) && !('part' in (await read())));
+    await pick('from=own');
+    const start = { gain: '2.0', ti: '40.0', td: '0.0', tiT: 'T#40s', tdT: '—', isel: 'TRUE', dsel: 'FALSE', share: '2.0' };
+    for (const k of ['isa', 'par', 'pb']) {
+      await pick('kind=' + k);
+      await check('исходные ' + k, start);
+    }
+    /* Kp 1.5 % per %, Ki 0.6 1/min, Kd 0.25 min, 0…200 °C: Ti = 1.5 / 0.6 = 2.5 min, Td = 0.25 / 1.5 min = 10 s */
+    await pick('kind=par');
+    await pick('time=min');
+    await set(p, { oKp: '1,5', oKi: '0,6', oKd: '0,25', oLo: '0', oHi: '200' });
+    await check('Kp, Ki, Kd в минутах', {
+      gain: '0.75',
+      signed: '0.75',
+      share: '1.5',
+      part: '1.5',
+      ti: '150.0',
+      td: '10.0',
+      tiT: 'T#2m_30s',
+      tdT: 'T#10s',
+      lagT: 'T#2s',
+      ratio: '0.2',
+      dgain: '5.0',
+      inv: 'FALSE',
+      neg: '0',
+      dsel: 'TRUE',
+    });
+    /* PB 40 % is 2.5 % per %; −50…150 °C is 200 units */
+    await pick('kind=pb');
+    await pick('act=down');
+    await set(p, { oPb: '40', oPi: '1,5', oPd: '0', oLo: '−50', oHi: '150' });
+    await check('PB, обратное действие', {
+      gain: '1.25',
+      signed: '-1.25',
+      share: '-2.5',
+      part: '2.5',
+      ti: '90.0',
+      tiT: 'T#1m_30s',
+      tdT: '—',
+      inv: 'TRUE',
+      neg: '1',
+    });
+    ok('у PB масштаб один', !(await p.isVisible('#oScale')));
+    await pick('kind=isa');
+    await pick('time=s');
+    await pick('scale=unit');
+    await pick('act=up');
+    await set(p, { oK: '0,8', oTi: '12,345', oTd: '0,5', oLo: '0', oHi: '16' });
+    await check('Kp на единицу PV', {
+      gain: '0.8',
+      signed: '0.8',
+      share: '0.128',
+      ti: '12.345',
+      tiT: 'T#12s_345ms',
+      tdT: 'T#500ms',
+      lagT: 'T#100ms',
+    });
+    await set(p, { oTi: '0', oTd: '0' });
+    await check('только P', { gain: '0.8', ti: '0.0', tiT: '—', isel: 'FALSE', dsel: 'FALSE', cycle: 'T#100ms' });
+    await set(p, { oTi: '60' });
+    for (const [id, x, back] of [
+      ['oK', '0', '2'],
+      ['oK', '-2', '2'],
+      ['oTi', '-1', '60'],
+      ['oTd', 'x', '0'],
+      ['oHi', '0', '100'],
+      ['oLo', '', '0'],
+    ]) {
+      await set(p, { [id]: x });
+      const v = await read(),
+        shown = await p.isVisible('#siCode');
+      ok(
+        `свои: ${id} = «${x}» это ошибка`,
+        Object.values(v).every((t) => t === '—') &&
+          !shown &&
+          !!(await p.$(`#siemens [aria-invalid=true]:visible`)) &&
+          ((await p.getAttribute('#' + id, 'aria-invalid')) === 'true' || id === 'oLo'),
+        JSON.stringify(v),
+      );
+      await set(p, { [id]: back });
+    }
+    ok('ошибка исправлена', (await read()).gain === '2.0' && !(await p.$('#siemens [aria-invalid=true]:visible')));
+    for (const width of [320, 360, 412, 1280]) {
+      await p.setViewportSize({ width, height: 740 });
+      const out = await p.evaluate(() => {
+        const r = document.documentElement.scrollWidth > innerWidth ? ['шире экрана'] : [];
+        for (const e of document.querySelectorAll('#siemens :is(button, label b, .tw)'))
+          if (e.getClientRects().length && e.scrollWidth > e.clientWidth + 1) r.push('обрезано ' + e.textContent.trim().slice(0, 30));
+        for (const g of document.querySelectorAll('#siemens :is(.seg, .duo, .sig3)')) {
+          const box = [...g.querySelectorAll('button, input')].map((e) => e.getBoundingClientRect()).filter((q) => q.width);
+          for (const k of ['width', 'height'])
+            if (box.length && Math.max(...box.map((q) => q[k])) - Math.min(...box.map((q) => q[k])) > 1.5)
+              r.push(k + ' ' + g.textContent.trim());
+        }
+        return r;
+      });
+      ok(`свои: ${width} px, ровно`, !out.length, out.join('; '));
+    }
+    await p.setViewportSize(TEL.viewport);
+    await p.addScriptTag({ content: axe });
+    for (const ui of ['dark', 'light']) {
+      const v = await p.evaluate(async (ui) => {
+        document.documentElement.setAttribute('data-ui', ui);
+        return (await axe.run('#siemens', { resultTypes: ['violations'] })).violations.map((x) => x.id + ' ' + x.nodes[0].target);
+      }, ui);
+      ok('свои: axe, ' + ui, !v.length, v.join('; '));
+    }
+    await p.reload();
+    await p.waitForTimeout(200);
+    ok('свои числа запоминаются', (await p.isVisible('#oK')) && (await p.inputValue('#oPb')) === '40' && (await read()).gain === '2.0');
+    await p.click('[data-tab=tune]');
+    await p.click('main a[href="#siemens"]');
+    await p.waitForTimeout(200);
+    ok('ссылка из результата ведёт к его числам', (await p.isHidden('#oK')) && (await p.isVisible('#siNote')));
+    await pick('from=own');
+    await p.evaluate(() => localStorage.setItem('pid-siemens', '{"from":"x","kind":5,"v":{"oK":7}}'));
+    await p.reload();
+    await p.waitForTimeout(200);
+    ok('испорченная запись не мешает', (await p.isHidden('#oK')) && /\d/.test((await read()).gain));
+    await pick('from=own');
+    await set(p, { oK: '7' });
+    await p.tap('#menuBtn');
+    await p.tap('#reset');
+    await Promise.all([p.waitForNavigation(), p.tap('#reset')]);
+    ok('сброс возвращает исходное', (await p.inputValue('#oK')) === '2' && !(await p.evaluate(() => localStorage.getItem('pid-siemens'))));
+  };
+
   /* The calculator must give what the first version gave */
   const same = async () => {
     const [p, q] = await Promise.all([open(PC), open(PC, orig)]);
@@ -1106,6 +1260,7 @@ const n = (s) =>
     use('lazy', lazy),
     use('input', input),
     use('siemens', siemens),
+    use('own', own),
   ]);
   const ax = async (o, dark) => {
     const p = o || (await open(PC));

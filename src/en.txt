@@ -565,9 +565,6 @@ Convert if the formulas were used with physical units
 Куда вводить в Siemens
 Where to enter in Siemens
 
-PID_Compact, PID_3Step, CONT_C и PCS 7: имена параметров, единицы, ваши числа
-PID_Compact, PID_3Step, CONT_C and PCS 7: parameter names, units, your numbers
-
 PID_Compact и PID_3Step
 PID_Compact and PID_3Step
 
@@ -3504,9 +3501,6 @@ B.1, B.2: limits of the ranges. B.3: code of a broken wire.
 
 На каких контроллерах есть NORM_X и SCALE_X.
 Which controllers have NORM_X and SCALE_X.
-
-PID_Compact, PID_3Step, CONT_C. Дополнительно онлайн-справка TIA Portal V21.
-PID_Compact, PID_3Step, CONT_C. Also the online help of TIA Portal V21.
 
 Модулей много, и прошивки бывают разные. Перед работой на объекте проверьте руководство именно вашего модуля.
 There are many modules and firmware versions. Before work on site check the manual of your module.
@@ -12753,3 +12747,63 @@ The flow does not grow any more, even if the pressure after the valve is lowered
 
 Докритический
 Not choked
+
+PID_Compact, PID_3Step, CONT_C и PCS 7: ваши числа, пересчёт готовых Kp, Ki и PB
+PID_Compact, PID_3Step, CONT_C and PCS 7: your numbers, conversion of ready Kp, Ki and PB
+
+Откуда коэффициенты
+Source of the coefficients
+
+Из «Настройки»
+From “Tuning”
+
+Свои K<sub>p</sub>, K<sub>i</sub>, PB
+Own K<sub>p</sub>, K<sub>i</sub>, PB
+
+Время, с
+Time, s
+
+Время, мин
+Time, min
+
+Масштаб усиления
+Scale of the gain
+
+K<sub>p</sub> в % на %
+K<sub>p</sub> in % per %
+
+K<sub>p</sub> в % на ед. PV
+K<sub>p</sub> in % per PV unit
+
+<b>PV, минимум</b>
+<b>PV, minimum</b>
+
+<b>PV, максимум</b>
+<b>PV, maximum</b>
+
+Действие объекта
+Action of the process
+
+Выход ↑, PV ↑
+Output ↑, PV ↑
+
+Выход ↑, PV ↓
+Output ↑, PV ↓
+
+GAIN при PV_PER
+GAIN with PV_PER
+
+вместо GAIN выше, если PVPER_ON = TRUE и PV_FAC = 1: PV внутри блока в % шкалы
+instead of GAIN above if PVPER_ON = TRUE and PV_FAC = 1: PV inside the block is in % of the range
+
+включает I; по умолчанию TRUE
+switches I on; TRUE by default
+
+Gain при NormPV
+Gain with NormPV
+
+вместо Gain выше, если в NormPV шкала PV, а в NormMV 0…100
+instead of Gain above if NormPV holds the PV range and NormMV 0…100
+
+PID_Compact, PID_3Step, CONT_C. Дополнительно онлайн-справка TIA Portal V21: Description of PID_Compact V3 (форма регулятора, единицы), Static tags of PID_Compact (Gain, Ti, Td, InvertControl), Input parameter CONT_C, How CONT_C works (PV_PER, PV_FAC).
+PID_Compact, PID_3Step, CONT_C. Also the online help of TIA Portal V21: Description of PID_Compact V3 (form of the controller, units), Static tags of PID_Compact (Gain, Ti, Td, InvertControl), Input parameter CONT_C, How CONT_C works (PV_PER, PV_FAC).
