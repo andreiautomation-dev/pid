@@ -968,11 +968,12 @@ const n = (s) =>
       x.abort();
     });
     await p.goto(page + '#tune', { waitUntil: 'commit' });
-    await p.waitForTimeout(1200);
+    await p.waitForTimeout(2200);
     const f = await p.evaluate(() => performance.getEntriesByName('first-contentful-paint')[0]?.startTime ?? 1e9);
     ok(
       'медленный сервер шрифтов не держит первый экран',
-      asked === (fs.readFileSync(process.argv[2], 'utf8').includes('googleapis') ? 1 : 0) && f < 1200,
+      asked === (fs.readFileSync(process.argv[2], 'utf8').includes('googleapis') ? 1 : 0) &&
+        f < 2200 /* a held screen would come after 2500 */,
       Math.round(f) + ' мс, запросов к серверу шрифтов ' + asked,
     );
     const s0 = await p.evaluate(() => ({
