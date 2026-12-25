@@ -16194,3 +16194,2025 @@ Sandbox
 
 Рисунки 7 и 8: уровень после скачка пара и воды, в том числе набухание. По ним подобран вид модели барабана, числа в ней типовые.
 Figures 7 and 8: the level after a step of steam and water, including the swell. The shape of the drum model follows them, its numbers are typical.
+
+S7-1500 ушёл в STOP на ходу
+S7-1500 went to STOP while running
+
+CPU S7-1500 полгода работал, полчаса назад ушёл в STOP. Процесс остановлен.
+The S7-1500 CPU had worked for half a year, half an hour ago it went to STOP. The process is stopped.
+
+OB 80 и OB 121 в проекте нет.
+There is no OB 80 and no OB 121 in the project.
+
+Утром на панели добавили новый рецепт.
+A new recipe was added on the panel this morning.
+
+В шкафу час назад работал электрик.
+An electrician worked in the cabinet an hour ago.
+
+Светодиоды CPU
+CPU LEDs
+
+RUN/STOP жёлтый, ERROR не горит.
+RUN/STOP is yellow, ERROR is off.
+
+Карта памяти в CPU
+Memory card in the CPU
+
+Стоит на месте, защёлкнута.
+In place and latched.
+
+Переключатель режима
+Mode selector
+
+В положении RUN.
+In position RUN.
+
+Cycle time в Online & Diagnostics
+Cycle time in Online & Diagnostics
+
+Самый долгий цикл 31 мс, предел 150 мс.
+The longest cycle is 31 ms, the limit is 150 ms.
+
+Строка программы из записи буфера
+Program line from the buffer entry
+
+Буфер строку не указывает.
+The buffer gives no line.
+
+Сразу перевести CPU в RUN
+Switch the CPU to RUN at once
+
+CPU в RUN, но почему он остановился, неизвестно.
+The CPU is in RUN, but why it stopped is unknown.
+
+Механизмы пустились без подготовки, а причина осталась и может остановить процесс снова.
+The machines started unprepared, and the cause is still there and can stop the process again.
+
+Загрузить пустые OB 80 и OB 121
+Download empty OB 80 and OB 121
+
+CPU больше не остановится, но и об ошибке не скажет.
+The CPU will not stop any more, but it will not report the error either.
+
+Пустой OB прячет ошибку: программа дальше считает с неверными данными.
+An empty OB hides the error: the program goes on calculating with wrong data.
+
+Индекс вышел за границу массива
+An index left the array
+
+STOP: ошибка программы, OB 121 не загружен. Указаны блок «Recipe» и строка.
+STOP: programming error, OB 121 is not loaded. The block “Recipe” and the line are given.
+
+Индекс 11, а массив объявлен на 10 рецептов.
+The index is 11, but the array is declared for 10 recipes.
+
+С панели выбрали одиннадцатый рецепт, а в массиве их десять. Без OB 121 такая ошибка останавливает S7-1500.
+The eleventh recipe was selected on the panel, but the array has ten. Without OB 121 such an error stops an S7-1500.
+
+Проверять индекс до обращения к массиву и ограничить выбор на панели. OB 121 добавить с сообщением оператору.
+Check the index before the array access and limit the choice on the panel. Add OB 121 with a message to the operator.
+
+STOP: превышено время цикла, OB 80 не загружен.
+STOP: cycle time exceeded, OB 80 is not loaded.
+
+Самый долгий цикл 150 мс, обычный 31 мс, предел 150 мс.
+The longest cycle is 150 ms, the usual one is 31 ms, the limit is 150 ms.
+
+Поиск рецепта в цикле WHILE не нашёл записи и не закончился. CPU дождался предела 150 мс и остановился.
+The search for the recipe in a WHILE loop found no entry and did not end. The CPU reached the limit of 150 ms and stopped.
+
+Дать каждому циклу WHILE второй выход по числу проходов. Предел времени цикла не увеличивать: второе превышение останавливает CPU и при загруженном OB 80.
+Give every WHILE loop a second exit by the number of passes. Do not raise the cycle time limit: a second violation stops the CPU even with OB 80 loaded.
+
+Вынули карту памяти
+The memory card was pulled out
+
+STOP: карта памяти извлечена.
+STOP: memory card removed.
+
+Слот пустой, карта лежит в шкафу.
+The slot is empty, the card lies in the cabinet.
+
+RUN/STOP жёлтый, ERROR мигает красным.
+RUN/STOP is yellow, ERROR flashes red.
+
+Программа S7-1500 хранится на карте. Без карты CPU не работает, и в RUN её вынимать нельзя.
+The program of an S7-1500 is stored on the card. The CPU does not work without it, and it must not be removed in RUN.
+
+Вставить ту же карту при выключенном питании или в STOP и пустить CPU. Карту снимают только в STOP или без питания.
+Insert the same card with the power off or in STOP and start the CPU. The card is removed only in STOP or without power.
+
+CPU остановили вручную
+The CPU was stopped by hand
+
+STOP по переключателю режима. Ошибок перед этим нет.
+STOP by the mode selector. No errors before that.
+
+В положении STOP.
+In position STOP.
+
+Буфер не показывает ни одной ошибки, только команду. Переключатель стоит в STOP.
+The buffer shows no error at all, only the command. The selector is in STOP.
+
+Узнать, кто и зачем его переключил, и пускать по инструкции. Шкаф запирать, а в защите CPU ограничить смену режима по сети.
+Find out who switched it and why, and start by the instruction. Lock the cabinet and restrict mode changes over the network in the protection of the CPU.
+
+После замены CPU не идёт в RUN
+The CPU does not go to RUN after a replacement
+
+Сгоревший CPU S7-1500 заменили таким же, питание включили.
+A burnt S7-1500 CPU was replaced with the same type and powered up.
+
+Новый CPU остаётся в STOP.
+The new CPU stays in STOP.
+
+Заодно переставили модули и почистили шкаф.
+The modules were moved around and the cabinet was cleaned at the same time.
+
+Блок питания тоже новый.
+The power supply is new too.
+
+STOP после POWER ON, ошибок запуска нет.
+STOP after POWER ON, no startup errors.
+
+Стоит карта старого CPU.
+The card of the old CPU is inserted.
+
+Модули на рейке и в проекте
+Modules on the rail and in the project
+
+Стоят по проекту.
+They match the project.
+
+Свойства Startup в проекте
+Startup properties in the project
+
+Совпадает с проектом.
+It matches the project.
+
+24,2 В.
+24.2 V.
+
+Сброс к заводским настройкам
+Reset to factory settings
+
+CPU остался в STOP.
+The CPU is still in STOP.
+
+Вместе с причиной поиска стёрты IP-адрес, часы и retain-данные.
+The IP address, the clock and the retentive data are erased, and the cause is still unknown.
+
+Разрешить пуск при любом составе
+Allow startup with any configuration
+
+Настройку загрузили.
+The setting was downloaded.
+
+CPU теперь пустится и с чужим модулем в слоте, а программа получит не те сигналы.
+The CPU will now start even with a wrong module in a slot, and the program will get wrong signals.
+
+Карта осталась в старом CPU
+The card stayed in the old CPU
+
+Нет карты памяти.
+No memory card.
+
+Слот пустой.
+The slot is empty.
+
+У S7-1500 программа и конфигурация лежат на карте, внутри CPU их нет.
+An S7-1500 keeps the program and the configuration on the card, not inside the CPU.
+
+Выключить питание, переставить карту из старого CPU и включить. Retain-данные остались в старом CPU, уставки проверить.
+Switch the power off, move the card from the old CPU and switch on. The retentive data stayed in the old CPU, check the setpoints.
+
+Модуль стоит не в том слоте
+A module is in the wrong slot
+
+Пуск отменён: модуль в слоте 4 не совместим с проектом.
+Startup cancelled: the module in slot 4 is not compatible with the project.
+
+В слотах 4 и 5 модули DI и AI перепутаны.
+The DI and AI modules in slots 4 and 5 are swapped.
+
+В проекте выбрано Startup CPU only if compatible. В слоте 4 вместо DI стоит AI, и CPU не пускается. Он защитил процесс.
+The project says Startup CPU only if compatible. There is an AI instead of a DI in slot 4, so the CPU does not start. It protected the process.
+
+Без питания вернуть модули на места по проекту. Настройку пуска не ослаблять.
+With the power off, return the modules to their places. Do not weaken the startup setting.
+
+Тип пуска запоминает STOP
+The startup type remembers STOP
+
+CPU запускается в том режиме, в котором его выключили. Последний раз питание сняли в STOP.
+The CPU starts in the mode it was switched off in. Last time the power was removed in STOP.
+
+Проверить готовность процесса и пустить CPU командой RUN. Если он должен стартовать сам, выбрать Warm restart - RUN.
+Check that the process is ready and start the CPU with the RUN command. If it must start by itself, select Warm restart - RUN.
+
+Переключатель стоит в STOP
+The selector is in STOP
+
+Новый CPU поставили с переключателем в STOP. Ошибок нет, он ждёт команды.
+The new CPU was fitted with its selector in STOP. There are no errors, it waits for a command.
+
+Проверить готовность процесса и перевести переключатель в RUN.
+Check that the process is ready and move the selector to RUN.
+
+Пропали уставки в контроллере
+Setpoints in the controller are gone
+
+Утром регуляторы работают по начальным значениям: SP 50 %, Kp 1.
+In the morning the controllers work with their start values: SP 50 %, Kp 1.
+
+CPU S7-1500, ночью на минуту пропадало питание шкафа.
+S7-1500 CPU, the cabinet lost its supply for a minute at night.
+
+Вчера днём программист загружал изменения.
+Yesterday afternoon a programmer downloaded changes.
+
+Панель после пропажи питания перезагрузилась.
+The panel restarted after the power failure.
+
+Архив: когда изменился SP
+Archive: when SP changed
+
+Ночью, сразу после возврата питания.
+At night, right after the supply came back.
+
+Ночью POWER OFF и POWER ON, затем RUN.
+POWER OFF and POWER ON at night, then RUN.
+
+Retain у уставок в DB
+Retain of the setpoints in the DB
+
+Включён у всех уставок.
+Set for all setpoints.
+
+Кто пишет в DB: Cross-references
+Who writes to the DB: Cross-references
+
+Только панель.
+Only the panel.
+
+Журнал загрузок у программиста
+Download log of the programmer
+
+Вчера в 14:10 загружен FB 20, без изменений в DB.
+Yesterday at 14:10 FB 20 was downloaded, no changes in the DB.
+
+Ввести уставки заново и уйти
+Enter the setpoints again and leave
+
+Регуляторы работают как раньше.
+The controllers work as before.
+
+После следующей такой же пропажи питания или загрузки всё повторится.
+After the next power failure or download it will happen again.
+
+Выключить питание CPU для пробы
+Switch the CPU off to try
+
+Процесс остановился.
+The process stopped.
+
+Пробу делают на стенде или в остановку, а не на работающем процессе.
+Such a trial is made on a test bench or during a shutdown, not on a running process.
+
+У уставок не включён Retain
+Retain is not set for the setpoints
+
+Не включён ни у одной уставки.
+Not set for any setpoint.
+
+При пуске CPU возвращает данным без Retain начальные значения из загрузочной памяти.
+At startup the CPU resets data without Retain to the start values from the load memory.
+
+Включить Retain у уставок и коэффициентов. Рабочие значения записать и как начальные: Copy snapshots to start values.
+Set Retain for the setpoints and gains. Store the working values as start values too: Copy snapshots to start values.
+
+Уставки переписывает OB 100
+OB 100 overwrites the setpoints
+
+Панель и OB 100: он при каждом пуске пишет SP 50 % и Kp 1.
+The panel and OB 100: at every startup it writes SP 50 % and Kp 1.
+
+Retain сработал, но сразу после пуска OB 100 записал поверх свои значения. Его оставили после пусконаладки.
+Retain worked, but right after startup OB 100 wrote its own values over them. It was left there after commissioning.
+
+Убрать запись из OB 100 или выполнять её один раз, по отдельному признаку.
+Remove this from OB 100 or do it only once, by a separate flag.
+
+DB загрузили с инициализацией
+The DB was downloaded with reinitialisation
+
+Вчера в 14:10, а не ночью.
+Yesterday at 14:10, not at night.
+
+Вчера в 14:10 загружен DB 20 с новой структурой, Reinitialize.
+Yesterday at 14:10 DB 20 was downloaded with a new structure, Reinitialize.
+
+Структура DB изменилась, и при загрузке его данные получили начальные значения. Ночное отключение ни при чём, его просто заметили первым.
+The structure of the DB changed, and the download set its data to the start values. The power failure at night has nothing to do with it, it was just noticed first.
+
+До загрузки сохранить значения (snapshot). На новых прошивках выбирать Keep actual values, на старых использовать резерв памяти DB.
+Save the values before a download (snapshot). With new firmware select Keep actual values, with old firmware use the memory reserve of the DB.
+
+TIA Portal не видит контроллер
+TIA Portal does not see the controller
+
+CPU S7-1500 в RUN, панель с ним работает. Go online заканчивается ошибкой.
+The S7-1500 CPU is in RUN, the panel works with it. Go online ends with an error.
+
+Ноутбук включён в коммутатор шкафа, адрес CPU 192.168.10.5.
+The laptop is connected to the cabinet switch, the CPU address is 192.168.10.5.
+
+Вчера этим ноутбуком настраивали другой объект.
+Yesterday this laptop was used at another site.
+
+Windows недавно обновилась.
+Windows was updated recently.
+
+Линк на порту ноутбука
+Link on the port of the laptop
+
+Горит с обеих сторон.
+On at both ends.
+
+IP-адрес ноутбука
+IP address of the laptop
+
+192.168.10.200, маска 255.255.255.0.
+192.168.10.200, mask 255.255.255.0.
+
+PG/PC interface в окне Go online
+PG/PC interface in the Go online window
+
+Выбрана сетевая карта Ethernet.
+The Ethernet adapter is selected.
+
+CPU виден: 192.168.10.5.
+The CPU is visible: 192.168.10.5.
+
+Отвечает.
+It answers.
+
+Текст ошибки Go online
+Text of the Go online error
+
+Устройство не найдено.
+Device not found.
+
+Процесс остановился, Go online не работает.
+The process stopped, Go online does not work.
+
+Панель с CPU работает, значит, он исправен. Искать нужно на своей стороне.
+The panel works with the CPU, so it is healthy. The search belongs on your own side.
+
+Дать CPU новый IP-адрес
+Give the CPU a new IP address
+
+Панель потеряла связь.
+The panel lost its connection.
+
+По этому адресу с CPU работают панель и другие контроллеры.
+The panel and other controllers reach the CPU at this address.
+
+Ноутбук в другой подсети
+The laptop is in another subnet
+
+192.168.0.200, маска 255.255.255.0.
+192.168.0.200, mask 255.255.255.0.
+
+Ответа нет.
+No answer.
+
+Accessible devices находит CPU по MAC-адресу, поэтому он виден. Для Go online нужен IP из той же подсети, а остался адрес вчерашнего объекта.
+Accessible devices finds the CPU by its MAC address, so it is visible. Go online needs an IP address in the same subnet, but the address of yesterday is still set.
+
+Поставить свободный адрес из 192.168.10.x. Перед этим проверить через ping, что он не занят.
+Set a free address of 192.168.10.x. Check with ping first that nobody uses it.
+
+Выбран не тот адаптер
+The wrong adapter is selected
+
+Выбран адаптер Wi-Fi.
+The Wi-Fi adapter is selected.
+
+Список пустой.
+The list is empty.
+
+Windows до CPU достаёт, ping идёт. Но TIA Portal ищет через Wi-Fi, а контроллер подключён к кабелю.
+Windows reaches the CPU, ping works. But TIA Portal searches over Wi-Fi, and the controller is on the cable.
+
+Выбрать в PG/PC interface карту, в которую включён кабель.
+Select the adapter with the cable in PG/PC interface.
+
+Нет линка
+No link
+
+Кабель не работает или порт коммутатора выключен. Настройки ноутбука здесь ни при чём.
+The cable is broken or the switch port is disabled. The settings of the laptop do not matter here.
+
+Взять проверенный кабель, попробовать другой порт. Свободные порты управляемого коммутатора часто выключают нарочно.
+Take a tested cable, try another port. Free ports of a managed switch are often disabled on purpose.
+
+Доступ к CPU закрыт паролем
+Access to the CPU needs a password
+
+Нужен пароль: No access (complete protection).
+A password is needed: No access (complete protection).
+
+Связь есть, CPU отвечает и просит пароль. Уровень доступа не даёт читать проект без него.
+The connection works, the CPU answers and asks for a password. The access level does not allow reading the project without it.
+
+Взять пароль у ответственного за систему. Обходить защиту или снижать уровень доступа ради удобства нельзя.
+Get the password from the person responsible for the system. Do not bypass the protection or lower the access level for convenience.
+
+GET из S7-1500 возвращает ошибку
+GET from an S7-1500 returns an error
+
+S7-300 читает блоком GET десять слов из DB 5 контроллера S7-1500.
+An S7-300 reads ten words from DB 5 of an S7-1500 with GET.
+
+ERROR = 1, данные не приходят.
+ERROR = 1, no data arrive.
+
+Раньше на месте S7-1500 стоял S7-300, и всё работало.
+Instead of the S7-1500 there used to be an S7-300, and everything worked.
+
+Программу S7-300 не меняли.
+The program of the S7-300 was not changed.
+
+STATUS блока GET
+STATUS of GET
+
+2: партнёр отказался выполнять функцию.
+2: the partner refused the function.
+
+ping адреса S7-1500
+ping the address of the S7-1500
+
+Соединение в NetPro
+Connection in NetPro
+
+Адрес партнёра верный, слот 1.
+The partner address is right, slot 1.
+
+Connection mechanisms в S7-1500
+Connection mechanisms in the S7-1500
+
+PUT/GET разрешён, доступ Full access.
+PUT/GET is permitted, Full access.
+
+Атрибуты DB 5
+Attributes of DB 5
+
+Optimized block access выключен.
+Optimized block access is off.
+
+Длина DB 5 и адрес ADDR_1
+Length of DB 5 and ADDR_1
+
+DB 5 длиной 40 байт, читают первые 20.
+DB 5 is 40 bytes long, the first 20 are read.
+
+Снять всю защиту CPU
+Remove all protection of the CPU
+
+Уровень доступа Full access.
+The access level is Full access.
+
+Теперь любой в сети может загрузить программу. Для PUT/GET хватает одного параметра.
+Now anyone in the network can download a program. PUT/GET needs only one parameter.
+
+Вызывать GET в каждом цикле
+Call GET in every cycle
+
+Ошибок стало больше.
+There are more errors now.
+
+Новое задание идёт поверх незаконченного и только грузит связь.
+A new job comes on top of an unfinished one and only loads the connection.
+
+Доступ PUT/GET не разрешён
+PUT/GET access is not permitted
+
+Permit access with PUT/GET выключен.
+Permit access with PUT/GET is off.
+
+S7-300 отвечал на GET сразу. S7-1500 отвечает только после разрешения в свойствах CPU.
+An S7-300 answered GET right away. An S7-1500 answers only after it is permitted in the CPU properties.
+
+Включить Permit access with PUT/GET communication from remote partner и загрузить конфигурацию. Она загружается в STOP.
+Enable Permit access with PUT/GET communication from remote partner and download the configuration. It is downloaded in STOP.
+
+DB с оптимизированным доступом
+The DB has optimized access
+
+8: ошибка доступа на CPU партнёра.
+8: access error on the partner CPU.
+
+Optimized block access включён.
+Optimized block access is on.
+
+GET читает по абсолютным адресам, а в оптимизированном DB адресов нет.
+GET reads by absolute addresses, and an optimized DB has none.
+
+Сделать отдельный DB обмена со стандартным доступом и копировать в него данные. Рабочие DB не менять.
+Make a separate exchange DB with standard access and copy the data into it. Leave the working DBs as they are.
+
+Читают за концом DB
+The read goes past the end of the DB
+
+DB 5 длиной 16 байт, а читают 20.
+DB 5 is 16 bytes long, but 20 are read.
+
+В новом проекте DB 5 короче. Из-за двух лишних слов партнёр отказывает во всём чтении.
+DB 5 is shorter in the new project. Because of two extra words the partner refuses the whole read.
+
+Привести длину DB и указателя ADDR_1 к одному виду. Состав обмена записать для обеих сторон.
+Make the length of the DB and of the ADDR_1 pointer match. Write down the exchange for both sides.
+
+Соединение не установлено
+The connection is not established
+
+1: нет связи с партнёром.
+1: no connection to the partner.
+
+Слот 2, как у прежнего S7-300. У S7-1500 слот 1.
+Slot 2, as with the former S7-300. An S7-1500 has slot 1.
+
+Сеть исправна, ping идёт. Но соединение настроено на слот 2, где стоял CPU S7-300, а у S7-1500 он в слоте 1.
+The network is fine, ping works. But the connection points to slot 2 where the S7-300 CPU used to be, and the S7-1500 CPU is in slot 1.
+
+Исправить слот партнёра в NetPro и загрузить соединение в S7-300.
+Correct the partner slot in NetPro and download the connection to the S7-300.
+
+Цикл контроллера стал вдвое дольше
+The controller cycle is twice as long
+
+CPU S7-1500: Cycle time был 20 мс, стал 40 мс.
+S7-1500 CPU: Cycle time was 20 ms, now it is 40 ms.
+
+Быстрые сигналы иногда теряются.
+Fast signals are sometimes lost.
+
+На неделе подключили сбор данных в MES и загрузили новую версию программы.
+This week data collection for MES was connected and a new program version was downloaded.
+
+Параметры CPU тоже просматривали.
+The CPU parameters were looked through too.
+
+Shortest и Longest cycle time
+Shortest and Longest cycle time
+
+Короткий 21 мс, длинный 58 мс.
+The shortest is 21 ms, the longest is 58 ms.
+
+Свойства Cycle в проекте
+Cycle properties in the project
+
+Предел 150 мс, минимальный цикл не задан.
+The limit is 150 ms, no minimum cycle time.
+
+Нагрузка по RT_INFO
+Load by RT_INFO
+
+Связь занимает 4 % времени CPU.
+Communication takes 4 % of the CPU time.
+
+OB 30: период и время
+OB 30: period and runtime
+
+Каждые 100 мс, выполняется 5 мс.
+Every 100 ms, it runs for 5 ms.
+
+Сравнить с прошлой версией
+Compare with the previous version
+
+Новых циклов и массивов нет.
+No new loops and arrays.
+
+Поднять предел до 1000 мс
+Raise the limit to 1000 ms
+
+Cycle time прежний, 40 мс.
+The cycle time is still 40 ms.
+
+Предел защищает от зависшей программы. Цикл от него короче не станет.
+The limit protects against a hung program. It does not make the cycle shorter.
+
+Отключить сбор данных в MES
+Disconnect the data collection for MES
+
+Без согласования в архиве производства появилась дыра. Нагрузку связи видно и без отключения.
+Nobody agreed to it, and the production archive has a gap. The communication load is visible without it.
+
+Связь занимает половину CPU
+Communication takes half of the CPU
+
+Связь занимает 50 % времени CPU.
+Communication takes 50 % of the CPU time.
+
+Cycle time снова 20 мс.
+The cycle time is 20 ms again.
+
+MES читает тысячи переменных без паузы. По умолчанию связи отдано до 50 %, при полной нагрузке цикл вдвое длиннее.
+MES reads thousands of tags without a pause. By default communication may take up to 50 %, at full load the cycle is twice as long.
+
+Читать реже и одним DB вместо тысяч переменных. Долю Cycle load due to communication снизить: при 20 % цикл растёт не больше чем в 1,25 раза.
+Read less often and one DB instead of thousands of tags. Lower Cycle load due to communication: at 20 % the cycle grows by a factor of 1.25 at most.
+
+OB 30 вызывают слишком часто
+OB 30 is called too often
+
+Каждые 10 мс, выполняется 5 мс.
+Every 10 ms, it runs for 5 ms.
+
+OB 30 занимает 5 мс из каждых 10, главной программе остаётся половина времени.
+OB 30 takes 5 ms out of every 10, the main program gets half of the time.
+
+Вернуть период 100 мс или оставить в быстром OB только то, чему он нужен.
+Return to 100 ms or keep only what really needs it in the fast OB.
+
+Новый цикл по большому массиву
+A new loop over a large array
+
+Новый FB в каждом цикле ищет минимум в массиве из 20 000 элементов.
+A new FB looks for the minimum in an array of 20 000 elements in every cycle.
+
+Короткий 40 мс, длинный 41 мс.
+The shortest is 40 ms, the longest is 41 ms.
+
+Время выросло ровно, без разброса: добавилась постоянная работа в самой программе.
+The time grew evenly, without spread: constant work was added to the program itself.
+
+Обрабатывать за цикл часть массива или считать минимум при записи нового значения.
+Process a part of the array per cycle or update the minimum when a new value is written.
+
+Задан минимальный цикл
+A minimum cycle time is set
+
+Предел 150 мс, минимальный цикл 40 мс.
+The limit is 150 ms, the minimum cycle time is 40 ms.
+
+Короткий 40 мс, длинный 40 мс.
+The shortest is 40 ms, the longest is 40 ms.
+
+Программа по-прежнему укладывается в 20 мс, а остальное время CPU ждёт заданного минимума.
+The program still takes 20 ms, the rest of the time the CPU waits for the set minimum.
+
+Снять Minimum cycle time или поставить меньше. Регуляторам нужен не он, а OB с постоянным периодом.
+Remove the Minimum cycle time or set it lower. Controllers do not need it, they need an OB with a constant period.
+
+Таймер в программе не срабатывает
+A timer in the program does not elapse
+
+Насос должен остановиться через 10 с после сигнала «бак полон». Сигнал есть, насос работает.
+The pump must stop 10 s after the signal “tank full”. The signal is there, the pump runs.
+
+S7-1500, таймер TON в FB насоса.
+S7-1500, a TON timer in the FB of the pump.
+
+Второй насос с тем же FB добавили неделю назад.
+A second pump with the same FB was added a week ago.
+
+Поплавок в баке недавно чистили.
+The float in the tank was cleaned recently.
+
+ET таймера в Watch table
+ET of the timer in the Watch table
+
+Вход «бак полон» в Trace
+Input “tank full” in Trace
+
+1, без провалов.
+1, without drops.
+
+Время PT
+PT time
+
+Cross-references экземпляра таймера
+Cross-references of the timer instance
+
+Используется в одном месте.
+Used in one place.
+
+Где и при каком условии вызван FB
+Where and on what condition the FB is called
+
+В OB 1, без условий.
+In OB 1, unconditionally.
+
+Уменьшить PT до 1 с
+Reduce PT to 1 s
+
+Насос то останавливается, то нет.
+The pump sometimes stops and sometimes does not.
+
+Задержка защищала насос от волны в баке. Без неё он будет дёргаться.
+The delay protected the pump from waves in the tank. Without it the pump will start and stop all the time.
+
+Остановить насос через Force
+Stop the pump with Force
+
+Насос стоит.
+The pump stands still.
+
+Force останется и не даст пустить насос, когда он понадобится.
+The Force stays and will keep the pump off when it is needed.
+
+Два таймера на одном экземпляре
+Two timers share one instance
+
+Прыгает между 0 и 1 мс.
+Jumps between 0 and 1 ms.
+
+Один и тот же экземпляр у обоих насосов.
+Both pumps use the same instance.
+
+Насос 1 запускает отсчёт, насос 2 в том же цикле его сбрасывает. Каждому таймеру нужны свои данные.
+Pump 1 starts the time, pump 2 resets it in the same cycle. Every timer needs its own data.
+
+Объявить таймер в Static внутри FB, тогда у каждого насоса будет свой.
+Declare the timer in Static inside the FB, then every pump has its own one.
+
+FB вызывают не в каждом цикле
+The FB is not called in every cycle
+
+Стоит на 0 и не меняется.
+Stays at 0 and does not change.
+
+Вызов стоит под IF и пропущен, пока включён насос 2.
+The call is inside an IF and is skipped while pump 2 is on.
+
+Пока FB не вызван, таймер не видит сигнала и не считает. Выход насоса держит старое значение.
+While the FB is not called, the timer does not see the signal and does not count. The pump output keeps its old value.
+
+Вызывать FB всегда, а условие передавать ему входом.
+Always call the FB and pass the condition to it as an input.
+
+Сигнал на входе моргает
+The input signal flickers
+
+Доходит до 2–3 с и начинает с нуля.
+Reaches 2–3 s and starts from zero.
+
+Каждые 2–3 с на миг пропадает: поплавок качается на волне.
+Drops for a moment every 2–3 s: the float swings on the waves.
+
+TON сбрасывается при каждом пропадании входа. Ему нужны 10 с без перерыва.
+TON is reset every time the input drops. It needs 10 s without a break.
+
+Успокоить поплавок трубой или добавить задержку отпускания TOF перед TON.
+Calm the float with a stilling tube or add an off-delay TOF before the TON.
+
+Время задано в минутах
+The time is given in minutes
+
+Растёт ровно, уже 45 с.
+Grows steadily, already 45 s.
+
+M в формате времени это минуты. Таймер исправен и закончит через 10 минут.
+M in the time format means minutes. The timer is healthy and will end after 10 minutes.
+
+Записать T#10S. Время вынести в параметр с именем и единицей.
+Write T#10S. Move the time to a parameter with a name and a unit.
+
+Время в сообщениях сдвинуто
+The time in the messages is shifted
+
+Лето. Время в журнале контроллера отстаёт от настенных часов.
+It is summer. The time in the controller log is behind the wall clock.
+
+S7-1500, местное время зимой UTC+2, летом UTC+3.
+S7-1500, the local time is UTC+2 in winter and UTC+3 in summer.
+
+Весной заменили сервер времени.
+The time server was replaced in spring.
+
+Журнал в программе переписали месяц назад.
+The log in the program was rewritten a month ago.
+
+Точная разница с часами
+Exact difference to the clock
+
+Set time в Online & Diagnostics
+Set time in Online & Diagnostics
+
+Время CPU по UTC верное.
+The UTC time of the CPU is right.
+
+Журнал за январь
+Log of January
+
+Время было верным.
+The time was right.
+
+Time of day в свойствах CPU
+Time of day in the CPU properties
+
+UTC+2, летнее время включено.
+UTC+2, daylight saving time is on.
+
+Синхронизация: адрес NTP
+Synchronisation: NTP address
+
+Сервер отвечает, адрес верный.
+The server answers, the address is right.
+
+Чем журнал читает время
+How the log reads the time
+
+Перевести часы CPU вручную
+Set the CPU clock by hand
+
+Журнал и часы совпали.
+The log and the clock agree.
+
+Теперь неверно UTC, и сообщения этого CPU не сойдутся с другими станциями.
+Now UTC is wrong, and the messages of this CPU will not match the other stations.
+
+С переходом на зимнее время ошибка появится снова.
+When the clocks change in autumn, the error comes back.
+
+Журнал читает UTC
+The log reads UTC
+
+Ровно 3 ч.
+Exactly 3 h.
+
+Старый журнал показывал верно.
+The old log was right.
+
+RD_SYS_T даёт время модуля, а это UTC. Летом разница с местным временем 3 ч.
+RD_SYS_T gives the module time, and that is UTC. In summer the difference to the local time is 3 h.
+
+Для показа людям читать RD_LOC_T. Для обмена и сравнения станций оставить UTC.
+Read RD_LOC_T for people. Keep UTC for data exchange and for comparing stations.
+
+Не включено летнее время
+Daylight saving time is off
+
+Ровно 1 ч.
+Exactly 1 h.
+
+UTC+2, летнее время выключено.
+UTC+2, daylight saving time is off.
+
+Зимой время верное, летом отстаёт на час: часы CPU не переходят на летнее время.
+The time is right in winter and one hour behind in summer: the CPU clock does not change to daylight saving time.
+
+Включить летнее время в свойствах CPU и проверить даты перехода.
+Switch daylight saving time on in the CPU properties and check the dates of the change.
+
+Неверный часовой пояс
+Wrong time zone
+
+Время отставало на тот же час.
+The time was behind by the same hour.
+
+UTC+1, летнее время включено.
+UTC+1, daylight saving time is on.
+
+Ошибка в один час и зимой, и летом. Значит, дело не в переходе, а в поясе: в новом проекте он остался UTC+1.
+The error is one hour both in winter and in summer. So it is not the change but the zone: it was left at UTC+1 in the new project.
+
+Поставить UTC+2 и загрузить конфигурацию.
+Set UTC+2 and download the configuration.
+
+Нет синхронизации
+No synchronisation
+
+7 мин 20 с, и разница растёт.
+7 min 20 s, and it grows.
+
+Время CPU по UTC отстаёт на 7 мин 20 с.
+The UTC time of the CPU is behind by 7 min 20 s.
+
+Указан адрес старого сервера, он не отвечает.
+The address of the old server is entered, it does not answer.
+
+Разница не кратна часу и растёт: часы CPU идут сами по себе. После замены сервера адрес в проекте не исправили.
+The difference is not a whole hour and grows: the CPU clock runs on its own. The address in the project was not changed after the server was replaced.
+
+Записать адрес нового NTP-сервера, лучше двух. Сделать сообщение о пропаже синхронизации.
+Enter the address of the new NTP server, better of two. Add a message when the synchronisation is lost.
+
+<b>TIA Portal Information System, контроллеры</b>
+<b>TIA Portal Information System, controllers</b>
+
+онлайн-справка S7-1200, S7-1500 и ET 200SP, 12/2026
+online help for S7-1200, S7-1500 and ET 200SP, 12/2026
+
+Operating mode transitions, STARTUP mode: тип пуска и сверка модулей. Removing/inserting a SIMATIC memory card. Retentive memory areas. Download without reinitialization. Extension of cycle time due to communication load: 50 % и 20 %. TON: экземпляр и фронт. RD_SYS_T и RD_LOC_T. PUT/GET: разрешение и оптимизированные DB. Access levels for the CPUs.
+Operating mode transitions, STARTUP mode: startup type and comparison of modules. Removing/inserting a SIMATIC memory card. Retentive memory areas. Download without reinitialization. Extension of cycle time due to communication load: 50 % and 20 %. TON: instance and edge. RD_SYS_T and RD_LOC_T. PUT/GET: permission and optimized DBs. Access levels for the CPUs.
+
+Пропала половина линии PROFIBUS
+Half of a PROFIBUS line is gone
+
+Линия по порядку: CPU, станции 3, 4, 5, повторитель, станции 6, 7, 8.
+The line in order: CPU, stations 3, 4, 5, repeater, stations 6, 7, 8.
+
+Станции 6, 7 и 8 недоступны, остальные работают.
+Stations 6, 7 and 8 are unavailable, the others work.
+
+Утром на станции 5 меняли штекер.
+The connector of station 5 was replaced this morning.
+
+Рядом с трассой копали траншею.
+A trench was dug next to the cable route.
+
+В шкафу станций 6–8 тянули новый кабель питания.
+A new supply cable was pulled in the cabinet of stations 6–8.
+
+Станции 6, 7 и 8 отказали одновременно.
+Stations 6, 7 and 8 failed at the same moment.
+
+Светодиоды IM на 6, 7 и 8
+LEDs of the IMs on 6, 7 and 8
+
+ON горит, BF горит.
+ON is on, BF is on.
+
+Переключатель штекера станции 5
+Switch on the connector of station 5
+
+В положении OFF.
+In position OFF.
+
+Переключатель штекера станции 8
+Switch on the connector of station 8
+
+В положении ON, это конец линии.
+In position ON, this is the end of the line.
+
+Повторитель
+Repeater
+
+Питание есть, 24 В горит.
+It has power, 24 V is on.
+
+24 В на станции 6
+24 V at station 6
+
+Кабель после станции 5 тестером
+Cable after station 5 with a tester
+
+Исправен.
+Healthy.
+
+Загрузить HW Config заново
+Download HW Config again
+
+CPU прошёл через STOP, станции не вернулись.
+The CPU went through STOP, the stations did not return.
+
+Конфигурацию никто не менял, а работающие станции остановили.
+Nobody had changed the configuration, and the working stations were stopped.
+
+Заменить IM на станции 6
+Replace the IM on station 6
+
+Станция 6 не вернулась.
+Station 6 did not return.
+
+Три станции сразу не выходят из строя. Общая причина стоит перед ними.
+Three stations do not fail at once. The common cause is in front of them.
+
+Терминатор включён посреди линии
+A terminator is on in the middle of the line
+
+В положении ON.
+In position ON.
+
+ON включает терминатор и отрезает выходной кабель штекера. Всё, что дальше станции 5, осталось без линии.
+ON switches the terminator in and cuts off the outgoing cable of the connector. Everything after station 5 lost the line.
+
+Перевести переключатель в OFF. ON только на двух концах сегмента.
+Set the switch to OFF. ON is only for the two ends of a segment.
+
+Обрыв кабеля после станции 5
+Cable break after station 5
+
+Обрыв обеих жил в 40 м от станции 5.
+Both cores are broken 40 m from station 5.
+
+Штекер, повторитель и питание исправны, а сигнала дальше нет. Кабель задели, когда копали траншею.
+The connector, the repeater and the supply are fine, but there is no signal behind them. The cable was hit while digging the trench.
+
+Заменить участок целиком: муфта на PROFIBUS ухудшает линию. Проверить терминаторы и всю линию тестером.
+Replace the whole section: a splice makes a PROFIBUS line worse. Check the terminators and the whole line with a tester.
+
+Нет 24 В в шкафу станций 6–8
+No 24 V in the cabinet of stations 6–8
+
+Не горит ни один.
+None is on.
+
+Ноль: сработал общий автомат.
+Zero: the common breaker has tripped.
+
+Светодиоды тёмные, значит, дело не в связи, а в питании. У трёх станций один автомат.
+The LEDs are dark, so it is the supply, not the communication. The three stations share one breaker.
+
+Найти замыкание после прокладки кабеля, включить автомат. Станции защитить раздельно.
+Find the short circuit left by the cable work, switch the breaker on. Protect the stations separately.
+
+Повторитель без питания
+The repeater has no supply
+
+Не светится, на клеммах нет 24 В.
+Dark, no 24 V at its terminals.
+
+Повторитель передаёт сигнал между сегментами, без 24 В второй сегмент отрезан.
+The repeater passes the signal between the segments, without 24 V the second segment is cut off.
+
+Вернуть питание и вывести его контроль в программу.
+Restore the supply and monitor it in the program.
+
+Станции PROFIBUS пропадают вразнобой
+PROFIBUS stations drop out at random
+
+Линия 1,5 Мбит/с, семь станций, один сегмент.
+A line at 1.5 Mbit/s, seven stations, one segment.
+
+То одна, то другая станция пропадает на секунду и возвращается.
+Now one station, now another drops out for a second and returns.
+
+В этом месяце линию продлили до новой станции.
+This month the line was extended to a new station.
+
+Запустили насос с частотным преобразователем.
+A pump with a frequency converter was started up.
+
+К станции 4 подключали ноутбук.
+A laptop was connected to station 4.
+
+Время сбоев в буфере CPU
+Times of the failures in the CPU buffer
+
+В любое время, закономерности нет.
+At any time, no pattern.
+
+Терминаторы на концах линии
+Terminators at the ends of the line
+
+Включены на двух концах, обе станции под питанием.
+On at both ends, both stations are powered.
+
+Гнёзда PG на штекерах
+PG sockets of the connectors
+
+Пустые.
+Empty.
+
+Экран в штекерах и трасса
+Shield in the connectors and the route
+
+Экран зажат везде, силовых кабелей рядом нет.
+The shield is clamped everywhere, no power cables nearby.
+
+160 м.
+160 m.
+
+Увеличить число повторов на шине
+Raise the number of retries on the bus
+
+Сбоев меньше, но они остались.
+Fewer failures, but they are still there.
+
+Повторы прячут плохую линию. Она откажет совсем в худший момент.
+Retries hide a bad line. It will fail completely at the worst moment.
+
+Менять IM по одному
+Replace the IMs one by one
+
+Сбои остались.
+The failures are still there.
+
+Пропадают разные станции, значит, дело не в одном модуле, а в линии.
+Different stations drop out, so it is not one module but the line.
+
+Нет терминатора на конце
+No terminator at the end
+
+На новой последней станции OFF.
+OFF on the new last station.
+
+Линию продлили, а терминатор на новом конце не включили. Сигнал отражается от конца и портит телеграммы.
+The line was extended, but the terminator at the new end was not switched on. The signal is reflected at the end and spoils the telegrams.
+
+Включить терминатор на последней станции и проверить, что на прежней последней он выключен.
+Switch the terminator on at the last station and check that it is off at the former last one.
+
+Сегмент слишком длинный
+The segment is too long
+
+260 м, а при 1,5 Мбит/с можно 200 м.
+260 m, but 1.5 Mbit/s allows 200 m.
+
+После продления линия стала длиннее, чем допускает скорость.
+After the extension the line is longer than the speed allows.
+
+Разделить линию повторителем или в остановку снизить скорость до 500 кбит/с, для неё можно 400 м.
+Divide the line with a repeater or lower the speed to 500 kbit/s during a shutdown, it allows 400 m.
+
+Забытый PG-кабель
+A forgotten PG cable
+
+На станции 4 висит PG-кабель длиной 5 м, ноутбука на нём нет.
+Station 4 has a PG cable of 5 m on it, without a laptop.
+
+Кабель без прибора на конце это ответвление, от него сигнал отражается.
+A cable without a device at its end is a spur line, it reflects the signal.
+
+Снять кабель. Для подключения брать активный кабель и после работы убирать его.
+Remove the cable. Use an active cable for connecting and take it away after the work.
+
+Помехи от частотного преобразователя
+Interference from the frequency converter
+
+Каждый раз при работе нового насоса.
+Every time the new pump is running.
+
+Кабель насоса лежит рядом, в двух штекерах экран не зажат.
+The pump cable lies next to it, in two connectors the shield is not clamped.
+
+Сбои приходят вместе с насосом. Помеха попадает в линию там, где экран не соединён.
+The failures come together with the pump. The interference enters the line where the shield is not connected.
+
+Зажать экран в каждом штекере и на входе в шкаф, развести кабели, двигатель подключить экранированным.
+Clamp the shield in every connector and at the cabinet entry, separate the cables, connect the motor with a shielded one.
+
+Новая станция PROFIBUS не отвечает
+A new PROFIBUS station does not answer
+
+Сгоревшую станцию ET 200M с адресом 7 собрали заново из запаса.
+A burnt ET 200M station with address 7 was rebuilt from spare parts.
+
+Она недоступна, остальные станции линии работают.
+It is unavailable, the other stations of the line work.
+
+Запасной IM 153-2 лежал на складе шесть лет.
+The spare IM 153-2 had been in the store for six years.
+
+Штекер переделали: старый оплавился.
+The connector was made anew: the old one had melted.
+
+Светодиоды IM 153-2
+LEDs of the IM 153-2
+
+DIL-адрес
+DIL address
+
+7, выставлен до подачи 24 В.
+7, set before 24 V was applied.
+
+Модули станции и HW Config
+Modules of the station and HW Config
+
+Совпадают по порядку и Article number.
+They match in order and article number.
+
+Жилы в штекере
+Cores in the connector
+
+Зелёная на A, красная на B, экран зажат.
+Green on A, red on B, the shield is clamped.
+
+Выключить и включить 24 В станции
+Switch 24 V of the station off and on
+
+Ничего не изменилось.
+Nothing changed.
+
+Подставить проверенный IM 153-2
+Try a proven IM 153-2
+
+Станция не отвечает.
+The station does not answer.
+
+Изменить HW Config под станцию
+Change HW Config to fit the station
+
+CPU прошёл через STOP.
+The CPU went through STOP.
+
+Проект подогнали под ошибку сборки, и адреса сигналов сдвинулись.
+The project was fitted to a mistake in the assembly, and the signal addresses moved.
+
+Остановили весь процесс, а причина стоит в одной станции.
+The whole process was stopped, but the cause is in one station.
+
+Адрес сменили под напряжением
+The address was changed under power
+
+ON горит, BF мигает.
+ON is on, BF flashes.
+
+7, но переставлен уже при включённых 24 В.
+7, but it was set with 24 V already on.
+
+Станция вышла на связь.
+The station came online.
+
+IM 153-2 читает переключатели только при включении. Он работал со старым адресом, пока питание не выключили.
+An IM 153-2 reads its switches only at power-on. It used the old address until the supply was switched off.
+
+Адрес выставлять до подачи 24 В.
+Set the address before 24 V is applied.
+
+Состав станции не как в проекте
+The modules differ from the project
+
+ON и SF горят, BF мигает.
+ON and SF are on, BF flashes.
+
+В слоте 5 стоит AI, а в проекте AO.
+There is an AI in slot 5, but the project has an AO.
+
+SF вместе с мигающим BF у IM 153-2 означает, что состав станции не совпадает с HW Config.
+On an IM 153-2, SF together with a flashing BF means that the station does not match HW Config.
+
+Поставить модуль из проекта. HW Config менять, только если станцию переделали намеренно.
+Fit the module from the project. Change HW Config only if the station was modified on purpose.
+
+Перепутаны жилы A и B
+Cores A and B are swapped
+
+ON и BF горят.
+ON and BF are on.
+
+Зелёная на B, красная на A.
+Green on B, red on A.
+
+Горящий BF: станция ищет скорость и не понимает ни одной телеграммы. Сигнал у неё перевёрнут.
+BF is on: the station searches for the speed and does not understand any telegram. Its signal is inverted.
+
+Поменять жилы: зелёная A, красная B. Проверить обе стороны штекера, входную и выходную.
+Swap the cores: green A, red B. Check both sides of the connector, incoming and outgoing.
+
+Запасной IM неисправен
+The spare IM is faulty
+
+Адрес, состав и штекер верные, а с другим IM станция ответила. Новый со склада не значит исправный.
+The address, the modules and the connector are right, but the station answered with another IM. New from the store does not mean healthy.
+
+Пометить неисправный IM и убрать его из запаса. Запасные модули проверять при получении.
+Mark the faulty IM and take it out of stock. Test spare modules when they arrive.
+
+PROFINET-станция пропадает на секунды
+A PROFINET station drops out for seconds
+
+S7-1500 и ET 200SP. Несколько раз в день станция отказывает и сама возвращается.
+S7-1500 and ET 200SP. Several times a day the station fails and returns by itself.
+
+Остальные станции работают.
+The other stations work.
+
+Месяц назад в сеть добавили коммутаторы и камеры.
+Switches and cameras were added to the network a month ago.
+
+В шкаф станции поставили новый контактор компрессора.
+A new compressor contactor was fitted in the cabinet of the station.
+
+Патч-корд станции обжимали на месте.
+The patch cord of the station was crimped on site.
+
+Время отказов в Diagnostic Buffer
+Times of the failures in the Diagnostic Buffer
+
+В разное время, возврат через 2 с.
+At different times, return after 2 s.
+
+Счётчики ошибок на портах
+Error counters of the ports
+
+Ошибок нет.
+No errors.
+
+Режим портов с двух сторон
+Port mode at both ends
+
+100 Мбит/с, full duplex.
+100 Mbit/s, full duplex.
+
+Update time и watchdog станции
+Update time and watchdog of the station
+
+8 мс и 24 мс.
+8 ms and 24 ms.
+
+Запись 24 В станции, MIN
+Record 24 V of the station, MIN
+
+Минимум 23,7 В.
+Minimum 23.7 V.
+
+Осмотр разъёма RJ45
+Inspect the RJ45 plug
+
+Обжат верно, экран соединён.
+Crimped correctly, the shield is connected.
+
+Назначить имя станции заново
+Assign the station name again
+
+Имя прежнее, отказы остались.
+The name is the same, the failures remain.
+
+Имя было верным, иначе станция не вернулась бы сама. Ради этого её ещё раз остановили.
+The name was right, otherwise the station would not return by itself. It was stopped once more for this.
+
+Поднять watchdog до 1 с
+Raise the watchdog to 1 s
+
+Отказов меньше.
+Fewer failures.
+
+Теперь настоящий отказ станции программа заметит только через секунду.
+Now the program will notice a real failure of the station only after a second.
+
+Плохо обжатый разъём
+A badly crimped plug
+
+На порту станции растут ошибки CRC.
+CRC errors grow on the port of the station.
+
+Одна жила не дошла до контакта, линк моргает при касании.
+One core does not reach its contact, the link blinks when touched.
+
+Ошибки CRC говорят о кабеле и разъёмах. Контакт пропадает от вибрации, и линк рвётся.
+CRC errors point to cables and plugs. Vibration breaks the contact, and the link is lost.
+
+Поставить готовый промышленный патч-корд или FastConnect и посмотреть, что счётчик больше не растёт.
+Fit a ready industrial patch cord or FastConnect and check that the counter no longer grows.
+
+Разный режим duplex на портах
+Different duplex mode on the ports
+
+На порту коммутатора растут коллизии.
+Collisions grow on the switch port.
+
+Станция full duplex, коммутатор half duplex.
+The station is full duplex, the switch is half duplex.
+
+На станции автосогласование отключили, а на коммутаторе нет. Он не узнал режим и выбрал half duplex, при нагрузке кадры теряются.
+Autonegotiation was switched off on the station but not on the switch. The switch did not learn the mode and took half duplex, frames are lost under load.
+
+Сделать одинаково с двух сторон: автосогласование включено на обоих портах или выключено на обоих, 100 Мбит/с full duplex.
+Make both ends equal: autonegotiation on at both ports or off at both, 100 Mbit/s full duplex.
+
+Провалы питания 24 В
+Dips of the 24 V supply
+
+При каждом пуске компрессора, возврат через 9 с.
+At every start of the compressor, return after 9 s.
+
+Минимум 16,8 В при пуске компрессора.
+Minimum 16.8 V when the compressor starts.
+
+Станция не теряет связь, а перезапускается: ей нужно не меньше 19,2 В. Контактор посадил общий блок питания.
+The station does not lose the connection, it restarts: it needs at least 19.2 V. The contactor pulled the common power supply down.
+
+Питать контактор от другого блока или поставить станции буферный модуль. Проверить нагрузку блока.
+Feed the contactor from another supply or give the station a buffer module. Check the load of the supply.
+
+Слишком короткий watchdog
+The watchdog is too short
+
+1 мс и 3 мс, а кадр идёт через девять коммутаторов.
+1 ms and 3 ms, but a frame passes nine switches.
+
+Ошибок на портах нет, но кадр иногда ждёт в коммутаторах дольше 3 мс. Контроллер считает станцию отказавшей.
+There are no port errors, but sometimes a frame waits in the switches longer than 3 ms. The controller takes the station for failed.
+
+Поставить update time по процессу, обычно хватает 8 мс. Камеры вынести в отдельную сеть.
+Set the update time the process needs, 8 ms is usually enough. Move the cameras to a separate network.
+
+Кольцо MRP не спасло от обрыва
+The MRP ring did not survive a cable break
+
+Кольцо MRP: коммутатор-менеджер и шесть станций. Порвался один кабель, и процесс остановился.
+MRP ring: a switch as manager and six stations. One cable broke, and the process stopped.
+
+Кольцо для того и строили, чтобы пережить такой обрыв.
+The ring was built just to survive such a break.
+
+Полгода назад к кольцу добавили две станции.
+Two stations were added to the ring half a year ago.
+
+Менеджер кольца недавно заменили.
+The ring manager was replaced recently.
+
+Какие станции отказали
+Which stations failed
+
+Станции 4, 5 и 6, они не вернулись.
+Stations 4, 5 and 6, they did not return.
+
+Журнал менеджера кольца
+Log of the ring manager
+
+До вчерашнего дня кольцо было замкнуто.
+The ring was closed until yesterday.
+
+Топология по факту
+The real topology
+
+Все станции стоят в кольце.
+All stations are in the ring.
+
+Порты менеджера
+Ports of the manager
+
+Кольцо включено в порты 1 и 2, они и заданы как ring ports.
+The ring is connected to ports 1 and 2, which are set as ring ports.
+
+Watchdog станций
+Watchdog of the stations
+
+256 мс.
+256 ms.
+
+Вынуть ещё один кабель для пробы
+Pull out one more cable to try
+
+Отказали остальные станции.
+The other stations failed too.
+
+Кольцо выдерживает один обрыв, второй делит сеть на части. Пробу делают на целом кольце и в остановку.
+A ring survives one break, the second one splits the network. The trial is made on a complete ring and during a shutdown.
+
+Соединить концы простым коммутатором
+Join the ends with a simple switch
+
+Сеть встала целиком.
+The whole network stopped.
+
+Коммутатор без MRP замкнул сеть в петлю, и кадры пошли по кругу.
+A switch without MRP closed the network into a loop, and the frames went round and round.
+
+Кольцо давно было разомкнуто
+The ring had been open for a long time
+
+Три месяца назад: кольцо разомкнуто. Сообщение никто не увидел.
+Three months ago: ring open. Nobody saw the message.
+
+Первый обрыв случился три месяца назад, и кольцо его пережило. Вчерашний был вторым.
+The first break happened three months ago, and the ring survived it. Yesterday was the second one.
+
+Восстановить оба кабеля. Вывести состояние кольца на экран оператора как аварию.
+Repair both cables. Show the state of the ring to the operator as an alarm.
+
+Станции включены ответвлением
+The stations are on a branch
+
+Станции 4, 5 и 6 висят цепочкой за станцией 3, а не в кольце.
+Stations 4, 5 and 6 hang in a chain behind station 3, not in the ring.
+
+Кольцо целое, поэтому менеджер молчал. Порвался кабель ответвления, а у него второго пути нет.
+The ring is complete, so the manager reported nothing. The broken cable belongs to the branch, and it has no second path.
+
+Завести станции в кольцо двумя кабелями и сверить топологию с проектом.
+Bring the stations into the ring with two cables and compare the topology with the project.
+
+Кабель не в том порту менеджера
+The cable is in the wrong manager port
+
+Кольцо разомкнуто с самой замены менеджера.
+The ring has been open ever since the manager was replaced.
+
+Второй конец кольца стоит в порту 5, а ring ports 1 и 2.
+The second end of the ring is in port 5, but the ring ports are 1 and 2.
+
+Менеджер ждёт тестовые кадры только на ring ports. Кольцо он не видел ни дня, и запасного пути не было.
+The manager expects the test frames only at the ring ports. It never saw the ring, and there was no spare path.
+
+Переставить кабель в ring port и проверить состояние кольца, потом сделать пробный обрыв в остановку.
+Move the cable to the ring port and check the ring state, then make a trial break during a shutdown.
+
+Watchdog короче перестройки
+The watchdog is shorter than the reconfiguration
+
+Отказали почти все и вернулись через 3 с.
+Almost all of them, they returned after 3 s.
+
+64 мс, а кольцо перестраивается до 200 мс.
+64 ms, but the ring takes up to 200 ms to reconfigure.
+
+Кольцо сработало, но не мгновенно. За это время watchdog станций истёк, и они ушли в отказ.
+The ring worked, but not at once. Meanwhile the watchdog of the stations ran out, and they went into failure.
+
+Поставить watchdog каждой станции больше 200 мс и проверить, что процесс это допускает.
+Set the watchdog of every station above 200 ms and check that the process allows it.
+
+Прибор Modbus RTU не отвечает
+A Modbus RTU device does not answer
+
+S7-1200 опрашивает по RS-485 три прибора, адреса 1, 2 и 3.
+An S7-1200 polls three devices over RS-485, addresses 1, 2 and 3.
+
+Третий поставили вчера, данных от него нет.
+The third one was installed yesterday, it gives no data.
+
+Он другого изготовителя, чем первые два.
+It is from another manufacturer than the first two.
+
+Настройки прибора никто не записал.
+Nobody wrote down the settings of the device.
+
+STATUS блока MB_MASTER
+STATUS of MB_MASTER
+
+80C8: ответа нет.
+80C8: no answer.
+
+Скорость и чётность в приборе
+Speed and parity in the device
+
+19200, Even, как в MB_COMM_LOAD.
+19200, Even, as in MB_COMM_LOAD.
+
+Адрес в приборе
+Address in the device
+
+Таблица регистров прибора
+Register table of the device
+
+Есть 40001, его и читают.
+It has 40001, the one that is read.
+
+Жилы A и B на клеммах
+Cores A and B at the terminals
+
+Поднять RESP_TO до 10 с
+Raise RESP_TO to 10 s
+
+Третий прибор молчит.
+The third device is silent.
+
+Теперь при каждом запросе к нему остальные приборы ждут по 10 с.
+Now with every request to it the other devices wait for 10 s.
+
+Записать в прибор пробное число
+Write a trial number to the device
+
+Данных нет.
+No data.
+
+Запись может изменить уставку прибора. Для пробы только читают.
+Writing can change a setpoint of the device. For a trial, only read.
+
+Другая чётность в приборе
+Another parity in the device
+
+19200, None. В MB_COMM_LOAD Even.
+19200, None. MB_COMM_LOAD has Even.
+
+Прибор принимает кадр с лишним битом чётности за испорченный и молчит.
+The device takes a frame with an extra parity bit for a damaged one and stays silent.
+
+Поставить в приборе Even. У всех приборов линии скорость, чётность и стоп-биты одинаковые.
+Set Even in the device. All devices of a line have the same speed, parity and stop bits.
+
+Два прибора с одним адресом
+Two devices with one address
+
+У третьего 80C8, у первого временами 8380.
+80C8 for the third one, sometimes 8380 for the first one.
+
+1, заводской.
+1, the factory setting.
+
+Новый прибор отвечает на запросы к первому. Их ответы складываются, и приходит ошибка CRC 8380.
+The new device answers the requests to the first one. Their answers overlap, and CRC error 8380 appears.
+
+Поставить прибору адрес 3. Новый прибор настраивают до подключения к линии.
+Give the device address 3. A new device is set up before it is connected to the line.
+
+Перепутаны A и B
+A and B are swapped
+
+Плюс к минусу: у этого изготовителя буквы A и B наоборот.
+Plus to minus: this manufacturer uses the letters A and B the other way round.
+
+Буквы A и B разные изготовители ставят по-разному. Подключили по буквам, и сигнал перевернулся.
+Manufacturers use the letters A and B differently. The device was connected by the letters, and the signal is inverted.
+
+Поменять две жилы местами. Смотреть не на буквы, а на знаки плюс и минус в паспорте.
+Swap the two cores. Look at the plus and minus signs in the manual, not at the letters.
+
+Такого регистра в приборе нет
+The device has no such register
+
+8383: неверный адрес данных.
+8383: wrong data address.
+
+Данные начинаются с 40101.
+The data start at 40101.
+
+Прибор ответил, но с кодом ошибки: связь исправна, а запрошен адрес, которого нет.
+The device did answer, but with an error code: the communication is fine, the requested address does not exist.
+
+Читать с 40101 и столько регистров, сколько есть в таблице прибора.
+Read from 40101 and only as many registers as the table of the device has.
+
+По Modbus приходят неверные числа
+Wrong numbers arrive over Modbus
+
+На приборе 72,5 °C, а в контроллере другое число.
+The device shows 72.5 °C, the controller has another number.
+
+Опрос идёт без ошибок, DONE приходит каждый раз.
+Polling works without errors, DONE comes every time.
+
+Прибор заменили моделью поновее.
+The device was replaced with a newer model.
+
+Соседний прибор на той же линии показывает верно.
+The next device on the same line reads correctly.
+
+Принятые слова в HEX
+Received words in HEX
+
+Описание регистров прибора
+Register description of the device
+
+Что читает программа
+What the program reads
+
+Сравнить, когда на приборе 75,0 °C
+Compare when the device shows 75.0 °C
+
+Подобрать множитель
+Find a factor
+
+Экран показал 72,5 °C.
+The screen showed 72.5 °C.
+
+Число совпало один раз. Сначала смотрят, что пришло и что написано в описании.
+The number matched once. First look at what arrives and what the description says.
+
+Слова REAL в другом порядке
+The REAL words are in another order
+
+В контроллере 0,0.
+The controller shows 0.0.
+
+40101, REAL, первым идёт младшее слово.
+40101, REAL, the low word comes first.
+
+40101, REAL, первым ждёт старшее слово.
+40101, REAL, it expects the high word first.
+
+В контроллере по-прежнему 0,0.
+The controller still shows 0.0.
+
+72,5 это 16#4291_0000. Слова пришли наоборот, и REAL 16#0000_4291 почти равен нулю.
+72.5 is 16#4291_0000. The words arrived the other way round, and REAL 16#0000_4291 is almost zero.
+
+Переставить два слова в программе или выбрать порядок в приборе. Modbus порядок слов не задаёт.
+Swap the two words in the program or select the order in the device. Modbus does not define the word order.
+
+Читают соседние регистры
+The neighbouring registers are read
+
+В контроллере 50,1.
+The controller shows 50.1.
+
+40103, REAL. По адресу 40101 частота сети.
+40103, REAL. The mains frequency is at 40101.
+
+В контроллере 50,0.
+The controller shows 50.0.
+
+Число разумное, но это частота сети: в новой модели температура стоит на два регистра дальше.
+The number is plausible, but it is the mains frequency: in the new model the temperature is two registers further.
+
+Читать 40103. Помнить, что в описании счёт может идти с 0, а не с 1: проверять по известному числу.
+Read 40103. Remember that a description may count from 0 instead of 1: check with a known number.
+
+Число передаётся в десятых долях
+The number is sent in tenths
+
+В контроллере 725.
+The controller shows 725.
+
+40101, INT, единица 0,1 °C.
+40101, INT, unit 0.1 °C.
+
+40101, INT, без множителя.
+40101, INT, no factor.
+
+В контроллере 750.
+The controller shows 750.
+
+Прибор передаёт целое число в десятых долях градуса: 725 это 72,5 °C.
+The device sends an integer in tenths of a degree: 725 is 72.5 °C.
+
+Перевести INT в REAL и разделить на 10. Единицу записать в комментарий тега.
+Convert INT to REAL and divide by 10. Write the unit in the tag comment.
+
+REAL читают как DINT
+A REAL is read as DINT
+
+В контроллере 1116798976.
+The controller shows 1116798976.
+
+40101, REAL, первым идёт старшее слово.
+40101, REAL, the high word comes first.
+
+В контроллере 1117126656.
+The controller shows 1117126656.
+
+Биты пришли верные: 16#4291_0000 это 72,5 в REAL. Программа прочитала их как целое число.
+The bits are right: 16#4291_0000 is 72.5 as REAL. The program read them as an integer.
+
+Положить слова в REAL, биты при этом не менять: через DWORD, а не через DINT_TO_REAL.
+Put the words into a REAL without changing the bits: through DWORD, not through DINT_TO_REAL.
+
+Датчик IO-Link не даёт значения
+An IO-Link sensor gives no value
+
+Датчик давления включён в порт 1 модуля CM 4xIO-Link.
+A pressure sensor is connected to port 1 of a CM 4xIO-Link.
+
+В программе всё время 0.
+The program always has 0.
+
+Датчик новый, старый разбили.
+The sensor is new, the old one was broken.
+
+Кабель M12 тоже новый.
+The M12 cable is new too.
+
+Проект станции недавно загружали.
+The project of the station was downloaded recently.
+
+Показывает 4,2 бар.
+It shows 4.2 bar.
+
+Светодиод C1 на модуле
+LED C1 on the module
+
+Сообщений о порте 1 нет.
+No messages about port 1.
+
+Настройка порта 1
+Settings of port 1
+
+Режим IO-Link.
+IO-Link mode.
+
+Датчик и устройство в проекте
+The sensor and the device in the project
+
+Один и тот же тип.
+The same type.
+
+Адрес порта и тег
+Port address and tag
+
+Совпадают: IW 68.
+They match: IW 68.
+
+Жила C/Q, контакт 4
+Core C/Q, pin 4
+
+Цела от датчика до клеммы.
+Intact from the sensor to the terminal.
+
+Отключить проверку типа устройства
+Switch off the device type check
+
+Порт примет любой датчик.
+The port will accept any sensor.
+
+С датчиком на другую шкалу давление будет неверным, и модуль об этом не скажет.
+With a sensor of another range the pressure will be wrong, and the module will not report it.
+
+Заменить модуль CM
+Replace the CM module
+
+В программе 0.
+0 in the program.
+
+Модуль был исправен, на время замены пропали все четыре порта.
+The module was healthy, all four ports were lost during the replacement.
+
+Порт в режиме DI
+The port is in DI mode
+
+Режим DI.
+DI mode.
+
+В режиме DI порт читает контакт 4 как обычный дискретный вход и IO-Link не запускает.
+In DI mode the port reads pin 4 as an ordinary digital input and does not start IO-Link.
+
+Выбрать режим IO-Link и загрузить станцию.
+Select IO-Link mode and download the station.
+
+Датчик другого типа
+A sensor of another type
+
+Мигает.
+Flashes.
+
+Configuration error у порта 1: устройство не то.
+Configuration error at port 1: incorrect device.
+
+Стоит датчик на 100 бар, в проекте на 10 бар.
+The sensor is for 100 bar, the project has 10 bar.
+
+Модуль сравнил номер устройства с проектом и не стал с ним работать. Это защита от датчика с другой шкалой.
+The module compared the device number with the project and refused to work with it. This protects against a sensor of another range.
+
+Поставить датчик из проекта. Если новый тип правильный, поменять устройство и шкалу в проекте.
+Fit the sensor from the project. If the new type is right, change the device and the scaling in the project.
+
+Обрыв жилы C/Q
+Broken C/Q core
+
+Wire break у порта 1.
+Wire break at port 1.
+
+Обрыв в новом кабеле.
+A break in the new cable.
+
+Питание датчика идёт по другим жилам, поэтому дисплей работает. А данные идут по контакту 4.
+The sensor supply uses other cores, so the display works. The data go through pin 4.
+
+Заменить кабель. Брать со всеми жилами, до 20 м.
+Replace the cable. Take one with all cores, up to 20 m.
+
+Программа читает другой адрес
+The program reads another address
+
+Порт 1 даёт IW 68, а тег стоит на IW 64.
+Port 1 gives IW 68, but the tag is at IW 64.
+
+C1 горит, сообщений нет: IO-Link работает. Значит, значение есть, но его берут не там.
+C1 is on, there are no messages: IO-Link works. So the value is there but is taken from the wrong place.
+
+Исправить адрес тега по свойствам порта и сверить формат данных с паспортом датчика.
+Correct the tag address by the port properties and compare the data format with the sensor manual.
+
+На панели нет значений
+The panel shows no values
+
+Панель Comfort и S7-1500 с прошивкой V2.9. На экране насосов нет значений.
+A Comfort panel and an S7-1500 with firmware V2.9. The pump screen has no values.
+
+Контроллер в RUN.
+The controller is in RUN.
+
+Днём в контроллер загружали изменения.
+Changes were downloaded to the controller this afternoon.
+
+В шкафу меняли коммутатор.
+The switch in the cabinet was replaced.
+
+Другие экраны панели
+Other screens of the panel
+
+Там тоже нет значений.
+No values there either.
+
+Сообщение панели о соединении
+Connection message of the panel
+
+Соединение с PLC_1 разорвано.
+The connection to PLC_1 is interrupted.
+
+Линк на порту панели
+Link on the panel port
+
+Адрес CPU и соединение в панели
+CPU address and the connection in the panel
+
+Оба 192.168.10.5.
+Both 192.168.10.5.
+
+Access level в свойствах CPU
+Access level in the CPU properties
+
+Когда загружали панель
+When the panel was downloaded
+
+Вместе с контроллером, сегодня.
+Together with the controller, today.
+
+Перезагрузить панель
+Restart the panel
+
+Значений по-прежнему нет.
+Still no values.
+
+Оператор на это время остался без экрана, а причину видно и без перезагрузки.
+The operator had no screen meanwhile, and the cause is visible without a restart.
+
+Снять защиту CPU: Full access
+Remove the CPU protection: Full access
+
+Защиты больше нет.
+There is no protection any more.
+
+Панели хватает HMI access. Теперь программу может изменить любой в сети.
+HMI access is enough for the panel. Now anyone in the network can change the program.
+
+Панель не загрузили после правки тегов
+The panel was not downloaded after a tag change
+
+Значения есть, их нет только на экране насосов.
+The values are there, only the pump screen has none.
+
+Соединение с PLC_1 есть.
+The connection to PLC_1 is up.
+
+В мае. А тип тегов насосов сегодня сменили с Int на Real.
+In May. But the type of the pump tags was changed from Int to Real today.
+
+Связь исправна. Тег с новым именем или типом получает новый внутренний номер, а в панели остался старый.
+The connection is fine. A tag with a new name or type gets a new internal ID, but the panel still has the old one.
+
+Скомпилировать и загрузить проект панели. После смены имени или типа тега загружать оба устройства, после смены адреса достаточно контроллера.
+Compile and download the panel project. After a change of a tag name or type download both devices, after a change of an address the controller is enough.
+
+У CPU сменился IP-адрес
+The IP address of the CPU has changed
+
+У CPU 192.168.10.15, в панели 192.168.10.5.
+The CPU has 192.168.10.15, the panel 192.168.10.5.
+
+С новой конфигурацией загрузили и новый адрес. Панель ищет контроллер по старому.
+The new configuration brought a new address with it. The panel looks for the controller at the old one.
+
+Вернуть CPU прежний адрес: по нему работают и другие. Если адрес новый намеренно, исправить соединение и загрузить панель.
+Return the old address to the CPU: others use it too. If the new address is intended, correct the connection and download the panel.
+
+Защита CPU закрыла и панель
+The CPU protection shut out the panel too
+
+Нет права доступа к PLC_1.
+No access right to PLC_1.
+
+При уровне No access без пароля закрыт и доступ с панели.
+With the No access level the panel is shut out too unless it has the password.
+
+Выбрать HMI access или записать пароль в соединение панели. Полный доступ для этого не открывать.
+Select HMI access or enter the password in the connection of the panel. Do not open full access for this.
+
+Панель не подключена к сети
+The panel is not connected to the network
+
+Не горит: порт нового коммутатора выключен.
+Off: the port of the new switch is disabled.
+
+Связи нет с момента замены коммутатора: на новом свободные порты выключены.
+There has been no connection since the switch was replaced: free ports are disabled on the new one.
+
+Включить порт в настройках коммутатора. Перенести со старого и остальные настройки.
+Enable the port in the switch settings. Transfer the other settings from the old one too.
+
+Программа S7-1500 лежит на карте памяти, без карты он в RUN не уйдёт.
+The program of an S7-1500 is on its memory card, without the card it does not go to RUN.
+
+Пуск сохраняет только данные с Retain, остальные получают начальные значения.
+A startup keeps only data with Retain, all other data get their start values.
+
+У каждого таймера свой экземпляр. Он считает, только пока его вызывают.
+Every timer has its own instance. It counts only while it is called.
+
+Часы CPU идут в UTC. RD_SYS_T читает его, RD_LOC_T местное время.
+The CPU clock runs in UTC. RD_SYS_T reads it, RD_LOC_T reads the local time.
+
+PROFIBUS: терминаторы включены только на двух концах сегмента. При 187,5 кбит/с он до 1000 м, при 1,5 Мбит/с до 200 м, при 12 Мбит/с до 100 м.
+PROFIBUS: the terminators are on only at the two ends of a segment. At 187.5 kbit/s it is up to 1000 m, at 1.5 Mbit/s up to 200 m, at 12 Mbit/s up to 100 m.
+
+IM 153-2 читает переключатели адреса только при включении питания.
+An IM 153-2 reads its address switches only at power-on.
+
+Ошибки CRC на порту говорят о кабеле, разъёме или помехах, коллизии о разном режиме duplex.
+CRC errors on a port point to the cable, the plug or interference, collisions to different duplex modes.
+
+Кольцо MRP выдерживает один обрыв и перестраивается до 200 мс. Watchdog станций должен быть больше.
+An MRP ring survives one break and takes up to 200 ms to reconfigure. The watchdog of the stations must be longer.
+
+Modbus: 80C8 значит, что ответа нет. Коды 8381 и 8383 прислал сам прибор: связь есть, неверен запрос.
+Modbus: 80C8 means no answer. Codes 8381 and 8383 were sent by the device itself: the communication works, the request is wrong.
+
+IO-Link передаёт данные по контакту 4. C1–C4 на CM 4xIO-Link мигают, когда устройства нет или оно не то.
+IO-Link sends its data through pin 4. C1–C4 on a CM 4xIO-Link flash when the device is missing or is not the right one.
+
+<b>TIA Portal Information System, сети</b>
+<b>TIA Portal Information System, networks</b>
+
+Media redundancy with ring topologies: ring ports, менеджер, 200 мс и watchdog станций. Wiring rules for disabled autonegotiation. CM 4xIO-Link: светодиоды и Diagnostic alarms. Configuring protection of the HMI connection.
+Media redundancy with ring topologies: ring ports, manager, 200 ms and the watchdog of the stations. Wiring rules for disabled autonegotiation. CM 4xIO-Link: LEDs and Diagnostic alarms. Configuring protection of the HMI connection.
+
+2.13: когда после правки тегов загружают и панель.
+2.13: when the panel must be downloaded too after a change of tags.
