@@ -1,5 +1,5 @@
 /* Trainer: topics with their theory and situations with hidden causes.
-   A situation: sees = what is known at once, noise = facts that lead nowhere (level without hints).
+   A situation: sees = what is known at once, noise = facts that lead nowhere.
    A check: min = minutes, ok = what it shows normally, risk = why it is a mistake, draw = shows the trend too.
    A cause: sees = more of what is known at once, find = the checks that show something else, path = the recommended order,
    proof = the checks any of which proves the cause, trend = the shape of the trend.

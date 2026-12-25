@@ -3,10 +3,10 @@
    and an old page from a server cache is not taken for a new one.
    The files are kept in IndexedDB, not in Cache Storage: all sites of one github.io account share an origin,
    and a neighbour that clears the caches it does not know would leave this app without its offline copy. */
-const BUILD = '8db8c8d00ca3',
+const BUILD = '017086e8720a',
   FILES = {
-  "index.html": "sha256-nKkXSkRUzpdHfbRNTQfsIvdDz4IMSz6pJ0QxPl7g3+Y=",
-  "en.html": "sha256-WJWaCOZu4+gIZDz587oOQiPf8iS/H7JkyAhLtiDIdeY=",
+  "index.html": "sha256-lxNvC3OuAEHt8qNy2AI/9u8G2H1zcWGVb9AyDFgMjT0=",
+  "en.html": "sha256-xpfYgJumslRsAASZ7NbR102u2lP/J9XlLqnz89v2vyE=",
   "manifest.webmanifest": "sha256-dmfYFg9K7KtnOw/o6mOiUaVBOJ655XrJ3Xw7BKPHBrU=",
   "icon.svg": "sha256-BSIAozfV7wWektNiHGoj4j9ZyZl5V58JZrUE/Y3vq4U=",
   "icon-192.png": "sha256-39aE6352jJyPUw0H8qUON0Dkfyy4n4Arb5ZTsCHuweE=",

@@ -3,8 +3,8 @@
 const TKEY = 'pid-train',
   WRONG = 30 /* minutes for a wrong answer */,
   GRP = { look: 'Посмотреть', meas: 'Измерить и осмотреть', act: 'Вмешаться' };
-/* best: level → situation → cause → minutes. run: the hidden cause, the checks done, the wrong answers */
-let tr = { level: 'easy', id: null, run: null, best: { easy: {}, hard: {} } };
+/* best: situation → cause → minutes. run: the hidden cause, the checks done, the wrong answers */
+let tr = { id: null, run: null, best: {} };
 const keep = () => {
   try {
     localStorage.setItem(TKEY, JSON.stringify(tr));
@@ -21,11 +21,10 @@ const minutes = (ids) => ids.reduce((sum, k) => sum + CASES[tr.id].checks[k].min
 
 /* ---------- the list, on a phone it folds into one button ---------- */
 function items() {
-  for (const b of document.querySelectorAll('#train [data-lvl]')) b.setAttribute('aria-pressed', String(b.dataset.lvl === tr.level));
   $('trPick').firstChild.textContent = tr.id ? CASES[tr.id].name : '';
   $('trPick').hidden = !tr.id;
   const entry = ([id, c]) => {
-    const done = Object.values(tr.best[tr.level][id] || {});
+    const done = Object.values(tr.best[id] || {});
     return (
       `<button class="choice" type="button" data-id="${id}" aria-pressed="${id === tr.id}"><b>${text(c.name)}</b>` +
       `<span>Найдено ${done.length} из ${Object.keys(c.faults).length}${done.length ? `, лучшее ${Math.min(...done)} мин` : ''}</span></button>`
@@ -50,12 +49,12 @@ function unfold(on) {
 /* A cause that was not found yet, and never the same twice in a row */
 function begin(id) {
   const last = tr.id === id && tr.run?.f,
-    found = tr.best[tr.level][id] || {},
+    found = tr.best[id] || {},
     rest = Object.keys(CASES[id].faults).filter((f) => f !== last),
     fresh = rest.filter((f) => !(f in found)),
     from = fresh.length ? fresh : rest;
   tr.id = id;
-  tr.run = { f: from[Math.floor(Math.random() * from.length)], did: [], wrong: [], hint: false, over: false };
+  tr.run = { f: from[Math.floor(Math.random() * from.length)], did: [], wrong: [], over: false };
   show();
   window.scrollTo({ top: 0, behavior: 'instant' });
 }
@@ -87,8 +86,7 @@ function show() {
   const f = c.faults[run.f],
     said = (k) => f.find[k] ?? c.checks[k].ok,
     time = minutes(run.did) + WRONG * run.wrong.length,
-    slips = run.did.filter((k) => c.checks[k].risk).length + run.wrong.length,
-    next = f.path.find((k) => !run.did.includes(k));
+    slips = run.did.filter((k) => c.checks[k].risk).length + run.wrong.length;
 
   const done = (k) =>
     `<div class="did${c.checks[k].risk ? ' bad' : ''}" data-did="${k}" tabindex="-1"><b>${text(c.checks[k].name)}</b><p>${text(said(k))}</p>` +
@@ -132,17 +130,11 @@ function show() {
     '</div></div>';
 
   $('trWork').innerHTML =
-    `<div class="card"><h3>Ситуация</h3>${bullets([...c.sees, ...(f.sees || []), ...(tr.level === 'hard' ? c.noise : [])])}</div>` +
+    `<div class="card"><h3>Ситуация</h3>${bullets([...c.sees, ...(f.sees || []), ...c.noise])}</div>` +
     `<details class="acc"><summary>Теория</summary><div class="acc-body">${bullets(TOPICS[c.topic].know)}</div></details>` +
     `<div class="card"><div class="outs"><div><b>Время, мин</b><output>${time}</output></div><div><b>Проверок</b><output>${run.did.length}</output></div><div><b>Ошибок</b><output>${slips}</output></div></div></div>` +
     (run.over ? review() : '') +
-    (checks ? `<div class="card checks"><h3>Проверки</h3>${checks}` : '') +
-    (run.over || tr.level === 'hard'
-      ? ''
-      : run.hint
-        ? `<p class="callout info" id="trHint" tabindex="-1">${next ? `Следующая проверка: «${text(c.checks[next].name)}».` : 'Проверок достаточно, назовите причину.'}</p>`
-        : '<button class="btn" type="button" data-hint>Подсказка</button>') +
-    (checks ? '</div>' : '') +
+    (checks ? `<div class="card checks"><h3>Проверки</h3>${checks}</div>` : '') +
     (run.over ? '' : `<div class="card checks"><h3>Причина</h3>${answers}</div>`);
   for (const b of document.querySelectorAll('#trWork [data-fault]'))
     window.pidApp.twice(b, 'Точно? Нажмите ещё раз', () => answer(b.dataset.fault));
@@ -157,7 +149,7 @@ function answer(id) {
   }
   run.over = true;
   if (run.did.some((k) => c.faults[id].proof.includes(k))) {
-    const mine = (tr.best[tr.level][tr.id] ??= {});
+    const mine = (tr.best[tr.id] ??= {});
     mine[id] = Math.min(mine[id] ?? Infinity, minutes(run.did) + WRONG * run.wrong.length);
   }
   show();
@@ -172,24 +164,15 @@ function focusOn(what) {
 $('train').addEventListener('click', (e) => {
   const b = e.target.closest('button');
   if (!b) return;
-  const { lvl, id, check } = b.dataset;
+  const { id, check } = b.dataset;
   if (b.id === 'trPick') unfold(b.getAttribute('aria-expanded') === 'false');
-  else if (lvl && lvl !== tr.level) {
-    tr.level = lvl;
-    if (tr.id) begin(tr.id);
-    else show();
-  } else if (id) {
+  else if (id) {
     if (id === tr.id && !tr.run.over) unfold(false);
     else begin(id);
   } else if (check) {
     tr.run.did.push(check);
-    tr.run.hint = false;
     show();
     focusOn(`[data-did="${check}"]`);
-  } else if ('hint' in b.dataset) {
-    tr.run.hint = true;
-    show();
-    focusOn('#trHint');
   } else if ('again' in b.dataset) begin(tr.id);
   else if ('list' in b.dataset) {
     tr.id = tr.run = null;
@@ -204,12 +187,13 @@ $('train').addEventListener('click', (e) => {
 try {
   const d = JSON.parse(localStorage.getItem(TKEY)),
     known = (id, f) => !!CASES[id]?.faults[f];
-  if (d.level === 'hard') tr.level = 'hard';
-  for (const l of ['easy', 'hard'])
-    for (const [id, found] of Object.entries(d.best?.[l] || {}))
-      for (const [f, min] of Object.entries(found)) if (known(id, f) && min >= 0) (tr.best[l][id] ??= {})[f] = min;
+  /* 1.39 kept the score by levels */
+  for (const best of [d.best, d.best?.easy, d.best?.hard])
+    for (const [id, found] of Object.entries(best || {}))
+      for (const [f, min] of Object.entries(found))
+        if (known(id, f) && min >= 0) (tr.best[id] ??= {})[f] = Math.min(tr.best[id][f] ?? min, min);
   const { did, wrong, over } = d.run || {};
   if (known(d.id, d.run?.f) && did.every((k) => CASES[d.id].checks[k]) && wrong.every((f) => known(d.id, f)))
-    Object.assign(tr, { id: d.id, run: { f: d.run.f, did, wrong, hint: false, over: !!over } });
+    Object.assign(tr, { id: d.id, run: { f: d.run.f, did, wrong, over: !!over } });
 } catch (e) {}
 show();

@@ -106,7 +106,7 @@ const total = (c, ids) => ids.reduce((n, k) => n + c.checks[k].min, 0);
           s = await stored(p);
         if (
           !end.includes('Верно') ||
-          s.best.easy[id][f] !== total(c, x.path) ||
+          s.best[id][f] !== total(c, x.path) ||
           String(await outs(p)) !== `${total(c, x.path)},${x.path.length},0`
         )
           wrong.push(`${id} ${f}: ${await outs(p)}`);
@@ -118,10 +118,7 @@ const total = (c, ids) => ids.reduce((n, k) => n + c.checks[k].min, 0);
   const leak = { id: 'ma', run: { f: 'leak', did: [], wrong: [] } };
   await p.evaluate(() => localStorage.clear());
   await put(p, leak);
-  await p.tap('#trWork [data-hint]');
-  ok('подсказка называет первую проверку пути', (await p.innerText('#trHint')).includes(CASES.ma.checks.disp.name));
   await p.tap('[data-check=disp]');
-  ok('после проверки подсказка закрыта', !(await p.locator('#trHint').count()));
   await p.tap('[data-check=ai]');
   ok('опасное действие: время и ошибка', String(await outs(p)) === '45,2,1', await outs(p));
   await p.tap('#trWork [data-fault=scale]');
@@ -134,13 +131,13 @@ const total = (c, ids) => ids.reduce((n, k) => n + c.checks[k].min, 0);
   await twice(p, 'leak');
   ok(
     'догадка не засчитана',
-    (await p.innerText('#trEnd')).includes('Угадано') && !(await stored(p)).best.easy.ma,
+    (await p.innerText('#trEnd')).includes('Угадано') && !(await stored(p)).best.ma,
     JSON.stringify((await stored(p)).best),
   );
-  await put(p, { ...leak, best: { easy: { ma: { leak: 20 } } } });
+  await put(p, { ...leak, best: { easy: { ma: { leak: 20 } }, hard: { ma: { leak: 25 } } } });
   for (const k of ['cab', 'loop', 'volt']) await p.tap(`[data-check=${k}]`);
   await twice(p, 'leak');
-  ok('лучшее время не ухудшается', (await stored(p)).best.easy.ma.leak === 20);
+  ok('счёт прежней версии переносится, лучшее время не ухудшается', (await stored(p)).best.ma.leak === 20);
   await p.tap('[data-list]');
   ok('к списку', (await p.locator('#trItems [data-id]:visible').count()) === Object.keys(CASES).length && !(await p.innerText('#trWork')));
   ok('счёт в списке', (await p.innerText('#trItems [data-id=ma]')).includes('Найдено 1 из 4, лучшее 20 мин'));
@@ -164,12 +161,9 @@ const total = (c, ids) => ids.reduce((n, k) => n + c.checks[k].min, 0);
       order.join(),
     );
   }
-  await p.tap('#train [data-lvl=hard]');
   ok(
-    'без подсказок: лишние признаки, кнопки подсказки нет, счёт свой',
-    (await p.innerText('#trWork')).includes(CASES.osc.noise[0]) &&
-      !(await p.locator('[data-hint]').count()) &&
-      (await p.textContent('#trItems [data-id=osc]')).includes('Найдено 0 из 4'),
+    'подсказок и уровней нет, лишние признаки показаны',
+    (await p.innerText('#trWork')).includes(CASES.osc.noise[0]) && !/подсказ/i.test(await p.textContent('#train')),
   );
   await put(p, { ...leak, run: { f: 'leak', did: ['disp'], wrong: [], over: true } });
   await p.tap('[data-route]');
@@ -180,7 +174,7 @@ const total = (c, ids) => ids.reduce((n, k) => n + c.checks[k].min, 0);
   /* ---------- memory ---------- */
   for (const v of [
     '{',
-    '{"level":1,"id":"no","run":{"f":"x","did":["y"],"wrong":3},"best":{"easy":{"ma":{"no":5,"leak":"z"}}}}',
+    '{"id":"no","run":{"f":"x","did":["y"],"wrong":3},"best":{"ma":{"no":5,"leak":"z"},"easy":{"ma":{"no":5}}}}',
     '{"id":"ma","run":{"f":"leak","did":["no"],"wrong":[]}}',
   ]) {
     await put(p, v);
@@ -202,7 +196,7 @@ const total = (c, ids) => ids.reduce((n, k) => n + c.checks[k].min, 0);
     for (const [id, c] of Object.entries(CASES))
       for (const all of [false, true]) {
         const [f, other] = Object.keys(c.faults);
-        await put(w, { level: 'hard', id, run: { f, did: all ? Object.keys(c.checks) : [], wrong: all ? [other] : [] } });
+        await put(w, { id, run: { f, did: all ? Object.keys(c.checks) : [], wrong: all ? [other] : [] } });
         out.push(
           ...(await w.evaluate((id) => {
             const out = [],
@@ -226,7 +220,7 @@ const total = (c, ids) => ids.reduce((n, k) => n + c.checks[k].min, 0);
     if (axe && width === 360) {
       for (const [name, v] of [
         ['список', {}],
-        ['ситуация', { level: 'easy', id: 'osc', run: { f: 'stick', did: ['zoom', 'd'], wrong: ['gain'] } }],
+        ['ситуация', { id: 'osc', run: { f: 'stick', did: ['zoom', 'd'], wrong: ['gain'] } }],
         ['разбор', { id: 'ma', run: { f: 'leak', did: ['disp'], wrong: ['scale'], over: true } }],
       ]) {
         await put(w, v);

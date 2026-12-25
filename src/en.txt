@@ -13870,12 +13870,6 @@ Practice in finding faults
 Тренажёр
 Trainer
 
-С подсказками
-With hints
-
-Без подсказок
-Without hints
-
 Сырое значение 4–20 мА: 4 мА это 0, 12 мА это 13824, 20 мА это 27648. Ток по нему: I = 4 + 16 × значение / 27648.
 Raw value of 4–20 mA: 4 mA is 0, 12 mA is 13824, 20 mA is 27648. The current from it: I = 4 + 16 × value / 27648.
 
@@ -14868,15 +14862,6 @@ Theory
 
 Проверки
 Checks
-
-Следующая проверка: «
-Next check: “
-
-Проверок достаточно, назовите причину.
-The checks are enough, name the cause.
-
-Подсказка
-Hint
 
 Точно? Нажмите ещё раз
 Sure? Press again

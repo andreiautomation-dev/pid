@@ -214,16 +214,12 @@ const ok = (n, c, x = '') => {
         const run = { f, did: all[0] === f ? [] : Object.keys(c.checks), wrong: [] };
         await Promise.all(
           [ru, en].map(async (p) => {
-            await p.evaluate(
-              (v) => localStorage.setItem('pid-train', v),
-              JSON.stringify({ level: run.did.length ? 'hard' : 'easy', id, run }),
-            );
+            await p.evaluate((v) => localStorage.setItem('pid-train', v), JSON.stringify({ id, run }));
             await p.reload();
             await p.waitForFunction(() => window.pidBox && document.documentElement.dataset.view);
           }),
         );
         await both(`train ${id} ${f}`, "window.pidApp.show('train'); document.querySelector('#trWork details').open = true", train);
-        if (!run.did.length) await both(`train ${id} ${f} hint`, "document.querySelector('[data-hint]').click()", train);
         await both(`train ${id} ${f} wrong`, press(all.find((x) => x !== f)), train);
         await both(`train ${id} ${f} right`, press(f), train);
       }
