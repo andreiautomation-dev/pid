@@ -312,7 +312,7 @@ window.pidApp = (() => {
     if (v === 'home' || v === id) show(v, false);
     else window.pidTune.openTarget(id, false);
   }
-  /* Sections made of choices: a button [data-<key>="value"] sets now[key], a part [data-for="key=value …"] is seen only with these values */
+  /* Sections made of choices: a button [data-<key>="value"] sets now[key], a part [data-for="key=value …"] is seen only with these values, "a|b" is any of the two */
   function choices(id, now, change) {
     for (const k in now)
       for (const b of document.querySelectorAll(`#${id} [data-${k}]`))
@@ -325,7 +325,7 @@ window.pidApp = (() => {
     for (const k in now)
       for (const b of document.querySelectorAll(`#${id} [data-${k}]`)) b.setAttribute('aria-pressed', String(b.dataset[k] === now[k]));
     for (const e of document.querySelectorAll(`#${id} [data-for]`))
-      e.hidden = !e.dataset.for.split(' ').every((c) => now[c.split('=')[0]] === c.split('=')[1]);
+      e.hidden = !e.dataset.for.split(' ').every((c) => c.split('=')[1].split('|').includes(now[c.split('=')[0]]));
   }
   /* What was stored, without the values that have no button any more */
   function chosen(id, now, stored) {
@@ -368,7 +368,7 @@ window.pidApp = (() => {
   const dec = root.lang === 'en' ? '.' : ',';
   const fixed = (x, d) => (+x.toFixed(d) || 0).toFixed(d).replace('.', dec).replace('-', '−');
   /* A table. The numbers of a column end at one line, and the column stands in the middle under its heading. A sign > or < hangs outside.
-     From the column nums on the cells are text */
+     From the column nums on the cells are text; −1: only the first column is text */
   function fill(body, rows, nums) {
     const wide = (i) => Math.max(...rows.map((r) => r[i].replace(/^[<>]/, '').length));
     body.replaceChildren(
@@ -376,7 +376,7 @@ window.pidApp = (() => {
         const tr = document.createElement('tr');
         cells.forEach((c, i) => {
           const td = tr.insertCell();
-          if (i >= nums) return (td.textContent = c);
+          if (nums < 0 ? !i : i >= nums) return (td.textContent = c);
           const box = td.appendChild(document.createElement('span'));
           box.style.width = wide(i) + 'ch';
           box.textContent = c;

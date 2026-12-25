@@ -29,7 +29,7 @@ const TABLE = {
   p.on('pageerror', (e) => errs.push(e.message));
   await p.goto(page);
   await p.tap('.tile[data-tab=tools]');
-  const pick = (s) => p.tap(`#tools [data-${s}]`);
+  const pick = (s) => p.tap(`#tools [data-${s}]:visible`);
   const type = (id, x) => p.fill('#' + id, String(x).replace('.', ','));
   const num = async (id) => +(await p.inputValue('#' + id)).replace(',', '.');
   const text = async (id) => (await p.textContent('#' + id)).replace(',', '.').replace('−', '-');
@@ -391,6 +391,29 @@ const TABLE = {
   await put({ v2: 2, vT: -274 });
   ok('ниже абсолютного нуля: ошибка', (await invalid('vT')) === 'true' && (await text('vNm3')) === '—');
   await put({ vT: 20 });
+  /* Steam: "Control Valve Handbook" 5.9.5, 125000 lb/h from 500 to 250 psig at 260 °C, xT 0.754: Cv 169 with the reducers (Fp 0.945, xTP 0.67 gives 173) */
+  await pick('medium=steam');
+  await pick('find=kv');
+  await pick('steam=hot');
+  await put({ vF: 125000 * 0.45359237e-3, v1: 500 * PSI, v2: 250 * PSI, vS: 260, vX: 0.67 });
+  ok('пар: Fp · Cv = 163,5', is(await shown('vCv'), 0.945 * 173, 0.006) && (await text('vPill')) === 'Докритический', await shown('vCv'));
+  const steamKv = await kv();
+  await pick('find=flow');
+  await type('vK', steamKv);
+  ok('пар: обратно в расход', is(await shown('vTh'), 56.7) && is(await shown('vKg'), 56700), await shown('vTh'));
+  await put({ v2: 0 });
+  ok('пар: критический', (await text('vPill')) === 'Критический');
+  await put({ vS: 240 });
+  ok('пар холоднее насыщения: вода', (await text('vPill')) === 'Вода' && (await invalid('vS')) === 'true' && (await text('vTh')) === '—');
+  await pick('steam=sat');
+  ok(
+    'насыщенный: температура не нужна',
+    (await text('vPill')) === 'Критический' && !(await p.isVisible('#vS')) && /^243/.test(await text('vBoil')),
+  );
+  await pick('medium=gas');
+  await pick('find=kv');
+  await put({ v1: 4, v2: 2 });
+  await pick('find=flow');
   await pick('medium=liquid');
   await put({ vK: 10, vD: 4, vR: 1000 });
   ok('Kv 10 при 4 бар: 20 м³/ч воды', is(await shown('vM3'), 20) && is(await shown('vKg'), 20000), [
@@ -400,6 +423,190 @@ const TABLE = {
   await put({ vD: 0 });
   ok('перепад 0: ошибка', (await invalid('vD')) === 'true' && (await text('vM3')) === '—');
   await put({ vD: 1 });
+
+  /* Steam and water: check values of IAPWS-IF97 (tables 5, 15, 35, 36), and saturation at 1, 10 and 100 bar from the tables of Wagner and Kretzschmar */
+  const off = await p.evaluate(() => {
+    const s = window.pidSteam,
+      K = 273.15,
+      near = (a, b, e) => Math.abs(a / b - 1) < e;
+    return [
+      ...[
+        [30, 300, 0.100215168e-2],
+        [800, 300, 0.971180894e-3],
+        [30, 500, 0.1202418e-2],
+      ].map(([p, t, v]) => near(1 / s.water(p, t - K), v, 1e-8)),
+      ...[
+        [0.035, 300, 39.4913866],
+        [0.035, 700, 92.3015898],
+        [300, 700, 0.542946619e-2],
+      ].map(([p, t, v]) => near(1 / s.steam(p, t - K), v, 1e-8)),
+      ...[
+        [300, 0.0353658941],
+        [500, 26.3889776],
+        [600, 123.443146],
+      ].map(([t, p]) => near(s.pressure(t - K), p, 1e-8)),
+      ...[
+        [1, 372.755919],
+        [10, 453.035632],
+        [100, 584.149488],
+      ].map(([p, t]) => near(s.boils(p) + K, t, 1e-8)),
+    ].flatMap((good, i) => (good ? [] : [i]));
+  });
+  ok('пар и вода: 12 проверочных значений IAPWS-IF97', !off.length, off);
+  await pick('tool=steam');
+  await pick('gauge="0"');
+  const wrongSteam = [];
+  for (const [bar, t, w, v] of [
+    [1, 99.61, 958.6, 0.5903],
+    [10, 179.89, 887.1, 5.145],
+    [100, 311.0, 688.4, 55.46],
+  ]) {
+    await type('wP', bar);
+    const got = [await num('wT'), +(await text('wW')), +(await text('wS'))];
+    if (![t, w, v].every((x, i) => near(got[i], x, 3e-4))) wrongSteam.push(bar + ': ' + got);
+    await type('wT', got[0]);
+    if (!near(await num('wP'), bar, 3e-4)) wrongSteam.push('обратно ' + (await num('wP')));
+  }
+  ok('насыщенный пар при 1, 10 и 100 бар, туда и обратно', !wrongSteam.length, wrongSteam.join(' | '));
+  await pick('gauge="1"');
+  await type('wP', 0);
+  ok('0 бар избыточного: кипит при 99,97 °C', near(await num('wT'), 99.974, 1e-4), await num('wT'));
+  await pick('steam=hot');
+  await type('wP', 34.474);
+  await type('wX', 260);
+  /* "Control Valve Handbook" 5.9.5: 500 psig, 260 °C, 1.042 lb/ft³ */
+  ok(
+    'перегретый пар из руководства',
+    near(+(await text('wS')), 1.042 * 16.01846, 3e-3) && near(await num('wT'), 243.1, 2e-3),
+    await text('wS'),
+  );
+  await type('wX', 200);
+  ok('холоднее насыщения: вода', (await invalid('wX')) === 'true' && (await text('wPill')) === 'Вода' && (await text('wS')) === '—');
+  await type('wX', 801);
+  ok('выше 800 °C: ошибка', (await invalid('wX')) === 'true' && !(await p.isVisible('#wPill')));
+  await type('wP', 164);
+  ok('выше 165 бар: ошибка', (await invalid('wP')) === 'true' && (await num('wT')) === 0);
+  await type('wP', 4);
+
+  /* Drum: the worked example of US 6932028 (Rosemount), 1700 psia, base 20 in, Δp 10 in of water: 14.635 in with a line of 1000 kg/m³ */
+  await pick('tool=drum');
+  for (const [id, x] of [
+    ['dBase', 508],
+    ['dZ', 0],
+    ['dT', 32],
+    ['dW', 116.197],
+    ['dP', 116.197],
+    ['dM', 24.884],
+  ])
+    await type(id, x);
+  ok('барабан: пример с 1700 psia', near(await num('dX'), 14.635 * 25.4, 5e-3), await num('dX'));
+  ok('рабочее давление: без ошибки', (await text('dPill')) === 'Совпадает' && near(await num('dE'), await num('dX'), 1e-3));
+  /* The same formula written anew, densities by the module checked above */
+  const drum = (H, zero, leg, work, bar, x) =>
+    p.evaluate(
+      ([H, zero, leg, work, bar, x]) => {
+        const s = window.pidSteam,
+          at = (g) => ((g += 1.01325), { l: s.water(g, leg), w: s.water(g, s.boils(g)), v: s.steam(g, s.boils(g)) }),
+          [a, b] = [at(bar), at(work)],
+          pa = (9.80665 * (H * a.l - (x + zero) * a.w - (H - x - zero) * a.v)) / 1000;
+        return [pa / 100, (H * (b.l - b.v) - (pa * 1000) / 9.80665) / (b.w - b.v) - zero];
+      },
+      [H, zero, leg, work, bar, x],
+    );
+  const wrongDrum = [];
+  for (const [H, zero, leg, work, bar, x] of [
+    [600, 300, 50, 40, 0, 0],
+    [600, 300, 50, 40, 0, -200],
+    [800, 400, 20, 100, 5, 150],
+    [500, 200, 80, 10, 10, -200],
+  ]) {
+    for (const [id, y] of Object.entries({ dBase: H, dZ: zero, dT: leg, dW: work, dP: bar, dX: x })) await type(id, y);
+    const [mbar, shows] = await drum(H, zero, leg, work, bar, x);
+    if (Math.abs((await num('dM')) - mbar) > 0.02 || Math.abs((await num('dE')) - shows) > 0.11)
+      wrongDrum.push([x, mbar, shows, await num('dM'), await num('dE')]);
+    const rows = await p.$$eval('#dRows tr', (r) =>
+      r.map((e) => [...e.cells].map((c) => +c.textContent.replace(',', '.').replace('−', '-'))),
+    );
+    for (const [at, y, e] of rows) {
+      const want = (await drum(H, zero, leg, work, at, x))[1];
+      if (Math.abs(y - want) > 0.8 || Math.abs(e - want + x) > 0.8) wrongDrum.push(['таблица', at, y, e, want]);
+    }
+    for (const id of ['dM', 'dE']) {
+      await type(id, String(await num(id)));
+      if (Math.abs((await num('dX')) - x) > 0.2) wrongDrum.push(['обратно', id, x, await num('dX')]);
+      await type('dX', x);
+    }
+  }
+  ok('барабан: показания, таблица, туда и обратно', !wrongDrum.length, wrongDrum.slice(0, 4).join(' | '));
+  await type('dX', 301);
+  ok('уровень выше базы: ошибка', (await invalid('dX')) === 'true' && (await p.locator('#dRows tr').count()) === 0);
+  await type('dX', 0);
+  for (const [id, x, back] of [
+    ['dT', 100, 50],
+    ['dZ', 501, 200],
+    ['dP', 164, 0],
+    ['dP', -1, 0],
+  ]) {
+    await type(id, x);
+    const e = await invalid(id);
+    await type(id, back);
+    if (e !== 'true' || (await invalid(id)) || (await p.locator('#dRows tr').count()) !== 5) ok(`${id} = ${x}: ошибка`, false, e);
+  }
+
+  /* Error of a loop. Siemens gives % of the end of the range: 0.3 % of 20 mA is 0.06 mA of 16. IEC 60751: class A 0.35 °C, B 0.8 °C at 100 °C */
+  await pick('tool=error');
+  const parts = () => p.$$eval('#eRows tr', (r) => r.map((e) => [...e.cells].slice(1).map((c) => +c.textContent.replace(',', '.'))));
+  const same = (got, want) =>
+    got.length === 5 && got.every(([a, b], i) => Math.abs(a - want[i][0]) < 6e-4 && Math.abs(b - want[i][1]) < 6e-3);
+  await pick('loop=ma');
+  for (const [id, x] of [
+    ['eLo', 0],
+    ['eHi', 250],
+    ['eS', 0.2],
+    ['eM', 0.3],
+    ['eR', 1],
+  ])
+    await type(id, x);
+  const sq = (...x) => Math.sqrt(x.reduce((a, b) => a + b * b, 0)),
+    loop = [0.2, 0.15, 0.375, 0.725, sq(0.2, 0.15, 0.375)];
+  ok(
+    'погрешность 4–20 мА',
+    same(
+      await parts(),
+      loop.map((x) => [x, 2.5 * x]),
+    ),
+    (await parts()).join(' | '),
+  );
+  await pick('loop=pt');
+  for (const [id, x] of [
+    ['eHi', 200],
+    ['eT', 100],
+    ['eK', 0.5],
+    ['eL', 20],
+  ])
+    await type(id, x);
+  await pick('area="1.5"');
+  const wrongPt = [];
+  for (const [k, sensor] of [
+    ['a', 0.35],
+    ['b', 0.8],
+  ])
+    for (const wires of ['2', '3', '4']) {
+      await pick('class=' + k);
+      await pick(`wires="${wires}"`);
+      /* 40 m of 13.3 Ω/km over 0.3793 Ω/°C, the slope at 100 °C by the table of IEC 60751: 138.88 − 138.51 … 138.13 */
+      const cable = wires === '2' ? 0.532 / 0.3793 : 0,
+        want = [sensor, cable, 0.5, sensor + cable + 0.5, sq(sensor, cable, 0.5)].map((x) => [x / 2, x]),
+        got = await parts();
+      if (!(got.length === 5 && got.every(([a, b], i) => Math.abs(a - want[i][0]) < 2e-3 && Math.abs(b - want[i][1]) < 6e-3)))
+        wrongPt.push([k, wires, ...got]);
+    }
+  ok('погрешность Pt100: классы и провода', !wrongPt.length, wrongPt.join(' | '));
+  await type('eT', 600);
+  ok('600 °C: класс B до 600', !(await invalid('eT')));
+  await pick('class=a');
+  ok('600 °C: класс A до 450', (await invalid('eT')) === 'true' && (await parts()).length === 0);
+  await type('eT', 100);
 
   await pick('tool=crc');
   ok('CRC: пусто', (await text('xWord')) === '' && !(await p.isVisible('#xPill')));
@@ -543,6 +750,14 @@ const TABLE = {
       'find=kv',
       'medium=gas',
       'find=flow',
+      'medium=steam',
+      'steam=hot',
+      'tool=steam',
+      'tool=drum',
+      'tool=error',
+      'loop=ma',
+      'loop=pt',
+      'wires="2"',
     ]) {
       await pick(s);
       const e = await p.evaluate(() => {
@@ -585,6 +800,10 @@ const TABLE = {
         'tool=kv',
         'medium=gas',
         'medium=liquid',
+        'medium=steam',
+        'tool=steam',
+        'tool=drum',
+        'tool=error',
       ]) {
         await pick(k);
         await p.evaluate((ui) => document.documentElement.setAttribute('data-ui', ui), ui);
@@ -592,6 +811,8 @@ const TABLE = {
         ok(`axe, ${ui}, ${k}`, !v.violations.length, v.violations.map((x) => x.id + ' ' + x.nodes[0].target).join('; '));
       }
   }
+  const twice = await p.evaluate(() => [...document.querySelectorAll('[id]')].map((e) => e.id).filter((x, i, all) => all.indexOf(x) !== i));
+  ok('каждый id один раз', !twice.length, twice);
   ok('нет ошибок скриптов', !errs.length, errs.join('; '));
   await b.close();
   console.log(bad ? `ОШИБОК: ${bad}` : 'ВСЁ ПРОШЛО');

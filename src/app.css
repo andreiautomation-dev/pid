@@ -1877,6 +1877,11 @@ select.usel {
 .even {
   text-align: center;
 }
+/* The sum of a table: its last rows */
+#eRows tr:nth-last-child(-n + 2) {
+  background: var(--soft);
+  font-weight: 600;
+}
 :is(#signal, .even) :is(th, td) {
   text-align: center;
   vertical-align: middle;

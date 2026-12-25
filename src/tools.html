@@ -4,14 +4,17 @@
     <div class="choices sig" role="group" aria-label="Расчёты">
       <button type="button" class="choice" data-tool="units">Единицы</button>
       <button type="button" class="choice" data-tool="gas">Газ, Нм³</button>
+      <button type="button" class="choice" data-tool="steam">Пар</button>
       <button type="button" class="choice" data-tool="flow">Расход</button>
       <button type="button" class="choice" data-tool="level">Уровень</button>
+      <button type="button" class="choice" data-tool="drum">Барабан</button>
       <button type="button" class="choice" data-tool="temp">Pt100, ТП</button>
       <button type="button" class="choice" data-tool="dc">24 В</button>
       <button type="button" class="choice" data-tool="motor">Двигатель</button>
       <button type="button" class="choice" data-tool="ip">IP-подсеть</button>
       <button type="button" class="choice" data-tool="crc">CRC</button>
       <button type="button" class="choice" data-tool="kv">Kv клапана</button>
+      <button type="button" class="choice" data-tool="error">Погрешность контура</button>
     </div>
   </div>
 
@@ -83,6 +86,38 @@
       <dd>101,325 кПа и выбранная температура</dd>
       <dt>Газ</dt>
       <dd>идеальный, без сжимаемости и влаги</dd>
+    </dl>
+  </div>
+
+  <div class="card slim" data-for="tool=steam">
+    <div class="seg" role="group" aria-label="Давление">
+      <button type="button" data-gauge="1">Избыточное</button>
+      <button type="button" data-gauge="0">Абсолютное</button>
+    </div>
+    <div class="seg" role="group" aria-label="Пар">
+      <button type="button" data-steam="sat">Насыщенный</button>
+      <button type="button" data-steam="hot">Перегретый</button>
+    </div>
+    <div class="duo" data-link="steam">
+      <label class="fl" for="wP"><b>Давление, бар</b><input type="text" inputmode="decimal" autocomplete="off" id="wP" /></label>
+      <label class="fl" for="wT"><b>Насыщение, °C</b><input type="text" inputmode="decimal" autocomplete="off" id="wT" /></label>
+    </div>
+    <div class="duo" data-for="steam=hot">
+      <label class="fl wide" for="wX"
+        ><b>Температура пара, °C</b><input type="text" inputmode="decimal" autocomplete="off" id="wX"
+      /></label>
+    </div>
+    <div class="outs" role="status">
+      <div><b>Пар, кг/м³</b><output id="wS"></output></div>
+      <div data-for="steam=sat"><b>Вода, кг/м³</b><output id="wW"></output></div>
+      <div data-for="steam=hot"><b>Перегрев, °C</b><output id="wOver"></output></div>
+    </div>
+    <p class="sig-say" role="status"><span class="pill" id="wPill"></span><span id="wSay"></span></p>
+    <dl class="facts">
+      <dt>Атмосфера</dt>
+      <dd>1,01325 бар</dd>
+      <dt>Предел</dt>
+      <dd>165 бар абсолютного и 800 °C</dd>
     </dl>
   </div>
 
@@ -159,6 +194,47 @@
           </tr>
         </thead>
         <tbody id="lRows"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card slim" data-for="tool=drum">
+    <div class="duo">
+      <label class="fl" for="dBase"><b>База, мм</b><input type="text" inputmode="decimal" autocomplete="off" id="dBase" /></label>
+      <label class="fl" for="dZ"><b>Ноль шкалы, мм</b><input type="text" inputmode="decimal" autocomplete="off" id="dZ" /></label>
+      <label class="fl" for="dT"><b>Линия, °C</b><input type="text" inputmode="decimal" autocomplete="off" id="dT" /></label>
+      <label class="fl" for="dW"><b>Рабочее, бар изб.</b><input type="text" inputmode="decimal" autocomplete="off" id="dW" /></label>
+      <label class="fl wide" for="dP"><b>Сейчас, бар изб.</b><input type="text" inputmode="decimal" autocomplete="off" id="dP" /></label>
+    </div>
+    <div class="sig3" data-link="drum">
+      <label class="fl" for="dX"><b>Уровень, мм</b><input type="text" inputmode="decimal" autocomplete="off" id="dX" /></label>
+      <label class="fl" for="dM"><b>мбар</b><input type="text" inputmode="decimal" autocomplete="off" id="dM" /></label>
+      <label class="fl" for="dE"><b>Покажет, мм</b><input type="text" inputmode="decimal" autocomplete="off" id="dE" /></label>
+    </div>
+    <p class="sig-say" role="status"><span class="pill" id="dPill"></span><span id="dSay"></span></p>
+    <dl class="facts">
+      <dt>База</dt>
+      <dd>от нижнего отбора до воды в уравнительном сосуде</dd>
+      <dt>Ноль шкалы</dt>
+      <dd>высота нулевого уровня над нижним отбором</dd>
+      <dt>кг/м³</dt>
+      <dd id="dRho"></dd>
+      <dt>Формула</dt>
+      <dd>h = (H·(ρл − ρп) − Δp/g) / (ρв − ρп), h от нижнего отбора</dd>
+    </dl>
+  </div>
+  <div class="card slim" data-for="tool=drum">
+    <h3 class="sub">Показания без поправки при этом уровне</h3>
+    <div class="tw">
+      <table class="even">
+        <thead>
+          <tr>
+            <th>бар изб.</th>
+            <th>Покажет, мм</th>
+            <th>Ошибка, мм</th>
+          </tr>
+        </thead>
+        <tbody id="dRows"></tbody>
       </table>
     </div>
   </div>
@@ -352,10 +428,15 @@
     <div class="seg" role="group" aria-label="Среда">
       <button type="button" data-medium="liquid">Жидкость</button>
       <button type="button" data-medium="gas">Газ</button>
+      <button type="button" data-medium="steam">Пар</button>
     </div>
     <div class="seg" role="group" aria-label="Что найти">
       <button type="button" data-find="kv">Найти Kv</button>
       <button type="button" data-find="flow">Найти расход</button>
+    </div>
+    <div class="seg" role="group" aria-label="Пар" data-for="medium=steam">
+      <button type="button" data-steam="sat">Насыщенный</button>
+      <button type="button" data-steam="hot">Перегретый</button>
     </div>
     <div class="choices sig" role="group" aria-label="Газ" data-for="medium=gas">
       <button type="button" class="choice" data-kind="air">Воздух</button>
@@ -372,6 +453,9 @@
       <label class="fl" for="vN" data-for="medium=gas find=kv"
         ><b>Расход, Нм³/ч</b><input type="text" inputmode="decimal" autocomplete="off" id="vN"
       /></label>
+      <label class="fl" for="vF" data-for="medium=steam find=kv"
+        ><b>Расход, т/ч</b><input type="text" inputmode="decimal" autocomplete="off" id="vF"
+      /></label>
       <label class="fl" for="vK" data-for="find=flow"><b>Kv</b><input type="text" inputmode="decimal" autocomplete="off" id="vK" /></label>
       <label class="fl" for="vD" data-for="medium=liquid"
         ><b>Перепад, бар</b><input type="text" inputmode="decimal" autocomplete="off" id="vD"
@@ -379,13 +463,13 @@
       <label class="fl wide" for="vR" data-for="medium=liquid"
         ><b>Плотность, кг/м³</b><input type="text" inputmode="decimal" autocomplete="off" id="vR"
       /></label>
-      <label class="fl" for="vX" data-for="medium=gas"
+      <label class="fl" for="vX" data-for="medium=gas|steam"
         ><b>xT клапана</b><input type="text" inputmode="decimal" autocomplete="off" id="vX"
       /></label>
-      <label class="fl" for="v1" data-for="medium=gas"
+      <label class="fl" for="v1" data-for="medium=gas|steam"
         ><b>До, бар изб.</b><input type="text" inputmode="decimal" autocomplete="off" id="v1"
       /></label>
-      <label class="fl" for="v2" data-for="medium=gas"
+      <label class="fl" for="v2" data-for="medium=gas|steam"
         ><b>После, бар изб.</b><input type="text" inputmode="decimal" autocomplete="off" id="v2"
       /></label>
       <label class="fl" for="vT" data-for="medium=gas"
@@ -393,6 +477,9 @@
       /></label>
       <label class="fl" for="vG" data-for="medium=gas"
         ><b>Плотность, кг/Нм³</b><input type="text" inputmode="decimal" autocomplete="off" id="vG"
+      /></label>
+      <label class="fl wide" for="vS" data-for="medium=steam steam=hot"
+        ><b>Температура, °C</b><input type="text" inputmode="decimal" autocomplete="off" id="vS"
       /></label>
     </div>
     <div class="outs" role="status" data-for="find=kv">
@@ -402,6 +489,7 @@
     <div class="outs" role="status" data-for="find=flow">
       <div data-for="medium=liquid"><b>м³/ч</b><output id="vM3"></output></div>
       <div data-for="medium=gas"><b>Нм³/ч</b><output id="vNm3"></output></div>
+      <div data-for="medium=steam"><b>т/ч</b><output id="vTh"></output></div>
       <div><b>кг/ч</b><output id="vKg"></output></div>
     </div>
     <p class="sig-say" role="status"><span class="pill" id="vPill"></span><span id="vSay"></span></p>
@@ -414,6 +502,89 @@
       <dd>при 0 °C и 1,01325 бар</dd>
       <dt>xT</dt>
       <dd>из каталога клапана: седельный около 0,7, открытый шаровой 0,14</dd>
+    </dl>
+    <dl class="facts" data-for="medium=steam">
+      <dt>Насыщение</dt>
+      <dd id="vBoil"></dd>
+      <dt>Плотность</dt>
+      <dd id="vRho"></dd>
+      <dt>xT</dt>
+      <dd>из каталога клапана: седельный около 0,7, открытый шаровой 0,14</dd>
+    </dl>
+  </div>
+
+  <div class="card slim" data-for="tool=error">
+    <div class="seg" role="group" aria-label="Сигнал">
+      <button type="button" data-loop="ma">4–20 мА</button>
+      <button type="button" data-loop="pt">Pt100</button>
+    </div>
+    <div class="seg" role="group" aria-label="Класс датчика" data-for="loop=pt">
+      <button type="button" data-class="a">Класс A</button>
+      <button type="button" data-class="b">Класс B</button>
+    </div>
+    <div class="seg" role="group" aria-label="Подключение" data-for="loop=pt">
+      <button type="button" data-wires="2">2 провода</button>
+      <button type="button" data-wires="3">3 провода</button>
+      <button type="button" data-wires="4">4 провода</button>
+    </div>
+    <div class="duo">
+      <label class="fl" for="eLo"><b>Шкала от</b><input type="text" inputmode="decimal" autocomplete="off" id="eLo" /></label>
+      <label class="fl" for="eHi"><b>Шкала до</b><input type="text" inputmode="decimal" autocomplete="off" id="eHi" /></label>
+      <label class="fl" for="eS" data-for="loop=ma"
+        ><b>Датчик, %</b><input type="text" inputmode="decimal" autocomplete="off" id="eS"
+      /></label>
+      <label class="fl" for="eM" data-for="loop=ma"
+        ><b>Модуль, %</b><input type="text" inputmode="decimal" autocomplete="off" id="eM"
+      /></label>
+      <label class="fl wide" for="eR" data-for="loop=ma"
+        ><b>Изоляция, МОм</b><input type="text" inputmode="decimal" autocomplete="off" id="eR"
+      /></label>
+      <label class="fl" for="eT" data-for="loop=pt"
+        ><b>Температура, °C</b><input type="text" inputmode="decimal" autocomplete="off" id="eT"
+      /></label>
+      <label class="fl" for="eK" data-for="loop=pt"
+        ><b>Модуль, °C</b><input type="text" inputmode="decimal" autocomplete="off" id="eK"
+      /></label>
+      <label class="fl wide" for="eL" data-for="loop=pt wires=2"
+        ><b>Длина кабеля, м</b><input type="text" inputmode="decimal" autocomplete="off" id="eL"
+      /></label>
+    </div>
+    <div class="wstep" data-for="loop=pt wires=2">
+      <h3 id="eAreaT">Сечение, мм²</h3>
+      <div class="choices eight" role="group" aria-labelledby="eAreaT">
+        <button type="button" class="choice" data-area="0.5">0,5</button>
+        <button type="button" class="choice" data-area="0.75">0,75</button>
+        <button type="button" class="choice" data-area="1">1</button>
+        <button type="button" class="choice" data-area="1.5">1,5</button>
+        <button type="button" class="choice" data-area="2.5">2,5</button>
+        <button type="button" class="choice" data-area="4">4</button>
+        <button type="button" class="choice" data-area="6">6</button>
+        <button type="button" class="choice" data-area="10">10</button>
+      </div>
+    </div>
+    <div class="tw" role="status">
+      <table class="even">
+        <thead>
+          <tr>
+            <th>Откуда</th>
+            <th>±%</th>
+            <th id="eUnit"></th>
+          </tr>
+        </thead>
+        <tbody id="eRows"></tbody>
+      </table>
+    </div>
+    <dl class="facts">
+      <dt>Сумма</dt>
+      <dd>наибольшая возможная</dd>
+      <dt>Вероятная</dt>
+      <dd>корень из суммы квадратов</dd>
+      <dt data-for="loop=ma">Модуль</dt>
+      <dd data-for="loop=ma">% из паспорта Siemens взят от 20 мА, для шкалы 4–20 мА это в 1,25 раза больше</dd>
+      <dt data-for="loop=ma">Кабель</dt>
+      <dd data-for="loop=ma">утечка через изоляцию при 24 В; сопротивление жил ток не меняет</dd>
+      <dt data-for="loop=pt">Кабель</dt>
+      <dd data-for="loop=pt">2 провода: жилы добавляются к датчику; 3 и 4: не влияют, у трёх жилы должны быть одинаковые</dd>
     </dl>
   </div>
 </section>

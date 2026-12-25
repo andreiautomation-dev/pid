@@ -8767,8 +8767,8 @@ Normal cubic metre: 0 °C and 101.325 kPa. The condition 20 °C and 101.325 kPa 
 IEC 60751, издание 2, 07/2008
 IEC 60751, edition 2, 07/2008
 
-Формула Pt100 и Pt1000 от −200 до 850 °C. Сверена с таблицей стандарта на каждом градусе.
-Formula of Pt100 and Pt1000 from −200 to 850 °C. Compared with the table of the standard at every degree.
+Формула Pt100 и Pt1000 от −200 до 850 °C. Сверена с таблицей стандарта на каждом градусе. Допуск класса A и B, пределы проволочных датчиков.
+Formula of Pt100 and Pt1000 from −200 to 850 °C. Compared with the table of the standard at every degree. Tolerance of the classes A and B, limits of wire-wound sensors.
 
 NIST Standard Reference Database 60, таблицы IEC 60584-1:2013, проверено 12/2026
 NIST Standard Reference Database 60, tables of IEC 60584-1:2013, checked 12/2026
@@ -12662,7 +12662,7 @@ The device behind the gateway did not respond.
 Mostly it is not on the network.
 
 Kv клапана
-Kv of a valve
+Valve Kv
 
 Среда
 Medium
@@ -12733,8 +12733,8 @@ at 0 °C and 1.01325 bar
 из каталога клапана: седельный около 0,7, открытый шаровой 0,14
 from the valve catalogue: about 0.7 for a globe valve, 0.14 for an open ball valve
 
-5.7–5.9: расчёт Cv по IEC 60534-2-1, Kv = 0,865 · Cv, коэффициент расширения Y, критический перепад и xT. 13.3–13.5: молярная масса и показатель адиабаты газов. Клапан без переходов, течение турбулентное, газ идеальный.
-5.7–5.9: Cv by IEC 60534-2-1, Kv = 0.865 · Cv, expansion factor Y, choked pressure drop and xT. 13.3–13.5: molar mass and ratio of specific heats of the gases. A valve without reducers, turbulent flow, an ideal gas.
+5.7–5.9: расчёт Cv по IEC 60534-2-1, Kv = 0,865 · Cv, коэффициент расширения Y, критический перепад и xT. 13.3–13.5: молярная масса и показатель адиабаты газов. 5.9.5: расчёт по пару, показатель адиабаты 1,33. Клапан без переходов, течение турбулентное, газ идеальный.
+5.7–5.9: Cv by IEC 60534-2-1, Kv = 0.865 · Cv, expansion factor Y, choked pressure drop and xT. 13.3–13.5: molar mass and ratio of specific heats of the gases. 5.9.5: sizing for steam, ratio of specific heats 1.33. A valve without reducers, turbulent flow, an ideal gas.
 
 4.4: номер с 1, адрес в запросе с 0. Раздел 6: функции и их пределы. Раздел 7: коды ответа с ошибкой.
 4.4: the number starts at 1, the address in the request at 0. Section 6: functions and their limits. Section 7: exception codes.
@@ -13647,3 +13647,219 @@ Message load, Diagnose logs, APDiag, antivirus.
 
 Раздел 5.8.7: заставка Windows.
 Section 5.8.7: Windows screen saver.
+
+Пар
+Steam
+
+Барабан
+Drum
+
+Погрешность контура
+Error of a measuring loop
+
+Насыщенный
+Saturated
+
+Перегретый
+Superheated
+
+<b>Насыщение, °C</b>
+<b>Saturation, °C</b>
+
+<b>Температура пара, °C</b>
+<b>Steam temperature, °C</b>
+
+<b>Пар, кг/м³</b>
+<b>Steam, kg/m³</b>
+
+<b>Вода, кг/м³</b>
+<b>Water, kg/m³</b>
+
+<b>Перегрев, °C</b>
+<b>Superheat, °C</b>
+
+Атмосфера
+Atmosphere
+
+1,01325 бар
+1.01325 bar
+
+Предел
+Limit
+
+165 бар абсолютного и 800 °C
+165 bar absolute and 800 °C
+
+<b>База, мм</b>
+<b>Base, mm</b>
+
+<b>Ноль шкалы, мм</b>
+<b>Scale zero, mm</b>
+
+<b>Линия, °C</b>
+<b>Leg, °C</b>
+
+<b>Рабочее, бар изб.</b>
+<b>Working, bar g</b>
+
+<b>Сейчас, бар изб.</b>
+<b>Now, bar g</b>
+
+<b>Уровень, мм</b>
+<b>Level, mm</b>
+
+<b>Покажет, мм</b>
+<b>Reading, mm</b>
+
+База
+Base
+
+от нижнего отбора до воды в уравнительном сосуде
+from the lower tap to the water in the condensate pot
+
+Ноль шкалы
+Scale zero
+
+высота нулевого уровня над нижним отбором
+height of the zero level above the lower tap
+
+Плотность
+Density
+
+Формула
+Formula
+
+h = (H·(ρл − ρп) − Δp/g) / (ρв − ρп), h от нижнего отбора
+h = (H·(ρl − ρs) − Δp/g) / (ρw − ρs), h from the lower tap
+
+Показания без поправки при этом уровне
+Readings without correction at this level
+
+бар изб.
+bar g
+
+Покажет, мм
+Reading, mm
+
+Ошибка, мм
+Error, mm
+
+<b>Расход, т/ч</b>
+<b>Flow, t/h</b>
+
+Насыщение
+Saturation
+
+Класс датчика
+Class of the sensor
+
+Подключение
+Connection
+
+<b>Шкала от</b>
+<b>Scale from</b>
+
+<b>Шкала до</b>
+<b>Scale to</b>
+
+<b>Датчик, %</b>
+<b>Sensor, %</b>
+
+<b>Модуль, %</b>
+<b>Module, %</b>
+
+<b>Изоляция, МОм</b>
+<b>Insulation, MΩ</b>
+
+<b>Модуль, °C</b>
+<b>Module, °C</b>
+
+<b>Длина кабеля, м</b>
+<b>Cable length, m</b>
+
+Откуда
+From
+
+Сумма
+Sum
+
+наибольшая возможная
+the largest possible
+
+Вероятная
+Probable
+
+корень из суммы квадратов
+root of the sum of the squares
+
+% из паспорта Siemens взят от 20 мА, для шкалы 4–20 мА это в 1,25 раза больше
+Siemens gives the % of a module from 20 mA, for a scale of 4–20 mA it is 1.25 times more
+
+утечка через изоляцию при 24 В; сопротивление жил ток не меняет
+leakage through the insulation at 24 V; the resistance of the wires does not change the current
+
+2 провода: жилы добавляются к датчику; 3 и 4: не влияют, у трёх жилы должны быть одинаковые
+2 wires: the wires add to the sensor; 3 and 4: no effect, the three wires must be the same
+
+Вода
+Water
+
+При этом давлении пар не холоднее
+At this pressure steam is not colder than
+
+вода
+water
+
+, пар
+, steam
+
+, линия
+, leg
+
+кг/м³
+kg/m³
+
+Завышает
+Reads high
+
+Занижает
+Reads low
+
+на
+by
+
+мм без поправки.
+mm without correction.
+
+Совпадает
+The same
+
+±ед.
+±unit
+
+°C при давлении до клапана
+°C at the pressure before the valve
+
+кг/м³ до клапана
+kg/m³ before the valve
+
+Уравнения 7, 15, 30 и 31: плотность воды и пара, линия насыщения. Сверены с проверочными таблицами 5, 15, 35 и 36.
+Equations 7, 15, 30 and 31: density of water and steam, saturation line. Checked against the verification tables 5, 15, 35 and 36.
+
+<b>Информационно-измерительная система контроля уровня воды в сосудах под давлением</b>
+<b>Information and measuring system for the water level in vessels under pressure</b>
+
+В. А. Цветков, И. И. Лощаков, XXXIV Неделя науки СПбГПУ, ч. II, с. 123–124, 2006, <a href="https://elib.spbstu.ru/dl/006788.pdf/download" target="_blank" rel="noopener">elib.spbstu.ru</a>
+V. A. Tsvetkov, I. I. Loshchakov, XXXIV Science Week of St. Petersburg State Polytechnical University, part II, pp. 123–124, 2006, in Russian, <a href="https://elib.spbstu.ru/dl/006788.pdf/download" target="_blank" rel="noopener">elib.spbstu.ru</a>
+
+Перепад на уровнемере барабана с уравнительным сосудом и формула уровня с поправкой на плотность.
+Differential pressure of a drum level gauge with a condensate pot and the formula of the level corrected for density.
+
+Та же поправка, пример при 1700 psia: расчёт совпадает.
+The same correction, an example at 1700 psia: the calculation agrees.
+
+Analog value processing, онлайн-справка, 11/2026
+Analog value processing, online help, 11/2026
+
+Operational and basic error limits: процент погрешности модуля берут от конца диапазона, для 4–20 мА от 20 мА. То же в S7-300 Module data, 5.4.3.
+Operational and basic error limits: the error of a module in percent is taken from the end of the range, for 4–20 mA from 20 mA. The same in S7-300 Module data, 5.4.3.

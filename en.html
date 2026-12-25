@@ -1923,6 +1923,11 @@ select.usel {
 .even {
   text-align: center;
 }
+/* The sum of a table: its last rows */
+#eRows tr:nth-last-child(-n + 2) {
+  background: var(--soft);
+  font-weight: 600;
+}
 :is(#signal, .even) :is(th, td) {
   text-align: center;
   vertical-align: middle;
@@ -4563,14 +4568,17 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
     <div class="choices sig" role="group" aria-label="Calculations">
       <button type="button" class="choice" data-tool="units">Units</button>
       <button type="button" class="choice" data-tool="gas">Gas, Nm³</button>
+      <button type="button" class="choice" data-tool="steam">Steam</button>
       <button type="button" class="choice" data-tool="flow">Flow</button>
       <button type="button" class="choice" data-tool="level">Level</button>
+      <button type="button" class="choice" data-tool="drum">Drum</button>
       <button type="button" class="choice" data-tool="temp">Pt100, TC</button>
       <button type="button" class="choice" data-tool="dc">24 V</button>
       <button type="button" class="choice" data-tool="motor">Motor</button>
       <button type="button" class="choice" data-tool="ip">IP subnet</button>
       <button type="button" class="choice" data-tool="crc">CRC</button>
-      <button type="button" class="choice" data-tool="kv">Kv of a valve</button>
+      <button type="button" class="choice" data-tool="kv">Valve Kv</button>
+      <button type="button" class="choice" data-tool="error">Error of a measuring loop</button>
     </div>
   </div>
 
@@ -4642,6 +4650,38 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
       <dd>101.325 kPa and the chosen temperature</dd>
       <dt>Gas</dt>
       <dd>ideal, no compressibility or moisture</dd>
+    </dl>
+  </div>
+
+  <div class="card slim" data-for="tool=steam">
+    <div class="seg" role="group" aria-label="Pressure">
+      <button type="button" data-gauge="1">Gauge</button>
+      <button type="button" data-gauge="0">Absolute</button>
+    </div>
+    <div class="seg" role="group" aria-label="Steam">
+      <button type="button" data-steam="sat">Saturated</button>
+      <button type="button" data-steam="hot">Superheated</button>
+    </div>
+    <div class="duo" data-link="steam">
+      <label class="fl" for="wP"><b>Pressure, bar</b><input type="text" inputmode="decimal" autocomplete="off" id="wP" /></label>
+      <label class="fl" for="wT"><b>Saturation, °C</b><input type="text" inputmode="decimal" autocomplete="off" id="wT" /></label>
+    </div>
+    <div class="duo" data-for="steam=hot">
+      <label class="fl wide" for="wX"
+        ><b>Steam temperature, °C</b><input type="text" inputmode="decimal" autocomplete="off" id="wX"
+      /></label>
+    </div>
+    <div class="outs" role="status">
+      <div><b>Steam, kg/m³</b><output id="wS"></output></div>
+      <div data-for="steam=sat"><b>Water, kg/m³</b><output id="wW"></output></div>
+      <div data-for="steam=hot"><b>Superheat, °C</b><output id="wOver"></output></div>
+    </div>
+    <p class="sig-say" role="status"><span class="pill" id="wPill"></span><span id="wSay"></span></p>
+    <dl class="facts">
+      <dt>Atmosphere</dt>
+      <dd>1.01325 bar</dd>
+      <dt>Limit</dt>
+      <dd>165 bar absolute and 800 °C</dd>
     </dl>
   </div>
 
@@ -4718,6 +4758,47 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
           </tr>
         </thead>
         <tbody id="lRows"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card slim" data-for="tool=drum">
+    <div class="duo">
+      <label class="fl" for="dBase"><b>Base, mm</b><input type="text" inputmode="decimal" autocomplete="off" id="dBase" /></label>
+      <label class="fl" for="dZ"><b>Scale zero, mm</b><input type="text" inputmode="decimal" autocomplete="off" id="dZ" /></label>
+      <label class="fl" for="dT"><b>Leg, °C</b><input type="text" inputmode="decimal" autocomplete="off" id="dT" /></label>
+      <label class="fl" for="dW"><b>Working, bar g</b><input type="text" inputmode="decimal" autocomplete="off" id="dW" /></label>
+      <label class="fl wide" for="dP"><b>Now, bar g</b><input type="text" inputmode="decimal" autocomplete="off" id="dP" /></label>
+    </div>
+    <div class="sig3" data-link="drum">
+      <label class="fl" for="dX"><b>Level, mm</b><input type="text" inputmode="decimal" autocomplete="off" id="dX" /></label>
+      <label class="fl" for="dM"><b>mbar</b><input type="text" inputmode="decimal" autocomplete="off" id="dM" /></label>
+      <label class="fl" for="dE"><b>Reading, mm</b><input type="text" inputmode="decimal" autocomplete="off" id="dE" /></label>
+    </div>
+    <p class="sig-say" role="status"><span class="pill" id="dPill"></span><span id="dSay"></span></p>
+    <dl class="facts">
+      <dt>Base</dt>
+      <dd>from the lower tap to the water in the condensate pot</dd>
+      <dt>Scale zero</dt>
+      <dd>height of the zero level above the lower tap</dd>
+      <dt>kg/m³</dt>
+      <dd id="dRho"></dd>
+      <dt>Formula</dt>
+      <dd>h = (H·(ρl − ρs) − Δp/g) / (ρw − ρs), h from the lower tap</dd>
+    </dl>
+  </div>
+  <div class="card slim" data-for="tool=drum">
+    <h3 class="sub">Readings without correction at this level</h3>
+    <div class="tw">
+      <table class="even">
+        <thead>
+          <tr>
+            <th>bar g</th>
+            <th>Reading, mm</th>
+            <th>Error, mm</th>
+          </tr>
+        </thead>
+        <tbody id="dRows"></tbody>
       </table>
     </div>
   </div>
@@ -4911,10 +4992,15 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
     <div class="seg" role="group" aria-label="Medium">
       <button type="button" data-medium="liquid">Liquid</button>
       <button type="button" data-medium="gas">Gas</button>
+      <button type="button" data-medium="steam">Steam</button>
     </div>
     <div class="seg" role="group" aria-label="What to find">
       <button type="button" data-find="kv">Find Kv</button>
       <button type="button" data-find="flow">Find the flow</button>
+    </div>
+    <div class="seg" role="group" aria-label="Steam" data-for="medium=steam">
+      <button type="button" data-steam="sat">Saturated</button>
+      <button type="button" data-steam="hot">Superheated</button>
     </div>
     <div class="choices sig" role="group" aria-label="Gas" data-for="medium=gas">
       <button type="button" class="choice" data-kind="air">Air</button>
@@ -4931,6 +5017,9 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
       <label class="fl" for="vN" data-for="medium=gas find=kv"
         ><b>Flow, Nm³/h</b><input type="text" inputmode="decimal" autocomplete="off" id="vN"
       /></label>
+      <label class="fl" for="vF" data-for="medium=steam find=kv"
+        ><b>Flow, t/h</b><input type="text" inputmode="decimal" autocomplete="off" id="vF"
+      /></label>
       <label class="fl" for="vK" data-for="find=flow"><b>Kv</b><input type="text" inputmode="decimal" autocomplete="off" id="vK" /></label>
       <label class="fl" for="vD" data-for="medium=liquid"
         ><b>Pressure drop, bar</b><input type="text" inputmode="decimal" autocomplete="off" id="vD"
@@ -4938,13 +5027,13 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
       <label class="fl wide" for="vR" data-for="medium=liquid"
         ><b>Density, kg/m³</b><input type="text" inputmode="decimal" autocomplete="off" id="vR"
       /></label>
-      <label class="fl" for="vX" data-for="medium=gas"
+      <label class="fl" for="vX" data-for="medium=gas|steam"
         ><b>xT of the valve</b><input type="text" inputmode="decimal" autocomplete="off" id="vX"
       /></label>
-      <label class="fl" for="v1" data-for="medium=gas"
+      <label class="fl" for="v1" data-for="medium=gas|steam"
         ><b>Before, bar (g)</b><input type="text" inputmode="decimal" autocomplete="off" id="v1"
       /></label>
-      <label class="fl" for="v2" data-for="medium=gas"
+      <label class="fl" for="v2" data-for="medium=gas|steam"
         ><b>After, bar (g)</b><input type="text" inputmode="decimal" autocomplete="off" id="v2"
       /></label>
       <label class="fl" for="vT" data-for="medium=gas"
@@ -4952,6 +5041,9 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
       /></label>
       <label class="fl" for="vG" data-for="medium=gas"
         ><b>Density, kg/Nm³</b><input type="text" inputmode="decimal" autocomplete="off" id="vG"
+      /></label>
+      <label class="fl wide" for="vS" data-for="medium=steam steam=hot"
+        ><b>Temperature, °C</b><input type="text" inputmode="decimal" autocomplete="off" id="vS"
       /></label>
     </div>
     <div class="outs" role="status" data-for="find=kv">
@@ -4961,6 +5053,7 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
     <div class="outs" role="status" data-for="find=flow">
       <div data-for="medium=liquid"><b>m³/h</b><output id="vM3"></output></div>
       <div data-for="medium=gas"><b>Nm³/h</b><output id="vNm3"></output></div>
+      <div data-for="medium=steam"><b>t/h</b><output id="vTh"></output></div>
       <div><b>kg/h</b><output id="vKg"></output></div>
     </div>
     <p class="sig-say" role="status"><span class="pill" id="vPill"></span><span id="vSay"></span></p>
@@ -4973,6 +5066,89 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
       <dd>at 0 °C and 1.01325 bar</dd>
       <dt>xT</dt>
       <dd>from the valve catalogue: about 0.7 for a globe valve, 0.14 for an open ball valve</dd>
+    </dl>
+    <dl class="facts" data-for="medium=steam">
+      <dt>Saturation</dt>
+      <dd id="vBoil"></dd>
+      <dt>Density</dt>
+      <dd id="vRho"></dd>
+      <dt>xT</dt>
+      <dd>from the valve catalogue: about 0.7 for a globe valve, 0.14 for an open ball valve</dd>
+    </dl>
+  </div>
+
+  <div class="card slim" data-for="tool=error">
+    <div class="seg" role="group" aria-label="Signal">
+      <button type="button" data-loop="ma">4–20 mA</button>
+      <button type="button" data-loop="pt">Pt100</button>
+    </div>
+    <div class="seg" role="group" aria-label="Class of the sensor" data-for="loop=pt">
+      <button type="button" data-class="a">Class A</button>
+      <button type="button" data-class="b">Class B</button>
+    </div>
+    <div class="seg" role="group" aria-label="Connection" data-for="loop=pt">
+      <button type="button" data-wires="2">2 wires</button>
+      <button type="button" data-wires="3">3 wires</button>
+      <button type="button" data-wires="4">4 wires</button>
+    </div>
+    <div class="duo">
+      <label class="fl" for="eLo"><b>Scale from</b><input type="text" inputmode="decimal" autocomplete="off" id="eLo" /></label>
+      <label class="fl" for="eHi"><b>Scale to</b><input type="text" inputmode="decimal" autocomplete="off" id="eHi" /></label>
+      <label class="fl" for="eS" data-for="loop=ma"
+        ><b>Sensor, %</b><input type="text" inputmode="decimal" autocomplete="off" id="eS"
+      /></label>
+      <label class="fl" for="eM" data-for="loop=ma"
+        ><b>Module, %</b><input type="text" inputmode="decimal" autocomplete="off" id="eM"
+      /></label>
+      <label class="fl wide" for="eR" data-for="loop=ma"
+        ><b>Insulation, MΩ</b><input type="text" inputmode="decimal" autocomplete="off" id="eR"
+      /></label>
+      <label class="fl" for="eT" data-for="loop=pt"
+        ><b>Temperature, °C</b><input type="text" inputmode="decimal" autocomplete="off" id="eT"
+      /></label>
+      <label class="fl" for="eK" data-for="loop=pt"
+        ><b>Module, °C</b><input type="text" inputmode="decimal" autocomplete="off" id="eK"
+      /></label>
+      <label class="fl wide" for="eL" data-for="loop=pt wires=2"
+        ><b>Cable length, m</b><input type="text" inputmode="decimal" autocomplete="off" id="eL"
+      /></label>
+    </div>
+    <div class="wstep" data-for="loop=pt wires=2">
+      <h3 id="eAreaT">Cross-section, mm²</h3>
+      <div class="choices eight" role="group" aria-labelledby="eAreaT">
+        <button type="button" class="choice" data-area="0.5">0.5</button>
+        <button type="button" class="choice" data-area="0.75">0.75</button>
+        <button type="button" class="choice" data-area="1">1</button>
+        <button type="button" class="choice" data-area="1.5">1.5</button>
+        <button type="button" class="choice" data-area="2.5">2.5</button>
+        <button type="button" class="choice" data-area="4">4</button>
+        <button type="button" class="choice" data-area="6">6</button>
+        <button type="button" class="choice" data-area="10">10</button>
+      </div>
+    </div>
+    <div class="tw" role="status">
+      <table class="even">
+        <thead>
+          <tr>
+            <th>From</th>
+            <th>±%</th>
+            <th id="eUnit"></th>
+          </tr>
+        </thead>
+        <tbody id="eRows"></tbody>
+      </table>
+    </div>
+    <dl class="facts">
+      <dt>Sum</dt>
+      <dd>the largest possible</dd>
+      <dt>Probable</dt>
+      <dd>root of the sum of the squares</dd>
+      <dt data-for="loop=ma">Module</dt>
+      <dd data-for="loop=ma">Siemens gives the % of a module from 20 mA, for a scale of 4–20 mA it is 1.25 times more</dd>
+      <dt data-for="loop=ma">Cable</dt>
+      <dd data-for="loop=ma">leakage through the insulation at 24 V; the resistance of the wires does not change the current</dd>
+      <dt data-for="loop=pt">Cable</dt>
+      <dd data-for="loop=pt">2 wires: the wires add to the sensor; 3 and 4: no effect, the three wires must be the same</dd>
     </dl>
   </div>
 </section>
@@ -5560,7 +5736,7 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
       <li><b>DIN 1343, Referenzzustand, Normzustand, Normvolumen</b><span>DIN, 01/1990</span>
         <p>Normal cubic metre: 0 °C and 101.325 kPa. The condition 20 °C and 101.325 kPa is from GOST 2939-63. The gas is taken as ideal, without a correction for compressibility.</p></li>
       <li><b>Industrial platinum resistance thermometers</b><span>IEC 60751, edition 2, 07/2008</span>
-        <p>Formula of Pt100 and Pt1000 from −200 to 850 °C. Compared with the table of the standard at every degree.</p></li>
+        <p>Formula of Pt100 and Pt1000 from −200 to 850 °C. Compared with the table of the standard at every degree. Tolerance of the classes A and B, limits of wire-wound sensors.</p></li>
       <li><b>ITS-90 Thermocouple Database</b><span>NIST Standard Reference Database 60, tables of IEC 60584-1:2013, checked 12/2026</span>
         <p>Thermocouples K, J, N, T, E, S, R, B. The formulas are compared with the tables at every degree.</p></li>
       <li><b>Conductor Resistances and Conductor Make-up</b><span>LAPP, table T11 according to DIN EN 60228, 03/2010</span>
@@ -5579,8 +5755,16 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
         <p>Subnet prefix, the /31 subnet of two addresses, special addresses, multicast.</p></li>
       <li><b>MODBUS over serial line</b><span>Modbus Organization, V1.02, 12/2006</span>
         <p>6.2.2: calculation of the CRC and the order of the bytes. 2.5.1: an RTU frame has at most 256 bytes.</p></li>
+      <li><b>Revised Release on the IAPWS Industrial Formulation 1997 for the Thermodynamic Properties of Water and Steam</b><span>IAPWS R7-97(2012), 08/2007, <a href="https://iapws.org/documents/release/IF97-Rev" target="_blank" rel="noopener">iapws.org</a></span>
+        <p>Equations 7, 15, 30 and 31: density of water and steam, saturation line. Checked against the verification tables 5, 15, 35 and 36.</p></li>
+      <li><b>Information and measuring system for the water level in vessels under pressure</b><span>V. A. Tsvetkov, I. I. Loshchakov, XXXIV Science Week of St. Petersburg State Polytechnical University, part II, pp. 123–124, 2006, in Russian, <a href="https://elib.spbstu.ru/dl/006788.pdf/download" target="_blank" rel="noopener">elib.spbstu.ru</a></span>
+        <p>Differential pressure of a drum level gauge with a condensate pot and the formula of the level corrected for density.</p></li>
+      <li><b>Apparatus and method for determining a liquid level in a steam drum</b><span>Rosemount Inc., US 6 932 028 B1, 08/2005</span>
+        <p>The same correction, an example at 1700 psia: the calculation agrees.</p></li>
+      <li><b>S7-1500, ET 200MP Manual Collection</b><span>Analog value processing, online help, 11/2026</span>
+        <p>Operational and basic error limits: the error of a module in percent is taken from the end of the range, for 4–20 mA from 20 mA. The same in S7-300 Module data, 5.4.3.</p></li>
       <li><b>Control Valve Handbook</b><span>Emerson, Sixth Edition, 08/2023, D101881X012, <a href="https://www.emerson.com/documents/automation/control-valve-handbook-en-3661206.pdf" target="_blank" rel="noopener">emerson.com</a></span>
-        <p>5.7–5.9: Cv by IEC 60534-2-1, Kv = 0.865 · Cv, expansion factor Y, choked pressure drop and xT. 13.3–13.5: molar mass and ratio of specific heats of the gases. A valve without reducers, turbulent flow, an ideal gas.</p></li>
+        <p>5.7–5.9: Cv by IEC 60534-2-1, Kv = 0.865 · Cv, expansion factor Y, choked pressure drop and xT. 13.3–13.5: molar mass and ratio of specific heats of the gases. 5.9.5: sizing for steam, ratio of specific heats 1.33. A valve without reducers, turbulent flow, an ideal gas.</p></li>
     </ul>
   </div>
   <div class="card">
@@ -6663,7 +6847,7 @@ textarea {
       <button class="switch" id="awake" type="button" role="switch" aria-checked="false" aria-labelledby="awakeT"></button>
     </div>
     <div class="m-item m-line">
-      <span>Commissioning Tool<small>Version 1.37 (25.12.2026)</small><small id="updateMsg" role="status"></small></span>
+      <span>Commissioning Tool<small>Version 1.38 (25.12.2026)</small><small id="updateMsg" role="status"></small></span>
       <button class="btn" id="update" type="button" hidden>Check</button>
     </div>
     <div class="m-item">
@@ -7582,7 +7766,7 @@ window.pidApp = (() => {
     if (v === 'home' || v === id) show(v, false);
     else window.pidTune.openTarget(id, false);
   }
-  /* Sections made of choices: a button [data-<key>="value"] sets now[key], a part [data-for="key=value …"] is seen only with these values */
+  /* Sections made of choices: a button [data-<key>="value"] sets now[key], a part [data-for="key=value …"] is seen only with these values, "a|b" is any of the two */
   function choices(id, now, change) {
     for (const k in now)
       for (const b of document.querySelectorAll(`#${id} [data-${k}]`))
@@ -7595,7 +7779,7 @@ window.pidApp = (() => {
     for (const k in now)
       for (const b of document.querySelectorAll(`#${id} [data-${k}]`)) b.setAttribute('aria-pressed', String(b.dataset[k] === now[k]));
     for (const e of document.querySelectorAll(`#${id} [data-for]`))
-      e.hidden = !e.dataset.for.split(' ').every((c) => now[c.split('=')[0]] === c.split('=')[1]);
+      e.hidden = !e.dataset.for.split(' ').every((c) => c.split('=')[1].split('|').includes(now[c.split('=')[0]]));
   }
   /* What was stored, without the values that have no button any more */
   function chosen(id, now, stored) {
@@ -7638,7 +7822,7 @@ window.pidApp = (() => {
   const dec = root.lang === 'en' ? '.' : ',';
   const fixed = (x, d) => (+x.toFixed(d) || 0).toFixed(d).replace('.', dec).replace('-', '−');
   /* A table. The numbers of a column end at one line, and the column stands in the middle under its heading. A sign > or < hangs outside.
-     From the column nums on the cells are text */
+     From the column nums on the cells are text; −1: only the first column is text */
   function fill(body, rows, nums) {
     const wide = (i) => Math.max(...rows.map((r) => r[i].replace(/^[<>]/, '').length));
     body.replaceChildren(
@@ -7646,7 +7830,7 @@ window.pidApp = (() => {
         const tr = document.createElement('tr');
         cells.forEach((c, i) => {
           const td = tr.insertCell();
-          if (i >= nums) return (td.textContent = c);
+          if (nums < 0 ? !i : i >= nums) return (td.textContent = c);
           const box = td.appendChild(document.createElement('span'));
           box.style.width = wide(i) + 'ch';
           box.textContent = c;
@@ -10781,14 +10965,83 @@ const TC = {
     ],
   },
 };
-/* Calculations: units, gas under normal conditions, flow and level by pressure, temperature sensors, 24 V supply, motor, IP subnets, CRC, Kv of a valve.
+/* Water and steam by IAPWS-IF97 (release R7-97, 2012): boiling point and density. Pressure in bar absolute, temperature in °C, density in kg/m³ */
+{
+  const R = 0.461526,
+    /* I, J, n of the terms with I > 0: region 1, table 2, and region 2, table 11 */
+    table = (s) => s.split(',').map((x) => x.trim().split(' ').map(Number)),
+    WATER = table(`
+    1 -9 0.28319080123804e-3, 1 -7 -0.60706301565874e-3, 1 -1 -0.18990068218419e-1, 1 0 -0.32529748770505e-1,
+    1 1 -0.21841717175414e-1, 1 3 -0.52838357969930e-4, 2 -3 -0.47184321073267e-3, 2 0 -0.30001780793026e-3,
+    2 1 0.47661393906987e-4, 2 3 -0.44141845330846e-5, 2 17 -0.72694996297594e-15, 3 -4 -0.31679644845054e-4,
+    3 0 -0.28270797985312e-5, 3 6 -0.85205128120103e-9, 4 -5 -0.22425281908000e-5, 4 -2 -0.65171222895601e-6,
+    4 10 -0.14341729937924e-12, 5 -8 -0.40516996860117e-6, 8 -11 -0.12734301741641e-8, 8 -6 -0.17424871230634e-9,
+    21 -29 -0.68762131295531e-18, 23 -31 0.14478307828521e-19, 29 -38 0.26335781662795e-22, 30 -39 -0.11947622640071e-22,
+    31 -40 0.18228094581404e-23, 32 -41 -0.93537087292458e-25`),
+    STEAM = table(`
+    1 0 -0.17731742473213e-2, 1 1 -0.17834862292358e-1, 1 2 -0.45996013696365e-1, 1 3 -0.57581259083432e-1,
+    1 6 -0.50325278727930e-1, 2 1 -0.33032641670203e-4, 2 2 -0.18948987516315e-3, 2 4 -0.39392777243355e-2,
+    2 7 -0.43797295650573e-1, 2 36 -0.26674547914087e-4, 3 0 0.20481737692309e-7, 3 1 0.43870667284435e-6,
+    3 3 -0.32277677238570e-4, 3 6 -0.15033924542148e-2, 3 35 -0.40668253562649e-1, 4 1 -0.78847309559367e-9,
+    4 2 0.12790717852285e-7, 4 3 0.48225372718507e-6, 5 7 0.22922076337661e-5, 6 3 -0.16714766451061e-10,
+    6 16 -0.21171472321355e-2, 6 35 -0.23895741934104e2, 7 0 -0.59059564324270e-17, 7 11 -0.12621808899101e-5,
+    7 25 -0.38946842435739e-1, 8 8 0.11256211360459e-10, 8 36 -0.82311340897998e1, 9 13 0.19809712802088e-7,
+    10 4 0.10406965210174e-18, 10 10 -0.10234747095929e-12, 10 14 -0.10018179379511e-8, 16 29 -0.80882908646985e-10,
+    16 50 0.10693031879409, 18 57 -0.33662250574171, 20 20 0.89185845355421e-24, 20 35 0.30629316876232e-12,
+    20 48 -0.42002467698208e-5, 21 21 -0.59056029685639e-25, 22 53 0.37826947613457e-5, 23 39 -0.12768608934681e-14,
+    24 26 0.73087610595061e-28, 24 40 0.55414715350778e-16, 24 58 -0.94369707241210e-6`),
+    N = [
+      1167.0521452767, -724213.16703206, -17.073846940092, 12020.82470247, -3232555.0322333, 14.91510861353, -4823.2657361591,
+      405113.40542057, -0.23855557567849, 650.17534844798,
+    ];
+  window.pidSteam = {
+    /* Eq. (31) */
+    boils(bar) {
+      const b = (bar / 10) ** 0.25,
+        e = b * b + N[2] * b + N[5],
+        f = N[0] * b * b + N[3] * b + N[6],
+        g = N[1] * b * b + N[4] * b + N[7],
+        d = (2 * g) / (-f - Math.sqrt(f * f - 4 * e * g)),
+        s = N[9] + d;
+      return (s - Math.sqrt(s * s - 4 * (N[8] + N[9] * d))) / 2 - 273.15;
+    },
+    /* Eq. (30) */
+    pressure(t) {
+      const k = t + 273.15,
+        v = k + N[8] / (k - N[9]),
+        a = v * v + N[0] * v + N[1],
+        b = N[2] * v * v + N[3] * v + N[4],
+        c = N[5] * v * v + N[6] * v + N[7];
+      return 10 * ((2 * c) / (-b + Math.sqrt(b * b - 4 * a * c))) ** 4;
+    },
+    /* Eq. (7), up to 350 °C */
+    water(bar, t) {
+      const k = t + 273.15,
+        x = 7.1 - bar / 165.3,
+        y = 1386 / k - 1.222;
+      return 16530 / (R * k * WATER.reduce((s, [i, j, n]) => s - n * i * x ** (i - 1) * y ** j, 0));
+    },
+    /* Eq. (15): the ideal gas and the correction, up to 165 bar */
+    steam(bar, t) {
+      const k = t + 273.15,
+        p = bar / 10,
+        y = 540 / k - 0.5;
+      return 1000 / (R * k * (1 / p + STEAM.reduce((s, [i, j, n]) => s + n * i * p ** (i - 1) * y ** j, 0)));
+    },
+  };
+}
+/* Calculations: units, gas under normal conditions, steam, flow and level by pressure, level in a boiler drum, temperature sensors, 24 V supply, motor,
+  IP subnets, CRC, Kv of a valve, error of a measuring loop.
   What is typed stays as it is, the rest follows */
 {
   const $ = (id) => document.getElementById(id),
     KEY = 'pid-tools',
     { toNum } = window.pidTune,
     app = window.pidApp,
-    { fixed, pill } = app;
+    { fixed, pill } = app,
+    { boils, pressure, water, steam: vapour } = window.pidSteam,
+    ATM = 1.01325,
+    MOST = 165; /* bar absolute, the limit of the formulas for steam */
   const now = {
     tool: 'units',
     q: 'p',
@@ -10804,9 +11057,25 @@ const TC = {
     medium: 'liquid',
     find: 'kv',
     kind: 'air',
+    steam: 'sat',
+    loop: 'ma',
+    class: 'a',
+    wires: '2',
   };
   /* by: the last field typed in of those that follow each other */
-  const by = { p: 'uBar', t: 'uC', f: 'uM3h', gas: 'gQ', flow: 'fY', level: 'lX', temp: 'sT', motor: 'rF', ip: 'iM' };
+  const by = {
+    p: 'uBar',
+    t: 'uC',
+    f: 'uM3h',
+    gas: 'gQ',
+    flow: 'fY',
+    level: 'lX',
+    steam: 'wP',
+    drum: 'dX',
+    temp: 'sT',
+    motor: 'rF',
+    ip: 'iM',
+  };
   const START = {
     uBar: '1',
     uC: '20',
@@ -10851,6 +11120,24 @@ const TC = {
     vT: '20',
     vG: '1.293',
     vX: '0.7',
+    vF: '1',
+    vS: '250',
+    wP: '4',
+    wX: '250',
+    dBase: '600',
+    dZ: '300',
+    dT: '50',
+    dW: '40',
+    dP: '0',
+    dX: '0',
+    eLo: '0',
+    eHi: '100',
+    eS: '0.2',
+    eM: '0.3',
+    eR: '20',
+    eT: '100',
+    eK: '1',
+    eL: '20',
   };
   const loads = [
     ['', '1', '500'],
@@ -10883,9 +11170,9 @@ const TC = {
   }
 
   function gas() {
-    const p = get('gP') + (now.gauge === '1' ? 1.01325 : 0),
+    const p = get('gP') + (now.gauge === '1' ? ATM : 0),
       t = get('gT') + 273.15,
-      k = (p / 1.01325) * ((+now.norm + 273.15) / t),
+      k = (p / ATM) * ((+now.norm + 273.15) / t),
       ok = p > 0 && t > 0;
     bad('gP', !(p > 0));
     bad('gT', !(t > 0));
@@ -10894,9 +11181,11 @@ const TC = {
     for (const id of ['gQ', 'gN']) bad(id, id === by.gas && !(get(id) >= 0));
   }
 
+  /* Four digits, whatever the size */
+  const four = (x) => fixed(x, Math.max(0, 3 - Math.floor(Math.log10(x.toPrecision(4)))));
   /* As many decimals as a number of this size needs in a table */
   const places = (x) => (x <= 10 ? 3 : x <= 100 ? 2 : x <= 1000 ? 1 : 0);
-  /* Fields that follow each other: the one typed in gives x by its "from", the others show their "to" */
+  /* Fields that follow each other: the one typed in gives x by its "from", the others show their "to". Returns x, NaN if it is out of the limits */
   function follow(q, fields, lo, hi) {
     const [from] = fields[by[q]],
       x = from(get(by[q])),
@@ -10905,6 +11194,7 @@ const TC = {
       if (id !== by[q]) put(id, ok ? fields[id][1](x) : NaN, 5);
       bad(id, id === by[q] && !ok);
     }
+    return ok ? x : NaN;
   }
   const positive = (ids) => ids.map((id) => (bad(id, !(get(id) > 0)), get(id) > 0)).every(Boolean);
   const CHECK = [0, 0.25, 0.5, 0.75, 1];
@@ -10953,6 +11243,81 @@ const TC = {
       $('lRows'),
       ok ? CHECK.map((x) => [lo + x * (hi - lo), x]).map(([h, x]) => [fixed(h, 2), fixed(mbar(h), d), fixed(4 + 16 * x, 0)]) : [],
       0,
+    );
+  }
+
+  const cold = (boil) => ['bad', 'Water', `At this pressure steam is not colder than ${fixed(boil, 1)} °C.`];
+  function steam() {
+    const add = now.gauge === '1' ? ATM : 0,
+      hot = now.steam === 'hot',
+      p = follow(
+        'steam',
+        {
+          wP: [(x) => x + add, (x) => +(x - add).toFixed(4)],
+          wT: [(t) => (t >= 0 && t <= 350 ? pressure(t) : NaN), (x) => +boils(x).toFixed(2)],
+        },
+        0.0061,
+        MOST,
+      ),
+      boil = boils(p),
+      t = hot ? get('wX') : boil,
+      ok = t >= boil && t <= 800;
+    bad('wX', p && !ok);
+    $('wS').textContent = ok ? four(vapour(p, t)) : '—';
+    $('wW').textContent = ok ? four(water(p, boil)) : '—';
+    $('wOver').textContent = ok ? fixed(t - boil, 1) : '—';
+    pill('w', t < boil ? cold(boil) : undefined);
+  }
+
+  /* A condensate pot holds the plus line full up to the height H above the lower tap: Δp = g · (H · ρline − h · ρwater − (H − h) · ρsteam).
+     Heights in mm, pressures in bar gauge. A transmitter without correction reads by the densities of the working pressure */
+  function drum() {
+    const [H, zero, line, work, p] = ['dBase', 'dZ', 'dT', 'dW', 'dP'].map(get),
+      right = {
+        dBase: H > 0,
+        dZ: zero >= 0 && zero <= H,
+        dT: line >= 0 && line < 100,
+        dW: work > 0 && work + ATM <= MOST,
+        dP: p >= 0 && p + ATM <= MOST,
+      },
+      ok = Object.values(right).every(Boolean);
+    for (const id in right) bad(id, !right[id]);
+    const rho = (bar) => [water(bar + ATM, line), water(bar + ATM, boils(bar + ATM)), vapour(bar + ATM, boils(bar + ATM))],
+      G = 9.80665e-5 /* mbar of 1 mm at 1 kg/m³ */,
+      mbar = (bar, h, [l, w, s] = rho(bar)) => G * (H * (l - s) - h * (w - s)),
+      height = (bar, d, [l, w, s] = rho(bar)) => (H * (l - s) - d / G) / (w - s),
+      shown = (bar, h) => height(work, mbar(bar, h));
+    const h = follow(
+      'drum',
+      {
+        dX: [(x) => x + zero, (h) => +(h - zero).toFixed(1)],
+        dM: [(d) => height(p, d), (h) => +mbar(p, h).toFixed(2)],
+        dE: [(x) => height(p, mbar(work, x + zero)), (h) => +(shown(p, h) - zero).toFixed(1)],
+      },
+      ok ? -0.5 : 1,
+      ok ? H + 0.5 : 0,
+    ); /* half a millimetre for rounded readings */
+    const here = ok && rho(p),
+      off = Math.round(shown(p, h) - h);
+    $('dRho').textContent = ok ? `water ${fixed(here[1], 0)}, steam ${fixed(here[2], 1)}, leg ${fixed(here[0], 0)}` : '—';
+    pill(
+      'd',
+      isNaN(h)
+        ? undefined
+        : off
+          ? ['warn', off > 0 ? 'Reads high' : 'Reads low', `by ${Math.abs(off)} mm without correction.`]
+          : ['good', 'The same', ''],
+    );
+    app.fill(
+      $('dRows'),
+      isNaN(h)
+        ? []
+        : CHECK.map((k) => [k * work, shown(k * work, h)]).map(([bar, x]) => [
+            fixed(bar, 1),
+            fixed(x - zero, 0),
+            (Math.round(x - h) > 0 ? '+' : '') + fixed(x - h, 0),
+          ]),
+      3,
     );
   }
 
@@ -11206,54 +11571,108 @@ const TC = {
     );
   }
 
+  /* Parts of the error in % of the scale. Siemens gives the error of a module in % of the end of the range: 20 mA, and the scale is 16 mA of it.
+     The insulation lets 24 V / R past the sensor. IEC 60751: the classes of Pt100 */
+  function error() {
+    const [lo, hi, s, m, r, t, k, l] = ['eLo', 'eHi', 'eS', 'eM', 'eR', 'eT', 'eK', 'eL'].map(get),
+      ma = now.loop === 'ma',
+      two = now.wires === '2',
+      a = now.class === 'a',
+      right = {
+        eLo: !isNaN(lo),
+        eHi: hi > lo,
+        ...(ma
+          ? { eS: s >= 0, eM: m >= 0, eR: r > 0 }
+          : { eT: a ? t >= -100 && t <= 450 : t >= -196 && t <= 600, eK: k >= 0, eL: !two || l >= 0 }),
+      };
+    for (const id in right) bad(id, !right[id]);
+    const part = 100 / (hi - lo),
+      parts = ma
+        ? [s, (100 * 0.024) / r / 16, (m * 20) / 16]
+        : [
+            a ? 0.15 + 0.002 * Math.abs(t) : 0.3 + 0.005 * Math.abs(t),
+            two ? (2 * OHM[now.area] * l) / 1000 / (platinum(t + 0.5) - platinum(t - 0.5)) : 0,
+            k,
+          ].map((x) => x * part),
+      all = [...parts, parts[0] + parts[1] + parts[2], Math.hypot(...parts)];
+    $('eUnit').textContent = ma ? '±unit' : '±°C';
+    app.fill(
+      $('eRows'),
+      Object.values(right).every(Boolean)
+        ? ['Sensor', 'Cable', 'Module', 'Sum', 'Probable'].map((name, i) => [
+            name,
+            fixed(all[i], 3),
+            fixed(all[i] / part, places((hi - lo) / 10)),
+          ])
+        : [],
+      -1,
+    );
+  }
+
   /* "Control Valve Handbook", chapters 5 and 13. A gas: molar mass, ratio of specific heats */
   const GASES = { air: [28.97, 1.4], ng: [17.38, 1.32], n2: [28.02, 1.4], o2: [32, 1.4], co2: [44.01, 1.29], h2: [2.016, 1.4] };
   /* IEC 60534-2-1 for a valve without reducers: kg/h = √1000 · Kv · Y · √(Δp · ρ), bar and kg/m³, Y = 1 for a liquid */
   function valve() {
     const isGas = now.medium === 'gas',
+      isSteam = now.medium === 'steam',
       toKv = now.find === 'kv',
-      from = toKv ? (isGas ? 'vN' : 'vQ') : 'vK';
-    let ok = positive([from, ...(isGas ? ['vG', 'vX'] : ['vD', 'vR'])]),
+      from = toKv ? { liquid: 'vQ', gas: 'vN', steam: 'vF' }[now.medium] : 'vK';
+    let ok = positive([from, ...(isGas ? ['vG', 'vX'] : isSteam ? ['vX'] : ['vD', 'vR'])]),
       rho = get('vR'),
       dp = get('vD'),
       y = 1,
-      choked = false;
-    if (isGas) {
-      const [p1, p2] = [get('v1') + 1.01325, get('v2') + 1.01325],
-        t = get('vT') + 273.15,
-        most = (GASES[now.kind][1] / 1.4) * get('vX');
-      bad('v1', !(p1 > 0));
+      choked = false,
+      wet; /* what is said when the steam is colder than it can be */
+    if (isGas || isSteam) {
+      const [p1, p2] = [get('v1') + ATM, get('v2') + ATM],
+        most = ((isGas ? GASES[now.kind][1] : 1.33) / 1.4) * get('vX'),
+        x = Math.min(1 - p2 / p1, most);
+      let good = p1 > 0;
+      if (isGas) {
+        const t = get('vT') + 273.15;
+        bad('vT', !(t > 0));
+        ok &&= t > 0;
+        rho = get('vG') * (p1 / ATM) * (273.15 / t);
+      } else {
+        good = p1 > 0.0061 && p1 <= MOST;
+        const boil = boils(p1),
+          t = now.steam === 'hot' ? get('vS') : boil,
+          dry = !good || (t >= boil && t <= 800);
+        bad('vS', !dry);
+        ok &&= dry;
+        if (good && t < boil) wet = cold(boil);
+        rho = vapour(p1, t);
+        $('vBoil').textContent = good ? `${fixed(boil, 1)} °C at the pressure before the valve` : '—';
+        $('vRho').textContent = good && dry ? `${four(rho)} kg/m³ before the valve` : '—';
+      }
+      bad('v1', !good);
       bad('v2', !(p2 >= 0 && p2 < p1));
-      bad('vT', !(t > 0));
-      ok &&= p2 >= 0 && p2 < p1 && t > 0;
+      ok &&= good && p2 >= 0 && p2 < p1;
       choked = 1 - p2 / p1 >= most;
-      const x = Math.min(1 - p2 / p1, most);
       y = 1 - x / (3 * most);
       dp = x * p1;
-      rho = get('vG') * (p1 / 1.01325) * (273.15 / t);
     }
     /* What passes at Kv = 1, in kg/h; a m³ of the flow is a normal one for a gas */
     const mass = Math.sqrt(1000 * dp * rho) * y,
-      per = get(isGas ? 'vG' : 'vR'),
+      per = isSteam ? 1000 : get(isGas ? 'vG' : 'vR'),
       kv = toKv ? (get(from) * per) / mass : get(from),
-      /* Four digits, whatever the size */
-      say = (id, x) => ($(id).textContent = ok ? fixed(x, Math.max(0, 3 - Math.floor(Math.log10(x.toPrecision(4))))) : '—');
+      say = (id, x) => ($(id).textContent = ok ? four(x) : '—');
     say('vKv', kv);
     say('vCv', kv / 0.865);
     say('vKg', kv * mass);
-    say('vM3', (kv * mass) / per);
-    say('vNm3', (kv * mass) / per);
+    for (const id of ['vM3', 'vNm3', 'vTh']) say(id, (kv * mass) / per);
     pill(
       'v',
-      ok && isGas
-        ? choked
-          ? ['warn', 'Choked', 'The flow does not grow any more, even if the pressure after the valve is lowered.']
-          : ['good', 'Not choked', '']
-        : undefined,
+      wet ||
+        (ok && y < 1
+          ? choked
+            ? ['warn', 'Choked', 'The flow does not grow any more, even if the pressure after the valve is lowered.']
+            : ['good', 'Not choked', '']
+          : undefined),
     );
   }
 
-  const CALC = { units, gas, flow, level, temp, dc: () => (wire(), psu()), motor, ip: subnet, crc, kv: valve };
+  const CALC = { units, gas, steam, flow, level, drum, temp, dc: () => (wire(), psu()), motor, ip: subnet, crc, kv: valve, error };
   function render() {
     app.choose('tools', now);
     CALC[now.tool]();
@@ -11301,7 +11720,9 @@ const TC = {
   } catch (e) {}
   app.minus(
     ...document.querySelectorAll('#tools [data-link=p] input'),
-    ...['uC', 'uF', 'gP', 'gT', 'lLo', 'lHi', 'lX', 'lP', 'sT', 'sR', 'sCold', 'v1', 'v2', 'vT'].map($),
+    ...['uC', 'uF', 'gP', 'gT', 'lLo', 'lHi', 'lX', 'lP', 'sT', 'sR', 'sCold', 'v1', 'v2', 'vT', 'wP', 'dX', 'dE', 'eLo', 'eHi', 'eT'].map(
+      $,
+    ),
   );
   rows();
   for (const f of Object.values(CALC)) f();
@@ -20059,7 +20480,7 @@ window.pidApp.start();
 <script>
 /* The site as an installed app: opens without a network, takes a new version in the background */
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-  const sw = navigator.serviceWorker, bar = document.getElementById('newVer'), build = '6a3e7b77975c';
+  const sw = navigator.serviceWorker, bar = document.getElementById('newVer'), build = '2bbc884f601d';
   let checked = Date.now();
   bar.querySelector('button').addEventListener('click', () => location.reload()); /* the inputs are saved, nothing is lost */
   /* The page compares its build with the one that is ready for the next start. The event alone is not enough:

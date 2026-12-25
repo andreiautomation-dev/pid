@@ -1,11 +1,15 @@
-/* Calculations: units, gas under normal conditions, flow and level by pressure, temperature sensors, 24 V supply, motor, IP subnets, CRC, Kv of a valve.
+/* Calculations: units, gas under normal conditions, steam, flow and level by pressure, level in a boiler drum, temperature sensors, 24 V supply, motor,
+  IP subnets, CRC, Kv of a valve, error of a measuring loop.
   What is typed stays as it is, the rest follows */
 {
   const $ = (id) => document.getElementById(id),
     KEY = 'pid-tools',
     { toNum } = window.pidTune,
     app = window.pidApp,
-    { fixed, pill } = app;
+    { fixed, pill } = app,
+    { boils, pressure, water, steam: vapour } = window.pidSteam,
+    ATM = 1.01325,
+    MOST = 165; /* bar absolute, the limit of the formulas for steam */
   const now = {
     tool: 'units',
     q: 'p',
@@ -21,9 +25,25 @@
     medium: 'liquid',
     find: 'kv',
     kind: 'air',
+    steam: 'sat',
+    loop: 'ma',
+    class: 'a',
+    wires: '2',
   };
   /* by: the last field typed in of those that follow each other */
-  const by = { p: 'uBar', t: 'uC', f: 'uM3h', gas: 'gQ', flow: 'fY', level: 'lX', temp: 'sT', motor: 'rF', ip: 'iM' };
+  const by = {
+    p: 'uBar',
+    t: 'uC',
+    f: 'uM3h',
+    gas: 'gQ',
+    flow: 'fY',
+    level: 'lX',
+    steam: 'wP',
+    drum: 'dX',
+    temp: 'sT',
+    motor: 'rF',
+    ip: 'iM',
+  };
   const START = {
     uBar: '1',
     uC: '20',
@@ -68,6 +88,24 @@
     vT: '20',
     vG: '1.293',
     vX: '0.7',
+    vF: '1',
+    vS: '250',
+    wP: '4',
+    wX: '250',
+    dBase: '600',
+    dZ: '300',
+    dT: '50',
+    dW: '40',
+    dP: '0',
+    dX: '0',
+    eLo: '0',
+    eHi: '100',
+    eS: '0.2',
+    eM: '0.3',
+    eR: '20',
+    eT: '100',
+    eK: '1',
+    eL: '20',
   };
   const loads = [
     ['', '1', '500'],
@@ -100,9 +138,9 @@
   }
 
   function gas() {
-    const p = get('gP') + (now.gauge === '1' ? 1.01325 : 0),
+    const p = get('gP') + (now.gauge === '1' ? ATM : 0),
       t = get('gT') + 273.15,
-      k = (p / 1.01325) * ((+now.norm + 273.15) / t),
+      k = (p / ATM) * ((+now.norm + 273.15) / t),
       ok = p > 0 && t > 0;
     bad('gP', !(p > 0));
     bad('gT', !(t > 0));
@@ -111,9 +149,11 @@
     for (const id of ['gQ', 'gN']) bad(id, id === by.gas && !(get(id) >= 0));
   }
 
+  /* Four digits, whatever the size */
+  const four = (x) => fixed(x, Math.max(0, 3 - Math.floor(Math.log10(x.toPrecision(4)))));
   /* As many decimals as a number of this size needs in a table */
   const places = (x) => (x <= 10 ? 3 : x <= 100 ? 2 : x <= 1000 ? 1 : 0);
-  /* Fields that follow each other: the one typed in gives x by its "from", the others show their "to" */
+  /* Fields that follow each other: the one typed in gives x by its "from", the others show their "to". Returns x, NaN if it is out of the limits */
   function follow(q, fields, lo, hi) {
     const [from] = fields[by[q]],
       x = from(get(by[q])),
@@ -122,6 +162,7 @@
       if (id !== by[q]) put(id, ok ? fields[id][1](x) : NaN, 5);
       bad(id, id === by[q] && !ok);
     }
+    return ok ? x : NaN;
   }
   const positive = (ids) => ids.map((id) => (bad(id, !(get(id) > 0)), get(id) > 0)).every(Boolean);
   const CHECK = [0, 0.25, 0.5, 0.75, 1];
@@ -170,6 +211,81 @@
       $('lRows'),
       ok ? CHECK.map((x) => [lo + x * (hi - lo), x]).map(([h, x]) => [fixed(h, 2), fixed(mbar(h), d), fixed(4 + 16 * x, 0)]) : [],
       0,
+    );
+  }
+
+  const cold = (boil) => ['bad', 'Вода', `При этом давлении пар не холоднее ${fixed(boil, 1)} °C.`];
+  function steam() {
+    const add = now.gauge === '1' ? ATM : 0,
+      hot = now.steam === 'hot',
+      p = follow(
+        'steam',
+        {
+          wP: [(x) => x + add, (x) => +(x - add).toFixed(4)],
+          wT: [(t) => (t >= 0 && t <= 350 ? pressure(t) : NaN), (x) => +boils(x).toFixed(2)],
+        },
+        0.0061,
+        MOST,
+      ),
+      boil = boils(p),
+      t = hot ? get('wX') : boil,
+      ok = t >= boil && t <= 800;
+    bad('wX', p && !ok);
+    $('wS').textContent = ok ? four(vapour(p, t)) : '—';
+    $('wW').textContent = ok ? four(water(p, boil)) : '—';
+    $('wOver').textContent = ok ? fixed(t - boil, 1) : '—';
+    pill('w', t < boil ? cold(boil) : undefined);
+  }
+
+  /* A condensate pot holds the plus line full up to the height H above the lower tap: Δp = g · (H · ρline − h · ρwater − (H − h) · ρsteam).
+     Heights in mm, pressures in bar gauge. A transmitter without correction reads by the densities of the working pressure */
+  function drum() {
+    const [H, zero, line, work, p] = ['dBase', 'dZ', 'dT', 'dW', 'dP'].map(get),
+      right = {
+        dBase: H > 0,
+        dZ: zero >= 0 && zero <= H,
+        dT: line >= 0 && line < 100,
+        dW: work > 0 && work + ATM <= MOST,
+        dP: p >= 0 && p + ATM <= MOST,
+      },
+      ok = Object.values(right).every(Boolean);
+    for (const id in right) bad(id, !right[id]);
+    const rho = (bar) => [water(bar + ATM, line), water(bar + ATM, boils(bar + ATM)), vapour(bar + ATM, boils(bar + ATM))],
+      G = 9.80665e-5 /* mbar of 1 mm at 1 kg/m³ */,
+      mbar = (bar, h, [l, w, s] = rho(bar)) => G * (H * (l - s) - h * (w - s)),
+      height = (bar, d, [l, w, s] = rho(bar)) => (H * (l - s) - d / G) / (w - s),
+      shown = (bar, h) => height(work, mbar(bar, h));
+    const h = follow(
+      'drum',
+      {
+        dX: [(x) => x + zero, (h) => +(h - zero).toFixed(1)],
+        dM: [(d) => height(p, d), (h) => +mbar(p, h).toFixed(2)],
+        dE: [(x) => height(p, mbar(work, x + zero)), (h) => +(shown(p, h) - zero).toFixed(1)],
+      },
+      ok ? -0.5 : 1,
+      ok ? H + 0.5 : 0,
+    ); /* half a millimetre for rounded readings */
+    const here = ok && rho(p),
+      off = Math.round(shown(p, h) - h);
+    $('dRho').textContent = ok ? `вода ${fixed(here[1], 0)}, пар ${fixed(here[2], 1)}, линия ${fixed(here[0], 0)}` : '—';
+    pill(
+      'd',
+      isNaN(h)
+        ? undefined
+        : off
+          ? ['warn', off > 0 ? 'Завышает' : 'Занижает', `на ${Math.abs(off)} мм без поправки.`]
+          : ['good', 'Совпадает', ''],
+    );
+    app.fill(
+      $('dRows'),
+      isNaN(h)
+        ? []
+        : CHECK.map((k) => [k * work, shown(k * work, h)]).map(([bar, x]) => [
+            fixed(bar, 1),
+            fixed(x - zero, 0),
+            (Math.round(x - h) > 0 ? '+' : '') + fixed(x - h, 0),
+          ]),
+      3,
     );
   }
 
@@ -423,54 +539,108 @@
     );
   }
 
+  /* Parts of the error in % of the scale. Siemens gives the error of a module in % of the end of the range: 20 mA, and the scale is 16 mA of it.
+     The insulation lets 24 V / R past the sensor. IEC 60751: the classes of Pt100 */
+  function error() {
+    const [lo, hi, s, m, r, t, k, l] = ['eLo', 'eHi', 'eS', 'eM', 'eR', 'eT', 'eK', 'eL'].map(get),
+      ma = now.loop === 'ma',
+      two = now.wires === '2',
+      a = now.class === 'a',
+      right = {
+        eLo: !isNaN(lo),
+        eHi: hi > lo,
+        ...(ma
+          ? { eS: s >= 0, eM: m >= 0, eR: r > 0 }
+          : { eT: a ? t >= -100 && t <= 450 : t >= -196 && t <= 600, eK: k >= 0, eL: !two || l >= 0 }),
+      };
+    for (const id in right) bad(id, !right[id]);
+    const part = 100 / (hi - lo),
+      parts = ma
+        ? [s, (100 * 0.024) / r / 16, (m * 20) / 16]
+        : [
+            a ? 0.15 + 0.002 * Math.abs(t) : 0.3 + 0.005 * Math.abs(t),
+            two ? (2 * OHM[now.area] * l) / 1000 / (platinum(t + 0.5) - platinum(t - 0.5)) : 0,
+            k,
+          ].map((x) => x * part),
+      all = [...parts, parts[0] + parts[1] + parts[2], Math.hypot(...parts)];
+    $('eUnit').textContent = ma ? '±ед.' : '±°C';
+    app.fill(
+      $('eRows'),
+      Object.values(right).every(Boolean)
+        ? ['Датчик', 'Кабель', 'Модуль', 'Сумма', 'Вероятная'].map((name, i) => [
+            name,
+            fixed(all[i], 3),
+            fixed(all[i] / part, places((hi - lo) / 10)),
+          ])
+        : [],
+      -1,
+    );
+  }
+
   /* "Control Valve Handbook", chapters 5 and 13. A gas: molar mass, ratio of specific heats */
   const GASES = { air: [28.97, 1.4], ng: [17.38, 1.32], n2: [28.02, 1.4], o2: [32, 1.4], co2: [44.01, 1.29], h2: [2.016, 1.4] };
   /* IEC 60534-2-1 for a valve without reducers: kg/h = √1000 · Kv · Y · √(Δp · ρ), bar and kg/m³, Y = 1 for a liquid */
   function valve() {
     const isGas = now.medium === 'gas',
+      isSteam = now.medium === 'steam',
       toKv = now.find === 'kv',
-      from = toKv ? (isGas ? 'vN' : 'vQ') : 'vK';
-    let ok = positive([from, ...(isGas ? ['vG', 'vX'] : ['vD', 'vR'])]),
+      from = toKv ? { liquid: 'vQ', gas: 'vN', steam: 'vF' }[now.medium] : 'vK';
+    let ok = positive([from, ...(isGas ? ['vG', 'vX'] : isSteam ? ['vX'] : ['vD', 'vR'])]),
       rho = get('vR'),
       dp = get('vD'),
       y = 1,
-      choked = false;
-    if (isGas) {
-      const [p1, p2] = [get('v1') + 1.01325, get('v2') + 1.01325],
-        t = get('vT') + 273.15,
-        most = (GASES[now.kind][1] / 1.4) * get('vX');
-      bad('v1', !(p1 > 0));
+      choked = false,
+      wet; /* what is said when the steam is colder than it can be */
+    if (isGas || isSteam) {
+      const [p1, p2] = [get('v1') + ATM, get('v2') + ATM],
+        most = ((isGas ? GASES[now.kind][1] : 1.33) / 1.4) * get('vX'),
+        x = Math.min(1 - p2 / p1, most);
+      let good = p1 > 0;
+      if (isGas) {
+        const t = get('vT') + 273.15;
+        bad('vT', !(t > 0));
+        ok &&= t > 0;
+        rho = get('vG') * (p1 / ATM) * (273.15 / t);
+      } else {
+        good = p1 > 0.0061 && p1 <= MOST;
+        const boil = boils(p1),
+          t = now.steam === 'hot' ? get('vS') : boil,
+          dry = !good || (t >= boil && t <= 800);
+        bad('vS', !dry);
+        ok &&= dry;
+        if (good && t < boil) wet = cold(boil);
+        rho = vapour(p1, t);
+        $('vBoil').textContent = good ? `${fixed(boil, 1)} °C при давлении до клапана` : '—';
+        $('vRho').textContent = good && dry ? `${four(rho)} кг/м³ до клапана` : '—';
+      }
+      bad('v1', !good);
       bad('v2', !(p2 >= 0 && p2 < p1));
-      bad('vT', !(t > 0));
-      ok &&= p2 >= 0 && p2 < p1 && t > 0;
+      ok &&= good && p2 >= 0 && p2 < p1;
       choked = 1 - p2 / p1 >= most;
-      const x = Math.min(1 - p2 / p1, most);
       y = 1 - x / (3 * most);
       dp = x * p1;
-      rho = get('vG') * (p1 / 1.01325) * (273.15 / t);
     }
     /* What passes at Kv = 1, in kg/h; a m³ of the flow is a normal one for a gas */
     const mass = Math.sqrt(1000 * dp * rho) * y,
-      per = get(isGas ? 'vG' : 'vR'),
+      per = isSteam ? 1000 : get(isGas ? 'vG' : 'vR'),
       kv = toKv ? (get(from) * per) / mass : get(from),
-      /* Four digits, whatever the size */
-      say = (id, x) => ($(id).textContent = ok ? fixed(x, Math.max(0, 3 - Math.floor(Math.log10(x.toPrecision(4))))) : '—');
+      say = (id, x) => ($(id).textContent = ok ? four(x) : '—');
     say('vKv', kv);
     say('vCv', kv / 0.865);
     say('vKg', kv * mass);
-    say('vM3', (kv * mass) / per);
-    say('vNm3', (kv * mass) / per);
+    for (const id of ['vM3', 'vNm3', 'vTh']) say(id, (kv * mass) / per);
     pill(
       'v',
-      ok && isGas
-        ? choked
-          ? ['warn', 'Критический', 'Расход больше не растёт, даже если давление после клапана опустить.']
-          : ['good', 'Докритический', '']
-        : undefined,
+      wet ||
+        (ok && y < 1
+          ? choked
+            ? ['warn', 'Критический', 'Расход больше не растёт, даже если давление после клапана опустить.']
+            : ['good', 'Докритический', '']
+          : undefined),
     );
   }
 
-  const CALC = { units, gas, flow, level, temp, dc: () => (wire(), psu()), motor, ip: subnet, crc, kv: valve };
+  const CALC = { units, gas, steam, flow, level, drum, temp, dc: () => (wire(), psu()), motor, ip: subnet, crc, kv: valve, error };
   function render() {
     app.choose('tools', now);
     CALC[now.tool]();
@@ -518,7 +688,9 @@
   } catch (e) {}
   app.minus(
     ...document.querySelectorAll('#tools [data-link=p] input'),
-    ...['uC', 'uF', 'gP', 'gT', 'lLo', 'lHi', 'lX', 'lP', 'sT', 'sR', 'sCold', 'v1', 'v2', 'vT'].map($),
+    ...['uC', 'uF', 'gP', 'gT', 'lLo', 'lHi', 'lX', 'lP', 'sT', 'sR', 'sCold', 'v1', 'v2', 'vT', 'wP', 'dX', 'dE', 'eLo', 'eHi', 'eT'].map(
+      $,
+    ),
   );
   rows();
   for (const f of Object.values(CALC)) f();

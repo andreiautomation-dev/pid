@@ -157,7 +157,7 @@
       <li><b>DIN 1343, Referenzzustand, Normzustand, Normvolumen</b><span>DIN, 01/1990</span>
         <p>Нормальный кубометр: 0 °C и 101,325 кПа. Условие 20 °C и 101,325 кПа взято из ГОСТ 2939-63. Газ считается идеальным, поправки на сжимаемость нет.</p></li>
       <li><b>Industrial platinum resistance thermometers</b><span>IEC 60751, издание 2, 07/2008</span>
-        <p>Формула Pt100 и Pt1000 от −200 до 850 °C. Сверена с таблицей стандарта на каждом градусе.</p></li>
+        <p>Формула Pt100 и Pt1000 от −200 до 850 °C. Сверена с таблицей стандарта на каждом градусе. Допуск класса A и B, пределы проволочных датчиков.</p></li>
       <li><b>ITS-90 Thermocouple Database</b><span>NIST Standard Reference Database 60, таблицы IEC 60584-1:2013, проверено 12/2026</span>
         <p>Термопары K, J, N, T, E, S, R, B. Формулы сверены с таблицами на каждом градусе.</p></li>
       <li><b>Conductor Resistances and Conductor Make-up</b><span>LAPP, таблица T11 по DIN EN 60228, 03/2010</span>
@@ -176,8 +176,16 @@
         <p>Префикс подсети, подсеть /31 из двух адресов, служебные адреса, multicast.</p></li>
       <li><b>MODBUS over serial line</b><span>Modbus Organization, V1.02, 12/2006</span>
         <p>6.2.2: расчёт CRC и порядок байтов. 2.5.1: телеграмма RTU не длиннее 256 байт.</p></li>
+      <li><b>Revised Release on the IAPWS Industrial Formulation 1997 for the Thermodynamic Properties of Water and Steam</b><span>IAPWS R7-97(2012), 08/2007, <a href="https://iapws.org/documents/release/IF97-Rev" target="_blank" rel="noopener">iapws.org</a></span>
+        <p>Уравнения 7, 15, 30 и 31: плотность воды и пара, линия насыщения. Сверены с проверочными таблицами 5, 15, 35 и 36.</p></li>
+      <li><b>Информационно-измерительная система контроля уровня воды в сосудах под давлением</b><span>В. А. Цветков, И. И. Лощаков, XXXIV Неделя науки СПбГПУ, ч. II, с. 123–124, 2006, <a href="https://elib.spbstu.ru/dl/006788.pdf/download" target="_blank" rel="noopener">elib.spbstu.ru</a></span>
+        <p>Перепад на уровнемере барабана с уравнительным сосудом и формула уровня с поправкой на плотность.</p></li>
+      <li><b>Apparatus and method for determining a liquid level in a steam drum</b><span>Rosemount Inc., US 6 932 028 B1, 08/2005</span>
+        <p>Та же поправка, пример при 1700 psia: расчёт совпадает.</p></li>
+      <li><b>S7-1500, ET 200MP Manual Collection</b><span>Analog value processing, онлайн-справка, 11/2026</span>
+        <p>Operational and basic error limits: процент погрешности модуля берут от конца диапазона, для 4–20 мА от 20 мА. То же в S7-300 Module data, 5.4.3.</p></li>
       <li><b>Control Valve Handbook</b><span>Emerson, Sixth Edition, 08/2023, D101881X012, <a href="https://www.emerson.com/documents/automation/control-valve-handbook-en-3661206.pdf" target="_blank" rel="noopener">emerson.com</a></span>
-        <p>5.7–5.9: расчёт Cv по IEC 60534-2-1, Kv = 0,865 · Cv, коэффициент расширения Y, критический перепад и xT. 13.3–13.5: молярная масса и показатель адиабаты газов. Клапан без переходов, течение турбулентное, газ идеальный.</p></li>
+        <p>5.7–5.9: расчёт Cv по IEC 60534-2-1, Kv = 0,865 · Cv, коэффициент расширения Y, критический перепад и xT. 13.3–13.5: молярная масса и показатель адиабаты газов. 5.9.5: расчёт по пару, показатель адиабаты 1,33. Клапан без переходов, течение турбулентное, газ идеальный.</p></li>
     </ul>
   </div>
   <div class="card">
