@@ -11,7 +11,7 @@ const ok = (name, good, got = '') => {
   console.log((good ? 'OK   ' : 'FAIL ') + name, good ? '' : ` [${got}]`);
 };
 const src = (f) => fs.readFileSync(path.join(__dirname, '../src', f), 'utf8');
-const topics = ['data', 'sig', 'cpu', 'net', 'loop', 'red'].map((t) => src(`train_${t}.js`)).join('\n');
+const topics = ['data', 'sig', 'cpu', 'net', 'loop', 'drv', 'red'].map((t) => src(`train_${t}.js`)).join('\n');
 const { TOPICS, CASES } = new Function(topics + 'return { TOPICS, CASES }')(),
   { SCN } = new Function(src('diag_data.js') + src('diag_routes.js') + 'return { SCN }')();
 const total = (c, ids) => ids.reduce((n, k) => n + c.checks[k].min, 0);
@@ -61,6 +61,42 @@ const total = (c, ids) => ids.reduce((n, k) => n + c.checks[k].min, 0);
     if (Math.abs((num(raw) / 27648) * span - shown) > 0.051) errs.push(`${f}: ${shown}`);
   }
   ok('4–20 мА: ток, сырое значение и показание сходятся', !errs.length, errs.join('; '));
+}
+/* Modbus words, the speed of the G120 and the current of the positioner, calculated here on their own */
+{
+  const errs = [],
+    num = (s) => +s.match(/\d+(,\d+)?/)[0].replace(',', '.'),
+    said = (id, f, k) => CASES[id].faults[f].find[k] ?? CASES[id].checks[k].ok,
+    is = (name, got, want) => got === want || errs.push(`${name}: ${got}, must be ${want}`),
+    words = (real) => {
+      const b = Buffer.alloc(4);
+      b.writeFloatBE(real);
+      return [b.readUInt16BE(0), b.readUInt16BE(2)];
+    },
+    hex = (s) => s.match(/16#[0-9A-F]{4}/g).map((x) => parseInt(x.slice(3), 16)),
+    raw = (f) => hex(said('mbv', f, 'raw')).join(),
+    dint = (t) => words(t)[0] * 65536 + words(t)[1],
+    seen = (id, f) => num(CASES[id].faults[f].sees[0]);
+  is('REAL, low word first', raw('ord'), words(72.5).reverse().join());
+  is('REAL read as DINT', raw('int'), words(72.5).join());
+  is('DINT at 72.5', seen('mbv', 'int'), dint(72.5));
+  is('DINT at 75.0', num(said('mbv', 'int', 'hour')), dint(75));
+  is('the mains frequency', raw('off'), words(seen('mbv', 'off')).join());
+  is('tenths', raw('mul'), '725');
+  const drv = CASES.dspd.faults;
+  for (const f of Object.keys(drv)) {
+    const [min, max] = said('dspd', f, 'lim').match(/\d+/g).map(Number),
+      word = num(said('dspd', f, 'prog')),
+      free = (word / 16384) * num(said('dspd', f, 'ref'));
+    is(f + ' PZD', hex(said('dspd', f, 'pzd'))[0], word);
+    if (f === 'load') is(f, seen('dspd', f) < free, true);
+    else is(f + ' rpm', seen('dspd', f), Math.round(Math.min(max, Math.max(min, free))));
+  }
+  for (const f of Object.keys(CASES.pos.faults)) {
+    const sp = said('pos', f, 'disp').match(/задание (\d+) %/);
+    if (sp) is(f + ' mA', num(said('pos', f, 'cur')), Math.round((4 + 0.16 * sp[1]) * 10) / 10);
+  }
+  ok('Modbus, скорость G120 и ток позиционера: числа сходятся', !errs.length, errs.join('; '));
 }
 /* The numbers of the other signal situations against the physics, calculated here on their own */
 {

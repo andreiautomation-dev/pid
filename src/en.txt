@@ -19233,3 +19233,831 @@ The longer the dead time, the lower Kp. The sensor is placed close to where the 
 
 Автонастройка позиционера
 Initialize the positioner
+
+Сначала записывают код неисправности r2131 и значение r0949, потом квитируют. Прошлые неисправности лежат в r0945.
+First write down the fault code r2131 and the value r0949, then acknowledge. Past faults are in r0945.
+
+Телеграмма 1: 16#047E готовность, 16#047F пуск. ON действует только фронтом, а без бита 10 преобразователь не берёт слова от контроллера.
+Telegram 1: 16#047E ready, 16#047F start. ON acts only with an edge, and without bit 10 the converter does not take the words of the controller.
+
+r0052 показывает состояние, r0046 недостающие разрешения.
+r0052 shows the state, r0046 the missing enable signals.
+
+Задание 16#4000 это 100 % от p2000. p1080 и p1082 держат скорость в пределах.
+A setpoint of 16#4000 is 100 % of p2000. p1080 and p1082 keep the speed within limits.
+
+Изоляцию кабеля и двигателя меряют, только отсоединив их от преобразователя.
+The insulation of the cable and the motor is measured only after disconnecting them from the converter.
+
+PTC срабатывает при 1650 Ом. Обрыв в его цепи выглядит как перегрев двигателя.
+A PTC trips at 1650 Ω. A break in its circuit looks like motor overtemperature.
+
+При торможении двигатель отдаёт энергию в звено постоянного тока. Чем короче p1121, тем выше напряжение.
+During braking the motor feeds energy to the DC link. The shorter p1121, the higher the voltage.
+
+После отключения питания ждут разряда конденсаторов. Время указано в руководстве силового модуля.
+After switching off the supply, wait until the capacitors discharge. The time is in the manual of the power module.
+
+<b>SINAMICS G120, CU240B-2 и CU240E-2</b>
+<b>SINAMICS G120, CU240B-2 and CU240E-2</b>
+
+Параметры p0601, p0640, p1080, p1082, p1110, p1120, p1121, p1240, p1280, p1800, p1820, p2000, r0046. Неисправности F07011, F30001, F30002, F30004, F30027.
+Parameters p0601, p0640, p1080, p1082, p1110, p1120, p1121, p1240, p1280, p1800, p1820, p2000, r0046. Faults F07011, F30001, F30002, F30004, F30027.
+
+G120 не запускается от контроллера
+A G120 does not start from the controller
+
+Телеграмма 1, связь есть, неисправностей нет.
+Telegram 1, the communication works, there are no faults.
+
+Программа даёт пуск, двигатель стоит.
+The program gives the start command, the motor stands still.
+
+Вчера преобразователь заменили, параметры загрузили из копии.
+The converter was replaced yesterday, the parameters were loaded from a backup.
+
+В программе привода меняли блок управления.
+The control block in the drive program was changed.
+
+Рядом чинили ограждение.
+The guard next to it was repaired.
+
+STW1 в контроллере
+STW1 in the controller
+
+Принятое слово r2050[0]
+Received word r2050[0]
+
+Чего не хватает, r0046
+What is missing, r0046
+
+Бит 0: нет разрешения OFF1.
+Bit 0: OFF1 enable missing.
+
+Откуда берётся ON, p0840
+Where ON comes from, p0840
+
+r2090.0, полевая шина.
+r2090.0, the fieldbus.
+
+Как программа подаёт ON
+How the program gives ON
+
+Сначала 16#047E, потом 16#047F.
+First 16#047E, then 16#047F.
+
+24 В на входах STO
+24 V at the STO inputs
+
+На обоих 24 В.
+24 V at both.
+
+Перемкнуть входы STO на 24 В
+Bridge the STO inputs to 24 V
+
+Перемычки стоят.
+The bridges are in place.
+
+STO защищает людей. С перемычкой двигатель запустится и при открытом ограждении.
+STO protects people. With a bridge the motor starts even with the guard open.
+
+Сбросить G120 к заводским
+Reset the G120 to factory settings
+
+Связь пропала.
+The communication is lost.
+
+Пропали данные двигателя, телеграмма и пределы скорости. Наладку придётся начать сначала.
+The motor data, the telegram and the speed limits are gone. The commissioning has to start again.
+
+ON подан без фронта
+ON is given without an edge
+
+Всё время 16#047F, с самого включения.
+16#047F all the time since power-on.
+
+G120 включается по фронту бита 0. Если бит уже стоит, преобразователь ждёт его снятия.
+A G120 switches on with the edge of bit 0. If the bit is already set, the converter waits for it to be reset.
+
+Подавать 16#047E, дождаться готовности и только потом 16#047F. После квитирования тоже снимать ON.
+Send 16#047E, wait until the drive is ready and only then 16#047F. Reset ON after an acknowledgement too.
+
+Нет бита 10 в STW1
+Bit 10 is missing in STW1
+
+Биты 0–3: нет OFF1, OFF2, OFF3 и разрешения работы.
+Bits 0–3: OFF1, OFF2, OFF3 and operation enable missing.
+
+Сначала 16#007E, потом 16#007F.
+First 16#007E, then 16#007F.
+
+Бит 10 говорит, что приводом управляет контроллер. Без него G120 не берёт ни команды, ни задание.
+Bit 10 says that the controller has the control. Without it a G120 takes neither the commands nor the setpoint.
+
+Добавить бит 10: 16#047E и 16#047F.
+Add bit 10: 16#047E and 16#047F.
+
+Сработала цепь STO
+The STO circuit is active
+
+Бит 8: нет разрешения Safety.
+Bit 8: Safety enable missing.
+
+Ноль на обоих.
+Zero at both.
+
+Команда дошла, но STO не даёт двигателю момента. После ремонта ограждения его выключатель не замкнут.
+The command arrived, but STO allows no torque. After the repair of the guard its switch is not closed.
+
+Восстановить цепь безопасности и проверить её по инструкции.
+Restore the safety circuit and test it according to its instruction.
+
+Команды берутся с клемм
+The commands come from the terminals
+
+r0722.0, клемма DI 0.
+r0722.0, terminal DI 0.
+
+Слово по шине приходит, но G120 на него не смотрит: копия параметров была от привода с управлением с клемм.
+The word arrives over the bus, but the G120 does not use it: the backup was from a drive controlled by terminals.
+
+Загрузить копию этого привода или задать источники от шины: p0840 = r2090.0, p1070 = r2050[1].
+Load the backup of this drive or set the bus as the source: p0840 = r2090.0, p1070 = r2050[1].
+
+Двигатель крутится не с той скоростью
+The motor runs at the wrong speed
+
+Насос с G120. Оператор задал 50 %, должно быть 750 об/мин.
+A pump with a G120. The operator set 50 %, it should be 750 rpm.
+
+Преобразователь налаживали на прошлой неделе.
+The converter was commissioned last week.
+
+Связь работает, предупреждений нет.
+The communication works, there are no alarms.
+
+Что пишет программа
+What the program writes
+
+Принятое задание r2050[1]
+Received setpoint r2050[1]
+
+16#2000, это 50 %.
+16#2000, that is 50 %.
+
+Опорная скорость p2000
+Reference speed p2000
+
+1500 об/мин.
+1500 rpm.
+
+Пределы p1080 и p1082
+Limits p1080 and p1082
+
+0 и 1500 об/мин.
+0 and 1500 rpm.
+
+Ток r0027 и предел p0640
+Current r0027 and limit p0640
+
+6 А, предел 16 А.
+6 A, the limit is 16 A.
+
+При 50 % стало 750 об/мин.
+At 50 % it is now 750 rpm.
+
+Число совпало в одной точке. Причина осталась, и на другой скорости ошибка вернётся.
+The number matches at one point. The cause remains, and the error returns at another speed.
+
+Поднять предел тока p0640
+Raise the current limit p0640
+
+Предел 20 А.
+The limit is 20 A.
+
+Предел бережёт двигатель. Если насос заклинивает, двигатель перегреется.
+The limit protects the motor. If the pump is jamming, the motor will overheat.
+
+Программа пишет шкалу 0–27648
+The program writes the range 0–27648
+
+На дисплее 1266 об/мин.
+The display shows 1266 rpm.
+
+16#3600, это 84 %.
+16#3600, that is 84 %.
+
+У PROFIdrive 100 % это 16384, то есть 16#4000, а не 27648. 13824 из 16384 это 84 %.
+With PROFIdrive 100 % is 16384, that is 16#4000, not 27648. 13824 of 16384 is 84 %.
+
+Пересчитать задание: скорость / p2000 × 16384. Фактическую скорость из второго слова ответа пересчитать так же.
+Convert the setpoint: speed / p2000 × 16384. Convert the actual speed from the second word of the reply in the same way.
+
+Другая опорная скорость p2000
+Another reference speed p2000
+
+На дисплее 1500 об/мин.
+The display shows 1500 rpm.
+
+3000 об/мин.
+3000 rpm.
+
+0 и 3000 об/мин.
+0 and 3000 rpm.
+
+Задание пришло верно, 50 %. Но 50 % от 3000 это 1500 об/мин.
+The setpoint arrived correctly, 50 %. But 50 % of 3000 is 1500 rpm.
+
+Поставить p2000 = 1500, как в программе, и проверить p1082.
+Set p2000 = 1500, as in the program, and check p1082.
+
+Задана минимальная скорость
+A minimum speed is set
+
+На дисплее 900 об/мин.
+The display shows 900 rpm.
+
+900 и 1500 об/мин.
+900 and 1500 rpm.
+
+p1080 не даёт опуститься ниже 900 об/мин, какое бы задание ни пришло.
+p1080 does not let the speed go below 900 rpm, whatever setpoint arrives.
+
+Узнать, зачем поставили минимум: насосу он может быть нужен. Тогда изменить шкалу задания, а не p1080.
+Find out why the minimum was set: the pump may need it. Then change the setpoint range, not p1080.
+
+Ограничена максимальная скорость
+The maximum speed is limited
+
+На дисплее 600 об/мин.
+The display shows 600 rpm.
+
+0 и 600 об/мин.
+0 and 600 rpm.
+
+p1082 остался от пробного пуска. Выше 600 об/мин преобразователь не пойдёт.
+p1082 was left from the trial run. The converter will not go above 600 rpm.
+
+Вернуть p1082 по данным двигателя и насоса и сохранить параметры.
+Set p1082 back according to the motor and the pump and save the parameters.
+
+Насос тяжело крутится
+The pump is hard to turn
+
+На дисплее 430 об/мин, скорость гуляет.
+The display shows 430 rpm, the speed wanders.
+
+16 А, на пределе.
+16 A, at the limit.
+
+Преобразователь дал весь разрешённый ток, но момента не хватает. Мешает механика.
+The converter gives all the permitted current, but the torque is not enough. The mechanics are the obstacle.
+
+Отключить питание и проверить насос: подшипники, сальник, посторонние предметы.
+Switch off the supply and check the pump: bearings, packing, foreign objects.
+
+F30001 при каждом пуске
+F30001 at every start
+
+G120, насос 5,5 кВт. При пуске приходит F30001, Overcurrent.
+A G120, a 5.5 kW pump. F30001, Overcurrent, comes at the start.
+
+После квитирования всё повторяется.
+After the acknowledgement it happens again.
+
+Двигатель вернули из перемотки.
+The motor has returned from rewinding.
+
+Кабель двигателя перекладывали.
+The motor cable was laid anew.
+
+Технолог просил пускать насос быстрее.
+The process engineer asked for a faster start of the pump.
+
+Насос стоял полгода.
+The pump had not run for half a year.
+
+Когда приходит F30001
+When F30001 comes
+
+Во время разгона, через 1–2 с.
+During the acceleration, after 1–2 s.
+
+Время разгона p1120
+Ramp-up time p1120
+
+10 с.
+10 s.
+
+Схема в коробке двигателя
+Connection in the motor terminal box
+
+Звезда. На шильдике 230/400 В Δ/Y.
+Star. The nameplate has 230/400 V Δ/Y.
+
+Больше 100 МОм.
+More than 100 MΩ.
+
+Провернуть вал при снятом питании
+Turn the shaft with the supply off
+
+Крутится легко.
+It turns easily.
+
+Квитировать и пустить ещё раз
+Acknowledge and start again
+
+Снова F30001.
+F30001 again.
+
+Каждый пуск на замыкание бьёт по силовой части. Ещё несколько, и придётся менять преобразователь.
+Every start into a short circuit stresses the power unit. A few more, and the converter must be replaced.
+
+Мегаомметр прямо на клеммы G120
+Insulation tester right at the G120 terminals
+
+Показания скачут.
+The readings jump.
+
+Испытательное напряжение может пробить силовую часть. Кабель сначала отсоединяют.
+The test voltage can destroy the power unit. The cable is disconnected first.
+
+Замыкание в кабеле или двигателе
+Short circuit in the cable or motor
+
+Сразу, в момент пуска.
+At once, at the moment of the start.
+
+Фаза V на землю: ноль.
+Phase V to ground: zero.
+
+Ток вырос раньше, чем двигатель начал крутиться. Это не разгон, а замыкание.
+The current rose before the motor began to turn. This is not the acceleration but a short circuit.
+
+Измерить кабель и двигатель отдельно, заменить повреждённое. До этого не пускать.
+Measure the cable and the motor separately, replace what is damaged. Do not start before that.
+
+Слишком быстрый разгон
+The ramp-up is too fast
+
+0,5 с.
+0.5 s.
+
+Чтобы разогнать насос за 0,5 с, нужен ток больше того, что даёт преобразователь.
+To accelerate the pump in 0.5 s, more current is needed than the converter can give.
+
+Вернуть p1120 = 10 с. Быстрее разгонять только после проверки тока на пуске.
+Set p1120 back to 10 s. Accelerate faster only after checking the starting current.
+
+Двигатель соединён треугольником
+The motor is connected in delta
+
+Треугольник. На шильдике 230/400 В Δ/Y.
+Delta. The nameplate has 230/400 V Δ/Y.
+
+В треугольнике этот двигатель рассчитан на 230 В, а получает 400 В. Ток в несколько раз больше.
+In delta this motor is made for 230 V, but it gets 400 V. The current is several times higher.
+
+Собрать звезду и сверить данные двигателя в p0304, p0305, p0310 и p0311 с шильдиком.
+Connect it in star and compare the motor data in p0304, p0305, p0310 and p0311 with the nameplate.
+
+Насос заклинило
+The pump is jammed
+
+Не проворачивается.
+It does not turn.
+
+Электрическая часть исправна, но вал стоит. Преобразователь поднимает ток, пока не сработает защита.
+The electrical part is fine, but the shaft stands still. The converter raises the current until the protection trips.
+
+Разобрать насос. После долгого простоя проворачивать его рукой до первого пуска.
+Open the pump. After a long standstill turn it by hand before the first start.
+
+F07011: двигатель перегрет
+F07011: motor overtemperature
+
+G120, в обмотке двигателя PTC. Раз в день приходит F07011.
+A G120, the motor winding has a PTC. F07011 comes once a day.
+
+Через час привод снова запускается.
+An hour later the drive starts again.
+
+На улице жарко.
+It is hot outside.
+
+Установка с недавних пор работает на малой нагрузке.
+The plant has been running at low load recently.
+
+Двигатель стоит в пыльном месте.
+The motor is in a dusty place.
+
+Скорость за сутки
+Speed over a day
+
+1200–1400 об/мин.
+1200–1400 rpm.
+
+Ток r0027
+Current r0027
+
+8 А, номинальный 11 А.
+8 A, rated 11 A.
+
+Кожух вентилятора двигателя
+Fan cowl of the motor
+
+Чистый, воздух идёт.
+Clean, air is flowing.
+
+Корпус двигателя сразу после отказа
+Motor housing right after the fault
+
+Цепь PTC в шкафу
+PTC circuit in the cabinet
+
+Горячий 3 кОм, холодный 200 Ом.
+Hot 3 kΩ, cold 200 Ω.
+
+Отключить датчик: p0601 = 0
+Switch the sensor off: p0601 = 0
+
+F07011 больше нет.
+F07011 is gone.
+
+Двигатель остался без защиты обмотки. Следующий перегрев он не переживёт.
+The motor winding has no protection now. It will not survive the next overheating.
+
+Сразу квитировать и пустить
+Acknowledge and start at once
+
+Через минуту снова F07011.
+F07011 again a minute later.
+
+Горячую обмотку грузят ещё раз, и изоляция стареет быстрее.
+The hot winding is loaded again, and the insulation ages faster.
+
+Долго работает на малой скорости
+It runs at low speed for too long
+
+250 об/мин по шесть часов подряд.
+250 rpm for six hours in a row.
+
+Вентилятор двигателя стоит на том же валу. На 250 об/мин он почти не гонит воздух, а ток прежний.
+The motor fan is on the same shaft. At 250 rpm it moves almost no air, but the current is the same.
+
+Поставить двигателю вентилятор с отдельным питанием или поднять минимальную скорость p1080.
+Fit a separately powered fan to the motor or raise the minimum speed p1080.
+
+Забито охлаждение двигателя
+The motor cooling is clogged
+
+Забит пылью, рёбра не видны.
+Clogged with dust, the fins cannot be seen.
+
+Нагрузка обычная, но тепло не уходит.
+The load is normal, but the heat cannot escape.
+
+Очистить кожух и рёбра, внести чистку в график обслуживания.
+Clean the cowl and the fins, add the cleaning to the maintenance schedule.
+
+Двигатель перегружен
+The motor is overloaded
+
+14 А, номинальный 11 А.
+14 A, rated 11 A.
+
+Ток выше номинального, и обмотка греется быстрее, чем остывает.
+The current is above the rated one, and the winding heats up faster than it cools down.
+
+Искать лишнюю нагрузку: подшипники, рабочее колесо, режим процесса.
+Look for the extra load: bearings, impeller, process conditions.
+
+Обрыв в цепи PTC
+Break in the PTC circuit
+
+При касании кабеля то 200 Ом, то обрыв.
+When the cable is touched, now 200 Ω, now open.
+
+Двигатель не горячий. G120 считает перегревом всё, что выше 1650 Ом, и обрыв тоже.
+The motor is not hot. A G120 takes everything above 1650 Ω for overtemperature, a break too.
+
+Восстановить контакт. Датчик не отключать.
+Restore the contact. Do not switch the sensor off.
+
+F30002 при работе вентилятора
+F30002 on a fan drive
+
+G120, большой вентилятор, тормозного резистора нет. Приходит F30002: перенапряжение в звене постоянного тока.
+A G120, a large fan, no braking resistor. F30002 comes: overvoltage in the DC link.
+
+После неисправности вентилятор долго крутится сам.
+After the fault the fan keeps turning by itself for long.
+
+Напряжение сети 405 В.
+The mains voltage is 405 V.
+
+Преобразователь недавно заменили.
+The converter was replaced recently.
+
+На общий канал работает второй вентилятор.
+A second fan works on the same duct.
+
+Когда приходит F30002
+When F30002 comes
+
+Во время торможения.
+During braking.
+
+Время торможения p1121
+Ramp-down time p1121
+
+60 с, как раньше.
+60 s, as before.
+
+Регулятор Vdc_max
+Vdc_max controller
+
+Включён.
+On.
+
+Напряжение r0070 на тренде
+Voltage r0070 on the trend
+
+Растёт, пока вентилятор тормозят.
+It rises while the fan is being braked.
+
+Останавливать вводным автоматом
+Stop it with the main breaker
+
+F30002 нет, вентилятор останавливается сам.
+No F30002, the fan coasts to a stop.
+
+Частое включение ввода перегревает цепь предзаряда: придёт F30027.
+Frequent switching of the mains overheats the precharging circuit: F30027 will come.
+
+Уменьшить p1121 вдвое
+Halve p1121
+
+F30002 приходит чаще.
+F30002 comes more often.
+
+Чем быстрее торможение, тем больше энергии возвращается в звено постоянного тока.
+The faster the braking, the more energy returns to the DC link.
+
+Слишком быстрое торможение
+The ramp-down is too fast
+
+5 с, раньше было 60 с.
+5 s, it used to be 60 s.
+
+Тяжёлое колесо при торможении работает генератором. За 5 с его энергии некуда деться.
+During braking the heavy wheel works as a generator. Within 5 s its energy has nowhere to go.
+
+Вернуть 60 с. Если остановка нужна быстрее, ставить тормозной резистор.
+Set 60 s again. If a faster stop is needed, fit a braking resistor.
+
+Выключен регулятор Vdc_max
+The Vdc_max controller is off
+
+Выключен: p1240 = 0.
+Off: p1240 = 0.
+
+Этот регулятор сам удлиняет торможение, когда напряжение растёт. В новом преобразователе его не включили.
+This controller extends the braking by itself when the voltage rises. It was not switched on in the new converter.
+
+Поставить p1240 = 1, при U/f это p1280. Выключают его только вместе с тормозным резистором.
+Set p1240 = 1, with U/f it is p1280. It is switched off only together with a braking resistor.
+
+Вентилятор раскручивает поток
+The air flow drives the fan
+
+На малой скорости, когда включают второй вентилятор.
+At low speed, when the second fan is switched on.
+
+Растёт без торможения, вместе со вторым вентилятором.
+It rises without braking, together with the second fan.
+
+Поток от второго вентилятора крутит колесо быстрее задания. Двигатель тормозит его и отдаёт энергию в преобразователь.
+The flow of the second fan turns the wheel faster than the setpoint. The motor brakes it and feeds the energy to the converter.
+
+Закрывать заслонку перед пуском второго вентилятора или согласовать их скорости.
+Close the damper before the second fan starts or coordinate their speeds.
+
+Насос крутится, а давления почти нет
+The pump runs but gives almost no pressure
+
+Центробежный насос с G120, первый пуск после ремонта.
+A centrifugal pump with a G120, first start after the repair.
+
+Преобразователь работает без неисправностей.
+The converter works without faults.
+
+Меняли двигатель и его кабель.
+The motor and its cable were replaced.
+
+Программу привода переделали.
+The drive program was reworked.
+
+Систему заполнили водой утром.
+The system was filled with water this morning.
+
+Куда крутится вал
+Which way the shaft turns
+
+По стрелке на насосе.
+As the arrow on the pump shows.
+
+Скорость r0021
+Speed r0021
+
+Плюс 1450 об/мин.
+Plus 1450 rpm.
+
+Бит 11 в STW1
+Bit 11 in STW1
+
+Задвижки на всасе и напоре
+Gate valves at suction and discharge
+
+Обе открыты.
+Both are open.
+
+Муфта
+Coupling
+
+Целая, оба вала крутятся.
+Intact, both shafts turn.
+
+Поменять фазы на вводе G120
+Swap the phases at the G120 input
+
+Порядок фаз сети на двигатель не влияет: преобразователь делает из неё постоянный ток.
+The mains phase order does not affect the motor: the converter turns it into direct current.
+
+Дать 100 % и подождать
+Give 100 % and wait
+
+Давление не выросло, насос нагрелся.
+The pressure did not rise, the pump got hot.
+
+Без потока насос греется, и страдает уплотнение вала.
+Without flow the pump heats up, and the shaft seal suffers.
+
+Перепутаны фазы двигателя
+The motor phases are swapped
+
+Против стрелки.
+Against the arrow.
+
+Преобразователь показывает плюс, а вал крутится назад: дело в порядке жил между ним и двигателем.
+The converter shows plus, but the shaft turns backwards: it is the order of the cores between it and the motor.
+
+Отключить питание и поменять две фазы двигателя или поставить p1820 = 1. Записать это в документы.
+Switch off the supply and swap two motor phases or set p1820 = 1. Write it down in the documents.
+
+Программа меняет направление
+The program reverses the direction
+
+В обратную сторону.
+The opposite way.
+
+Минус 1450 об/мин.
+Minus 1450 rpm.
+
+Бит 11 меняет знак задания. Преобразователь сделал то, что ему сказали.
+Bit 11 inverts the setpoint. The converter did what it was told.
+
+Держать бит 11 в 0. Чтобы насос не пошёл назад, запретить обратное направление: p1110 = 1.
+Keep bit 11 at 0. To keep the pump from running backwards, inhibit the negative direction: p1110 = 1.
+
+Закрыта задвижка на всасе
+The suction gate valve is closed
+
+На всасе закрыта.
+The suction one is closed.
+
+Насос крутится верно, но воды к нему нет.
+The pump turns the right way, but it gets no water.
+
+Остановить насос, открыть задвижку, выпустить воздух. Защитить насос от сухого хода.
+Stop the pump, open the gate valve, vent the air. Protect the pump against dry running.
+
+Муфта не соединена
+The coupling is not connected
+
+Двигатель по стрелке, насос стоит.
+The motor as the arrow shows, the pump stands still.
+
+Крутится только двигатель.
+Only the motor turns.
+
+Преобразователь видит только двигатель, поэтому неисправности нет.
+The converter sees only the motor, so there is no fault.
+
+Отключить питание, собрать и отцентровать муфту, поставить кожух.
+Switch off the supply, assemble and align the coupling, fit the guard.
+
+F30004: перегрев преобразователя
+F30004: converter overtemperature
+
+G120 в шкафу. Днём приходит F30004: горячий радиатор.
+A G120 in a cabinet. F30004 comes in the daytime: the heat sink is hot.
+
+Ночью всё работает.
+At night everything works.
+
+Двигатель иногда свистел, и на это жаловались.
+The motor sometimes whistled, and people complained.
+
+В шкаф добавили ещё оборудование.
+More equipment was added to the cabinet.
+
+Преобразователю семь лет.
+The converter is seven years old.
+
+Частота импульсов p1800
+Pulse frequency p1800
+
+4 кГц.
+4 kHz.
+
+Вентилятор преобразователя
+Fan of the converter
+
+Крутится.
+It turns.
+
+Место над и под преобразователем
+Space above and below the converter
+
+Свободно, как в руководстве.
+Free, as in the manual.
+
+Температура воздуха в шкафу
+Air temperature in the cabinet
+
+Оставить дверь шкафа открытой
+Leave the cabinet door open
+
+Сегодня F30004 не было.
+No F30004 today.
+
+Внутрь пойдёт пыль, а рядом с людьми открытые части под напряжением.
+Dust will get in, and live parts are open to people.
+
+Квитировать, пока он горячий
+Acknowledge it while it is hot
+
+Неисправность не снимается.
+The fault does not clear.
+
+F30004 снимается только после остывания. Время ушло впустую, а причину не искали.
+F30004 clears only after cooling down. The time was wasted, and nobody looked for the cause.
+
+Стоит вентилятор преобразователя
+The converter fan is not turning
+
+Стоит, хотя радиатор горячий.
+It stands still, although the heat sink is hot.
+
+Радиатор остался без обдува. Ночью нагрузка меньше, и ему хватает воздуха.
+The heat sink has no air flow. At night the load is lower, and it manages without.
+
+Заменить вентилятор: это расходная деталь. Остальные такого же возраста проверить.
+Replace the fan: it is a wear part. Check the others of the same age.
+
+Поднята частота импульсов
+The pulse frequency was raised
+
+16 кГц.
+16 kHz.
+
+Чтобы двигатель не свистел, частоту подняли вчетверо. Потери в силовой части выросли.
+To stop the whistling, the frequency was raised four times. The losses in the power unit have grown.
+
+Вернуть 4 кГц. Если нужна тишина, проверить допустимый ток при этой частоте.
+Set 4 kHz again. If silence is needed, check the permissible current at that frequency.
+
+Забиты фильтры шкафа
+The cabinet filters are clogged
+
+Преобразователь исправен, но охлаждает его горячий воздух: фильтры в двери забиты, шкаф не проветривается.
+The converter is fine, but it is cooled with hot air: the filters in the door are clogged, the cabinet is not ventilated.
+
+Заменить фильтры, проверить вентилятор шкафа и его термостат.
+Replace the filters, check the cabinet fan and its thermostat.
+
+Воздуху некуда выйти
+The air has no way out
+
+Кабельный канал стоит вплотную сверху.
+A cable duct is mounted right above it.
+
+Вентилятор гонит воздух снизу вверх. Новый канал закрыл выход, и радиатор греется.
+The fan drives the air upwards. The new duct blocks the outlet, and the heat sink heats up.
+
+Перенести канал и оставить расстояния из руководства по монтажу.
+Move the duct and keep the clearances from the installation manual.
+
+Изоляция без преобразователя
+Insulation without the converter

@@ -5845,6 +5845,8 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
         <p>2.13: when the panel must be downloaded too after a change of tags.</p></li>
       <li><b>PCS 7 Advanced Process Library (V9.0 SP1), controllers</b><span>Function Manual, 12/2017, A5E39147331-AB, <a href="https://support.industry.siemens.com/cs/ww/en/view/109754967" target="_blank" rel="noopener">SIOS 109754967</a></span>
         <p>2.1.2.4: switchover from MAN to AUTO of PIDConL, SP_TrkPV. 2.1.9.73: Feature bit 18. The MV limits in AUTO and in MAN are set separately.</p></li>
+      <li><b>SINAMICS G120, CU240B-2 and CU240E-2</b><span>List Manual, 02/2023, A5E33839529, <a href="https://support.industry.siemens.com/cs/ww/en/view/109817919" target="_blank" rel="noopener">SIOS 109817919</a></span>
+        <p>Parameters p0601, p0640, p1080, p1082, p1110, p1120, p1121, p1240, p1280, p1800, p1820, p2000, r0046. Faults F07011, F30001, F30002, F30004, F30027.</p></li>
     </ul>
     <p class="note">LEDs, codes and buffer events are taken from the documents of “Diagnostics” and “Error codes”. The situations themselves are for training, the minutes of the checks are nominal.</p>
   </div>
@@ -7063,7 +7065,7 @@ textarea {
       <button class="switch" id="awake" type="button" role="switch" aria-checked="false" aria-labelledby="awakeT"></button>
     </div>
     <div class="m-item m-line">
-      <span>Commissioning Tool<small>Version 1.46 (25.12.2026)</small><small id="updateMsg" role="status"></small></span>
+      <span>Commissioning Tool<small>Version 1.47 (25.12.2026)</small><small id="updateMsg" role="status"></small></span>
       <button class="btn" id="update" type="button" hidden>Check</button>
     </div>
     <div class="m-item">
@@ -19417,6 +19419,19 @@ const TOPICS = {
       'The longer the dead time, the lower Kp. The sensor is placed close to where the PV changes.',
     ],
   },
+  drv: {
+    name: 'Drives',
+    know: [
+      'First write down the fault code r2131 and the value r0949, then acknowledge. Past faults are in r0945.',
+      'Telegram 1: 16#047E ready, 16#047F start. ON acts only with an edge, and without bit 10 the converter does not take the words of the controller.',
+      'r0052 shows the state, r0046 the missing enable signals.',
+      'A setpoint of 16#4000 is 100 % of p2000. p1080 and p1082 keep the speed within limits.',
+      'The insulation of the cable and the motor is measured only after disconnecting them from the converter.',
+      'A PTC trips at 1650 Ω. A break in its circuit looks like motor overtemperature.',
+      'During braking the motor feeds energy to the DC link. The shorter p1121, the higher the voltage.',
+      'After switching off the supply, wait until the capacitors discharge. The time is in the manual of the power module.',
+    ],
+  },
   red: {
     name: 'S7-400H and F-systems',
     know: [
@@ -22237,6 +22252,468 @@ Object.assign(CASES, {
     },
   },
 });
+/* Trainer, drives: the format is described in train_data.js */
+Object.assign(CASES, {
+  drun: {
+    topic: 'drv',
+    name: 'A G120 does not start from the controller',
+    route: 'g120-run',
+    sees: ['Telegram 1, the communication works, there are no faults.', 'The program gives the start command, the motor stands still.'],
+    noise: [
+      'The converter was replaced yesterday, the parameters were loaded from a backup.',
+      'The control block in the drive program was changed.',
+      'The guard next to it was repaired.',
+    ],
+    checks: {
+      plc: { grp: 'look', min: 5, name: 'STW1 in the controller', ok: '16#047F.' },
+      rcv: { grp: 'look', min: 5, name: 'Received word r2050[0]', ok: '16#047F.' },
+      en: { grp: 'look', min: 5, name: 'What is missing, r0046', ok: 'Bit 0: OFF1 enable missing.' },
+      src: { grp: 'look', min: 5, name: 'Where ON comes from, p0840', ok: 'r2090.0, the fieldbus.' },
+      on: { grp: 'look', min: 10, name: 'How the program gives ON', ok: 'First 16#047E, then 16#047F.' },
+      sto: { grp: 'meas', min: 10, name: '24 V at the STO inputs', ok: '24 V at both.' },
+      jmp: {
+        grp: 'act',
+        min: 10,
+        name: 'Bridge the STO inputs to 24 V',
+        ok: 'The bridges are in place.',
+        risk: 'STO protects people. With a bridge the motor starts even with the guard open.',
+      },
+      fac: {
+        grp: 'act',
+        min: 30,
+        name: 'Reset the G120 to factory settings',
+        ok: 'The communication is lost.',
+        risk: 'The motor data, the telegram and the speed limits are gone. The commissioning has to start again.',
+      },
+    },
+    faults: {
+      edge: {
+        name: 'ON is given without an edge',
+        find: { on: '16#047F all the time since power-on.' },
+        path: ['plc', 'rcv', 'en', 'src', 'on'],
+        proof: ['on'],
+        why: 'A G120 switches on with the edge of bit 0. If the bit is already set, the converter waits for it to be reset.',
+        fix: 'Send 16#047E, wait until the drive is ready and only then 16#047F. Reset ON after an acknowledgement too.',
+      },
+      b10: {
+        name: 'Bit 10 is missing in STW1',
+        find: {
+          plc: '16#007F.',
+          rcv: '16#0000.',
+          en: 'Bits 0–3: OFF1, OFF2, OFF3 and operation enable missing.',
+          on: 'First 16#007E, then 16#007F.',
+        },
+        path: ['plc'],
+        proof: ['plc', 'rcv', 'on'],
+        why: 'Bit 10 says that the controller has the control. Without it a G120 takes neither the commands nor the setpoint.',
+        fix: 'Add bit 10: 16#047E and 16#047F.',
+      },
+      sto: {
+        name: 'The STO circuit is active',
+        find: { en: 'Bit 8: Safety enable missing.', sto: 'Zero at both.' },
+        path: ['plc', 'rcv', 'en', 'sto'],
+        proof: ['sto', 'en'],
+        why: 'The command arrived, but STO allows no torque. After the repair of the guard its switch is not closed.',
+        fix: 'Restore the safety circuit and test it according to its instruction.',
+      },
+      src: {
+        name: 'The commands come from the terminals',
+        find: { src: 'r0722.0, terminal DI 0.' },
+        path: ['plc', 'rcv', 'en', 'src'],
+        proof: ['src'],
+        why: 'The word arrives over the bus, but the G120 does not use it: the backup was from a drive controlled by terminals.',
+        fix: 'Load the backup of this drive or set the bus as the source: p0840 = r2090.0, p1070 = r2050[1].',
+      },
+    },
+  },
+  dspd: {
+    topic: 'drv',
+    name: 'The motor runs at the wrong speed',
+    route: null,
+    sees: ['A pump with a G120. The operator set 50 %, it should be 750 rpm.'],
+    noise: ['The converter was commissioned last week.', 'The communication works, there are no alarms.'],
+    checks: {
+      prog: { grp: 'look', min: 5, name: 'What the program writes', ok: '8192.' },
+      pzd: { grp: 'look', min: 3, name: 'Received setpoint r2050[1]', ok: '16#2000, that is 50 %.' },
+      ref: { grp: 'look', min: 3, name: 'Reference speed p2000', ok: '1500 rpm.' },
+      lim: { grp: 'look', min: 3, name: 'Limits p1080 and p1082', ok: '0 and 1500 rpm.' },
+      cur: { grp: 'look', min: 3, name: 'Current r0027 and limit p0640', ok: '6 A, the limit is 16 A.' },
+      k: {
+        grp: 'act',
+        min: 5,
+        name: 'Find a factor',
+        ok: 'At 50 % it is now 750 rpm.',
+        risk: 'The number matches at one point. The cause remains, and the error returns at another speed.',
+      },
+      amp: {
+        grp: 'act',
+        min: 3,
+        name: 'Raise the current limit p0640',
+        ok: 'The limit is 20 A.',
+        risk: 'The limit protects the motor. If the pump is jamming, the motor will overheat.',
+      },
+    },
+    faults: {
+      scl: {
+        name: 'The program writes the range 0–27648',
+        sees: ['The display shows 1266 rpm.'],
+        find: { prog: '13824.', pzd: '16#3600, that is 84 %.' },
+        path: ['pzd', 'prog'],
+        proof: ['pzd', 'prog'],
+        why: 'With PROFIdrive 100 % is 16384, that is 16#4000, not 27648. 13824 of 16384 is 84 %.',
+        fix: 'Convert the setpoint: speed / p2000 × 16384. Convert the actual speed from the second word of the reply in the same way.',
+      },
+      ref: {
+        name: 'Another reference speed p2000',
+        sees: ['The display shows 1500 rpm.'],
+        find: { ref: '3000 rpm.', lim: '0 and 3000 rpm.' },
+        path: ['pzd', 'ref'],
+        proof: ['ref'],
+        why: 'The setpoint arrived correctly, 50 %. But 50 % of 3000 is 1500 rpm.',
+        fix: 'Set p2000 = 1500, as in the program, and check p1082.',
+      },
+      min: {
+        name: 'A minimum speed is set',
+        sees: ['The display shows 900 rpm.'],
+        find: { lim: '900 and 1500 rpm.' },
+        path: ['pzd', 'ref', 'lim'],
+        proof: ['lim'],
+        why: 'p1080 does not let the speed go below 900 rpm, whatever setpoint arrives.',
+        fix: 'Find out why the minimum was set: the pump may need it. Then change the setpoint range, not p1080.',
+      },
+      max: {
+        name: 'The maximum speed is limited',
+        sees: ['The display shows 600 rpm.'],
+        find: { lim: '0 and 600 rpm.' },
+        path: ['pzd', 'ref', 'lim'],
+        proof: ['lim'],
+        why: 'p1082 was left from the trial run. The converter will not go above 600 rpm.',
+        fix: 'Set p1082 back according to the motor and the pump and save the parameters.',
+      },
+      load: {
+        name: 'The pump is hard to turn',
+        sees: ['The display shows 430 rpm, the speed wanders.'],
+        find: { cur: '16 A, at the limit.' },
+        path: ['pzd', 'ref', 'lim', 'cur'],
+        proof: ['cur'],
+        why: 'The converter gives all the permitted current, but the torque is not enough. The mechanics are the obstacle.',
+        fix: 'Switch off the supply and check the pump: bearings, packing, foreign objects.',
+      },
+    },
+  },
+  docr: {
+    topic: 'drv',
+    name: 'F30001 at every start',
+    route: null,
+    sees: ['A G120, a 5.5 kW pump. F30001, Overcurrent, comes at the start.', 'After the acknowledgement it happens again.'],
+    noise: [
+      'The motor has returned from rewinding.',
+      'The motor cable was laid anew.',
+      'The process engineer asked for a faster start of the pump.',
+      'The pump had not run for half a year.',
+    ],
+    checks: {
+      when: { grp: 'look', min: 3, name: 'When F30001 comes', ok: 'During the acceleration, after 1–2 s.' },
+      ramp: { grp: 'look', min: 3, name: 'Ramp-up time p1120', ok: '10 s.' },
+      box: { grp: 'look', min: 15, name: 'Connection in the motor terminal box', ok: 'Star. The nameplate has 230/400 V Δ/Y.' },
+      iso: { grp: 'meas', min: 30, name: 'Insulation without the converter', ok: 'More than 100 MΩ.' },
+      hand: { grp: 'meas', min: 15, name: 'Turn the shaft with the supply off', ok: 'It turns easily.' },
+      rep: {
+        grp: 'act',
+        min: 5,
+        name: 'Acknowledge and start again',
+        ok: 'F30001 again.',
+        risk: 'Every start into a short circuit stresses the power unit. A few more, and the converter must be replaced.',
+      },
+      meg: {
+        grp: 'act',
+        min: 10,
+        name: 'Insulation tester right at the G120 terminals',
+        ok: 'The readings jump.',
+        risk: 'The test voltage can destroy the power unit. The cable is disconnected first.',
+      },
+    },
+    faults: {
+      ins: {
+        name: 'Short circuit in the cable or motor',
+        find: { when: 'At once, at the moment of the start.', iso: 'Phase V to ground: zero.' },
+        path: ['when', 'iso'],
+        proof: ['iso'],
+        why: 'The current rose before the motor began to turn. This is not the acceleration but a short circuit.',
+        fix: 'Measure the cable and the motor separately, replace what is damaged. Do not start before that.',
+      },
+      ramp: {
+        name: 'The ramp-up is too fast',
+        find: { ramp: '0.5 s.' },
+        path: ['when', 'ramp'],
+        proof: ['ramp'],
+        why: 'To accelerate the pump in 0.5 s, more current is needed than the converter can give.',
+        fix: 'Set p1120 back to 10 s. Accelerate faster only after checking the starting current.',
+      },
+      tri: {
+        name: 'The motor is connected in delta',
+        find: { box: 'Delta. The nameplate has 230/400 V Δ/Y.' },
+        path: ['when', 'ramp', 'box'],
+        proof: ['box'],
+        why: 'In delta this motor is made for 230 V, but it gets 400 V. The current is several times higher.',
+        fix: 'Connect it in star and compare the motor data in p0304, p0305, p0310 and p0311 with the nameplate.',
+      },
+      jam: {
+        name: 'The pump is jammed',
+        find: { hand: 'It does not turn.' },
+        path: ['when', 'ramp', 'hand'],
+        proof: ['hand'],
+        why: 'The electrical part is fine, but the shaft stands still. The converter raises the current until the protection trips.',
+        fix: 'Open the pump. After a long standstill turn it by hand before the first start.',
+      },
+    },
+  },
+  dtmp: {
+    topic: 'drv',
+    name: 'F07011: motor overtemperature',
+    route: null,
+    sees: ['A G120, the motor winding has a PTC. F07011 comes once a day.', 'An hour later the drive starts again.'],
+    noise: ['It is hot outside.', 'The plant has been running at low load recently.', 'The motor is in a dusty place.'],
+    checks: {
+      spd: { grp: 'look', min: 5, name: 'Speed over a day', ok: '1200–1400 rpm.' },
+      cur: { grp: 'look', min: 3, name: 'Current r0027', ok: '8 A, rated 11 A.' },
+      fan: { grp: 'look', min: 5, name: 'Fan cowl of the motor', ok: 'Clean, air is flowing.' },
+      tmp: { grp: 'meas', min: 5, name: 'Motor housing right after the fault', ok: '105 °C.' },
+      ptc: { grp: 'meas', min: 15, name: 'PTC circuit in the cabinet', ok: 'Hot 3 kΩ, cold 200 Ω.' },
+      off: {
+        grp: 'act',
+        min: 3,
+        name: 'Switch the sensor off: p0601 = 0',
+        ok: 'F07011 is gone.',
+        risk: 'The motor winding has no protection now. It will not survive the next overheating.',
+      },
+      rep: {
+        grp: 'act',
+        min: 3,
+        name: 'Acknowledge and start at once',
+        ok: 'F07011 again a minute later.',
+        risk: 'The hot winding is loaded again, and the insulation ages faster.',
+      },
+    },
+    faults: {
+      slow: {
+        name: 'It runs at low speed for too long',
+        find: { spd: '250 rpm for six hours in a row.' },
+        path: ['tmp', 'cur', 'spd'],
+        proof: ['spd'],
+        why: 'The motor fan is on the same shaft. At 250 rpm it moves almost no air, but the current is the same.',
+        fix: 'Fit a separately powered fan to the motor or raise the minimum speed p1080.',
+      },
+      dust: {
+        name: 'The motor cooling is clogged',
+        find: { fan: 'Clogged with dust, the fins cannot be seen.' },
+        path: ['tmp', 'cur', 'spd', 'fan'],
+        proof: ['fan'],
+        why: 'The load is normal, but the heat cannot escape.',
+        fix: 'Clean the cowl and the fins, add the cleaning to the maintenance schedule.',
+      },
+      over: {
+        name: 'The motor is overloaded',
+        find: { cur: '14 A, rated 11 A.' },
+        path: ['tmp', 'cur'],
+        proof: ['cur'],
+        why: 'The current is above the rated one, and the winding heats up faster than it cools down.',
+        fix: 'Look for the extra load: bearings, impeller, process conditions.',
+      },
+      wire: {
+        name: 'Break in the PTC circuit',
+        find: { tmp: '50 °C.', ptc: 'When the cable is touched, now 200 Ω, now open.' },
+        path: ['tmp', 'ptc'],
+        proof: ['ptc', 'tmp'],
+        why: 'The motor is not hot. A G120 takes everything above 1650 Ω for overtemperature, a break too.',
+        fix: 'Restore the contact. Do not switch the sensor off.',
+      },
+    },
+  },
+  dvdc: {
+    topic: 'drv',
+    name: 'F30002 on a fan drive',
+    route: null,
+    sees: [
+      'A G120, a large fan, no braking resistor. F30002 comes: overvoltage in the DC link.',
+      'After the fault the fan keeps turning by itself for long.',
+    ],
+    noise: ['The mains voltage is 405 V.', 'The converter was replaced recently.', 'A second fan works on the same duct.'],
+    checks: {
+      when: { grp: 'look', min: 5, name: 'When F30002 comes', ok: 'During braking.' },
+      down: { grp: 'look', min: 3, name: 'Ramp-down time p1121', ok: '60 s, as before.' },
+      ctl: { grp: 'look', min: 5, name: 'Vdc_max controller', ok: 'On.' },
+      vdc: { grp: 'look', min: 5, name: 'Voltage r0070 on the trend', ok: 'It rises while the fan is being braked.' },
+      cut: {
+        grp: 'act',
+        min: 3,
+        name: 'Stop it with the main breaker',
+        ok: 'No F30002, the fan coasts to a stop.',
+        risk: 'Frequent switching of the mains overheats the precharging circuit: F30027 will come.',
+      },
+      fast: {
+        grp: 'act',
+        min: 3,
+        name: 'Halve p1121',
+        ok: 'F30002 comes more often.',
+        risk: 'The faster the braking, the more energy returns to the DC link.',
+      },
+    },
+    faults: {
+      down: {
+        name: 'The ramp-down is too fast',
+        find: { down: '5 s, it used to be 60 s.' },
+        path: ['when', 'down'],
+        proof: ['down'],
+        why: 'During braking the heavy wheel works as a generator. Within 5 s its energy has nowhere to go.',
+        fix: 'Set 60 s again. If a faster stop is needed, fit a braking resistor.',
+      },
+      ctl: {
+        name: 'The Vdc_max controller is off',
+        find: { ctl: 'Off: p1240 = 0.' },
+        path: ['when', 'down', 'ctl'],
+        proof: ['ctl'],
+        why: 'This controller extends the braking by itself when the voltage rises. It was not switched on in the new converter.',
+        fix: 'Set p1240 = 1, with U/f it is p1280. It is switched off only together with a braking resistor.',
+      },
+      air: {
+        name: 'The air flow drives the fan',
+        find: {
+          when: 'At low speed, when the second fan is switched on.',
+          vdc: 'It rises without braking, together with the second fan.',
+        },
+        path: ['when', 'vdc'],
+        proof: ['when', 'vdc'],
+        why: 'The flow of the second fan turns the wheel faster than the setpoint. The motor brakes it and feeds the energy to the converter.',
+        fix: 'Close the damper before the second fan starts or coordinate their speeds.',
+      },
+    },
+  },
+  drev: {
+    topic: 'drv',
+    name: 'The pump runs but gives almost no pressure',
+    route: null,
+    sees: ['A centrifugal pump with a G120, first start after the repair.', 'The converter works without faults.'],
+    noise: ['The motor and its cable were replaced.', 'The drive program was reworked.', 'The system was filled with water this morning.'],
+    checks: {
+      rot: { grp: 'look', min: 5, name: 'Which way the shaft turns', ok: 'As the arrow on the pump shows.' },
+      spd: { grp: 'look', min: 3, name: 'Speed r0021', ok: 'Plus 1450 rpm.' },
+      b11: { grp: 'look', min: 5, name: 'Bit 11 in STW1', ok: '0.' },
+      gate: { grp: 'look', min: 5, name: 'Gate valves at suction and discharge', ok: 'Both are open.' },
+      coup: { grp: 'look', min: 5, name: 'Coupling', ok: 'Intact, both shafts turn.' },
+      net: {
+        grp: 'act',
+        min: 20,
+        name: 'Swap the phases at the G120 input',
+        ok: 'Nothing changed.',
+        risk: 'The mains phase order does not affect the motor: the converter turns it into direct current.',
+      },
+      max: {
+        grp: 'act',
+        min: 5,
+        name: 'Give 100 % and wait',
+        ok: 'The pressure did not rise, the pump got hot.',
+        risk: 'Without flow the pump heats up, and the shaft seal suffers.',
+      },
+    },
+    faults: {
+      uvw: {
+        name: 'The motor phases are swapped',
+        find: { rot: 'Against the arrow.' },
+        path: ['rot', 'spd'],
+        proof: ['rot'],
+        why: 'The converter shows plus, but the shaft turns backwards: it is the order of the cores between it and the motor.',
+        fix: 'Switch off the supply and swap two motor phases or set p1820 = 1. Write it down in the documents.',
+      },
+      b11: {
+        name: 'The program reverses the direction',
+        find: { rot: 'The opposite way.', spd: 'Minus 1450 rpm.', b11: '1.' },
+        path: ['rot', 'spd', 'b11'],
+        proof: ['b11', 'spd'],
+        why: 'Bit 11 inverts the setpoint. The converter did what it was told.',
+        fix: 'Keep bit 11 at 0. To keep the pump from running backwards, inhibit the negative direction: p1110 = 1.',
+      },
+      gate: {
+        name: 'The suction gate valve is closed',
+        find: { gate: 'The suction one is closed.' },
+        path: ['rot', 'gate'],
+        proof: ['gate'],
+        why: 'The pump turns the right way, but it gets no water.',
+        fix: 'Stop the pump, open the gate valve, vent the air. Protect the pump against dry running.',
+      },
+      coup: {
+        name: 'The coupling is not connected',
+        find: { rot: 'The motor as the arrow shows, the pump stands still.', coup: 'Only the motor turns.' },
+        path: ['rot', 'coup'],
+        proof: ['coup', 'rot'],
+        why: 'The converter sees only the motor, so there is no fault.',
+        fix: 'Switch off the supply, assemble and align the coupling, fit the guard.',
+      },
+    },
+  },
+  dhot: {
+    topic: 'drv',
+    name: 'F30004: converter overtemperature',
+    route: null,
+    sees: ['A G120 in a cabinet. F30004 comes in the daytime: the heat sink is hot.', 'At night everything works.'],
+    noise: ['The motor sometimes whistled, and people complained.', 'More equipment was added to the cabinet.', 'The converter is seven years old.'],
+    checks: {
+      cur: { grp: 'look', min: 3, name: 'Current r0027', ok: '8 A, rated 11 A.' },
+      frq: { grp: 'look', min: 3, name: 'Pulse frequency p1800', ok: '4 kHz.' },
+      fan: { grp: 'look', min: 5, name: 'Fan of the converter', ok: 'It turns.' },
+      gap: { grp: 'look', min: 5, name: 'Space above and below the converter', ok: 'Free, as in the manual.' },
+      amb: { grp: 'meas', min: 10, name: 'Air temperature in the cabinet', ok: '34 °C.' },
+      door: {
+        grp: 'act',
+        min: 2,
+        name: 'Leave the cabinet door open',
+        ok: 'No F30004 today.',
+        risk: 'Dust will get in, and live parts are open to people.',
+      },
+      load: {
+        grp: 'act',
+        min: 5,
+        name: 'Acknowledge it while it is hot',
+        ok: 'The fault does not clear.',
+        risk: 'F30004 clears only after cooling down. The time was wasted, and nobody looked for the cause.',
+      },
+    },
+    faults: {
+      fan: {
+        name: 'The converter fan is not turning',
+        find: { fan: 'It stands still, although the heat sink is hot.' },
+        path: ['cur', 'fan'],
+        proof: ['fan'],
+        why: 'The heat sink has no air flow. At night the load is lower, and it manages without.',
+        fix: 'Replace the fan: it is a wear part. Check the others of the same age.',
+      },
+      frq: {
+        name: 'The pulse frequency was raised',
+        find: { frq: '16 kHz.' },
+        path: ['cur', 'frq'],
+        proof: ['frq'],
+        why: 'To stop the whistling, the frequency was raised four times. The losses in the power unit have grown.',
+        fix: 'Set 4 kHz again. If silence is needed, check the permissible current at that frequency.',
+      },
+      mat: {
+        name: 'The cabinet filters are clogged',
+        find: { amb: '54 °C.' },
+        path: ['cur', 'frq', 'fan', 'amb'],
+        proof: ['amb'],
+        why: 'The converter is fine, but it is cooled with hot air: the filters in the door are clogged, the cabinet is not ventilated.',
+        fix: 'Replace the filters, check the cabinet fan and its thermostat.',
+      },
+      gap: {
+        name: 'The air has no way out',
+        find: { gap: 'A cable duct is mounted right above it.' },
+        path: ['cur', 'frq', 'fan', 'amb', 'gap'],
+        proof: ['gap'],
+        why: 'The fan drives the air upwards. The new duct blocks the outlet, and the heat sink heats up.',
+        fix: 'Move the duct and keep the clearances from the installation manual.',
+      },
+    },
+  },
+});
 /* Trainer, S7-400H and F: the format is described in train_data.js */
 Object.assign(CASES, {
   bus1f: {
@@ -24261,7 +24738,7 @@ window.pidApp.start();
 <script>
 /* The site as an installed app: opens without a network, takes a new version in the background */
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-  const sw = navigator.serviceWorker, bar = document.getElementById('newVer'), build = 'd499007c4d11';
+  const sw = navigator.serviceWorker, bar = document.getElementById('newVer'), build = 'cebe1897e74e';
   let checked = Date.now();
   bar.querySelector('button').addEventListener('click', () => location.reload()); /* the inputs are saved, nothing is lost */
   /* The page compares its build with the one that is ready for the next start. The event alone is not enough:
