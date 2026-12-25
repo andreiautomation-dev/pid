@@ -705,7 +705,7 @@ const n = (s) =>
       await p.waitForTimeout(80);
       if ((await p.inputValue('#pick')) !== l || !(await p.isVisible('#pick')) || (await view(p)).y) res.push(l);
     }
-    ok('графики справочника открываются вживую: ' + live.length, live.length === 7 && !res.length, live + ' ' + res);
+    ok('графики справочника открываются вживую: ' + live.length, live.length === 9 && !res.length, live + ' ' + res);
     await p.click('#toTune');
     ok('ссылка из песочницы ведёт в «Настройку»', (await view(p)).seen === 'tune');
   };

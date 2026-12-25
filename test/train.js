@@ -11,7 +11,8 @@ const ok = (name, good, got = '') => {
   console.log((good ? 'OK   ' : 'FAIL ') + name, good ? '' : ` [${got}]`);
 };
 const src = (f) => fs.readFileSync(path.join(__dirname, '../src', f), 'utf8');
-const { TOPICS, CASES } = new Function(src('train_data.js') + 'return { TOPICS, CASES }')(),
+const topics = ['data', 'sig', 'cpu', 'net', 'loop', 'red'].map((t) => src(`train_${t}.js`)).join('\n');
+const { TOPICS, CASES } = new Function(topics + 'return { TOPICS, CASES }')(),
   { SCN } = new Function(src('diag_data.js') + src('diag_routes.js') + 'return { SCN }')();
 const total = (c, ids) => ids.reduce((n, k) => n + c.checks[k].min, 0);
 
@@ -61,6 +62,81 @@ const total = (c, ids) => ids.reduce((n, k) => n + c.checks[k].min, 0);
   }
   ok('4–20 мА: ток, сырое значение и показание сходятся', !errs.length, errs.join('; '));
 }
+/* The numbers of the other signal situations against the physics, calculated here on their own */
+{
+  const errs = [],
+    nums = (s) => (s.match(/\d+(,\d+)?/g) || []).map((x) => +x.replace(',', '.')),
+    said = (id, f, k) => CASES[id].faults[f].find[k] ?? CASES[id].checks[k].ok,
+    seen = (id, f) => nums(CASES[id].faults[f].sees[0])[0],
+    near = (name, got, want, tol) => Math.abs(got - want) <= tol || errs.push(`${name}: ${got}, must be ${want.toFixed(3)}`);
+  /* every raw value of 4–20 mA next to its current */
+  for (const [id, c] of Object.entries(CASES))
+    for (const x of [...Object.values(c.checks).map((x) => x.ok), ...Object.values(c.faults).flatMap((f) => Object.values(f.find))]) {
+      const m = (x || '').match(/^(\d+), это ([\d,]+) мА/);
+      if (m) near(id + ' raw', +m[1], ((nums(m[2])[0] - 4) / 16) * 27648, 0.5);
+    }
+  /* Pt100 at 200 °C by IEC 60751, 100 m of 1.5 mm² copper */
+  const R = (t, a = 3.9083e-3, b = -5.775e-7) => 100 * (1 + a * t + b * t * t),
+    inv = (f, y, lo, hi) => {
+      for (let i = 0; i < 60; i++) f((lo + hi) / 2) < y ? (lo = (lo + hi) / 2) : (hi = (lo + hi) / 2);
+      return lo;
+    },
+    T = (r) => inv(R, r, 0, 400),
+    core = (0.0175 * 100) / 1.5;
+  near('core', nums(said('rtd', 'two', 'core'))[0], core, 0.05);
+  near('head', nums(said('rtd', 'two', 'head'))[0], R(200), 0.05);
+  near('two', seen('rtd', 'two'), T(R(200) + 2 * core), 0.5);
+  near('term', seen('rtd', 'term'), T(R(200) + nums(said('rtd', 'term', 'core'))[1] - nums(said('rtd', 'term', 'core'))[0]), 0.5);
+  near('coef', nums(said('rtd', 'coef', 'head'))[0], R(200, 3.9739e-3, -5.87e-7), 0.05);
+  near('coef', seen('rtd', 'coef'), T(R(200, 3.9739e-3, -5.87e-7)), 0.5);
+  near('loc', T(nums(said('rtd', 'loc', 'head'))[0]), seen('rtd', 'loc'), 0.3);
+  /* Type K and J: polynomials of the app, which test/tools.js compares with the tables */
+  const { TC } = new Function(src('sensors.js') + 'return { TC }')(),
+    E = (k, t) => {
+      const [, , ...c] = TC[k].parts.find(([a, b]) => t >= a && t <= b),
+        [a, b, d] = TC[k].exp || [0, 0, 0];
+      return c.reduce((n, x, i) => n + x * t ** i, 0) + a * Math.exp(b * (t - d) ** 2);
+    },
+    Tc = (k, mV) => inv((t) => E(k, t), mV, 0, 750);
+  for (const [box, cab, get] of [
+    [60, 30, (f) => seen('tc', f)],
+    [45, 15, (f) => nums(said('tc', f, 'arch'))[0]],
+  ]) {
+    const own = E('K', 600) - E('K', cab),
+      head = E('K', 600) - E('K', box),
+      drop = E('K', box) - E('K', cab);
+    near('tc ref', get('ref'), Tc('K', own), 0.5);
+    near('tc copper', get('copper'), Tc('K', head + E('K', cab)), 0.5);
+    near('tc pol', get('pol'), Tc('K', head - drop + E('K', cab)), 0.5);
+    near('tc type', get('type'), Tc('J', own + E('J', cab)), 2);
+    if (box === 60) {
+      near('mV head', nums(said('tc', 'ref', 'head'))[0], head, 0.005);
+      near('mV module', nums(said('tc', 'ref', 'mod'))[0], own, 0.005);
+      near('mV copper', nums(said('tc', 'copper', 'mod'))[0], head, 0.005);
+      near('mV swapped', nums(said('tc', 'pol', 'mod'))[0], head - drop, 0.005);
+    }
+  }
+  /* Flow: 25 kPa at 100 t/h; the shown value at 60 and at 30 t/h and the current at 60 t/h */
+  const dp = {
+    dbl: [(x) => Math.sqrt(x), (y) => Math.sqrt(y)],
+    none: [(x) => x, (y) => y],
+    rng: [(x) => (x * 25) / 16, (y) => Math.sqrt(y)],
+    leak: [(x) => (x * nums(said('dp', 'leak', 'disp'))[0]) / 9, (y) => Math.sqrt(y)],
+  };
+  for (const [f, [sensor, prog]] of Object.entries(dp)) {
+    near('dp ' + f, seen('dp', f), 100 * prog(sensor(0.36)), 0.51);
+    near('dp arch ' + f, nums(said('dp', f, 'arch'))[0], 100 * prog(sensor(0.09)), 0.51);
+    near('dp mA ' + f, nums(said('dp', f, 'raw'))[1], 4 + 16 * sensor(0.36), 0.005);
+  }
+  /* Level: 1 m of water is 9.81 kPa, the glass shows 2 m and 1 m */
+  const lvl = { den: (h) => 0.85 * h, wet: (h) => h - 0.8, high: (h) => h + 0.5, cock: (h) => h + (h > 1 ? 0.5 : 0) };
+  for (const [f, shown] of Object.entries(lvl)) {
+    near('lvl ' + f, seen('lvl', f), shown(2), 0.001);
+    near('lvl arch ' + f, nums(said('lvl', f, 'arch'))[0], shown(1), 0.001);
+    near('lvl kPa ' + f, nums(said('lvl', f, 'disp'))[0], shown(2) * 9.81, 0.05);
+  }
+  ok('Pt100, термопара, перепад и уровень: числа сходятся с формулами', !errs.length, errs.join('; '));
+}
 
 (async () => {
   const b = await chromium.launch({ args: ['--font-render-hinting=none'] }),
@@ -85,7 +161,22 @@ const total = (c, ids) => ids.reduce((n, k) => n + c.checks[k].min, 0);
   const p = await open();
 
   /* ---------- every cause by its recommended path ---------- */
-  ok('список: все ситуации', (await p.locator('#trItems [data-id]:visible').count()) === Object.keys(CASES).length);
+  /* The folded topics, then every situation of a topic */
+  const folded = (p) => p.locator('#trItems details:not([open])').count(),
+    unfold = (p, id) => p.evaluate((id) => (document.querySelector(`#trItems [data-id=${id}]`).closest('details').open = true), id);
+  ok(
+    'список: темы свёрнуты и стоят на одном экране',
+    (await folded(p)) === Object.keys(TOPICS).length &&
+      (await p.evaluate(() => document.querySelector('#trItems').getBoundingClientRect().bottom <= innerHeight)),
+  );
+  ok('список: все ситуации', (await p.locator('#trItems [data-id]').count()) === Object.keys(CASES).length);
+  await p.tap('#trItems [data-topic=sig] summary');
+  await p.tap('#trItems [data-topic=cpu] summary');
+  ok(
+    'открыта одна тема',
+    (await folded(p)) === Object.keys(TOPICS).length - 1 &&
+      (await p.locator('#trItems [data-id]:visible').count()) === Object.values(CASES).filter((c) => c.topic === 'cpu').length,
+  );
   {
     const wrong = [];
     for (const [id, c] of Object.entries(CASES))
@@ -139,13 +230,18 @@ const total = (c, ids) => ids.reduce((n, k) => n + c.checks[k].min, 0);
   await twice(p, 'leak');
   ok('счёт прежней версии переносится, лучшее время не ухудшается', (await stored(p)).best.ma.leak === 20);
   await p.tap('[data-list]');
-  ok('к списку', (await p.locator('#trItems [data-id]:visible').count()) === Object.keys(CASES).length && !(await p.innerText('#trWork')));
-  ok('счёт в списке', (await p.innerText('#trItems [data-id=ma]')).includes('Найдено 1 из 4, лучшее 20 мин'));
+  ok('к списку, открыта тема ситуации', (await p.isVisible('#trItems [data-id=ma]')) && !(await p.innerText('#trWork')));
+  ok(
+    'счёт в списке',
+    (await p.innerText('#trItems [data-id=ma]')).includes('Найдено 1 из 4, лучшее 20 мин') &&
+      (await p.innerText('#trItems [data-topic=sig] small')).startsWith('1 из '),
+  );
 
   /* ---------- the choice of a cause: first those not found, never the same twice ---------- */
   {
     const order = [];
     await put(p, {});
+    await unfold(p, 'osc');
     await p.tap('#trItems [data-id=osc]');
     for (let i = 0; i < 12; i++) {
       const { f } = (await stored(p)).run;
@@ -180,7 +276,7 @@ const total = (c, ids) => ids.reduce((n, k) => n + c.checks[k].min, 0);
     await put(p, v);
     ok(
       'испорченная запись не мешает',
-      (await p.locator('#trItems [data-id]:visible').count()) === 6 && !(await p.innerText('#trItems')).includes('лучшее'),
+      (await folded(p)) === Object.keys(TOPICS).length && !(await p.textContent('#trItems')).includes('лучшее'),
     );
   }
   await put(p, leak);
@@ -203,6 +299,7 @@ const total = (c, ids) => ids.reduce((n, k) => n + c.checks[k].min, 0);
               near = (a, b) => Math.abs(a - b) < 1.5;
             document.querySelector('#trWork details').open = true;
             document.getElementById('train').classList.add('picking');
+            for (const e of document.querySelectorAll('#trItems details')) ((e.name = ''), (e.open = true));
             if (document.documentElement.scrollWidth > innerWidth) out.push(id + ' wide');
             for (const g of ['#trItems .choice', '.checks .choice', '.checks [data-fault]']) {
               const r = [...document.querySelectorAll('#train ' + g)].map((e) => e.getBoundingClientRect());

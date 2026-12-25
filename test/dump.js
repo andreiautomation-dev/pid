@@ -29,8 +29,24 @@ const extra = {
     S.obj.T2 = 25;
   }),
 };
+/* A cascade and a feedforward: all four structures, A and B of a scenario get two of them */
+const multi = {};
+for (const id of ['exch', 'drum'])
+  for (const pair of [
+    ['both', 'one'],
+    ['ff', 'cas'],
+  ]) {
+    const S = get(id);
+    S.meas.noise = 0;
+    [S.A.sch, S.B.sch] = pair;
+    multi[`${id === 'exch' ? 'Теплообменник' : 'Барабан'}: ${pair.join(', ')}`] = S;
+  }
+/* The valve cannot give enough water: the lower controller stands at its limit */
+multi['Барабан: клапан открыт до конца'] = get('drum');
+Object.assign(multi['Барабан: клапан открыт до конца'].act, { d: 30, d2: -50, dur: 900 });
+multi['Барабан: клапан открыт до конца'].meas.noise = 0;
 const out = [];
-for (const [name, S] of [...Object.entries(cases), ...Object.entries(extra)])
+for (const [name, S] of [...Object.entries(cases), ...Object.entries(extra), ...Object.entries(multi)])
   for (const w of ['A', 'B']) {
     const r = Sim.run(S, w);
     out.push({ name, w, S, nl: name in extra, t: [...r.t], pv: [...r.pv], u: [...r.u] });

@@ -84,10 +84,52 @@ def nonlinear(S, c, tq):
         else: y += o['kr'] * (x - x0) * Ts
     return np.interp(tq, np.arange(n) * Ts, ys)
 
+def cascade(S, c, tq, parts=20):
+    """Heat exchanger and drum level, written from the balances. The process is integrated with small Euler steps,
+    the controllers work once per sample: level or temperature gives the flow setpoint, the load is added to it."""
+    o, a, Ts = S['obj'], S['act'], S['meas']['ts']
+    h, steps = Ts / parts, int(np.ceil(a['dur'] / Ts - 1e-9)) * parts + 1
+    drum, inner, ff = S['proc'] == 'drum', c['sch'] in ('cas', 'both'), c['sch'] in ('ff', 'both')
+    load0 = o['ld0']
+    q0 = load0 if drum else (a['sp0'] - 10) / o['K']          # the flow that keeps the process still
+    late, nd = np.full(steps + 1, float(q0)), int(round(o['L'] / h))
+    y, x, q = float(a['sp0']), float(q0), float(q0)
+    water, bubbles, cold = y, 0.0, 0.0
+    i1, i2, u, held, ys = float(q0), float(q0), float(q0), 0, np.zeros(steps)
+    lim = lambda v: min(max(v, c['umin']), c['umax'])
+    for k in range(steps):
+        t = k * h; ys[k] = y
+        load = load0 + (a['d'] if t >= a['td'] - 1e-9 else 0.0)
+        drop = 1 + (a['d2'] if t >= a['td2'] - 1e-9 else 0.0) / 100
+        if k % parts == 0:
+            e = sp_at(a, t) - y; add = c['kf'] * (load - load0) if ff else 0.0
+            raw = c['p'] * e + i1 + add; w = lim(raw); step = c['p'] * Ts / c['i'] * e
+            wrong = (raw > c['umax'] or held > 0) and step > 0 or (raw < c['umin'] or held < 0) and step < 0
+            if not wrong: i1 += step
+            if inner:
+                e2 = w - q; raw2 = c['p2'] * e2 + i2; u = lim(raw2); step2 = c['p2'] * Ts / c['i2'] * e2
+                if not (raw2 > c['umax'] and step2 > 0 or raw2 < c['umin'] and step2 < 0): i2 += step2
+                held = 1 if u >= c['umax'] else -1 if u <= c['umin'] else 0
+            else: u = w
+        rate = S['valve']['rate'] * h
+        x += min(max(u - x, -rate), rate)
+        late[k] = q; q += h * (x * np.sqrt(drop) - q) / o['Tq']
+        v = late[k - nd] if k >= nd else q0
+        if drum:
+            water += h * o['kr'] * (v - load)
+            bubbles += h * (o['sw'] * (load - load0) - bubbles) / o['Ts']
+            cold += h * (o['sh'] * (v - q0) - cold) / o['Ts']
+            y = min(max(water + bubbles - cold, 0.0), 100.0); water = y - bubbles + cold
+        else: y += h * (10 + o['K'] * v * load0 / load - y) / o['T']
+    return np.interp(tq, np.arange(steps) * h, ys)
+
 ok = True
 print(f"{'Сценарий':34}{'':3}{'точный расчёт':>16}{'идеальный ПИД':>16}")
 for r in json.load(open(sys.argv[1])):
     S, c, t, pv = r['S'], r['S'][r['w']], np.array(r['t']), np.array(r['pv'])
+    if S['proc'] in ('exch', 'drum'):
+        e1 = np.abs(cascade(S, c, t) - pv).max(); ok &= e1 <= 0.5
+        print(f"{r['name']:34}{r['w']:3}{e1:14.4f} %{c['sch']:>16}"); continue
     if r.get('nl'):
         e1 = np.abs(nonlinear(S, c, t) - pv); k = np.arange(len(t)) % round(S['meas']['ts'] / t[1]) == 0; e1 = e1[k].max(); ok &= e1 <= 0.5
         print(f"{r['name']:34}{r['w']:3}{e1:14.4f} %{'нелинейный':>16}"); continue

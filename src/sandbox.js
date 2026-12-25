@@ -57,12 +57,20 @@ const F = {
     s0: 1,
   },
   'c.d': { l: 'Td, {u}', h: 'время дифференцирования, 0 — без D', lp: 'Kd, {u}', hp: 'Kp·Td, 0 — без D', lo: 0, hi: 1e6, geo: 1, s0: 0.5 },
+  'c.p2': { l: 'Kp расхода', h: 'внутренний регулятор каскада', lo: 0.001, hi: 1000, geo: 1 },
+  'c.i2': { l: 'Ti расхода, {u}', h: '0 — без интеграла', lp: 'Ki расхода, 1/{u}', lo: 0, hi: 1e6, geo: 1, s0: 1 },
+  'c.kf': { l: 'Упреждение', h: '% выхода на 1 % нагрузки', lo: -10, hi: 10, st: 0.1 },
   'c.umin': { l: 'Выход, минимум, %', lo: 0, hi: 100, st: 5 },
   'c.umax': { l: 'Выход, максимум, %', lo: 0, hi: 100, st: 5 },
   'c.imin': { l: 'Интегральная часть, минимум, %', h: 'пусто — без предела', lo: -10000, hi: 10000, st: 5, opt: 'нет', s0: 0 },
   'c.imax': { l: 'Интегральная часть, максимум, %', h: 'пусто — без предела', lo: -10000, hi: 10000, st: 5, opt: 'нет', s0: 100 },
   'c.n': { l: 'Фильтр D, N', h: 'постоянная фильтра Td/N: меньше N — сильнее фильтр, 0 — без фильтра', lo: 0, hi: 1000, geo: 1, s0: 1 },
   'c.db': { l: 'Зона нечувствительности, ±%', h: 'внутри неё ошибка считается нулевой', lo: 0, hi: 50, st: 0.1 },
+  'obj.Tq': { l: 'Инерция расхода, {u}', h: 'клапан, труба и расходомер', lo: 0.01, hi: 1e5, geo: 1 },
+  'obj.ld0': { l: 'Нагрузка в начале, %', h: 'при ней объект стоит на месте', lo: 10, hi: 90, st: 5 },
+  'obj.sw': { l: 'Вскипание, %', h: 'подъём уровня от 1 % прибавки пара', lo: 0, hi: 10, st: 0.1 },
+  'obj.sh': { l: 'Просадка, %', h: 'снижение уровня от 1 % прибавки холодной воды', lo: 0, hi: 10, st: 0.05 },
+  'obj.Ts': { l: 'Время вскипания, {u}', h: 'за него набирается 63 % подъёма или просадки', lo: 0.01, hi: 1e5, geo: 1 },
   'valve.rate': { l: 'Скорость хода, %/{u}', h: 'пусто — клапан успевает мгновенно', lo: 0.01, hi: 1e5, geo: 1, opt: 'мгновенно', s0: 10 },
   'valve.st': { l: 'Залипание, %', h: 'шток стоит, пока команда не уйдёт дальше', lo: 0, hi: 50, st: 0.5 },
   'valve.bl': { l: 'Люфт, %', h: 'свободный ход при смене направления', lo: 0, hi: 50, st: 0.5 },
@@ -72,8 +80,18 @@ const F = {
   'act.sp1': { l: 'Уставка после ступеньки, %', lo: 0, hi: 100, st: 5 },
   'act.tsp': { l: 'Момент ступеньки, {u}', lo: 0, hi: 1e6, st: 5 },
   'act.u0': { l: 'Выход в начале, %', h: 'при нём объект стоит на месте', lo: 0, hi: 100, st: 5 },
-  'act.d': { l: 'Возмущение, % выхода', h: 'как если бы клапан сам сместился, 0 — нет', lo: -100, hi: 100, st: 5 },
-  'act.td': { l: 'Момент возмущения, {u}', lo: 0, hi: 1e6, st: 5 },
+  'act.d': {
+    l: 'Возмущение, % выхода',
+    h: 'как если бы клапан сам сместился, 0 — нет',
+    lm: 'Нагрузка, %',
+    hm: 'прибавка к начальной, 0 — нет',
+    lo: -100,
+    hi: 100,
+    st: 5,
+  },
+  'act.td': { l: 'Момент возмущения, {u}', lm: 'Момент нагрузки, {u}', lo: 0, hi: 1e6, st: 5 },
+  'act.d2': { l: 'Перепад на клапане, %', h: 'изменение, 0 — нет', lo: -90, hi: 100, st: 5 },
+  'act.td2': { l: 'Момент перепада, {u}', lo: 0, hi: 1e6, st: 5 },
   'act.um': { l: 'Выход в ручном, %', lo: 0, hi: 100, st: 5 },
   'act.t0': { l: 'Момент ступеньки выхода, {u}', h: 'до неё выход равен начальному', lo: 0, hi: 1e6, st: 5 },
   'act.t1': { l: 'Перейти в ручной, {u}', lo: 0, hi: 1e6, st: 5 },
@@ -86,7 +104,9 @@ const set = (path, v) => {
   const [a, b] = path.split('.');
   S[a][b] = v;
 };
-const lbl = (f, k) => ((S.form === 'par' && f[k + 'p']) || f[k] || '').replaceAll('{u}', unit());
+/* A process where the flow and the load are measured: a cascade and a feedforward are possible */
+const multi = () => !!PROC[S.proc].multi;
+const lbl = (f, k) => ((S.form === 'par' && f[k + 'p']) || (multi() && f[k + 'm']) || f[k] || '').replaceAll('{u}', unit());
 
 /* ---------- markup of the parameters ---------- */
 const stepper = (path, cls = '', name = '') =>
@@ -94,10 +114,8 @@ const stepper = (path, cls = '', name = '') =>
 const plain = (f) => f.l.replace(/,[^,]*$/, '');
 const one = (path) =>
   `<div class="f" data-row="${path}"><label for="${'f-' + path.replace('.', '-')}"><span data-l="${path}"></span><small data-h="${path}"></small></label>${stepper(path, '', plain(def(path)))}</div>`;
-const coef = (w) =>
-  ['p', 'i', 'd']
-    .map((k) => stepper(w + '.' + k, w.toLowerCase() + (w === 'B' ? ' ob' : ''), plain(F['c.' + k]) + (w === 'B' ? ', B' : '')))
-    .join('');
+const coef = (w, keys = ['p', 'i', 'd']) =>
+  keys.map((k) => stepper(w + '.' + k, w.toLowerCase() + (w === 'B' ? ' ob' : ''), plain(F['c.' + k]) + (w === 'B' ? ', B' : ''))).join('');
 const pair = (k) =>
   `<div class="p"><div><span data-l="c.${k}"></span> <small data-h="c.${k}"></small></div>${stepper('A.' + k, 'a', plain(F['c.' + k]))}${stepper('B.' + k, 'b ob', plain(F['c.' + k]) + ', B')}</div>`;
 const seg = (id, label, opts) =>
@@ -113,6 +131,14 @@ $('k3').innerHTML =
   coef('A') +
   key('b') +
   coef('B');
+const LOOP2 = ['p2', 'i2', 'kf'];
+$('k3m').innerHTML =
+  '<span class="ob"></span>' +
+  LOOP2.map((k) => `<label for="f-A-${k}" data-l="c.${k}"></label>`).join('') +
+  key('a') +
+  coef('A', LOOP2) +
+  key('b') +
+  coef('B', LOOP2);
 const OWN = 'pid-sandbox-own';
 let own = null;
 /* An object that came from the calculator joins the list as one more process */
@@ -133,6 +159,7 @@ function setOwn(o) {
 function options() {
   $('pick').innerHTML = [
     ['Процесс', 1],
+    ['Каскад и упреждение', 2],
     ['Примеры сравнения A и B', undefined],
   ]
     .map(
@@ -156,6 +183,7 @@ $('ctl').innerHTML =
       one('obj.T2') +
       one('obj.kr') +
       one('obj.L') +
+      ['Tq', 'ld0', 'sw', 'sh', 'Ts'].map((k) => one('obj.' + k)).join('') +
       seg('unit', 'Единица времени', [
         ['s', 'секунды'],
         ['min', 'минуты'],
@@ -196,6 +224,8 @@ $('ctl').innerHTML =
       one('act.tsp') +
       one('act.d') +
       one('act.td') +
+      one('act.d2') +
+      one('act.td2') +
       seg('mode', 'Режим регулятора', [
         ['auto', 'Автомат'],
         ['man', 'Ручной'],
@@ -208,7 +238,7 @@ $('ctl').innerHTML =
       one('act.u0') +
       one('act.dur'),
   );
-window.pidApp.minus($('lv-d'), ...[...root.querySelectorAll('[data-f]')].filter((e) => def(e.dataset.f).lo < 0));
+window.pidApp.minus($('lv-d'), $('lv-d2'), ...[...root.querySelectorAll('[data-f]')].filter((e) => def(e.dataset.f).lo < 0));
 
 /* ---------- state ---------- */
 let S,
@@ -219,9 +249,9 @@ let S,
 let asleep = true,
   ready = false,
   good = null; /* hidden tab; shown at least once; the last settings that could be computed */
-/* spd 0 = by the time unit: real time for seconds, a minute per second for minutes */
+/* spd 0 = by the process or the time unit: real time for seconds, a minute per second for minutes */
 /* cmp = the second controller is shown. The examples are about comparing, a process starts with one */
-const isProc = (id) => SCN.find((s) => s.id === id).proc === 1;
+const isProc = (id) => !!SCN.find((s) => s.id === id).proc;
 const shown = (k) => (S.cmp ? !S.hide[k] : k === 'A');
 const fresh = (id) => ({
   ...SCN.find((s) => s.id === id).make(),
@@ -231,7 +261,8 @@ const fresh = (id) => ({
   cmp: !isProc(id),
   hide: { A: false, B: false },
 });
-const speed = () => S.spd || (S.unit === 'min' ? 60 : 1);
+const usual = () => PROC[S.proc].spd || (S.unit === 'min' ? 60 : 1);
+const speed = () => S.spd || usual();
 /* Saved data is merged into a full default state, so a missing or broken value cannot stop the page */
 function restore(d) {
   const id = SCN.some((s) => s.id === d?.scn) ? d.scn : 'flow',
@@ -270,6 +301,7 @@ function restore(d) {
   one(out.act, 'mode', ['auto', 'man', 'win'], 'auto');
   one(out, 'spd', [0, 1, 5, 20, 60], 0);
   one(out, 'proc', Object.keys(PROC), 'any');
+  if (PROC[out.proc].multi) for (const w of ['A', 'B']) one(out[w], 'sch', ['one', 'cas', 'ff', 'both'], 'one');
   const dflt = fresh(id);
   for (const w of ['A', 'B', 'obj', 'valve', 'meas', 'act'])
     for (const k in out[w]) {
@@ -289,13 +321,15 @@ function convert(c, to) {
   const r = (x) => +x.toPrecision(12);
   c.i = c.i > 0 ? r(c.p / c.i) : 0;
   c.d = r(to === 'par' ? c.p * c.d : c.d / c.p);
+  if (c.i2 > 0) c.i2 = r(c.p2 / c.i2);
 }
 function openScenario(id) {
-  const { form, spd, unit: was, cmp, scn } = S;
+  const { form, spd, cmp, scn } = S,
+    was = usual();
   S = fresh(id);
   if (isProc(id) && (isProc(scn) || id === scn)) S.cmp = cmp;
   else if (id === scn) S.cmp = cmp;
-  if (S.unit === was) S.spd = spd;
+  if (usual() === was) S.spd = spd;
   if (form === 'par') {
     S.form = 'par';
     convert(S.A, 'par');
@@ -390,11 +424,18 @@ function fields() {
   show('obj.T', self);
   show('obj.T2', self);
   show('obj.kr', !self);
+  const two = multi(),
+    drum = S.proc === 'drum';
+  for (const k of ['obj.Tq', 'obj.ld0', 'act.d2', 'act.td2']) show(k, two);
+  for (const k of ['sw', 'sh', 'Ts']) show('obj.' + k, drum);
+  $('type').hidden = two;
+  $('loop2').hidden = $('sch').hidden = $('supBox').hidden = !two;
+  if (two) structure();
   show('act.um', m !== 'auto');
   show('act.t0', m === 'man');
   show('act.t1', m === 'win');
   show('act.t2', m === 'win');
-  show('act.u0', Sim.zeroOf(S) === null);
+  show('act.u0', Sim.zeroOf(S) === null && !drum);
   for (const k of ['sp1', 'tsp']) show('act.' + k, m !== 'man');
   press('ch', S.valve.ch);
   $('chBox').hidden = S.proc === 'draft';
@@ -418,6 +459,46 @@ function fields() {
     const k = el.dataset.off;
     el.textContent = k !== 'p' && S.A[k] === 0 && (!S.cmp || S.B[k] === 0) ? 'выкл' : '';
   });
+}
+/* Buttons of the structure, and the settings that take no part in it */
+let schOf = '';
+function structure() {
+  if (schOf !== S.proc) {
+    schOf = S.proc;
+    $('sch').innerHTML = ['A', 'B']
+      .map(
+        (w) =>
+          `<span class="key ob">${w}</span>` +
+          (S.proc === 'drum'
+            ? seg('sch' + w, 'Схема регулятора ' + w, [
+                ['one', '1 импульс'],
+                ['ff', '2 импульса'],
+                ['both', '3 импульса'],
+              ]).replace('class="seg"', w === 'B' ? 'class="seg ob"' : 'class="seg"')
+            : `<div class="two${w === 'B' ? ' ob' : ''}" role="group" aria-label="Схема регулятора ${w}">${[
+                ['cas', 'Каскад'],
+                ['ff', 'Упреждение'],
+              ]
+                .map(([v, t]) => `<button class="btn" type="button" data-w="${w}" data-sch="${v}">${t}</button>`)
+                .join('')}</div>`),
+      )
+      .join('');
+  }
+  for (const w of ['A', 'B']) {
+    const c = S[w],
+      on = { cas: Sim.hasFlow(c), ff: Sim.hasLoad(c) };
+    if (S.proc === 'drum') press('sch' + w, c.sch === 'cas' ? 'both' : c.sch);
+    root.querySelectorAll(`[data-w="${w}"]`).forEach((b) => b.setAttribute('aria-pressed', on[b.dataset.sch]));
+    for (const k of LOOP2)
+      root.querySelectorAll(`[data-box="${w}.${k}"] > *`).forEach((e) => {
+        e.disabled = !(k === 'kf' ? on.ff : on.cas);
+      });
+  }
+}
+function setStructure(w, v) {
+  S[w].sch = v;
+  touch();
+  update();
 }
 function texts() {
   $('pick').value = S.scn;
@@ -460,6 +541,7 @@ function texts() {
 /* What the characteristic does to this very loop: how strongly the valve acts at its working openings */
 function valveText() {
   if (S.valve.ch === 'lin') return 'Клапан действует одинаково при любом открытии.';
+  if (multi()) return 'Расход растёт тем быстрее, чем больше открыт клапан (R = 50).';
   const x0 = Sim.startOut(S),
     a = S.act,
     times = (r) => (Math.abs(r - 1) < 0.05 ? 'так же' : r > 1 ? `в ${fmt(r, 2)} раза сильнее` : `в ${fmt(1 / r, 2)} раза слабее`);
@@ -504,7 +586,13 @@ function metrics() {
   const rows = [
     ['Перерегулирование', 'от величины ступеньки', (r) => r.metrics.os, (v) => fix(v) + ' %'],
     ['Время установления', 'до полосы ±2 % ступеньки', (r) => r.metrics.ts, (v) => fix(v, v < 10 ? 2 : 1) + ' ' + u],
-    ['Отклонение после возмущения', 'наибольшее, % шкалы', (r) => r.metrics.dev, (v) => fix(v, 2) + ' %'],
+    [
+      multi() ? 'Отклонение после нагрузки' : 'Отклонение после возмущения',
+      'наибольшее, % шкалы',
+      (r) => r.metrics.dev,
+      (v) => fix(v, 2) + ' %',
+    ],
+    ...(multi() ? [['Отклонение после перепада', 'наибольшее, % шкалы', (r) => r.metrics.sup, (v) => fix(v, 2) + ' %']] : []),
     ['IAE', `сумма модуля ошибки ${all}, %·${u}`, (r) => r.iae, (v) => fix(v)],
     [S.proc === 'draft' ? 'Общий ход привода' : 'Общий ход клапана', `${all}, %`, (r) => r.travel, (v) => fix(v, 0) + ' %'],
   ];
@@ -569,10 +657,12 @@ function range(arrs, pad, min) {
   const p = (hi - lo) * pad;
   return [lo - p, hi + p];
 }
+const plus = (v) => (v > 0 ? '+' : '') + fmt(v);
 const evName = (e) =>
   ({
     sp: `уставка ${fmt(e.v)}`,
-    d: e.v ? `возмущение ${fmt(e.v)}` : 'возмущение снято',
+    d: multi() ? `нагрузка ${plus(e.v)}` : e.v ? `возмущение ${fmt(e.v)}` : 'возмущение снято',
+    d2: `перепад ${plus(e.v)}`,
     man: 'ручной',
     auto: 'автомат',
     um: `выход ${fmt(e.v)}`,
@@ -601,7 +691,11 @@ function geometry(W, H) {
     live ? 0.02 : 0.07,
     2,
   );
-  let [u0, u1] = range(vis.length ? vis.flatMap((k) => [R[k].u, R[k].pos]) : [[a.u0]], live ? 0.02 : 0.08, 5);
+  let [u0, u1] = range(
+    vis.length ? vis.flatMap((k) => (multi() ? [R[k].u, R[k].f, R[k].ld] : [R[k].u, R[k].pos])) : [[a.u0]],
+    live ? 0.02 : 0.08,
+    5,
+  );
   /* Live: whole steps of the scale, so it does not tremble with every new point */
   if (live) {
     const s = p1 - p0 > 12 ? 5 : 2;
@@ -651,7 +745,7 @@ function drawAxes({ H, L, right, bot, w, T0, span, narrow, p0, p1, u0, u1, X, Y1
   });
 }
 /* Titles double as the legend: a string is text, [width, dash, colour] is a sample of a line */
-function drawTitles({ right, y2, man, ink, muted }) {
+function drawTitles({ right, y2, man, ink, muted, amber }) {
   const P = PROC[S.proc];
   cx.textAlign = 'left';
   cx.textBaseline = 'alphabetic';
@@ -677,9 +771,14 @@ function drawTitles({ right, y2, man, ink, muted }) {
     return x;
   };
   const x1 = title(12, man ? ['PV, %'] : ['PV, %', [1.5, [2, 3], ink], 'уставка']);
-  title(y2 - 11, ['Выход', [1.5, []], S.proc === 'draft' ? 'дымосос' : 'клапан', [6, []], '%']);
+  title(
+    y2 - 11,
+    P.multi
+      ? ['Выход', [1.5, []], P.flow, [6, []], P.use, [1.5, [6, 3], amber], '%']
+      : ['Выход', [1.5, []], S.proc === 'draft' ? 'дымосос' : 'клапан', [6, []], '%'],
+  );
   if (P.u === '%') return;
-  const scale = `100 % = ${fmt(P.hi)} ${P.u}`;
+  const scale = P.lo ? `шкала ±${fmt(P.hi)} ${P.u}` : `100 % = ${fmt(P.hi)} ${P.u}`;
   if (x1 + cx.measureText(scale).width >= right) return;
   cx.fillStyle = muted;
   cx.textAlign = 'right';
@@ -753,7 +852,7 @@ function curve(t, v, X, Y) {
   flush();
   cx.stroke();
 }
-function drawCurves({ L, top, w, h1, h2, y2, narrow, vis, man, X, Y1, Y2, ink }) {
+function drawCurves({ L, top, w, h1, h2, y2, narrow, vis, man, X, Y1, Y2, ink, amber }) {
   const pane = (y, h, f) => {
     cx.save();
     cx.beginPath();
@@ -781,16 +880,20 @@ function drawCurves({ L, top, w, h1, h2, y2, narrow, vis, man, X, Y1, Y2, ink })
       curve(r.t, r.pvm, X, Y1);
     });
   });
-  pane(y2, h2, () =>
+  pane(y2, h2, () => {
     each((r) => {
       cx.globalAlpha = 0.38;
       cx.lineWidth = narrow ? 4.5 : 6;
-      curve(r.t, r.pos, X, Y2);
+      curve(r.t, r.f || r.pos, X, Y2);
       cx.globalAlpha = 1;
       cx.lineWidth = 1.5;
       curve(r.t, r.u, X, Y2);
-    }),
-  );
+    });
+    if (!R.A.ld) return;
+    cx.strokeStyle = amber;
+    cx.setLineDash([6, 3]);
+    curve(R.A.t, R.A.ld, X, Y2);
+  });
   cx.setLineDash([]);
 }
 function drawCursor({ W, H, L, top, bot, X, ink }) {
@@ -846,7 +949,7 @@ function readout() {
     [r.pvm, r.u, r.pos].forEach((v, j) => {
       say($('r' + k + j), shown(k) ? fix(v[i]) : '');
     });
-    showMimic(k, r.pvm[i], r.sp[i], r.u[i], r.pos[i], P);
+    showMimic(k, r.pvm[i], r.sp[i], r.u[i], r.pos[i], P, r.f && [r.f[i], r.ld[i]]);
   }
   attr(cv, 'aria-valuemin', +G.T0.toFixed(3));
   attr(cv, 'aria-valuemax', +(G.T0 + G.span).toFixed(3));
@@ -859,6 +962,9 @@ function readout() {
       : `${fix(t)} ${u}: PV ${$('rA0').textContent} %, выход ${$('rA1').textContent} %`,
   );
 }
+
+/* A value of PV in the unit of the process */
+const inUnit = (v, P) => fix((P.lo || 0) + (v / 100) * (P.hi - (P.lo || 0)), P.dg) + ' ' + P.u;
 
 /* ---------- mimic: actuator on the left, process and its gauge on the right ---------- */
 const polar = (cx0, cy0, r, v) => {
@@ -883,6 +989,9 @@ const PIC = {
   draft: `<path class="p" d="M96 96H0"/><path class="fl" data-rev="1" d="M96 96H0"/><rect class="bg" x="96" y="82" width="78" height="30" rx="3"/><text x="135" y="101" text-anchor="middle">топка</text><path class="p" d="M130 70V82"/>${gauge(130, 38, 32)}`,
 };
 PIC.tank = PIC.level;
+PIC.exch = PIC.temp;
+/* The drum is a vessel with steam above the water */
+PIC.drum = `<path class="p" d="M0 96H92V85"/><path class="fl" d="M0 96H92V85"/><path class="p" d="M130 34V14H180"/><path class="fl" data-by="ld" d="M130 34V14H180"/>${column(74, 34, 96, 50)}<path class="cut" d="M73 33H90A16 16 0 0 0 74 50V68A16 16 0 0 0 90 84V85H73ZM171 33H154A16 16 0 0 1 170 50V68A16 16 0 0 1 154 84V85H171Z"/><rect class="p" x="74" y="34" width="96" height="50" rx="16"/>`;
 const VALVE = '<path class="p" d="M44 96V72"/><path class="v" d="M30 86L58 106V86L30 106Z"/><path class="v" d="M32 72a12 10 0 0 1 24 0Z"/>';
 const FAN =
   '<circle class="v" cx="44" cy="96" r="17"/><g data-fan><path class="p" d="M44 96q-3-9 4-14M44 96q9-3 14 4M44 96q3 9-4 14M44 96q-9 3-14-4"/></g>';
@@ -897,7 +1006,7 @@ function mimic() {
     .map(
       (
         k,
-      ) => `<div style="--c: var(--${k.toLowerCase()})"><div class="hd"><span><svg viewBox="0 0 22 10" aria-hidden="true"><path d="M0 5H22" stroke="var(--c)" stroke-width="3"${k === 'B' ? ' stroke-dasharray="6 3"' : ''}/></svg>${k}</span><b data-pv></b></div><small data-sp></small><small data-u></small>
+      ) => `<div style="--c: var(--${k.toLowerCase()})"><div class="hd"><span><svg viewBox="0 0 22 10" aria-hidden="true"><path d="M0 5H22" stroke="var(--c)" stroke-width="3"${k === 'B' ? ' stroke-dasharray="6 3"' : ''}/></svg>${k}</span><b data-pv></b></div><small data-sp></small><small data-u></small><small data-f2></small><small data-f3></small>
     <svg class="pic" viewBox="0 3 180 114" role="img" aria-label="${PROC[S.proc].act} и процесс, контур ${k}">${PIC[S.proc]}${fan ? FAN : VALVE}${column(8, 14, 10, 62)}<path class="cmd" data-cmd/><text class="val" x="26" y="${fan ? 62 : 52}" data-pos></text><text x="26" y="${fan ? 43 : 33}">${PROC[S.proc].act}</text></svg></div>`,
     )
     .join('');
@@ -908,6 +1017,8 @@ function mimic() {
       pv: q('[data-pv]'),
       sp: q('[data-sp]'),
       u: q('[data-u]'),
+      f2: q('[data-f2]'),
+      f3: q('[data-f3]'),
       pos: q('[data-pos]'),
       cmd: q('[data-cmd]'),
       cols: el.querySelectorAll('[data-col]'),
@@ -915,25 +1026,28 @@ function mimic() {
       g: q('[data-g]'),
       gs: q('[data-gs]'),
       n: q('[data-n]'),
-      fl: q('.fl'),
+      fl: el.querySelectorAll('.fl'),
       fan: q('[data-fan]'),
-      phase: 0,
+      phase: [0, 0],
+      speed: {},
       turn: 0,
     };
   });
   /* The actuator column has no setpoint: its mark is the command */
   for (const k of 'AB') M[k].sps[M[k].sps.length - 1].remove();
 }
-function showMimic(k, pv, sp, u, pos, P) {
+function showMimic(k, pv, sp, u, pos, P, flows) {
   const m = M[k],
     lim = (v) => Math.max(0, Math.min(100, v)),
     manual = S.act.mode === 'man' && !live;
   if (!m) return;
-  const eng = (v) => fix((v / 100) * P.hi, P.dg) + ' ' + P.u;
+  const eng = (v) => inUnit(v, P);
   say(m.pv, eng(pv));
   say(m.sp, manual ? 'ручной режим' : 'уставка ' + eng(sp));
   say(m.pos, fix(pos, 0) + ' %');
   say(m.u, `выход ${fix(u, 0)} %`);
+  say(m.f2, flows ? `${P.flow} ${fix(flows[0], 0)} %` : '');
+  say(m.f3, flows ? `${P.use} ${fix(flows[1], 0)} %` : '');
   const cols = [...m.cols],
     own = cols.pop();
   const setCol = (el, v) => {
@@ -962,18 +1076,19 @@ function showMimic(k, pv, sp, u, pos, P) {
     attr(m.gs, 'd', manual ? '' : `M${a1} ${b1}L${a2} ${b2}`);
     attr(m.n, 'transform', `rotate(${(-135 + 2.7 * lim(pv)).toFixed(1)} ${x} ${y})`);
   }
-  m.v = pos;
-  m.q = pv;
+  m.speed = { pv, ld: flows?.[1] };
+  m.v = flows ? flows[0] : pos;
 }
 /* The medium runs faster with a wider opening */
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 function spin(sec) {
   if (calm.matches) return;
   for (const k of 'AB') {
-    const m = M[k],
-      v = m.fl.dataset.by ? m.q : m.v;
-    m.phase = (m.phase - sec * v * 0.7) % 14;
-    m.fl.setAttribute('stroke-dashoffset', m.phase.toFixed(1));
+    const m = M[k];
+    m.fl.forEach((e, i) => {
+      m.phase[i] = (m.phase[i] - sec * (m.speed[e.dataset.by] ?? m.v) * 0.7) % 14;
+      e.setAttribute('stroke-dashoffset', m.phase[i].toFixed(1));
+    });
     if (m.fan) {
       m.turn = (m.turn + sec * m.v * 7) % 360;
       m.fan.setAttribute('transform', `rotate(${m.turn.toFixed(0)} 44 96)`);
@@ -982,9 +1097,9 @@ function spin(sec) {
 }
 
 /* ---------- live run: both loops step with the clock, every change acts from this moment on ---------- */
-const signature = () => [S.valve.ch, S.meas.ts, S.obj.type, S.unit, S.act.sp0, S.act.u0, S.scn].join();
+const signature = () => [S.valve.ch, S.meas.ts, S.obj.type, S.unit, S.act.sp0, S.act.u0, S.obj.ld0, S.scn].join();
 function startLive(on = true) {
-  const ov = { sp: null, d: null, man: null, um: null };
+  const ov = { sp: null, d: null, d2: null, man: null, um: null };
   cancelAnimationFrame(live?.raf);
   live = {
     ov,
@@ -1018,8 +1133,8 @@ function panel() {
     a = S.act,
     man = live ? n.man : a.mode === 'man';
   const v = live
-    ? { sp: n.sp, d: n.d, um: live.ov.man && live.ov.um === null ? null : +n.um.toFixed(1) }
-    : { sp: man ? a.sp0 : a.sp1, d: a.d, um: a.um };
+    ? { sp: n.sp, d: n.d, d2: n.d2, um: live.ov.man && live.ov.um === null ? null : +n.um.toFixed(1) }
+    : { sp: man ? a.sp0 : a.sp1, d: a.d, d2: a.d2 ?? 0, um: a.um };
   for (const k in v) {
     const el = $('lv-' + k);
     const x = v[k] === null ? '' : fmt(v[k]);
@@ -1035,8 +1150,10 @@ function panel() {
     .forEach((b) => {
       b.disabled = off;
     });
-  say($('lh-sp'), P.u === '%' ? '' : `= ${fix((v.sp / 100) * P.hi, P.dg)} ${P.u}`);
+  say($('lh-sp'), P.u === '%' ? '' : '= ' + inUnit(v.sp, P));
   say($('lh-d'), P.load.replace('например, ', ''));
+  say($('lh-d2'), P.sup || '');
+  say($('ll-d'), P.multi ? 'Нагрузка, %' : 'Возмущение, %');
   press('lvm', live ? (man ? 'man' : 'auto') : a.mode);
 }
 function frame(now) {
@@ -1152,8 +1269,8 @@ function nudge(path, dir) {
   put(path, next * st);
 }
 const ctlEl = $('main');
-const LV = { sp: [0, 100], d: [-100, 100], um: [0, 100] };
-const PLAN = { sp: 'act.sp1', d: 'act.d', um: 'act.um' };
+const LV = { sp: [0, 100], d: [-100, 100], d2: [-90, 100], um: [0, 100] };
+const PLAN = { sp: 'act.sp1', d: 'act.d', d2: 'act.d2', um: 'act.um' };
 function setLive(k, v) {
   if (!isFinite(v)) return;
   v = Math.max(LV[k][0], Math.min(LV[k][1], +v.toFixed(3)));
@@ -1298,7 +1415,13 @@ ctlEl.addEventListener('click', (e) => {
     toast(`Настройка ${from} перенесена в ${to}`);
     return;
   }
+  if (d.sch) {
+    const on = { cas: Sim.hasFlow(S[d.w]), ff: Sim.hasLoad(S[d.w]) };
+    on[d.sch] = !on[d.sch];
+    return setStructure(d.w, on.cas ? (on.ff ? 'both' : 'cas') : on.ff ? 'ff' : 'one');
+  }
   const g = b.closest('.seg')?.id;
+  if (g === 'schA' || g === 'schB') return setStructure(g[3], d.v);
   if (g === 'form' && d.v !== S.form) {
     bad = {};
     S.form = d.v;
@@ -1397,6 +1520,10 @@ async function copy(w) {
     S.cmp ? `Регулятор ${w}, песочница ПИД` : 'Коэффициенты из песочницы ПИД',
     `Kp = ${fmt(g.kp)}, Ti = ${ti ? fmt(ti) + ' ' + u : 'выключено'}, Td = ${fmt(td)} ${u}`,
     `Kp = ${fmt(g.kp)}, Ki = ${fmt(g.ki)} 1/${u}, Kd = ${fmt(g.kd)} ${u}`,
+    ...(multi() && Sim.hasFlow(c)
+      ? [`Регулятор расхода: Kp = ${fmt(c.p2)}, ${S.form === 'par' ? 'Ki' : 'Ti'} = ${fmt(c.i2)} ${S.form === 'par' ? '1/' : ''}${u}`]
+      : []),
+    ...(multi() && Sim.hasLoad(c) ? [`Упреждение: ${fmt(c.kf)} % выхода на 1 % нагрузки`] : []),
     `Выход ${fmt(c.umin)}–${fmt(c.umax)} %, фильтр D: N = ${fmt(c.n)}, зона нечувствительности ±${fmt(c.db)} %, защита от насыщения ${c.aw ? 'включена' : 'выключена'}` +
       (c.imin !== null || c.imax !== null
         ? `, интегральная часть от ${c.imin === null ? '−∞' : fmt(c.imin)} до ${c.imax === null ? '+∞' : fmt(c.imax)} %`

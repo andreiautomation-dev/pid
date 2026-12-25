@@ -56,7 +56,7 @@ for (const sc of neu.SCN)
       if (S.valve.ch !== 'eq') S.act.u0 = neu.Sim.startOut(S); /* the first version took it as given */
       const r = neu.Sim.run(S, w);
       /* The first version had no natural limits: compare where it stays inside the scale */
-      if (old && S.valve.ch !== 'eq' && S.obj.T2 == null && old.Sim.run(S, w).pvm.every((v) => v >= 0 && v <= 100)) {
+      if (old && sc.proc !== 2 && S.valve.ch !== 'eq' && S.obj.T2 == null && old.Sim.run(S, w).pvm.every((v) => v >= 0 && v <= 100)) {
         compared++;
         const o = old.Sim.run(S, w);
         const e = Math.max(
@@ -104,7 +104,9 @@ ok(neu.SCN.length + ' сценариев × 5 режимов × A и B прос�
             if (![...v.pvm].every((x) => x >= 0 && x <= 100)) ok(T('датчик вне шкалы'), false);
             if (![...v.pv].every((x) => x >= -1e-9 && Number.isFinite(x))) ok(T('ниже нуля'), false);
             if (um === 0 && z !== null && Math.abs(pv - z) > 0.05) ok(T('закрытый клапан, ждали ' + z), false);
-            if (um === 0 && S.obj.type === 'int' && d <= 50 && pv > S.act.sp0) ok(T('уровень вырос при закрытом клапане'), false);
+            /* A drum without steam flow has no outflow: the level may stay above */
+            if (um === 0 && S.obj.type === 'int' && d <= 50 && (S.proc !== 'drum' || d >= 0) && pv > S.act.sp0)
+              ok(T('уровень вырос при закрытом клапане'), false);
             if (S.proc === 'flow' && um === 0 && v.pvm.at(-1) > 0.001) ok(T('шум без потока'), false);
           }
   ok('пределы: ' + n + ' прогонов с закрытым и открытым клапаном', true);
@@ -172,6 +174,102 @@ ok(neu.SCN.length + ' сценариев × 5 режимов × A и B прос�
   ok('после 30 экранов окно полное', v.t.length >= L.N && v.t.length <= L.N + 2, v.t.length + ' точек, t = ' + L.now.t.toFixed(1));
   ok('нет NaN', v.pv.every(Number.isFinite) && v.u.every(Number.isFinite));
   ok('автоколебания продолжаются', Math.max(...v.pv) - Math.min(...v.pv) > 2);
+}
+// Cascade and feedforward
+{
+  const make = (id, sch) => {
+    const S = neu.SCN.find((x) => x.id === id).make();
+    S.meas.noise = 0;
+    S.A.sch = sch;
+    return S;
+  };
+  const M = {};
+  for (const id of ['exch', 'drum']) for (const sch of ['one', 'cas', 'ff', 'both']) M[id + sch] = neu.Sim.run(make(id, sch), 'A').metrics;
+  const less = (a, b, k, part) => M[a][k] < M[b][k] * part;
+  const all = (k) =>
+    Object.entries(M)
+      .map(([n, m]) => `${n} ${m[k].toFixed(1)}`)
+      .join(', ');
+  ok(
+    'упреждение уменьшает отклонение от нагрузки',
+    less('exchff', 'exchone', 'dev', 0.7) && less('drumff', 'drumone', 'dev', 0.7),
+    all('dev'),
+  );
+  ok(
+    'каскад уменьшает отклонение от перепада',
+    less('exchcas', 'exchone', 'sup', 0.4) && less('drumcas', 'drumone', 'sup', 0.4),
+    all('sup'),
+  );
+  ok('без каскада перепад виден только по PV', Math.abs(M.drumff.sup - M.drumone.sup) < 1);
+  /* More steam: the level rises first and falls without water */
+  {
+    const S = make('drum', 'one');
+    S.act.mode = 'man';
+    S.act.um = 50;
+    S.act.t0 = 0;
+    S.act.d2 = 0;
+    const r = neu.Sim.run(S, 'A'),
+      at = (t) => r.pv[r.t.findIndex((x) => x >= t - 1e-9)];
+    ok(
+      'уровень сначала вспухает, потом падает',
+      at(80) > 55 && at(80) < 62 && at(260) < 30,
+      [60, 80, 260].map((t) => at(t).toFixed(1)).join(' '),
+    );
+    S.act.d = 0;
+    S.act.um = 60;
+    S.act.t0 = 60;
+    const w = neu.Sim.run(S, 'A'),
+      wat = (t) => w.pv[w.t.findIndex((x) => x >= t - 1e-9)];
+    ok('холодная вода сначала опускает уровень', wat(70) < 50 && wat(200) > 55, [60, 70, 200].map((t) => wat(t).toFixed(1)).join(' '));
+  }
+  /* The structure is changed at work, with a load on: no bump of the output */
+  for (const id of ['exch', 'drum']) {
+    const S = make(id, 'one'),
+      ov = { sp: 50, d: 15, d2: -20, man: null, um: null },
+      L = neu.Sim.makeLoop(S, 'A', { live: true, ov });
+    const go = (t) => {
+      const end = L.now.t + t;
+      while (L.now.t < end - 1e-9) L.step();
+      return L.view().u.at(-1);
+    };
+    let u = go(1500),
+      jump = 0;
+    for (const sch of ['both', 'one', 'ff', 'cas', 'ff', 'both', 'cas', 'one']) {
+      S.A.sch = sch;
+      for (let i = 0; i < 20; i++) {
+        const v = go(0.5);
+        jump = Math.max(jump, Math.abs(v - u));
+        u = v;
+      }
+    }
+    ok('смена схемы без скачка выхода: ' + id, jump < 0.5, jump.toFixed(3) + ' %');
+    ov.man = true;
+    ov.um = 30;
+    go(5);
+    ov.man = false;
+    S.A.sch = 'both';
+    u = 30;
+    ok('возврат из ручного в каскад без скачка: ' + id, Math.abs(go(0.5) - u) < 2, go(0).toFixed(2));
+  }
+  /* The valve cannot give enough: the output leaves its limit as soon as the pressure is back */
+  {
+    const S = make('drum', 'both'),
+      ov = { sp: 50, d: 30, d2: -60, man: null, um: null },
+      L = neu.Sim.makeLoop(S, 'A', { live: true, ov });
+    const go = (t) => {
+      const end = L.now.t + t;
+      while (L.now.t < end - 1e-9) L.step();
+      return L.view();
+    };
+    const full = go(100).u.at(-1);
+    ov.d2 = 0;
+    const v = go(600);
+    ok(
+      'после упора клапана уровень возвращается без заброса',
+      full === 100 && Math.max(...v.pv) < 60 && Math.abs(v.pv.at(-1) - 50) < 1,
+      Math.max(...v.pv).toFixed(1),
+    );
+  }
 }
 // Overrides
 {

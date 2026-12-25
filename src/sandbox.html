@@ -2,6 +2,7 @@
   <section class="card coef" aria-label="Коэффициенты">
     <h2 class="sr">Коэффициенты</h2>
     <div class="top"><select id="pick" aria-label="Процесс"></select><button class="btn link" type="button" id="back" aria-label="Сбросить: вернуть исходные параметры" hidden>Сбросить</button><button class="btn" type="button" id="cmp" title="Показать вторую настройку на том же объекте">Сравнить</button></div>
+    <div class="sch" id="sch" hidden></div>
     <div class="k3" id="k3"></div>
   </section>
 
@@ -17,9 +18,12 @@
     <p class="info" id="info" hidden></p>
   </section>
 
+  <section class="card coef" id="loop2" aria-label="Регулятор расхода и упреждение" hidden><div class="k3" id="k3m"></div></section>
+
   <section class="card pult" id="pult" aria-label="Уставка, возмущение и режим">
     <div><label for="lv-sp">Уставка, %</label><div class="st"><button type="button" data-lv="sp" data-d="-1" aria-label="Меньше: Уставка, %">−</button><input id="lv-sp" data-lvf="sp" type="text" inputmode="decimal" autocomplete="off"><button type="button" data-lv="sp" data-d="1" aria-label="Больше: Уставка, %">+</button></div><small id="lh-sp"></small></div>
-    <div><label for="lv-d">Возмущение, %</label><div class="st"><button type="button" data-lv="d" data-d="-1" aria-label="Меньше: Возмущение, %">−</button><input id="lv-d" data-lvf="d" type="text" inputmode="decimal" autocomplete="off"><button type="button" data-lv="d" data-d="1" aria-label="Больше: Возмущение, %">+</button></div><small id="lh-d"></small></div>
+    <div><label for="lv-d" id="ll-d">Возмущение, %</label><div class="st"><button type="button" data-lv="d" data-d="-1" aria-label="Меньше: Возмущение, %">−</button><input id="lv-d" data-lvf="d" type="text" inputmode="decimal" autocomplete="off"><button type="button" data-lv="d" data-d="1" aria-label="Больше: Возмущение, %">+</button></div><small id="lh-d"></small></div>
+    <div id="supBox" hidden><label for="lv-d2">Перепад, %</label><div class="st"><button type="button" data-lv="d2" data-d="-1" aria-label="Меньше: Перепад, %">−</button><input id="lv-d2" data-lvf="d2" type="text" inputmode="decimal" autocomplete="off"><button type="button" data-lv="d2" data-d="1" aria-label="Больше: Перепад, %">+</button></div><small id="lh-d2"></small></div>
     <div class="seg" role="group" aria-label="Режим регулятора" id="lvm"><button type="button" data-v="auto">Автомат</button><button type="button" data-v="man">Ручной</button></div>
     <div class="st" id="umBox"><button type="button" data-lv="um" data-d="-1" aria-label="Меньше: Выход в ручном, %">−</button><input id="lv-um" data-lvf="um" type="text" inputmode="decimal" autocomplete="off" aria-label="Выход в ручном, %"><button type="button" data-lv="um" data-d="1" aria-label="Больше: Выход в ручном, %">+</button></div>
   </section>

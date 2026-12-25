@@ -2502,6 +2502,20 @@ select.usel {
 #train #trItems .choice {
   min-height: 72px;
 }
+#trItems summary {
+  padding: 13px 14px;
+  font-size: 1rem;
+}
+#trItems summary span {
+  flex: 1;
+}
+#trItems summary small {
+  white-space: nowrap;
+}
+#trItems .acc-body {
+  padding: 0 10px 10px;
+  gap: 8px;
+}
 .checks .btn {
   min-height: 54px;
   text-wrap: balance;

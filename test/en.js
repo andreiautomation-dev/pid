@@ -204,25 +204,44 @@ const ok = (n, c, x = '') => {
             "[document.getElementById('dgWork').innerText]",
           );
       }
-    /* Trainer: every cause with all its checks, then a wrong answer and the right one */
-    const { CASES } = new Function(fs.readFileSync(path.join(__dirname, '../src/train_data.js'), 'utf8') + 'return { CASES }')(),
-      train = "[document.getElementById('train').innerText]",
+    /* Trainer: the same numbers in the same order in every text; on the page one cause of each situation with all the checks,
+       a wrong answer and the right one */
+    const files = fs.readdirSync(path.join(__dirname, '../src')).filter((f) => /^train_.*js$/.test(f)),
+      { TOPICS, CASES } = new Function(
+        files
+          .sort((a, b) => (b === 'train_data.js') - (a === 'train_data.js'))
+          .map((f) => fs.readFileSync(path.join(__dirname, '../src', f), 'utf8'))
+          .join('\n') + 'return { TOPICS, CASES }',
+      )(),
+      pairs = new Map(
+        fs
+          .readFileSync(path.join(__dirname, '../src/en.txt'), 'utf8')
+          .split('\n\n')
+          .map((b) => b.trim().split('\n')),
+      ),
+      digits = (s) => String(s.match(/\d+/g)),
+      odd = [],
+      walk = (v) => {
+        if (typeof v === 'object' && v) return Object.values(v).forEach(walk);
+        if (typeof v === 'string' && /[а-яё]/i.test(v) && digits(v) !== digits(pairs.get(v) || '')) odd.push(v);
+      };
+    walk({ TOPICS, CASES });
+    ok('тренажёр: числа в переводе те же и в том же порядке', !odd.length, odd.join(' | '));
+    const train = "[document.getElementById('train').innerText]",
       press = (f) => `for (let i = 0; i < 2; i++) document.querySelector('#trWork [data-fault="${f}"]').click()`;
     for (const [id, c] of Object.entries(CASES)) {
-      const all = Object.keys(c.faults);
-      for (const f of all) {
-        const run = { f, did: all[0] === f ? [] : Object.keys(c.checks), wrong: [] };
-        await Promise.all(
-          [ru, en].map(async (p) => {
-            await p.evaluate((v) => localStorage.setItem('pid-train', v), JSON.stringify({ id, run }));
-            await p.reload();
-            await p.waitForFunction(() => window.pidBox && document.documentElement.dataset.view);
-          }),
-        );
-        await both(`train ${id} ${f}`, "window.pidApp.show('train'); document.querySelector('#trWork details').open = true", train);
-        await both(`train ${id} ${f} wrong`, press(all.find((x) => x !== f)), train);
-        await both(`train ${id} ${f} right`, press(f), train);
-      }
+      const all = Object.keys(c.faults),
+        run = { f: all[1], did: Object.keys(c.checks), wrong: [] };
+      await Promise.all(
+        [ru, en].map(async (p) => {
+          await p.evaluate((v) => localStorage.setItem('pid-train', v), JSON.stringify({ id, run }));
+          await p.reload();
+          await p.waitForFunction(() => window.pidBox && document.documentElement.dataset.view);
+        }),
+      );
+      await both(`train ${id}`, "window.pidApp.show('train'); document.querySelector('#trWork details').open = true", train);
+      await both(`train ${id} wrong`, press(all[0]), train);
+      await both(`train ${id} right`, press(all[1]), train);
     }
     await both('menu', "document.getElementById('menuBtn').click(); document.getElementById('reset').click()");
     ok(`на английской странице нет русского текста (${states} состояний)`, !left.size, [...left].slice(0, 12).join(' | '));

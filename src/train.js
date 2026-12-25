@@ -19,7 +19,7 @@ const text = (s) =>
 const bullets = (rows) => `<ul>${rows.map((r) => `<li>${text(r)}</li>`).join('')}</ul>`;
 const minutes = (ids) => ids.reduce((sum, k) => sum + CASES[tr.id].checks[k].min, 0);
 
-/* ---------- the list, on a phone it folds into one button ---------- */
+/* ---------- the list by topics, on a phone it folds into one button ---------- */
 function items() {
   $('trPick').firstChild.textContent = tr.id ? CASES[tr.id].name : '';
   $('trPick').hidden = !tr.id;
@@ -30,15 +30,17 @@ function items() {
       `<span>Найдено ${done.length} из ${Object.keys(c.faults).length}${done.length ? `, лучшее ${Math.min(...done)} мин` : ''}</span></button>`
     );
   };
+  const open = $('trItems').querySelector('[open]')?.dataset.topic ?? CASES[tr.id]?.topic;
   $('trItems').innerHTML = Object.entries(TOPICS)
-    .map(
-      ([t, topic]) =>
-        `<h3 class="acc-group">${text(topic.name)}</h3>` +
-        Object.entries(CASES)
-          .filter(([, c]) => c.topic === t)
-          .map(entry)
-          .join(''),
-    )
+    .map(([t, topic]) => {
+      const rows = Object.entries(CASES).filter(([, c]) => c.topic === t),
+        found = rows.reduce((n, [id]) => n + Object.keys(tr.best[id] || {}).length, 0),
+        all = rows.reduce((n, [, c]) => n + Object.keys(c.faults).length, 0);
+      return (
+        `<details class="acc" name="trTopic" data-topic="${t}"${t === open ? ' open' : ''}><summary><span>${text(topic.name)}</span>` +
+        `<small>${found} из ${all}</small></summary><div class="acc-body">${rows.map(entry).join('')}</div></details>`
+      );
+    })
     .join('');
 }
 function unfold(on) {

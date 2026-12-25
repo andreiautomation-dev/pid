@@ -14665,17 +14665,8 @@ ON goes off at all stations at once: the power is lost, not the connection. The 
 Найти, что нагружает источник, и разделить питание. ET 200M рекомендует свой блок питания каждому IM 153-2 пары.
 Find out what loads the supply and split the power. ET 200M recommends a power supply of its own for each IM 153-2 of a pair.
 
-Y-Link: слейвы подчинённой шины молчат
-Y-Link: slaves of the subordinate bus are silent
-
-S7-400H и Y-Link с парой IM 153-2. Питание есть, все слейвы за Y-Link недоступны.
-S7-400H and a Y-Link with a pair of IM 153-2. The power is on, all slaves behind the Y-Link are not accessible.
-
 На подчинённой шине два слейва.
 There are two slaves on the subordinate bus.
-
-IM 153-2 новые, вчера их взяли со склада.
-The IM 153-2 are new, they were taken from stock yesterday.
 
 Неделю назад на подчинённую шину добавили второй слейв.
 A week ago a second slave was added to the subordinate bus.
@@ -14770,14 +14761,8 @@ DP1 is on and DP2 is off: the internal bus works, no frames come from the subord
 Переделать штекер и проверить терминаторы на двух концах подчинённой шины.
 Redo the connector and check the terminators at both ends of the subordinate bus.
 
-Y-Coupler или шинный модуль
-Y-Coupler or bus module
-
 Кабель исправен, DP1 и DP2 не горят, а с другим Y-Coupler слейвы ответили.
 The cable is healthy, DP1 and DP2 are off, and with another Y-Coupler the slaves responded.
-
-Заменить Y-Coupler. Если не помогло, так же подставить шинные модули BM IM/IM и BM Y-Coupler.
-Replace the Y-Coupler. If it did not help, try the bus modules BM IM/IM and BM Y-Coupler in the same way.
 
 Неверный DIL-адрес на IM 153-2
 Wrong DIL address on the IM 153-2
@@ -14877,3 +14862,1335 @@ LOOP instruction of S7-300 and S7-400: a counter equal to zero. ET 200SP collect
 
 Светодиоды, коды и события буфера взяты из документов разделов «Диагностика» и «Коды ошибок». Сами ситуации учебные, минуты на проверки условные.
 LEDs, codes and buffer events are taken from the documents of “Diagnostics” and “Error codes”. The situations themselves are for training, the minutes of the checks are nominal.
+
+Регулятор расхода и упреждение
+Flow controller and feedforward
+
+Перепад, %
+Pressure drop, %
+
+Меньше: Перепад, %
+Decrease: Pressure drop, %
+
+Больше: Перепад, %
+Increase: Pressure drop, %
+
+расход продукта
+product flow
+
+давление пара
+steam pressure
+
+пар
+steam
+
+продукт
+product
+
+расход пара
+steam flow
+
+давление воды
+water pressure
+
+Теплообменник
+Heat exchanger
+
+Коэффициенты одинаковые, возмущений два: на 250 с вырос расход продукта, на 500 с упал перепад на клапане. A: расход продукта сразу прибавляет пар, а падение перепада гасит регулятор расхода. B ждёт, пока изменится температура.
+The settings are the same, there are two disturbances: at 250 s the product flow rose, at 500 s the pressure drop across the valve fell. A: the product flow adds steam at once, and the flow controller removes the fall of the pressure drop. B waits until the temperature changes.
+
+Уровень в барабане
+Drum level
+
+Расход пара вырос, давление упало, пузырей под водой стало больше, и уровень поднялся, хотя воды в котле убывает. Один импульс верит уровню и прикрывает воду, поэтому потом уровень проваливается намного глубже. Три импульса сразу ведут воду за паром и замечают упавший перепад на клапане.
+The steam flow rose, the pressure fell, there are more bubbles under the water, and the level went up although the boiler is losing water. One element trusts the level and reduces the water, so later the level drops much deeper. Three elements let the water follow the steam at once and notice the lower pressure drop across the valve.
+
+Kp расхода
+Kp of flow
+
+внутренний регулятор каскада
+inner controller of the cascade
+
+Ti расхода, {u}
+Ti of flow, {u}
+
+0 — без интеграла
+0 — no integral
+
+Ki расхода, 1/{u}
+Ki of flow, 1/{u}
+
+Упреждение
+Feedforward
+
+% выхода на 1 % нагрузки
+% of output per 1 % of load
+
+Инерция расхода, {u}
+Flow lag, {u}
+
+клапан, труба и расходомер
+valve, pipe and flow meter
+
+Нагрузка в начале, %
+Load at the start, %
+
+при ней объект стоит на месте
+with it the process stands still
+
+Вскипание, %
+Swell, %
+
+подъём уровня от 1 % прибавки пара
+rise of the level from 1 % more steam
+
+Просадка, %
+Shrink, %
+
+снижение уровня от 1 % прибавки холодной воды
+fall of the level from 1 % more cold water
+
+Время вскипания, {u}
+Swell time, {u}
+
+за него набирается 63 % подъёма или просадки
+63 % of the swell or the shrink is reached in this time
+
+Нагрузка, %
+Load, %
+
+прибавка к начальной, 0 — нет
+change from the initial one, 0 — none
+
+Момент нагрузки, {u}
+Moment of the load, {u}
+
+Перепад на клапане, %
+Pressure drop across the valve, %
+
+изменение, 0 — нет
+change, 0 — none
+
+Момент перепада, {u}
+Moment of the pressure drop, {u}
+
+Каскад и упреждение
+Cascade and feedforward
+
+Схема регулятора
+Controller structure
+
+1 импульс
+1 element
+
+2 импульса
+2 elements
+
+3 импульса
+3 elements
+
+" role="group" aria-label="Схема регулятора
+" role="group" aria-label="Controller structure
+
+Каскад
+Cascade
+
+Расход растёт тем быстрее, чем больше открыт клапан (R = 50).
+The flow grows the faster the more the valve is open (R = 50).
+
+Отклонение после нагрузки
+Deviation after the load
+
+Отклонение после перепада
+Deviation after the pressure drop
+
+нагрузка
+load
+
+перепад
+pressure drop
+
+шкала ±
+scale ±
+
+Регулятор расхода: Kp =
+Flow controller: Kp =
+
+Упреждение:
+Feedforward:
+
+32767 (7FFF) это не измерение: обрыв, замыкание или ток выше предела. Ток до 3,6 мА или от 21 мА датчик выдаёт сам, когда нашёл у себя отказ.
+32767 (7FFF) is not a measurement: a break, a short circuit or a current above the limit. The transmitter itself gives up to 3.6 mA or from 21 mA when it finds its own failure.
+
+Pt100: лишний 1 Ом это около 2,6 °C. Два провода складывают сопротивление кабеля с датчиком, три исключают его при одинаковых жилах, четыре исключают всегда.
+Pt100: an extra 1 Ω is about 2.6 °C. Two wires add the resistance of the cable to the sensor, three remove it while the cores are equal, four always remove it.
+
+Термопара меряет разность температур. До шкафа ведут компенсационный кабель её типа, а модуль прибавляет температуру холодного спая.
+A thermocouple measures a difference of temperatures. A compensating cable of its type goes to the cabinet, and the module adds the temperature of the cold junction.
+
+Вход DC 24 V ждёт от датчика плюс: подходит PNP, а NPN коммутирует минус.
+A DC 24 V input expects plus from the sensor: PNP fits, NPN switches the minus.
+
+Горит ли светодиод канала, видно на модуле. Если горит, а в программе не то, смотрят адрес, Force и Cross-references.
+The module shows whether the channel LED is on. If it is on but the program differs, check the address, Force and Cross-references.
+
+Расход это корень из перепада: при 60 % расхода перепад 36 %. Корень извлекают один раз, в датчике или в программе.
+Flow is the root of the differential pressure: at 60 % flow it is 36 %. The root is taken once, in the transmitter or in the program.
+
+Уровень по давлению: 1 м воды это 9,81 кПа. На него влияют плотность, высота установки и минусовая линия.
+Level from pressure: 1 m of water is 9.81 kPa. Density, mounting height and the low-pressure leg affect it.
+
+IM, Y-Coupler и оба шинных модуля Y-Link берут из одной строки таблицы состава. Сверяют заказные номера, вид у модулей одинаковый.
+Take the IMs, the Y-Coupler and both bus modules of a Y-Link from one row of its parts table. Compare the order numbers, the modules look alike.
+
+Показание застыло на максимуме
+The reading is stuck at the maximum
+
+Давление на экране стоит на максимуме шкалы. Манометр на месте показывает 6 бар.
+The pressure on the screen stays at the top of the scale. The local gauge shows 6 bar.
+
+Датчик 0–10 бар, двухпроводный, питается от канала модуля ET 200SP. Wire break в канале включён.
+Transmitter 0–10 bar, two-wire, powered by the channel of an ET 200SP module. Wire break is enabled in the channel.
+
+Соседний канал того же модуля показывает верно.
+The next channel of the same module reads correctly.
+
+Утром площадку мыли из шланга.
+The area was washed with a hose this morning.
+
+32767 (7FFF): это признак ошибки, а не измерение.
+32767 (7FFF): this is an error sign, not a measurement.
+
+Сообщение канала в Diagnostic Buffer
+Message of the channel in the Diagnostic Buffer
+
+Дисплей погас.
+The display is dark.
+
+Ток на входе модуля
+Current at the module input
+
+Ноль.
+Zero.
+
+Питание датчика на клеммах модуля
+Transmitter supply at the module terminals
+
+23,8 В.
+23.8 V.
+
+То же питание при отключённом кабеле
+The same supply with the cable disconnected
+
+Осмотр кабеля и клеммной коробки
+Inspect the cable and the junction box
+
+Клеммы затянуты, внутри сухо, изоляция цела.
+The terminals are tight, it is dry inside, the insulation is intact.
+
+12 мА читаются как 13824.
+12 mA is read as 13824.
+
+Соединить клеммы датчика проволокой
+Bridge the transmitter terminals with a wire
+
+Сообщение Short-circuit.
+Short-circuit message.
+
+Это замыкание питания датчика, на мгновение оно искажает и соседние каналы. Канал проверяют калибратором.
+This short-circuits the transmitter supply and for a moment disturbs the neighbouring channels too. A channel is checked with a calibrator.
+
+Подставить в программе 6 бар
+Substitute 6 bar in the program
+
+На экране 6 бар.
+The screen shows 6 bar.
+
+Регулятор и защиты работают по выдуманному давлению и настоящего не видят.
+The controller and the protections work with an invented pressure and do not see the real one.
+
+Обрыв жилы
+Broken core
+
+В коробке из клеммы вышла жила «плюс».
+In the junction box the “plus” core has come out of its terminal.
+
+Модуль даёт питание, а тока нет: цепь разомкнута между модулем и датчиком.
+The module gives the supply but there is no current: the circuit is open between the module and the transmitter.
+
+Заделать жилу с наконечником, проверить остальные клеммы коробки. Аварии и защиты строить по признаку ошибки канала, а не по значению.
+Terminate the core with a ferrule and check the other terminals of the box. Build alarms and protections on the error sign of the channel, not on the value.
+
+Замыкание в кабеле
+Short circuit in the cable
+
+Жила «плюс» перетёрлась на вводе коробки и касается корпуса.
+The “plus” core is chafed at the box entry and touches the housing.
+
+Без кабеля питание на клеммах есть, с кабелем пропадает. Значит, замкнут кабель, а канал исправен.
+The supply is present without the cable and disappears with it. So the cable is shorted and the channel is healthy.
+
+Заменить повреждённый участок, поставить исправный кабельный ввод. Измерить изоляцию кабеля.
+Replace the damaged section, fit a sound cable gland. Measure the insulation of the cable.
+
+Датчик сообщает о своём отказе
+The transmitter reports its own failure
+
+31104, это 22,00 мА.
+31104, that is 22.00 mA.
+
+Новых сообщений нет.
+No new messages.
+
+Горит код отказа сенсора.
+It shows the code of a sensor failure.
+
+22,00 мА.
+22.00 mA.
+
+Петля цела, ток 22 мА задаёт сам датчик: так он сообщает, что измерению верить нельзя.
+The loop is intact, the transmitter itself sets 22 mA: this is how it says that the measurement cannot be trusted.
+
+Прочитать код в паспорте датчика, проверить мембрану и отбор давления. Обычно датчик меняют.
+Look up the code in the transmitter manual, check the diaphragm and the pressure tapping. Usually the transmitter is replaced.
+
+Неисправен канал модуля
+Faulty module channel
+
+Калибратор даёт 12 мА, а канал читает 32767.
+The calibrator gives 12 mA, the channel reads 32767.
+
+Питания нет и без кабеля, а ток от калибратора канал не видит. Соседние каналы работают, поэтому дело не в L+ модуля.
+There is no supply even without the cable, and the channel does not see the current of the calibrator. The neighbouring channels work, so L+ of the module is fine.
+
+Перевести датчик на свободный канал и поменять адрес в программе. Модуль заменить на ближайшей остановке.
+Move the transmitter to a spare channel and change the address in the program. Replace the module at the next shutdown.
+
+Показание дрожит
+The reading is noisy
+
+Расход на экране прыгает на ±4 % шкалы, клапан всё время дёргается.
+The flow on the screen jumps by ±4 % of the scale, the valve twitches all the time.
+
+Четырёхпроводный датчик 4–20 мА, модуль AI 8xU/I/RTD/TC ST. Раньше сигнал был ровным.
+Four-wire transmitter 4–20 mA, module AI 8xU/I/RTD/TC ST. The signal used to be steady.
+
+На прошлой неделе меняли модуль AI и заново заделывали кабели в шкафу.
+Last week the AI module was replaced and the cables in the cabinet were terminated again.
+
+Тогда же рядом с трассой поставили частотный преобразователь, а насос вернулся из ремонта.
+At the same time a frequency converter was installed next to the cable route, and the pump came back from repair.
+
+Значения скачут без видимого периода.
+The values jump without a visible period.
+
+Стоит ровно.
+Steady.
+
+Настройка канала в Device configuration
+Channel settings in Device configuration
+
+Дрожит так же.
+It is just as noisy.
+
+Экран кабеля
+Cable shield
+
+Зажат по окружности и у модуля, и у датчика.
+Clamped all round both at the module and at the transmitter.
+
+Осмотр трассы кабеля
+Inspect the cable route
+
+Сигнальный кабель лежит отдельно от силовых.
+The signal cable lies apart from the power cables.
+
+12 мА читаются ровно, 13824.
+12 mA is read steadily, 13824.
+
+Включить Smoothing Strong
+Set Smoothing to Strong
+
+Дрожь меньше, но показание отстаёт.
+Less noise, but the reading lags.
+
+Сглаживание прячет причину и задерживает сигнал на 32 цикла модуля. Быстрый контур от этого качается.
+Smoothing hides the cause and delays the signal by 32 module cycles. A fast loop starts to swing because of it.
+
+Отключить экран с обеих сторон
+Disconnect the shield at both ends
+
+Показание прыгает ещё сильнее.
+The reading jumps even more.
+
+Экран без земли помех не отводит.
+A shield without earth does not divert interference.
+
+Экран кабеля не подключён
+The cable shield is not connected
+
+У датчика зажат, а в шкафу отрезан и заизолирован.
+Clamped at the transmitter, but cut off and insulated in the cabinet.
+
+Датчик показывает ровно, помеха приходит по кабелю. Экран после переделки не подключили, и отводить её некуда.
+The transmitter shows a steady value, the interference comes through the cable. After the rework the shield was left unconnected, so nothing diverts it.
+
+Зажать экран по окружности на скобе у модуля. Siemens соединяет его с землёй с двух сторон, а при разных потенциалах прокладывает выравнивающий проводник.
+Clamp the shield all round on the bracket at the module. Siemens connects it to earth at both ends and, where the potentials differ, adds an equipotential bonding conductor.
+
+Силовой кабель рядом
+A power cable next to it
+
+Показание ровное.
+The reading is steady.
+
+Тридцать метров кабель лежит вплотную к кабелю двигателя.
+For thirty metres the cable lies right against the motor cable.
+
+Дрожь есть, только пока работает преобразователь. Его кабель двигателя излучает помеху в сигнальный.
+There is noise only while the converter runs. Its motor cable radiates into the signal cable.
+
+Развести кабели, пересекать их под прямым углом. К двигателю проложить экранированный кабель.
+Separate the cables and cross them at a right angle. Use a shielded cable to the motor.
+
+Не то подавление частоты сети
+Wrong mains frequency suppression
+
+Частота сети 50 Гц, а канал настроен на 400 Гц. Модуль меряет быстрее, но наводку от сети уже не подавляет.
+The mains frequency is 50 Hz, but the channel is set to 400 Hz. The module measures faster but no longer suppresses the mains interference.
+
+Поставить 50 Hz. После замены модуля сверять все параметры каналов с проектом.
+Set 50 Hz. After replacing a module compare all channel parameters with the project.
+
+Пульсирует сам расход
+The flow itself pulsates
+
+Ровная волна с периодом около 2 с.
+An even wave with a period of about 2 s.
+
+Прыгает так же, как на экране.
+Jumps just like the screen.
+
+Дисплей датчика прыгает вместе с экраном, значит, электрический сигнал верен. Пульсацию создаёт насос после ремонта.
+The transmitter display jumps together with the screen, so the electrical signal is correct. The pulsation comes from the pump after its repair.
+
+Проверить клапаны насоса и гаситель пульсаций. До ремонта поставить в датчике демпфирование, но не больше, чем нужно контуру.
+Check the pump valves and the pulsation damper. Until the repair set damping in the transmitter, but no more than the loop can take.
+
+Pt100 показывает больше
+Pt100 reads high
+
+Термометр на месте показывает 200 °C, на экране больше.
+The local thermometer shows 200 °C, the screen shows more.
+
+Pt100, модуль ET 200SP, кабель 100 м, медь 1,5 мм².
+Pt100, ET 200SP module, cable 100 m, copper 1.5 mm².
+
+Весной датчик заменили.
+The sensor was replaced in spring.
+
+Модуль AI тоже новый, проект для него загружали заново.
+The AI module is new too, the project was downloaded again for it.
+
+3-wire connection, Pt 100 standard, коэффициент 0,003851.
+3-wire connection, Pt 100 standard, coefficient 0.003851.
+
+Архив за неделю
+Archive of the week
+
+Ошибка одна и та же.
+The error is always the same.
+
+Бирка датчика
+Tag of the sensor
+
+Pt100, коэффициент 0,00385.
+Pt100, coefficient 0.00385.
+
+Сопротивление датчика в головке
+Resistance of the sensor in its head
+
+175,9 Ом, по таблице 200 °C.
+175.9 Ω, by the table 200 °C.
+
+Сопротивление жил кабеля
+Resistance of the cable cores
+
+Все жилы по 1,2 Ом.
+All cores 1.2 Ω each.
+
+Клеммы в головке датчика
+Terminals in the sensor head
+
+Чистые и затянуты.
+Clean and tight.
+
+Эталонный термометр в той же точке
+Reference thermometer at the same point
+
+На экране 200 °C.
+The screen shows 200 °C.
+
+Вычесть разницу в программе
+Subtract the difference in the program
+
+Экран и термометр сошлись.
+The screen and the thermometer agree.
+
+Поправка верна сегодня и в одной точке. Причина осталась, и о ней больше ничто не напомнит.
+The correction is right today and at one point. The cause is still there, and nothing will remind of it any more.
+
+Двухпроводный кабель без поправки
+Two-wire cable without compensation
+
+На экране 206 °C.
+The screen shows 206 °C.
+
+2-wire connection, Pt 100 standard, Conductor resistance 0 Ом.
+2-wire connection, Pt 100 standard, Conductor resistance 0 Ω.
+
+Жил две, каждая 1,2 Ом.
+There are two cores, 1.2 Ω each.
+
+Две жилы добавляют к датчику 2,3 Ом, это 6 °C. При двух проводах модуль не отличает кабель от датчика.
+Two cores add 2.3 Ω to the sensor, that is 6 °C. With two wires the module cannot tell the cable from the sensor.
+
+Проложить третью или четвёртую жилу. Если нельзя, измерить жилы и записать сумму в Conductor resistance.
+Run a third or a fourth core. If that is not possible, measure the cores and enter the sum in Conductor resistance.
+
+Плохой контакт в одной жиле
+Bad contact in one core
+
+Ошибка гуляет от 2 до 8 °C.
+The error wanders between 2 and 8 °C.
+
+Две жилы по 1,2 Ом, третья 3,5 Ом.
+Two cores 1.2 Ω each, the third one 3.5 Ω.
+
+Одна клемма окислилась, винт ослаб.
+One terminal is oxidised, its screw is loose.
+
+На экране 206 °C, при касании провода прыгает.
+The screen shows 206 °C and jumps when the wire is touched.
+
+Три провода исключают кабель, только пока жилы одинаковые. Лишние 2,3 Ом в одной из них модуль принимает за нагрев.
+Three wires remove the cable only while the cores are equal. The module takes the extra 2.3 Ω in one of them for heat.
+
+Зачистить или заменить клемму, затянуть винты. Четырёхпроводное подключение от такой ошибки избавляет.
+Clean or replace the terminal, tighten the screws. A four-wire connection has no such error.
+
+Датчик с другим коэффициентом
+Sensor with another coefficient
+
+На экране 203 °C.
+The screen shows 203 °C.
+
+Pt100, коэффициент 0,003916.
+Pt100, coefficient 0.003916.
+
+177,1 Ом, по таблице модуля 203 °C.
+177.1 Ω, by the table of the module 203 °C.
+
+Оба датчика называются Pt100 и при 0 °C равны, но растут по-разному. Чем горячее, тем больше ошибка.
+Both sensors are called Pt100 and are equal at 0 °C, but they grow differently. The hotter it is, the larger the error.
+
+Поставить датчик 0,00385 или выбрать в канале Temperature coefficient 0,003916.
+Fit a 0.00385 sensor or select Temperature coefficient 0.003916 in the channel.
+
+Ошибается местный термометр
+The local thermometer is wrong
+
+178,1 Ом, по таблице 206 °C.
+178.1 Ω, by the table 206 °C.
+
+Сопротивление датчика и показание сходятся, эталон подтверждает 206 °C. Местный термометр занижает.
+The resistance of the sensor and the reading agree, the reference confirms 206 °C. The local thermometer reads low.
+
+Заменить местный термометр и проверить, до дна ли гильзы он доходит. В канале ничего не менять.
+Replace the local thermometer and check that it reaches the bottom of the thermowell. Change nothing in the channel.
+
+Термопара показывает меньше
+The thermocouple reads low
+
+В печи 600 °C, так показывают две соседние термопары. Третья показывает меньше.
+The furnace is at 600 °C, two neighbouring thermocouples show it. The third one shows less.
+
+Она типа K. В коробке у печи 60 °C, в шкафу 30 °C.
+It is type K. 60 °C in the box at the furnace, 30 °C in the cabinet.
+
+На ремонте заменили кабель от коробки до шкафа.
+During the overhaul the cable from the box to the cabinet was replaced.
+
+Тогда же поставили новый модуль AI.
+A new AI module was fitted at the same time.
+
+Measuring range канала
+Measuring range of the channel
+
+Reference junction канала
+Reference junction of the channel
+
+Кабель до шкафа
+Cable to the cabinet
+
+Компенсационный, для типа K.
+Compensating cable for type K.
+
+Полярность на обоих концах кабеля
+Polarity at both ends of the cable
+
+Плюс к плюсу, минус к минусу.
+Plus to plus, minus to minus.
+
+Напряжение в коробке у печи
+Voltage in the box at the furnace
+
+22,47 мВ, столько и должно быть.
+22.47 mV, just as it should be.
+
+Напряжение на входе модуля
+Voltage at the module input
+
+23,70 мВ.
+23.70 mV.
+
+На экране 30 °C, как в шкафу.
+The screen shows 30 °C, as in the cabinet.
+
+Прибавить разницу в программе
+Add the difference in the program
+
+На экране 600 °C.
+The screen shows 600 °C.
+
+Поправка верна в одной точке. С другой температурой печи, коробки или шкафа ошибка вернётся.
+The correction is right at one point. With another temperature of the furnace, the box or the cabinet the error comes back.
+
+Заменить термопару
+Replace the thermocouple
+
+Печь пришлось охладить, а термопара была исправна.
+The furnace had to be cooled down, and the thermocouple was healthy.
+
+Холодный спай не учтён
+The cold junction is not compensated
+
+Она показывает 572 °C.
+It shows 572 °C.
+
+586 °C вместо 600 °C.
+586 °C instead of 600 °C.
+
+На экране 0 °C, хотя в шкафу 30 °C.
+The screen shows 0 °C, though the cabinet is at 30 °C.
+
+Термопара меряет разность со шкафом. Модуль считает, что в шкафу 0 °C, и теряет эти 30 °C. Ночью шкаф холоднее, и ошибка меньше.
+A thermocouple measures the difference to the cabinet. The module assumes 0 °C in the cabinet and loses these 30 °C. At night the cabinet is colder and the error is smaller.
+
+Выбрать Internal reference junction. Проверить перемычкой: экран показывает температуру шкафа.
+Select Internal reference junction. Check with a bridge: the screen shows the temperature of the cabinet.
+
+Обычный медный кабель
+Ordinary copper cable
+
+Она показывает 571 °C.
+It shows 571 °C.
+
+571 °C вместо 600 °C.
+571 °C instead of 600 °C.
+
+Обычный, обе жилы медные.
+An ordinary one, both cores are copper.
+
+22,47 мВ, столько же, сколько в коробке.
+22.47 mV, the same as in the box.
+
+По меди разница между коробкой и шкафом теряется: 60 − 30 = 30 °C. Компенсационный кабель добавил бы её.
+With copper the difference between the box and the cabinet is lost: 60 − 30 = 30 °C. A compensating cable would add it.
+
+Проложить компенсационный кабель для типа K. Медь можно вести только после холодного спая, если его температуру измеряют.
+Lay a compensating cable for type K. Copper is allowed only after the cold junction, if the temperature there is measured.
+
+Перепутаны жилы кабеля
+The cable cores are swapped
+
+Она показывает 542 °C.
+It shows 542 °C.
+
+543 °C вместо 600 °C.
+543 °C instead of 600 °C.
+
+Плюс и минус перепутаны и в коробке, и в шкафу.
+Plus and minus are swapped both in the box and in the cabinet.
+
+21,24 мВ, меньше, чем в коробке.
+21.24 mV, less than in the box.
+
+Две перестановки дают верный знак, поэтому показание похоже на правду. Но кабель теперь вычитает свои 30 °C, и ошибка двойная.
+Two swaps give the right sign, so the reading looks plausible. But now the cable subtracts its 30 °C, and the error is double.
+
+Поменять жилы на обоих концах. Цвета сверить со стандартом на кабеле: у IEC минус белый.
+Swap the cores at both ends. Compare the colours with the standard of the cable: with IEC the minus is white.
+
+В канале выбран другой тип
+Another type is selected in the channel
+
+Она показывает 461 °C.
+It shows 461 °C.
+
+Около 460 °C вместо 600 °C.
+About 460 °C instead of 600 °C.
+
+Напряжение верное, но модуль переводит его в градусы по таблице типа J, а там на градус приходится больше милливольт.
+The voltage is right, but the module converts it to degrees by the table of type J, where a degree takes more millivolts.
+
+Выбрать Type K. После замены модуля сверять Measuring range каждого канала.
+Select Type K. After replacing a module compare the Measuring range of every channel.
+
+Дискретный вход не меняется
+A digital input does not change
+
+Заслонка открыта, а в программе датчик положения даёт 0.
+The damper is open, but its position sensor reads 0 in the program.
+
+Трёхпроводный индуктивный датчик, модуль DI DC 24 V, вход I 2.3.
+Three-wire inductive sensor, module DI DC 24 V, input I 2.3.
+
+Датчик вчера заменили.
+The sensor was replaced yesterday.
+
+Вечером в контроллер загружали изменения проекта и проверяли блокировки.
+In the evening project changes were downloaded to the controller and the interlocks were tested.
+
+Светодиод на датчике
+LED on the sensor
+
+Горит.
+On.
+
+Светодиод канала на модуле
+Channel LED on the module
+
+Не горит.
+Off.
+
+Вход I 2.3 в Watch table
+Input I 2.3 in the Watch table
+
+Force не включён.
+Force is not active.
+
+Адрес модуля в Device configuration
+Module address in Device configuration
+
+Начальный адрес 2, как в таблице тегов.
+Start address 2, as in the tag table.
+
+Надпись на датчике
+Marking on the sensor
+
+24 В на датчике
+24 V at the sensor
+
+Напряжение на выходе датчика
+Voltage at the sensor output
+
+22,9 В.
+22.9 V.
+
+Напряжение на клемме входа
+Voltage at the input terminal
+
+Инвертировать сигнал в программе
+Invert the signal in the program
+
+В программе 1.
+1 in the program.
+
+Теперь обрыв провода выглядит как открытая заслонка, и блокировка не сработает.
+Now a broken wire looks like an open damper, and the interlock will not act.
+
+Заменить модуль DI
+Replace the DI module
+
+В программе по-прежнему 0.
+Still 0 in the program.
+
+Модуль был исправен. На время замены пропали все его входы.
+The module was healthy. All its inputs were lost during the replacement.
+
+Датчик NPN вместо PNP
+NPN sensor instead of PNP
+
+NPN соединяет выход с минусом, а входу нужны +24 В. Датчик срабатывает и светится, но вход этого не видит.
+NPN connects its output to the minus, but the input needs +24 V. The sensor switches and lights up, the input does not see it.
+
+Поставить датчик PNP. Перед заменой сверять тип, NO или NC и расстояние срабатывания.
+Fit a PNP sensor. Before replacing compare the type, NO or NC and the sensing distance.
+
+Нет питания датчика
+No supply at the sensor
+
+Ноль: сработал предохранитель.
+Zero: the fuse has blown.
+
+Предохранитель цепи датчиков сработал, поэтому датчик ничего не выдаёт. Модуль при этом исправен и питается отдельно.
+The fuse of the sensor circuit has blown, so the sensor gives nothing. The module is healthy and has its own supply.
+
+Найти замыкание в цепи датчиков и только потом менять предохранитель.
+Find the short circuit in the sensor circuit and only then replace the fuse.
+
+Обрыв сигнальной жилы
+Broken signal core
+
+На выходе датчика 22,9 В, а на клемме входа ноль. Напряжение теряется в кабеле между ними.
+22.9 V at the sensor output, but zero at the input terminal. The voltage is lost in the cable between them.
+
+Найти обрыв: разъём датчика, коробка, клеммы шкафа. Чтобы модуль сам замечал обрыв, нужны канал с Wire break и ток покоя датчика.
+Find the break: sensor connector, junction box, cabinet terminals. For the module to notice a break itself, it takes a channel with Wire break and the quiescent current of the sensor.
+
+Адрес в программе не тот
+Wrong address in the program
+
+0, зато 1 у I 3.3.
+0, but 1 at I 3.3.
+
+Начальный адрес 3, а тег стоит на I 2.3.
+Start address 3, while the tag is at I 2.3.
+
+Модуль сигнал видит, но после изменения проекта его адреса начинаются с байта 3. Программа читает соседний адрес.
+The module sees the signal, but after the project change its addresses start at byte 3. The program reads the neighbouring address.
+
+Вернуть модулю адрес 2 или исправить таблицу тегов, затем скомпилировать и загрузить весь проект.
+Return address 2 to the module or correct the tag table, then compile and download the whole project.
+
+Вход держит Force
+Force holds the input
+
+I 2.3:P принудительно 0.
+I 2.3:P is forced to 0.
+
+После проверки блокировок Force не сняли. Он действует и тогда, когда TIA Portal уже отключён.
+Force was not removed after the interlock test. It stays active even when TIA Portal is already disconnected.
+
+Убедиться, что механизм не стронется, и снять командой Stop forcing. Каждый Force записывать в журнал.
+Make sure that the machine will not start and remove it with the Stop forcing command. Log every Force.
+
+Выход включён, клапан стоит
+The output is on, the valve does not move
+
+Команда открыть клапан на экране есть, клапан закрыт.
+The command to open the valve is on the screen, the valve is closed.
+
+Выход Q 4.1 модуля DQ 24 В включает реле, реле подаёт 230 В на соленоид.
+Output Q 4.1 of a 24 V DQ module switches a relay, the relay feeds 230 V to the solenoid.
+
+В соседнем шкафу сегодня работали электрики.
+Electricians worked in the next cabinet today.
+
+Утром в контроллер загрузили новую версию программы.
+A new version of the program was downloaded to the controller this morning.
+
+Выход Q 4.1 в Watch table
+Output Q 4.1 in the Watch table
+
+Светодиоды модуля DQ
+LEDs of the DQ module
+
+DIAG и PWR зелёные, у канала горит зелёный.
+DIAG and PWR are green, the channel is green.
+
+Новых сообщений о модуле нет.
+No new messages about the module.
+
+Cross-references выхода
+Cross-references of the output
+
+Выход записывается в одном месте.
+The output is written in one place.
+
+Напряжение на катушке реле
+Voltage at the relay coil
+
+23,7 В, реле притянуто.
+23.7 V, the relay is energised.
+
+Сопротивление отключённой катушки
+Resistance of the disconnected coil
+
+650 Ом, как в паспорте.
+650 Ω, as in the data sheet.
+
+Напряжение на соленоиде
+Voltage at the solenoid
+
+230 В.
+230 V.
+
+Включить выход через Force
+Switch the output on with Force
+
+Force включён, клапан стоит.
+Force is active, the valve does not move.
+
+Force идёт мимо блокировок программы и остаётся после отключения TIA Portal.
+Force bypasses the interlocks of the program and stays after TIA Portal is disconnected.
+
+Заменить модуль DQ
+Replace the DQ module
+
+Клапан стоит.
+The valve does not move.
+
+Модуль был исправен. На время замены отключились все его выходы.
+The module was healthy. All its outputs were off during the replacement.
+
+Нет L+ у модуля
+No L+ at the module
+
+PWR не горит, DIAG мигает красным.
+PWR is off, DIAG flashes red.
+
+Supply voltage missing у модуля DQ.
+Supply voltage missing at the DQ module.
+
+Ноль, реле отпущено.
+Zero, the relay is released.
+
+Контроллер выход включает, но модулю нечем питать нагрузку: сработал автомат L+.
+The controller switches the output on, but the module has nothing to feed the load with: the L+ circuit breaker has tripped.
+
+Найти, почему сработал автомат, вернуть L+. Диагностику L+ оставить включённой.
+Find out why the breaker tripped and restore L+. Leave the L+ diagnostics enabled.
+
+Замыкание в цепи катушки
+Short circuit in the coil circuit
+
+DIAG мигает красным, у канала горит красный.
+DIAG flashes red, the channel is red.
+
+Short-circuit у канала Q 4.1.
+Short-circuit at channel Q 4.1.
+
+Около нуля, реле отпущено.
+About zero, the relay is released.
+
+1 Ом: пробит диод на катушке.
+1 Ω: the diode on the coil has broken down.
+
+Диод на катушке пробит и замыкает выход. Модуль ограничивает ток и сообщает Short-circuit.
+The diode on the coil has broken down and shorts the output. The module limits the current and reports Short-circuit.
+
+Заменить реле вместе с диодом, проверить провод. Модуль менять не нужно, защита электронная.
+Replace the relay together with the diode, check the wire. The module can stay, its protection is electronic.
+
+Выход сбрасывает другая часть программы
+Another part of the program resets the output
+
+0, хотя команда приходит.
+0, although the command arrives.
+
+DIAG и PWR зелёные, канал не горит.
+DIAG and PWR are green, the channel is off.
+
+Выход записывают два блока, последний пишет 0.
+Two blocks write the output, the last one writes 0.
+
+Первый блок пишет 1, второй позже в том же цикле пишет 0. На модуль уходит последнее значение.
+The first block writes 1, the second one writes 0 later in the same cycle. The last value goes to the module.
+
+Оставить одно место записи, остальные условия собрать перед ним. Перед загрузкой смотреть Cross-references.
+Keep one place that writes the output and collect the other conditions before it. Look at Cross-references before a download.
+
+Контакт реле не проводит
+The relay contact does not conduct
+
+Ноль, хотя 230 В до контакта реле есть.
+Zero, although 230 V reaches the relay contact.
+
+Реле притянуто, 230 В приходит на контакт и дальше не идёт: контакт подгорел.
+The relay is energised, 230 V reaches the contact and goes no further: the contact is burnt.
+
+Заменить реле, сверить ток контакта с соленоидом и гашение на нём. Поставить контроль положения клапана, если его нет.
+Replace the relay, compare the contact rating with the solenoid and check the suppressor on it. Add position feedback of the valve if there is none.
+
+Заклинил клапан
+The valve is jammed
+
+До соленоида всё исправно: на нём 230 В. Клапан не идёт и от ручного дублёра, значит, дело в нём самом или в подаче воздуха.
+Everything is fine up to the solenoid: it has 230 V. The valve does not follow the manual override either, so the fault is in the valve or in its air supply.
+
+Проверить давление воздуха, шток и сальник. Электрическую часть не трогать.
+Check the air pressure, the stem and the packing. Leave the electrical part alone.
+
+Расход по перепаду неверный
+Flow from differential pressure is wrong
+
+Переносной расходомер показывает 60 т/ч, на экране другое число.
+A portable flow meter shows 60 t/h, the screen shows another number.
+
+Диафрагма: шкала 0–100 т/ч, при 100 т/ч перепад 25 кПа. Датчик перепада 4–20 мА.
+Orifice plate: scale 0–100 t/h, at 100 t/h the differential pressure is 25 kPa. Transmitter 4–20 mA.
+
+Датчик перепада недавно заменили, программу после этого правили.
+The transmitter was replaced recently, the program was changed after that.
+
+Диафрагму осматривали год назад.
+The orifice plate was inspected a year ago.
+
+9953, это 9,76 мА.
+9953, that is 9.76 mA.
+
+Перепад на дисплее датчика
+Differential pressure on the transmitter display
+
+9,0 кПа.
+9.0 kPa.
+
+0–25 кПа, линейная.
+0–25 kPa, linear.
+
+Расчёт расхода в программе
+Flow calculation in the program
+
+Корень есть, шкала 0–100 т/ч.
+With the root, scale 0–100 t/h.
+
+Архив при 30 т/ч
+Archive at 30 t/h
+
+Вентильный блок датчика
+Valve manifold of the transmitter
+
+Уравнительный вентиль закрыт, два других открыты.
+The equalising valve is closed, the other two are open.
+
+Подобрать множитель в программе
+Find a factor in the program
+
+На экране 60 т/ч.
+The screen shows 60 t/h.
+
+Показание подогнали в одной точке, а причина осталась.
+The reading was fitted at one point, the cause is still there.
+
+Заменить датчик перепада
+Replace the differential pressure transmitter
+
+Датчик был исправен, а контур час стоял без измерения.
+The transmitter was healthy, and the loop had no measurement for an hour.
+
+Корень извлекают дважды
+The root is taken twice
+
+На экране 77 т/ч.
+The screen shows 77 t/h.
+
+16589, это 13,60 мА.
+16589, that is 13.60 mA.
+
+0–25 кПа, с корнем.
+0–25 kPa, square root.
+
+Экран показывал 55 т/ч.
+The screen showed 55 t/h.
+
+Датчик уже извлёк корень и выдал 60 %, программа извлекла второй: √0,60 = 0,77. Чем меньше расход, тем сильнее завышение.
+The transmitter has already taken the root and given 60 %, the program takes a second one: √0.60 = 0.77. The smaller the flow, the more it is overstated.
+
+Оставить один корень. Записать в паспорте контура, где он извлекается.
+Keep one root. Write down in the loop sheet where it is taken.
+
+Корень нигде не извлекают
+The root is not taken anywhere
+
+На экране 36 т/ч.
+The screen shows 36 t/h.
+
+Корня нет, шкала 0–100 т/ч.
+No root, scale 0–100 t/h.
+
+Экран показывал 9 т/ч.
+The screen showed 9 t/h.
+
+Перепад 36 % показывают как 36 % расхода. На самом деле расход равен корню: √0,36 = 0,60.
+36 % of the differential pressure is shown as 36 % of the flow. In fact the flow equals the root: √0.36 = 0.60.
+
+Извлечь корень в программе или включить его в датчике, но только в одном месте. Около нуля ввести отсечку.
+Take the root in the program or switch it on in the transmitter, but only in one place. Add a cut-off near zero.
+
+Диапазон датчика не из расчёта
+The transmitter range does not match the calculation
+
+На экране 75 т/ч.
+The screen shows 75 t/h.
+
+15552, это 13,00 мА.
+15552, that is 13.00 mA.
+
+0–16 кПа, линейная.
+0–16 kPa, linear.
+
+Экран показывал 38 т/ч.
+The screen showed 38 t/h.
+
+Перепад 9 кПа это 36 % от 25 кПа, но 56 % от 16 кПа. Поэтому расход всегда завышен в 1,25 раза.
+9 kPa is 36 % of 25 kPa, but 56 % of 16 kPa. So the flow is always 1.25 times too high.
+
+Поставить в датчике 0–25 кПа из расчёта диафрагмы, проверить ноль и середину шкалы.
+Set 0–25 kPa in the transmitter as calculated for the orifice, check zero and mid-scale.
+
+Пропускает уравнительный вентиль
+The equalising valve leaks
+
+На экране 40 т/ч.
+The screen shows 40 t/h.
+
+4424, это 6,56 мА.
+4424, that is 6.56 mA.
+
+4,0 кПа, а при 60 т/ч должно быть 9,0 кПа.
+4.0 kPa, while at 60 t/h it should be 9.0 kPa.
+
+Экран показывал 20 т/ч.
+The screen showed 20 t/h.
+
+Уравнительный вентиль закрыт не до конца.
+The equalising valve is not fully closed.
+
+Плюсовая и минусовая линии соединены через вентиль, и часть перепада теряется. Датчик верно показывает то, что до него дошло.
+The high and low sides are connected through the valve, and part of the differential pressure is lost. The transmitter correctly shows what reaches it.
+
+Закрыть вентиль до упора. Если перепад не вырос, заменить вентильный блок и проверить импульсные линии.
+Close the valve fully. If the differential pressure does not rise, replace the manifold and check the impulse lines.
+
+Уровень по давлению неверный
+Level from pressure is wrong
+
+В уровнемерном стекле 2,0 м, на экране другое число.
+The sight glass shows 2.0 m, the screen shows another number.
+
+Закрытая ёмкость под давлением. Датчик перепада, шкала 0–4 м воды, минусовая линия сверху должна быть сухой.
+A closed vessel under pressure. Differential pressure transmitter, scale 0–4 m of water, the low-pressure leg from the top should be dry.
+
+Датчик после ремонта поставили на новую стойку.
+After a repair the transmitter was put on a new stand.
+
+На прошлой неделе в ёмкости сменили продукт, а ночью было холодно.
+Last week the product in the vessel was changed, and the night was cold.
+
+Архив, когда в стекле был 1,0 м
+Archive from when the glass showed 1.0 m
+
+Тренды уровня и давления в ёмкости
+Trends of the level and of the vessel pressure
+
+Уровень от давления не зависит.
+The level does not depend on the pressure.
+
+Плотность продукта
+Density of the product
+
+1000 кг/м³, как в расчёте.
+1000 kg/m³, as in the calculation.
+
+Диапазон и высота установки датчика
+Range and mounting height of the transmitter
+
+Диапазон 0–39,2 кПа, датчик на уровне нижнего отбора.
+Range 0–39.2 kPa, the transmitter is level with the lower tapping.
+
+Вентили импульсных линий
+Valves of the impulse lines
+
+На обеих линиях открыты.
+Open on both lines.
+
+Линия сухая.
+The leg is dry.
+
+На экране 2,0 м.
+The screen shows 2.0 m.
+
+Подгонка по одной точке прячет причину. Ноль сдвигают только на рассчитанную высоту установки.
+Fitting at one point hides the cause. The zero is shifted only by the calculated mounting height.
+
+Заменить датчик
+Replace the transmitter
+
+Датчик был исправен, а ёмкость час работала без измерения уровня.
+The transmitter was healthy, and the vessel ran for an hour without a level measurement.
+
+Другая плотность продукта
+Another density of the product
+
+На экране 1,7 м.
+The screen shows 1.7 m.
+
+16,7 кПа.
+16.7 kPa.
+
+Экран показывал 0,85 м.
+The screen showed 0.85 m.
+
+850 кг/м³, а в расчёте 1000 кг/м³.
+850 kg/m³, but 1000 kg/m³ in the calculation.
+
+Датчик меряет давление столба, а не высоту. Продукт легче воды на 15 %, на столько же занижен и уровень при любом заполнении.
+The transmitter measures the pressure of the column, not its height. The product is 15 % lighter than water, and the level is that much too low at any filling.
+
+Пересчитать диапазон под 850 кг/м³. Если продукты меняются, вводить плотность в расчёт.
+Recalculate the range for 850 kg/m³. If the products change, use the density in the calculation.
+
+Конденсат в минусовой линии
+Condensate in the low-pressure leg
+
+На экране 1,2 м.
+The screen shows 1.2 m.
+
+11,8 кПа.
+11.8 kPa.
+
+Экран показывал 0,2 м.
+The screen showed 0.2 m.
+
+Вышла вода, столб был около 0,8 м.
+Water came out, the column was about 0.8 m.
+
+Вода в минусовой линии давит на датчик с другой стороны и вычитает свои 0,8 м при любом уровне.
+Water in the low-pressure leg presses on the other side of the transmitter and subtracts its 0.8 m at any level.
+
+Слить воду, поставить конденсатосборник или обогрев. Если пар конденсируется всегда, линию заполняют и пересчитывают диапазон.
+Drain the water, fit a condensate pot or heating. If vapour always condenses, the leg is kept filled and the range is recalculated.
+
+Высота установки не учтена
+The mounting height is not considered
+
+На экране 2,5 м.
+The screen shows 2.5 m.
+
+24,5 кПа.
+24.5 kPa.
+
+Экран показывал 1,5 м.
+The screen showed 1.5 m.
+
+Диапазон 0–39,2 кПа, датчик на 0,5 м ниже отбора.
+Range 0–39.2 kPa, the transmitter is 0.5 m below the tapping.
+
+Датчик стоит ниже отбора, и к уровню добавляется столб в импульсной линии: 0,5 м, или 4,9 кПа, при любом уровне.
+The transmitter is below the tapping, and the column in the impulse line is added to the level: 0.5 m, or 4.9 kPa, at any level.
+
+Сместить диапазон на высоту установки: 4,9–44,1 кПа. Проверить показание на пустой ёмкости.
+Shift the range by the mounting height: 4.9–44.1 kPa. Check the reading with an empty vessel.
+
+Закрыта минусовая линия
+The low-pressure line is closed
+
+Экран показывал 1,0 м, давление в ёмкости было ниже.
+The screen showed 1.0 m, the vessel pressure was lower.
+
+Уровень на экране повторяет давление, а в стекле стоит.
+The level on the screen follows the pressure, while the glass stays the same.
+
+Вентиль минусовой линии закрыт.
+The valve of the low-pressure line is closed.
+
+Датчик не видит давления над продуктом и прибавляет его рост к уровню: 5 кПа это лишние 0,5 м.
+The transmitter does not see the pressure above the product and adds its rise to the level: 5 kPa is an extra 0.5 m.
+
+Перевести контур в MAN, открыть вентиль, сверить со стеклом. Проверить порядок включения датчика после ремонта.
+Put the loop in MAN, open the valve, compare with the glass. Check the order of putting the transmitter into service after a repair.
+
+Устройство за Y-Link не читается
+A device behind the Y-Link cannot be read
+
+S7-400H и Y-Link с парой IM 153-2. Питание есть, оба устройства за Y-Link недоступны.
+S7-400H and a Y-Link with a pair of IM 153-2. The supply is present, both devices behind the Y-Link are unavailable.
+
+IM 153-2 и шинные модули новые, вчера их взяли со склада.
+The IM 153-2 and the bus modules are new, they came from the store yesterday.
+
+Неисправен Y-Coupler
+Faulty Y-Coupler
+
+Заменить Y-Coupler. Если бы не помогло, следующим подставляют шинный модуль BM Y-Coupler.
+Replace the Y-Coupler. If that had not helped, the BM Y-Coupler bus module would be swapped next.
+
+Шинный модуль не той версии
+Bus module of the wrong version
+
+Под парой IM 153-2 стоит BM IM/IM 6ES7195-7HE80-0XA0, а нужен 6ES7195-7HD80-0XA0.
+Under the pair of IM 153-2 there is a BM IM/IM 6ES7195-7HE80-0XA0, but 6ES7195-7HD80-0XA0 is needed.
+
+Шинный модуль 7HE80 от старого Y-Link с парой IM 157. Снаружи они похожи, а с IM 153-2 работает только 7HD80.
+The 7HE80 bus module belongs to an old Y-Link with a pair of IM 157. They look alike, but IM 153-2 works only with 7HD80.
+
+Поставить BM IM/IM 6ES7195-7HD80-0XA0. Комплект собирать по таблице состава Y-Link и сверять каждый заказной номер.
+Fit a BM IM/IM 6ES7195-7HD80-0XA0. Put the set together by the parts table of the Y-Link and compare every order number.
+
+Калибратор вместо датчика (MAN)
+Calibrator instead of the transmitter (MAN)
+
+Калибратор вместо кабеля (MAN)
+Calibrator instead of the cable (MAN)
+
+Перемычка на вход (MAN)
+Bridge on the input (MAN)
+
+Ноль датчика (MAN)
+Transmitter zero (MAN)
+
+Дренаж минусовой линии (MAN)
+Drain of the low-pressure leg (MAN)
+
+Уравнительный вентиль открыт: 0,0 кПа и 4,00 мА.
+Equalising valve open: 0.0 kPa and 4.00 mA.
+
+Уравнительный вентиль открыт: 0,0 кПа.
+Equalising valve open: 0.0 kPa.
+
+Архив: ночь, шкаф 15 °C, коробка 45 °C
+Archive: night, cabinet 15 °C, box 45 °C
+
+Сдвинуть ноль по стеклу
+Shift the zero to match the glass
+
+Ручной дублёр клапана
+Manual override of the valve
+
+С согласия технолога: клапан открылся.
+Agreed with the process engineer: the valve opened.
+
+С согласия технолога: клапан не двигается и вручную.
+Agreed with the process engineer: the valve does not move by hand either.
+
+Ноль, а на выходе датчика 22,9 В.
+Zero, but 22.9 V at the sensor output.
+
+Клапан открылся.
+The valve opened.
+
+Архив при остановленном приводе
+Archive with the drive stopped
+
+Диапазон и корень в датчике
+Range and root in the transmitter
+
+Магазин 175,9 Ом вместо датчика (MAN)
+Decade box 175.9 Ω for the sensor (MAN)
+
+AI 4xI 2-/4-wire ST, AI 4xRTD/TC 2-/3-/4-wire HF, DI 8x24VDC HF и DQ 8x24VDC/0.5A HF: светодиоды, Wire break, Short-circuit, Supply voltage missing, Conductor resistance. Cable shielding: экран соединяют с землёй с двух сторон.
+AI 4xI 2-/4-wire ST, AI 4xRTD/TC 2-/3-/4-wire HF, DI 8x24VDC HF and DQ 8x24VDC/0.5A HF: LEDs, Wire break, Short-circuit, Supply voltage missing, Conductor resistance. Cable shielding: the shield is earthed at both ends.
+
+Какой шинный модуль подходит к паре IM 153-2.
+Which bus module fits a pair of IM 153-2.
+
+Песочница
+Sandbox
+
+2.1.10.8 и 21.8: упреждение, среди примеров уровень в барабане и теплообменник. 21.17 и 21.44.3: каскад.
+2.1.10.8 and 21.8: feedforward, with a drum level and a heat exchanger among the examples. 21.17 and 21.44.3: cascade.
+
+Рисунки 7 и 8: уровень после скачка пара и воды, в том числе набухание. По ним подобран вид модели барабана, числа в ней типовые.
+Figures 7 and 8: the level after a step of steam and water, including the swell. The shape of the drum model follows them, its numbers are typical.

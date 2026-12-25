@@ -2548,6 +2548,20 @@ select.usel {
 #train #trItems .choice {
   min-height: 72px;
 }
+#trItems summary {
+  padding: 13px 14px;
+  font-size: 1rem;
+}
+#trItems summary span {
+  flex: 1;
+}
+#trItems summary small {
+  white-space: nowrap;
+}
+#trItems .acc-body {
+  padding: 0 10px 10px;
+  gap: 8px;
+}
 .checks .btn {
   min-height: 54px;
   text-wrap: balance;
@@ -3858,8 +3872,8 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
     <details class="acc"><summary><span>Complex control schemes<small>Cascade, feedforward, Smith predictor, gain scheduling</small></span></summary><div class="acc-body">
       
   <div class="grid g3">
-    <div class="card"><h4>Cascade</h4><p>The inner loop (for example, steam flow) rejects its own disturbances before they reach the main variable (temperature). The inner loop must be 3–5 times faster. Tune from the inside out; the inner loop is often P or PI with a high K<sub>p</sub>.</p></div>
-    <div class="card"><h4>Feedforward</h4><p>A measured disturbance is compensated before it affects PV: u<sub>ff</sub> = −(G<sub>d</sub>/G<sub>p</sub>)·d. A static gain and a lead/lag block are usually enough. PID then corrects the rest.</p></div>
+    <div class="card" data-show="exch"><h4>Cascade</h4><p>The inner loop (for example, steam flow) rejects its own disturbances before they reach the main variable (temperature). The inner loop must be 3–5 times faster. Tune from the inside out; the inner loop is often P or PI with a high K<sub>p</sub>.</p></div>
+    <div class="card" data-show="drum"><h4>Feedforward</h4><p>A measured disturbance is compensated before it affects PV: u<sub>ff</sub> = −(G<sub>d</sub>/G<sub>p</sub>)·d. A static gain and a lead/lag block are usually enough. PID then corrects the rest.</p></div>
     <div class="card"><h4>Smith predictor</h4><p>For processes with L &gt; T. A model without dead time is placed in the feedback, and the controller is tuned as for a process without dead time. Needs an accurate estimate of L: an error of 20–30 % already makes it noticeably worse.</p></div>
     <div class="card"><h4>Gain scheduling</h4><p>A table of K<sub>p</sub>, T<sub>i</sub>, T<sub>d</sub> by operating point: load, flow, valve position. Between the points the parameters are interpolated. This is the classic solution for nonlinear valves and pH.</p></div>
     <div class="card"><h4>Ratio and override</h4><p>A ratio controller keeps the proportion of flows. Min/max selectors switch control between controllers when limits are exceeded. Each controller needs its own anti-windup with external feedback.</p></div>
@@ -5817,6 +5831,12 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
         <p>7.4: replacing the IM 153-2.</p></li>
       <li><b>TIA Portal Information System</b><span>STEP 7 online help, version V21.1, 11/2026</span>
         <p>LOOP instruction of S7-300 and S7-400: a counter equal to zero. ET 200SP collection: what a reset to factory settings deletes.</p></li>
+      <li><b>Analog input module AI 8xU/I/RTD/TC ST</b><span>Equipment Manual, 11/2026, A5E03484864-AF, <a href="https://support.industry.siemens.com/cs/ww/en/view/59193205" target="_blank" rel="noopener">SIOS 59193205</a></span>
+        <p>4.2: Smoothing, Interference frequency suppression, Reference junction, Temperature coefficient.</p></li>
+      <li><b>ET 200SP Manual Collection</b><span>TIA Portal online help, 12/2026</span>
+        <p>AI 4xI 2-/4-wire ST, AI 4xRTD/TC 2-/3-/4-wire HF, DI 8x24VDC HF and DQ 8x24VDC/0.5A HF: LEDs, Wire break, Short-circuit, Supply voltage missing, Conductor resistance. Cable shielding: the shield is earthed at both ends.</p></li>
+      <li><b>How is the Y link structured?</b><span>FAQ, <a href="https://support.industry.siemens.com/cs/ww/en/view/43688632" target="_blank" rel="noopener">SIOS 43688632</a></span>
+        <p>Which bus module fits a pair of IM 153-2.</p></li>
     </ul>
     <p class="note">LEDs, codes and buffer events are taken from the documents of “Diagnostics” and “Error codes”. The situations themselves are for training, the minutes of the checks are nominal.</p>
   </div>
@@ -5964,6 +5984,15 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
     </ul>
   </div>
   <div class="card">
+    <h3>Sandbox</h3>
+    <ul class="docs">
+      <li><b>PCS 7 Advanced Process Library (V9.0 SP1)</b><span>Function Manual, 12/2017, A5E39147331-AB, <a href="https://support.industry.siemens.com/cs/ww/en/view/109754967" target="_blank" rel="noopener">SIOS 109754967</a></span>
+        <p>2.1.10.8 and 21.8: feedforward, with a drum level and a heat exchanger among the examples. 21.17 and 21.44.3: cascade.</p></li>
+      <li><b>Drum-Boiler Dynamics</b><span>Åström, Bell, TFRT-7577, Lund Institute of Technology, 1998, <a href="https://lup.lub.lu.se/search/files/4879107/8727216.pdf" target="_blank" rel="noopener">lup.lub.lu.se</a></span>
+        <p>Figures 7 and 8: the level after a step of steam and water, including the swell. The shape of the drum model follows them, its numbers are typical.</p></li>
+    </ul>
+  </div>
+  <div class="card">
     <h3>Where to enter in Siemens</h3>
     <ul class="docs">
       <li><b>S7-1200, S7-1500 PID control</b><span>Function Manual, 09/2016, A5E35300227-AB, <a href="https://support.industry.siemens.com/cs/ww/en/view/108210036" target="_blank" rel="noopener">SIOS 108210036</a></span>
@@ -6055,7 +6084,7 @@ select {
   padding: 12px var(--gr) 32px var(--gl);
   display: grid;
   grid-template-columns: minmax(0, 360px) minmax(0, 1fr);
-  grid-template-rows: auto auto 1fr;
+  grid-template-rows: repeat(3, auto) 1fr;
   gap: 12px 16px;
   align-items: start;
 }
@@ -6066,7 +6095,7 @@ select {
 }
 .chart {
   grid-column: 2;
-  grid-row: 1 / 4;
+  grid-row: 1 / 5;
   position: sticky;
   top: calc(61px + env(safe-area-inset-top, 0px));
 }
@@ -6173,8 +6202,39 @@ select {
 .solo .ob {
   display: none !important;
 }
+/* Long names in narrow columns */
+#k3m label {
+  font-size: clamp(13px, 3.9vw, 15px);
+  white-space: nowrap;
+}
+.solo #k3m label {
+  font-size: clamp(13px, 4.3vw, 1.05rem);
+}
+.sch .seg button {
+  font-size: clamp(13px, 3.6vw, 0.9rem);
+  padding-inline: 2px;
+}
 .solo .st.a {
   border-left: 1px solid var(--edge);
+}
+/* The structure of the controller, a row for A and a row for B */
+.sch {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr);
+  gap: 6px 8px;
+  align-items: center;
+}
+.solo .sch {
+  grid-template-columns: minmax(0, 1fr);
+}
+.sch .two {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.sch .key {
+  text-align: center;
+  font-weight: 600;
 }
 .see {
   color: var(--muted);
@@ -6329,7 +6389,8 @@ select {
   line-height: 1.3;
   min-height: 1.3em;
 }
-.solo-row {
+.solo-row,
+.pult:has(#supBox:not([hidden])) > :first-child {
   grid-column: 1 / -1;
 }
 .st:has(input:disabled) {
@@ -6382,14 +6443,14 @@ select {
   grid-template-columns: minmax(0, 1fr);
 }
 .mim.one > div {
-  grid-template: auto auto auto 1fr / 200px minmax(0, 1fr);
+  grid-template: repeat(4, auto) 1fr / 200px minmax(0, 1fr);
 }
 .mim.one > div + div,
 .mim.one .hd span {
   display: none;
 }
 .mim.one .pic {
-  grid-area: 1 / 1 / 5 / 2;
+  grid-area: 1 / 1 / 6 / 2;
   height: 126px;
 }
 .mim.one small {
@@ -6413,6 +6474,10 @@ select {
   fill: var(--soft);
   stroke: var(--edge);
   stroke-width: 2;
+}
+/* Cuts the water off at the round corners of the drum */
+.pic .cut {
+  fill: var(--card);
 }
 .pic .fl {
   stroke: var(--muted);
@@ -6810,6 +6875,10 @@ textarea {
   .mim.one small {
     font-size: min(0.88rem, 4vw);
   }
+  .mim.one:has([data-f2]:not(:empty)) small {
+    font-size: 13px;
+    line-height: 1.25;
+  }
   #cv {
     height: 200px;
   }
@@ -6868,6 +6937,7 @@ textarea {
   <section class="card coef" aria-label="Parameters">
     <h2 class="sr">Parameters</h2>
     <div class="top"><select id="pick" aria-label="Process"></select><button class="btn link" type="button" id="back" aria-label="Reset: return to the initial parameters" hidden>Reset</button><button class="btn" type="button" id="cmp" title="Show a second tuning on the same process">Compare</button></div>
+    <div class="sch" id="sch" hidden></div>
     <div class="k3" id="k3"></div>
   </section>
 
@@ -6883,9 +6953,12 @@ textarea {
     <p class="info" id="info" hidden></p>
   </section>
 
+  <section class="card coef" id="loop2" aria-label="Flow controller and feedforward" hidden><div class="k3" id="k3m"></div></section>
+
   <section class="card pult" id="pult" aria-label="Setpoint, disturbance and mode">
     <div><label for="lv-sp">Setpoint, %</label><div class="st"><button type="button" data-lv="sp" data-d="-1" aria-label="Less: Setpoint, %">−</button><input id="lv-sp" data-lvf="sp" type="text" inputmode="decimal" autocomplete="off"><button type="button" data-lv="sp" data-d="1" aria-label="More: Setpoint, %">+</button></div><small id="lh-sp"></small></div>
-    <div><label for="lv-d">Disturbance, %</label><div class="st"><button type="button" data-lv="d" data-d="-1" aria-label="Less: Disturbance, %">−</button><input id="lv-d" data-lvf="d" type="text" inputmode="decimal" autocomplete="off"><button type="button" data-lv="d" data-d="1" aria-label="More: Disturbance, %">+</button></div><small id="lh-d"></small></div>
+    <div><label for="lv-d" id="ll-d">Disturbance, %</label><div class="st"><button type="button" data-lv="d" data-d="-1" aria-label="Less: Disturbance, %">−</button><input id="lv-d" data-lvf="d" type="text" inputmode="decimal" autocomplete="off"><button type="button" data-lv="d" data-d="1" aria-label="More: Disturbance, %">+</button></div><small id="lh-d"></small></div>
+    <div id="supBox" hidden><label for="lv-d2">Pressure drop, %</label><div class="st"><button type="button" data-lv="d2" data-d="-1" aria-label="Decrease: Pressure drop, %">−</button><input id="lv-d2" data-lvf="d2" type="text" inputmode="decimal" autocomplete="off"><button type="button" data-lv="d2" data-d="1" aria-label="Increase: Pressure drop, %">+</button></div><small id="lh-d2"></small></div>
     <div class="seg" role="group" aria-label="Controller mode" id="lvm"><button type="button" data-v="auto">Auto</button><button type="button" data-v="man">Manual</button></div>
     <div class="st" id="umBox"><button type="button" data-lv="um" data-d="-1" aria-label="Less: Manual output, %">−</button><input id="lv-um" data-lvf="um" type="text" inputmode="decimal" autocomplete="off" aria-label="Manual output, %"><button type="button" data-lv="um" data-d="1" aria-label="More: Manual output, %">+</button></div>
   </section>
@@ -6982,7 +7055,7 @@ textarea {
       <button class="switch" id="awake" type="button" role="switch" aria-checked="false" aria-labelledby="awakeT"></button>
     </div>
     <div class="m-item m-line">
-      <span>Commissioning Tool<small>Version 1.43 (25.12.2026)</small><small id="updateMsg" role="status"></small></span>
+      <span>Commissioning Tool<small>Version 1.44 (25.12.2026)</small><small id="updateMsg" role="status"></small></span>
       <button class="btn" id="update" type="button" hidden>Check</button>
     </div>
     <div class="m-item">
@@ -7023,8 +7096,8 @@ const Sim = (() => {
   const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 
   /* Same noise sequence for A and B, so they are compared fairly */
-  function noiseGen() {
-    let a = 20261222;
+  function noiseGen(seed = 20261222) {
+    let a = seed;
     const rnd = () => {
       a = (a + 0x6d2b79f5) | 0;
       let t = Math.imul(a ^ (a >>> 15), 1 | a);
@@ -7039,8 +7112,8 @@ const Sim = (() => {
     return form === 'par' ? { kp: c.p, ki: c.i, kd: c.d } : { kp: c.p, ki: c.i > 0 ? c.p / c.i : 0, kd: c.p * c.d };
   }
 
-  /* ISA PID, derivative on PV with a first-order filter, integral after the output (as in the reference) */
-  function makePid(S, which, Ts, u0, y0) {
+  /* ISA PID, derivative on PV with a first-order filter, integral after the output (as in the reference). of() gives its settings */
+  function makePid(S, of, Ts, u0, y0) {
     let c,
       kp,
       ki,
@@ -7056,7 +7129,7 @@ const Sim = (() => {
       form;
     /* Settings are read on every call, as a PLC block reads its inputs */
     const parts = (sp, y) => {
-      c = S[which];
+      c = of();
       if (c.p !== p || c.i !== i || c.d !== d || S.form !== form) {
         ({ p, i, d } = c);
         form = S.form;
@@ -7071,22 +7144,23 @@ const Sim = (() => {
       yPrev = y;
       return e;
     };
+    /* ff = feedforward, added to the output. stop = 1 or -1: the controller below is at its upper or lower limit */
     return {
-      auto(sp, y) {
+      auto(sp, y, ff = 0, stop = 0) {
         const e = parts(sp, y),
-          v = kp * e + I + D,
+          v = kp * e + I + D + ff,
           u = clamp(v, c.umin, c.umax),
           inc = ki * Ts * e;
-        const pushing = (v > c.umax && inc > 0) || (v < c.umin && inc < 0);
+        const pushing = (v > c.umax && inc > 0) || (v < c.umin && inc < 0) || stop * inc > 0;
         if (!(c.aw && pushing)) I = clamp(I + inc, iLo, iHi);
         return u;
       },
       /* Manual: the integral tracks the output, so the return to automatic is bumpless */
-      manual(um, sp, y) {
+      manual(um, sp, y, ff = 0) {
         const e = parts(sp, y),
           u = clamp(um, c.umin, c.umax);
-        if (ki > 0) I = clamp(u - kp * e - D, iLo, iHi);
-        else I = u - kp * e - D;
+        if (ki > 0) I = clamp(u - kp * e - D - ff, iLo, iHi);
+        else I = u - kp * e - D - ff;
         return u;
       },
     };
@@ -7125,7 +7199,8 @@ const Sim = (() => {
   /* A real process has a natural end: with the actuator closed PV settles at PROC.zero (no flow, no pressure, air temperature).
      Then the starting output follows from sp0 and K. Otherwise the object is linear around sp0 and u0 */
   const zeroOf = (S) => (S.obj.type === 'self' ? (PROC[S.proc]?.zero ?? null) : null);
-  const startOut = (S) => (zeroOf(S) === null ? S.act.u0 : open(S, clamp((S.act.sp0 - zeroOf(S)) / S.obj.K, 0, 100)));
+  const startOut = (S) =>
+    S.proc === 'drum' ? open(S, S.obj.ld0) : zeroOf(S) === null ? S.act.u0 : open(S, clamp((S.act.sp0 - zeroOf(S)) / S.obj.K, 0, 100));
   /* What the process gets from the valve. Where nothing is known about the full stream, K holds at the starting opening x0 */
   const stream = (S, x0) =>
     !eq(S) ? (x) => x : zeroOf(S) !== null ? (x) => flow(S, x) : (x) => x0 + (flow(S, x) - flow(S, x0)) / slope(S, x0);
@@ -7145,6 +7220,9 @@ const Sim = (() => {
      live keeps a limited history and drops the oldest half when it is full.
      free = deviations from the working point: no ends of a scale. step() returns PV. */
   const EPS = 1e-9;
+  /* The structure of the controller: a flow controller inside, a measured load added to the output */
+  const hasFlow = (c) => c.sch === 'cas' || c.sch === 'both',
+    hasLoad = (c) => c.sch === 'ff' || c.sch === 'both';
   const isTank = (S) => S.proc === 'level' || S.proc === 'tank';
   function makeLoop(S, which, { ov = {}, live = false, free = false } = {}) {
     const Ts = S.meas.ts,
@@ -7162,9 +7240,11 @@ const Sim = (() => {
     let j = 0,
       base = 0,
       len = 0; /* H[k][i] holds step base + i */
-    const { t: ht, sp: hsp, pv: hpv, pvm: hpvm, u: hu, pos: hpos, inp: hinp } = H;
-    /* Share of the way to the target covered in one step; two values are kept, for the rise and the fall */
-    const memo = [NaN, 0, NaN, 0],
+    const multi = !!PROC[S.proc].multi;
+    if (multi) for (const k of ['f', 'ld']) H[k] = new Float64Array(cap);
+    const { t: ht, sp: hsp, pv: hpv, pvm: hpvm, u: hu, pos: hpos, inp: hinp, f: hf, ld: hld } = H;
+    /* Share of the way to the target covered in one step; the last value of every place k is kept */
+    const memo = [],
       pace = (T, k) => {
         if (memo[k] !== T) {
           memo[k] = T;
@@ -7175,7 +7255,7 @@ const Sim = (() => {
 
     const noise = noiseGen(),
       move = makeValve(S, x0),
-      thru = stream(S, x0),
+      thru = multi ? (x) => flow(S, x) : stream(S, x0),
       v0 = thru(x0),
       z = zeroOf(S),
       q0 = flow(S, x0) / slope(S, x0);
@@ -7190,46 +7270,104 @@ const Sim = (() => {
       iae = 0,
       err = 0,
       pos = x0;
-    const pid = makePid(S, which, Ts, x0, sensor());
+    const pid = makePid(S, () => S[which], Ts, x0, sensor());
+    /* The flow controller and what the measured flow and the load do to the process */
+    const own = {
+      get p() {
+        return S[which].p2;
+      },
+      get i() {
+        return S[which].i2;
+      },
+      get umin() {
+        return S[which].umin;
+      },
+      get umax() {
+        return S[which].umax;
+      },
+      get aw() {
+        return S[which].aw;
+      },
+      d: 0,
+      n: 0,
+      db: 0,
+      imin: null,
+      imax: null,
+    };
+    const pid2 = multi && makePid(S, () => own, Ts, x0, v0),
+      noise2 = noiseGen(20261225);
+    let fq = v0 /* the flow */,
+      nq = 0,
+      stop = 0,
+      was = null,
+      mass = y0,
+      swell = 0,
+      shrink = 0;
+    /* A new structure takes over without a bump, as after the manual mode: the upper controller follows the flow, the lower one the output */
+    function twoLoops(sp, d, man, um) {
+      const c = S[which],
+        inside = hasFlow(c),
+        ff = hasLoad(c) ? c.kf * d : 0,
+        fm = clamp(fq + nq, 0, 100),
+        y = sensor();
+      if (man || c.sch !== was) {
+        const u = pid2.manual(man ? um : out, fm, fm);
+        pid.manual(inside ? fm : u, sp, y, ff);
+        stop = 0;
+        was = c.sch;
+        return u;
+      }
+      if (!inside) {
+        const u = pid.auto(sp, y, ff);
+        pid2.manual(u, fm, fm);
+        return u;
+      }
+      const u = pid2.auto(pid.auto(sp, y, ff, stop), fm);
+      stop = u >= c.umax ? 1 : u <= c.umin ? -1 : 0;
+      return u;
+    }
 
     const planMan = (a, t) => a.mode === 'man' || (a.mode === 'win' && t >= a.t1 - EPS && t < a.t2 - EPS);
     const planOut = (a, t) => (a.mode === 'win' || t >= a.t0 - EPS ? a.um : x0);
     const input = (i) => (i < 0 ? v0 : hinp[Math.max(0, i - base)]);
-    const now = { t: 0, sp: y0, d: 0, man: ov.man ?? planMan(S.act, 0), um: x0 };
+    const now = { t: 0, sp: y0, d: 0, d2: 0, man: ov.man ?? planMan(S.act, 0), um: x0 };
     const events = [],
-      win = { sp: null, dev: null };
+      win = { sp: null, dev: null, sup: null };
 
     /* Metric windows open at a setpoint or load change and close at the next event */
-    function track(t, sp, d, man, um) {
+    function track(t, sp, d, d2, man, um) {
       const dSp = sp !== now.sp,
         dLoad = d !== now.d,
+        dSup = d2 !== now.d2,
         dMode = man !== now.man;
-      if (dSp || dLoad || dMode) {
+      if (dSp || dLoad || dSup || dMode) {
         /* A second setpoint change before PV could react belongs to the same step */
-        const same = dSp && !dLoad && !dMode && win.sp && win.sp.end === null && t - win.sp.t0 < S.obj.L - EPS;
-        for (const w of [win.sp, win.dev]) if (w && w.end === null) w.end = t;
+        const same = dSp && !dLoad && !dSup && !dMode && win.sp && win.sp.end === null && t - win.sp.t0 < S.obj.L - EPS;
+        for (const w of [win.sp, win.dev, win.sup]) if (w && w.end === null) w.end = t;
         if (dSp && !man) {
           const from = same ? win.sp.from : now.sp;
           win.sp = from === sp ? null : { from, to: sp, t0: t, top: -Infinity, last: t, end: null };
         }
         if (dLoad && !man) win.dev = { max: 0, end: null };
+        if (dSup && !man) win.sup = { max: 0, end: null };
         if (dSp) events.push({ t, k: 'sp', v: sp });
         if (dLoad) events.push({ t, k: 'd', v: d });
+        if (dSup) events.push({ t, k: 'd2', v: d2 });
         if (dMode) events.push({ t, k: man ? 'man' : 'auto' });
       }
       if (man && !dMode && um !== now.um) events.push({ t, k: 'um', v: um });
       now.t = t;
       now.sp = sp;
       now.d = d;
+      now.d2 = d2;
       now.man = man;
       now.um = um;
-      const w = win.sp,
-        v = win.dev;
+      const w = win.sp;
       if (w && w.end === null) {
         w.top = Math.max(w.top, Math.sign(w.to - w.from) * (y - w.to));
         if (Math.abs(y - w.to) > 0.02 * Math.abs(w.to - w.from)) w.last = t;
       }
-      if (v && v.end === null) v.max = Math.max(v.max, Math.abs(y - sp));
+      for (const v of [win.dev, win.sup]) if (v && v.end === null) v.max = Math.max(v.max, Math.abs(y - sp));
     }
 
     function step() {
@@ -7245,15 +7383,18 @@ const Sim = (() => {
         t = j * dt;
       const sp = ov.sp ?? (t >= a.tsp - EPS ? a.sp1 : a.sp0),
         d = ov.d ?? (t >= a.td - EPS ? a.d : 0),
+        load = Math.max(0, o.ld0 + d),
+        d2 = multi ? (ov.d2 ?? (t >= a.td2 - EPS ? a.d2 : 0)) : 0,
         man = ov.man ?? planMan(a, t);
       let um = now.um;
       if (j % n === 0) {
         if (j) nz = noise(S.meas.noise);
+        if (multi) nq = noise2(S.meas.noise);
         /* Switched to manual by hand: the output stays where it was until a value is given */
         if (man) um = ov.um ?? (ov.man ? out : planOut(a, t));
-        out = man ? pid.manual(um, sp, sensor()) : pid.auto(sp, sensor());
+        out = multi ? twoLoops(sp, load - o.ld0, man, um) : man ? pid.manual(um, sp, sensor()) : pid.auto(sp, sensor());
       }
-      track(t, sp, d, man, um);
+      track(t, sp, d, d2, man, um);
       const p = move(out, dt);
       travel += Math.abs(p - pos);
       pos = p;
@@ -7267,7 +7408,11 @@ const Sim = (() => {
       hpos[len] = p;
       /* The load acts through the stream: nothing passes a closed valve. The outflow of a tank cannot turn back */
       const fl = thru(p);
-      hinp[len] = fl + (z !== null ? d * (v0 > 0 ? Math.min(1, fl / v0) : 1) : isTank(S) ? Math.min(d, q0) : d);
+      if (multi) {
+        hf[len] = hinp[len] = fq;
+        hld[len] = load;
+        fq += pace(o.Tq, 4) * (fl * Math.sqrt(1 + d2 / 100) - fq);
+      } else hinp[len] = fl + (z !== null ? d * (v0 > 0 ? Math.min(1, fl / v0) : 1) : isTank(S) ? Math.min(d, q0) : d);
       len++;
       /* Dead time falls between two samples: weight both */
       const q = o.L / dt,
@@ -7275,8 +7420,16 @@ const Sim = (() => {
         f = Math.max(0, qn - q),
         i = j - qn;
       const v = f ? (1 - f) * input(i) + f * input(i + 1) : input(i);
-      if (o.type === 'self') {
+      if (S.proc === 'drum') {
+        /* The water follows the difference of the flows. More steam makes the bubbles swell, more cold water makes them shrink */
+        mass += o.kr * (v - load) * dt;
+        swell += pace(o.Ts, 0) * (o.sw * (load - o.ld0) - swell);
+        shrink += pace(o.Ts, 0) * (o.sh * (v - v0) - shrink);
+        y = ends(mass + swell - shrink);
+        mass = y - swell + shrink;
+      } else if (o.type === 'self') {
         let to = z !== null ? z + o.K * Math.max(0, v) : y0 + o.K * (v - x0);
+        if (multi) to = z + (to - z) * (o.ld0 / Math.max(5, load)); /* the same heat for more product */
         if (!free) to = Math.max(0, to);
         if (o.pre) to = first -= Math.expm1(-dt / o.pre) * (to - first); /* a second lag, before the main one */
         /* PV may fall slower than it rises */
@@ -7289,15 +7442,13 @@ const Sim = (() => {
     /* PV without noise. open = the window still runs */
     function metrics() {
       const w = win.sp,
-        v = win.dev,
-        r = { os: null, ts: null, dev: null, open: false };
+        r = { os: null, ts: null, dev: win.dev && win.dev.max, sup: win.sup && win.sup.max, open: false };
       if (w) {
         const end = w.end ?? now.t;
         r.os = Math.max(0, (w.top / Math.abs(w.to - w.from)) * 100);
         r.ts = w.last - w.t0 < 0.98 * (end - w.t0) ? w.last - w.t0 : Infinity;
         r.open = w.end === null;
       }
-      if (v) r.dev = v.max;
       return r;
     }
     /* History from time t0 on, without copying */
@@ -7384,7 +7535,7 @@ const Sim = (() => {
     return { d, t63: t[pv.findIndex((v) => Math.abs(v - a.sp0) >= 0.632 * Math.abs(d))] - a.t0 };
   }
 
-  return { run, trial, gains, makeLoop, zeroOf, startOut, flow, slope, gainAt, openFor, faster };
+  return { run, trial, gains, makeLoop, zeroOf, startOut, flow, slope, gainAt, openFor, faster, hasFlow, hasLoad };
 })();
 
 /* ---------- scenarios ---------- */
@@ -7410,6 +7561,33 @@ const PROC = {
   tank: { hi: 100, u: '%', dg: 1, act: 'Valve', load: 'for example, the outflow from the tank' } /* a tank of unknown height */,
   temp: { hi: 200, u: '°C', dg: 1, zero: 10, act: 'Valve', load: 'for example, the heat load' },
   draft: { hi: 100, u: 'Pa', dg: 1, zero: 0, act: 'ID fan', load: 'for example, the air supply' },
+  /* multi = the flow through the valve and the load are measured, so a cascade and a feedforward can be built */
+  exch: {
+    hi: 200,
+    u: '°C',
+    dg: 1,
+    zero: 10,
+    multi: 1,
+    spd: 20,
+    act: 'Valve',
+    load: 'product flow',
+    sup: 'steam pressure',
+    flow: 'steam',
+    use: 'product',
+  },
+  drum: {
+    lo: -300,
+    hi: 300,
+    u: 'mm',
+    dg: 0,
+    multi: 1,
+    spd: 20,
+    act: 'Valve',
+    load: 'steam flow',
+    sup: 'water pressure',
+    flow: 'water',
+    use: 'steam',
+  },
 };
 const SCN = [
   {
@@ -7492,6 +7670,38 @@ const SCN = [
         valve: { rate: 5 },
         meas: { noise: 0.7 },
         act: { sp0: 50, sp1: 60, u0: 50, um: 60, d: -10, td: 40, t1: 25, t2: 35, dur: 70 },
+      }),
+  },
+  {
+    id: 'exch',
+    proc: 2,
+    name: 'Heat exchanger',
+    see: 'The settings are the same, there are two disturbances: at 250 s the product flow rose, at 500 s the pressure drop across the valve fell. A: the product flow adds steam at once, and the flow controller removes the fall of the pressure drop. B waits until the temperature changes.',
+    make: () =>
+      base({
+        proc: 'exch',
+        obj: { K: 1, T: 60, L: 8, Tq: 2, ld0: 50 },
+        A: ctl(2.2, 65, 0, { sch: 'both', p2: 0.6, i2: 3, kf: 0.8 }),
+        B: ctl(2.2, 65, 0, { sch: 'one', p2: 0.6, i2: 3, kf: 0.8 }),
+        valve: { rate: 10 },
+        meas: { noise: 0.1, ts: 0.5 },
+        act: { sp0: 50, sp1: 55, tsp: 20, um: 50, d: 20, td: 250, d2: -40, td2: 500, t0: 20, t1: 100, t2: 200, dur: 750 },
+      }),
+  },
+  {
+    id: 'drum',
+    proc: 2,
+    name: 'Drum level',
+    see: 'The steam flow rose, the pressure fell, there are more bubbles under the water, and the level went up although the boiler is losing water. One element trusts the level and reduces the water, so later the level drops much deeper. Three elements let the water follow the steam at once and notice the lower pressure drop across the valve.',
+    make: () =>
+      base({
+        proc: 'drum',
+        obj: { type: 'int', kr: 0.012, L: 2, Tq: 2, ld0: 50, sw: 0.6, sh: 0.25, Ts: 10 },
+        A: ctl(2, 180, 0, { sch: 'both', p2: 0.6, i2: 3, kf: 1 }),
+        B: ctl(2, 180, 0, { sch: 'one', p2: 0.6, i2: 3, kf: 1 }),
+        valve: { rate: 5 },
+        meas: { noise: 0.2, ts: 0.5 },
+        act: { sp0: 50, sp1: 50, tsp: 0, um: 55, d: 20, td: 60, d2: -40, td2: 700, t0: 60, t1: 100, t2: 200, dur: 1200 },
       }),
   },
   {
@@ -7713,7 +7923,11 @@ window.pidApp = (() => {
   /* What the calculator needs to know about the sandbox object. A valve that acts unevenly is taken at its strongest,
      unequal heating and cooling at the faster of the two: both keep the setting on the safe side */
   function modelOf(S) {
-    const o = S.obj;
+    const o = S.obj,
+      flow = PROC[S.proc].multi && Sim.hasFlow(S.A); /* a flow controller inside makes the valve linear */
+    /* Cold water lowers the level of a drum first, the controller sees that as a delay */
+    if (S.proc === 'drum')
+      return { type: 'int', kr: round(flow ? o.kr : o.kr * Sim.slope(S, Sim.startOut(S))), L: round(o.L + o.sh / o.kr) };
     if (o.type === 'int') return { type: 'int', kr: o.kr, L: o.L };
     const x1 = Sim.openFor(S, S.act.sp1),
       T = Sim.faster(o);
@@ -7861,19 +8075,21 @@ window.pidApp = (() => {
     top();
   });
   const LIVE = { valve: 'eqv', highkp: 'calm', strongi: 'level', windup: 'windup', stick: 'stick', noise: 'noise', dead: 'dead' };
-  for (const g in LIVE) {
+  const tryLive = (id, card) => {
     const b = document.createElement('button');
     b.className = 'btn try';
     b.type = 'button';
     b.textContent = 'Show live';
-    b.dataset.live = LIVE[g];
+    b.dataset.live = id;
     b.addEventListener('click', () => {
-      window.pidBox.open(LIVE[g]);
+      window.pidBox.open(id);
       show('box');
       top();
     });
-    document.querySelector(`.gfx[data-g="${g}"]`).closest('.gcard').append(b);
-  }
+    card.append(b);
+  };
+  for (const g in LIVE) tryLive(LIVE[g], document.querySelector(`.gfx[data-g="${g}"]`).closest('.gcard'));
+  document.querySelectorAll('[data-show]').forEach((e) => tryLive(e.dataset.show, e));
 
   /* The first tap on a number selects it, so typing replaces it; the next tap puts the cursor. The browser sets the cursor itself
      between the two events, so the selection comes last */
@@ -19139,6 +19355,13 @@ const TOPICS = {
       'A transmitter has a minimum voltage, it is given in the data sheet. If the voltage is too low, the current does not reach 20 mA.',
       'The current is measured with a mA clamp meter or at the test terminals, without opening the loop.',
       'Order of the search: transmitter, current, raw value, scale. The cause is where the reading first goes wrong.',
+      '32767 (7FFF) is not a measurement: a break, a short circuit or a current above the limit. The transmitter itself gives up to 3.6 mA or from 21 mA when it finds its own failure.',
+      'Pt100: an extra 1 Ω is about 2.6 °C. Two wires add the resistance of the cable to the sensor, three remove it while the cores are equal, four always remove it.',
+      'A thermocouple measures a difference of temperatures. A compensating cable of its type goes to the cabinet, and the module adds the temperature of the cold junction.',
+      'A DC 24 V input expects plus from the sensor: PNP fits, NPN switches the minus.',
+      'The module shows whether the channel LED is on. If it is on but the program differs, check the address, Force and Cross-references.',
+      'Flow is the root of the differential pressure: at 60 % flow it is 36 %. The root is taken once, in the transmitter or in the program.',
+      'Level from pressure: 1 m of water is 9.81 kPa. Density, mounting height and the low-pressure leg affect it.',
     ],
   },
   cpu: {
@@ -19180,10 +19403,13 @@ const TOPICS = {
       'ON on the IM goes off: the power is lost. ON stays on while SF and BF flash: the connection is lost.',
       'Y-Coupler: DP1 is the internal bus, DP2 the subordinate one. If neither is on, check the connector, the bus modules and the pair of IM 153-2.',
       'A new module that lay in stock for a long time can be faulty too.',
+      'Take the IMs, the Y-Coupler and both bus modules of a Y-Link from one row of its parts table. Compare the order numbers, the modules look alike.',
     ],
   },
 };
-const CASES = {
+const CASES = {}; /* filled by train_sig.js and the others, one file for a topic */
+/* Trainer, signals: the format is described in train_data.js */
+Object.assign(CASES, {
   ma: {
     topic: 'sig',
     name: '4–20 mA transmitter shows a wrong value',
@@ -19281,6 +19507,668 @@ const CASES = {
       },
     },
   },
+  sat: {
+    topic: 'sig',
+    name: 'The reading is stuck at the maximum',
+    route: 'ai-420',
+    sees: [
+      'The pressure on the screen stays at the top of the scale. The local gauge shows 6 bar.',
+      'Transmitter 0–10 bar, two-wire, powered by the channel of an ET 200SP module. Wire break is enabled in the channel.',
+    ],
+    noise: ['The next channel of the same module reads correctly.', 'The area was washed with a hose this morning.'],
+    checks: {
+      raw: { grp: 'look', min: 3, name: 'Raw value of the channel', ok: '32767 (7FFF): this is an error sign, not a measurement.' },
+      buf: { grp: 'look', min: 5, name: 'Message of the channel in the Diagnostic Buffer', ok: 'Wire break.' },
+      disp: { grp: 'look', min: 5, name: 'Transmitter display', ok: 'The display is dark.' },
+      loop: { grp: 'meas', min: 5, name: 'Current at the module input', ok: 'Zero.' },
+      um: { grp: 'meas', min: 5, name: 'Transmitter supply at the module terminals', ok: '23.8 V.' },
+      off: { grp: 'meas', min: 10, name: 'The same supply with the cable disconnected', ok: '23.8 V.' },
+      box: { grp: 'meas', min: 10, name: 'Inspect the cable and the junction box', ok: 'The terminals are tight, it is dry inside, the insulation is intact.' },
+      cal: { grp: 'act', min: 15, name: 'Calibrator instead of the transmitter (MAN)', ok: '12 mA is read as 13824.' },
+      jump: {
+        grp: 'act',
+        min: 3,
+        name: 'Bridge the transmitter terminals with a wire',
+        ok: 'Short-circuit message.',
+        risk: 'This short-circuits the transmitter supply and for a moment disturbs the neighbouring channels too. A channel is checked with a calibrator.',
+      },
+      sub: {
+        grp: 'act',
+        min: 5,
+        name: 'Substitute 6 bar in the program',
+        ok: 'The screen shows 6 bar.',
+        risk: 'The controller and the protections work with an invented pressure and do not see the real one.',
+      },
+    },
+    faults: {
+      wire: {
+        name: 'Broken core',
+        find: { box: 'In the junction box the “plus” core has come out of its terminal.' },
+        path: ['raw', 'buf', 'um', 'box'],
+        proof: ['box'],
+        why: 'The module gives the supply but there is no current: the circuit is open between the module and the transmitter.',
+        fix: 'Terminate the core with a ferrule and check the other terminals of the box. Build alarms and protections on the error sign of the channel, not on the value.',
+      },
+      short: {
+        name: 'Short circuit in the cable',
+        find: {
+          buf: 'Short-circuit.',
+          um: 'Zero.',
+          box: 'The “plus” core is chafed at the box entry and touches the housing.',
+        },
+        path: ['raw', 'buf', 'off', 'box'],
+        proof: ['box'],
+        why: 'The supply is present without the cable and disappears with it. So the cable is shorted and the channel is healthy.',
+        fix: 'Replace the damaged section, fit a sound cable gland. Measure the insulation of the cable.',
+      },
+      alarm: {
+        name: 'The transmitter reports its own failure',
+        find: {
+          raw: '31104, that is 22.00 mA.',
+          buf: 'No new messages.',
+          disp: 'It shows the code of a sensor failure.',
+          loop: '22.00 mA.',
+        },
+        path: ['raw', 'disp'],
+        proof: ['disp', 'raw'],
+        why: 'The loop is intact, the transmitter itself sets 22 mA: this is how it says that the measurement cannot be trusted.',
+        fix: 'Look up the code in the transmitter manual, check the diaphragm and the pressure tapping. Usually the transmitter is replaced.',
+      },
+      chan: {
+        name: 'Faulty module channel',
+        find: {
+          um: 'Zero.',
+          off: 'Zero.',
+          cal: 'The calibrator gives 12 mA, the channel reads 32767.',
+        },
+        path: ['raw', 'buf', 'um', 'off', 'cal'],
+        proof: ['off', 'cal'],
+        why: 'There is no supply even without the cable, and the channel does not see the current of the calibrator. The neighbouring channels work, so L+ of the module is fine.',
+        fix: 'Move the transmitter to a spare channel and change the address in the program. Replace the module at the next shutdown.',
+      },
+    },
+  },
+  shake: {
+    topic: 'sig',
+    name: 'The reading is noisy',
+    route: null,
+    sees: [
+      'The flow on the screen jumps by ±4 % of the scale, the valve twitches all the time.',
+      'Four-wire transmitter 4–20 mA, module AI 8xU/I/RTD/TC ST. The signal used to be steady.',
+    ],
+    noise: [
+      'Last week the AI module was replaced and the cables in the cabinet were terminated again.',
+      'At the same time a frequency converter was installed next to the cable route, and the pump came back from repair.',
+    ],
+    checks: {
+      zoom: { grp: 'look', min: 3, name: 'Zoom in on the trend', ok: 'The values jump without a visible period.' },
+      disp: { grp: 'look', min: 5, name: 'Transmitter display', ok: 'Steady.' },
+      cfg: {
+        grp: 'look',
+        min: 5,
+        name: 'Channel settings in Device configuration',
+        ok: 'Interference frequency suppression 50 Hz, Smoothing None.',
+      },
+      arch: { grp: 'look', min: 5, name: 'Archive with the drive stopped', ok: 'It is just as noisy.' },
+      scr: { grp: 'meas', min: 10, name: 'Cable shield', ok: 'Clamped all round both at the module and at the transmitter.' },
+      way: { grp: 'meas', min: 20, name: 'Inspect the cable route', ok: 'The signal cable lies apart from the power cables.' },
+      cal: { grp: 'act', min: 15, name: 'Calibrator instead of the cable (MAN)', ok: '12 mA is read steadily, 13824.' },
+      soft: {
+        grp: 'act',
+        min: 3,
+        name: 'Set Smoothing to Strong',
+        ok: 'Less noise, but the reading lags.',
+        risk: 'Smoothing hides the cause and delays the signal by 32 module cycles. A fast loop starts to swing because of it.',
+      },
+      cut: {
+        grp: 'act',
+        min: 10,
+        name: 'Disconnect the shield at both ends',
+        ok: 'The reading jumps even more.',
+        risk: 'A shield without earth does not divert interference.',
+      },
+    },
+    faults: {
+      scr: {
+        name: 'The cable shield is not connected',
+        find: { scr: 'Clamped at the transmitter, but cut off and insulated in the cabinet.' },
+        path: ['zoom', 'disp', 'cfg', 'scr'],
+        proof: ['scr'],
+        why: 'The transmitter shows a steady value, the interference comes through the cable. After the rework the shield was left unconnected, so nothing diverts it.',
+        fix: 'Clamp the shield all round on the bracket at the module. Siemens connects it to earth at both ends and, where the potentials differ, adds an equipotential bonding conductor.',
+      },
+      way: {
+        name: 'A power cable next to it',
+        find: { arch: 'The reading is steady.', way: 'For thirty metres the cable lies right against the motor cable.' },
+        path: ['zoom', 'disp', 'arch', 'way'],
+        proof: ['way', 'arch'],
+        why: 'There is noise only while the converter runs. Its motor cable radiates into the signal cable.',
+        fix: 'Separate the cables and cross them at a right angle. Use a shielded cable to the motor.',
+      },
+      freq: {
+        name: 'Wrong mains frequency suppression',
+        find: { cfg: 'Interference frequency suppression 400 Hz, Smoothing None.' },
+        path: ['zoom', 'disp', 'cfg'],
+        proof: ['cfg'],
+        why: 'The mains frequency is 50 Hz, but the channel is set to 400 Hz. The module measures faster but no longer suppresses the mains interference.',
+        fix: 'Set 50 Hz. After replacing a module compare all channel parameters with the project.',
+      },
+      proc: {
+        name: 'The flow itself pulsates',
+        find: {
+          zoom: 'An even wave with a period of about 2 s.',
+          disp: 'Jumps just like the screen.',
+        },
+        path: ['zoom', 'disp'],
+        proof: ['disp', 'zoom'],
+        why: 'The transmitter display jumps together with the screen, so the electrical signal is correct. The pulsation comes from the pump after its repair.',
+        fix: 'Check the pump valves and the pulsation damper. Until the repair set damping in the transmitter, but no more than the loop can take.',
+      },
+    },
+  },
+  rtd: {
+    topic: 'sig',
+    name: 'Pt100 reads high',
+    route: null,
+    sees: ['The local thermometer shows 200 °C, the screen shows more.', 'Pt100, ET 200SP module, cable 100 m, copper 1.5 mm².'],
+    noise: ['The sensor was replaced in spring.', 'The AI module is new too, the project was downloaded again for it.'],
+    checks: {
+      cfg: {
+        grp: 'look',
+        min: 5,
+        name: 'Channel settings in Device configuration',
+        ok: '3-wire connection, Pt 100 standard, coefficient 0.003851.',
+      },
+      arch: { grp: 'look', min: 5, name: 'Archive of the week', ok: 'The error is always the same.' },
+      tag: { grp: 'look', min: 10, name: 'Tag of the sensor', ok: 'Pt100, coefficient 0.00385.' },
+      head: { grp: 'meas', min: 15, name: 'Resistance of the sensor in its head', ok: '175.9 Ω, by the table 200 °C.' },
+      core: { grp: 'meas', min: 15, name: 'Resistance of the cable cores', ok: 'All cores 1.2 Ω each.' },
+      box: { grp: 'meas', min: 10, name: 'Terminals in the sensor head', ok: 'Clean and tight.' },
+      std: { grp: 'meas', min: 20, name: 'Reference thermometer at the same point', ok: '200 °C.' },
+      dec: { grp: 'act', min: 20, name: 'Decade box 175.9 Ω for the sensor (MAN)', ok: 'The screen shows 200 °C.' },
+      sub: {
+        grp: 'act',
+        min: 5,
+        name: 'Subtract the difference in the program',
+        ok: 'The screen and the thermometer agree.',
+        risk: 'The correction is right today and at one point. The cause is still there, and nothing will remind of it any more.',
+      },
+      ai: {
+        grp: 'act',
+        min: 40,
+        name: 'Replace the AI module',
+        ok: 'The reading has not changed.',
+        risk: 'The module was healthy. All its channels were lost during the replacement.',
+      },
+    },
+    faults: {
+      two: {
+        name: 'Two-wire cable without compensation',
+        sees: ['The screen shows 206 °C.'],
+        find: {
+          cfg: '2-wire connection, Pt 100 standard, Conductor resistance 0 Ω.',
+          core: 'There are two cores, 1.2 Ω each.',
+          dec: 'The screen shows 206 °C.',
+        },
+        path: ['cfg', 'core'],
+        proof: ['cfg', 'core'],
+        why: 'Two cores add 2.3 Ω to the sensor, that is 6 °C. With two wires the module cannot tell the cable from the sensor.',
+        fix: 'Run a third or a fourth core. If that is not possible, measure the cores and enter the sum in Conductor resistance.',
+      },
+      term: {
+        name: 'Bad contact in one core',
+        sees: ['The screen shows 206 °C.'],
+        find: {
+          arch: 'The error wanders between 2 and 8 °C.',
+          core: 'Two cores 1.2 Ω each, the third one 3.5 Ω.',
+          box: 'One terminal is oxidised, its screw is loose.',
+          dec: 'The screen shows 206 °C and jumps when the wire is touched.',
+        },
+        path: ['cfg', 'arch', 'box'],
+        proof: ['box', 'core'],
+        why: 'Three wires remove the cable only while the cores are equal. The module takes the extra 2.3 Ω in one of them for heat.',
+        fix: 'Clean or replace the terminal, tighten the screws. A four-wire connection has no such error.',
+      },
+      coef: {
+        name: 'Sensor with another coefficient',
+        sees: ['The screen shows 203 °C.'],
+        find: {
+          tag: 'Pt100, coefficient 0.003916.',
+          head: '177.1 Ω, by the table of the module 203 °C.',
+        },
+        path: ['cfg', 'tag'],
+        proof: ['tag', 'head'],
+        why: 'Both sensors are called Pt100 and are equal at 0 °C, but they grow differently. The hotter it is, the larger the error.',
+        fix: 'Fit a 0.00385 sensor or select Temperature coefficient 0.003916 in the channel.',
+      },
+      loc: {
+        name: 'The local thermometer is wrong',
+        sees: ['The screen shows 206 °C.'],
+        find: { head: '178.1 Ω, by the table 206 °C.', std: '206 °C.' },
+        path: ['cfg', 'head', 'std'],
+        proof: ['std', 'head'],
+        why: 'The resistance of the sensor and the reading agree, the reference confirms 206 °C. The local thermometer reads low.',
+        fix: 'Replace the local thermometer and check that it reaches the bottom of the thermowell. Change nothing in the channel.',
+      },
+    },
+  },
+  tc: {
+    topic: 'sig',
+    name: 'The thermocouple reads low',
+    route: null,
+    sees: [
+      'The furnace is at 600 °C, two neighbouring thermocouples show it. The third one shows less.',
+      'It is type K. 60 °C in the box at the furnace, 30 °C in the cabinet.',
+    ],
+    noise: ['During the overhaul the cable from the box to the cabinet was replaced.', 'A new AI module was fitted at the same time.'],
+    checks: {
+      cfg: { grp: 'look', min: 5, name: 'Measuring range of the channel', ok: 'Type K.' },
+      ref: { grp: 'look', min: 5, name: 'Reference junction of the channel', ok: 'Internal reference junction.' },
+      arch: { grp: 'look', min: 5, name: 'Archive: night, cabinet 15 °C, box 45 °C' },
+      core: { grp: 'meas', min: 10, name: 'Cable to the cabinet', ok: 'Compensating cable for type K.' },
+      pol: { grp: 'meas', min: 10, name: 'Polarity at both ends of the cable', ok: 'Plus to plus, minus to minus.' },
+      head: { grp: 'meas', min: 10, name: 'Voltage in the box at the furnace', ok: '22.47 mV, just as it should be.' },
+      mod: { grp: 'meas', min: 10, name: 'Voltage at the module input', ok: '23.70 mV.' },
+      jump: { grp: 'act', min: 10, name: 'Bridge on the input (MAN)', ok: 'The screen shows 30 °C, as in the cabinet.' },
+      add: {
+        grp: 'act',
+        min: 5,
+        name: 'Add the difference in the program',
+        ok: 'The screen shows 600 °C.',
+        risk: 'The correction is right at one point. With another temperature of the furnace, the box or the cabinet the error comes back.',
+      },
+      new: {
+        grp: 'act',
+        min: 60,
+        name: 'Replace the thermocouple',
+        ok: 'The reading has not changed.',
+        risk: 'The furnace had to be cooled down, and the thermocouple was healthy.',
+      },
+    },
+    faults: {
+      ref: {
+        name: 'The cold junction is not compensated',
+        sees: ['It shows 572 °C.'],
+        find: {
+          ref: 'Fixed reference temperature, 0 °C.',
+          arch: '586 °C instead of 600 °C.',
+          jump: 'The screen shows 0 °C, though the cabinet is at 30 °C.',
+        },
+        path: ['cfg', 'ref'],
+        proof: ['ref', 'jump'],
+        why: 'A thermocouple measures the difference to the cabinet. The module assumes 0 °C in the cabinet and loses these 30 °C. At night the cabinet is colder and the error is smaller.',
+        fix: 'Select Internal reference junction. Check with a bridge: the screen shows the temperature of the cabinet.',
+      },
+      copper: {
+        name: 'Ordinary copper cable',
+        sees: ['It shows 571 °C.'],
+        find: {
+          arch: '571 °C instead of 600 °C.',
+          core: 'An ordinary one, both cores are copper.',
+          mod: '22.47 mV, the same as in the box.',
+        },
+        path: ['cfg', 'ref', 'core'],
+        proof: ['core', 'mod'],
+        why: 'With copper the difference between the box and the cabinet is lost: 60 − 30 = 30 °C. A compensating cable would add it.',
+        fix: 'Lay a compensating cable for type K. Copper is allowed only after the cold junction, if the temperature there is measured.',
+      },
+      pol: {
+        name: 'The cable cores are swapped',
+        sees: ['It shows 542 °C.'],
+        find: {
+          arch: '543 °C instead of 600 °C.',
+          pol: 'Plus and minus are swapped both in the box and in the cabinet.',
+          mod: '21.24 mV, less than in the box.',
+        },
+        path: ['cfg', 'ref', 'core', 'pol'],
+        proof: ['pol', 'mod'],
+        why: 'Two swaps give the right sign, so the reading looks plausible. But now the cable subtracts its 30 °C, and the error is double.',
+        fix: 'Swap the cores at both ends. Compare the colours with the standard of the cable: with IEC the minus is white.',
+      },
+      type: {
+        name: 'Another type is selected in the channel',
+        sees: ['It shows 461 °C.'],
+        find: { cfg: 'Type J.', arch: 'About 460 °C instead of 600 °C.' },
+        path: ['cfg'],
+        proof: ['cfg'],
+        why: 'The voltage is right, but the module converts it to degrees by the table of type J, where a degree takes more millivolts.',
+        fix: 'Select Type K. After replacing a module compare the Measuring range of every channel.',
+      },
+    },
+  },
+  di: {
+    topic: 'sig',
+    name: 'A digital input does not change',
+    route: 'dio',
+    sees: ['The damper is open, but its position sensor reads 0 in the program.', 'Three-wire inductive sensor, module DI DC 24 V, input I 2.3.'],
+    noise: ['The sensor was replaced yesterday.', 'In the evening project changes were downloaded to the controller and the interlocks were tested.'],
+    checks: {
+      lamp: { grp: 'look', min: 5, name: 'LED on the sensor', ok: 'On.' },
+      led: { grp: 'look', min: 3, name: 'Channel LED on the module', ok: 'Off.' },
+      watch: { grp: 'look', min: 3, name: 'Input I 2.3 in the Watch table', ok: '0.' },
+      force: { grp: 'look', min: 3, name: 'Force table online', ok: 'Force is not active.' },
+      adr: { grp: 'look', min: 5, name: 'Module address in Device configuration', ok: 'Start address 2, as in the tag table.' },
+      tag: { grp: 'look', min: 10, name: 'Marking on the sensor', ok: 'PNP, NO.' },
+      u24: { grp: 'meas', min: 5, name: '24 V at the sensor', ok: '24.0 V.' },
+      uo: { grp: 'meas', min: 5, name: 'Voltage at the sensor output', ok: '22.9 V.' },
+      ui: { grp: 'meas', min: 5, name: 'Voltage at the input terminal', ok: '22.9 V.' },
+      inv: {
+        grp: 'act',
+        min: 5,
+        name: 'Invert the signal in the program',
+        ok: '1 in the program.',
+        risk: 'Now a broken wire looks like an open damper, and the interlock will not act.',
+      },
+      mod: {
+        grp: 'act',
+        min: 30,
+        name: 'Replace the DI module',
+        ok: 'Still 0 in the program.',
+        risk: 'The module was healthy. All its inputs were lost during the replacement.',
+      },
+    },
+    faults: {
+      npn: {
+        name: 'NPN sensor instead of PNP',
+        find: { tag: 'NPN, NO.', uo: 'Zero.', ui: 'Zero.' },
+        path: ['led', 'lamp', 'uo', 'tag'],
+        proof: ['tag'],
+        why: 'NPN connects its output to the minus, but the input needs +24 V. The sensor switches and lights up, the input does not see it.',
+        fix: 'Fit a PNP sensor. Before replacing compare the type, NO or NC and the sensing distance.',
+      },
+      pwr: {
+        name: 'No supply at the sensor',
+        find: { lamp: 'Off.', u24: 'Zero: the fuse has blown.', uo: 'Zero.', ui: 'Zero.' },
+        path: ['led', 'lamp', 'u24'],
+        proof: ['u24'],
+        why: 'The fuse of the sensor circuit has blown, so the sensor gives nothing. The module is healthy and has its own supply.',
+        fix: 'Find the short circuit in the sensor circuit and only then replace the fuse.',
+      },
+      wire: {
+        name: 'Broken signal core',
+        find: { ui: 'Zero, but 22.9 V at the sensor output.' },
+        path: ['led', 'lamp', 'uo', 'ui'],
+        proof: ['ui'],
+        why: '22.9 V at the sensor output, but zero at the input terminal. The voltage is lost in the cable between them.',
+        fix: 'Find the break: sensor connector, junction box, cabinet terminals. For the module to notice a break itself, it takes a channel with Wire break and the quiescent current of the sensor.',
+      },
+      adr: {
+        name: 'Wrong address in the program',
+        find: { led: 'On.', watch: '0, but 1 at I 3.3.', adr: 'Start address 3, while the tag is at I 2.3.' },
+        path: ['led', 'watch', 'adr'],
+        proof: ['adr', 'watch'],
+        why: 'The module sees the signal, but after the project change its addresses start at byte 3. The program reads the neighbouring address.',
+        fix: 'Return address 2 to the module or correct the tag table, then compile and download the whole project.',
+      },
+      force: {
+        name: 'Force holds the input',
+        find: { led: 'On.', force: 'I 2.3:P is forced to 0.' },
+        path: ['led', 'watch', 'force'],
+        proof: ['force'],
+        why: 'Force was not removed after the interlock test. It stays active even when TIA Portal is already disconnected.',
+        fix: 'Make sure that the machine will not start and remove it with the Stop forcing command. Log every Force.',
+      },
+    },
+  },
+  dq: {
+    topic: 'sig',
+    name: 'The output is on, the valve does not move',
+    route: 'dio',
+    sees: [
+      'The command to open the valve is on the screen, the valve is closed.',
+      'Output Q 4.1 of a 24 V DQ module switches a relay, the relay feeds 230 V to the solenoid.',
+    ],
+    noise: ['Electricians worked in the next cabinet today.', 'A new version of the program was downloaded to the controller this morning.'],
+    checks: {
+      watch: { grp: 'look', min: 3, name: 'Output Q 4.1 in the Watch table', ok: '1.' },
+      led: { grp: 'look', min: 3, name: 'LEDs of the DQ module', ok: 'DIAG and PWR are green, the channel is green.' },
+      buf: { grp: 'look', min: 5, name: 'Diagnostic Buffer', ok: 'No new messages about the module.' },
+      xref: { grp: 'look', min: 5, name: 'Cross-references of the output', ok: 'The output is written in one place.' },
+      coil: { grp: 'meas', min: 5, name: 'Voltage at the relay coil', ok: '23.7 V, the relay is energised.' },
+      res: { grp: 'meas', min: 10, name: 'Resistance of the disconnected coil', ok: '650 Ω, as in the data sheet.' },
+      sol: { grp: 'meas', min: 10, name: 'Voltage at the solenoid', ok: '230 V.' },
+      hand: { grp: 'act', min: 10, name: 'Manual override of the valve', ok: 'Agreed with the process engineer: the valve opened.' },
+      force: {
+        grp: 'act',
+        min: 5,
+        name: 'Switch the output on with Force',
+        ok: 'Force is active, the valve does not move.',
+        risk: 'Force bypasses the interlocks of the program and stays after TIA Portal is disconnected.',
+      },
+      mod: {
+        grp: 'act',
+        min: 30,
+        name: 'Replace the DQ module',
+        ok: 'The valve does not move.',
+        risk: 'The module was healthy. All its outputs were off during the replacement.',
+      },
+    },
+    faults: {
+      lp: {
+        name: 'No L+ at the module',
+        find: {
+          led: 'PWR is off, DIAG flashes red.',
+          buf: 'Supply voltage missing at the DQ module.',
+          coil: 'Zero, the relay is released.',
+          sol: 'Zero.',
+        },
+        path: ['watch', 'led', 'buf'],
+        proof: ['led', 'buf'],
+        why: 'The controller switches the output on, but the module has nothing to feed the load with: the L+ circuit breaker has tripped.',
+        fix: 'Find out why the breaker tripped and restore L+. Leave the L+ diagnostics enabled.',
+      },
+      sc: {
+        name: 'Short circuit in the coil circuit',
+        find: {
+          led: 'DIAG flashes red, the channel is red.',
+          buf: 'Short-circuit at channel Q 4.1.',
+          coil: 'About zero, the relay is released.',
+          res: '1 Ω: the diode on the coil has broken down.',
+          sol: 'Zero.',
+        },
+        path: ['watch', 'led', 'buf', 'res'],
+        proof: ['res', 'buf', 'led'],
+        why: 'The diode on the coil has broken down and shorts the output. The module limits the current and reports Short-circuit.',
+        fix: 'Replace the relay together with the diode, check the wire. The module can stay, its protection is electronic.',
+      },
+      over: {
+        name: 'Another part of the program resets the output',
+        find: {
+          watch: '0, although the command arrives.',
+          led: 'DIAG and PWR are green, the channel is off.',
+          xref: 'Two blocks write the output, the last one writes 0.',
+          coil: 'Zero, the relay is released.',
+          sol: 'Zero.',
+          force: 'The valve opened.',
+        },
+        path: ['watch', 'xref'],
+        proof: ['xref'],
+        why: 'The first block writes 1, the second one writes 0 later in the same cycle. The last value goes to the module.',
+        fix: 'Keep one place that writes the output and collect the other conditions before it. Look at Cross-references before a download.',
+      },
+      rel: {
+        name: 'The relay contact does not conduct',
+        find: { sol: 'Zero, although 230 V reaches the relay contact.' },
+        path: ['watch', 'led', 'coil', 'sol'],
+        proof: ['sol'],
+        why: 'The relay is energised, 230 V reaches the contact and goes no further: the contact is burnt.',
+        fix: 'Replace the relay, compare the contact rating with the solenoid and check the suppressor on it. Add position feedback of the valve if there is none.',
+      },
+      mech: {
+        name: 'The valve is jammed',
+        find: { hand: 'Agreed with the process engineer: the valve does not move by hand either.' },
+        path: ['watch', 'led', 'coil', 'sol', 'hand'],
+        proof: ['hand'],
+        why: 'Everything is fine up to the solenoid: it has 230 V. The valve does not follow the manual override either, so the fault is in the valve or in its air supply.',
+        fix: 'Check the air pressure, the stem and the packing. Leave the electrical part alone.',
+      },
+    },
+  },
+  dp: {
+    topic: 'sig',
+    name: 'Flow from differential pressure is wrong',
+    route: null,
+    sees: [
+      'A portable flow meter shows 60 t/h, the screen shows another number.',
+      'Orifice plate: scale 0–100 t/h, at 100 t/h the differential pressure is 25 kPa. Transmitter 4–20 mA.',
+    ],
+    noise: ['The transmitter was replaced recently, the program was changed after that.', 'The orifice plate was inspected a year ago.'],
+    checks: {
+      raw: { grp: 'look', min: 3, name: 'Raw value of the channel', ok: '9953, that is 9.76 mA.' },
+      disp: { grp: 'look', min: 5, name: 'Differential pressure on the transmitter display', ok: '9.0 kPa.' },
+      set: { grp: 'look', min: 5, name: 'Range and root in the transmitter', ok: '0–25 kPa, linear.' },
+      prog: { grp: 'look', min: 5, name: 'Flow calculation in the program', ok: 'With the root, scale 0–100 t/h.' },
+      arch: { grp: 'look', min: 5, name: 'Archive at 30 t/h' },
+      man: { grp: 'meas', min: 10, name: 'Valve manifold of the transmitter', ok: 'The equalising valve is closed, the other two are open.' },
+      zero: { grp: 'act', min: 15, name: 'Transmitter zero (MAN)', ok: 'Equalising valve open: 0.0 kPa and 4.00 mA.' },
+      mul: {
+        grp: 'act',
+        min: 5,
+        name: 'Find a factor in the program',
+        ok: 'The screen shows 60 t/h.',
+        risk: 'The reading was fitted at one point, the cause is still there.',
+      },
+      new: {
+        grp: 'act',
+        min: 60,
+        name: 'Replace the differential pressure transmitter',
+        ok: 'The reading has not changed.',
+        risk: 'The transmitter was healthy, and the loop had no measurement for an hour.',
+      },
+    },
+    faults: {
+      dbl: {
+        name: 'The root is taken twice',
+        sees: ['The screen shows 77 t/h.'],
+        find: { raw: '16589, that is 13.60 mA.', set: '0–25 kPa, square root.', arch: 'The screen showed 55 t/h.' },
+        path: ['disp', 'set', 'prog'],
+        proof: ['set', 'raw'],
+        why: 'The transmitter has already taken the root and given 60 %, the program takes a second one: √0.60 = 0.77. The smaller the flow, the more it is overstated.',
+        fix: 'Keep one root. Write down in the loop sheet where it is taken.',
+      },
+      none: {
+        name: 'The root is not taken anywhere',
+        sees: ['The screen shows 36 t/h.'],
+        find: { prog: 'No root, scale 0–100 t/h.', arch: 'The screen showed 9 t/h.' },
+        path: ['disp', 'set', 'prog'],
+        proof: ['prog'],
+        why: '36 % of the differential pressure is shown as 36 % of the flow. In fact the flow equals the root: √0.36 = 0.60.',
+        fix: 'Take the root in the program or switch it on in the transmitter, but only in one place. Add a cut-off near zero.',
+      },
+      rng: {
+        name: 'The transmitter range does not match the calculation',
+        sees: ['The screen shows 75 t/h.'],
+        find: { raw: '15552, that is 13.00 mA.', set: '0–16 kPa, linear.', arch: 'The screen showed 38 t/h.' },
+        path: ['disp', 'set'],
+        proof: ['set', 'raw'],
+        why: '9 kPa is 36 % of 25 kPa, but 56 % of 16 kPa. So the flow is always 1.25 times too high.',
+        fix: 'Set 0–25 kPa in the transmitter as calculated for the orifice, check zero and mid-scale.',
+      },
+      leak: {
+        name: 'The equalising valve leaks',
+        sees: ['The screen shows 40 t/h.'],
+        find: {
+          raw: '4424, that is 6.56 mA.',
+          disp: '4.0 kPa, while at 60 t/h it should be 9.0 kPa.',
+          arch: 'The screen showed 20 t/h.',
+          man: 'The equalising valve is not fully closed.',
+        },
+        path: ['disp', 'man'],
+        proof: ['man'],
+        why: 'The high and low sides are connected through the valve, and part of the differential pressure is lost. The transmitter correctly shows what reaches it.',
+        fix: 'Close the valve fully. If the differential pressure does not rise, replace the manifold and check the impulse lines.',
+      },
+    },
+  },
+  lvl: {
+    topic: 'sig',
+    name: 'Level from pressure is wrong',
+    route: null,
+    sees: [
+      'The sight glass shows 2.0 m, the screen shows another number.',
+      'A closed vessel under pressure. Differential pressure transmitter, scale 0–4 m of water, the low-pressure leg from the top should be dry.',
+    ],
+    noise: ['After a repair the transmitter was put on a new stand.', 'Last week the product in the vessel was changed, and the night was cold.'],
+    checks: {
+      disp: { grp: 'look', min: 5, name: 'Differential pressure on the transmitter display' },
+      arch: { grp: 'look', min: 5, name: 'Archive from when the glass showed 1.0 m' },
+      gas: { grp: 'look', min: 5, name: 'Trends of the level and of the vessel pressure', ok: 'The level does not depend on the pressure.' },
+      den: { grp: 'look', min: 10, name: 'Density of the product', ok: '1000 kg/m³, as in the calculation.' },
+      set: {
+        grp: 'meas',
+        min: 10,
+        name: 'Range and mounting height of the transmitter',
+        ok: 'Range 0–39.2 kPa, the transmitter is level with the lower tapping.',
+      },
+      cock: { grp: 'meas', min: 10, name: 'Valves of the impulse lines', ok: 'Open on both lines.' },
+      dry: { grp: 'act', min: 15, name: 'Drain of the low-pressure leg (MAN)', ok: 'The leg is dry.' },
+      zero: { grp: 'act', min: 15, name: 'Transmitter zero (MAN)', ok: 'Equalising valve open: 0.0 kPa.' },
+      fit: {
+        grp: 'act',
+        min: 5,
+        name: 'Shift the zero to match the glass',
+        ok: 'The screen shows 2.0 m.',
+        risk: 'Fitting at one point hides the cause. The zero is shifted only by the calculated mounting height.',
+      },
+      new: {
+        grp: 'act',
+        min: 60,
+        name: 'Replace the transmitter',
+        ok: 'The reading has not changed.',
+        risk: 'The transmitter was healthy, and the vessel ran for an hour without a level measurement.',
+      },
+    },
+    faults: {
+      den: {
+        name: 'Another density of the product',
+        sees: ['The screen shows 1.7 m.'],
+        find: { disp: '16.7 kPa.', arch: 'The screen showed 0.85 m.', den: '850 kg/m³, but 1000 kg/m³ in the calculation.' },
+        path: ['disp', 'arch', 'den'],
+        proof: ['den'],
+        why: 'The transmitter measures the pressure of the column, not its height. The product is 15 % lighter than water, and the level is that much too low at any filling.',
+        fix: 'Recalculate the range for 850 kg/m³. If the products change, use the density in the calculation.',
+      },
+      wet: {
+        name: 'Condensate in the low-pressure leg',
+        sees: ['The screen shows 1.2 m.'],
+        find: { disp: '11.8 kPa.', arch: 'The screen showed 0.2 m.', dry: 'Water came out, the column was about 0.8 m.' },
+        path: ['disp', 'arch', 'set', 'dry'],
+        proof: ['dry'],
+        why: 'Water in the low-pressure leg presses on the other side of the transmitter and subtracts its 0.8 m at any level.',
+        fix: 'Drain the water, fit a condensate pot or heating. If vapour always condenses, the leg is kept filled and the range is recalculated.',
+      },
+      high: {
+        name: 'The mounting height is not considered',
+        sees: ['The screen shows 2.5 m.'],
+        find: {
+          disp: '24.5 kPa.',
+          arch: 'The screen showed 1.5 m.',
+          set: 'Range 0–39.2 kPa, the transmitter is 0.5 m below the tapping.',
+        },
+        path: ['disp', 'arch', 'set'],
+        proof: ['set'],
+        why: 'The transmitter is below the tapping, and the column in the impulse line is added to the level: 0.5 m, or 4.9 kPa, at any level.',
+        fix: 'Shift the range by the mounting height: 4.9–44.1 kPa. Check the reading with an empty vessel.',
+      },
+      cock: {
+        name: 'The low-pressure line is closed',
+        sees: ['The screen shows 2.5 m.'],
+        find: {
+          disp: '24.5 kPa.',
+          arch: 'The screen showed 1.0 m, the vessel pressure was lower.',
+          gas: 'The level on the screen follows the pressure, while the glass stays the same.',
+          cock: 'The valve of the low-pressure line is closed.',
+        },
+        path: ['disp', 'arch', 'gas', 'cock'],
+        proof: ['cock', 'gas'],
+        why: 'The transmitter does not see the pressure above the product and adds its rise to the level: 5 kPa is an extra 0.5 m.',
+        fix: 'Put the loop in MAN, open the valve, compare with the glass. Check the order of putting the transmitter into service after a repair.',
+      },
+    },
+  },
+});
+/* Trainer, controllers: the format is described in train_data.js */
+Object.assign(CASES, {
   stop: {
     topic: 'cpu',
     name: 'CPU went to STOP',
@@ -19372,6 +20260,9 @@ const CASES = {
       },
     },
   },
+});
+/* Trainer, networks: the format is described in train_data.js */
+Object.assign(CASES, {
   pn: {
     topic: 'net',
     name: 'PROFINET station did not return after a replacement',
@@ -19440,6 +20331,9 @@ const CASES = {
       },
     },
   },
+});
+/* Trainer, loops and valves: the format is described in train_data.js */
+Object.assign(CASES, {
   osc: {
     topic: 'loop',
     name: 'Flow loop oscillates',
@@ -19520,6 +20414,9 @@ const CASES = {
       },
     },
   },
+});
+/* Trainer, S7-400H and F: the format is described in train_data.js */
+Object.assign(CASES, {
   bus1f: {
     topic: 'red',
     name: 'BUS1F on both CPUs, the process is running',
@@ -19616,10 +20513,10 @@ const CASES = {
   },
   ylink: {
     topic: 'red',
-    name: 'Y-Link: slaves of the subordinate bus are silent',
+    name: 'A device behind the Y-Link cannot be read',
     route: 'ylink-lower',
-    sees: ['S7-400H and a Y-Link with a pair of IM 153-2. The power is on, all slaves behind the Y-Link are not accessible.', 'There are two slaves on the subordinate bus.'],
-    noise: ['The IM 153-2 are new, they were taken from stock yesterday.', 'A week ago a second slave was added to the subordinate bus.'],
+    sees: ['S7-400H and a Y-Link with a pair of IM 153-2. The supply is present, both devices behind the Y-Link are unavailable.', 'There are two slaves on the subordinate bus.'],
+    noise: ['The IM 153-2 and the bus modules are new, they came from the store yesterday.', 'A week ago a second slave was added to the subordinate bus.'],
     checks: {
       hw: { grp: 'look', min: 5, name: 'HW Config online', ok: 'The Y-Link is accessible, the slaves behind it have failed.' },
       ims: { grp: 'look', min: 5, name: 'LEDs of both IM 153-2', ok: 'ON is on, BF1 is off: the data exchange with the CPU runs.' },
@@ -19672,12 +20569,20 @@ const CASES = {
         fix: 'Redo the connector and check the terminators at both ends of the subordinate bus.',
       },
       coup: {
-        name: 'Y-Coupler or bus module',
+        name: 'Faulty Y-Coupler',
         find: { yc2: 'The slaves appeared.' },
         path: ['yc', 'plug', 'yc2'],
         proof: ['yc2'],
         why: 'The cable is healthy, DP1 and DP2 are off, and with another Y-Coupler the slaves responded.',
-        fix: 'Replace the Y-Coupler. If it did not help, try the bus modules BM IM/IM and BM Y-Coupler in the same way.',
+        fix: 'Replace the Y-Coupler. If that had not helped, the BM Y-Coupler bus module would be swapped next.',
+      },
+      bm: {
+        name: 'Bus module of the wrong version',
+        find: { num: 'Under the pair of IM 153-2 there is a BM IM/IM 6ES7195-7HE80-0XA0, but 6ES7195-7HD80-0XA0 is needed.' },
+        path: ['yc', 'num'],
+        proof: ['num'],
+        why: 'The 7HE80 bus module belongs to an old Y-Link with a pair of IM 157. They look alike, but IM 153-2 works only with 7HD80.',
+        fix: 'Fit a BM IM/IM 6ES7195-7HD80-0XA0. Put the set together by the parts table of the Y-Link and compare every order number.',
       },
       dil: {
         name: 'Wrong DIL address on the IM 153-2',
@@ -19693,7 +20598,7 @@ const CASES = {
       },
     },
   },
-};
+});
 /* Trainer: a situation has one hidden cause, every check takes time and shows what it would show with that cause.
    The data: train_data.js. Stands inside the block of diag.js and takes $, esc, whole and choose from it */
 const TKEY = 'pid-train',
@@ -19715,7 +20620,7 @@ const text = (s) =>
 const bullets = (rows) => `<ul>${rows.map((r) => `<li>${text(r)}</li>`).join('')}</ul>`;
 const minutes = (ids) => ids.reduce((sum, k) => sum + CASES[tr.id].checks[k].min, 0);
 
-/* ---------- the list, on a phone it folds into one button ---------- */
+/* ---------- the list by topics, on a phone it folds into one button ---------- */
 function items() {
   $('trPick').firstChild.textContent = tr.id ? CASES[tr.id].name : '';
   $('trPick').hidden = !tr.id;
@@ -19726,15 +20631,17 @@ function items() {
       `<span>Found ${done.length} of ${Object.keys(c.faults).length}${done.length ? `, best ${Math.min(...done)} min` : ''}</span></button>`
     );
   };
+  const open = $('trItems').querySelector('[open]')?.dataset.topic ?? CASES[tr.id]?.topic;
   $('trItems').innerHTML = Object.entries(TOPICS)
-    .map(
-      ([t, topic]) =>
-        `<h3 class="acc-group">${text(topic.name)}</h3>` +
-        Object.entries(CASES)
-          .filter(([, c]) => c.topic === t)
-          .map(entry)
-          .join(''),
-    )
+    .map(([t, topic]) => {
+      const rows = Object.entries(CASES).filter(([, c]) => c.topic === t),
+        found = rows.reduce((n, [id]) => n + Object.keys(tr.best[id] || {}).length, 0),
+        all = rows.reduce((n, [, c]) => n + Object.keys(c.faults).length, 0);
+      return (
+        `<details class="acc" name="trTopic" data-topic="${t}"${t === open ? ' open' : ''}><summary><span>${text(topic.name)}</span>` +
+        `<small>${found} of ${all}</small></summary><div class="acc-body">${rows.map(entry).join('')}</div></details>`
+      );
+    })
     .join('');
 }
 function unfold(on) {
@@ -19957,12 +20864,20 @@ const F = {
     s0: 1,
   },
   'c.d': { l: 'Td, {u}', h: 'derivative time, 0: no D', lp: 'Kd, {u}', hp: 'Kp·Td, 0: no D', lo: 0, hi: 1e6, geo: 1, s0: 0.5 },
+  'c.p2': { l: 'Kp of flow', h: 'inner controller of the cascade', lo: 0.001, hi: 1000, geo: 1 },
+  'c.i2': { l: 'Ti of flow, {u}', h: '0 — no integral', lp: 'Ki of flow, 1/{u}', lo: 0, hi: 1e6, geo: 1, s0: 1 },
+  'c.kf': { l: 'Feedforward', h: '% of output per 1 % of load', lo: -10, hi: 10, st: 0.1 },
   'c.umin': { l: 'Output, minimum, %', lo: 0, hi: 100, st: 5 },
   'c.umax': { l: 'Output, maximum, %', lo: 0, hi: 100, st: 5 },
   'c.imin': { l: 'Integral part, minimum, %', h: 'empty: no limit', lo: -10000, hi: 10000, st: 5, opt: 'none', s0: 0 },
   'c.imax': { l: 'Integral part, maximum, %', h: 'empty: no limit', lo: -10000, hi: 10000, st: 5, opt: 'none', s0: 100 },
   'c.n': { l: 'D filter, N', h: 'filter time constant Td/N: smaller N, heavier filter; 0: no filter', lo: 0, hi: 1000, geo: 1, s0: 1 },
   'c.db': { l: 'Deadband, ±%', h: 'inside it the error counts as zero', lo: 0, hi: 50, st: 0.1 },
+  'obj.Tq': { l: 'Flow lag, {u}', h: 'valve, pipe and flow meter', lo: 0.01, hi: 1e5, geo: 1 },
+  'obj.ld0': { l: 'Load at the start, %', h: 'with it the process stands still', lo: 10, hi: 90, st: 5 },
+  'obj.sw': { l: 'Swell, %', h: 'rise of the level from 1 % more steam', lo: 0, hi: 10, st: 0.1 },
+  'obj.sh': { l: 'Shrink, %', h: 'fall of the level from 1 % more cold water', lo: 0, hi: 10, st: 0.05 },
+  'obj.Ts': { l: 'Swell time, {u}', h: '63 % of the swell or the shrink is reached in this time', lo: 0.01, hi: 1e5, geo: 1 },
   'valve.rate': { l: 'Travel rate, %/{u}', h: 'empty: the valve moves instantly', lo: 0.01, hi: 1e5, geo: 1, opt: 'instant', s0: 10 },
   'valve.st': { l: 'Stiction, %', h: 'the stem stands until the command moves further than this', lo: 0, hi: 50, st: 0.5 },
   'valve.bl': { l: 'Backlash, %', h: 'free travel when the direction changes', lo: 0, hi: 50, st: 0.5 },
@@ -19972,8 +20887,18 @@ const F = {
   'act.sp1': { l: 'Setpoint after the step, %', lo: 0, hi: 100, st: 5 },
   'act.tsp': { l: 'Time of the step, {u}', lo: 0, hi: 1e6, st: 5 },
   'act.u0': { l: 'Output at the start, %', h: 'the process stands still at this output', lo: 0, hi: 100, st: 5 },
-  'act.d': { l: 'Disturbance, % of output', h: 'as if the valve had moved by itself, 0: none', lo: -100, hi: 100, st: 5 },
-  'act.td': { l: 'Time of the disturbance, {u}', lo: 0, hi: 1e6, st: 5 },
+  'act.d': {
+    l: 'Disturbance, % of output',
+    h: 'as if the valve had moved by itself, 0: none',
+    lm: 'Load, %',
+    hm: 'change from the initial one, 0 — none',
+    lo: -100,
+    hi: 100,
+    st: 5,
+  },
+  'act.td': { l: 'Time of the disturbance, {u}', lm: 'Moment of the load, {u}', lo: 0, hi: 1e6, st: 5 },
+  'act.d2': { l: 'Pressure drop across the valve, %', h: 'change, 0 — none', lo: -90, hi: 100, st: 5 },
+  'act.td2': { l: 'Moment of the pressure drop, {u}', lo: 0, hi: 1e6, st: 5 },
   'act.um': { l: 'Manual output, %', lo: 0, hi: 100, st: 5 },
   'act.t0': { l: 'Time of the output step, {u}', h: 'before it the output has its initial value', lo: 0, hi: 1e6, st: 5 },
   'act.t1': { l: 'Switch to manual, {u}', lo: 0, hi: 1e6, st: 5 },
@@ -19986,7 +20911,9 @@ const set = (path, v) => {
   const [a, b] = path.split('.');
   S[a][b] = v;
 };
-const lbl = (f, k) => ((S.form === 'par' && f[k + 'p']) || f[k] || '').replaceAll('{u}', unit());
+/* A process where the flow and the load are measured: a cascade and a feedforward are possible */
+const multi = () => !!PROC[S.proc].multi;
+const lbl = (f, k) => ((S.form === 'par' && f[k + 'p']) || (multi() && f[k + 'm']) || f[k] || '').replaceAll('{u}', unit());
 
 /* ---------- markup of the parameters ---------- */
 const stepper = (path, cls = '', name = '') =>
@@ -19994,10 +20921,8 @@ const stepper = (path, cls = '', name = '') =>
 const plain = (f) => f.l.replace(/,[^,]*$/, '');
 const one = (path) =>
   `<div class="f" data-row="${path}"><label for="${'f-' + path.replace('.', '-')}"><span data-l="${path}"></span><small data-h="${path}"></small></label>${stepper(path, '', plain(def(path)))}</div>`;
-const coef = (w) =>
-  ['p', 'i', 'd']
-    .map((k) => stepper(w + '.' + k, w.toLowerCase() + (w === 'B' ? ' ob' : ''), plain(F['c.' + k]) + (w === 'B' ? ', B' : '')))
-    .join('');
+const coef = (w, keys = ['p', 'i', 'd']) =>
+  keys.map((k) => stepper(w + '.' + k, w.toLowerCase() + (w === 'B' ? ' ob' : ''), plain(F['c.' + k]) + (w === 'B' ? ', B' : ''))).join('');
 const pair = (k) =>
   `<div class="p"><div><span data-l="c.${k}"></span> <small data-h="c.${k}"></small></div>${stepper('A.' + k, 'a', plain(F['c.' + k]))}${stepper('B.' + k, 'b ob', plain(F['c.' + k]) + ', B')}</div>`;
 const seg = (id, label, opts) =>
@@ -20013,6 +20938,14 @@ $('k3').innerHTML =
   coef('A') +
   key('b') +
   coef('B');
+const LOOP2 = ['p2', 'i2', 'kf'];
+$('k3m').innerHTML =
+  '<span class="ob"></span>' +
+  LOOP2.map((k) => `<label for="f-A-${k}" data-l="c.${k}"></label>`).join('') +
+  key('a') +
+  coef('A', LOOP2) +
+  key('b') +
+  coef('B', LOOP2);
 const OWN = 'pid-sandbox-own';
 let own = null;
 /* An object that came from the calculator joins the list as one more process */
@@ -20033,6 +20966,7 @@ function setOwn(o) {
 function options() {
   $('pick').innerHTML = [
     ['Process', 1],
+    ['Cascade and feedforward', 2],
     ['Examples for comparing A and B', undefined],
   ]
     .map(
@@ -20056,6 +20990,7 @@ $('ctl').innerHTML =
       one('obj.T2') +
       one('obj.kr') +
       one('obj.L') +
+      ['Tq', 'ld0', 'sw', 'sh', 'Ts'].map((k) => one('obj.' + k)).join('') +
       seg('unit', 'Time unit', [
         ['s', 'seconds'],
         ['min', 'minutes'],
@@ -20096,6 +21031,8 @@ $('ctl').innerHTML =
       one('act.tsp') +
       one('act.d') +
       one('act.td') +
+      one('act.d2') +
+      one('act.td2') +
       seg('mode', 'Controller mode', [
         ['auto', 'Auto'],
         ['man', 'Manual'],
@@ -20108,7 +21045,7 @@ $('ctl').innerHTML =
       one('act.u0') +
       one('act.dur'),
   );
-window.pidApp.minus($('lv-d'), ...[...root.querySelectorAll('[data-f]')].filter((e) => def(e.dataset.f).lo < 0));
+window.pidApp.minus($('lv-d'), $('lv-d2'), ...[...root.querySelectorAll('[data-f]')].filter((e) => def(e.dataset.f).lo < 0));
 
 /* ---------- state ---------- */
 let S,
@@ -20119,9 +21056,9 @@ let S,
 let asleep = true,
   ready = false,
   good = null; /* hidden tab; shown at least once; the last settings that could be computed */
-/* spd 0 = by the time unit: real time for seconds, a minute per second for minutes */
+/* spd 0 = by the process or the time unit: real time for seconds, a minute per second for minutes */
 /* cmp = the second controller is shown. The examples are about comparing, a process starts with one */
-const isProc = (id) => SCN.find((s) => s.id === id).proc === 1;
+const isProc = (id) => !!SCN.find((s) => s.id === id).proc;
 const shown = (k) => (S.cmp ? !S.hide[k] : k === 'A');
 const fresh = (id) => ({
   ...SCN.find((s) => s.id === id).make(),
@@ -20131,7 +21068,8 @@ const fresh = (id) => ({
   cmp: !isProc(id),
   hide: { A: false, B: false },
 });
-const speed = () => S.spd || (S.unit === 'min' ? 60 : 1);
+const usual = () => PROC[S.proc].spd || (S.unit === 'min' ? 60 : 1);
+const speed = () => S.spd || usual();
 /* Saved data is merged into a full default state, so a missing or broken value cannot stop the page */
 function restore(d) {
   const id = SCN.some((s) => s.id === d?.scn) ? d.scn : 'flow',
@@ -20170,6 +21108,7 @@ function restore(d) {
   one(out.act, 'mode', ['auto', 'man', 'win'], 'auto');
   one(out, 'spd', [0, 1, 5, 20, 60], 0);
   one(out, 'proc', Object.keys(PROC), 'any');
+  if (PROC[out.proc].multi) for (const w of ['A', 'B']) one(out[w], 'sch', ['one', 'cas', 'ff', 'both'], 'one');
   const dflt = fresh(id);
   for (const w of ['A', 'B', 'obj', 'valve', 'meas', 'act'])
     for (const k in out[w]) {
@@ -20189,13 +21128,15 @@ function convert(c, to) {
   const r = (x) => +x.toPrecision(12);
   c.i = c.i > 0 ? r(c.p / c.i) : 0;
   c.d = r(to === 'par' ? c.p * c.d : c.d / c.p);
+  if (c.i2 > 0) c.i2 = r(c.p2 / c.i2);
 }
 function openScenario(id) {
-  const { form, spd, unit: was, cmp, scn } = S;
+  const { form, spd, cmp, scn } = S,
+    was = usual();
   S = fresh(id);
   if (isProc(id) && (isProc(scn) || id === scn)) S.cmp = cmp;
   else if (id === scn) S.cmp = cmp;
-  if (S.unit === was) S.spd = spd;
+  if (usual() === was) S.spd = spd;
   if (form === 'par') {
     S.form = 'par';
     convert(S.A, 'par');
@@ -20290,11 +21231,18 @@ function fields() {
   show('obj.T', self);
   show('obj.T2', self);
   show('obj.kr', !self);
+  const two = multi(),
+    drum = S.proc === 'drum';
+  for (const k of ['obj.Tq', 'obj.ld0', 'act.d2', 'act.td2']) show(k, two);
+  for (const k of ['sw', 'sh', 'Ts']) show('obj.' + k, drum);
+  $('type').hidden = two;
+  $('loop2').hidden = $('sch').hidden = $('supBox').hidden = !two;
+  if (two) structure();
   show('act.um', m !== 'auto');
   show('act.t0', m === 'man');
   show('act.t1', m === 'win');
   show('act.t2', m === 'win');
-  show('act.u0', Sim.zeroOf(S) === null);
+  show('act.u0', Sim.zeroOf(S) === null && !drum);
   for (const k of ['sp1', 'tsp']) show('act.' + k, m !== 'man');
   press('ch', S.valve.ch);
   $('chBox').hidden = S.proc === 'draft';
@@ -20318,6 +21266,46 @@ function fields() {
     const k = el.dataset.off;
     el.textContent = k !== 'p' && S.A[k] === 0 && (!S.cmp || S.B[k] === 0) ? 'off' : '';
   });
+}
+/* Buttons of the structure, and the settings that take no part in it */
+let schOf = '';
+function structure() {
+  if (schOf !== S.proc) {
+    schOf = S.proc;
+    $('sch').innerHTML = ['A', 'B']
+      .map(
+        (w) =>
+          `<span class="key ob">${w}</span>` +
+          (S.proc === 'drum'
+            ? seg('sch' + w, 'Controller structure ' + w, [
+                ['one', '1 element'],
+                ['ff', '2 elements'],
+                ['both', '3 elements'],
+              ]).replace('class="seg"', w === 'B' ? 'class="seg ob"' : 'class="seg"')
+            : `<div class="two${w === 'B' ? ' ob' : ''}" role="group" aria-label="Controller structure ${w}">${[
+                ['cas', 'Cascade'],
+                ['ff', 'Feedforward'],
+              ]
+                .map(([v, t]) => `<button class="btn" type="button" data-w="${w}" data-sch="${v}">${t}</button>`)
+                .join('')}</div>`),
+      )
+      .join('');
+  }
+  for (const w of ['A', 'B']) {
+    const c = S[w],
+      on = { cas: Sim.hasFlow(c), ff: Sim.hasLoad(c) };
+    if (S.proc === 'drum') press('sch' + w, c.sch === 'cas' ? 'both' : c.sch);
+    root.querySelectorAll(`[data-w="${w}"]`).forEach((b) => b.setAttribute('aria-pressed', on[b.dataset.sch]));
+    for (const k of LOOP2)
+      root.querySelectorAll(`[data-box="${w}.${k}"] > *`).forEach((e) => {
+        e.disabled = !(k === 'kf' ? on.ff : on.cas);
+      });
+  }
+}
+function setStructure(w, v) {
+  S[w].sch = v;
+  touch();
+  update();
 }
 function texts() {
   $('pick').value = S.scn;
@@ -20360,6 +21348,7 @@ function texts() {
 /* What the characteristic does to this very loop: how strongly the valve acts at its working openings */
 function valveText() {
   if (S.valve.ch === 'lin') return 'The valve acts the same at any opening.';
+  if (multi()) return 'The flow grows the faster the more the valve is open (R = 50).';
   const x0 = Sim.startOut(S),
     a = S.act,
     times = (r) => (Math.abs(r - 1) < 0.05 ? 'the same' : r > 1 ? `about ${fmt(r, 2)} times stronger` : `about ${fmt(1 / r, 2)} times weaker`);
@@ -20404,7 +21393,13 @@ function metrics() {
   const rows = [
     ['Overshoot', 'of the step size', (r) => r.metrics.os, (v) => fix(v) + ' %'],
     ['Settling time', 'to a band of ±2 % of the step', (r) => r.metrics.ts, (v) => fix(v, v < 10 ? 2 : 1) + ' ' + u],
-    ['Deviation after a disturbance', 'the largest, % of the scale', (r) => r.metrics.dev, (v) => fix(v, 2) + ' %'],
+    [
+      multi() ? 'Deviation after the load' : 'Deviation after a disturbance',
+      'the largest, % of the scale',
+      (r) => r.metrics.dev,
+      (v) => fix(v, 2) + ' %',
+    ],
+    ...(multi() ? [['Deviation after the pressure drop', 'the largest, % of the scale', (r) => r.metrics.sup, (v) => fix(v, 2) + ' %']] : []),
     ['IAE', `sum of the absolute error ${all}, %·${u}`, (r) => r.iae, (v) => fix(v)],
     [S.proc === 'draft' ? 'Total drive travel' : 'Total valve travel', `${all}, %`, (r) => r.travel, (v) => fix(v, 0) + ' %'],
   ];
@@ -20469,10 +21464,12 @@ function range(arrs, pad, min) {
   const p = (hi - lo) * pad;
   return [lo - p, hi + p];
 }
+const plus = (v) => (v > 0 ? '+' : '') + fmt(v);
 const evName = (e) =>
   ({
     sp: `setpoint ${fmt(e.v)}`,
-    d: e.v ? `disturbance ${fmt(e.v)}` : 'disturbance removed',
+    d: multi() ? `load ${plus(e.v)}` : e.v ? `disturbance ${fmt(e.v)}` : 'disturbance removed',
+    d2: `pressure drop ${plus(e.v)}`,
     man: 'manual',
     auto: 'automatic',
     um: `output ${fmt(e.v)}`,
@@ -20501,7 +21498,11 @@ function geometry(W, H) {
     live ? 0.02 : 0.07,
     2,
   );
-  let [u0, u1] = range(vis.length ? vis.flatMap((k) => [R[k].u, R[k].pos]) : [[a.u0]], live ? 0.02 : 0.08, 5);
+  let [u0, u1] = range(
+    vis.length ? vis.flatMap((k) => (multi() ? [R[k].u, R[k].f, R[k].ld] : [R[k].u, R[k].pos])) : [[a.u0]],
+    live ? 0.02 : 0.08,
+    5,
+  );
   /* Live: whole steps of the scale, so it does not tremble with every new point */
   if (live) {
     const s = p1 - p0 > 12 ? 5 : 2;
@@ -20551,7 +21552,7 @@ function drawAxes({ H, L, right, bot, w, T0, span, narrow, p0, p1, u0, u1, X, Y1
   });
 }
 /* Titles double as the legend: a string is text, [width, dash, colour] is a sample of a line */
-function drawTitles({ right, y2, man, ink, muted }) {
+function drawTitles({ right, y2, man, ink, muted, amber }) {
   const P = PROC[S.proc];
   cx.textAlign = 'left';
   cx.textBaseline = 'alphabetic';
@@ -20577,9 +21578,14 @@ function drawTitles({ right, y2, man, ink, muted }) {
     return x;
   };
   const x1 = title(12, man ? ['PV, %'] : ['PV, %', [1.5, [2, 3], ink], 'setpoint']);
-  title(y2 - 11, ['Output', [1.5, []], S.proc === 'draft' ? 'fan' : 'valve', [6, []], '%']);
+  title(
+    y2 - 11,
+    P.multi
+      ? ['Output', [1.5, []], P.flow, [6, []], P.use, [1.5, [6, 3], amber], '%']
+      : ['Output', [1.5, []], S.proc === 'draft' ? 'fan' : 'valve', [6, []], '%'],
+  );
   if (P.u === '%') return;
-  const scale = `100 % = ${fmt(P.hi)} ${P.u}`;
+  const scale = P.lo ? `scale ±${fmt(P.hi)} ${P.u}` : `100 % = ${fmt(P.hi)} ${P.u}`;
   if (x1 + cx.measureText(scale).width >= right) return;
   cx.fillStyle = muted;
   cx.textAlign = 'right';
@@ -20653,7 +21659,7 @@ function curve(t, v, X, Y) {
   flush();
   cx.stroke();
 }
-function drawCurves({ L, top, w, h1, h2, y2, narrow, vis, man, X, Y1, Y2, ink }) {
+function drawCurves({ L, top, w, h1, h2, y2, narrow, vis, man, X, Y1, Y2, ink, amber }) {
   const pane = (y, h, f) => {
     cx.save();
     cx.beginPath();
@@ -20681,16 +21687,20 @@ function drawCurves({ L, top, w, h1, h2, y2, narrow, vis, man, X, Y1, Y2, ink })
       curve(r.t, r.pvm, X, Y1);
     });
   });
-  pane(y2, h2, () =>
+  pane(y2, h2, () => {
     each((r) => {
       cx.globalAlpha = 0.38;
       cx.lineWidth = narrow ? 4.5 : 6;
-      curve(r.t, r.pos, X, Y2);
+      curve(r.t, r.f || r.pos, X, Y2);
       cx.globalAlpha = 1;
       cx.lineWidth = 1.5;
       curve(r.t, r.u, X, Y2);
-    }),
-  );
+    });
+    if (!R.A.ld) return;
+    cx.strokeStyle = amber;
+    cx.setLineDash([6, 3]);
+    curve(R.A.t, R.A.ld, X, Y2);
+  });
   cx.setLineDash([]);
 }
 function drawCursor({ W, H, L, top, bot, X, ink }) {
@@ -20746,7 +21756,7 @@ function readout() {
     [r.pvm, r.u, r.pos].forEach((v, j) => {
       say($('r' + k + j), shown(k) ? fix(v[i]) : '');
     });
-    showMimic(k, r.pvm[i], r.sp[i], r.u[i], r.pos[i], P);
+    showMimic(k, r.pvm[i], r.sp[i], r.u[i], r.pos[i], P, r.f && [r.f[i], r.ld[i]]);
   }
   attr(cv, 'aria-valuemin', +G.T0.toFixed(3));
   attr(cv, 'aria-valuemax', +(G.T0 + G.span).toFixed(3));
@@ -20759,6 +21769,9 @@ function readout() {
       : `${fix(t)} ${u}: PV ${$('rA0').textContent} %, output ${$('rA1').textContent} %`,
   );
 }
+
+/* A value of PV in the unit of the process */
+const inUnit = (v, P) => fix((P.lo || 0) + (v / 100) * (P.hi - (P.lo || 0)), P.dg) + ' ' + P.u;
 
 /* ---------- mimic: actuator on the left, process and its gauge on the right ---------- */
 const polar = (cx0, cy0, r, v) => {
@@ -20783,6 +21796,9 @@ const PIC = {
   draft: `<path class="p" d="M96 96H0"/><path class="fl" data-rev="1" d="M96 96H0"/><rect class="bg" x="96" y="82" width="78" height="30" rx="3"/><text x="135" y="101" text-anchor="middle">furnace</text><path class="p" d="M130 70V82"/>${gauge(130, 38, 32)}`,
 };
 PIC.tank = PIC.level;
+PIC.exch = PIC.temp;
+/* The drum is a vessel with steam above the water */
+PIC.drum = `<path class="p" d="M0 96H92V85"/><path class="fl" d="M0 96H92V85"/><path class="p" d="M130 34V14H180"/><path class="fl" data-by="ld" d="M130 34V14H180"/>${column(74, 34, 96, 50)}<path class="cut" d="M73 33H90A16 16 0 0 0 74 50V68A16 16 0 0 0 90 84V85H73ZM171 33H154A16 16 0 0 1 170 50V68A16 16 0 0 1 154 84V85H171Z"/><rect class="p" x="74" y="34" width="96" height="50" rx="16"/>`;
 const VALVE = '<path class="p" d="M44 96V72"/><path class="v" d="M30 86L58 106V86L30 106Z"/><path class="v" d="M32 72a12 10 0 0 1 24 0Z"/>';
 const FAN =
   '<circle class="v" cx="44" cy="96" r="17"/><g data-fan><path class="p" d="M44 96q-3-9 4-14M44 96q9-3 14 4M44 96q3 9-4 14M44 96q-9 3-14-4"/></g>';
@@ -20797,7 +21813,7 @@ function mimic() {
     .map(
       (
         k,
-      ) => `<div style="--c: var(--${k.toLowerCase()})"><div class="hd"><span><svg viewBox="0 0 22 10" aria-hidden="true"><path d="M0 5H22" stroke="var(--c)" stroke-width="3"${k === 'B' ? ' stroke-dasharray="6 3"' : ''}/></svg>${k}</span><b data-pv></b></div><small data-sp></small><small data-u></small>
+      ) => `<div style="--c: var(--${k.toLowerCase()})"><div class="hd"><span><svg viewBox="0 0 22 10" aria-hidden="true"><path d="M0 5H22" stroke="var(--c)" stroke-width="3"${k === 'B' ? ' stroke-dasharray="6 3"' : ''}/></svg>${k}</span><b data-pv></b></div><small data-sp></small><small data-u></small><small data-f2></small><small data-f3></small>
     <svg class="pic" viewBox="0 3 180 114" role="img" aria-label="${PROC[S.proc].act} and the process, loop ${k}">${PIC[S.proc]}${fan ? FAN : VALVE}${column(8, 14, 10, 62)}<path class="cmd" data-cmd/><text class="val" x="26" y="${fan ? 62 : 52}" data-pos></text><text x="26" y="${fan ? 43 : 33}">${PROC[S.proc].act}</text></svg></div>`,
     )
     .join('');
@@ -20808,6 +21824,8 @@ function mimic() {
       pv: q('[data-pv]'),
       sp: q('[data-sp]'),
       u: q('[data-u]'),
+      f2: q('[data-f2]'),
+      f3: q('[data-f3]'),
       pos: q('[data-pos]'),
       cmd: q('[data-cmd]'),
       cols: el.querySelectorAll('[data-col]'),
@@ -20815,25 +21833,28 @@ function mimic() {
       g: q('[data-g]'),
       gs: q('[data-gs]'),
       n: q('[data-n]'),
-      fl: q('.fl'),
+      fl: el.querySelectorAll('.fl'),
       fan: q('[data-fan]'),
-      phase: 0,
+      phase: [0, 0],
+      speed: {},
       turn: 0,
     };
   });
   /* The actuator column has no setpoint: its mark is the command */
   for (const k of 'AB') M[k].sps[M[k].sps.length - 1].remove();
 }
-function showMimic(k, pv, sp, u, pos, P) {
+function showMimic(k, pv, sp, u, pos, P, flows) {
   const m = M[k],
     lim = (v) => Math.max(0, Math.min(100, v)),
     manual = S.act.mode === 'man' && !live;
   if (!m) return;
-  const eng = (v) => fix((v / 100) * P.hi, P.dg) + ' ' + P.u;
+  const eng = (v) => inUnit(v, P);
   say(m.pv, eng(pv));
   say(m.sp, manual ? 'manual mode' : 'setpoint ' + eng(sp));
   say(m.pos, fix(pos, 0) + ' %');
   say(m.u, `output ${fix(u, 0)} %`);
+  say(m.f2, flows ? `${P.flow} ${fix(flows[0], 0)} %` : '');
+  say(m.f3, flows ? `${P.use} ${fix(flows[1], 0)} %` : '');
   const cols = [...m.cols],
     own = cols.pop();
   const setCol = (el, v) => {
@@ -20862,18 +21883,19 @@ function showMimic(k, pv, sp, u, pos, P) {
     attr(m.gs, 'd', manual ? '' : `M${a1} ${b1}L${a2} ${b2}`);
     attr(m.n, 'transform', `rotate(${(-135 + 2.7 * lim(pv)).toFixed(1)} ${x} ${y})`);
   }
-  m.v = pos;
-  m.q = pv;
+  m.speed = { pv, ld: flows?.[1] };
+  m.v = flows ? flows[0] : pos;
 }
 /* The medium runs faster with a wider opening */
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 function spin(sec) {
   if (calm.matches) return;
   for (const k of 'AB') {
-    const m = M[k],
-      v = m.fl.dataset.by ? m.q : m.v;
-    m.phase = (m.phase - sec * v * 0.7) % 14;
-    m.fl.setAttribute('stroke-dashoffset', m.phase.toFixed(1));
+    const m = M[k];
+    m.fl.forEach((e, i) => {
+      m.phase[i] = (m.phase[i] - sec * (m.speed[e.dataset.by] ?? m.v) * 0.7) % 14;
+      e.setAttribute('stroke-dashoffset', m.phase[i].toFixed(1));
+    });
     if (m.fan) {
       m.turn = (m.turn + sec * m.v * 7) % 360;
       m.fan.setAttribute('transform', `rotate(${m.turn.toFixed(0)} 44 96)`);
@@ -20882,9 +21904,9 @@ function spin(sec) {
 }
 
 /* ---------- live run: both loops step with the clock, every change acts from this moment on ---------- */
-const signature = () => [S.valve.ch, S.meas.ts, S.obj.type, S.unit, S.act.sp0, S.act.u0, S.scn].join();
+const signature = () => [S.valve.ch, S.meas.ts, S.obj.type, S.unit, S.act.sp0, S.act.u0, S.obj.ld0, S.scn].join();
 function startLive(on = true) {
-  const ov = { sp: null, d: null, man: null, um: null };
+  const ov = { sp: null, d: null, d2: null, man: null, um: null };
   cancelAnimationFrame(live?.raf);
   live = {
     ov,
@@ -20918,8 +21940,8 @@ function panel() {
     a = S.act,
     man = live ? n.man : a.mode === 'man';
   const v = live
-    ? { sp: n.sp, d: n.d, um: live.ov.man && live.ov.um === null ? null : +n.um.toFixed(1) }
-    : { sp: man ? a.sp0 : a.sp1, d: a.d, um: a.um };
+    ? { sp: n.sp, d: n.d, d2: n.d2, um: live.ov.man && live.ov.um === null ? null : +n.um.toFixed(1) }
+    : { sp: man ? a.sp0 : a.sp1, d: a.d, d2: a.d2 ?? 0, um: a.um };
   for (const k in v) {
     const el = $('lv-' + k);
     const x = v[k] === null ? '' : fmt(v[k]);
@@ -20935,8 +21957,10 @@ function panel() {
     .forEach((b) => {
       b.disabled = off;
     });
-  say($('lh-sp'), P.u === '%' ? '' : `= ${fix((v.sp / 100) * P.hi, P.dg)} ${P.u}`);
+  say($('lh-sp'), P.u === '%' ? '' : '= ' + inUnit(v.sp, P));
   say($('lh-d'), P.load.replace('for example, ', ''));
+  say($('lh-d2'), P.sup || '');
+  say($('ll-d'), P.multi ? 'Load, %' : 'Disturbance, %');
   press('lvm', live ? (man ? 'man' : 'auto') : a.mode);
 }
 function frame(now) {
@@ -21052,8 +22076,8 @@ function nudge(path, dir) {
   put(path, next * st);
 }
 const ctlEl = $('main');
-const LV = { sp: [0, 100], d: [-100, 100], um: [0, 100] };
-const PLAN = { sp: 'act.sp1', d: 'act.d', um: 'act.um' };
+const LV = { sp: [0, 100], d: [-100, 100], d2: [-90, 100], um: [0, 100] };
+const PLAN = { sp: 'act.sp1', d: 'act.d', d2: 'act.d2', um: 'act.um' };
 function setLive(k, v) {
   if (!isFinite(v)) return;
   v = Math.max(LV[k][0], Math.min(LV[k][1], +v.toFixed(3)));
@@ -21198,7 +22222,13 @@ ctlEl.addEventListener('click', (e) => {
     toast(`Tuning ${from} copied to ${to}`);
     return;
   }
+  if (d.sch) {
+    const on = { cas: Sim.hasFlow(S[d.w]), ff: Sim.hasLoad(S[d.w]) };
+    on[d.sch] = !on[d.sch];
+    return setStructure(d.w, on.cas ? (on.ff ? 'both' : 'cas') : on.ff ? 'ff' : 'one');
+  }
   const g = b.closest('.seg')?.id;
+  if (g === 'schA' || g === 'schB') return setStructure(g[3], d.v);
   if (g === 'form' && d.v !== S.form) {
     bad = {};
     S.form = d.v;
@@ -21297,6 +22327,10 @@ async function copy(w) {
     S.cmp ? `Controller ${w}, PID sandbox` : 'Parameters from the PID sandbox',
     `Kp = ${fmt(g.kp)}, Ti = ${ti ? fmt(ti) + ' ' + u : 'off'}, Td = ${fmt(td)} ${u}`,
     `Kp = ${fmt(g.kp)}, Ki = ${fmt(g.ki)} 1/${u}, Kd = ${fmt(g.kd)} ${u}`,
+    ...(multi() && Sim.hasFlow(c)
+      ? [`Flow controller: Kp = ${fmt(c.p2)}, ${S.form === 'par' ? 'Ki' : 'Ti'} = ${fmt(c.i2)} ${S.form === 'par' ? '1/' : ''}${u}`]
+      : []),
+    ...(multi() && Sim.hasLoad(c) ? [`Feedforward: ${fmt(c.kf)} % of output per 1 % of load`] : []),
     `Output ${fmt(c.umin)}–${fmt(c.umax)} %, D filter: N = ${fmt(c.n)}, deadband ±${fmt(c.db)} %, anti-windup ${c.aw ? 'on' : 'off'}` +
       (c.imin !== null || c.imax !== null
         ? `, integral part from ${c.imin === null ? '−∞' : fmt(c.imin)} to ${c.imax === null ? '+∞' : fmt(c.imax)} %`
@@ -21395,7 +22429,7 @@ window.pidApp.start();
 <script>
 /* The site as an installed app: opens without a network, takes a new version in the background */
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-  const sw = navigator.serviceWorker, bar = document.getElementById('newVer'), build = '05998e595862';
+  const sw = navigator.serviceWorker, bar = document.getElementById('newVer'), build = 'd10d87e645a8';
   let checked = Date.now();
   bar.querySelector('button').addEventListener('click', () => location.reload()); /* the inputs are saved, nothing is lost */
   /* The page compares its build with the one that is ready for the next start. The event alone is not enough:

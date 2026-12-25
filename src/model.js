@@ -4,8 +4,8 @@ const Sim = (() => {
   const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 
   /* Same noise sequence for A and B, so they are compared fairly */
-  function noiseGen() {
-    let a = 20261222;
+  function noiseGen(seed = 20261222) {
+    let a = seed;
     const rnd = () => {
       a = (a + 0x6d2b79f5) | 0;
       let t = Math.imul(a ^ (a >>> 15), 1 | a);
@@ -20,8 +20,8 @@ const Sim = (() => {
     return form === 'par' ? { kp: c.p, ki: c.i, kd: c.d } : { kp: c.p, ki: c.i > 0 ? c.p / c.i : 0, kd: c.p * c.d };
   }
 
-  /* ISA PID, derivative on PV with a first-order filter, integral after the output (as in the reference) */
-  function makePid(S, which, Ts, u0, y0) {
+  /* ISA PID, derivative on PV with a first-order filter, integral after the output (as in the reference). of() gives its settings */
+  function makePid(S, of, Ts, u0, y0) {
     let c,
       kp,
       ki,
@@ -37,7 +37,7 @@ const Sim = (() => {
       form;
     /* Settings are read on every call, as a PLC block reads its inputs */
     const parts = (sp, y) => {
-      c = S[which];
+      c = of();
       if (c.p !== p || c.i !== i || c.d !== d || S.form !== form) {
         ({ p, i, d } = c);
         form = S.form;
@@ -52,22 +52,23 @@ const Sim = (() => {
       yPrev = y;
       return e;
     };
+    /* ff = feedforward, added to the output. stop = 1 or -1: the controller below is at its upper or lower limit */
     return {
-      auto(sp, y) {
+      auto(sp, y, ff = 0, stop = 0) {
         const e = parts(sp, y),
-          v = kp * e + I + D,
+          v = kp * e + I + D + ff,
           u = clamp(v, c.umin, c.umax),
           inc = ki * Ts * e;
-        const pushing = (v > c.umax && inc > 0) || (v < c.umin && inc < 0);
+        const pushing = (v > c.umax && inc > 0) || (v < c.umin && inc < 0) || stop * inc > 0;
         if (!(c.aw && pushing)) I = clamp(I + inc, iLo, iHi);
         return u;
       },
       /* Manual: the integral tracks the output, so the return to automatic is bumpless */
-      manual(um, sp, y) {
+      manual(um, sp, y, ff = 0) {
         const e = parts(sp, y),
           u = clamp(um, c.umin, c.umax);
-        if (ki > 0) I = clamp(u - kp * e - D, iLo, iHi);
-        else I = u - kp * e - D;
+        if (ki > 0) I = clamp(u - kp * e - D - ff, iLo, iHi);
+        else I = u - kp * e - D - ff;
         return u;
       },
     };
@@ -106,7 +107,8 @@ const Sim = (() => {
   /* A real process has a natural end: with the actuator closed PV settles at PROC.zero (no flow, no pressure, air temperature).
      Then the starting output follows from sp0 and K. Otherwise the object is linear around sp0 and u0 */
   const zeroOf = (S) => (S.obj.type === 'self' ? (PROC[S.proc]?.zero ?? null) : null);
-  const startOut = (S) => (zeroOf(S) === null ? S.act.u0 : open(S, clamp((S.act.sp0 - zeroOf(S)) / S.obj.K, 0, 100)));
+  const startOut = (S) =>
+    S.proc === 'drum' ? open(S, S.obj.ld0) : zeroOf(S) === null ? S.act.u0 : open(S, clamp((S.act.sp0 - zeroOf(S)) / S.obj.K, 0, 100));
   /* What the process gets from the valve. Where nothing is known about the full stream, K holds at the starting opening x0 */
   const stream = (S, x0) =>
     !eq(S) ? (x) => x : zeroOf(S) !== null ? (x) => flow(S, x) : (x) => x0 + (flow(S, x) - flow(S, x0)) / slope(S, x0);
@@ -126,6 +128,9 @@ const Sim = (() => {
      live keeps a limited history and drops the oldest half when it is full.
      free = deviations from the working point: no ends of a scale. step() returns PV. */
   const EPS = 1e-9;
+  /* The structure of the controller: a flow controller inside, a measured load added to the output */
+  const hasFlow = (c) => c.sch === 'cas' || c.sch === 'both',
+    hasLoad = (c) => c.sch === 'ff' || c.sch === 'both';
   const isTank = (S) => S.proc === 'level' || S.proc === 'tank';
   function makeLoop(S, which, { ov = {}, live = false, free = false } = {}) {
     const Ts = S.meas.ts,
@@ -143,9 +148,11 @@ const Sim = (() => {
     let j = 0,
       base = 0,
       len = 0; /* H[k][i] holds step base + i */
-    const { t: ht, sp: hsp, pv: hpv, pvm: hpvm, u: hu, pos: hpos, inp: hinp } = H;
-    /* Share of the way to the target covered in one step; two values are kept, for the rise and the fall */
-    const memo = [NaN, 0, NaN, 0],
+    const multi = !!PROC[S.proc].multi;
+    if (multi) for (const k of ['f', 'ld']) H[k] = new Float64Array(cap);
+    const { t: ht, sp: hsp, pv: hpv, pvm: hpvm, u: hu, pos: hpos, inp: hinp, f: hf, ld: hld } = H;
+    /* Share of the way to the target covered in one step; the last value of every place k is kept */
+    const memo = [],
       pace = (T, k) => {
         if (memo[k] !== T) {
           memo[k] = T;
@@ -156,7 +163,7 @@ const Sim = (() => {
 
     const noise = noiseGen(),
       move = makeValve(S, x0),
-      thru = stream(S, x0),
+      thru = multi ? (x) => flow(S, x) : stream(S, x0),
       v0 = thru(x0),
       z = zeroOf(S),
       q0 = flow(S, x0) / slope(S, x0);
@@ -171,46 +178,104 @@ const Sim = (() => {
       iae = 0,
       err = 0,
       pos = x0;
-    const pid = makePid(S, which, Ts, x0, sensor());
+    const pid = makePid(S, () => S[which], Ts, x0, sensor());
+    /* The flow controller and what the measured flow and the load do to the process */
+    const own = {
+      get p() {
+        return S[which].p2;
+      },
+      get i() {
+        return S[which].i2;
+      },
+      get umin() {
+        return S[which].umin;
+      },
+      get umax() {
+        return S[which].umax;
+      },
+      get aw() {
+        return S[which].aw;
+      },
+      d: 0,
+      n: 0,
+      db: 0,
+      imin: null,
+      imax: null,
+    };
+    const pid2 = multi && makePid(S, () => own, Ts, x0, v0),
+      noise2 = noiseGen(20261225);
+    let fq = v0 /* the flow */,
+      nq = 0,
+      stop = 0,
+      was = null,
+      mass = y0,
+      swell = 0,
+      shrink = 0;
+    /* A new structure takes over without a bump, as after the manual mode: the upper controller follows the flow, the lower one the output */
+    function twoLoops(sp, d, man, um) {
+      const c = S[which],
+        inside = hasFlow(c),
+        ff = hasLoad(c) ? c.kf * d : 0,
+        fm = clamp(fq + nq, 0, 100),
+        y = sensor();
+      if (man || c.sch !== was) {
+        const u = pid2.manual(man ? um : out, fm, fm);
+        pid.manual(inside ? fm : u, sp, y, ff);
+        stop = 0;
+        was = c.sch;
+        return u;
+      }
+      if (!inside) {
+        const u = pid.auto(sp, y, ff);
+        pid2.manual(u, fm, fm);
+        return u;
+      }
+      const u = pid2.auto(pid.auto(sp, y, ff, stop), fm);
+      stop = u >= c.umax ? 1 : u <= c.umin ? -1 : 0;
+      return u;
+    }
 
     const planMan = (a, t) => a.mode === 'man' || (a.mode === 'win' && t >= a.t1 - EPS && t < a.t2 - EPS);
     const planOut = (a, t) => (a.mode === 'win' || t >= a.t0 - EPS ? a.um : x0);
     const input = (i) => (i < 0 ? v0 : hinp[Math.max(0, i - base)]);
-    const now = { t: 0, sp: y0, d: 0, man: ov.man ?? planMan(S.act, 0), um: x0 };
+    const now = { t: 0, sp: y0, d: 0, d2: 0, man: ov.man ?? planMan(S.act, 0), um: x0 };
     const events = [],
-      win = { sp: null, dev: null };
+      win = { sp: null, dev: null, sup: null };
 
     /* Metric windows open at a setpoint or load change and close at the next event */
-    function track(t, sp, d, man, um) {
+    function track(t, sp, d, d2, man, um) {
       const dSp = sp !== now.sp,
         dLoad = d !== now.d,
+        dSup = d2 !== now.d2,
         dMode = man !== now.man;
-      if (dSp || dLoad || dMode) {
+      if (dSp || dLoad || dSup || dMode) {
         /* A second setpoint change before PV could react belongs to the same step */
-        const same = dSp && !dLoad && !dMode && win.sp && win.sp.end === null && t - win.sp.t0 < S.obj.L - EPS;
-        for (const w of [win.sp, win.dev]) if (w && w.end === null) w.end = t;
+        const same = dSp && !dLoad && !dSup && !dMode && win.sp && win.sp.end === null && t - win.sp.t0 < S.obj.L - EPS;
+        for (const w of [win.sp, win.dev, win.sup]) if (w && w.end === null) w.end = t;
         if (dSp && !man) {
           const from = same ? win.sp.from : now.sp;
           win.sp = from === sp ? null : { from, to: sp, t0: t, top: -Infinity, last: t, end: null };
         }
         if (dLoad && !man) win.dev = { max: 0, end: null };
+        if (dSup && !man) win.sup = { max: 0, end: null };
         if (dSp) events.push({ t, k: 'sp', v: sp });
         if (dLoad) events.push({ t, k: 'd', v: d });
+        if (dSup) events.push({ t, k: 'd2', v: d2 });
         if (dMode) events.push({ t, k: man ? 'man' : 'auto' });
       }
       if (man && !dMode && um !== now.um) events.push({ t, k: 'um', v: um });
       now.t = t;
       now.sp = sp;
       now.d = d;
+      now.d2 = d2;
       now.man = man;
       now.um = um;
-      const w = win.sp,
-        v = win.dev;
+      const w = win.sp;
       if (w && w.end === null) {
         w.top = Math.max(w.top, Math.sign(w.to - w.from) * (y - w.to));
         if (Math.abs(y - w.to) > 0.02 * Math.abs(w.to - w.from)) w.last = t;
       }
-      if (v && v.end === null) v.max = Math.max(v.max, Math.abs(y - sp));
+      for (const v of [win.dev, win.sup]) if (v && v.end === null) v.max = Math.max(v.max, Math.abs(y - sp));
     }
 
     function step() {
@@ -226,15 +291,18 @@ const Sim = (() => {
         t = j * dt;
       const sp = ov.sp ?? (t >= a.tsp - EPS ? a.sp1 : a.sp0),
         d = ov.d ?? (t >= a.td - EPS ? a.d : 0),
+        load = Math.max(0, o.ld0 + d),
+        d2 = multi ? (ov.d2 ?? (t >= a.td2 - EPS ? a.d2 : 0)) : 0,
         man = ov.man ?? planMan(a, t);
       let um = now.um;
       if (j % n === 0) {
         if (j) nz = noise(S.meas.noise);
+        if (multi) nq = noise2(S.meas.noise);
         /* Switched to manual by hand: the output stays where it was until a value is given */
         if (man) um = ov.um ?? (ov.man ? out : planOut(a, t));
-        out = man ? pid.manual(um, sp, sensor()) : pid.auto(sp, sensor());
+        out = multi ? twoLoops(sp, load - o.ld0, man, um) : man ? pid.manual(um, sp, sensor()) : pid.auto(sp, sensor());
       }
-      track(t, sp, d, man, um);
+      track(t, sp, d, d2, man, um);
       const p = move(out, dt);
       travel += Math.abs(p - pos);
       pos = p;
@@ -248,7 +316,11 @@ const Sim = (() => {
       hpos[len] = p;
       /* The load acts through the stream: nothing passes a closed valve. The outflow of a tank cannot turn back */
       const fl = thru(p);
-      hinp[len] = fl + (z !== null ? d * (v0 > 0 ? Math.min(1, fl / v0) : 1) : isTank(S) ? Math.min(d, q0) : d);
+      if (multi) {
+        hf[len] = hinp[len] = fq;
+        hld[len] = load;
+        fq += pace(o.Tq, 4) * (fl * Math.sqrt(1 + d2 / 100) - fq);
+      } else hinp[len] = fl + (z !== null ? d * (v0 > 0 ? Math.min(1, fl / v0) : 1) : isTank(S) ? Math.min(d, q0) : d);
       len++;
       /* Dead time falls between two samples: weight both */
       const q = o.L / dt,
@@ -256,8 +328,16 @@ const Sim = (() => {
         f = Math.max(0, qn - q),
         i = j - qn;
       const v = f ? (1 - f) * input(i) + f * input(i + 1) : input(i);
-      if (o.type === 'self') {
+      if (S.proc === 'drum') {
+        /* The water follows the difference of the flows. More steam makes the bubbles swell, more cold water makes them shrink */
+        mass += o.kr * (v - load) * dt;
+        swell += pace(o.Ts, 0) * (o.sw * (load - o.ld0) - swell);
+        shrink += pace(o.Ts, 0) * (o.sh * (v - v0) - shrink);
+        y = ends(mass + swell - shrink);
+        mass = y - swell + shrink;
+      } else if (o.type === 'self') {
         let to = z !== null ? z + o.K * Math.max(0, v) : y0 + o.K * (v - x0);
+        if (multi) to = z + (to - z) * (o.ld0 / Math.max(5, load)); /* the same heat for more product */
         if (!free) to = Math.max(0, to);
         if (o.pre) to = first -= Math.expm1(-dt / o.pre) * (to - first); /* a second lag, before the main one */
         /* PV may fall slower than it rises */
@@ -270,15 +350,13 @@ const Sim = (() => {
     /* PV without noise. open = the window still runs */
     function metrics() {
       const w = win.sp,
-        v = win.dev,
-        r = { os: null, ts: null, dev: null, open: false };
+        r = { os: null, ts: null, dev: win.dev && win.dev.max, sup: win.sup && win.sup.max, open: false };
       if (w) {
         const end = w.end ?? now.t;
         r.os = Math.max(0, (w.top / Math.abs(w.to - w.from)) * 100);
         r.ts = w.last - w.t0 < 0.98 * (end - w.t0) ? w.last - w.t0 : Infinity;
         r.open = w.end === null;
       }
-      if (v) r.dev = v.max;
       return r;
     }
     /* History from time t0 on, without copying */
@@ -365,7 +443,7 @@ const Sim = (() => {
     return { d, t63: t[pv.findIndex((v) => Math.abs(v - a.sp0) >= 0.632 * Math.abs(d))] - a.t0 };
   }
 
-  return { run, trial, gains, makeLoop, zeroOf, startOut, flow, slope, gainAt, openFor, faster };
+  return { run, trial, gains, makeLoop, zeroOf, startOut, flow, slope, gainAt, openFor, faster, hasFlow, hasLoad };
 })();
 
 /* ---------- scenarios ---------- */
@@ -391,6 +469,33 @@ const PROC = {
   tank: { hi: 100, u: '%', dg: 1, act: 'Клапан', load: 'например, расход из бака' } /* a tank of unknown height */,
   temp: { hi: 200, u: '°C', dg: 1, zero: 10, act: 'Клапан', load: 'например, тепловая нагрузка' },
   draft: { hi: 100, u: 'Па', dg: 1, zero: 0, act: 'Дымосос', load: 'например, подача воздуха' },
+  /* multi = the flow through the valve and the load are measured, so a cascade and a feedforward can be built */
+  exch: {
+    hi: 200,
+    u: '°C',
+    dg: 1,
+    zero: 10,
+    multi: 1,
+    spd: 20,
+    act: 'Клапан',
+    load: 'расход продукта',
+    sup: 'давление пара',
+    flow: 'пар',
+    use: 'продукт',
+  },
+  drum: {
+    lo: -300,
+    hi: 300,
+    u: 'мм',
+    dg: 0,
+    multi: 1,
+    spd: 20,
+    act: 'Клапан',
+    load: 'расход пара',
+    sup: 'давление воды',
+    flow: 'вода',
+    use: 'пар',
+  },
 };
 const SCN = [
   {
@@ -473,6 +578,38 @@ const SCN = [
         valve: { rate: 5 },
         meas: { noise: 0.7 },
         act: { sp0: 50, sp1: 60, u0: 50, um: 60, d: -10, td: 40, t1: 25, t2: 35, dur: 70 },
+      }),
+  },
+  {
+    id: 'exch',
+    proc: 2,
+    name: 'Теплообменник',
+    see: 'Коэффициенты одинаковые, возмущений два: на 250 с вырос расход продукта, на 500 с упал перепад на клапане. A: расход продукта сразу прибавляет пар, а падение перепада гасит регулятор расхода. B ждёт, пока изменится температура.',
+    make: () =>
+      base({
+        proc: 'exch',
+        obj: { K: 1, T: 60, L: 8, Tq: 2, ld0: 50 },
+        A: ctl(2.2, 65, 0, { sch: 'both', p2: 0.6, i2: 3, kf: 0.8 }),
+        B: ctl(2.2, 65, 0, { sch: 'one', p2: 0.6, i2: 3, kf: 0.8 }),
+        valve: { rate: 10 },
+        meas: { noise: 0.1, ts: 0.5 },
+        act: { sp0: 50, sp1: 55, tsp: 20, um: 50, d: 20, td: 250, d2: -40, td2: 500, t0: 20, t1: 100, t2: 200, dur: 750 },
+      }),
+  },
+  {
+    id: 'drum',
+    proc: 2,
+    name: 'Уровень в барабане',
+    see: 'Расход пара вырос, давление упало, пузырей под водой стало больше, и уровень поднялся, хотя воды в котле убывает. Один импульс верит уровню и прикрывает воду, поэтому потом уровень проваливается намного глубже. Три импульса сразу ведут воду за паром и замечают упавший перепад на клапане.',
+    make: () =>
+      base({
+        proc: 'drum',
+        obj: { type: 'int', kr: 0.012, L: 2, Tq: 2, ld0: 50, sw: 0.6, sh: 0.25, Ts: 10 },
+        A: ctl(2, 180, 0, { sch: 'both', p2: 0.6, i2: 3, kf: 1 }),
+        B: ctl(2, 180, 0, { sch: 'one', p2: 0.6, i2: 3, kf: 1 }),
+        valve: { rate: 5 },
+        meas: { noise: 0.2, ts: 0.5 },
+        act: { sp0: 50, sp1: 50, tsp: 0, um: 55, d: 20, td: 60, d2: -40, td2: 700, t0: 60, t1: 100, t2: 200, dur: 1200 },
       }),
   },
   {

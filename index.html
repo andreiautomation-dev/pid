@@ -2548,6 +2548,20 @@ select.usel {
 #train #trItems .choice {
   min-height: 72px;
 }
+#trItems summary {
+  padding: 13px 14px;
+  font-size: 1rem;
+}
+#trItems summary span {
+  flex: 1;
+}
+#trItems summary small {
+  white-space: nowrap;
+}
+#trItems .acc-body {
+  padding: 0 10px 10px;
+  gap: 8px;
+}
 .checks .btn {
   min-height: 54px;
   text-wrap: balance;
@@ -3858,8 +3872,8 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
     <details class="acc"><summary><span>Сложные схемы регулирования<small>Каскад, упреждение, предиктор Смита, адаптация</small></span></summary><div class="acc-body">
       
   <div class="grid g3">
-    <div class="card"><h4>Каскадное</h4><p>Внутренний контур (например, расход пара) подавляет свои возмущения раньше, чем они дойдут до основной величины (температуры). Внутренний контур должен быть в 3–5 раз быстрее. Настройка идёт изнутри наружу; внутренний контур при этом часто P или PI с высоким K<sub>p</sub>.</p></div>
-    <div class="card"><h4>Упреждение (feedforward)</h4><p>Измеряемое возмущение компенсируется до того, как оно повлияет на PV: u<sub>ff</sub> = −(G<sub>d</sub>/G<sub>p</sub>)·d. Обычно достаточно статического коэффициента и звена опережения/запаздывания. ПИД при этом дорабатывает остаток.</p></div>
+    <div class="card" data-show="exch"><h4>Каскадное</h4><p>Внутренний контур (например, расход пара) подавляет свои возмущения раньше, чем они дойдут до основной величины (температуры). Внутренний контур должен быть в 3–5 раз быстрее. Настройка идёт изнутри наружу; внутренний контур при этом часто P или PI с высоким K<sub>p</sub>.</p></div>
+    <div class="card" data-show="drum"><h4>Упреждение (feedforward)</h4><p>Измеряемое возмущение компенсируется до того, как оно повлияет на PV: u<sub>ff</sub> = −(G<sub>d</sub>/G<sub>p</sub>)·d. Обычно достаточно статического коэффициента и звена опережения/запаздывания. ПИД при этом дорабатывает остаток.</p></div>
     <div class="card"><h4>Предиктор Смита</h4><p>Для объектов с L &gt; T. Модель без запаздывания выносится в обратную связь, и регулятор настраивается как для объекта без запаздывания. Требует точной оценки L: ошибка в 20–30 % уже заметно ухудшает работу.</p></div>
     <div class="card"><h4>Адаптация по нагрузке</h4><p>Таблица K<sub>p</sub>, T<sub>i</sub>, T<sub>d</sub> по рабочей точке: нагрузке, расходу, положению клапана. Между точками коэффициенты интерполируются. Это классическое решение для нелинейных клапанов и pH.</p></div>
     <div class="card"><h4>Соотношение и выбор (override)</h4><p>Регулятор соотношения поддерживает пропорцию потоков. Селекторы min/max переключают управление между регуляторами при выходе за ограничения. Каждому регулятору нужен свой anti-windup с внешней обратной связью.</p></div>
@@ -5817,6 +5831,12 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
         <p>7.4: замена IM 153-2.</p></li>
       <li><b>TIA Portal Information System</b><span>онлайн-справка STEP 7, версия V21.1, 11/2026</span>
         <p>Команда LOOP у S7-300 и S7-400: счётчик, равный нулю. Сборник ET 200SP: что стирает сброс к заводским настройкам.</p></li>
+      <li><b>Analog input module AI 8xU/I/RTD/TC ST</b><span>Equipment Manual, 11/2026, A5E03484864-AF, <a href="https://support.industry.siemens.com/cs/ww/en/view/59193205" target="_blank" rel="noopener">SIOS 59193205</a></span>
+        <p>4.2: Smoothing, Interference frequency suppression, Reference junction, Temperature coefficient.</p></li>
+      <li><b>ET 200SP Manual Collection</b><span>онлайн-справка TIA Portal, 12/2026</span>
+        <p>AI 4xI 2-/4-wire ST, AI 4xRTD/TC 2-/3-/4-wire HF, DI 8x24VDC HF и DQ 8x24VDC/0.5A HF: светодиоды, Wire break, Short-circuit, Supply voltage missing, Conductor resistance. Cable shielding: экран соединяют с землёй с двух сторон.</p></li>
+      <li><b>How is the Y link structured?</b><span>FAQ, <a href="https://support.industry.siemens.com/cs/ww/en/view/43688632" target="_blank" rel="noopener">SIOS 43688632</a></span>
+        <p>Какой шинный модуль подходит к паре IM 153-2.</p></li>
     </ul>
     <p class="note">Светодиоды, коды и события буфера взяты из документов разделов «Диагностика» и «Коды ошибок». Сами ситуации учебные, минуты на проверки условные.</p>
   </div>
@@ -5964,6 +5984,15 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
     </ul>
   </div>
   <div class="card">
+    <h3>Песочница</h3>
+    <ul class="docs">
+      <li><b>PCS 7 Advanced Process Library (V9.0 SP1)</b><span>Function Manual, 12/2017, A5E39147331-AB, <a href="https://support.industry.siemens.com/cs/ww/en/view/109754967" target="_blank" rel="noopener">SIOS 109754967</a></span>
+        <p>2.1.10.8 и 21.8: упреждение, среди примеров уровень в барабане и теплообменник. 21.17 и 21.44.3: каскад.</p></li>
+      <li><b>Drum-Boiler Dynamics</b><span>Åström, Bell, TFRT-7577, Lund Institute of Technology, 1998, <a href="https://lup.lub.lu.se/search/files/4879107/8727216.pdf" target="_blank" rel="noopener">lup.lub.lu.se</a></span>
+        <p>Рисунки 7 и 8: уровень после скачка пара и воды, в том числе набухание. По ним подобран вид модели барабана, числа в ней типовые.</p></li>
+    </ul>
+  </div>
+  <div class="card">
     <h3>Куда вводить в Siemens</h3>
     <ul class="docs">
       <li><b>S7-1200, S7-1500 PID control</b><span>Function Manual, 09/2016, A5E35300227-AB, <a href="https://support.industry.siemens.com/cs/ww/en/view/108210036" target="_blank" rel="noopener">SIOS 108210036</a></span>
@@ -6055,7 +6084,7 @@ select {
   padding: 12px var(--gr) 32px var(--gl);
   display: grid;
   grid-template-columns: minmax(0, 360px) minmax(0, 1fr);
-  grid-template-rows: auto auto 1fr;
+  grid-template-rows: repeat(3, auto) 1fr;
   gap: 12px 16px;
   align-items: start;
 }
@@ -6066,7 +6095,7 @@ select {
 }
 .chart {
   grid-column: 2;
-  grid-row: 1 / 4;
+  grid-row: 1 / 5;
   position: sticky;
   top: calc(61px + env(safe-area-inset-top, 0px));
 }
@@ -6173,8 +6202,39 @@ select {
 .solo .ob {
   display: none !important;
 }
+/* Long names in narrow columns */
+#k3m label {
+  font-size: clamp(13px, 3.9vw, 15px);
+  white-space: nowrap;
+}
+.solo #k3m label {
+  font-size: clamp(13px, 4.3vw, 1.05rem);
+}
+.sch .seg button {
+  font-size: clamp(13px, 3.6vw, 0.9rem);
+  padding-inline: 2px;
+}
 .solo .st.a {
   border-left: 1px solid var(--edge);
+}
+/* The structure of the controller, a row for A and a row for B */
+.sch {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr);
+  gap: 6px 8px;
+  align-items: center;
+}
+.solo .sch {
+  grid-template-columns: minmax(0, 1fr);
+}
+.sch .two {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.sch .key {
+  text-align: center;
+  font-weight: 600;
 }
 .see {
   color: var(--muted);
@@ -6329,7 +6389,8 @@ select {
   line-height: 1.3;
   min-height: 1.3em;
 }
-.solo-row {
+.solo-row,
+.pult:has(#supBox:not([hidden])) > :first-child {
   grid-column: 1 / -1;
 }
 .st:has(input:disabled) {
@@ -6382,14 +6443,14 @@ select {
   grid-template-columns: minmax(0, 1fr);
 }
 .mim.one > div {
-  grid-template: auto auto auto 1fr / 200px minmax(0, 1fr);
+  grid-template: repeat(4, auto) 1fr / 200px minmax(0, 1fr);
 }
 .mim.one > div + div,
 .mim.one .hd span {
   display: none;
 }
 .mim.one .pic {
-  grid-area: 1 / 1 / 5 / 2;
+  grid-area: 1 / 1 / 6 / 2;
   height: 126px;
 }
 .mim.one small {
@@ -6413,6 +6474,10 @@ select {
   fill: var(--soft);
   stroke: var(--edge);
   stroke-width: 2;
+}
+/* Cuts the water off at the round corners of the drum */
+.pic .cut {
+  fill: var(--card);
 }
 .pic .fl {
   stroke: var(--muted);
@@ -6810,6 +6875,10 @@ textarea {
   .mim.one small {
     font-size: min(0.88rem, 4vw);
   }
+  .mim.one:has([data-f2]:not(:empty)) small {
+    font-size: 13px;
+    line-height: 1.25;
+  }
   #cv {
     height: 200px;
   }
@@ -6868,6 +6937,7 @@ textarea {
   <section class="card coef" aria-label="Коэффициенты">
     <h2 class="sr">Коэффициенты</h2>
     <div class="top"><select id="pick" aria-label="Процесс"></select><button class="btn link" type="button" id="back" aria-label="Сбросить: вернуть исходные параметры" hidden>Сбросить</button><button class="btn" type="button" id="cmp" title="Показать вторую настройку на том же объекте">Сравнить</button></div>
+    <div class="sch" id="sch" hidden></div>
     <div class="k3" id="k3"></div>
   </section>
 
@@ -6883,9 +6953,12 @@ textarea {
     <p class="info" id="info" hidden></p>
   </section>
 
+  <section class="card coef" id="loop2" aria-label="Регулятор расхода и упреждение" hidden><div class="k3" id="k3m"></div></section>
+
   <section class="card pult" id="pult" aria-label="Уставка, возмущение и режим">
     <div><label for="lv-sp">Уставка, %</label><div class="st"><button type="button" data-lv="sp" data-d="-1" aria-label="Меньше: Уставка, %">−</button><input id="lv-sp" data-lvf="sp" type="text" inputmode="decimal" autocomplete="off"><button type="button" data-lv="sp" data-d="1" aria-label="Больше: Уставка, %">+</button></div><small id="lh-sp"></small></div>
-    <div><label for="lv-d">Возмущение, %</label><div class="st"><button type="button" data-lv="d" data-d="-1" aria-label="Меньше: Возмущение, %">−</button><input id="lv-d" data-lvf="d" type="text" inputmode="decimal" autocomplete="off"><button type="button" data-lv="d" data-d="1" aria-label="Больше: Возмущение, %">+</button></div><small id="lh-d"></small></div>
+    <div><label for="lv-d" id="ll-d">Возмущение, %</label><div class="st"><button type="button" data-lv="d" data-d="-1" aria-label="Меньше: Возмущение, %">−</button><input id="lv-d" data-lvf="d" type="text" inputmode="decimal" autocomplete="off"><button type="button" data-lv="d" data-d="1" aria-label="Больше: Возмущение, %">+</button></div><small id="lh-d"></small></div>
+    <div id="supBox" hidden><label for="lv-d2">Перепад, %</label><div class="st"><button type="button" data-lv="d2" data-d="-1" aria-label="Меньше: Перепад, %">−</button><input id="lv-d2" data-lvf="d2" type="text" inputmode="decimal" autocomplete="off"><button type="button" data-lv="d2" data-d="1" aria-label="Больше: Перепад, %">+</button></div><small id="lh-d2"></small></div>
     <div class="seg" role="group" aria-label="Режим регулятора" id="lvm"><button type="button" data-v="auto">Автомат</button><button type="button" data-v="man">Ручной</button></div>
     <div class="st" id="umBox"><button type="button" data-lv="um" data-d="-1" aria-label="Меньше: Выход в ручном, %">−</button><input id="lv-um" data-lvf="um" type="text" inputmode="decimal" autocomplete="off" aria-label="Выход в ручном, %"><button type="button" data-lv="um" data-d="1" aria-label="Больше: Выход в ручном, %">+</button></div>
   </section>
@@ -6982,7 +7055,7 @@ textarea {
       <button class="switch" id="awake" type="button" role="switch" aria-checked="false" aria-labelledby="awakeT"></button>
     </div>
     <div class="m-item m-line">
-      <span>Наладчик<small>Версия 1.43 (25.12.2026)</small><small id="updateMsg" role="status"></small></span>
+      <span>Наладчик<small>Версия 1.44 (25.12.2026)</small><small id="updateMsg" role="status"></small></span>
       <button class="btn" id="update" type="button" hidden>Проверить</button>
     </div>
     <div class="m-item">
@@ -7023,8 +7096,8 @@ const Sim = (() => {
   const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 
   /* Same noise sequence for A and B, so they are compared fairly */
-  function noiseGen() {
-    let a = 20261222;
+  function noiseGen(seed = 20261222) {
+    let a = seed;
     const rnd = () => {
       a = (a + 0x6d2b79f5) | 0;
       let t = Math.imul(a ^ (a >>> 15), 1 | a);
@@ -7039,8 +7112,8 @@ const Sim = (() => {
     return form === 'par' ? { kp: c.p, ki: c.i, kd: c.d } : { kp: c.p, ki: c.i > 0 ? c.p / c.i : 0, kd: c.p * c.d };
   }
 
-  /* ISA PID, derivative on PV with a first-order filter, integral after the output (as in the reference) */
-  function makePid(S, which, Ts, u0, y0) {
+  /* ISA PID, derivative on PV with a first-order filter, integral after the output (as in the reference). of() gives its settings */
+  function makePid(S, of, Ts, u0, y0) {
     let c,
       kp,
       ki,
@@ -7056,7 +7129,7 @@ const Sim = (() => {
       form;
     /* Settings are read on every call, as a PLC block reads its inputs */
     const parts = (sp, y) => {
-      c = S[which];
+      c = of();
       if (c.p !== p || c.i !== i || c.d !== d || S.form !== form) {
         ({ p, i, d } = c);
         form = S.form;
@@ -7071,22 +7144,23 @@ const Sim = (() => {
       yPrev = y;
       return e;
     };
+    /* ff = feedforward, added to the output. stop = 1 or -1: the controller below is at its upper or lower limit */
     return {
-      auto(sp, y) {
+      auto(sp, y, ff = 0, stop = 0) {
         const e = parts(sp, y),
-          v = kp * e + I + D,
+          v = kp * e + I + D + ff,
           u = clamp(v, c.umin, c.umax),
           inc = ki * Ts * e;
-        const pushing = (v > c.umax && inc > 0) || (v < c.umin && inc < 0);
+        const pushing = (v > c.umax && inc > 0) || (v < c.umin && inc < 0) || stop * inc > 0;
         if (!(c.aw && pushing)) I = clamp(I + inc, iLo, iHi);
         return u;
       },
       /* Manual: the integral tracks the output, so the return to automatic is bumpless */
-      manual(um, sp, y) {
+      manual(um, sp, y, ff = 0) {
         const e = parts(sp, y),
           u = clamp(um, c.umin, c.umax);
-        if (ki > 0) I = clamp(u - kp * e - D, iLo, iHi);
-        else I = u - kp * e - D;
+        if (ki > 0) I = clamp(u - kp * e - D - ff, iLo, iHi);
+        else I = u - kp * e - D - ff;
         return u;
       },
     };
@@ -7125,7 +7199,8 @@ const Sim = (() => {
   /* A real process has a natural end: with the actuator closed PV settles at PROC.zero (no flow, no pressure, air temperature).
      Then the starting output follows from sp0 and K. Otherwise the object is linear around sp0 and u0 */
   const zeroOf = (S) => (S.obj.type === 'self' ? (PROC[S.proc]?.zero ?? null) : null);
-  const startOut = (S) => (zeroOf(S) === null ? S.act.u0 : open(S, clamp((S.act.sp0 - zeroOf(S)) / S.obj.K, 0, 100)));
+  const startOut = (S) =>
+    S.proc === 'drum' ? open(S, S.obj.ld0) : zeroOf(S) === null ? S.act.u0 : open(S, clamp((S.act.sp0 - zeroOf(S)) / S.obj.K, 0, 100));
   /* What the process gets from the valve. Where nothing is known about the full stream, K holds at the starting opening x0 */
   const stream = (S, x0) =>
     !eq(S) ? (x) => x : zeroOf(S) !== null ? (x) => flow(S, x) : (x) => x0 + (flow(S, x) - flow(S, x0)) / slope(S, x0);
@@ -7145,6 +7220,9 @@ const Sim = (() => {
      live keeps a limited history and drops the oldest half when it is full.
      free = deviations from the working point: no ends of a scale. step() returns PV. */
   const EPS = 1e-9;
+  /* The structure of the controller: a flow controller inside, a measured load added to the output */
+  const hasFlow = (c) => c.sch === 'cas' || c.sch === 'both',
+    hasLoad = (c) => c.sch === 'ff' || c.sch === 'both';
   const isTank = (S) => S.proc === 'level' || S.proc === 'tank';
   function makeLoop(S, which, { ov = {}, live = false, free = false } = {}) {
     const Ts = S.meas.ts,
@@ -7162,9 +7240,11 @@ const Sim = (() => {
     let j = 0,
       base = 0,
       len = 0; /* H[k][i] holds step base + i */
-    const { t: ht, sp: hsp, pv: hpv, pvm: hpvm, u: hu, pos: hpos, inp: hinp } = H;
-    /* Share of the way to the target covered in one step; two values are kept, for the rise and the fall */
-    const memo = [NaN, 0, NaN, 0],
+    const multi = !!PROC[S.proc].multi;
+    if (multi) for (const k of ['f', 'ld']) H[k] = new Float64Array(cap);
+    const { t: ht, sp: hsp, pv: hpv, pvm: hpvm, u: hu, pos: hpos, inp: hinp, f: hf, ld: hld } = H;
+    /* Share of the way to the target covered in one step; the last value of every place k is kept */
+    const memo = [],
       pace = (T, k) => {
         if (memo[k] !== T) {
           memo[k] = T;
@@ -7175,7 +7255,7 @@ const Sim = (() => {
 
     const noise = noiseGen(),
       move = makeValve(S, x0),
-      thru = stream(S, x0),
+      thru = multi ? (x) => flow(S, x) : stream(S, x0),
       v0 = thru(x0),
       z = zeroOf(S),
       q0 = flow(S, x0) / slope(S, x0);
@@ -7190,46 +7270,104 @@ const Sim = (() => {
       iae = 0,
       err = 0,
       pos = x0;
-    const pid = makePid(S, which, Ts, x0, sensor());
+    const pid = makePid(S, () => S[which], Ts, x0, sensor());
+    /* The flow controller and what the measured flow and the load do to the process */
+    const own = {
+      get p() {
+        return S[which].p2;
+      },
+      get i() {
+        return S[which].i2;
+      },
+      get umin() {
+        return S[which].umin;
+      },
+      get umax() {
+        return S[which].umax;
+      },
+      get aw() {
+        return S[which].aw;
+      },
+      d: 0,
+      n: 0,
+      db: 0,
+      imin: null,
+      imax: null,
+    };
+    const pid2 = multi && makePid(S, () => own, Ts, x0, v0),
+      noise2 = noiseGen(20261225);
+    let fq = v0 /* the flow */,
+      nq = 0,
+      stop = 0,
+      was = null,
+      mass = y0,
+      swell = 0,
+      shrink = 0;
+    /* A new structure takes over without a bump, as after the manual mode: the upper controller follows the flow, the lower one the output */
+    function twoLoops(sp, d, man, um) {
+      const c = S[which],
+        inside = hasFlow(c),
+        ff = hasLoad(c) ? c.kf * d : 0,
+        fm = clamp(fq + nq, 0, 100),
+        y = sensor();
+      if (man || c.sch !== was) {
+        const u = pid2.manual(man ? um : out, fm, fm);
+        pid.manual(inside ? fm : u, sp, y, ff);
+        stop = 0;
+        was = c.sch;
+        return u;
+      }
+      if (!inside) {
+        const u = pid.auto(sp, y, ff);
+        pid2.manual(u, fm, fm);
+        return u;
+      }
+      const u = pid2.auto(pid.auto(sp, y, ff, stop), fm);
+      stop = u >= c.umax ? 1 : u <= c.umin ? -1 : 0;
+      return u;
+    }
 
     const planMan = (a, t) => a.mode === 'man' || (a.mode === 'win' && t >= a.t1 - EPS && t < a.t2 - EPS);
     const planOut = (a, t) => (a.mode === 'win' || t >= a.t0 - EPS ? a.um : x0);
     const input = (i) => (i < 0 ? v0 : hinp[Math.max(0, i - base)]);
-    const now = { t: 0, sp: y0, d: 0, man: ov.man ?? planMan(S.act, 0), um: x0 };
+    const now = { t: 0, sp: y0, d: 0, d2: 0, man: ov.man ?? planMan(S.act, 0), um: x0 };
     const events = [],
-      win = { sp: null, dev: null };
+      win = { sp: null, dev: null, sup: null };
 
     /* Metric windows open at a setpoint or load change and close at the next event */
-    function track(t, sp, d, man, um) {
+    function track(t, sp, d, d2, man, um) {
       const dSp = sp !== now.sp,
         dLoad = d !== now.d,
+        dSup = d2 !== now.d2,
         dMode = man !== now.man;
-      if (dSp || dLoad || dMode) {
+      if (dSp || dLoad || dSup || dMode) {
         /* A second setpoint change before PV could react belongs to the same step */
-        const same = dSp && !dLoad && !dMode && win.sp && win.sp.end === null && t - win.sp.t0 < S.obj.L - EPS;
-        for (const w of [win.sp, win.dev]) if (w && w.end === null) w.end = t;
+        const same = dSp && !dLoad && !dSup && !dMode && win.sp && win.sp.end === null && t - win.sp.t0 < S.obj.L - EPS;
+        for (const w of [win.sp, win.dev, win.sup]) if (w && w.end === null) w.end = t;
         if (dSp && !man) {
           const from = same ? win.sp.from : now.sp;
           win.sp = from === sp ? null : { from, to: sp, t0: t, top: -Infinity, last: t, end: null };
         }
         if (dLoad && !man) win.dev = { max: 0, end: null };
+        if (dSup && !man) win.sup = { max: 0, end: null };
         if (dSp) events.push({ t, k: 'sp', v: sp });
         if (dLoad) events.push({ t, k: 'd', v: d });
+        if (dSup) events.push({ t, k: 'd2', v: d2 });
         if (dMode) events.push({ t, k: man ? 'man' : 'auto' });
       }
       if (man && !dMode && um !== now.um) events.push({ t, k: 'um', v: um });
       now.t = t;
       now.sp = sp;
       now.d = d;
+      now.d2 = d2;
       now.man = man;
       now.um = um;
-      const w = win.sp,
-        v = win.dev;
+      const w = win.sp;
       if (w && w.end === null) {
         w.top = Math.max(w.top, Math.sign(w.to - w.from) * (y - w.to));
         if (Math.abs(y - w.to) > 0.02 * Math.abs(w.to - w.from)) w.last = t;
       }
-      if (v && v.end === null) v.max = Math.max(v.max, Math.abs(y - sp));
+      for (const v of [win.dev, win.sup]) if (v && v.end === null) v.max = Math.max(v.max, Math.abs(y - sp));
     }
 
     function step() {
@@ -7245,15 +7383,18 @@ const Sim = (() => {
         t = j * dt;
       const sp = ov.sp ?? (t >= a.tsp - EPS ? a.sp1 : a.sp0),
         d = ov.d ?? (t >= a.td - EPS ? a.d : 0),
+        load = Math.max(0, o.ld0 + d),
+        d2 = multi ? (ov.d2 ?? (t >= a.td2 - EPS ? a.d2 : 0)) : 0,
         man = ov.man ?? planMan(a, t);
       let um = now.um;
       if (j % n === 0) {
         if (j) nz = noise(S.meas.noise);
+        if (multi) nq = noise2(S.meas.noise);
         /* Switched to manual by hand: the output stays where it was until a value is given */
         if (man) um = ov.um ?? (ov.man ? out : planOut(a, t));
-        out = man ? pid.manual(um, sp, sensor()) : pid.auto(sp, sensor());
+        out = multi ? twoLoops(sp, load - o.ld0, man, um) : man ? pid.manual(um, sp, sensor()) : pid.auto(sp, sensor());
       }
-      track(t, sp, d, man, um);
+      track(t, sp, d, d2, man, um);
       const p = move(out, dt);
       travel += Math.abs(p - pos);
       pos = p;
@@ -7267,7 +7408,11 @@ const Sim = (() => {
       hpos[len] = p;
       /* The load acts through the stream: nothing passes a closed valve. The outflow of a tank cannot turn back */
       const fl = thru(p);
-      hinp[len] = fl + (z !== null ? d * (v0 > 0 ? Math.min(1, fl / v0) : 1) : isTank(S) ? Math.min(d, q0) : d);
+      if (multi) {
+        hf[len] = hinp[len] = fq;
+        hld[len] = load;
+        fq += pace(o.Tq, 4) * (fl * Math.sqrt(1 + d2 / 100) - fq);
+      } else hinp[len] = fl + (z !== null ? d * (v0 > 0 ? Math.min(1, fl / v0) : 1) : isTank(S) ? Math.min(d, q0) : d);
       len++;
       /* Dead time falls between two samples: weight both */
       const q = o.L / dt,
@@ -7275,8 +7420,16 @@ const Sim = (() => {
         f = Math.max(0, qn - q),
         i = j - qn;
       const v = f ? (1 - f) * input(i) + f * input(i + 1) : input(i);
-      if (o.type === 'self') {
+      if (S.proc === 'drum') {
+        /* The water follows the difference of the flows. More steam makes the bubbles swell, more cold water makes them shrink */
+        mass += o.kr * (v - load) * dt;
+        swell += pace(o.Ts, 0) * (o.sw * (load - o.ld0) - swell);
+        shrink += pace(o.Ts, 0) * (o.sh * (v - v0) - shrink);
+        y = ends(mass + swell - shrink);
+        mass = y - swell + shrink;
+      } else if (o.type === 'self') {
         let to = z !== null ? z + o.K * Math.max(0, v) : y0 + o.K * (v - x0);
+        if (multi) to = z + (to - z) * (o.ld0 / Math.max(5, load)); /* the same heat for more product */
         if (!free) to = Math.max(0, to);
         if (o.pre) to = first -= Math.expm1(-dt / o.pre) * (to - first); /* a second lag, before the main one */
         /* PV may fall slower than it rises */
@@ -7289,15 +7442,13 @@ const Sim = (() => {
     /* PV without noise. open = the window still runs */
     function metrics() {
       const w = win.sp,
-        v = win.dev,
-        r = { os: null, ts: null, dev: null, open: false };
+        r = { os: null, ts: null, dev: win.dev && win.dev.max, sup: win.sup && win.sup.max, open: false };
       if (w) {
         const end = w.end ?? now.t;
         r.os = Math.max(0, (w.top / Math.abs(w.to - w.from)) * 100);
         r.ts = w.last - w.t0 < 0.98 * (end - w.t0) ? w.last - w.t0 : Infinity;
         r.open = w.end === null;
       }
-      if (v) r.dev = v.max;
       return r;
     }
     /* History from time t0 on, without copying */
@@ -7384,7 +7535,7 @@ const Sim = (() => {
     return { d, t63: t[pv.findIndex((v) => Math.abs(v - a.sp0) >= 0.632 * Math.abs(d))] - a.t0 };
   }
 
-  return { run, trial, gains, makeLoop, zeroOf, startOut, flow, slope, gainAt, openFor, faster };
+  return { run, trial, gains, makeLoop, zeroOf, startOut, flow, slope, gainAt, openFor, faster, hasFlow, hasLoad };
 })();
 
 /* ---------- scenarios ---------- */
@@ -7410,6 +7561,33 @@ const PROC = {
   tank: { hi: 100, u: '%', dg: 1, act: 'Клапан', load: 'например, расход из бака' } /* a tank of unknown height */,
   temp: { hi: 200, u: '°C', dg: 1, zero: 10, act: 'Клапан', load: 'например, тепловая нагрузка' },
   draft: { hi: 100, u: 'Па', dg: 1, zero: 0, act: 'Дымосос', load: 'например, подача воздуха' },
+  /* multi = the flow through the valve and the load are measured, so a cascade and a feedforward can be built */
+  exch: {
+    hi: 200,
+    u: '°C',
+    dg: 1,
+    zero: 10,
+    multi: 1,
+    spd: 20,
+    act: 'Клапан',
+    load: 'расход продукта',
+    sup: 'давление пара',
+    flow: 'пар',
+    use: 'продукт',
+  },
+  drum: {
+    lo: -300,
+    hi: 300,
+    u: 'мм',
+    dg: 0,
+    multi: 1,
+    spd: 20,
+    act: 'Клапан',
+    load: 'расход пара',
+    sup: 'давление воды',
+    flow: 'вода',
+    use: 'пар',
+  },
 };
 const SCN = [
   {
@@ -7492,6 +7670,38 @@ const SCN = [
         valve: { rate: 5 },
         meas: { noise: 0.7 },
         act: { sp0: 50, sp1: 60, u0: 50, um: 60, d: -10, td: 40, t1: 25, t2: 35, dur: 70 },
+      }),
+  },
+  {
+    id: 'exch',
+    proc: 2,
+    name: 'Теплообменник',
+    see: 'Коэффициенты одинаковые, возмущений два: на 250 с вырос расход продукта, на 500 с упал перепад на клапане. A: расход продукта сразу прибавляет пар, а падение перепада гасит регулятор расхода. B ждёт, пока изменится температура.',
+    make: () =>
+      base({
+        proc: 'exch',
+        obj: { K: 1, T: 60, L: 8, Tq: 2, ld0: 50 },
+        A: ctl(2.2, 65, 0, { sch: 'both', p2: 0.6, i2: 3, kf: 0.8 }),
+        B: ctl(2.2, 65, 0, { sch: 'one', p2: 0.6, i2: 3, kf: 0.8 }),
+        valve: { rate: 10 },
+        meas: { noise: 0.1, ts: 0.5 },
+        act: { sp0: 50, sp1: 55, tsp: 20, um: 50, d: 20, td: 250, d2: -40, td2: 500, t0: 20, t1: 100, t2: 200, dur: 750 },
+      }),
+  },
+  {
+    id: 'drum',
+    proc: 2,
+    name: 'Уровень в барабане',
+    see: 'Расход пара вырос, давление упало, пузырей под водой стало больше, и уровень поднялся, хотя воды в котле убывает. Один импульс верит уровню и прикрывает воду, поэтому потом уровень проваливается намного глубже. Три импульса сразу ведут воду за паром и замечают упавший перепад на клапане.',
+    make: () =>
+      base({
+        proc: 'drum',
+        obj: { type: 'int', kr: 0.012, L: 2, Tq: 2, ld0: 50, sw: 0.6, sh: 0.25, Ts: 10 },
+        A: ctl(2, 180, 0, { sch: 'both', p2: 0.6, i2: 3, kf: 1 }),
+        B: ctl(2, 180, 0, { sch: 'one', p2: 0.6, i2: 3, kf: 1 }),
+        valve: { rate: 5 },
+        meas: { noise: 0.2, ts: 0.5 },
+        act: { sp0: 50, sp1: 50, tsp: 0, um: 55, d: 20, td: 60, d2: -40, td2: 700, t0: 60, t1: 100, t2: 200, dur: 1200 },
       }),
   },
   {
@@ -7713,7 +7923,11 @@ window.pidApp = (() => {
   /* What the calculator needs to know about the sandbox object. A valve that acts unevenly is taken at its strongest,
      unequal heating and cooling at the faster of the two: both keep the setting on the safe side */
   function modelOf(S) {
-    const o = S.obj;
+    const o = S.obj,
+      flow = PROC[S.proc].multi && Sim.hasFlow(S.A); /* a flow controller inside makes the valve linear */
+    /* Cold water lowers the level of a drum first, the controller sees that as a delay */
+    if (S.proc === 'drum')
+      return { type: 'int', kr: round(flow ? o.kr : o.kr * Sim.slope(S, Sim.startOut(S))), L: round(o.L + o.sh / o.kr) };
     if (o.type === 'int') return { type: 'int', kr: o.kr, L: o.L };
     const x1 = Sim.openFor(S, S.act.sp1),
       T = Sim.faster(o);
@@ -7861,19 +8075,21 @@ window.pidApp = (() => {
     top();
   });
   const LIVE = { valve: 'eqv', highkp: 'calm', strongi: 'level', windup: 'windup', stick: 'stick', noise: 'noise', dead: 'dead' };
-  for (const g in LIVE) {
+  const tryLive = (id, card) => {
     const b = document.createElement('button');
     b.className = 'btn try';
     b.type = 'button';
     b.textContent = 'Показать вживую';
-    b.dataset.live = LIVE[g];
+    b.dataset.live = id;
     b.addEventListener('click', () => {
-      window.pidBox.open(LIVE[g]);
+      window.pidBox.open(id);
       show('box');
       top();
     });
-    document.querySelector(`.gfx[data-g="${g}"]`).closest('.gcard').append(b);
-  }
+    card.append(b);
+  };
+  for (const g in LIVE) tryLive(LIVE[g], document.querySelector(`.gfx[data-g="${g}"]`).closest('.gcard'));
+  document.querySelectorAll('[data-show]').forEach((e) => tryLive(e.dataset.show, e));
 
   /* The first tap on a number selects it, so typing replaces it; the next tap puts the cursor. The browser sets the cursor itself
      between the two events, so the selection comes last */
@@ -19139,6 +19355,13 @@ const TOPICS = {
       'У датчика есть минимальное напряжение, оно указано в паспорте. Если его не хватает, ток не доходит до 20 мА.',
       'Ток меряют клещами для мА или через тестовые клеммы, не размыкая петлю.',
       'Порядок поиска: датчик, ток, сырое значение, шкала. Причина там, где показание расходится впервые.',
+      '32767 (7FFF) это не измерение: обрыв, замыкание или ток выше предела. Ток до 3,6 мА или от 21 мА датчик выдаёт сам, когда нашёл у себя отказ.',
+      'Pt100: лишний 1 Ом это около 2,6 °C. Два провода складывают сопротивление кабеля с датчиком, три исключают его при одинаковых жилах, четыре исключают всегда.',
+      'Термопара меряет разность температур. До шкафа ведут компенсационный кабель её типа, а модуль прибавляет температуру холодного спая.',
+      'Вход DC 24 V ждёт от датчика плюс: подходит PNP, а NPN коммутирует минус.',
+      'Горит ли светодиод канала, видно на модуле. Если горит, а в программе не то, смотрят адрес, Force и Cross-references.',
+      'Расход это корень из перепада: при 60 % расхода перепад 36 %. Корень извлекают один раз, в датчике или в программе.',
+      'Уровень по давлению: 1 м воды это 9,81 кПа. На него влияют плотность, высота установки и минусовая линия.',
     ],
   },
   cpu: {
@@ -19180,10 +19403,13 @@ const TOPICS = {
       'ON на IM гаснет: пропадает питание. ON горит, а SF и BF мигают: пропадает связь.',
       'Y-Coupler: DP1 внутренняя шина, DP2 подчинённая. Если не горят оба, проверяют штекер, шинные модули и пару IM 153-2.',
       'Новый модуль, который долго лежал на складе, тоже может быть неисправен.',
+      'IM, Y-Coupler и оба шинных модуля Y-Link берут из одной строки таблицы состава. Сверяют заказные номера, вид у модулей одинаковый.',
     ],
   },
 };
-const CASES = {
+const CASES = {}; /* filled by train_sig.js and the others, one file for a topic */
+/* Trainer, signals: the format is described in train_data.js */
+Object.assign(CASES, {
   ma: {
     topic: 'sig',
     name: 'Датчик 4–20 мА показывает неверно',
@@ -19281,6 +19507,668 @@ const CASES = {
       },
     },
   },
+  sat: {
+    topic: 'sig',
+    name: 'Показание застыло на максимуме',
+    route: 'ai-420',
+    sees: [
+      'Давление на экране стоит на максимуме шкалы. Манометр на месте показывает 6 бар.',
+      'Датчик 0–10 бар, двухпроводный, питается от канала модуля ET 200SP. Wire break в канале включён.',
+    ],
+    noise: ['Соседний канал того же модуля показывает верно.', 'Утром площадку мыли из шланга.'],
+    checks: {
+      raw: { grp: 'look', min: 3, name: 'Сырое значение канала', ok: '32767 (7FFF): это признак ошибки, а не измерение.' },
+      buf: { grp: 'look', min: 5, name: 'Сообщение канала в Diagnostic Buffer', ok: 'Wire break.' },
+      disp: { grp: 'look', min: 5, name: 'Дисплей датчика', ok: 'Дисплей погас.' },
+      loop: { grp: 'meas', min: 5, name: 'Ток на входе модуля', ok: 'Ноль.' },
+      um: { grp: 'meas', min: 5, name: 'Питание датчика на клеммах модуля', ok: '23,8 В.' },
+      off: { grp: 'meas', min: 10, name: 'То же питание при отключённом кабеле', ok: '23,8 В.' },
+      box: { grp: 'meas', min: 10, name: 'Осмотр кабеля и клеммной коробки', ok: 'Клеммы затянуты, внутри сухо, изоляция цела.' },
+      cal: { grp: 'act', min: 15, name: 'Калибратор вместо датчика (MAN)', ok: '12 мА читаются как 13824.' },
+      jump: {
+        grp: 'act',
+        min: 3,
+        name: 'Соединить клеммы датчика проволокой',
+        ok: 'Сообщение Short-circuit.',
+        risk: 'Это замыкание питания датчика, на мгновение оно искажает и соседние каналы. Канал проверяют калибратором.',
+      },
+      sub: {
+        grp: 'act',
+        min: 5,
+        name: 'Подставить в программе 6 бар',
+        ok: 'На экране 6 бар.',
+        risk: 'Регулятор и защиты работают по выдуманному давлению и настоящего не видят.',
+      },
+    },
+    faults: {
+      wire: {
+        name: 'Обрыв жилы',
+        find: { box: 'В коробке из клеммы вышла жила «плюс».' },
+        path: ['raw', 'buf', 'um', 'box'],
+        proof: ['box'],
+        why: 'Модуль даёт питание, а тока нет: цепь разомкнута между модулем и датчиком.',
+        fix: 'Заделать жилу с наконечником, проверить остальные клеммы коробки. Аварии и защиты строить по признаку ошибки канала, а не по значению.',
+      },
+      short: {
+        name: 'Замыкание в кабеле',
+        find: {
+          buf: 'Short-circuit.',
+          um: 'Ноль.',
+          box: 'Жила «плюс» перетёрлась на вводе коробки и касается корпуса.',
+        },
+        path: ['raw', 'buf', 'off', 'box'],
+        proof: ['box'],
+        why: 'Без кабеля питание на клеммах есть, с кабелем пропадает. Значит, замкнут кабель, а канал исправен.',
+        fix: 'Заменить повреждённый участок, поставить исправный кабельный ввод. Измерить изоляцию кабеля.',
+      },
+      alarm: {
+        name: 'Датчик сообщает о своём отказе',
+        find: {
+          raw: '31104, это 22,00 мА.',
+          buf: 'Новых сообщений нет.',
+          disp: 'Горит код отказа сенсора.',
+          loop: '22,00 мА.',
+        },
+        path: ['raw', 'disp'],
+        proof: ['disp', 'raw'],
+        why: 'Петля цела, ток 22 мА задаёт сам датчик: так он сообщает, что измерению верить нельзя.',
+        fix: 'Прочитать код в паспорте датчика, проверить мембрану и отбор давления. Обычно датчик меняют.',
+      },
+      chan: {
+        name: 'Неисправен канал модуля',
+        find: {
+          um: 'Ноль.',
+          off: 'Ноль.',
+          cal: 'Калибратор даёт 12 мА, а канал читает 32767.',
+        },
+        path: ['raw', 'buf', 'um', 'off', 'cal'],
+        proof: ['off', 'cal'],
+        why: 'Питания нет и без кабеля, а ток от калибратора канал не видит. Соседние каналы работают, поэтому дело не в L+ модуля.',
+        fix: 'Перевести датчик на свободный канал и поменять адрес в программе. Модуль заменить на ближайшей остановке.',
+      },
+    },
+  },
+  shake: {
+    topic: 'sig',
+    name: 'Показание дрожит',
+    route: null,
+    sees: [
+      'Расход на экране прыгает на ±4 % шкалы, клапан всё время дёргается.',
+      'Четырёхпроводный датчик 4–20 мА, модуль AI 8xU/I/RTD/TC ST. Раньше сигнал был ровным.',
+    ],
+    noise: [
+      'На прошлой неделе меняли модуль AI и заново заделывали кабели в шкафу.',
+      'Тогда же рядом с трассой поставили частотный преобразователь, а насос вернулся из ремонта.',
+    ],
+    checks: {
+      zoom: { grp: 'look', min: 3, name: 'Приблизить тренд', ok: 'Значения скачут без видимого периода.' },
+      disp: { grp: 'look', min: 5, name: 'Дисплей датчика', ok: 'Стоит ровно.' },
+      cfg: {
+        grp: 'look',
+        min: 5,
+        name: 'Настройка канала в Device configuration',
+        ok: 'Interference frequency suppression 50 Hz, Smoothing None.',
+      },
+      arch: { grp: 'look', min: 5, name: 'Архив при остановленном приводе', ok: 'Дрожит так же.' },
+      scr: { grp: 'meas', min: 10, name: 'Экран кабеля', ok: 'Зажат по окружности и у модуля, и у датчика.' },
+      way: { grp: 'meas', min: 20, name: 'Осмотр трассы кабеля', ok: 'Сигнальный кабель лежит отдельно от силовых.' },
+      cal: { grp: 'act', min: 15, name: 'Калибратор вместо кабеля (MAN)', ok: '12 мА читаются ровно, 13824.' },
+      soft: {
+        grp: 'act',
+        min: 3,
+        name: 'Включить Smoothing Strong',
+        ok: 'Дрожь меньше, но показание отстаёт.',
+        risk: 'Сглаживание прячет причину и задерживает сигнал на 32 цикла модуля. Быстрый контур от этого качается.',
+      },
+      cut: {
+        grp: 'act',
+        min: 10,
+        name: 'Отключить экран с обеих сторон',
+        ok: 'Показание прыгает ещё сильнее.',
+        risk: 'Экран без земли помех не отводит.',
+      },
+    },
+    faults: {
+      scr: {
+        name: 'Экран кабеля не подключён',
+        find: { scr: 'У датчика зажат, а в шкафу отрезан и заизолирован.' },
+        path: ['zoom', 'disp', 'cfg', 'scr'],
+        proof: ['scr'],
+        why: 'Датчик показывает ровно, помеха приходит по кабелю. Экран после переделки не подключили, и отводить её некуда.',
+        fix: 'Зажать экран по окружности на скобе у модуля. Siemens соединяет его с землёй с двух сторон, а при разных потенциалах прокладывает выравнивающий проводник.',
+      },
+      way: {
+        name: 'Силовой кабель рядом',
+        find: { arch: 'Показание ровное.', way: 'Тридцать метров кабель лежит вплотную к кабелю двигателя.' },
+        path: ['zoom', 'disp', 'arch', 'way'],
+        proof: ['way', 'arch'],
+        why: 'Дрожь есть, только пока работает преобразователь. Его кабель двигателя излучает помеху в сигнальный.',
+        fix: 'Развести кабели, пересекать их под прямым углом. К двигателю проложить экранированный кабель.',
+      },
+      freq: {
+        name: 'Не то подавление частоты сети',
+        find: { cfg: 'Interference frequency suppression 400 Hz, Smoothing None.' },
+        path: ['zoom', 'disp', 'cfg'],
+        proof: ['cfg'],
+        why: 'Частота сети 50 Гц, а канал настроен на 400 Гц. Модуль меряет быстрее, но наводку от сети уже не подавляет.',
+        fix: 'Поставить 50 Hz. После замены модуля сверять все параметры каналов с проектом.',
+      },
+      proc: {
+        name: 'Пульсирует сам расход',
+        find: {
+          zoom: 'Ровная волна с периодом около 2 с.',
+          disp: 'Прыгает так же, как на экране.',
+        },
+        path: ['zoom', 'disp'],
+        proof: ['disp', 'zoom'],
+        why: 'Дисплей датчика прыгает вместе с экраном, значит, электрический сигнал верен. Пульсацию создаёт насос после ремонта.',
+        fix: 'Проверить клапаны насоса и гаситель пульсаций. До ремонта поставить в датчике демпфирование, но не больше, чем нужно контуру.',
+      },
+    },
+  },
+  rtd: {
+    topic: 'sig',
+    name: 'Pt100 показывает больше',
+    route: null,
+    sees: ['Термометр на месте показывает 200 °C, на экране больше.', 'Pt100, модуль ET 200SP, кабель 100 м, медь 1,5 мм².'],
+    noise: ['Весной датчик заменили.', 'Модуль AI тоже новый, проект для него загружали заново.'],
+    checks: {
+      cfg: {
+        grp: 'look',
+        min: 5,
+        name: 'Настройка канала в Device configuration',
+        ok: '3-wire connection, Pt 100 standard, коэффициент 0,003851.',
+      },
+      arch: { grp: 'look', min: 5, name: 'Архив за неделю', ok: 'Ошибка одна и та же.' },
+      tag: { grp: 'look', min: 10, name: 'Бирка датчика', ok: 'Pt100, коэффициент 0,00385.' },
+      head: { grp: 'meas', min: 15, name: 'Сопротивление датчика в головке', ok: '175,9 Ом, по таблице 200 °C.' },
+      core: { grp: 'meas', min: 15, name: 'Сопротивление жил кабеля', ok: 'Все жилы по 1,2 Ом.' },
+      box: { grp: 'meas', min: 10, name: 'Клеммы в головке датчика', ok: 'Чистые и затянуты.' },
+      std: { grp: 'meas', min: 20, name: 'Эталонный термометр в той же точке', ok: '200 °C.' },
+      dec: { grp: 'act', min: 20, name: 'Магазин 175,9 Ом вместо датчика (MAN)', ok: 'На экране 200 °C.' },
+      sub: {
+        grp: 'act',
+        min: 5,
+        name: 'Вычесть разницу в программе',
+        ok: 'Экран и термометр сошлись.',
+        risk: 'Поправка верна сегодня и в одной точке. Причина осталась, и о ней больше ничто не напомнит.',
+      },
+      ai: {
+        grp: 'act',
+        min: 40,
+        name: 'Заменить модуль AI',
+        ok: 'Показание не изменилось.',
+        risk: 'Модуль был исправен. На время замены пропали все его каналы.',
+      },
+    },
+    faults: {
+      two: {
+        name: 'Двухпроводный кабель без поправки',
+        sees: ['На экране 206 °C.'],
+        find: {
+          cfg: '2-wire connection, Pt 100 standard, Conductor resistance 0 Ом.',
+          core: 'Жил две, каждая 1,2 Ом.',
+          dec: 'На экране 206 °C.',
+        },
+        path: ['cfg', 'core'],
+        proof: ['cfg', 'core'],
+        why: 'Две жилы добавляют к датчику 2,3 Ом, это 6 °C. При двух проводах модуль не отличает кабель от датчика.',
+        fix: 'Проложить третью или четвёртую жилу. Если нельзя, измерить жилы и записать сумму в Conductor resistance.',
+      },
+      term: {
+        name: 'Плохой контакт в одной жиле',
+        sees: ['На экране 206 °C.'],
+        find: {
+          arch: 'Ошибка гуляет от 2 до 8 °C.',
+          core: 'Две жилы по 1,2 Ом, третья 3,5 Ом.',
+          box: 'Одна клемма окислилась, винт ослаб.',
+          dec: 'На экране 206 °C, при касании провода прыгает.',
+        },
+        path: ['cfg', 'arch', 'box'],
+        proof: ['box', 'core'],
+        why: 'Три провода исключают кабель, только пока жилы одинаковые. Лишние 2,3 Ом в одной из них модуль принимает за нагрев.',
+        fix: 'Зачистить или заменить клемму, затянуть винты. Четырёхпроводное подключение от такой ошибки избавляет.',
+      },
+      coef: {
+        name: 'Датчик с другим коэффициентом',
+        sees: ['На экране 203 °C.'],
+        find: {
+          tag: 'Pt100, коэффициент 0,003916.',
+          head: '177,1 Ом, по таблице модуля 203 °C.',
+        },
+        path: ['cfg', 'tag'],
+        proof: ['tag', 'head'],
+        why: 'Оба датчика называются Pt100 и при 0 °C равны, но растут по-разному. Чем горячее, тем больше ошибка.',
+        fix: 'Поставить датчик 0,00385 или выбрать в канале Temperature coefficient 0,003916.',
+      },
+      loc: {
+        name: 'Ошибается местный термометр',
+        sees: ['На экране 206 °C.'],
+        find: { head: '178,1 Ом, по таблице 206 °C.', std: '206 °C.' },
+        path: ['cfg', 'head', 'std'],
+        proof: ['std', 'head'],
+        why: 'Сопротивление датчика и показание сходятся, эталон подтверждает 206 °C. Местный термометр занижает.',
+        fix: 'Заменить местный термометр и проверить, до дна ли гильзы он доходит. В канале ничего не менять.',
+      },
+    },
+  },
+  tc: {
+    topic: 'sig',
+    name: 'Термопара показывает меньше',
+    route: null,
+    sees: [
+      'В печи 600 °C, так показывают две соседние термопары. Третья показывает меньше.',
+      'Она типа K. В коробке у печи 60 °C, в шкафу 30 °C.',
+    ],
+    noise: ['На ремонте заменили кабель от коробки до шкафа.', 'Тогда же поставили новый модуль AI.'],
+    checks: {
+      cfg: { grp: 'look', min: 5, name: 'Measuring range канала', ok: 'Type K.' },
+      ref: { grp: 'look', min: 5, name: 'Reference junction канала', ok: 'Internal reference junction.' },
+      arch: { grp: 'look', min: 5, name: 'Архив: ночь, шкаф 15 °C, коробка 45 °C' },
+      core: { grp: 'meas', min: 10, name: 'Кабель до шкафа', ok: 'Компенсационный, для типа K.' },
+      pol: { grp: 'meas', min: 10, name: 'Полярность на обоих концах кабеля', ok: 'Плюс к плюсу, минус к минусу.' },
+      head: { grp: 'meas', min: 10, name: 'Напряжение в коробке у печи', ok: '22,47 мВ, столько и должно быть.' },
+      mod: { grp: 'meas', min: 10, name: 'Напряжение на входе модуля', ok: '23,70 мВ.' },
+      jump: { grp: 'act', min: 10, name: 'Перемычка на вход (MAN)', ok: 'На экране 30 °C, как в шкафу.' },
+      add: {
+        grp: 'act',
+        min: 5,
+        name: 'Прибавить разницу в программе',
+        ok: 'На экране 600 °C.',
+        risk: 'Поправка верна в одной точке. С другой температурой печи, коробки или шкафа ошибка вернётся.',
+      },
+      new: {
+        grp: 'act',
+        min: 60,
+        name: 'Заменить термопару',
+        ok: 'Показание не изменилось.',
+        risk: 'Печь пришлось охладить, а термопара была исправна.',
+      },
+    },
+    faults: {
+      ref: {
+        name: 'Холодный спай не учтён',
+        sees: ['Она показывает 572 °C.'],
+        find: {
+          ref: 'Fixed reference temperature, 0 °C.',
+          arch: '586 °C вместо 600 °C.',
+          jump: 'На экране 0 °C, хотя в шкафу 30 °C.',
+        },
+        path: ['cfg', 'ref'],
+        proof: ['ref', 'jump'],
+        why: 'Термопара меряет разность со шкафом. Модуль считает, что в шкафу 0 °C, и теряет эти 30 °C. Ночью шкаф холоднее, и ошибка меньше.',
+        fix: 'Выбрать Internal reference junction. Проверить перемычкой: экран показывает температуру шкафа.',
+      },
+      copper: {
+        name: 'Обычный медный кабель',
+        sees: ['Она показывает 571 °C.'],
+        find: {
+          arch: '571 °C вместо 600 °C.',
+          core: 'Обычный, обе жилы медные.',
+          mod: '22,47 мВ, столько же, сколько в коробке.',
+        },
+        path: ['cfg', 'ref', 'core'],
+        proof: ['core', 'mod'],
+        why: 'По меди разница между коробкой и шкафом теряется: 60 − 30 = 30 °C. Компенсационный кабель добавил бы её.',
+        fix: 'Проложить компенсационный кабель для типа K. Медь можно вести только после холодного спая, если его температуру измеряют.',
+      },
+      pol: {
+        name: 'Перепутаны жилы кабеля',
+        sees: ['Она показывает 542 °C.'],
+        find: {
+          arch: '543 °C вместо 600 °C.',
+          pol: 'Плюс и минус перепутаны и в коробке, и в шкафу.',
+          mod: '21,24 мВ, меньше, чем в коробке.',
+        },
+        path: ['cfg', 'ref', 'core', 'pol'],
+        proof: ['pol', 'mod'],
+        why: 'Две перестановки дают верный знак, поэтому показание похоже на правду. Но кабель теперь вычитает свои 30 °C, и ошибка двойная.',
+        fix: 'Поменять жилы на обоих концах. Цвета сверить со стандартом на кабеле: у IEC минус белый.',
+      },
+      type: {
+        name: 'В канале выбран другой тип',
+        sees: ['Она показывает 461 °C.'],
+        find: { cfg: 'Type J.', arch: 'Около 460 °C вместо 600 °C.' },
+        path: ['cfg'],
+        proof: ['cfg'],
+        why: 'Напряжение верное, но модуль переводит его в градусы по таблице типа J, а там на градус приходится больше милливольт.',
+        fix: 'Выбрать Type K. После замены модуля сверять Measuring range каждого канала.',
+      },
+    },
+  },
+  di: {
+    topic: 'sig',
+    name: 'Дискретный вход не меняется',
+    route: 'dio',
+    sees: ['Заслонка открыта, а в программе датчик положения даёт 0.', 'Трёхпроводный индуктивный датчик, модуль DI DC 24 V, вход I 2.3.'],
+    noise: ['Датчик вчера заменили.', 'Вечером в контроллер загружали изменения проекта и проверяли блокировки.'],
+    checks: {
+      lamp: { grp: 'look', min: 5, name: 'Светодиод на датчике', ok: 'Горит.' },
+      led: { grp: 'look', min: 3, name: 'Светодиод канала на модуле', ok: 'Не горит.' },
+      watch: { grp: 'look', min: 3, name: 'Вход I 2.3 в Watch table', ok: '0.' },
+      force: { grp: 'look', min: 3, name: 'Force table online', ok: 'Force не включён.' },
+      adr: { grp: 'look', min: 5, name: 'Адрес модуля в Device configuration', ok: 'Начальный адрес 2, как в таблице тегов.' },
+      tag: { grp: 'look', min: 10, name: 'Надпись на датчике', ok: 'PNP, NO.' },
+      u24: { grp: 'meas', min: 5, name: '24 В на датчике', ok: '24,0 В.' },
+      uo: { grp: 'meas', min: 5, name: 'Напряжение на выходе датчика', ok: '22,9 В.' },
+      ui: { grp: 'meas', min: 5, name: 'Напряжение на клемме входа', ok: '22,9 В.' },
+      inv: {
+        grp: 'act',
+        min: 5,
+        name: 'Инвертировать сигнал в программе',
+        ok: 'В программе 1.',
+        risk: 'Теперь обрыв провода выглядит как открытая заслонка, и блокировка не сработает.',
+      },
+      mod: {
+        grp: 'act',
+        min: 30,
+        name: 'Заменить модуль DI',
+        ok: 'В программе по-прежнему 0.',
+        risk: 'Модуль был исправен. На время замены пропали все его входы.',
+      },
+    },
+    faults: {
+      npn: {
+        name: 'Датчик NPN вместо PNP',
+        find: { tag: 'NPN, NO.', uo: 'Ноль.', ui: 'Ноль.' },
+        path: ['led', 'lamp', 'uo', 'tag'],
+        proof: ['tag'],
+        why: 'NPN соединяет выход с минусом, а входу нужны +24 В. Датчик срабатывает и светится, но вход этого не видит.',
+        fix: 'Поставить датчик PNP. Перед заменой сверять тип, NO или NC и расстояние срабатывания.',
+      },
+      pwr: {
+        name: 'Нет питания датчика',
+        find: { lamp: 'Не горит.', u24: 'Ноль: сработал предохранитель.', uo: 'Ноль.', ui: 'Ноль.' },
+        path: ['led', 'lamp', 'u24'],
+        proof: ['u24'],
+        why: 'Предохранитель цепи датчиков сработал, поэтому датчик ничего не выдаёт. Модуль при этом исправен и питается отдельно.',
+        fix: 'Найти замыкание в цепи датчиков и только потом менять предохранитель.',
+      },
+      wire: {
+        name: 'Обрыв сигнальной жилы',
+        find: { ui: 'Ноль, а на выходе датчика 22,9 В.' },
+        path: ['led', 'lamp', 'uo', 'ui'],
+        proof: ['ui'],
+        why: 'На выходе датчика 22,9 В, а на клемме входа ноль. Напряжение теряется в кабеле между ними.',
+        fix: 'Найти обрыв: разъём датчика, коробка, клеммы шкафа. Чтобы модуль сам замечал обрыв, нужны канал с Wire break и ток покоя датчика.',
+      },
+      adr: {
+        name: 'Адрес в программе не тот',
+        find: { led: 'Горит.', watch: '0, зато 1 у I 3.3.', adr: 'Начальный адрес 3, а тег стоит на I 2.3.' },
+        path: ['led', 'watch', 'adr'],
+        proof: ['adr', 'watch'],
+        why: 'Модуль сигнал видит, но после изменения проекта его адреса начинаются с байта 3. Программа читает соседний адрес.',
+        fix: 'Вернуть модулю адрес 2 или исправить таблицу тегов, затем скомпилировать и загрузить весь проект.',
+      },
+      force: {
+        name: 'Вход держит Force',
+        find: { led: 'Горит.', force: 'I 2.3:P принудительно 0.' },
+        path: ['led', 'watch', 'force'],
+        proof: ['force'],
+        why: 'После проверки блокировок Force не сняли. Он действует и тогда, когда TIA Portal уже отключён.',
+        fix: 'Убедиться, что механизм не стронется, и снять командой Stop forcing. Каждый Force записывать в журнал.',
+      },
+    },
+  },
+  dq: {
+    topic: 'sig',
+    name: 'Выход включён, клапан стоит',
+    route: 'dio',
+    sees: [
+      'Команда открыть клапан на экране есть, клапан закрыт.',
+      'Выход Q 4.1 модуля DQ 24 В включает реле, реле подаёт 230 В на соленоид.',
+    ],
+    noise: ['В соседнем шкафу сегодня работали электрики.', 'Утром в контроллер загрузили новую версию программы.'],
+    checks: {
+      watch: { grp: 'look', min: 3, name: 'Выход Q 4.1 в Watch table', ok: '1.' },
+      led: { grp: 'look', min: 3, name: 'Светодиоды модуля DQ', ok: 'DIAG и PWR зелёные, у канала горит зелёный.' },
+      buf: { grp: 'look', min: 5, name: 'Diagnostic Buffer', ok: 'Новых сообщений о модуле нет.' },
+      xref: { grp: 'look', min: 5, name: 'Cross-references выхода', ok: 'Выход записывается в одном месте.' },
+      coil: { grp: 'meas', min: 5, name: 'Напряжение на катушке реле', ok: '23,7 В, реле притянуто.' },
+      res: { grp: 'meas', min: 10, name: 'Сопротивление отключённой катушки', ok: '650 Ом, как в паспорте.' },
+      sol: { grp: 'meas', min: 10, name: 'Напряжение на соленоиде', ok: '230 В.' },
+      hand: { grp: 'act', min: 10, name: 'Ручной дублёр клапана', ok: 'С согласия технолога: клапан открылся.' },
+      force: {
+        grp: 'act',
+        min: 5,
+        name: 'Включить выход через Force',
+        ok: 'Force включён, клапан стоит.',
+        risk: 'Force идёт мимо блокировок программы и остаётся после отключения TIA Portal.',
+      },
+      mod: {
+        grp: 'act',
+        min: 30,
+        name: 'Заменить модуль DQ',
+        ok: 'Клапан стоит.',
+        risk: 'Модуль был исправен. На время замены отключились все его выходы.',
+      },
+    },
+    faults: {
+      lp: {
+        name: 'Нет L+ у модуля',
+        find: {
+          led: 'PWR не горит, DIAG мигает красным.',
+          buf: 'Supply voltage missing у модуля DQ.',
+          coil: 'Ноль, реле отпущено.',
+          sol: 'Ноль.',
+        },
+        path: ['watch', 'led', 'buf'],
+        proof: ['led', 'buf'],
+        why: 'Контроллер выход включает, но модулю нечем питать нагрузку: сработал автомат L+.',
+        fix: 'Найти, почему сработал автомат, вернуть L+. Диагностику L+ оставить включённой.',
+      },
+      sc: {
+        name: 'Замыкание в цепи катушки',
+        find: {
+          led: 'DIAG мигает красным, у канала горит красный.',
+          buf: 'Short-circuit у канала Q 4.1.',
+          coil: 'Около нуля, реле отпущено.',
+          res: '1 Ом: пробит диод на катушке.',
+          sol: 'Ноль.',
+        },
+        path: ['watch', 'led', 'buf', 'res'],
+        proof: ['res', 'buf', 'led'],
+        why: 'Диод на катушке пробит и замыкает выход. Модуль ограничивает ток и сообщает Short-circuit.',
+        fix: 'Заменить реле вместе с диодом, проверить провод. Модуль менять не нужно, защита электронная.',
+      },
+      over: {
+        name: 'Выход сбрасывает другая часть программы',
+        find: {
+          watch: '0, хотя команда приходит.',
+          led: 'DIAG и PWR зелёные, канал не горит.',
+          xref: 'Выход записывают два блока, последний пишет 0.',
+          coil: 'Ноль, реле отпущено.',
+          sol: 'Ноль.',
+          force: 'Клапан открылся.',
+        },
+        path: ['watch', 'xref'],
+        proof: ['xref'],
+        why: 'Первый блок пишет 1, второй позже в том же цикле пишет 0. На модуль уходит последнее значение.',
+        fix: 'Оставить одно место записи, остальные условия собрать перед ним. Перед загрузкой смотреть Cross-references.',
+      },
+      rel: {
+        name: 'Контакт реле не проводит',
+        find: { sol: 'Ноль, хотя 230 В до контакта реле есть.' },
+        path: ['watch', 'led', 'coil', 'sol'],
+        proof: ['sol'],
+        why: 'Реле притянуто, 230 В приходит на контакт и дальше не идёт: контакт подгорел.',
+        fix: 'Заменить реле, сверить ток контакта с соленоидом и гашение на нём. Поставить контроль положения клапана, если его нет.',
+      },
+      mech: {
+        name: 'Заклинил клапан',
+        find: { hand: 'С согласия технолога: клапан не двигается и вручную.' },
+        path: ['watch', 'led', 'coil', 'sol', 'hand'],
+        proof: ['hand'],
+        why: 'До соленоида всё исправно: на нём 230 В. Клапан не идёт и от ручного дублёра, значит, дело в нём самом или в подаче воздуха.',
+        fix: 'Проверить давление воздуха, шток и сальник. Электрическую часть не трогать.',
+      },
+    },
+  },
+  dp: {
+    topic: 'sig',
+    name: 'Расход по перепаду неверный',
+    route: null,
+    sees: [
+      'Переносной расходомер показывает 60 т/ч, на экране другое число.',
+      'Диафрагма: шкала 0–100 т/ч, при 100 т/ч перепад 25 кПа. Датчик перепада 4–20 мА.',
+    ],
+    noise: ['Датчик перепада недавно заменили, программу после этого правили.', 'Диафрагму осматривали год назад.'],
+    checks: {
+      raw: { grp: 'look', min: 3, name: 'Сырое значение канала', ok: '9953, это 9,76 мА.' },
+      disp: { grp: 'look', min: 5, name: 'Перепад на дисплее датчика', ok: '9,0 кПа.' },
+      set: { grp: 'look', min: 5, name: 'Диапазон и корень в датчике', ok: '0–25 кПа, линейная.' },
+      prog: { grp: 'look', min: 5, name: 'Расчёт расхода в программе', ok: 'Корень есть, шкала 0–100 т/ч.' },
+      arch: { grp: 'look', min: 5, name: 'Архив при 30 т/ч' },
+      man: { grp: 'meas', min: 10, name: 'Вентильный блок датчика', ok: 'Уравнительный вентиль закрыт, два других открыты.' },
+      zero: { grp: 'act', min: 15, name: 'Ноль датчика (MAN)', ok: 'Уравнительный вентиль открыт: 0,0 кПа и 4,00 мА.' },
+      mul: {
+        grp: 'act',
+        min: 5,
+        name: 'Подобрать множитель в программе',
+        ok: 'На экране 60 т/ч.',
+        risk: 'Показание подогнали в одной точке, а причина осталась.',
+      },
+      new: {
+        grp: 'act',
+        min: 60,
+        name: 'Заменить датчик перепада',
+        ok: 'Показание не изменилось.',
+        risk: 'Датчик был исправен, а контур час стоял без измерения.',
+      },
+    },
+    faults: {
+      dbl: {
+        name: 'Корень извлекают дважды',
+        sees: ['На экране 77 т/ч.'],
+        find: { raw: '16589, это 13,60 мА.', set: '0–25 кПа, с корнем.', arch: 'Экран показывал 55 т/ч.' },
+        path: ['disp', 'set', 'prog'],
+        proof: ['set', 'raw'],
+        why: 'Датчик уже извлёк корень и выдал 60 %, программа извлекла второй: √0,60 = 0,77. Чем меньше расход, тем сильнее завышение.',
+        fix: 'Оставить один корень. Записать в паспорте контура, где он извлекается.',
+      },
+      none: {
+        name: 'Корень нигде не извлекают',
+        sees: ['На экране 36 т/ч.'],
+        find: { prog: 'Корня нет, шкала 0–100 т/ч.', arch: 'Экран показывал 9 т/ч.' },
+        path: ['disp', 'set', 'prog'],
+        proof: ['prog'],
+        why: 'Перепад 36 % показывают как 36 % расхода. На самом деле расход равен корню: √0,36 = 0,60.',
+        fix: 'Извлечь корень в программе или включить его в датчике, но только в одном месте. Около нуля ввести отсечку.',
+      },
+      rng: {
+        name: 'Диапазон датчика не из расчёта',
+        sees: ['На экране 75 т/ч.'],
+        find: { raw: '15552, это 13,00 мА.', set: '0–16 кПа, линейная.', arch: 'Экран показывал 38 т/ч.' },
+        path: ['disp', 'set'],
+        proof: ['set', 'raw'],
+        why: 'Перепад 9 кПа это 36 % от 25 кПа, но 56 % от 16 кПа. Поэтому расход всегда завышен в 1,25 раза.',
+        fix: 'Поставить в датчике 0–25 кПа из расчёта диафрагмы, проверить ноль и середину шкалы.',
+      },
+      leak: {
+        name: 'Пропускает уравнительный вентиль',
+        sees: ['На экране 40 т/ч.'],
+        find: {
+          raw: '4424, это 6,56 мА.',
+          disp: '4,0 кПа, а при 60 т/ч должно быть 9,0 кПа.',
+          arch: 'Экран показывал 20 т/ч.',
+          man: 'Уравнительный вентиль закрыт не до конца.',
+        },
+        path: ['disp', 'man'],
+        proof: ['man'],
+        why: 'Плюсовая и минусовая линии соединены через вентиль, и часть перепада теряется. Датчик верно показывает то, что до него дошло.',
+        fix: 'Закрыть вентиль до упора. Если перепад не вырос, заменить вентильный блок и проверить импульсные линии.',
+      },
+    },
+  },
+  lvl: {
+    topic: 'sig',
+    name: 'Уровень по давлению неверный',
+    route: null,
+    sees: [
+      'В уровнемерном стекле 2,0 м, на экране другое число.',
+      'Закрытая ёмкость под давлением. Датчик перепада, шкала 0–4 м воды, минусовая линия сверху должна быть сухой.',
+    ],
+    noise: ['Датчик после ремонта поставили на новую стойку.', 'На прошлой неделе в ёмкости сменили продукт, а ночью было холодно.'],
+    checks: {
+      disp: { grp: 'look', min: 5, name: 'Перепад на дисплее датчика' },
+      arch: { grp: 'look', min: 5, name: 'Архив, когда в стекле был 1,0 м' },
+      gas: { grp: 'look', min: 5, name: 'Тренды уровня и давления в ёмкости', ok: 'Уровень от давления не зависит.' },
+      den: { grp: 'look', min: 10, name: 'Плотность продукта', ok: '1000 кг/м³, как в расчёте.' },
+      set: {
+        grp: 'meas',
+        min: 10,
+        name: 'Диапазон и высота установки датчика',
+        ok: 'Диапазон 0–39,2 кПа, датчик на уровне нижнего отбора.',
+      },
+      cock: { grp: 'meas', min: 10, name: 'Вентили импульсных линий', ok: 'На обеих линиях открыты.' },
+      dry: { grp: 'act', min: 15, name: 'Дренаж минусовой линии (MAN)', ok: 'Линия сухая.' },
+      zero: { grp: 'act', min: 15, name: 'Ноль датчика (MAN)', ok: 'Уравнительный вентиль открыт: 0,0 кПа.' },
+      fit: {
+        grp: 'act',
+        min: 5,
+        name: 'Сдвинуть ноль по стеклу',
+        ok: 'На экране 2,0 м.',
+        risk: 'Подгонка по одной точке прячет причину. Ноль сдвигают только на рассчитанную высоту установки.',
+      },
+      new: {
+        grp: 'act',
+        min: 60,
+        name: 'Заменить датчик',
+        ok: 'Показание не изменилось.',
+        risk: 'Датчик был исправен, а ёмкость час работала без измерения уровня.',
+      },
+    },
+    faults: {
+      den: {
+        name: 'Другая плотность продукта',
+        sees: ['На экране 1,7 м.'],
+        find: { disp: '16,7 кПа.', arch: 'Экран показывал 0,85 м.', den: '850 кг/м³, а в расчёте 1000 кг/м³.' },
+        path: ['disp', 'arch', 'den'],
+        proof: ['den'],
+        why: 'Датчик меряет давление столба, а не высоту. Продукт легче воды на 15 %, на столько же занижен и уровень при любом заполнении.',
+        fix: 'Пересчитать диапазон под 850 кг/м³. Если продукты меняются, вводить плотность в расчёт.',
+      },
+      wet: {
+        name: 'Конденсат в минусовой линии',
+        sees: ['На экране 1,2 м.'],
+        find: { disp: '11,8 кПа.', arch: 'Экран показывал 0,2 м.', dry: 'Вышла вода, столб был около 0,8 м.' },
+        path: ['disp', 'arch', 'set', 'dry'],
+        proof: ['dry'],
+        why: 'Вода в минусовой линии давит на датчик с другой стороны и вычитает свои 0,8 м при любом уровне.',
+        fix: 'Слить воду, поставить конденсатосборник или обогрев. Если пар конденсируется всегда, линию заполняют и пересчитывают диапазон.',
+      },
+      high: {
+        name: 'Высота установки не учтена',
+        sees: ['На экране 2,5 м.'],
+        find: {
+          disp: '24,5 кПа.',
+          arch: 'Экран показывал 1,5 м.',
+          set: 'Диапазон 0–39,2 кПа, датчик на 0,5 м ниже отбора.',
+        },
+        path: ['disp', 'arch', 'set'],
+        proof: ['set'],
+        why: 'Датчик стоит ниже отбора, и к уровню добавляется столб в импульсной линии: 0,5 м, или 4,9 кПа, при любом уровне.',
+        fix: 'Сместить диапазон на высоту установки: 4,9–44,1 кПа. Проверить показание на пустой ёмкости.',
+      },
+      cock: {
+        name: 'Закрыта минусовая линия',
+        sees: ['На экране 2,5 м.'],
+        find: {
+          disp: '24,5 кПа.',
+          arch: 'Экран показывал 1,0 м, давление в ёмкости было ниже.',
+          gas: 'Уровень на экране повторяет давление, а в стекле стоит.',
+          cock: 'Вентиль минусовой линии закрыт.',
+        },
+        path: ['disp', 'arch', 'gas', 'cock'],
+        proof: ['cock', 'gas'],
+        why: 'Датчик не видит давления над продуктом и прибавляет его рост к уровню: 5 кПа это лишние 0,5 м.',
+        fix: 'Перевести контур в MAN, открыть вентиль, сверить со стеклом. Проверить порядок включения датчика после ремонта.',
+      },
+    },
+  },
+});
+/* Trainer, controllers: the format is described in train_data.js */
+Object.assign(CASES, {
   stop: {
     topic: 'cpu',
     name: 'CPU ушёл в STOP',
@@ -19372,6 +20260,9 @@ const CASES = {
       },
     },
   },
+});
+/* Trainer, networks: the format is described in train_data.js */
+Object.assign(CASES, {
   pn: {
     topic: 'net',
     name: 'PROFINET-станция не вернулась после замены',
@@ -19440,6 +20331,9 @@ const CASES = {
       },
     },
   },
+});
+/* Trainer, loops and valves: the format is described in train_data.js */
+Object.assign(CASES, {
   osc: {
     topic: 'loop',
     name: 'Контур расхода качается',
@@ -19520,6 +20414,9 @@ const CASES = {
       },
     },
   },
+});
+/* Trainer, S7-400H and F: the format is described in train_data.js */
+Object.assign(CASES, {
   bus1f: {
     topic: 'red',
     name: 'BUS1F на обоих CPU, процесс в работе',
@@ -19616,10 +20513,10 @@ const CASES = {
   },
   ylink: {
     topic: 'red',
-    name: 'Y-Link: слейвы подчинённой шины молчат',
+    name: 'Устройство за Y-Link не читается',
     route: 'ylink-lower',
-    sees: ['S7-400H и Y-Link с парой IM 153-2. Питание есть, все слейвы за Y-Link недоступны.', 'На подчинённой шине два слейва.'],
-    noise: ['IM 153-2 новые, вчера их взяли со склада.', 'Неделю назад на подчинённую шину добавили второй слейв.'],
+    sees: ['S7-400H и Y-Link с парой IM 153-2. Питание есть, оба устройства за Y-Link недоступны.', 'На подчинённой шине два слейва.'],
+    noise: ['IM 153-2 и шинные модули новые, вчера их взяли со склада.', 'Неделю назад на подчинённую шину добавили второй слейв.'],
     checks: {
       hw: { grp: 'look', min: 5, name: 'HW Config online', ok: 'Y-Link доступен, слейвы за ним отказали.' },
       ims: { grp: 'look', min: 5, name: 'Светодиоды обоих IM 153-2', ok: 'ON горит, BF1 не горит: обмен с CPU есть.' },
@@ -19672,12 +20569,20 @@ const CASES = {
         fix: 'Переделать штекер и проверить терминаторы на двух концах подчинённой шины.',
       },
       coup: {
-        name: 'Y-Coupler или шинный модуль',
+        name: 'Неисправен Y-Coupler',
         find: { yc2: 'Слейвы появились.' },
         path: ['yc', 'plug', 'yc2'],
         proof: ['yc2'],
         why: 'Кабель исправен, DP1 и DP2 не горят, а с другим Y-Coupler слейвы ответили.',
-        fix: 'Заменить Y-Coupler. Если не помогло, так же подставить шинные модули BM IM/IM и BM Y-Coupler.',
+        fix: 'Заменить Y-Coupler. Если бы не помогло, следующим подставляют шинный модуль BM Y-Coupler.',
+      },
+      bm: {
+        name: 'Шинный модуль не той версии',
+        find: { num: 'Под парой IM 153-2 стоит BM IM/IM 6ES7195-7HE80-0XA0, а нужен 6ES7195-7HD80-0XA0.' },
+        path: ['yc', 'num'],
+        proof: ['num'],
+        why: 'Шинный модуль 7HE80 от старого Y-Link с парой IM 157. Снаружи они похожи, а с IM 153-2 работает только 7HD80.',
+        fix: 'Поставить BM IM/IM 6ES7195-7HD80-0XA0. Комплект собирать по таблице состава Y-Link и сверять каждый заказной номер.',
       },
       dil: {
         name: 'Неверный DIL-адрес на IM 153-2',
@@ -19693,7 +20598,7 @@ const CASES = {
       },
     },
   },
-};
+});
 /* Trainer: a situation has one hidden cause, every check takes time and shows what it would show with that cause.
    The data: train_data.js. Stands inside the block of diag.js and takes $, esc, whole and choose from it */
 const TKEY = 'pid-train',
@@ -19715,7 +20620,7 @@ const text = (s) =>
 const bullets = (rows) => `<ul>${rows.map((r) => `<li>${text(r)}</li>`).join('')}</ul>`;
 const minutes = (ids) => ids.reduce((sum, k) => sum + CASES[tr.id].checks[k].min, 0);
 
-/* ---------- the list, on a phone it folds into one button ---------- */
+/* ---------- the list by topics, on a phone it folds into one button ---------- */
 function items() {
   $('trPick').firstChild.textContent = tr.id ? CASES[tr.id].name : '';
   $('trPick').hidden = !tr.id;
@@ -19726,15 +20631,17 @@ function items() {
       `<span>Найдено ${done.length} из ${Object.keys(c.faults).length}${done.length ? `, лучшее ${Math.min(...done)} мин` : ''}</span></button>`
     );
   };
+  const open = $('trItems').querySelector('[open]')?.dataset.topic ?? CASES[tr.id]?.topic;
   $('trItems').innerHTML = Object.entries(TOPICS)
-    .map(
-      ([t, topic]) =>
-        `<h3 class="acc-group">${text(topic.name)}</h3>` +
-        Object.entries(CASES)
-          .filter(([, c]) => c.topic === t)
-          .map(entry)
-          .join(''),
-    )
+    .map(([t, topic]) => {
+      const rows = Object.entries(CASES).filter(([, c]) => c.topic === t),
+        found = rows.reduce((n, [id]) => n + Object.keys(tr.best[id] || {}).length, 0),
+        all = rows.reduce((n, [, c]) => n + Object.keys(c.faults).length, 0);
+      return (
+        `<details class="acc" name="trTopic" data-topic="${t}"${t === open ? ' open' : ''}><summary><span>${text(topic.name)}</span>` +
+        `<small>${found} из ${all}</small></summary><div class="acc-body">${rows.map(entry).join('')}</div></details>`
+      );
+    })
     .join('');
 }
 function unfold(on) {
@@ -19957,12 +20864,20 @@ const F = {
     s0: 1,
   },
   'c.d': { l: 'Td, {u}', h: 'время дифференцирования, 0 — без D', lp: 'Kd, {u}', hp: 'Kp·Td, 0 — без D', lo: 0, hi: 1e6, geo: 1, s0: 0.5 },
+  'c.p2': { l: 'Kp расхода', h: 'внутренний регулятор каскада', lo: 0.001, hi: 1000, geo: 1 },
+  'c.i2': { l: 'Ti расхода, {u}', h: '0 — без интеграла', lp: 'Ki расхода, 1/{u}', lo: 0, hi: 1e6, geo: 1, s0: 1 },
+  'c.kf': { l: 'Упреждение', h: '% выхода на 1 % нагрузки', lo: -10, hi: 10, st: 0.1 },
   'c.umin': { l: 'Выход, минимум, %', lo: 0, hi: 100, st: 5 },
   'c.umax': { l: 'Выход, максимум, %', lo: 0, hi: 100, st: 5 },
   'c.imin': { l: 'Интегральная часть, минимум, %', h: 'пусто — без предела', lo: -10000, hi: 10000, st: 5, opt: 'нет', s0: 0 },
   'c.imax': { l: 'Интегральная часть, максимум, %', h: 'пусто — без предела', lo: -10000, hi: 10000, st: 5, opt: 'нет', s0: 100 },
   'c.n': { l: 'Фильтр D, N', h: 'постоянная фильтра Td/N: меньше N — сильнее фильтр, 0 — без фильтра', lo: 0, hi: 1000, geo: 1, s0: 1 },
   'c.db': { l: 'Зона нечувствительности, ±%', h: 'внутри неё ошибка считается нулевой', lo: 0, hi: 50, st: 0.1 },
+  'obj.Tq': { l: 'Инерция расхода, {u}', h: 'клапан, труба и расходомер', lo: 0.01, hi: 1e5, geo: 1 },
+  'obj.ld0': { l: 'Нагрузка в начале, %', h: 'при ней объект стоит на месте', lo: 10, hi: 90, st: 5 },
+  'obj.sw': { l: 'Вскипание, %', h: 'подъём уровня от 1 % прибавки пара', lo: 0, hi: 10, st: 0.1 },
+  'obj.sh': { l: 'Просадка, %', h: 'снижение уровня от 1 % прибавки холодной воды', lo: 0, hi: 10, st: 0.05 },
+  'obj.Ts': { l: 'Время вскипания, {u}', h: 'за него набирается 63 % подъёма или просадки', lo: 0.01, hi: 1e5, geo: 1 },
   'valve.rate': { l: 'Скорость хода, %/{u}', h: 'пусто — клапан успевает мгновенно', lo: 0.01, hi: 1e5, geo: 1, opt: 'мгновенно', s0: 10 },
   'valve.st': { l: 'Залипание, %', h: 'шток стоит, пока команда не уйдёт дальше', lo: 0, hi: 50, st: 0.5 },
   'valve.bl': { l: 'Люфт, %', h: 'свободный ход при смене направления', lo: 0, hi: 50, st: 0.5 },
@@ -19972,8 +20887,18 @@ const F = {
   'act.sp1': { l: 'Уставка после ступеньки, %', lo: 0, hi: 100, st: 5 },
   'act.tsp': { l: 'Момент ступеньки, {u}', lo: 0, hi: 1e6, st: 5 },
   'act.u0': { l: 'Выход в начале, %', h: 'при нём объект стоит на месте', lo: 0, hi: 100, st: 5 },
-  'act.d': { l: 'Возмущение, % выхода', h: 'как если бы клапан сам сместился, 0 — нет', lo: -100, hi: 100, st: 5 },
-  'act.td': { l: 'Момент возмущения, {u}', lo: 0, hi: 1e6, st: 5 },
+  'act.d': {
+    l: 'Возмущение, % выхода',
+    h: 'как если бы клапан сам сместился, 0 — нет',
+    lm: 'Нагрузка, %',
+    hm: 'прибавка к начальной, 0 — нет',
+    lo: -100,
+    hi: 100,
+    st: 5,
+  },
+  'act.td': { l: 'Момент возмущения, {u}', lm: 'Момент нагрузки, {u}', lo: 0, hi: 1e6, st: 5 },
+  'act.d2': { l: 'Перепад на клапане, %', h: 'изменение, 0 — нет', lo: -90, hi: 100, st: 5 },
+  'act.td2': { l: 'Момент перепада, {u}', lo: 0, hi: 1e6, st: 5 },
   'act.um': { l: 'Выход в ручном, %', lo: 0, hi: 100, st: 5 },
   'act.t0': { l: 'Момент ступеньки выхода, {u}', h: 'до неё выход равен начальному', lo: 0, hi: 1e6, st: 5 },
   'act.t1': { l: 'Перейти в ручной, {u}', lo: 0, hi: 1e6, st: 5 },
@@ -19986,7 +20911,9 @@ const set = (path, v) => {
   const [a, b] = path.split('.');
   S[a][b] = v;
 };
-const lbl = (f, k) => ((S.form === 'par' && f[k + 'p']) || f[k] || '').replaceAll('{u}', unit());
+/* A process where the flow and the load are measured: a cascade and a feedforward are possible */
+const multi = () => !!PROC[S.proc].multi;
+const lbl = (f, k) => ((S.form === 'par' && f[k + 'p']) || (multi() && f[k + 'm']) || f[k] || '').replaceAll('{u}', unit());
 
 /* ---------- markup of the parameters ---------- */
 const stepper = (path, cls = '', name = '') =>
@@ -19994,10 +20921,8 @@ const stepper = (path, cls = '', name = '') =>
 const plain = (f) => f.l.replace(/,[^,]*$/, '');
 const one = (path) =>
   `<div class="f" data-row="${path}"><label for="${'f-' + path.replace('.', '-')}"><span data-l="${path}"></span><small data-h="${path}"></small></label>${stepper(path, '', plain(def(path)))}</div>`;
-const coef = (w) =>
-  ['p', 'i', 'd']
-    .map((k) => stepper(w + '.' + k, w.toLowerCase() + (w === 'B' ? ' ob' : ''), plain(F['c.' + k]) + (w === 'B' ? ', B' : '')))
-    .join('');
+const coef = (w, keys = ['p', 'i', 'd']) =>
+  keys.map((k) => stepper(w + '.' + k, w.toLowerCase() + (w === 'B' ? ' ob' : ''), plain(F['c.' + k]) + (w === 'B' ? ', B' : ''))).join('');
 const pair = (k) =>
   `<div class="p"><div><span data-l="c.${k}"></span> <small data-h="c.${k}"></small></div>${stepper('A.' + k, 'a', plain(F['c.' + k]))}${stepper('B.' + k, 'b ob', plain(F['c.' + k]) + ', B')}</div>`;
 const seg = (id, label, opts) =>
@@ -20013,6 +20938,14 @@ $('k3').innerHTML =
   coef('A') +
   key('b') +
   coef('B');
+const LOOP2 = ['p2', 'i2', 'kf'];
+$('k3m').innerHTML =
+  '<span class="ob"></span>' +
+  LOOP2.map((k) => `<label for="f-A-${k}" data-l="c.${k}"></label>`).join('') +
+  key('a') +
+  coef('A', LOOP2) +
+  key('b') +
+  coef('B', LOOP2);
 const OWN = 'pid-sandbox-own';
 let own = null;
 /* An object that came from the calculator joins the list as one more process */
@@ -20033,6 +20966,7 @@ function setOwn(o) {
 function options() {
   $('pick').innerHTML = [
     ['Процесс', 1],
+    ['Каскад и упреждение', 2],
     ['Примеры сравнения A и B', undefined],
   ]
     .map(
@@ -20056,6 +20990,7 @@ $('ctl').innerHTML =
       one('obj.T2') +
       one('obj.kr') +
       one('obj.L') +
+      ['Tq', 'ld0', 'sw', 'sh', 'Ts'].map((k) => one('obj.' + k)).join('') +
       seg('unit', 'Единица времени', [
         ['s', 'секунды'],
         ['min', 'минуты'],
@@ -20096,6 +21031,8 @@ $('ctl').innerHTML =
       one('act.tsp') +
       one('act.d') +
       one('act.td') +
+      one('act.d2') +
+      one('act.td2') +
       seg('mode', 'Режим регулятора', [
         ['auto', 'Автомат'],
         ['man', 'Ручной'],
@@ -20108,7 +21045,7 @@ $('ctl').innerHTML =
       one('act.u0') +
       one('act.dur'),
   );
-window.pidApp.minus($('lv-d'), ...[...root.querySelectorAll('[data-f]')].filter((e) => def(e.dataset.f).lo < 0));
+window.pidApp.minus($('lv-d'), $('lv-d2'), ...[...root.querySelectorAll('[data-f]')].filter((e) => def(e.dataset.f).lo < 0));
 
 /* ---------- state ---------- */
 let S,
@@ -20119,9 +21056,9 @@ let S,
 let asleep = true,
   ready = false,
   good = null; /* hidden tab; shown at least once; the last settings that could be computed */
-/* spd 0 = by the time unit: real time for seconds, a minute per second for minutes */
+/* spd 0 = by the process or the time unit: real time for seconds, a minute per second for minutes */
 /* cmp = the second controller is shown. The examples are about comparing, a process starts with one */
-const isProc = (id) => SCN.find((s) => s.id === id).proc === 1;
+const isProc = (id) => !!SCN.find((s) => s.id === id).proc;
 const shown = (k) => (S.cmp ? !S.hide[k] : k === 'A');
 const fresh = (id) => ({
   ...SCN.find((s) => s.id === id).make(),
@@ -20131,7 +21068,8 @@ const fresh = (id) => ({
   cmp: !isProc(id),
   hide: { A: false, B: false },
 });
-const speed = () => S.spd || (S.unit === 'min' ? 60 : 1);
+const usual = () => PROC[S.proc].spd || (S.unit === 'min' ? 60 : 1);
+const speed = () => S.spd || usual();
 /* Saved data is merged into a full default state, so a missing or broken value cannot stop the page */
 function restore(d) {
   const id = SCN.some((s) => s.id === d?.scn) ? d.scn : 'flow',
@@ -20170,6 +21108,7 @@ function restore(d) {
   one(out.act, 'mode', ['auto', 'man', 'win'], 'auto');
   one(out, 'spd', [0, 1, 5, 20, 60], 0);
   one(out, 'proc', Object.keys(PROC), 'any');
+  if (PROC[out.proc].multi) for (const w of ['A', 'B']) one(out[w], 'sch', ['one', 'cas', 'ff', 'both'], 'one');
   const dflt = fresh(id);
   for (const w of ['A', 'B', 'obj', 'valve', 'meas', 'act'])
     for (const k in out[w]) {
@@ -20189,13 +21128,15 @@ function convert(c, to) {
   const r = (x) => +x.toPrecision(12);
   c.i = c.i > 0 ? r(c.p / c.i) : 0;
   c.d = r(to === 'par' ? c.p * c.d : c.d / c.p);
+  if (c.i2 > 0) c.i2 = r(c.p2 / c.i2);
 }
 function openScenario(id) {
-  const { form, spd, unit: was, cmp, scn } = S;
+  const { form, spd, cmp, scn } = S,
+    was = usual();
   S = fresh(id);
   if (isProc(id) && (isProc(scn) || id === scn)) S.cmp = cmp;
   else if (id === scn) S.cmp = cmp;
-  if (S.unit === was) S.spd = spd;
+  if (usual() === was) S.spd = spd;
   if (form === 'par') {
     S.form = 'par';
     convert(S.A, 'par');
@@ -20290,11 +21231,18 @@ function fields() {
   show('obj.T', self);
   show('obj.T2', self);
   show('obj.kr', !self);
+  const two = multi(),
+    drum = S.proc === 'drum';
+  for (const k of ['obj.Tq', 'obj.ld0', 'act.d2', 'act.td2']) show(k, two);
+  for (const k of ['sw', 'sh', 'Ts']) show('obj.' + k, drum);
+  $('type').hidden = two;
+  $('loop2').hidden = $('sch').hidden = $('supBox').hidden = !two;
+  if (two) structure();
   show('act.um', m !== 'auto');
   show('act.t0', m === 'man');
   show('act.t1', m === 'win');
   show('act.t2', m === 'win');
-  show('act.u0', Sim.zeroOf(S) === null);
+  show('act.u0', Sim.zeroOf(S) === null && !drum);
   for (const k of ['sp1', 'tsp']) show('act.' + k, m !== 'man');
   press('ch', S.valve.ch);
   $('chBox').hidden = S.proc === 'draft';
@@ -20318,6 +21266,46 @@ function fields() {
     const k = el.dataset.off;
     el.textContent = k !== 'p' && S.A[k] === 0 && (!S.cmp || S.B[k] === 0) ? 'выкл' : '';
   });
+}
+/* Buttons of the structure, and the settings that take no part in it */
+let schOf = '';
+function structure() {
+  if (schOf !== S.proc) {
+    schOf = S.proc;
+    $('sch').innerHTML = ['A', 'B']
+      .map(
+        (w) =>
+          `<span class="key ob">${w}</span>` +
+          (S.proc === 'drum'
+            ? seg('sch' + w, 'Схема регулятора ' + w, [
+                ['one', '1 импульс'],
+                ['ff', '2 импульса'],
+                ['both', '3 импульса'],
+              ]).replace('class="seg"', w === 'B' ? 'class="seg ob"' : 'class="seg"')
+            : `<div class="two${w === 'B' ? ' ob' : ''}" role="group" aria-label="Схема регулятора ${w}">${[
+                ['cas', 'Каскад'],
+                ['ff', 'Упреждение'],
+              ]
+                .map(([v, t]) => `<button class="btn" type="button" data-w="${w}" data-sch="${v}">${t}</button>`)
+                .join('')}</div>`),
+      )
+      .join('');
+  }
+  for (const w of ['A', 'B']) {
+    const c = S[w],
+      on = { cas: Sim.hasFlow(c), ff: Sim.hasLoad(c) };
+    if (S.proc === 'drum') press('sch' + w, c.sch === 'cas' ? 'both' : c.sch);
+    root.querySelectorAll(`[data-w="${w}"]`).forEach((b) => b.setAttribute('aria-pressed', on[b.dataset.sch]));
+    for (const k of LOOP2)
+      root.querySelectorAll(`[data-box="${w}.${k}"] > *`).forEach((e) => {
+        e.disabled = !(k === 'kf' ? on.ff : on.cas);
+      });
+  }
+}
+function setStructure(w, v) {
+  S[w].sch = v;
+  touch();
+  update();
 }
 function texts() {
   $('pick').value = S.scn;
@@ -20360,6 +21348,7 @@ function texts() {
 /* What the characteristic does to this very loop: how strongly the valve acts at its working openings */
 function valveText() {
   if (S.valve.ch === 'lin') return 'Клапан действует одинаково при любом открытии.';
+  if (multi()) return 'Расход растёт тем быстрее, чем больше открыт клапан (R = 50).';
   const x0 = Sim.startOut(S),
     a = S.act,
     times = (r) => (Math.abs(r - 1) < 0.05 ? 'так же' : r > 1 ? `в ${fmt(r, 2)} раза сильнее` : `в ${fmt(1 / r, 2)} раза слабее`);
@@ -20404,7 +21393,13 @@ function metrics() {
   const rows = [
     ['Перерегулирование', 'от величины ступеньки', (r) => r.metrics.os, (v) => fix(v) + ' %'],
     ['Время установления', 'до полосы ±2 % ступеньки', (r) => r.metrics.ts, (v) => fix(v, v < 10 ? 2 : 1) + ' ' + u],
-    ['Отклонение после возмущения', 'наибольшее, % шкалы', (r) => r.metrics.dev, (v) => fix(v, 2) + ' %'],
+    [
+      multi() ? 'Отклонение после нагрузки' : 'Отклонение после возмущения',
+      'наибольшее, % шкалы',
+      (r) => r.metrics.dev,
+      (v) => fix(v, 2) + ' %',
+    ],
+    ...(multi() ? [['Отклонение после перепада', 'наибольшее, % шкалы', (r) => r.metrics.sup, (v) => fix(v, 2) + ' %']] : []),
     ['IAE', `сумма модуля ошибки ${all}, %·${u}`, (r) => r.iae, (v) => fix(v)],
     [S.proc === 'draft' ? 'Общий ход привода' : 'Общий ход клапана', `${all}, %`, (r) => r.travel, (v) => fix(v, 0) + ' %'],
   ];
@@ -20469,10 +21464,12 @@ function range(arrs, pad, min) {
   const p = (hi - lo) * pad;
   return [lo - p, hi + p];
 }
+const plus = (v) => (v > 0 ? '+' : '') + fmt(v);
 const evName = (e) =>
   ({
     sp: `уставка ${fmt(e.v)}`,
-    d: e.v ? `возмущение ${fmt(e.v)}` : 'возмущение снято',
+    d: multi() ? `нагрузка ${plus(e.v)}` : e.v ? `возмущение ${fmt(e.v)}` : 'возмущение снято',
+    d2: `перепад ${plus(e.v)}`,
     man: 'ручной',
     auto: 'автомат',
     um: `выход ${fmt(e.v)}`,
@@ -20501,7 +21498,11 @@ function geometry(W, H) {
     live ? 0.02 : 0.07,
     2,
   );
-  let [u0, u1] = range(vis.length ? vis.flatMap((k) => [R[k].u, R[k].pos]) : [[a.u0]], live ? 0.02 : 0.08, 5);
+  let [u0, u1] = range(
+    vis.length ? vis.flatMap((k) => (multi() ? [R[k].u, R[k].f, R[k].ld] : [R[k].u, R[k].pos])) : [[a.u0]],
+    live ? 0.02 : 0.08,
+    5,
+  );
   /* Live: whole steps of the scale, so it does not tremble with every new point */
   if (live) {
     const s = p1 - p0 > 12 ? 5 : 2;
@@ -20551,7 +21552,7 @@ function drawAxes({ H, L, right, bot, w, T0, span, narrow, p0, p1, u0, u1, X, Y1
   });
 }
 /* Titles double as the legend: a string is text, [width, dash, colour] is a sample of a line */
-function drawTitles({ right, y2, man, ink, muted }) {
+function drawTitles({ right, y2, man, ink, muted, amber }) {
   const P = PROC[S.proc];
   cx.textAlign = 'left';
   cx.textBaseline = 'alphabetic';
@@ -20577,9 +21578,14 @@ function drawTitles({ right, y2, man, ink, muted }) {
     return x;
   };
   const x1 = title(12, man ? ['PV, %'] : ['PV, %', [1.5, [2, 3], ink], 'уставка']);
-  title(y2 - 11, ['Выход', [1.5, []], S.proc === 'draft' ? 'дымосос' : 'клапан', [6, []], '%']);
+  title(
+    y2 - 11,
+    P.multi
+      ? ['Выход', [1.5, []], P.flow, [6, []], P.use, [1.5, [6, 3], amber], '%']
+      : ['Выход', [1.5, []], S.proc === 'draft' ? 'дымосос' : 'клапан', [6, []], '%'],
+  );
   if (P.u === '%') return;
-  const scale = `100 % = ${fmt(P.hi)} ${P.u}`;
+  const scale = P.lo ? `шкала ±${fmt(P.hi)} ${P.u}` : `100 % = ${fmt(P.hi)} ${P.u}`;
   if (x1 + cx.measureText(scale).width >= right) return;
   cx.fillStyle = muted;
   cx.textAlign = 'right';
@@ -20653,7 +21659,7 @@ function curve(t, v, X, Y) {
   flush();
   cx.stroke();
 }
-function drawCurves({ L, top, w, h1, h2, y2, narrow, vis, man, X, Y1, Y2, ink }) {
+function drawCurves({ L, top, w, h1, h2, y2, narrow, vis, man, X, Y1, Y2, ink, amber }) {
   const pane = (y, h, f) => {
     cx.save();
     cx.beginPath();
@@ -20681,16 +21687,20 @@ function drawCurves({ L, top, w, h1, h2, y2, narrow, vis, man, X, Y1, Y2, ink })
       curve(r.t, r.pvm, X, Y1);
     });
   });
-  pane(y2, h2, () =>
+  pane(y2, h2, () => {
     each((r) => {
       cx.globalAlpha = 0.38;
       cx.lineWidth = narrow ? 4.5 : 6;
-      curve(r.t, r.pos, X, Y2);
+      curve(r.t, r.f || r.pos, X, Y2);
       cx.globalAlpha = 1;
       cx.lineWidth = 1.5;
       curve(r.t, r.u, X, Y2);
-    }),
-  );
+    });
+    if (!R.A.ld) return;
+    cx.strokeStyle = amber;
+    cx.setLineDash([6, 3]);
+    curve(R.A.t, R.A.ld, X, Y2);
+  });
   cx.setLineDash([]);
 }
 function drawCursor({ W, H, L, top, bot, X, ink }) {
@@ -20746,7 +21756,7 @@ function readout() {
     [r.pvm, r.u, r.pos].forEach((v, j) => {
       say($('r' + k + j), shown(k) ? fix(v[i]) : '');
     });
-    showMimic(k, r.pvm[i], r.sp[i], r.u[i], r.pos[i], P);
+    showMimic(k, r.pvm[i], r.sp[i], r.u[i], r.pos[i], P, r.f && [r.f[i], r.ld[i]]);
   }
   attr(cv, 'aria-valuemin', +G.T0.toFixed(3));
   attr(cv, 'aria-valuemax', +(G.T0 + G.span).toFixed(3));
@@ -20759,6 +21769,9 @@ function readout() {
       : `${fix(t)} ${u}: PV ${$('rA0').textContent} %, выход ${$('rA1').textContent} %`,
   );
 }
+
+/* A value of PV in the unit of the process */
+const inUnit = (v, P) => fix((P.lo || 0) + (v / 100) * (P.hi - (P.lo || 0)), P.dg) + ' ' + P.u;
 
 /* ---------- mimic: actuator on the left, process and its gauge on the right ---------- */
 const polar = (cx0, cy0, r, v) => {
@@ -20783,6 +21796,9 @@ const PIC = {
   draft: `<path class="p" d="M96 96H0"/><path class="fl" data-rev="1" d="M96 96H0"/><rect class="bg" x="96" y="82" width="78" height="30" rx="3"/><text x="135" y="101" text-anchor="middle">топка</text><path class="p" d="M130 70V82"/>${gauge(130, 38, 32)}`,
 };
 PIC.tank = PIC.level;
+PIC.exch = PIC.temp;
+/* The drum is a vessel with steam above the water */
+PIC.drum = `<path class="p" d="M0 96H92V85"/><path class="fl" d="M0 96H92V85"/><path class="p" d="M130 34V14H180"/><path class="fl" data-by="ld" d="M130 34V14H180"/>${column(74, 34, 96, 50)}<path class="cut" d="M73 33H90A16 16 0 0 0 74 50V68A16 16 0 0 0 90 84V85H73ZM171 33H154A16 16 0 0 1 170 50V68A16 16 0 0 1 154 84V85H171Z"/><rect class="p" x="74" y="34" width="96" height="50" rx="16"/>`;
 const VALVE = '<path class="p" d="M44 96V72"/><path class="v" d="M30 86L58 106V86L30 106Z"/><path class="v" d="M32 72a12 10 0 0 1 24 0Z"/>';
 const FAN =
   '<circle class="v" cx="44" cy="96" r="17"/><g data-fan><path class="p" d="M44 96q-3-9 4-14M44 96q9-3 14 4M44 96q3 9-4 14M44 96q-9 3-14-4"/></g>';
@@ -20797,7 +21813,7 @@ function mimic() {
     .map(
       (
         k,
-      ) => `<div style="--c: var(--${k.toLowerCase()})"><div class="hd"><span><svg viewBox="0 0 22 10" aria-hidden="true"><path d="M0 5H22" stroke="var(--c)" stroke-width="3"${k === 'B' ? ' stroke-dasharray="6 3"' : ''}/></svg>${k}</span><b data-pv></b></div><small data-sp></small><small data-u></small>
+      ) => `<div style="--c: var(--${k.toLowerCase()})"><div class="hd"><span><svg viewBox="0 0 22 10" aria-hidden="true"><path d="M0 5H22" stroke="var(--c)" stroke-width="3"${k === 'B' ? ' stroke-dasharray="6 3"' : ''}/></svg>${k}</span><b data-pv></b></div><small data-sp></small><small data-u></small><small data-f2></small><small data-f3></small>
     <svg class="pic" viewBox="0 3 180 114" role="img" aria-label="${PROC[S.proc].act} и процесс, контур ${k}">${PIC[S.proc]}${fan ? FAN : VALVE}${column(8, 14, 10, 62)}<path class="cmd" data-cmd/><text class="val" x="26" y="${fan ? 62 : 52}" data-pos></text><text x="26" y="${fan ? 43 : 33}">${PROC[S.proc].act}</text></svg></div>`,
     )
     .join('');
@@ -20808,6 +21824,8 @@ function mimic() {
       pv: q('[data-pv]'),
       sp: q('[data-sp]'),
       u: q('[data-u]'),
+      f2: q('[data-f2]'),
+      f3: q('[data-f3]'),
       pos: q('[data-pos]'),
       cmd: q('[data-cmd]'),
       cols: el.querySelectorAll('[data-col]'),
@@ -20815,25 +21833,28 @@ function mimic() {
       g: q('[data-g]'),
       gs: q('[data-gs]'),
       n: q('[data-n]'),
-      fl: q('.fl'),
+      fl: el.querySelectorAll('.fl'),
       fan: q('[data-fan]'),
-      phase: 0,
+      phase: [0, 0],
+      speed: {},
       turn: 0,
     };
   });
   /* The actuator column has no setpoint: its mark is the command */
   for (const k of 'AB') M[k].sps[M[k].sps.length - 1].remove();
 }
-function showMimic(k, pv, sp, u, pos, P) {
+function showMimic(k, pv, sp, u, pos, P, flows) {
   const m = M[k],
     lim = (v) => Math.max(0, Math.min(100, v)),
     manual = S.act.mode === 'man' && !live;
   if (!m) return;
-  const eng = (v) => fix((v / 100) * P.hi, P.dg) + ' ' + P.u;
+  const eng = (v) => inUnit(v, P);
   say(m.pv, eng(pv));
   say(m.sp, manual ? 'ручной режим' : 'уставка ' + eng(sp));
   say(m.pos, fix(pos, 0) + ' %');
   say(m.u, `выход ${fix(u, 0)} %`);
+  say(m.f2, flows ? `${P.flow} ${fix(flows[0], 0)} %` : '');
+  say(m.f3, flows ? `${P.use} ${fix(flows[1], 0)} %` : '');
   const cols = [...m.cols],
     own = cols.pop();
   const setCol = (el, v) => {
@@ -20862,18 +21883,19 @@ function showMimic(k, pv, sp, u, pos, P) {
     attr(m.gs, 'd', manual ? '' : `M${a1} ${b1}L${a2} ${b2}`);
     attr(m.n, 'transform', `rotate(${(-135 + 2.7 * lim(pv)).toFixed(1)} ${x} ${y})`);
   }
-  m.v = pos;
-  m.q = pv;
+  m.speed = { pv, ld: flows?.[1] };
+  m.v = flows ? flows[0] : pos;
 }
 /* The medium runs faster with a wider opening */
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 function spin(sec) {
   if (calm.matches) return;
   for (const k of 'AB') {
-    const m = M[k],
-      v = m.fl.dataset.by ? m.q : m.v;
-    m.phase = (m.phase - sec * v * 0.7) % 14;
-    m.fl.setAttribute('stroke-dashoffset', m.phase.toFixed(1));
+    const m = M[k];
+    m.fl.forEach((e, i) => {
+      m.phase[i] = (m.phase[i] - sec * (m.speed[e.dataset.by] ?? m.v) * 0.7) % 14;
+      e.setAttribute('stroke-dashoffset', m.phase[i].toFixed(1));
+    });
     if (m.fan) {
       m.turn = (m.turn + sec * m.v * 7) % 360;
       m.fan.setAttribute('transform', `rotate(${m.turn.toFixed(0)} 44 96)`);
@@ -20882,9 +21904,9 @@ function spin(sec) {
 }
 
 /* ---------- live run: both loops step with the clock, every change acts from this moment on ---------- */
-const signature = () => [S.valve.ch, S.meas.ts, S.obj.type, S.unit, S.act.sp0, S.act.u0, S.scn].join();
+const signature = () => [S.valve.ch, S.meas.ts, S.obj.type, S.unit, S.act.sp0, S.act.u0, S.obj.ld0, S.scn].join();
 function startLive(on = true) {
-  const ov = { sp: null, d: null, man: null, um: null };
+  const ov = { sp: null, d: null, d2: null, man: null, um: null };
   cancelAnimationFrame(live?.raf);
   live = {
     ov,
@@ -20918,8 +21940,8 @@ function panel() {
     a = S.act,
     man = live ? n.man : a.mode === 'man';
   const v = live
-    ? { sp: n.sp, d: n.d, um: live.ov.man && live.ov.um === null ? null : +n.um.toFixed(1) }
-    : { sp: man ? a.sp0 : a.sp1, d: a.d, um: a.um };
+    ? { sp: n.sp, d: n.d, d2: n.d2, um: live.ov.man && live.ov.um === null ? null : +n.um.toFixed(1) }
+    : { sp: man ? a.sp0 : a.sp1, d: a.d, d2: a.d2 ?? 0, um: a.um };
   for (const k in v) {
     const el = $('lv-' + k);
     const x = v[k] === null ? '' : fmt(v[k]);
@@ -20935,8 +21957,10 @@ function panel() {
     .forEach((b) => {
       b.disabled = off;
     });
-  say($('lh-sp'), P.u === '%' ? '' : `= ${fix((v.sp / 100) * P.hi, P.dg)} ${P.u}`);
+  say($('lh-sp'), P.u === '%' ? '' : '= ' + inUnit(v.sp, P));
   say($('lh-d'), P.load.replace('например, ', ''));
+  say($('lh-d2'), P.sup || '');
+  say($('ll-d'), P.multi ? 'Нагрузка, %' : 'Возмущение, %');
   press('lvm', live ? (man ? 'man' : 'auto') : a.mode);
 }
 function frame(now) {
@@ -21052,8 +22076,8 @@ function nudge(path, dir) {
   put(path, next * st);
 }
 const ctlEl = $('main');
-const LV = { sp: [0, 100], d: [-100, 100], um: [0, 100] };
-const PLAN = { sp: 'act.sp1', d: 'act.d', um: 'act.um' };
+const LV = { sp: [0, 100], d: [-100, 100], d2: [-90, 100], um: [0, 100] };
+const PLAN = { sp: 'act.sp1', d: 'act.d', d2: 'act.d2', um: 'act.um' };
 function setLive(k, v) {
   if (!isFinite(v)) return;
   v = Math.max(LV[k][0], Math.min(LV[k][1], +v.toFixed(3)));
@@ -21198,7 +22222,13 @@ ctlEl.addEventListener('click', (e) => {
     toast(`Настройка ${from} перенесена в ${to}`);
     return;
   }
+  if (d.sch) {
+    const on = { cas: Sim.hasFlow(S[d.w]), ff: Sim.hasLoad(S[d.w]) };
+    on[d.sch] = !on[d.sch];
+    return setStructure(d.w, on.cas ? (on.ff ? 'both' : 'cas') : on.ff ? 'ff' : 'one');
+  }
   const g = b.closest('.seg')?.id;
+  if (g === 'schA' || g === 'schB') return setStructure(g[3], d.v);
   if (g === 'form' && d.v !== S.form) {
     bad = {};
     S.form = d.v;
@@ -21297,6 +22327,10 @@ async function copy(w) {
     S.cmp ? `Регулятор ${w}, песочница ПИД` : 'Коэффициенты из песочницы ПИД',
     `Kp = ${fmt(g.kp)}, Ti = ${ti ? fmt(ti) + ' ' + u : 'выключено'}, Td = ${fmt(td)} ${u}`,
     `Kp = ${fmt(g.kp)}, Ki = ${fmt(g.ki)} 1/${u}, Kd = ${fmt(g.kd)} ${u}`,
+    ...(multi() && Sim.hasFlow(c)
+      ? [`Регулятор расхода: Kp = ${fmt(c.p2)}, ${S.form === 'par' ? 'Ki' : 'Ti'} = ${fmt(c.i2)} ${S.form === 'par' ? '1/' : ''}${u}`]
+      : []),
+    ...(multi() && Sim.hasLoad(c) ? [`Упреждение: ${fmt(c.kf)} % выхода на 1 % нагрузки`] : []),
     `Выход ${fmt(c.umin)}–${fmt(c.umax)} %, фильтр D: N = ${fmt(c.n)}, зона нечувствительности ±${fmt(c.db)} %, защита от насыщения ${c.aw ? 'включена' : 'выключена'}` +
       (c.imin !== null || c.imax !== null
         ? `, интегральная часть от ${c.imin === null ? '−∞' : fmt(c.imin)} до ${c.imax === null ? '+∞' : fmt(c.imax)} %`
@@ -21395,7 +22429,7 @@ window.pidApp.start();
 <script>
 /* The site as an installed app: opens without a network, takes a new version in the background */
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-  const sw = navigator.serviceWorker, bar = document.getElementById('newVer'), build = '05998e595862';
+  const sw = navigator.serviceWorker, bar = document.getElementById('newVer'), build = 'd10d87e645a8';
   let checked = Date.now();
   bar.querySelector('button').addEventListener('click', () => location.reload()); /* the inputs are saved, nothing is lost */
   /* The page compares its build with the one that is ready for the next start. The event alone is not enough:

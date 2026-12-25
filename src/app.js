@@ -125,7 +125,11 @@ window.pidApp = (() => {
   /* What the calculator needs to know about the sandbox object. A valve that acts unevenly is taken at its strongest,
      unequal heating and cooling at the faster of the two: both keep the setting on the safe side */
   function modelOf(S) {
-    const o = S.obj;
+    const o = S.obj,
+      flow = PROC[S.proc].multi && Sim.hasFlow(S.A); /* a flow controller inside makes the valve linear */
+    /* Cold water lowers the level of a drum first, the controller sees that as a delay */
+    if (S.proc === 'drum')
+      return { type: 'int', kr: round(flow ? o.kr : o.kr * Sim.slope(S, Sim.startOut(S))), L: round(o.L + o.sh / o.kr) };
     if (o.type === 'int') return { type: 'int', kr: o.kr, L: o.L };
     const x1 = Sim.openFor(S, S.act.sp1),
       T = Sim.faster(o);
@@ -273,19 +277,21 @@ window.pidApp = (() => {
     top();
   });
   const LIVE = { valve: 'eqv', highkp: 'calm', strongi: 'level', windup: 'windup', stick: 'stick', noise: 'noise', dead: 'dead' };
-  for (const g in LIVE) {
+  const tryLive = (id, card) => {
     const b = document.createElement('button');
     b.className = 'btn try';
     b.type = 'button';
     b.textContent = 'Показать вживую';
-    b.dataset.live = LIVE[g];
+    b.dataset.live = id;
     b.addEventListener('click', () => {
-      window.pidBox.open(LIVE[g]);
+      window.pidBox.open(id);
       show('box');
       top();
     });
-    document.querySelector(`.gfx[data-g="${g}"]`).closest('.gcard').append(b);
-  }
+    card.append(b);
+  };
+  for (const g in LIVE) tryLive(LIVE[g], document.querySelector(`.gfx[data-g="${g}"]`).closest('.gcard'));
+  document.querySelectorAll('[data-show]').forEach((e) => tryLive(e.dataset.show, e));
 
   /* The first tap on a number selects it, so typing replaces it; the next tap puts the cursor. The browser sets the cursor itself
      between the two events, so the selection comes last */
