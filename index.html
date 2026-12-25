@@ -1553,12 +1553,17 @@ select.usel {
 }
 
 /* The menu: one screen of a phone, a low screen makes the rows lower but never lower than the words */
+/* A column is a whole number of screen dots, the gap takes the rest: otherwise one column of a phone is two dots wider */
 .tiles {
+  --n: 2;
+  --col: calc(round(down, (100% - (var(--n) - 1) * 10px) / var(--n) + 0.01px, var(--dot, 1px)) + 0.01px);
+  contain: inline-size;
+  justify-content: space-between;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(2, var(--col));
   grid-auto-rows: minmax(min-content, 86px);
   align-content: start;
-  gap: 10px;
+  row-gap: 10px;
   width: 100%;
   max-width: 760px;
   height: calc(100dvh - var(--bar) - 32px);
@@ -1625,7 +1630,8 @@ select.usel {
 /* A phone on its side: three rows of four, the first tile takes two places */
 @media (max-height: 550px) and (min-width: 700px) {
   .tiles {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    --n: 4;
+    grid-template-columns: repeat(4, var(--col));
   }
   .tile b {
     font-size: min(0.85rem, 1.7vw);
@@ -1645,7 +1651,8 @@ select.usel {
 }
 @media (max-height: 420px) and (min-width: 540px) and (max-width: 699px) {
   .tiles {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    --n: 3;
+    grid-template-columns: repeat(3, var(--col));
   }
   .tiles .tile.main {
     grid-column: span 2;
@@ -6975,7 +6982,7 @@ textarea {
       <button class="switch" id="awake" type="button" role="switch" aria-checked="false" aria-labelledby="awakeT"></button>
     </div>
     <div class="m-item m-line">
-      <span>Наладчик<small>Версия 1.42 (25.12.2026)</small><small id="updateMsg" role="status"></small></span>
+      <span>Наладчик<small>Версия 1.43 (25.12.2026)</small><small id="updateMsg" role="status"></small></span>
       <button class="btn" id="update" type="button" hidden>Проверить</button>
     </div>
     <div class="m-item">
@@ -7591,6 +7598,10 @@ window.pidApp = (() => {
   const round = (x, d = 5) => +x.toPrecision(d);
   const copy = (x) => JSON.parse(JSON.stringify(x));
   const top = (y = 0) => window.scrollTo({ top: y, behavior: 'instant' });
+  /* One dot of the screen in CSS pixels: the tiles of the menu are cut to whole dots, so both columns come out equal */
+  const dot = () => root.style.setProperty('--dot', 1 / devicePixelRatio + 'px');
+  addEventListener('resize', dot);
+  dot();
   const scroll = {};
   /* The tabs in the bar make one section of several views, the first of them is the view that its tile opens */
   const tabsOf = (v) => document.querySelector(`.tabs:has([data-tab=${v}])`);
@@ -21384,7 +21395,7 @@ window.pidApp.start();
 <script>
 /* The site as an installed app: opens without a network, takes a new version in the background */
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-  const sw = navigator.serviceWorker, bar = document.getElementById('newVer'), build = '017086e8720a';
+  const sw = navigator.serviceWorker, bar = document.getElementById('newVer'), build = '05998e595862';
   let checked = Date.now();
   bar.querySelector('button').addEventListener('click', () => location.reload()); /* the inputs are saved, nothing is lost */
   /* The page compares its build with the one that is ready for the next start. The event alone is not enough:

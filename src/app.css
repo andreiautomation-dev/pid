@@ -1507,12 +1507,17 @@ select.usel {
 }
 
 /* The menu: one screen of a phone, a low screen makes the rows lower but never lower than the words */
+/* A column is a whole number of screen dots, the gap takes the rest: otherwise one column of a phone is two dots wider */
 .tiles {
+  --n: 2;
+  --col: calc(round(down, (100% - (var(--n) - 1) * 10px) / var(--n) + 0.01px, var(--dot, 1px)) + 0.01px);
+  contain: inline-size;
+  justify-content: space-between;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(2, var(--col));
   grid-auto-rows: minmax(min-content, 86px);
   align-content: start;
-  gap: 10px;
+  row-gap: 10px;
   width: 100%;
   max-width: 760px;
   height: calc(100dvh - var(--bar) - 32px);
@@ -1579,7 +1584,8 @@ select.usel {
 /* A phone on its side: three rows of four, the first tile takes two places */
 @media (max-height: 550px) and (min-width: 700px) {
   .tiles {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    --n: 4;
+    grid-template-columns: repeat(4, var(--col));
   }
   .tile b {
     font-size: min(0.85rem, 1.7vw);
@@ -1599,7 +1605,8 @@ select.usel {
 }
 @media (max-height: 420px) and (min-width: 540px) and (max-width: 699px) {
   .tiles {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    --n: 3;
+    grid-template-columns: repeat(3, var(--col));
   }
   .tiles .tile.main {
     grid-column: span 2;

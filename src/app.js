@@ -10,6 +10,10 @@ window.pidApp = (() => {
   const round = (x, d = 5) => +x.toPrecision(d);
   const copy = (x) => JSON.parse(JSON.stringify(x));
   const top = (y = 0) => window.scrollTo({ top: y, behavior: 'instant' });
+  /* One dot of the screen in CSS pixels: the tiles of the menu are cut to whole dots, so both columns come out equal */
+  const dot = () => root.style.setProperty('--dot', 1 / devicePixelRatio + 'px');
+  addEventListener('resize', dot);
+  dot();
   const scroll = {};
   /* The tabs in the bar make one section of several views, the first of them is the view that its tile opens */
   const tabsOf = (v) => document.querySelector(`.tabs:has([data-tab=${v}])`);

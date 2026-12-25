@@ -98,6 +98,17 @@ const ok = (n, c, x = '') => {
     tiles.map((t) => t[0]).join(' ') === 'tune signal types diag train wiring nets scan tools codes dict',
     tiles.map((t) => t[0]).join(' '),
   );
+  {
+    /* A phone of 1080 dots: with half a CSS pixel in the width one column would be two dots wider */
+    const c = await b.newContext({ viewport: { width: 393, height: 800 }, deviceScaleFactor: 2.75 }),
+      q = await c.newPage();
+    await q.goto(at);
+    const dots = await q.$$eval('.tile:not(.main)', (l) => [
+      ...new Set(l.map((e) => (e.getBoundingClientRect().width * devicePixelRatio).toFixed(1))),
+    ]);
+    ok('обе колонки плиток в целых точках экрана и равны', dots.length === 1 && /\.0$|\.1$/.test(dots[0]), dots.join());
+    await c.close();
+  }
   for (const [v, href] of tiles) {
     const there = await after(p, () => p.tap(`.tile[data-tab=${v}]`)),
       hash = await p.evaluate(() => location.hash);
