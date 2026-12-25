@@ -297,8 +297,10 @@ nav.toc a:hover {
   color: var(--ink);
   background: var(--soft);
 }
+/* The bar of the app stays at the top of every section: --nav is its height, --bar leaves a gap below it */
 :root {
-  --bar: 62px;
+  --nav: 49px;
+  --bar: calc(var(--nav) + 13px);
 }
 @media (max-width: 559px) {
   nav.toc .inner {
@@ -308,8 +310,8 @@ nav.toc a:hover {
     grid-area: 2 / 1 / 3 / 4;
     padding-inline: 0;
   }
-  :root:is([data-view='tune'], [data-view='ref']) {
-    --bar: 106px;
+  :root:is([data-view='tune'], [data-view='box'], [data-view='ref']) {
+    --nav: 93px;
   }
 }
 html {
@@ -338,20 +340,15 @@ nav.toc a[aria-current] {
     place-items: center;
   }
 }
-/* On a phone the sandbox keeps the whole height for the trend: the tabs scroll away */
-@media (max-width: 860px) {
-  :root[data-view='box'] nav.toc {
-    position: static;
-  }
-}
+/* In the sandbox the trend stays below the bar */
 @media (max-width: 860px) and (min-height: 620px) {
   :root[data-view='box'] {
-    scroll-padding-top: 385px;
+    scroll-padding-top: calc(385px + var(--nav));
   }
 }
 @media (min-width: 560px) and (max-width: 860px) and (min-height: 760px) {
   :root[data-view='box'] {
-    scroll-padding-top: 480px;
+    scroll-padding-top: calc(480px + var(--nav));
   }
 }
 
@@ -2727,8 +2724,8 @@ h3 + .facts {
 /* Dictionary: the search stays in sight above the long list */
 #dcBar {
   position: sticky;
-  top: env(safe-area-inset-top, 0px);
-  z-index: 5;
+  top: calc(var(--nav) + env(safe-area-inset-top, 0px));
+  z-index: 4;
 }
 .terms {
   margin: 0;
@@ -2957,6 +2954,10 @@ window.addEventListener('error', function (e) {
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16h16M7.500 16.500L18 6"/><circle cx="12.750" cy="11.250" r="1.900"/></svg>
       <b>Scaling</b><span>4–20 mA, 0–10 V and the PLC code</span>
     </a>
+    <a class="tile" href="#proto" data-tab="proto">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.500H5.500V21h13V4.500H15M9 3h6v3H9zM8.500 13.500l2.500 2.500l4.500-5"/></svg>
+      <b>Protocol</b><span>Loop check by points</span>
+    </a>
     <a class="tile" href="#types" data-tab="types">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.500h6v6H4zM14 13.500h6v6h-6zM17 4.500v6M15.500 6l1.500-1.500M7 13.500v6M5.500 15L7 13.500"/></svg>
       <b>Data types</b><span>REAL, HEX, BIN, BCD and bits</span>
@@ -2969,29 +2970,25 @@ window.addEventListener('error', function (e) {
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v10l-4 4H8l-4-4zM8 4v5M12 4v5M16 4v5M12 18v3"/></svg>
       <b>Wiring</b><span>Networks, connectors, sensors</span>
     </a>
+    <a class="tile" href="#nets" data-tab="nets">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3.500h6v5H9zM3 15.500h6v5H3zM15 15.500h6v5h-6zM12 8.500V12M6 15.500V12h12v3.500"/></svg>
+      <b>Networks</b><span>Slave, names, MRP and ports</span>
+    </a>
+    <a class="tile" href="#scan" data-tab="scan">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12L18.400 5.600A9 9 0 1 0 21 12M15.200 8.800A4.500 4.500 0 1 0 16.500 12"/></svg>
+      <b>Scanner</b><span>IP, MAC and PROFINET names</span>
+    </a>
     <a class="tile" href="#tools" data-tab="tools">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM8.500 7h7M9 12h.01M12 12h.01M15 12h.01M9 16.500h.01M12 16.500h.01M15 16.500h.01"/></svg>
       <b>Calculations</b><span>Units, sensors, 24 V, IP</span>
-    </a>
-    <a class="tile" href="#proto" data-tab="proto">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.500H5.500V21h13V4.500H15M9 3h6v3H9zM8.500 13.500l2.500 2.500l4.500-5"/></svg>
-      <b>Protocol</b><span>Loop check by points</span>
     </a>
     <a class="tile" href="#codes" data-tab="codes">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4L21 19.500H3zM12 10v4.500M12 17v.01"/></svg>
       <b>Error codes</b><span>Siemens STATUS and RET_VAL</span>
     </a>
-    <a class="tile" href="#nets" data-tab="nets">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3.500h6v5H9zM3 15.500h6v5H3zM15 15.500h6v5h-6zM12 8.500V12M6 15.500V12h12v3.500"/></svg>
-      <b>Networks</b><span>Slave, names, MRP and ports</span>
-    </a>
     <a class="tile" href="#dict" data-tab="dict">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.500C10 4.800 7 4.200 3.500 4.500v13.500c3.500-.3 6.500.3 8.500 2c2-1.700 5-2.300 8.500-2V4.500C17 4.200 14 4.800 12 6.500zM12 6.500V20"/></svg>
       <b>Dictionary</b><span>English and Russian</span>
-    </a>
-    <a class="tile" href="#scan" data-tab="scan">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12L18.400 5.600A9 9 0 1 0 21 12M15.200 8.800A4.500 4.500 0 1 0 16.500 12"/></svg>
-      <b>Scanner</b><span>IP, MAC and PROFINET names</span>
     </a>
   </div>
 </section>
@@ -6320,9 +6317,12 @@ textarea {
 @media (max-width: 860px) and (min-height: 620px) {
   .chart {
     position: sticky;
-    top: env(safe-area-inset-top, 0px);
+    top: calc(var(--nav) + env(safe-area-inset-top, 0px));
     z-index: 4;
     box-shadow: 0 6px 16px #0008;
+  }
+  #cv {
+    height: clamp(150px, 100svh - 468px, 200px); /* a low screen keeps 200 px for the settings */
   }
 }
 @media (min-width: 560px) and (max-width: 860px) and (min-height: 760px) {
@@ -6478,7 +6478,7 @@ textarea {
       <button class="switch" id="awake" type="button" role="switch" aria-checked="false" aria-labelledby="awakeT"></button>
     </div>
     <div class="m-item m-line">
-      <span>Commissioning Tool<small>Version 1.32 (25.12.2026)</small><small id="updateMsg" role="status"></small></span>
+      <span>Commissioning Tool<small>Version 1.33 (25.12.2026)</small><small id="updateMsg" role="status"></small></span>
       <button class="btn" id="update" type="button" hidden>Check</button>
     </div>
     <div class="m-item">
@@ -18099,7 +18099,7 @@ window.pidApp.start();
 <script>
 /* The site as an installed app: opens without a network, takes a new version in the background */
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-  const sw = navigator.serviceWorker, bar = document.getElementById('newVer'), build = '8c6426241487';
+  const sw = navigator.serviceWorker, bar = document.getElementById('newVer'), build = 'b016f403cb5b';
   let checked = Date.now();
   bar.querySelector('button').addEventListener('click', () => location.reload()); /* the inputs are saved, nothing is lost */
   /* The page compares its build with the one that is ready for the next start. The event alone is not enough:

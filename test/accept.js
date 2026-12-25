@@ -405,9 +405,9 @@ const n = (s) =>
   const st = await m.evaluate(() => {
     const a = R.querySelector('.chart').getBoundingClientRect(),
       k = R.querySelector('#f-obj-K').getBoundingClientRect();
-    return { top: a.top, bottom: a.bottom, k: k.top };
+    return { top: a.top - document.querySelector('nav.toc').getBoundingClientRect().bottom, bottom: a.bottom, k: k.top };
   });
-  ok('график остаётся на экране при правке параметров', Math.abs(st.top) < 1 && st.k > st.bottom, JSON.stringify(st));
+  ok('график остаётся под шапкой при правке параметров', Math.abs(st.top) < 1 && st.k > st.bottom, JSON.stringify(st));
 
   console.log('— Доступность (axe)');
   for (const [name, pg] of [

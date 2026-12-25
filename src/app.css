@@ -251,8 +251,10 @@ nav.toc a:hover {
   color: var(--ink);
   background: var(--soft);
 }
+/* The bar of the app stays at the top of every section: --nav is its height, --bar leaves a gap below it */
 :root {
-  --bar: 62px;
+  --nav: 49px;
+  --bar: calc(var(--nav) + 13px);
 }
 @media (max-width: 559px) {
   nav.toc .inner {
@@ -262,8 +264,8 @@ nav.toc a:hover {
     grid-area: 2 / 1 / 3 / 4;
     padding-inline: 0;
   }
-  :root:is([data-view='tune'], [data-view='ref']) {
-    --bar: 106px;
+  :root:is([data-view='tune'], [data-view='box'], [data-view='ref']) {
+    --nav: 93px;
   }
 }
 html {
@@ -292,20 +294,15 @@ nav.toc a[aria-current] {
     place-items: center;
   }
 }
-/* On a phone the sandbox keeps the whole height for the trend: the tabs scroll away */
-@media (max-width: 860px) {
-  :root[data-view='box'] nav.toc {
-    position: static;
-  }
-}
+/* In the sandbox the trend stays below the bar */
 @media (max-width: 860px) and (min-height: 620px) {
   :root[data-view='box'] {
-    scroll-padding-top: 385px;
+    scroll-padding-top: calc(385px + var(--nav));
   }
 }
 @media (min-width: 560px) and (max-width: 860px) and (min-height: 760px) {
   :root[data-view='box'] {
-    scroll-padding-top: 480px;
+    scroll-padding-top: calc(480px + var(--nav));
   }
 }
 
@@ -2681,8 +2678,8 @@ h3 + .facts {
 /* Dictionary: the search stays in sight above the long list */
 #dcBar {
   position: sticky;
-  top: env(safe-area-inset-top, 0px);
-  z-index: 5;
+  top: calc(var(--nav) + env(safe-area-inset-top, 0px));
+  z-index: 4;
 }
 .terms {
   margin: 0;

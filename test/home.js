@@ -93,6 +93,11 @@ const ok = (n, c, x = '') => {
 
   const p = await open('');
   const tiles = await p.$$eval('.tile', (l) => l.map((e) => [e.dataset.tab, e.getAttribute('href')]));
+  ok(
+    'порядок плиток',
+    tiles.map((t) => t[0]).join(' ') === 'tune signal proto types diag wiring nets scan tools codes dict',
+    tiles.map((t) => t[0]).join(' '),
+  );
   for (const [v, href] of tiles) {
     const there = await after(p, () => p.tap(`.tile[data-tab=${v}]`)),
       hash = await p.evaluate(() => location.hash);
@@ -131,6 +136,38 @@ const ok = (n, c, x = '') => {
     (await p.evaluate(() => history.length)) <= len && (await after(p, () => p.goBack())) === 'home',
   );
 
+  /* the bar of the app stays at the top of every section, what is pinned stands below it */
+  for (const [w, h] of [
+    [320, 620],
+    [393, 800],
+    [700, 900],
+    [844, 390],
+    [1280, 800],
+  ]) {
+    const q = await open('', w, h),
+      away = [];
+    for (const v of ['tune', 'box', 'ref', 'src', ...tiles.slice(1).map((t) => t[0])]) {
+      const at = await q.evaluate(async (v) => {
+        window.pidApp.show(v);
+        await new Promise((r) => setTimeout(r, 60));
+        scrollTo({ top: document.documentElement.scrollHeight / 2, behavior: 'instant' });
+        await new Promise((r) => setTimeout(r, 60));
+        const nav = document.querySelector('nav.toc'),
+          end = nav.getBoundingClientRect().bottom,
+          pin = { box: document.getElementById('box').shadowRoot.querySelector('.chart'), dict: document.getElementById('dcBar') }[v],
+          up = pin && getComputedStyle(pin).position === 'sticky' ? pin.getBoundingClientRect().top : end;
+        return [
+          document.querySelector('#homeBtn').getBoundingClientRect().top,
+          up - end,
+          nav.contains(document.elementFromPoint(innerWidth / 2, 24)),
+        ];
+      }, v);
+      if (!(at[0] >= 0 && at[1] > -5 && at[2])) away.push(v + ' ' + at);
+    }
+    ok(`${w}×${h}: шапка на месте во всех разделах`, !away.length, away.join('; '));
+    await q.context().close();
+  }
+
   /* the sources open from the menu above any place */
   await p.tap('.tile[data-tab=signal]');
   await p.tap('#menuBtn');
@@ -163,7 +200,7 @@ const ok = (n, c, x = '') => {
   ).newPage();
   for (const f of ['index.html', 'en.html']) {
     await droid.goto(dir + f);
-    const link = await droid.getAttribute('.tile:last-child', 'href'),
+    const link = await droid.getAttribute('.tile[href^="intent:"]', 'href'),
       extra = link.match(
         /^intent:\/\/open#Intent;scheme=naladchik-scanner;package=ee\.naladchik\.scanner;S\.browser_fallback_url=([^;]+);end$/,
       );

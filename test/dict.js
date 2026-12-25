@@ -129,7 +129,7 @@ const CASES = [
   await type('');
   await p.evaluate(() => scrollTo({ top: 9000, behavior: 'instant' }));
   const top = await p.evaluate(() => document.getElementById('dcBar').getBoundingClientRect().top);
-  ok('поиск остаётся на виду', Math.abs(top) < 2, top);
+  ok('поиск остаётся на виду под шапкой', Math.abs(top - 49) < 2, top);
   await type('мотор');
   await type('двигатель');
   ok('новый поиск показан с начала', (await p.evaluate(() => scrollY)) === 0 && (await names())[0] === 'двигатель');

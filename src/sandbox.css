@@ -838,9 +838,12 @@ textarea {
 @media (max-width: 860px) and (min-height: 620px) {
   .chart {
     position: sticky;
-    top: env(safe-area-inset-top, 0px);
+    top: calc(var(--nav) + env(safe-area-inset-top, 0px));
     z-index: 4;
     box-shadow: 0 6px 16px #0008;
+  }
+  #cv {
+    height: clamp(150px, 100svh - 468px, 200px); /* a low screen keeps 200 px for the settings */
   }
 }
 @media (min-width: 560px) and (max-width: 860px) and (min-height: 760px) {
