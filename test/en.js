@@ -442,6 +442,7 @@ const ok = (n, c, x = '') => {
       /no connection/.test(await p.textContent('#updateMsg')),
       await p.textContent('#updateMsg'),
     );
+    down = false;
     await p.ctx.close();
   };
 
