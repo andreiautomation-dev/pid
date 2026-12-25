@@ -1,6 +1,6 @@
 /* A menu of tiles and the sections behind it. This block switches them and carries an object and its settings between the calculator and the sandbox */
 window.pidApp = (() => {
-  const VIEWS = ['home', 'tune', 'box', 'ref', 'signal', 'types', 'wiring', 'tools', 'proto', 'codes', 'nets', 'dict', 'diag', 'src'],
+  const VIEWS = 'home tune box ref signal types wiring tools proto codes nets dict diag scan src'.split(' '),
     PID = ['tune', 'box', 'ref'],
     root = document.documentElement;
   const nice = (x) => {
@@ -70,6 +70,13 @@ window.pidApp = (() => {
     if (view === 'tune') window.pidTune?.shown();
     window.pidBox?.redraw();
   });
+  /* The scanner is an app of its own. On Android its tile opens it, and where it is not installed Chrome comes to #scan */
+  const scan = document.querySelector('.tile[data-tab=scan]');
+  if (/Android/.test(navigator.userAgent) && !window.claude) {
+    const none = encodeURIComponent(location.href.split('#')[0] + '#scan');
+    scan.href = `intent://open#Intent;scheme=naladchik-scanner;package=ee.naladchik.scanner;S.browser_fallback_url=${none};end`;
+    delete scan.dataset.tab;
+  }
   document.querySelectorAll('[data-tab]').forEach((e) =>
     e.addEventListener('click', (ev) => {
       ev.preventDefault();

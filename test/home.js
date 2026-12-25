@@ -138,6 +138,24 @@ const ok = (n, c, x = '') => {
     await q.context().close();
   }
 
+  /* The scanner is an app for Android: there the tile is a link to it, with #scan of the same page for a phone without the app */
+  const droid = await (
+    await b.newContext({ userAgent: 'Mozilla/5.0 (Linux; Android 15) Chrome/143 Mobile', viewport: { width: 393, height: 851 } })
+  ).newPage();
+  for (const f of ['index.html', 'en.html']) {
+    await droid.goto(dir + f);
+    const link = await droid.getAttribute('.tile:last-child', 'href'),
+      extra = link.match(
+        /^intent:\/\/open#Intent;scheme=naladchik-scanner;package=ee\.naladchik\.scanner;S\.browser_fallback_url=([^;]+);end$/,
+      );
+    ok(`Android, ${f}: плитка запускает сканер`, extra && decodeURIComponent(extra[1]) === dir + f + '#scan', link);
+    await droid.evaluate((to) => (location.href = to), decodeURIComponent(extra[1]));
+    await droid.waitForTimeout(150);
+    ok('без сканера: сообщение', (await seen(droid)) === 'scan');
+    ok('и кнопка плиток ведёт в меню', (await after(droid, () => droid.click('#homeBtn'))) === 'home');
+  }
+  await droid.context().close();
+
   /* The first tap on a number selects it, the second one puts the cursor */
   const mark = (id) =>
     p.evaluate((id) => {

@@ -11019,3 +11019,21 @@ The blocks understand K<sub>p</sub> differently: in % of output per unit of PV (
 
 в % шкалы NM_PVLR…NM_PVHR
 in % of the scale NM_PVLR…NM_PVHR
+
+Сканер
+Scanner
+
+<b>Сканер</b>
+<b>Scanner</b>
+
+IP, MAC и имена PROFINET в сети
+IP, MAC and PROFINET names on the network
+
+Нужно приложение «Сканер сети»
+The network scanner app is needed
+
+Оно работает на телефоне с Android 13 и новее и сетевой картой USB-C. Если оно установлено, плитка на сайте откроет его сразу.
+It runs on a phone with Android 13 or newer and a USB-C network adapter. If it is installed, the tile on the site opens it at once.
+
+На iPhone и компьютере сканера нет: браузер не даёт доступа к сетевой карте.
+There is no scanner on an iPhone or a computer: the browser gives no access to the network adapter.
