@@ -21,11 +21,10 @@
       }),
     }));
 
-  const clean = (typed) => typed.toUpperCase().replace(/[\s_]/g, '').replace('−', '-');
   /* What is typed as hexadecimal digits: 80C8, 16#80C8, W#16#80C8, the decimal −32568 and 32968.
      Of a double word (STATUS of RDREC: DE80_B000) the two middle bytes are the code */
   function digits(typed) {
-    const s = clean(typed),
+    const s = app.clean(typed),
       h = s.replace(/^((D?W#)?16#|0X)/, '');
     if (s[0] === '-' && s.length < 6) return ''; /* not all typed yet */
     const decimal = s === h && /^(-\d+|\d{5}|\d{9,10})$/.test(s),
@@ -64,7 +63,7 @@
       others = rows.length ? [] : Object.keys(TABLE).filter((set) => find(set, typed, d).length);
     app.choose('codes', now);
     $('ecSay').textContent = rows.length
-      ? d && !clean(typed).includes(d)
+      ? d && !app.clean(typed).includes(d)
         ? '16#' + d
         : ''
       : others.length

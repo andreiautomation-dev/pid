@@ -104,7 +104,7 @@
   /* ---------- SIMC (main recommendation) ---------- */
   function simc(m, type, lam) {
     if (type === 'PI') return { Kp: m.T / (m.K * (lam + m.L)), Ti: Math.min(m.T, 4 * (lam + m.L)), Td: 0 };
-    return s2i((m.T + m.L / 3) / (m.K * (lam + m.L)), Math.min(m.T + m.L / 3, 4 * (lam + m.L)), m.L / 3);
+    return s2i(m.T / (m.K * (lam + m.L)), Math.min(m.T, 4 * (lam + m.L)), m.L / 3);
   }
 
   /* ---------- all methods (comparison) ---------- */
@@ -340,6 +340,12 @@
     return { K, T, L, sign, a: (K * L) / T, Ku: u.Ku, Pu: u.Pu, N, umax, hasModel: true };
   }
 
+  /* The fields still hold what the page opens with */
+  function example() {
+    const fields = $$('[id^="src"]:not([hidden]) input[inputmode]');
+    return fields.length > 0 && [...fields].every((e) => Object.is(toNum(e.value), toNum(e.defaultValue)));
+  }
+
   function resolveType(m) {
     if (state.type !== 'auto') return { type: state.type, why: '' };
     if (m.none) return { type: m.preset.type, why: `Для контура «${m.preset.name}» обычно используют ${m.preset.type}-регулятор.` };
@@ -377,17 +383,16 @@
       return { p: simc(m, type, lam), method: `SIMC (Скогестад), желаемая скорость контура λ = ${fmt(GOALS[goal].mult, 2)}·L` };
     }
     // Ku/Pu only
+    const luyben = (p) =>
+      goal === 'smooth'
+        ? { p: { ...p, Kp: 0.75 * p.Kp }, method: 'Тирес–Люйбен, K<sub>p</sub> уменьшен на 25 %' }
+        : { p, method: 'Тирес–Люйбен' };
     if (type === 'PI') {
       if (goal === 'fast') return { p: { Kp: 0.45 * m.Ku, Ti: m.Pu / 1.2, Td: 0 }, method: 'Циглер–Никольс по Ku и Pu' };
-      return {
-        p: { Kp: m.Ku / 3.2, Ti: 2.2 * m.Pu, Td: 0 },
-        method: `Тирес–Люйбен${goal === 'bal' ? '' : ', K<sub>p</sub> уменьшен на 25 %'}`,
-        scale: goal === 'smooth' ? 0.75 : 1,
-      };
+      return luyben({ Kp: m.Ku / 3.2, Ti: 2.2 * m.Pu, Td: 0 });
     }
-    if (goal === 'smooth') return { p: { Kp: 0.2 * m.Ku, Ti: m.Pu / 2, Td: m.Pu / 3 }, method: 'Циглер–Никольс «без перерегулирования»' };
-    if (goal === 'bal') return { p: { Kp: m.Ku / 2.2, Ti: 2.2 * m.Pu, Td: m.Pu / 6.3 }, method: 'Тирес–Люйбен' };
-    return { p: { Kp: 0.6 * m.Ku, Ti: m.Pu / 2, Td: m.Pu / 8 }, method: 'Циглер–Никольс по Ku и Pu' };
+    if (goal === 'fast') return { p: { Kp: 0.6 * m.Ku, Ti: m.Pu / 2, Td: m.Pu / 8 }, method: 'Циглер–Никольс по Ku и Pu' };
+    return luyben({ Kp: m.Ku / 2.2, Ti: 2.2 * m.Pu, Td: m.Pu / 6.3 });
   }
 
   /* ---------- object illustration ---------- */
@@ -605,7 +610,6 @@
     $('#typeWhy').textContent = rt.why;
     $('#typeNow').textContent = (state.type === 'auto' ? 'авто: ' : '') + rt.type;
     const rec = recommend(m, rt.type, state.goal);
-    if (rec.scale) rec.p.Kp *= rec.scale;
     const curves = [];
     if (m.hasModel) {
       for (const g of ['smooth', 'bal', 'fast']) {
@@ -637,7 +641,7 @@
         ['K<sub>d</sub>', fmt(p.Kp * p.Td), `K<sub>p</sub>·T<sub>d</sub>, ${u}`],
       ],
       pb: [
-        ['PB', `${fmt(100 / p.Kp)} %`, 'зона пропорциональности'],
+        ['PB', `${fmt(100 / p.Kp)} %`, 'зона пропорциональности, если PV в %'],
         ['T<sub>i</sub>', hasI ? `${fmt(p.Ti * toMin)} мин` : '∞', hasI ? `${fmt(1 / (p.Ti * toMin))} повт./мин` : ''],
         ['T<sub>d</sub>', `${fmt(p.Td * toMin)} мин`, 'время дифференцирования'],
       ],
@@ -650,7 +654,7 @@
     if (type === 'PI') cells = cells.slice(0, 2);
     $('#bignums').classList.toggle('two', cells.length === 2);
     $('#bignums').innerHTML = cells.map(([a, b, c]) => `<div><span>${a}</span><b>${b}</b><small>${c}</small></div>`).join('');
-    let v = `<span class="pill na">${type}-регулятор</span>`;
+    let v = `${example() ? '<span class="pill warn">пример: введите свои данные</span>' : ''}<span class="pill na">${type}-регулятор</span>`;
     if (m.hasModel) {
       const s = curves.find((c) => c.goal === state.goal).s;
       let cls = 'good',
@@ -991,8 +995,7 @@
       render();
     }),
   );
-  /* The decimal keypad of an iPhone has no minus */
-  if (/iP(hone|ad|od)/.test(navigator.userAgent)) ['#y0', '#y1', '#inK'].forEach((id) => ($(id).inputMode = 'text'));
+  window.pidApp.minus($('#y0'), $('#y1'), $('#inK'));
   const syncUnits = () =>
     $$('.usel').forEach((x) => {
       x.value = state.unit;
@@ -1322,7 +1325,7 @@
       )}</svg>`;
     }
 
-    const base = s2i((10 + 2 / 3) / 5, 10 + 2 / 3, 2 / 3); // SIMC PID, K=1 T=10 L=2, λ=3
+    const base = s2i(10 / 5, 10, 2 / 3); // SIMC PID, K=1 T=10 L=2, λ=3
     const PI = { Kp: 2, Ti: 10 };
     const G = {};
 
@@ -1521,11 +1524,8 @@
           src: state.src,
           loop: $('#loopSel').value,
           step: state.src === 'lvl' ? { u0: num('#lvU0'), y0: num('#lvY0') } : { u0: num('#u0'), y0: num('#y0') },
-          other: (g) => {
-            const r = recommend(cur.m, cur.type, g);
-            if (r.scale) r.p.Kp *= r.scale;
-            return r.p;
-          },
+          other: (g) => recommend(cur.m, cur.type, g).p,
+          example: example(),
         }
       );
     },

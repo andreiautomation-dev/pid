@@ -199,6 +199,34 @@ const n = (s) =>
       pi.dsel === 'FALSE' && pi.tdT === '—' && pi.td === '0.0' && pi.inv === 'FALSE' && !/TM_LAG|TdFilt/.test(c2) && pi.signed === pi.gain,
       JSON.stringify(pi),
     );
+    /* A quick loop: CONT_C wants TI and TD not below CYCLE and TM_LAG not below CYCLE/2 */
+    await p.evaluate(() => document.querySelector('[data-type=PID]').click());
+    const cycles = [];
+    for (const [T, L] of [
+      ['3', '0.6'],
+      ['0.3', '0.05'],
+      ['60', '10'],
+    ]) {
+      await p.click('[data-tab=tune]');
+      await set(p, { inT: T, inL: L });
+      await p.click('[data-tab=ref]');
+      const f = await read(),
+        c = ms(f.cycle);
+      cycles.push([
+        c,
+        ms(f.tiT) >= c && ms(f.tdT) >= c && 2 * ms(f.lagT) >= c,
+        (await p.textContent('#siCode')).includes(`CYCLE := ${f.cycle},`),
+      ]);
+    }
+    ok(
+      'CYCLE не длиннее, чем позволяют TI, TD и TM_LAG',
+      JSON.stringify(cycles) === '[[20,true,true],[2,true,true],[100,true,true]]',
+      JSON.stringify(cycles),
+    );
+    ok(
+      'свои данные: пометки «пример» нет',
+      !/пример/.test(await p.textContent('#siNote')) && !/пример:/.test(await p.textContent('#verdict')),
+    );
     await p.click('[data-tab=tune]');
     await set(p, { inT: '' });
     await p.click('[data-tab=ref]');
@@ -215,6 +243,7 @@ const n = (s) =>
       'по ссылке открывается с числами',
       /\d/.test(await q.textContent('#siemens [data-v=gain]')) && /Gain/.test(await q.textContent('#siCode')),
     );
+    ok('пример назван примером', /примера/.test(await q.textContent('#siNote')) && /пример:/.test(await q.textContent('#verdict')));
   };
 
   /* The calculator must give what the first version gave */
@@ -229,6 +258,8 @@ const n = (s) =>
             .replace('Куда вводить в Siemens', '')
             .replace(/\s+/g, ' ')
             .replace('K_p', 'Kp')
+            .replace('пример: введите свои данные ', '') /* new in 1.28 */
+            .replace('пропорциональности, если PV в %', 'пропорциональности')
             .replace('«Инверсия регулирования» выключена', '«Invert control logic» выключено')
             .replace('«Инверсия регулирования» включена', '«Invert control logic» включено')
             .replace(/Установление дольше [\d,]+ [а-я]+/, 'Установление ≈ —') +
@@ -309,8 +340,32 @@ const n = (s) =>
       await both((w) => set(w, { inK: K, inT: T, inL: L }));
       await every(`K ${K} T ${T} L ${L}`);
     }
+    /* Grimholt and Skogestad, 2018, (15) and (16), in the ideal form: Kc = T/(K(λ + L)), τI = T, τD = L/3 */
+    await set(p, { inK: 1, inT: 10, inL: 10 });
+    await p.click('[data-goal=bal]');
+    await p.click('[data-type=PID]');
+    const simc = await p.evaluate(() => window.pidTune.result().p);
+    ok(
+      'SIMC PID: K 1, T 10, L 10, λ 15',
+      [simc.Kp - 0.4 * (4 / 3), simc.Ti - 40 / 3, simc.Td - 2.5].every((d) => Math.abs(d) < 1e-9),
+      JSON.stringify(simc),
+    );
+    await p.click('[data-type=auto]');
     await both(src('ult'));
     await every('Ku, Pu');
+    const calm = await p.evaluate(() => {
+      const r = window.pidTune.result();
+      return ['PI', 'PID'].map((type) => {
+        document.querySelector(`#tune [data-type="${type}"]`).click();
+        return ['smooth', 'bal', 'fast'].map((g) => window.pidTune.result().other(g).Kp / r.m.Ku);
+      });
+    });
+    ok(
+      'Ku, Pu: «Плавно» слабее «Баланса», тот слабее «Быстро»',
+      calm.every(([a, b, c]) => a < b && b < c),
+      JSON.stringify(calm),
+    );
+    await p.click('[data-type=auto]');
     await both(src('none'));
     for (const l of await p.evaluate(() => [...document.getElementById('loopSel').options].map((o) => o.value))) {
       await both((w) => w.selectOption('#loopSel', l));

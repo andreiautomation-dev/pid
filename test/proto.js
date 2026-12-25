@@ -87,7 +87,11 @@ const SIG = { ma4: [4, 20], ma0: [0, 20], v10: [0, 10], v1: [1, 5], pm10: [-10, 
     await pill(),
   );
   await p.fill('#pcTol', '-1');
-  ok('допуск меньше нуля: ошибка', (await p.getAttribute('#pcTol', 'aria-invalid')) === 'true' && (await p.isDisabled('#pcSave')));
+  ok(
+    'допуск меньше нуля: ошибка',
+    (await p.getAttribute('#pcTol', 'aria-invalid')) === 'true' && (await p.isDisabled('#pcSave')) && /допуск/.test(await say()),
+    await say(),
+  );
   await p.fill('#pcTol', '0,5');
   await p.fill(cell(2, 0), '');
   await p.locator(cell(2, 0)).blur();
@@ -96,7 +100,11 @@ const SIG = { ma4: [4, 20], ma0: [0, 20], v10: [0, 10], v1: [1, 5], pm10: [-10, 
   await p.fill(cell(4, 1), '');
   ok('четыре точки из пяти', (await pill()) === 'Не все точки' && !(await p.isDisabled('#pcSave')), await pill());
   await p.fill(cell(4, 1), '1,2,3');
-  ok('не число: ошибка', (await p.getAttribute(cell(4, 1), 'aria-invalid')) === 'true' && (await p.isDisabled('#pcSave')));
+  ok(
+    'не число: ошибка',
+    (await p.getAttribute(cell(4, 1), 'aria-invalid')) === 'true' && (await p.isDisabled('#pcSave')) && /не число/.test(await say()),
+    await say(),
+  );
   await p.fill(cell(4, 1), '10,02');
   await p.fill('#pcHi', '0');
   ok(
@@ -195,11 +203,35 @@ const SIG = { ma4: [4, 20], ma0: [0, 20], v10: [0, 10], v1: [1, 5], pm10: [-10, 
   );
   await p.evaluate(() => (Storage.prototype.setItem = window.keep));
 
+  /* Two windows: neither may lose what the other has saved */
+  const two = await p.context().newPage();
+  await two.goto(p.url());
+  await two.evaluate(() => window.pidApp.show('proto'));
+  const add = async (g, tag) => {
+    await g.fill('#pcTag', tag);
+    await g.fill(cell(0, 1), '0');
+    await g.evaluate(() => document.getElementById('pcSave').click());
+  };
+  await add(p, 'P-1');
+  await add(p, 'P-2');
+  await add(two, 'P-3');
+  await add(p, 'P-4');
+  const tags = async () => (await stored()).map((x) => x.tag).join();
+  ok('два окна: целы все записи', (await tags()).startsWith('P-4,P-3,P-2,P-1,<img'), await tags());
+  await two.waitForFunction(() => document.querySelectorAll('#pcSaved details').length === 5);
+  await two.evaluate(() => {
+    const b = [...document.querySelectorAll('#pcSaved details')].find((e) => e.textContent.includes('P-2')).querySelector('.btn');
+    b.click();
+    b.click();
+  });
+  ok('удаление в одном окне не трогает другие записи', (await tags()).startsWith('P-4,P-3,P-1,<img'), await tags());
+  await two.close();
+
   await p.evaluate(() => {
     localStorage.setItem('pid-proto', '{"kind":"x","sig":"nope","v":{"pcHi":7,"unit":"zz"},"typed":{"in":[["5"],null,["a","b"]]}}');
     localStorage.setItem(
       'pid-proto-saved',
-      '[null,{"kind":"in"},{"kind":"in","sig":"ma4","at":1,"lo":0,"hi":10,"tol":1,"unit":"zz","points":[[null,1],[null,2]]},7]',
+      '[null,{"kind":"in"},{"kind":"in","sig":"ma4","at":2,"lo":0,"hi":10,"tol":1,"unit":"bar","points":[1,2,3,4,5]},{"kind":"in","sig":"ma4","at":1,"lo":0,"hi":10,"tol":1,"unit":"zz","points":[[null,1],[null,2]]},7]',
     );
   });
   await p.reload();
@@ -253,6 +285,13 @@ const SIG = { ma4: [4, 20], ma0: [0, 20], v10: [0, 10], v1: [1, 5], pm10: [-10, 
     }
     ok(`${width} px: ровно`, !out.length, out.join(' | '));
   }
+  const phone = await (await b.newContext({ userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X)' })).newPage();
+  await phone.goto(p.url());
+  const modes = await phone.evaluate(() =>
+    ['pcLo', 'pcHi', 'gP', 'gT', 'sCold', 'y0', 'inK', 'sgLo', 'wI', 'pcTol'].map((id) => document.getElementById(id).inputMode),
+  );
+  ok('iPhone: клавиатура с минусом там, где он бывает', modes.join() === 'text,'.repeat(9) + 'decimal', modes.join());
+  await phone.close();
   if (axe) {
     await p.evaluate(axe);
     await p.waitForFunction(() => getComputedStyle(document.getElementById('toast')).opacity === '0');

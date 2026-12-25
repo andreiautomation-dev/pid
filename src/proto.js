@@ -13,7 +13,6 @@
   const blank = () => Array.from({ length: 5 }, () => ['', '']);
   /* What is typed: [given, measured] of each point. An empty "given" stands for the exact point */
   const typed = { in: blank(), out: blank(), dev: blank() };
-  let saved = [];
 
   const get = (id) => toNum($(id).value);
   const local = (s) => s.replace(/[.,]/, app.dec);
@@ -103,17 +102,19 @@
       e.textContent = k % 2 ? signed(row.err) : fixed(row.must, r.to.d);
       if (k % 2 && Math.abs(row.err) > p.tol) e.className = 'over';
     });
-    const ready = r && r.count > 0 && p.tol >= 0 && !wrong.flat().includes(true);
-    const [kind, name, say] = noScale
-      ? ['', '', 'Минимум и максимум шкалы должны быть разными числами.']
-      : ready
-        ? verdict(p, r)
-        : ['', '', 'Заполните столбец «Измерено».'];
+    const missing = noScale
+      ? 'Минимум и максимум шкалы должны быть разными числами.'
+      : !(p.tol >= 0)
+        ? 'Введите допуск: число от нуля.'
+        : wrong.flat().includes(true)
+          ? 'В таблице введено не число.'
+          : !r.count && 'Заполните столбец «Измерено».';
+    const [kind, name, say] = missing ? ['', '', missing] : verdict(p, r);
     $('pcPill').className = 'pill ' + kind;
     $('pcPill').textContent = name;
     $('pcPill').hidden = !name;
     $('pcSay').textContent = say;
-    $('pcSave').disabled = !ready;
+    $('pcSave').disabled = !!missing;
     const v = { unit: p.unit, own: p.own };
     for (const id in FIELDS) v[id] = $(id).value;
     write(KEY, { ...now, v, typed });
@@ -191,18 +192,34 @@
     const del = body.appendChild(el('button', 'btn', 'Удалить'));
     del.type = 'button';
     app.twice(del, 'Точно удалить? Нажмите ещё раз', () => {
-      saved = saved.filter((x) => x !== p);
-      write(KEPT, saved);
-      box.remove();
+      write(
+        KEPT,
+        kept().filter((x) => x?.at !== p.at),
+      );
+      list();
     });
     return box;
   }
+  /* Read anew each time: another window may have saved or deleted one */
+  function kept() {
+    const x = load(KEPT);
+    return Array.isArray(x) ? x : [];
+  }
+  const good = (p) =>
+    p &&
+    Object.hasOwn(NAME, p.kind) &&
+    Object.hasOwn(SIG, p.sig) &&
+    [p.at, p.lo, p.hi, p.tol].every(Number.isFinite) &&
+    p.lo !== p.hi &&
+    p.points?.length === 5 &&
+    p.points.every((r) => Array.isArray(r) && [r[0], r[1]].every((x) => x === null || Number.isFinite(x)));
+  const list = () => $('pcSaved').replaceChildren(...kept().filter(good).map(record));
+  window.addEventListener('storage', (e) => e.key === KEPT && list());
   $('pcSave').addEventListener('click', () => {
     const p = { at: Date.now(), ...read() };
-    if (!write(KEPT, [p, ...saved])) return window.pidTune.toast('Не сохранилось: браузер не даёт места');
+    if (!write(KEPT, [p, ...kept()])) return window.pidTune.toast('Не сохранилось: браузер не даёт места');
     navigator.storage?.persist?.(); /* the browser then does not clear it to free some space */
-    saved.unshift(p);
-    $('pcSaved').prepend(record(p));
+    list();
     /* the next loop has the same scale more often than not, but a tag and readings of its own */
     typed[now.kind] = blank();
     $('pcTag').value = '';
@@ -229,10 +246,7 @@
   for (const k in typed)
     for (const [i, r] of typed[k].entries())
       for (const c of [0, 1]) if (typeof d.typed?.[k]?.[i]?.[c] === 'string') r[c] = local(d.typed[k][i][c]);
-  const good = (p) =>
-    p && Object.hasOwn(NAME, p.kind) && Object.hasOwn(SIG, p.sig) && [p.at, p.lo, p.hi, p.tol].every(isFinite) && Array.isArray(p.points);
-  const list = load(KEPT);
-  if (Array.isArray(list)) saved = list.filter(good);
-  $('pcSaved').append(...saved.map(record));
+  app.minus($('pcLo'), $('pcHi'), ...inputs);
+  list();
   render();
 }

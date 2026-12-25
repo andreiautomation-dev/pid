@@ -1,7 +1,8 @@
 /* Data types: one pattern of 16 or 32 bits, read as every type at once. The formats are from "Programming with STEP 7", 26.3.2 */
 {
   const $ = (id) => document.getElementById(id),
-    KEY = 'pid-types';
+    KEY = 'pid-types',
+    { clean, minus } = window.pidApp;
   const sign = (n) => String(n).replace('-', '−');
   const hex = (n, digits) => n.toString(16).toUpperCase().padStart(digits, '0');
 
@@ -139,8 +140,6 @@
       localStorage.setItem(KEY, JSON.stringify({ size, bits: now }));
     } catch (e) {}
   }
-  const clean = (t) => t.replace(/[\s_]/g, '').replace('−', '-').toUpperCase();
-
   for (const s of [16, 32])
     for (const [id, f] of Object.entries(FIELDS[s])) {
       $(id).addEventListener('input', () => {
@@ -149,8 +148,7 @@
         else set(n < 0 ? n + 2 ** s : n, id);
       });
       $(id).addEventListener('change', () => $(id).hasAttribute('aria-invalid') || render());
-      /* The decimal keypad of an iPhone has no minus */
-      if (/iP(hone|ad|od)/.test(navigator.userAgent)) $(id).inputMode = 'text';
+      minus($(id));
     }
   for (const b of document.querySelectorAll('[data-size]'))
     b.addEventListener('click', () => {

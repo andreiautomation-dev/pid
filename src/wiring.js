@@ -27,7 +27,19 @@
     pn: ['y', 'o', 'w', null, null, 'b', null, null],
   };
   const SIGNAL = ['TX+', 'TX−', 'RX+', , , 'RX−'];
-  const now = { kind: 'rj45', std: 'B', cord: '0', end: '1', code: 'a', port: 'a', sensor: 'rtd', rtd: '3', ma: '2', feed: 'ai' };
+  const now = {
+    kind: 'rj45',
+    std: 'B',
+    cord: '0',
+    end: '1',
+    code: 'a',
+    port: 'a',
+    sensor: 'rtd',
+    rtd: '3',
+    mod: 's7',
+    ma: '2',
+    feed: 'ai',
+  };
 
   const wire = (id, d) => {
     const [, colour, stripes] = WIRE[id];
@@ -172,19 +184,21 @@
     );
   }
 
-  /* Pt100: red wires on one end of the resistor, white on the other */
+  /* Pt100: wires of one colour go to one end of the resistor. With three wires the jumper stands at the single
+     one: IC+ and M+ of S7-1500 (figure 4-5) and S7-1200 (table A-175), IC− and M− of SM 331 (figure 6-15) */
   function rtd(n) {
-    const top = n > 2 ? [0, 1] : [1],
-      low = n > 3 ? [2, 3] : [2];
+    const alone = n === 3 && now.mod === 's7',
+      top = n > 2 && !alone ? [0, 1] : [1],
+      low = n > 3 || alone ? [2, 3] : [2];
     const inside = (rows, y) =>
       `M36 ${y}V${(Y(rows[0]) + Y(rows[rows.length - 1])) / 2}H62` +
       rows.map((r) => `M62 ${(Y(rows[0]) + Y(rows[rows.length - 1])) / 2}V${Y(r)}H${LEFT}`).join('');
     const bridge = (from, to) => wire('k', `M${RIGHT} ${Y(from)}H198V${Y(to)}`) + node(198, to);
     return (
-      top.map((r) => across('r', r)).join('') +
-      low.map((r) => across('w', r)).join('') +
-      (n < 3 ? bridge(0, 1) : '') +
-      (n < 4 ? bridge(3, 2) : '') +
+      top.map((r) => across(alone ? 'w' : 'r', r)).join('') +
+      low.map((r) => across(alone ? 'r' : 'w', r)).join('') +
+      (top.length < 2 ? bridge(0, 1) : '') +
+      (low.length < 2 ? bridge(3, 2) : '') +
       terminals(LEFT, 'Pt100', ['', '', '', '']) +
       `<path class="lead" d="${inside(top, 74)}${inside(low, 96)}"/><rect class="rod" x="29" y="68" width="14" height="34" rx="2"/>` +
       terminals(RIGHT, 'Вход', ['IC+', 'M+', 'M−', 'IC−'])
@@ -389,8 +403,15 @@
           ],
           3: [
             ['Жилы', 'две красные и белая, одного сечения'],
-            ['Перемычка', 'на модуле: IC− с M−'],
-            ['Линия', 'сопротивление компенсирует модуль, но не SM 331 7KF02'],
+            ...(now.mod === 's7'
+              ? [
+                  ['Перемычка', 'на модуле: IC+ с M+'],
+                  ['Линия', 'сопротивление компенсирует модуль'],
+                ]
+              : [
+                  ['Перемычка', 'на модуле: IC− с M−'],
+                  ['Линия', 'SM 331 7KF02 не компенсирует: 1 Ω белой жилы прибавляет 2,6 °C'],
+                ]),
           ],
           4: [
             ['Жилы', 'две красные и две белые'],

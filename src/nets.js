@@ -173,7 +173,7 @@
     if (/\s/.test(name)) out.push('пробел');
     if (/[^\w\p{Script=Cyrillic}.\s-]/u.test(name)) out.push('другие символы');
     if (/^\d/.test(name)) out.push('начинается с цифры');
-    if (/^-|-$/.test(name)) out.push('дефис с краю');
+    if (/(^|\.)-|-(\.|$)/.test(name)) out.push('дефис с краю');
     if (parts.some((p) => !p)) out.push('пусто между точками');
     if (name.length > 240) out.push(`длина ${name.length}`);
     if (parts.some((p) => p.length > 63)) out.push('часть длиннее 63');
@@ -201,7 +201,7 @@
       else $(id).setAttribute('aria-invalid', 'true');
     $('ntWd').textContent = okUpd && okMiss ? String(t).replace('.', app.dec) : '—';
     const need = Math.floor(200 / upd + 1e-9) + 1;
-    $('ntMrp').textContent = okUpd ? String(need) : '—';
+    $('ntMrp').textContent = need < 256 ? String(need) : '—';
     app.pill(
       'ntWd',
       !okUpd || !okMiss
@@ -210,7 +210,7 @@
           ? ['bad', 'Много', 'Watchdog не может быть больше 1920 мс.']
           : t > 200
             ? ['good', 'Для MRP хватает', 'Обрыв кольца не прервёт обмен.']
-            : ['warn', 'Для MRP мало', 'В кольце нужно больше 200 мс.'],
+            : ['warn', 'Для MRP мало', need < 256 ? 'В кольце нужно больше 200 мс.' : 'Увеличьте время обновления: циклов не больше 255.'],
     );
   }
 

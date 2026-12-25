@@ -352,7 +352,8 @@
     const net = (a & mask(p)) >>> 0,
       last = (net | ~mask(p)) >>> 0,
       small = p > 30;
-    const taken = (x) => !small && (x === net || x === last);
+    const taken = (x) => !small && (x === net || x === last),
+      odd = (x) => x < 2 ** 24 || x >>> 24 === 127 || x >>> 24 > 223; /* 0, loopback, multicast and above */
     $('iFacts').innerHTML = [
       ['Сеть', `${dots(net)}/${p}`],
       ['Первый', dots(small ? net : net + 1)],
@@ -367,13 +368,15 @@
       'i',
       taken(a) || (second && taken(b))
         ? ['bad', 'Занят', 'Адрес сети и Broadcast устройству не дают.']
-        : !second || isNaN(b)
-          ? undefined
-          : a === b
-            ? ['bad', 'Совпадают', 'У двух устройств один адрес.']
-            : same
-              ? ['good', 'Одна подсеть', 'Связь без маршрутизатора.']
-              : ['warn', 'Разные подсети', 'Нужен маршрутизатор или другая маска.'],
+        : odd(a) || (second && odd(b))
+          ? ['bad', 'Служебный', 'Адреса 0.x, 127.x и от 224.x устройству не дают.']
+          : !second || isNaN(b)
+            ? undefined
+            : a === b
+              ? ['bad', 'Совпадают', 'У двух устройств один адрес.']
+              : same
+                ? ['good', 'Одна подсеть', 'Связь без маршрутизатора.']
+                : ['warn', 'Разные подсети', 'Нужен маршрутизатор или другая маска.'],
     );
   }
 
@@ -452,8 +455,7 @@
     for (const id in d.v) if ($(id)) $(id).value = String(d.v[id]);
     if (d.loads.length) loads.splice(0, loads.length, ...d.loads.slice(0, 12).map((r) => [0, 1, 2].map((c) => String(r[c] ?? ''))));
   } catch (e) {}
-  if (/iP(hone|ad|od)/.test(navigator.userAgent))
-    for (const id of ['uC', 'uF', 'gT', 'lLo', 'lHi', 'lX', 'lP', 'sT', 'sR']) $(id).inputMode = 'text'; /* no minus on its keypad */
+  app.minus(...['uC', 'uF', 'gP', 'gT', 'lLo', 'lHi', 'lX', 'lP', 'sT', 'sR', 'sCold'].map($));
   rows();
   for (const f of Object.values(CALC)) f();
   render();

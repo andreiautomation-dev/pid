@@ -1097,7 +1097,7 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
   /* ---------- SIMC (main recommendation) ---------- */
   function simc(m, type, lam) {
     if (type === 'PI') return { Kp: m.T / (m.K * (lam + m.L)), Ti: Math.min(m.T, 4 * (lam + m.L)), Td: 0 };
-    return s2i((m.T + m.L / 3) / (m.K * (lam + m.L)), Math.min(m.T + m.L / 3, 4 * (lam + m.L)), m.L / 3);
+    return s2i(m.T / (m.K * (lam + m.L)), Math.min(m.T, 4 * (lam + m.L)), m.L / 3); /* corrected in 1.28: T, not T + L/3 */
   }
 
   /* ---------- all methods (comparison) ---------- */
@@ -1239,7 +1239,7 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
       if (goal === 'fast') return { p: { Kp: 0.45 * m.Ku, Ti: m.Pu / 1.2, Td: 0 }, method: 'Циглер–Никольс по Ku и Pu' };
       return { p: { Kp: m.Ku / 3.2, Ti: 2.2 * m.Pu, Td: 0 }, method: 'Тирес–Люйбен' + (goal === 'bal' ? '' : ', K_p уменьшен на 25 %'), scale: goal === 'smooth' ? 0.75 : 1 };
     }
-    if (goal === 'smooth') return { p: { Kp: 0.2 * m.Ku, Ti: m.Pu / 2, Td: m.Pu / 3 }, method: 'Циглер–Никольс «без перерегулирования»' };
+    if (goal === 'smooth') return { p: { Kp: m.Ku / 2.2, Ti: 2.2 * m.Pu, Td: m.Pu / 6.3 }, method: 'Тирес–Люйбен, K_p уменьшен на 25 %', scale: 0.75 }; /* corrected in 1.28 */
     if (goal === 'bal') return { p: { Kp: m.Ku / 2.2, Ti: 2.2 * m.Pu, Td: m.Pu / 6.3 }, method: 'Тирес–Люйбен' };
     return { p: { Kp: 0.6 * m.Ku, Ti: m.Pu / 2, Td: m.Pu / 8 }, method: 'Циглер–Никольс по Ku и Pu' };
   }

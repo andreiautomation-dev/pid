@@ -52,7 +52,7 @@ function side() {
           .filter((id) => from[id].grp === g)
           .map(
             (id) =>
-              `<button class="choice" type="button" data-id="${id}" aria-pressed="${id === cur}"><b>${whole(esc(from[id].name))}</b><span>${esc(from[id].sub)}</span></button>`,
+              `<button class="choice" type="button" data-id="${id}" aria-pressed="${id === cur}"><b>${whole(esc(from[id].name))}</b><span>${whole(esc(from[id].sub))}</span></button>`,
           )
           .join('') +
         '</div>',

@@ -3,7 +3,7 @@
   const $ = (id) => document.getElementById(id),
     KEY = 'pid-signals',
     { toNum } = window.pidTune,
-    { fixed, fill } = window.pidApp,
+    { fixed, fill, minus } = window.pidApp,
     FULL = 27648;
   /* lo, hi: the rated range; zero: the code of lo; least, most: the last codes that are still measured, with their signals.
      The limits are from the tables "Representation of analog values" of the Siemens manuals */
@@ -127,14 +127,14 @@
       return [
         'bad',
         'Overflow',
-        `Больше ${text(s.max, 3)} ${s.u}: код 32767, это уже не измерение. ${ma4 ? 'Тот же код бывает при обрыве: ET 200SP с диагностикой Wire break, S7-1200 всегда. ' : ''}${screen}`,
+        `Больше ${text(s.max, 3)} ${s.u}: код 32767, это уже не измерение. ${ma4 ? 'Тот же код бывает при обрыве: S7-1500 и ET 200SP с диагностикой Wire break, S7-1200 всегда. ' : ''}${screen}`,
       ];
     if (n < s.least)
       return s.live
         ? [
             'bad',
             'Похоже на обрыв',
-            `Меньше ${text(s.min, 3)} ${s.u}: обрыв провода или нет питания датчика. ${ma4 ? 'ET 200SP даёт код −32768, а с диагностикой Wire break 32767. S7-1200 всегда 32767. ' : ''}${screen}`,
+            `Меньше ${text(s.min, 3)} ${s.u}: обрыв провода или нет питания датчика. ${ma4 ? 'S7-1500 и ET 200SP дают код −32768, а с диагностикой Wire break 32767. S7-1200 всегда 32767. ' : ''}${screen}`,
           ]
         : ['bad', 'Underflow', `Меньше ${text(s.min, 3)} ${s.u}: проверьте полярность и выбранный диапазон модуля. ${screen}`];
     if (n > FULL) return ['warn', 'Выше диапазона', `Overrange: модуль ещё измеряет, но точность обещана только до ${s.hi} ${s.u}.`];
@@ -327,8 +327,7 @@
       $(id).value = show(get(id) + d * e.target.dataset.step, 6);
       e.target.dispatchEvent(new Event('input'));
     });
-    /* The decimal keypad of an iPhone has no minus */
-    if (/iP(hone|ad|od)/.test(navigator.userAgent)) $(id).inputMode = 'text';
+    minus($(id));
   }
   $('sgCopy').addEventListener('click', () => window.pidTune.copy($('sgCode').textContent));
 

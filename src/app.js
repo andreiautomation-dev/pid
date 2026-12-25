@@ -418,13 +418,20 @@ window.pidApp = (() => {
     for (const t of [more].flat()) if (t) about.append(el('p', t));
     return li;
   }
+  /* The decimal keypad of an iPhone has no minus: a field that may need one gets the full keyboard */
+  const minus = (...fields) => {
+    if (/iP(hone|ad|od)/.test(navigator.userAgent)) for (const e of fields) e.inputMode = 'text';
+  };
   const hex = (n) => n.toString(16).toUpperCase().padStart(2, '0');
-  /* 00 0C 00, 000C00, B#16#00, a dump with addresses before a colon; null where it is not hexadecimal */
+  /* А, В, С, Е, Х of the Russian keyboard look the same: they are taken for the Latin ones */
+  const latin = (s) =>
+    s.toUpperCase().replace(/[\u0410\u0412\u0421\u0415\u0425]/g, (c) => 'ABCEX'['\u0410\u0412\u0421\u0415\u0425'.indexOf(c)]);
+  const clean = (s) => latin(s).replace(/[\s_]/g, '').replace('−', '-');
+  /* 00 0C 00, 00-0C-00, 000C00, B#16#00, a dump with addresses before a colon; null where it is not hexadecimal */
   function bytesOf(typed) {
-    const list = typed
-      .toUpperCase()
+    const list = latin(typed)
       .replace(/(B|W|DW)?#?16#|\b0X|\b[0-9A-F]+:/g, ' ')
-      .split(/[\s,;.]+/)
+      .split(/[\s,;.\-–]+/)
       .filter(Boolean)
       .flatMap((w) => (w.length < 3 ? [w] : w.match(/..?/g)));
     return list.every((w) => /^[0-9A-F]{1,2}$/.test(w)) ? list.map((w) => parseInt(w, 16)) : null;
@@ -443,7 +450,9 @@ window.pidApp = (() => {
     pill,
     entry,
     hex,
+    clean,
     bytesOf,
+    minus,
     canTry,
     tryOut,
     calculate,

@@ -378,7 +378,7 @@ F-периферия|F-I/O|F-Peripherie
 стойка, рейка|rack|Baugruppenträger|корзина
 строка|string|String
 структура|structure|Struktur
-схема подключения|wiring diagram|Prinzipschaltbild
+схема подключения|wiring diagram|Anschlussbild
 схема электрическая|circuit diagram|Schaltplan
 счётчик|counter|Zähler
 таблица наблюдения|watch table|Beobachtungstabelle

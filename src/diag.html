@@ -61,6 +61,8 @@
 <tr><td>Блок питания: батарея, резервное напряжение, 24 В</td><td class="c">OB81</td><td class="c">EXTF</td><td><span class="pill good">RUN</span></td></tr>
 <tr><td>Диагностическое прерывание</td><td class="c">OB82</td><td class="c">EXTF</td><td><span class="pill bad">STOP</span></td></tr>
 <tr><td>Снятие/установка SM, неверный тип модуля</td><td class="c">OB83</td><td class="c">EXTF</td><td><span class="pill bad">STOP</span></td></tr>
+<tr><td>Ошибка резервирования I/O: отказ DP master, потеря резервирования на DP slave</td><td class="c">OB70</td><td class="c">REDF</td><td><span class="pill good">RUN</span></td></tr>
+<tr><td>Ошибка резервирования CPU: один CPU выпал, смена master, ошибка sync-модуля</td><td class="c">OB72</td><td class="c">EXTF</td><td><span class="pill good">RUN</span></td></tr>
 <tr><td>Аппаратная ошибка CPU; ошибки передачи по redundant link</td><td class="c">OB84</td><td class="c">INTF</td><td><span class="pill good">RUN</span></td></tr>
 <tr><td>Класс приоритета без OB, instance DB SFB</td><td class="c">OB85</td><td class="c">INTF</td><td><span class="pill bad">STOP</span></td></tr>
 <tr><td>Отказ стойки/станции: питание стойки расширения, подсеть PROFIBUS, сегмент связи</td><td class="c">OB86</td><td class="c">EXTF</td><td><span class="pill bad">STOP</span></td></tr>
@@ -69,7 +71,7 @@
 <tr><td>Ошибка программы</td><td class="c">OB121</td><td class="c">INTF</td><td><span class="pill bad">STOP</span></td></tr>
 <tr><td>Ошибка кода MC7</td><td class="c">—</td><td class="c">INTF</td><td><span class="pill bad">STOP</span> Перезапуск или сброс памяти</td></tr>
 </tbody></table></div>
-<p><b>Важно.</b> Siemens требует всегда загружать в S7-400H OB 70 (ошибка резервирования I/O), OB 72 (ошибка резервирования CPU), OB 80, 82, 83, 85, 86, 87, 88, 121 и 122. Без них H-система при ошибке уходит в STOP.</p>
+<p><b>Важно.</b> Siemens требует всегда загружать в S7-400H OB 70, 72, 80, 82, 83, 85, 86, 87, 88, 121 и 122. Без OB из строк «STOP» система при такой ошибке останавливается. Без остальных она работает дальше, но программа об ошибке не узнает.</p>
 </div></details>
   </template>
   <template id="x-ob1200">
@@ -80,6 +82,7 @@
 <tr><td>Время цикла превышено дважды в одном цикле без RE_TRIGR</td><td><span class="pill bad">STOP</span> сразу, даже с OB80</td></tr>
 <tr><td>Диагностическая ошибка, OB82 нет</td><td><span class="pill good">RUN</span> ошибка игнорируется</td></tr>
 <tr><td>PROFINET/PROFIBUS: отказ стойки или станции, снятие/установка модуля, ошибка доступа к I/O</td><td><span class="pill good">RUN</span> запись в буфер диагностики</td></tr>
+<tr><td>Снятие/установка модуля в центральной стойке, неподходящий модуль</td><td><span class="pill bad">STOP</span> даже с OB83</td></tr>
 </tbody></table></div>
 <p class="note">Запись в буфер создаётся независимо от наличия OB80.</p>
 </div></details>
@@ -120,6 +123,19 @@
 <tr><td>Supply voltage missing</td><td class="c">11H</td><td>Нет или мало L+</td><td class="fix">Проверить L+ на BaseUnit и тип BaseUnit</td></tr>
 </tbody></table></div>
 <p class="note">У других модулей набор сообщений свой.</p>
+</div></details>
+  </template>
+  <template id="x-ana12">
+<details class="acc"><summary>Аналоговые значения 4–20 мА в S7-1200</summary><div class="acc-body">
+<div class="tw"><table><thead><tr><th>Десят.</th><th>Hex</th><th>Ток</th><th>Диапазон</th></tr></thead><tbody>
+<tr><td class="c">32767</td><td class="c">7FFF</td><td class="c">&gt; 22,81 мА</td><td>Overflow</td></tr>
+<tr><td class="c">32511</td><td class="c">7EFF</td><td class="c">22,81 мА</td><td>Overshoot (верх)</td></tr>
+<tr><td class="c">27648</td><td class="c">6C00</td><td class="c">20 мА</td><td>Номинал (верх)</td></tr>
+<tr><td class="c">0</td><td class="c">0000</td><td class="c">4 мА</td><td>Номинал (низ)</td></tr>
+<tr><td class="c">−4864</td><td class="c">ED00</td><td class="c">1,185 мА</td><td>Undershoot (низ)</td></tr>
+<tr><td class="c">32767</td><td class="c">7FFF</td><td class="c">&lt; 1,185 мА</td><td>Обрыв (Wire break)</td></tr>
+</tbody></table></div>
+<p class="note">При обрыве всегда 32767, даже если диагностика Wire break выключена. Программа видит при обрыве то же число, что при перегрузке.</p>
 </div></details>
   </template>
   <template id="x-ana">

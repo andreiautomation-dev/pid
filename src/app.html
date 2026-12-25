@@ -92,7 +92,7 @@ window.addEventListener('error', function (e) {
             </div>
             <p class="note">Фото отправляется Claude от вашей учётной записи. Лучше всего распознаётся снимок, где видны обе кривые (выход и PV) и подписи осей.</p>
           </div>
-          <p class="hint">В ручном режиме измените выход ступенькой на 5–10 % и дождитесь, пока PV установится. Удобнее вводить значения в % шкалы.</p>
+          <p class="hint">В ручном режиме измените выход ступенькой на 5–10 % и дождитесь, пока PV установится. Выход вводите в %, PV в единицах регулятора: °C, бар, м³/ч. Для CTRL_PID нужны % шкалы.</p>
           <div class="pairs">
             <span class="plabel">Выход</span>
             <label class="fl" for="u0">было<input type="text" inputmode="decimal" autocomplete="off" id="u0" value="40" data-step="1"></label>
@@ -112,7 +112,7 @@ window.addEventListener('error', function (e) {
         </div>
 
         <div id="srcModel" class="grid" style="gap:10px" hidden>
-          <p class="hint">K — во сколько раз изменение PV больше изменения выхода (со знаком); T — постоянная времени; L — запаздывание, время до начала реакции. Время T и L — в <select class="usel" aria-label="Единицы времени"><option value="s">секундах</option><option value="min">минутах</option><option value="h">часах</option></select>.</p>
+          <p class="hint">K — на сколько меняется PV при изменении выхода на 1 %, со знаком; T — постоянная времени; L — запаздывание, время до начала реакции. Время T и L — в <select class="usel" aria-label="Единицы времени"><option value="s">секундах</option><option value="min">минутах</option><option value="h">часах</option></select>.</p>
           <div class="fields">
             <label class="fl" for="inK"><b>K</b>усиление<input type="text" inputmode="decimal" autocomplete="off" id="inK" value="2" data-step="0.1"></label>
             <label class="fl" for="inT"><b>T</b>инерция<input type="text" inputmode="decimal" autocomplete="off" id="inT" value="10" data-step="0.5"></label>
@@ -330,10 +330,27 @@ window.addEventListener('error', function (e) {
     <details class="acc" id="siemens"><summary><span>Куда вводить в Siemens<small>PID_Compact, PID_3Step, CONT_C и PCS 7: имена параметров, единицы, ваши числа</small></span></summary><div class="acc-body">
       <p id="siNote"></p>
       <div class="card">
+        <h4>Масштаб K<sub>p</sub>: здесь ошибаются чаще всего</h4>
+        <p>Блоки понимают K<sub>p</sub> по-разному: в % выхода на единицу PV (%/ед.) или на % её шкалы (%/%). Если PV в «Настройке» введена не в тех единицах, контур будет во много раз резче или вялее расчёта.</p>
+        <div class="tw"><table class="par">
+          <thead><tr><th>Блок</th><th>K<sub>p</sub> в блоке</th><th>Как вводить PV в «Настройку»</th></tr></thead>
+          <tbody>
+            <tr><td>PID_Compact, PID_3Step</td><td>%/ед.</td><td>в тех же единицах, что ScaledInput</td></tr>
+            <tr><td>CONT_C</td><td>%/ед.</td><td>в тех же единицах, что PV_IN; через PV_PER это % шкалы</td></tr>
+            <tr><td>PIDConL: NormPV и NormMV 0…100, как по умолчанию</td><td>%/ед.</td><td>в тех же единицах, что PV блока</td></tr>
+            <tr><td>PIDConL: в NormPV и NormMV настоящие диапазоны</td><td>%/%</td><td>в % шкалы</td></tr>
+            <tr><td>CTRL_PID</td><td>%/%</td><td>в % шкалы NM_PVLR…NM_PVHR</td></tr>
+          </tbody>
+        </table></div>
+        <div class="block-formula">K<sub>p</sub>[%/%] = K<sub>p</sub>[%/ед.] · (верх шкалы − низ шкалы) / 100</div>
+        <div class="block-formula">K<sub>p</sub>[%/ед.] = K<sub>p</sub>[%/%] · 100 / (верх шкалы − низ шкалы)</div>
+        <p class="note">Пример: K<sub>p</sub> = 1,5 % на °C, шкала 0…200 °C. Для CTRL_PID нужно ввести 1,5 · 200 / 100 = 3.</p>
+      </div>
+      <div class="card">
         <h4>PID_Compact и PID_3Step</h4>
         <p class="note">S7-1200 и S7-1500, версия блока 2 и новее. Время в секундах.</p>
         <div class="tw"><table class="par"><thead><tr><th>Параметр</th><th>Значение</th><th>Пояснение</th></tr></thead><tbody>
-          <tr><td class="f">Retain.<wbr>CtrlParams.<wbr>Gain</td><td class="f" data-v="gain">—</td><td>K<sub>p</sub>, только положительный</td></tr>
+          <tr><td class="f">Retain.<wbr>CtrlParams.<wbr>Gain</td><td class="f" data-v="gain">—</td><td>K<sub>p</sub>, % выхода на единицу ScaledInput; только положительный</td></tr>
           <tr><td class="f">Retain.<wbr>CtrlParams.<wbr>Ti</td><td class="f" data-v="ti">—</td><td>T<sub>i</sub>; 0.0 отключает I</td></tr>
           <tr><td class="f">Retain.<wbr>CtrlParams.<wbr>Td</td><td class="f" data-v="td">—</td><td>T<sub>d</sub>; 0.0 отключает D</td></tr>
           <tr><td class="f">Retain.<wbr>CtrlParams.<wbr>TdFiltRatio</td><td class="f" data-v="ratio">—</td><td>фильтр D, равен 1/N; по умолчанию 0.2</td></tr>
@@ -346,13 +363,13 @@ window.addEventListener('error', function (e) {
         <h4>CONT_C</h4>
         <p class="note">S7-1500, а на S7-300/400 это FB 41 и SFB 41. Время в формате TIME.</p>
         <div class="tw"><table class="par"><thead><tr><th>Параметр</th><th>Значение</th><th>Пояснение</th></tr></thead><tbody>
-          <tr><td class="f">GAIN</td><td class="f" data-v="signed">—</td><td>K<sub>p</sub>; для обратного действия со знаком минус</td></tr>
+          <tr><td class="f">GAIN</td><td class="f" data-v="signed">—</td><td>K<sub>p</sub>, % выхода на единицу PV_IN; для обратного действия со знаком минус</td></tr>
           <tr><td class="f">TI</td><td class="f" data-v="tiT">—</td><td>T<sub>i</sub>, не меньше CYCLE</td></tr>
           <tr><td class="f">TD</td><td class="f" data-v="tdT">—</td><td>T<sub>d</sub>, не меньше CYCLE</td></tr>
           <tr><td class="f">TM_LAG</td><td class="f" data-v="lagT">—</td><td>фильтр D, равен T<sub>d</sub>/N, не меньше CYCLE/2</td></tr>
           <tr><td class="f">D_SEL</td><td class="f" data-v="dsel">—</td><td>включает D; по умолчанию FALSE</td></tr>
           <tr><td class="f">MAN_ON</td><td class="f">FALSE</td><td>автомат; по умолчанию TRUE, блок стартует в ручном режиме</td></tr>
-          <tr><td class="f">CYCLE</td><td>период OB</td><td>такт вызова блока, например T#100ms</td></tr>
+          <tr><td class="f">CYCLE</td><td class="f" data-v="cycle">—</td><td>период OB, где вызван блок: такой или короче</td></tr>
         </tbody></table></div>
         <p class="note">D здесь всегда считается по рассогласованию, поэтому скачок уставки даёт бросок выхода. Меняйте уставку плавно.</p>
       </div>
@@ -360,7 +377,7 @@ window.addEventListener('error', function (e) {
         <h4>PCS 7: PIDConL</h4>
         <p class="note">Advanced Process Library. Время в секундах.</p>
         <div class="tw"><table class="par"><thead><tr><th>Параметр</th><th>Значение</th><th>Пояснение</th></tr></thead><tbody>
-          <tr><td class="f">Gain</td><td class="f" data-v="gain">—</td><td>K<sub>p</sub></td></tr>
+          <tr><td class="f">Gain</td><td class="f" data-v="gain">—</td><td>K<sub>p</sub>, % выхода на единицу PV</td></tr>
           <tr><td class="f">TI</td><td class="f" data-v="ti">—</td><td>T<sub>i</sub>; 0 отключает I</td></tr>
           <tr><td class="f">TD</td><td class="f" data-v="td">—</td><td>T<sub>d</sub>; 0 отключает D</td></tr>
           <tr><td class="f">DiffGain</td><td class="f" data-v="dgain">—</td><td>фильтр D, равен N, от 1 до 10; по умолчанию 5</td></tr>
@@ -372,28 +389,12 @@ window.addEventListener('error', function (e) {
         <h4>PCS 7: CTRL_PID</h4>
         <p class="note">Прежняя PCS 7 Standard Library. Время в секундах.</p>
         <div class="tw"><table class="par"><thead><tr><th>Параметр</th><th>Значение</th><th>Пояснение</th></tr></thead><tbody>
-          <tr><td class="f">GAIN</td><td class="f" data-v="signed">—</td><td>K<sub>p</sub>; для обратного действия со знаком минус</td></tr>
+          <tr><td class="f">GAIN</td><td class="f" data-v="signed">—</td><td>K<sub>p</sub>, % на %; для обратного действия со знаком минус</td></tr>
           <tr><td class="f">TN</td><td class="f" data-v="ti">—</td><td>T<sub>i</sub>; 0 отключает I</td></tr>
           <tr><td class="f">TV</td><td class="f" data-v="td">—</td><td>T<sub>d</sub>; 0 отключает D</td></tr>
           <tr><td class="f">TM_LAG</td><td class="f" data-v="lag">—</td><td>фильтр D, равен T<sub>d</sub>/N, не меньше SAMPLE_T/2</td></tr>
           <tr><td class="f">DFDB_SEL</td><td class="f" data-v="fb">—</td><td>1: D считается только по PV; по умолчанию 0</td></tr>
         </tbody></table></div>
-      </div>
-      <div class="card">
-        <h4>Масштаб K<sub>p</sub>: здесь ошибаются чаще всего</h4>
-        <p>Блоки понимают K<sub>p</sub> по-разному. Если PV в «Настройке» введена не в тех единицах, контур будет во много раз резче или вялее расчёта.</p>
-        <div class="tw"><table class="par">
-          <thead><tr><th>Блок</th><th>K<sub>p</sub> в блоке</th><th>Как вводить PV в «Настройку»</th></tr></thead>
-          <tbody>
-            <tr><td>PID_Compact, PID_3Step</td><td>% выхода на единицу PV</td><td>в тех же единицах, что ScaledInput</td></tr>
-            <tr><td>CONT_C</td><td>% выхода на единицу PV</td><td>в тех же единицах, что PV_IN; через PV_PER это % шкалы</td></tr>
-            <tr><td>PIDConL: NormPV и NormMV 0…100, как по умолчанию</td><td>% выхода на единицу PV</td><td>в тех же единицах, что PV блока</td></tr>
-            <tr><td>PIDConL: в NormPV и NormMV настоящие диапазоны</td><td>% на %</td><td>в % шкалы</td></tr>
-            <tr><td>CTRL_PID</td><td>% на %, шкала NM_PVLR…NM_PVHR</td><td>в % шкалы</td></tr>
-          </tbody>
-        </table></div>
-        <div class="block-formula">K<sub>p</sub>[%/%] = K<sub>p</sub>[%/ед.] · (верх шкалы − низ шкалы) / 100</div>
-        <p class="note">Пример: K<sub>p</sub> = 1,5 % на °C, шкала 0…200 °C. Для CTRL_PID нужно ввести 1,5 · 200 / 100 = 3.</p>
       </div>
       <div class="card">
         <div class="code-head">
@@ -520,7 +521,7 @@ window.addEventListener('error', function (e) {
           <tr><td>PID</td><td class="f">(2T+L)/(2(λ+L))</td><td class="f">T + L/2</td><td class="f">T·L/(2T+L)</td><td class="f">λ &gt; 0,8·L</td></tr>
         </tbody>
       </table></div>
-      <p class="note">Один «ручной» параметр λ — желаемая постоянная времени замкнутого контура. Чем больше λ, тем медленнее и надёжнее. Отрабатывает уставку отлично, а медленные возмущения при T ≫ L — вяло (на это нацелен SIMC).</p>
+      <p class="note">Один «ручной» параметр λ — желаемая постоянная времени замкнутого контура. Чем больше λ, тем медленнее и надёжнее. Отрабатывает уставку отлично, а медленные возмущения при T ≫ L — вяло (на это нацелен SIMC). PID здесь рассчитан вместе с фильтром на выходе, его постоянная времени λ·L/(2(λ+L)).</p>
     </div>
 
     <div class="card">
@@ -529,7 +530,7 @@ window.addEventListener('error', function (e) {
         <thead><tr><th>Вариант</th><th>K<sub>p</sub>·K</th><th>T<sub>i</sub></th><th>T<sub>d</sub></th></tr></thead>
         <tbody>
           <tr><td>SIMC PI</td><td class="f">T/(τ<sub>c</sub>+L)</td><td class="f">min(T, 4(τ<sub>c</sub>+L))</td><td>—</td></tr>
-          <tr><td>SIMC PID*, послед.</td><td class="f">(T+L/3)/(τ<sub>c</sub>+L)</td><td class="f">min(T+L/3, 4(τ<sub>c</sub>+L))</td><td class="f">L/3</td></tr>
+          <tr><td>SIMC PID*, послед.</td><td class="f">T/(τ<sub>c</sub>+L)</td><td class="f">min(T, 4(τ<sub>c</sub>+L))</td><td class="f">L/3</td></tr>
           <tr><td>Интегрирующий PI</td><td class="f">1/(k′(τ<sub>c</sub>+L))</td><td class="f">4(τ<sub>c</sub>+L)</td><td>—</td></tr>
           <tr><td>Лямбда PI</td><td class="f">T/(λ+L)</td><td class="f">T</td><td>—</td></tr>
         </tbody>
@@ -616,7 +617,7 @@ window.addEventListener('error', function (e) {
       </div>
       <p><a class="btn" href="#tune" id="toLvl">Посчитать для своего бака</a></p>
       <div class="callout info"><b>Пример.</b> Допустимо отклонение уровня ±20 %, скачки притока до 10 %: K<sub>p</sub> = 10/20 = 0,5. При k′ = 0,01 1/с получаем T<sub>i</sub> = 4/(0,01·0,5) = 800 с ≈ 13 мин.</div>
-      <div class="callout">У интегрирующего объекта нельзя уменьшать T<sub>i</sub> без оглядки на K<sub>p</sub>: при K<sub>p</sub>·T<sub>i</sub> &lt; 4/k′ появляются медленные незатухающие колебания. Если уровень «плавает» с большим периодом, увеличьте T<sub>i</sub> или K<sub>p</sub>. Для усредняющего уровня допустим и чистый P-регулятор: небольшое смещение уровня не важно, а расход на выходе меняется плавнее всего.</div>
+      <div class="callout">У интегрирующего объекта нельзя уменьшать T<sub>i</sub> без оглядки на K<sub>p</sub>: при K<sub>p</sub>·T<sub>i</sub> &lt; 4/k′ появляются медленные колебания, которые долго затухают. Если уровень «плавает» с большим периодом, увеличьте T<sub>i</sub> или K<sub>p</sub>. Для усредняющего уровня допустим и чистый P-регулятор: небольшое смещение уровня не важно, а расход на выходе меняется плавнее всего.</div>
     </div></details>
     <details class="acc"><summary><span>Типовые контуры и их особенности<small>Расход, давление, уровень, температура, pH, двигатели, анализаторы</small></span></summary><div class="acc-body">
 

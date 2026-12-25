@@ -330,13 +330,24 @@ const looks = (name, colours) => {
       await rows(),
     );
   }
-  /* The same manual, figures 4-7 to 4-9; colours from A5E47810090-AD, 5.3 */
-  for (const [n, want] of [
-    [2, 'l: | r:M+ | красный; l: | r:M− | белый; r:IC+ | узел | чёрный; r:IC− | узел | чёрный'],
-    [3, 'l: | r:IC+ | красный; l: | r:M+ | красный; l: | r:M− | белый; r:IC− | узел | чёрный'],
-    [4, 'l: | r:IC+ | красный; l: | r:M+ | красный; l: | r:M− | белый; l: | r:IC− | белый'],
-  ])
-    await scheme(`Pt100, ${n} провода`, ['kind=temp', 'sensor=rtd', `rtd="${n}"`], want.replaceAll('l:', '?'));
+  /* A5E03484864-AF, figure 4-5: a single wire of CH2 to IC+, jumper to M+; S7-1200 V4.2, table A-175: M+ with I+.
+     A5E00105505-AK, figure 6-15: SM 331 the other way round, IC− with M−. Colours from A5E47810090-AD, 5.3 */
+  const LOW = 'r:IC− | узел | чёрный',
+    HIGH = 'r:IC+ | узел | чёрный';
+  for (const [n, mod, want] of [
+    [2, '', `l: | r:M+ | красный; l: | r:M− | белый; ${HIGH}; ${LOW}`],
+    [3, 'mod=s7', `l: | r:M+ | белый; l: | r:M− | красный; l: | r:IC− | красный; ${HIGH}`],
+    [3, 'mod=et', `l: | r:IC+ | красный; l: | r:M+ | красный; l: | r:M− | белый; ${LOW}`],
+    [4, '', 'l: | r:IC+ | красный; l: | r:M+ | красный; l: | r:M− | белый; l: | r:IC− | белый'],
+  ]) {
+    const picks = ['kind=temp', 'sensor=rtd', `rtd="${n}"`].concat(mod || []);
+    await scheme(`Pt100, ${n} провода ${mod}`, picks, want.replaceAll('l:', '?'));
+    if (mod) ok('перемычка в тексте', (await read()).facts.includes(mod === 'mod=s7' ? 'IC+ с M+' : 'IC− с M−'), (await read()).facts);
+  }
+  for (const s of ['rtd="2"', 'rtd="4"']) {
+    await pick(s);
+    ok('модуль выбирают только при 3 проводах, ' + s, !(await p.isVisible('#wiring [data-mod=s7]')));
+  }
   ok('Pt100: клеммы', (await rows()) === 'M+ | 3 | 2 | 4\nM− | 4 | 3 | 5\nIC+ | 7 | 4 | 6\nIC− | 8 | 5 | 7', await rows());
   await pick('sensor=tc');
   const swatch = await p.evaluate(() =>
@@ -474,6 +485,7 @@ const looks = (name, colours) => {
       'sensor=rtd',
       'rtd="2"',
       'rtd="3"',
+      'mod=et',
       'rtd="4"',
       'sensor=tc',
     ]) {

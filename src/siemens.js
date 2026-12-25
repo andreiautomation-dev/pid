@@ -37,6 +37,9 @@
       td = Td * sec,
       bool = (x) => (x ? 'TRUE' : 'FALSE'),
       onlyD = (x) => (d ? x : '—');
+    /* CONT_C: TI and TD not below CYCLE, TM_LAG not below CYCLE/2 */
+    const least = d ? Math.min(ti, td, (2 * td) / N) : ti,
+      cycle = [100, 50, 20, 10, 5, 2].find((c) => least * 1000 >= c) || 1;
     return {
       gain: real(Kp),
       signed: real(back ? -Kp : Kp),
@@ -48,6 +51,7 @@
       tiT: time(ti),
       tdT: onlyD(time(td)),
       lagT: onlyD(time(td / N)),
+      cycle: time(cycle / 1000),
       dw: onlyD('0.0'),
       fb: onlyD('1'),
       dsel: bool(d),
@@ -83,7 +87,7 @@ END_IF;
             TM_LAG := ${v.lagT},`
             }
             D_SEL := ${v.dsel},
-            CYCLE := T#100ms,
+            CYCLE := ${v.cycle},
             LMN => #output);`;
 
   function fill() {
@@ -92,7 +96,10 @@ END_IF;
       v = r && values(r);
     for (const e of box.querySelectorAll('[data-v]')) e.textContent = v ? v[e.dataset.v] : '—';
     note.textContent = v
-      ? `Числа из вашего расчёта во вкладке «Настройка»: ${r.type}-регулятор.`
+      ? (r.example
+          ? 'Пока это числа примера. Введите свои данные во вкладке «Настройка».'
+          : `Числа из вашего расчёта во вкладке «Настройка»: ${r.type}-регулятор.`) +
+        (r.m.int || r.m.none ? ' Kp здесь в % на %: для PV в °C, бар или м³/ч пересчитайте его по второй формуле.' : '')
       : 'Расчёта сейчас нет, поэтому вместо чисел прочерки. Введите данные во вкладке «Настройка».';
     code.parentElement.hidden = !v;
     if (v) code.textContent = program(v);

@@ -633,6 +633,7 @@ ol.steps li::before {
 }
 .seg button {
   flex: 1;
+  min-height: 36px;
   font: 500 0.86rem var(--f-body);
   background: var(--card);
   color: var(--ink);
@@ -2082,6 +2083,7 @@ select.usel {
   font-size: 0.72rem;
 }
 .errs p {
+  overflow-wrap: anywhere;
   text-wrap: pretty;
 }
 .errs p + p {
@@ -2710,6 +2712,10 @@ h3 + .facts {
   display: grid;
   gap: 2px;
 }
+/* The padding of a link does not move the lines, it is only easier to hit */
+.docs a {
+  padding-block: 10px;
+}
 .docs span {
   font-size: 0.84rem;
   color: var(--muted);
@@ -2902,6 +2908,12 @@ h3 + .facts {
   padding: 4px 0 8px;
   font-size: 0.9rem;
 }
+/* Safari on iPhone enlarges the page around a field with letters below 16 px */
+@supports (-webkit-touch-callout: none) {
+  :is(input, select, textarea) {
+    font-size: 16px !important;
+  }
+}
 </style>
 </head>
 <body>
@@ -3025,7 +3037,7 @@ window.addEventListener('error', function (e) {
             </div>
             <p class="note">Фото отправляется Claude от вашей учётной записи. Лучше всего распознаётся снимок, где видны обе кривые (выход и PV) и подписи осей.</p>
           </div>
-          <p class="hint">В ручном режиме измените выход ступенькой на 5–10 % и дождитесь, пока PV установится. Удобнее вводить значения в % шкалы.</p>
+          <p class="hint">В ручном режиме измените выход ступенькой на 5–10 % и дождитесь, пока PV установится. Выход вводите в %, PV в единицах регулятора: °C, бар, м³/ч. Для CTRL_PID нужны % шкалы.</p>
           <div class="pairs">
             <span class="plabel">Выход</span>
             <label class="fl" for="u0">было<input type="text" inputmode="decimal" autocomplete="off" id="u0" value="40" data-step="1"></label>
@@ -3045,7 +3057,7 @@ window.addEventListener('error', function (e) {
         </div>
 
         <div id="srcModel" class="grid" style="gap:10px" hidden>
-          <p class="hint">K — во сколько раз изменение PV больше изменения выхода (со знаком); T — постоянная времени; L — запаздывание, время до начала реакции. Время T и L — в <select class="usel" aria-label="Единицы времени"><option value="s">секундах</option><option value="min">минутах</option><option value="h">часах</option></select>.</p>
+          <p class="hint">K — на сколько меняется PV при изменении выхода на 1 %, со знаком; T — постоянная времени; L — запаздывание, время до начала реакции. Время T и L — в <select class="usel" aria-label="Единицы времени"><option value="s">секундах</option><option value="min">минутах</option><option value="h">часах</option></select>.</p>
           <div class="fields">
             <label class="fl" for="inK"><b>K</b>усиление<input type="text" inputmode="decimal" autocomplete="off" id="inK" value="2" data-step="0.1"></label>
             <label class="fl" for="inT"><b>T</b>инерция<input type="text" inputmode="decimal" autocomplete="off" id="inT" value="10" data-step="0.5"></label>
@@ -3263,10 +3275,27 @@ window.addEventListener('error', function (e) {
     <details class="acc" id="siemens"><summary><span>Куда вводить в Siemens<small>PID_Compact, PID_3Step, CONT_C и PCS 7: имена параметров, единицы, ваши числа</small></span></summary><div class="acc-body">
       <p id="siNote"></p>
       <div class="card">
+        <h4>Масштаб K<sub>p</sub>: здесь ошибаются чаще всего</h4>
+        <p>Блоки понимают K<sub>p</sub> по-разному: в % выхода на единицу PV (%/ед.) или на % её шкалы (%/%). Если PV в «Настройке» введена не в тех единицах, контур будет во много раз резче или вялее расчёта.</p>
+        <div class="tw"><table class="par">
+          <thead><tr><th>Блок</th><th>K<sub>p</sub> в блоке</th><th>Как вводить PV в «Настройку»</th></tr></thead>
+          <tbody>
+            <tr><td>PID_Compact, PID_3Step</td><td>%/ед.</td><td>в тех же единицах, что ScaledInput</td></tr>
+            <tr><td>CONT_C</td><td>%/ед.</td><td>в тех же единицах, что PV_IN; через PV_PER это % шкалы</td></tr>
+            <tr><td>PIDConL: NormPV и NormMV 0…100, как по умолчанию</td><td>%/ед.</td><td>в тех же единицах, что PV блока</td></tr>
+            <tr><td>PIDConL: в NormPV и NormMV настоящие диапазоны</td><td>%/%</td><td>в % шкалы</td></tr>
+            <tr><td>CTRL_PID</td><td>%/%</td><td>в % шкалы NM_PVLR…NM_PVHR</td></tr>
+          </tbody>
+        </table></div>
+        <div class="block-formula">K<sub>p</sub>[%/%] = K<sub>p</sub>[%/ед.] · (верх шкалы − низ шкалы) / 100</div>
+        <div class="block-formula">K<sub>p</sub>[%/ед.] = K<sub>p</sub>[%/%] · 100 / (верх шкалы − низ шкалы)</div>
+        <p class="note">Пример: K<sub>p</sub> = 1,5 % на °C, шкала 0…200 °C. Для CTRL_PID нужно ввести 1,5 · 200 / 100 = 3.</p>
+      </div>
+      <div class="card">
         <h4>PID_Compact и PID_3Step</h4>
         <p class="note">S7-1200 и S7-1500, версия блока 2 и новее. Время в секундах.</p>
         <div class="tw"><table class="par"><thead><tr><th>Параметр</th><th>Значение</th><th>Пояснение</th></tr></thead><tbody>
-          <tr><td class="f">Retain.<wbr>CtrlParams.<wbr>Gain</td><td class="f" data-v="gain">—</td><td>K<sub>p</sub>, только положительный</td></tr>
+          <tr><td class="f">Retain.<wbr>CtrlParams.<wbr>Gain</td><td class="f" data-v="gain">—</td><td>K<sub>p</sub>, % выхода на единицу ScaledInput; только положительный</td></tr>
           <tr><td class="f">Retain.<wbr>CtrlParams.<wbr>Ti</td><td class="f" data-v="ti">—</td><td>T<sub>i</sub>; 0.0 отключает I</td></tr>
           <tr><td class="f">Retain.<wbr>CtrlParams.<wbr>Td</td><td class="f" data-v="td">—</td><td>T<sub>d</sub>; 0.0 отключает D</td></tr>
           <tr><td class="f">Retain.<wbr>CtrlParams.<wbr>TdFiltRatio</td><td class="f" data-v="ratio">—</td><td>фильтр D, равен 1/N; по умолчанию 0.2</td></tr>
@@ -3279,13 +3308,13 @@ window.addEventListener('error', function (e) {
         <h4>CONT_C</h4>
         <p class="note">S7-1500, а на S7-300/400 это FB 41 и SFB 41. Время в формате TIME.</p>
         <div class="tw"><table class="par"><thead><tr><th>Параметр</th><th>Значение</th><th>Пояснение</th></tr></thead><tbody>
-          <tr><td class="f">GAIN</td><td class="f" data-v="signed">—</td><td>K<sub>p</sub>; для обратного действия со знаком минус</td></tr>
+          <tr><td class="f">GAIN</td><td class="f" data-v="signed">—</td><td>K<sub>p</sub>, % выхода на единицу PV_IN; для обратного действия со знаком минус</td></tr>
           <tr><td class="f">TI</td><td class="f" data-v="tiT">—</td><td>T<sub>i</sub>, не меньше CYCLE</td></tr>
           <tr><td class="f">TD</td><td class="f" data-v="tdT">—</td><td>T<sub>d</sub>, не меньше CYCLE</td></tr>
           <tr><td class="f">TM_LAG</td><td class="f" data-v="lagT">—</td><td>фильтр D, равен T<sub>d</sub>/N, не меньше CYCLE/2</td></tr>
           <tr><td class="f">D_SEL</td><td class="f" data-v="dsel">—</td><td>включает D; по умолчанию FALSE</td></tr>
           <tr><td class="f">MAN_ON</td><td class="f">FALSE</td><td>автомат; по умолчанию TRUE, блок стартует в ручном режиме</td></tr>
-          <tr><td class="f">CYCLE</td><td>период OB</td><td>такт вызова блока, например T#100ms</td></tr>
+          <tr><td class="f">CYCLE</td><td class="f" data-v="cycle">—</td><td>период OB, где вызван блок: такой или короче</td></tr>
         </tbody></table></div>
         <p class="note">D здесь всегда считается по рассогласованию, поэтому скачок уставки даёт бросок выхода. Меняйте уставку плавно.</p>
       </div>
@@ -3293,7 +3322,7 @@ window.addEventListener('error', function (e) {
         <h4>PCS 7: PIDConL</h4>
         <p class="note">Advanced Process Library. Время в секундах.</p>
         <div class="tw"><table class="par"><thead><tr><th>Параметр</th><th>Значение</th><th>Пояснение</th></tr></thead><tbody>
-          <tr><td class="f">Gain</td><td class="f" data-v="gain">—</td><td>K<sub>p</sub></td></tr>
+          <tr><td class="f">Gain</td><td class="f" data-v="gain">—</td><td>K<sub>p</sub>, % выхода на единицу PV</td></tr>
           <tr><td class="f">TI</td><td class="f" data-v="ti">—</td><td>T<sub>i</sub>; 0 отключает I</td></tr>
           <tr><td class="f">TD</td><td class="f" data-v="td">—</td><td>T<sub>d</sub>; 0 отключает D</td></tr>
           <tr><td class="f">DiffGain</td><td class="f" data-v="dgain">—</td><td>фильтр D, равен N, от 1 до 10; по умолчанию 5</td></tr>
@@ -3305,28 +3334,12 @@ window.addEventListener('error', function (e) {
         <h4>PCS 7: CTRL_PID</h4>
         <p class="note">Прежняя PCS 7 Standard Library. Время в секундах.</p>
         <div class="tw"><table class="par"><thead><tr><th>Параметр</th><th>Значение</th><th>Пояснение</th></tr></thead><tbody>
-          <tr><td class="f">GAIN</td><td class="f" data-v="signed">—</td><td>K<sub>p</sub>; для обратного действия со знаком минус</td></tr>
+          <tr><td class="f">GAIN</td><td class="f" data-v="signed">—</td><td>K<sub>p</sub>, % на %; для обратного действия со знаком минус</td></tr>
           <tr><td class="f">TN</td><td class="f" data-v="ti">—</td><td>T<sub>i</sub>; 0 отключает I</td></tr>
           <tr><td class="f">TV</td><td class="f" data-v="td">—</td><td>T<sub>d</sub>; 0 отключает D</td></tr>
           <tr><td class="f">TM_LAG</td><td class="f" data-v="lag">—</td><td>фильтр D, равен T<sub>d</sub>/N, не меньше SAMPLE_T/2</td></tr>
           <tr><td class="f">DFDB_SEL</td><td class="f" data-v="fb">—</td><td>1: D считается только по PV; по умолчанию 0</td></tr>
         </tbody></table></div>
-      </div>
-      <div class="card">
-        <h4>Масштаб K<sub>p</sub>: здесь ошибаются чаще всего</h4>
-        <p>Блоки понимают K<sub>p</sub> по-разному. Если PV в «Настройке» введена не в тех единицах, контур будет во много раз резче или вялее расчёта.</p>
-        <div class="tw"><table class="par">
-          <thead><tr><th>Блок</th><th>K<sub>p</sub> в блоке</th><th>Как вводить PV в «Настройку»</th></tr></thead>
-          <tbody>
-            <tr><td>PID_Compact, PID_3Step</td><td>% выхода на единицу PV</td><td>в тех же единицах, что ScaledInput</td></tr>
-            <tr><td>CONT_C</td><td>% выхода на единицу PV</td><td>в тех же единицах, что PV_IN; через PV_PER это % шкалы</td></tr>
-            <tr><td>PIDConL: NormPV и NormMV 0…100, как по умолчанию</td><td>% выхода на единицу PV</td><td>в тех же единицах, что PV блока</td></tr>
-            <tr><td>PIDConL: в NormPV и NormMV настоящие диапазоны</td><td>% на %</td><td>в % шкалы</td></tr>
-            <tr><td>CTRL_PID</td><td>% на %, шкала NM_PVLR…NM_PVHR</td><td>в % шкалы</td></tr>
-          </tbody>
-        </table></div>
-        <div class="block-formula">K<sub>p</sub>[%/%] = K<sub>p</sub>[%/ед.] · (верх шкалы − низ шкалы) / 100</div>
-        <p class="note">Пример: K<sub>p</sub> = 1,5 % на °C, шкала 0…200 °C. Для CTRL_PID нужно ввести 1,5 · 200 / 100 = 3.</p>
       </div>
       <div class="card">
         <div class="code-head">
@@ -3453,7 +3466,7 @@ window.addEventListener('error', function (e) {
           <tr><td>PID</td><td class="f">(2T+L)/(2(λ+L))</td><td class="f">T + L/2</td><td class="f">T·L/(2T+L)</td><td class="f">λ &gt; 0,8·L</td></tr>
         </tbody>
       </table></div>
-      <p class="note">Один «ручной» параметр λ — желаемая постоянная времени замкнутого контура. Чем больше λ, тем медленнее и надёжнее. Отрабатывает уставку отлично, а медленные возмущения при T ≫ L — вяло (на это нацелен SIMC).</p>
+      <p class="note">Один «ручной» параметр λ — желаемая постоянная времени замкнутого контура. Чем больше λ, тем медленнее и надёжнее. Отрабатывает уставку отлично, а медленные возмущения при T ≫ L — вяло (на это нацелен SIMC). PID здесь рассчитан вместе с фильтром на выходе, его постоянная времени λ·L/(2(λ+L)).</p>
     </div>
 
     <div class="card">
@@ -3462,7 +3475,7 @@ window.addEventListener('error', function (e) {
         <thead><tr><th>Вариант</th><th>K<sub>p</sub>·K</th><th>T<sub>i</sub></th><th>T<sub>d</sub></th></tr></thead>
         <tbody>
           <tr><td>SIMC PI</td><td class="f">T/(τ<sub>c</sub>+L)</td><td class="f">min(T, 4(τ<sub>c</sub>+L))</td><td>—</td></tr>
-          <tr><td>SIMC PID*, послед.</td><td class="f">(T+L/3)/(τ<sub>c</sub>+L)</td><td class="f">min(T+L/3, 4(τ<sub>c</sub>+L))</td><td class="f">L/3</td></tr>
+          <tr><td>SIMC PID*, послед.</td><td class="f">T/(τ<sub>c</sub>+L)</td><td class="f">min(T, 4(τ<sub>c</sub>+L))</td><td class="f">L/3</td></tr>
           <tr><td>Интегрирующий PI</td><td class="f">1/(k′(τ<sub>c</sub>+L))</td><td class="f">4(τ<sub>c</sub>+L)</td><td>—</td></tr>
           <tr><td>Лямбда PI</td><td class="f">T/(λ+L)</td><td class="f">T</td><td>—</td></tr>
         </tbody>
@@ -3549,7 +3562,7 @@ window.addEventListener('error', function (e) {
       </div>
       <p><a class="btn" href="#tune" id="toLvl">Посчитать для своего бака</a></p>
       <div class="callout info"><b>Пример.</b> Допустимо отклонение уровня ±20 %, скачки притока до 10 %: K<sub>p</sub> = 10/20 = 0,5. При k′ = 0,01 1/с получаем T<sub>i</sub> = 4/(0,01·0,5) = 800 с ≈ 13 мин.</div>
-      <div class="callout">У интегрирующего объекта нельзя уменьшать T<sub>i</sub> без оглядки на K<sub>p</sub>: при K<sub>p</sub>·T<sub>i</sub> &lt; 4/k′ появляются медленные незатухающие колебания. Если уровень «плавает» с большим периодом, увеличьте T<sub>i</sub> или K<sub>p</sub>. Для усредняющего уровня допустим и чистый P-регулятор: небольшое смещение уровня не важно, а расход на выходе меняется плавнее всего.</div>
+      <div class="callout">У интегрирующего объекта нельзя уменьшать T<sub>i</sub> без оглядки на K<sub>p</sub>: при K<sub>p</sub>·T<sub>i</sub> &lt; 4/k′ появляются медленные колебания, которые долго затухают. Если уровень «плавает» с большим периодом, увеличьте T<sub>i</sub> или K<sub>p</sub>. Для усредняющего уровня допустим и чистый P-регулятор: небольшое смещение уровня не важно, а расход на выходе меняется плавнее всего.</div>
     </div></details>
     <details class="acc"><summary><span>Типовые контуры и их особенности<small>Расход, давление, уровень, температура, pH, двигатели, анализаторы</small></span></summary><div class="acc-body">
 
@@ -3934,6 +3947,10 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
       <button type="button" data-rtd="2">2 провода</button>
       <button type="button" data-rtd="3">3 провода</button>
       <button type="button" data-rtd="4">4 провода</button>
+    </div>
+    <div class="seg" role="group" aria-label="Модуль" data-for="kind=temp sensor=rtd rtd=3">
+      <button type="button" data-mod="s7">S7-1500, S7-1200</button>
+      <button type="button" data-mod="et">ET 200M</button>
     </div>
     <div class="seg" role="group" aria-label="Провода датчика" data-for="kind=ma">
       <button type="button" data-ma="2">2 провода</button>
@@ -5009,7 +5026,10 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
     </dl>
   </div>
 
-  <div class="card slim" data-for="part=ports"><ul class="errs" id="ntPorts"></ul></div>
+  <div class="card slim" data-for="part=ports">
+    <h3>CPU S7-1500, ET&nbsp;200, S7-1200&nbsp;G2</h3>
+    <ul class="errs" id="ntPorts"></ul>
+  </div>
 </section>
 <section id="dict" data-view="dict" hidden>
   <h2 class="sr">Словарь</h2>
@@ -5113,6 +5133,8 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
 <tr><td>Блок питания: батарея, резервное напряжение, 24 В</td><td class="c">OB81</td><td class="c">EXTF</td><td><span class="pill good">RUN</span></td></tr>
 <tr><td>Диагностическое прерывание</td><td class="c">OB82</td><td class="c">EXTF</td><td><span class="pill bad">STOP</span></td></tr>
 <tr><td>Снятие/установка SM, неверный тип модуля</td><td class="c">OB83</td><td class="c">EXTF</td><td><span class="pill bad">STOP</span></td></tr>
+<tr><td>Ошибка резервирования I/O: отказ DP master, потеря резервирования на DP slave</td><td class="c">OB70</td><td class="c">REDF</td><td><span class="pill good">RUN</span></td></tr>
+<tr><td>Ошибка резервирования CPU: один CPU выпал, смена master, ошибка sync-модуля</td><td class="c">OB72</td><td class="c">EXTF</td><td><span class="pill good">RUN</span></td></tr>
 <tr><td>Аппаратная ошибка CPU; ошибки передачи по redundant link</td><td class="c">OB84</td><td class="c">INTF</td><td><span class="pill good">RUN</span></td></tr>
 <tr><td>Класс приоритета без OB, instance DB SFB</td><td class="c">OB85</td><td class="c">INTF</td><td><span class="pill bad">STOP</span></td></tr>
 <tr><td>Отказ стойки/станции: питание стойки расширения, подсеть PROFIBUS, сегмент связи</td><td class="c">OB86</td><td class="c">EXTF</td><td><span class="pill bad">STOP</span></td></tr>
@@ -5121,7 +5143,7 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
 <tr><td>Ошибка программы</td><td class="c">OB121</td><td class="c">INTF</td><td><span class="pill bad">STOP</span></td></tr>
 <tr><td>Ошибка кода MC7</td><td class="c">—</td><td class="c">INTF</td><td><span class="pill bad">STOP</span> Перезапуск или сброс памяти</td></tr>
 </tbody></table></div>
-<p><b>Важно.</b> Siemens требует всегда загружать в S7-400H OB 70 (ошибка резервирования I/O), OB 72 (ошибка резервирования CPU), OB 80, 82, 83, 85, 86, 87, 88, 121 и 122. Без них H-система при ошибке уходит в STOP.</p>
+<p><b>Важно.</b> Siemens требует всегда загружать в S7-400H OB 70, 72, 80, 82, 83, 85, 86, 87, 88, 121 и 122. Без OB из строк «STOP» система при такой ошибке останавливается. Без остальных она работает дальше, но программа об ошибке не узнает.</p>
 </div></details>
   </template>
   <template id="x-ob1200">
@@ -5132,6 +5154,7 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
 <tr><td>Время цикла превышено дважды в одном цикле без RE_TRIGR</td><td><span class="pill bad">STOP</span> сразу, даже с OB80</td></tr>
 <tr><td>Диагностическая ошибка, OB82 нет</td><td><span class="pill good">RUN</span> ошибка игнорируется</td></tr>
 <tr><td>PROFINET/PROFIBUS: отказ стойки или станции, снятие/установка модуля, ошибка доступа к I/O</td><td><span class="pill good">RUN</span> запись в буфер диагностики</td></tr>
+<tr><td>Снятие/установка модуля в центральной стойке, неподходящий модуль</td><td><span class="pill bad">STOP</span> даже с OB83</td></tr>
 </tbody></table></div>
 <p class="note">Запись в буфер создаётся независимо от наличия OB80.</p>
 </div></details>
@@ -5172,6 +5195,19 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
 <tr><td>Supply voltage missing</td><td class="c">11H</td><td>Нет или мало L+</td><td class="fix">Проверить L+ на BaseUnit и тип BaseUnit</td></tr>
 </tbody></table></div>
 <p class="note">У других модулей набор сообщений свой.</p>
+</div></details>
+  </template>
+  <template id="x-ana12">
+<details class="acc"><summary>Аналоговые значения 4–20 мА в S7-1200</summary><div class="acc-body">
+<div class="tw"><table><thead><tr><th>Десят.</th><th>Hex</th><th>Ток</th><th>Диапазон</th></tr></thead><tbody>
+<tr><td class="c">32767</td><td class="c">7FFF</td><td class="c">&gt; 22,81 мА</td><td>Overflow</td></tr>
+<tr><td class="c">32511</td><td class="c">7EFF</td><td class="c">22,81 мА</td><td>Overshoot (верх)</td></tr>
+<tr><td class="c">27648</td><td class="c">6C00</td><td class="c">20 мА</td><td>Номинал (верх)</td></tr>
+<tr><td class="c">0</td><td class="c">0000</td><td class="c">4 мА</td><td>Номинал (низ)</td></tr>
+<tr><td class="c">−4864</td><td class="c">ED00</td><td class="c">1,185 мА</td><td>Undershoot (низ)</td></tr>
+<tr><td class="c">32767</td><td class="c">7FFF</td><td class="c">&lt; 1,185 мА</td><td>Обрыв (Wire break)</td></tr>
+</tbody></table></div>
+<p class="note">При обрыве всегда 32767, даже если диагностика Wire break выключена. Программа видит при обрыве то же число, что при перегрузке.</p>
 </div></details>
   </template>
   <template id="x-ana">
@@ -5247,10 +5283,16 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
         <p>5.1–5.3: светодиоды CPU 41x-H. 3.7, 12.2: обязательные OB. 8.5: самотестирование.</p></li>
       <li><b>S7-400H</b><span>System Manual, 07/2014, A5E00267695-13, <a href="https://support.industry.siemens.com/cs/ww/en/view/82478488" target="_blank" rel="noopener">SIOS 82478488</a></span>
         <p>5.2, 7.1, 11.2, 11.4, 12.2–12.4: резервированный PROFIBUS, link-up и update. 15.1.4, 17.1: замена CPU и коды буфера.</p></li>
+      <li><b>S7-400H</b><span>System Manual, 11/2025, A5E00267695-AP, <a href="https://support.industry.siemens.com/cs/ww/en/view/109997299" target="_blank" rel="noopener">SIOS 109997299</a></span>
+        <p>5.2: реакция CPU без OB ошибки. 5.3: светодиоды CPU 41x-5H. OB 70 по System and Standard Functions, 05/2010, раздел 1.13.</p></li>
       <li><b>CPU 410-5H Process Automation</b><span>System Manual, 09/2014, A5E31622160-AB, <a href="https://support.industry.siemens.com/cs/ww/en/view/74736822" target="_blank" rel="noopener">SIOS 74736822</a></span>
         <p>11.2.4: светодиоды при отказе линии DP.</p></li>
       <li><b>S7-1200 Programmable controller</b><span>System Manual, 11/2011, A5E02486680-05, <a href="https://support.industry.siemens.com/cs/ww/en/view/61777246" target="_blank" rel="noopener">SIOS 61777246</a></span>
         <p>14.1: светодиоды. 4.1: реакция CPU без OB ошибки. 12.5: параметры и коды MB_COMM_LOAD и MB_MASTER.</p></li>
+      <li><b>S7-1200 Programmable controller</b><span>онлайн-справка TIA Portal, 12/2026</span>
+        <p>Status LEDs: светодиоды CPU и модулей. Measurement ranges for current: код при обрыве 4–20 мА. Pull or plug OB: снятие модуля.</p></li>
+      <li><b>CPU 1516-3 PN/DP</b><span>онлайн-справка TIA Portal, S7-1500 Manual Collection, 12/2026</span>
+        <p>Status and error display: светодиоды, запуск, обновление прошивки, STOP-ACTIVE.</p></li>
       <li><b>CPU 1511-1 PN</b><span>Manual, 12/2014, A5E31264526-AC, <a href="https://support.industry.siemens.com/cs/ww/en/view/68020492" target="_blank" rel="noopener">SIOS 68020492</a></span>
         <p>4.1: светодиоды.</p></li>
       <li><b>S7-1500, ET 200MP</b><span>System Manual, 11/2023, A5E03461182-AL, <a href="https://support.industry.siemens.com/cs/ww/en/view/59191792" target="_blank" rel="noopener">SIOS 59191792</a></span>
@@ -5298,11 +5340,11 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
       <li><b>PROFIBUS Network Manual</b><span>System Manual, 04/2009, C79000-G8976-C124-03, <a href="https://support.industry.siemens.com/cs/ww/en/view/35222591" target="_blank" rel="noopener">SIOS 35222591</a></span>
         <p>3.1: длина сегмента, терминатор, повторители, ответвления. 4.1.3: отдельный терминатор. 6.3 и 6.4: жилы A и B, вход и выход, экран, контакты D-sub. Рисунок по разъёмам 6ES7 972-0B.12 и 0B.52.</p></li>
       <li><b>S7-1200 Programmable controller</b><span>System Manual V4.2, 09/2016, A5E02486680-AK</span>
-        <p>11.2.12: имя и IP-адрес PROFINET. 11.3.3.3: адреса PROFIBUS. 13.2: сопротивления терминатора. A.10: SM 1231, клеммы и схемы датчиков. A.16.4: CM 1241 и CB 1241, контакты и длина кабеля.</p></li>
+        <p>11.2.12: имя и IP-адрес PROFINET. 11.3.3.3: адреса PROFIBUS. 13.2: сопротивления терминатора. A.10 и A.11: SM 1231, клеммы и схемы датчиков, таблица A-175: перемычка Pt100. A.16.4: CM 1241 и CB 1241, контакты и длина кабеля.</p></li>
       <li><b>Analog value processing</b><span>Function Manual, 06/2014, A5E03461439-AC, <a href="https://support.industry.siemens.com/cs/ww/en/view/67989094" target="_blank" rel="noopener">SIOS 67989094</a></span>
-        <p>4.5: датчики 4–20 мА на двух и четырёх проводах, тип измерения. 4.6: термосопротивления на двух, трёх и четырёх проводах, перемычки. Глава 5: продление термопары.</p></li>
+        <p>4.5: датчики 4–20 мА на двух и четырёх проводах, тип измерения. 4.6: термосопротивления на двух, трёх и четырёх проводах, место перемычки зависит от модуля. Глава 5: продление термопары.</p></li>
       <li><b>Analog input module AI 8xU/I/RTD/TC ST</b><span>Equipment Manual, 11/2026, A5E03484864-AF, <a href="https://support.industry.siemens.com/cs/ww/en/view/59193205" target="_blank" rel="noopener">SIOS 59193205</a></span>
-        <p>Рисунки 4-3, 4-4 и 4-5: клеммы.</p></li>
+        <p>Рисунки 4-3, 4-4 и 4-5: клеммы и перемычки.</p></li>
       <li><b>Analog Input Module AI 4xI 2-/4-wire ST</b><span>Equipment Manual, 09/2026, A5E03551866-AG</span>
         <p>4.1: клеммы ET 200SP.</p></li>
       <li><b>S7-300 Module data</b><span>Equipment Manual, 05/2022, A5E00105505-AK, <a href="https://support.industry.siemens.com/cs/ww/en/view/8859629" target="_blank" rel="noopener">SIOS 8859629</a></span>
@@ -5352,8 +5394,8 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
         <p>r0313: число пар полюсов по табличке. r0330: номинальное скольжение в герцах. p1335: slip compensation.</p></li>
       <li><b>S7-1200 Programmable controller</b><span>System Manual V4.2, 09/2016, A5E02486680-AK</span>
         <p>11.2.3: IP-адрес и маска подсети.</p></li>
-      <li><b>RFC 4632 и RFC 3021</b><span>IETF, 08/2006 и 12/2000</span>
-        <p>Префикс подсети и подсеть /31 из двух адресов.</p></li>
+      <li><b>RFC 4632, RFC 3021, RFC 6890 и RFC 5771</b><span>IETF, 08/2006, 12/2000, 04/2013 и 03/2010</span>
+        <p>Префикс подсети, подсеть /31 из двух адресов, служебные адреса, multicast.</p></li>
       <li><b>MODBUS over serial line</b><span>Modbus Organization, V1.02, 12/2006</span>
         <p>6.2.2: расчёт CRC и порядок байтов. 2.5.1: телеграмма RTU не длиннее 256 байт.</p></li>
     </ul>
@@ -5404,6 +5446,13 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
         <p>Термины приводов.</p></li>
       <li><b>Программируемый контроллер S7-1200</b><span>Системное руководство на русском, 11/2009, A5E02669003-02</span>
         <p>Русские термины. Второй источник: «Программирование с помощью STEP 7 V5.3», 01/2004, A5E00261405-01, <a href="https://support.industry.siemens.com/cs/ww/en/view/18652056" target="_blank" rel="noopener">SIOS 18652056</a>. Чего в них нет, названо так, как принято в наладке.</p></li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>Настройка ПИД</h3>
+    <ul class="docs">
+      <li><b>Optimal PI and PID control of first-order plus delay processes</b><span>Grimholt, Skogestad, Journal of Process Control 70, 06/2018, doi:10.1016/j.jprocont.2018.06.011</span>
+        <p>Уравнения 15 и 16: правила SIMC для PI и PID.</p></li>
     </ul>
   </div>
   <div class="card">
@@ -6295,6 +6344,11 @@ textarea {
 .cap {
   font-size: 0.92rem;
 }
+@supports (-webkit-touch-callout: none) {
+  :is(input, select, textarea) {
+    font-size: 16px !important;
+  }
+}
 </style>
 <div class="main" id="main">
   <section class="card coef" aria-label="Коэффициенты">
@@ -6414,7 +6468,7 @@ textarea {
       <button class="switch" id="awake" type="button" role="switch" aria-checked="false" aria-labelledby="awakeT"></button>
     </div>
     <div class="m-item m-line">
-      <span>Наладчик<small>Версия 1.27 (25.12.2026)</small><small id="updateMsg" role="status"></small></span>
+      <span>Наладчик<small>Версия 1.28 (25.12.2026)</small><small id="updateMsg" role="status"></small></span>
       <button class="btn" id="update" type="button" hidden>Проверить</button>
     </div>
     <div class="m-item">
@@ -7439,13 +7493,20 @@ window.pidApp = (() => {
     for (const t of [more].flat()) if (t) about.append(el('p', t));
     return li;
   }
+  /* The decimal keypad of an iPhone has no minus: a field that may need one gets the full keyboard */
+  const minus = (...fields) => {
+    if (/iP(hone|ad|od)/.test(navigator.userAgent)) for (const e of fields) e.inputMode = 'text';
+  };
   const hex = (n) => n.toString(16).toUpperCase().padStart(2, '0');
-  /* 00 0C 00, 000C00, B#16#00, a dump with addresses before a colon; null where it is not hexadecimal */
+  /* А, В, С, Е, Х of the Russian keyboard look the same: they are taken for the Latin ones */
+  const latin = (s) =>
+    s.toUpperCase().replace(/[\u0410\u0412\u0421\u0415\u0425]/g, (c) => 'ABCEX'['\u0410\u0412\u0421\u0415\u0425'.indexOf(c)]);
+  const clean = (s) => latin(s).replace(/[\s_]/g, '').replace('−', '-');
+  /* 00 0C 00, 00-0C-00, 000C00, B#16#00, a dump with addresses before a colon; null where it is not hexadecimal */
   function bytesOf(typed) {
-    const list = typed
-      .toUpperCase()
+    const list = latin(typed)
       .replace(/(B|W|DW)?#?16#|\b0X|\b[0-9A-F]+:/g, ' ')
-      .split(/[\s,;.]+/)
+      .split(/[\s,;.\-–]+/)
       .filter(Boolean)
       .flatMap((w) => (w.length < 3 ? [w] : w.match(/..?/g)));
     return list.every((w) => /^[0-9A-F]{1,2}$/.test(w)) ? list.map((w) => parseInt(w, 16)) : null;
@@ -7464,7 +7525,9 @@ window.pidApp = (() => {
     pill,
     entry,
     hex,
+    clean,
     bytesOf,
+    minus,
     canTry,
     tryOut,
     calculate,
@@ -7580,7 +7643,7 @@ window.pidApp = (() => {
   /* ---------- SIMC (main recommendation) ---------- */
   function simc(m, type, lam) {
     if (type === 'PI') return { Kp: m.T / (m.K * (lam + m.L)), Ti: Math.min(m.T, 4 * (lam + m.L)), Td: 0 };
-    return s2i((m.T + m.L / 3) / (m.K * (lam + m.L)), Math.min(m.T + m.L / 3, 4 * (lam + m.L)), m.L / 3);
+    return s2i(m.T / (m.K * (lam + m.L)), Math.min(m.T, 4 * (lam + m.L)), m.L / 3);
   }
 
   /* ---------- all methods (comparison) ---------- */
@@ -7816,6 +7879,12 @@ window.pidApp = (() => {
     return { K, T, L, sign, a: (K * L) / T, Ku: u.Ku, Pu: u.Pu, N, umax, hasModel: true };
   }
 
+  /* The fields still hold what the page opens with */
+  function example() {
+    const fields = $$('[id^="src"]:not([hidden]) input[inputmode]');
+    return fields.length > 0 && [...fields].every((e) => Object.is(toNum(e.value), toNum(e.defaultValue)));
+  }
+
   function resolveType(m) {
     if (state.type !== 'auto') return { type: state.type, why: '' };
     if (m.none) return { type: m.preset.type, why: `Для контура «${m.preset.name}» обычно используют ${m.preset.type}-регулятор.` };
@@ -7853,17 +7922,16 @@ window.pidApp = (() => {
       return { p: simc(m, type, lam), method: `SIMC (Скогестад), желаемая скорость контура λ = ${fmt(GOALS[goal].mult, 2)}·L` };
     }
     // Ku/Pu only
+    const luyben = (p) =>
+      goal === 'smooth'
+        ? { p: { ...p, Kp: 0.75 * p.Kp }, method: 'Тирес–Люйбен, K<sub>p</sub> уменьшен на 25 %' }
+        : { p, method: 'Тирес–Люйбен' };
     if (type === 'PI') {
       if (goal === 'fast') return { p: { Kp: 0.45 * m.Ku, Ti: m.Pu / 1.2, Td: 0 }, method: 'Циглер–Никольс по Ku и Pu' };
-      return {
-        p: { Kp: m.Ku / 3.2, Ti: 2.2 * m.Pu, Td: 0 },
-        method: `Тирес–Люйбен${goal === 'bal' ? '' : ', K<sub>p</sub> уменьшен на 25 %'}`,
-        scale: goal === 'smooth' ? 0.75 : 1,
-      };
+      return luyben({ Kp: m.Ku / 3.2, Ti: 2.2 * m.Pu, Td: 0 });
     }
-    if (goal === 'smooth') return { p: { Kp: 0.2 * m.Ku, Ti: m.Pu / 2, Td: m.Pu / 3 }, method: 'Циглер–Никольс «без перерегулирования»' };
-    if (goal === 'bal') return { p: { Kp: m.Ku / 2.2, Ti: 2.2 * m.Pu, Td: m.Pu / 6.3 }, method: 'Тирес–Люйбен' };
-    return { p: { Kp: 0.6 * m.Ku, Ti: m.Pu / 2, Td: m.Pu / 8 }, method: 'Циглер–Никольс по Ku и Pu' };
+    if (goal === 'fast') return { p: { Kp: 0.6 * m.Ku, Ti: m.Pu / 2, Td: m.Pu / 8 }, method: 'Циглер–Никольс по Ku и Pu' };
+    return luyben({ Kp: m.Ku / 2.2, Ti: 2.2 * m.Pu, Td: m.Pu / 6.3 });
   }
 
   /* ---------- object illustration ---------- */
@@ -8081,7 +8149,6 @@ window.pidApp = (() => {
     $('#typeWhy').textContent = rt.why;
     $('#typeNow').textContent = (state.type === 'auto' ? 'авто: ' : '') + rt.type;
     const rec = recommend(m, rt.type, state.goal);
-    if (rec.scale) rec.p.Kp *= rec.scale;
     const curves = [];
     if (m.hasModel) {
       for (const g of ['smooth', 'bal', 'fast']) {
@@ -8113,7 +8180,7 @@ window.pidApp = (() => {
         ['K<sub>d</sub>', fmt(p.Kp * p.Td), `K<sub>p</sub>·T<sub>d</sub>, ${u}`],
       ],
       pb: [
-        ['PB', `${fmt(100 / p.Kp)} %`, 'зона пропорциональности'],
+        ['PB', `${fmt(100 / p.Kp)} %`, 'зона пропорциональности, если PV в %'],
         ['T<sub>i</sub>', hasI ? `${fmt(p.Ti * toMin)} мин` : '∞', hasI ? `${fmt(1 / (p.Ti * toMin))} повт./мин` : ''],
         ['T<sub>d</sub>', `${fmt(p.Td * toMin)} мин`, 'время дифференцирования'],
       ],
@@ -8126,7 +8193,7 @@ window.pidApp = (() => {
     if (type === 'PI') cells = cells.slice(0, 2);
     $('#bignums').classList.toggle('two', cells.length === 2);
     $('#bignums').innerHTML = cells.map(([a, b, c]) => `<div><span>${a}</span><b>${b}</b><small>${c}</small></div>`).join('');
-    let v = `<span class="pill na">${type}-регулятор</span>`;
+    let v = `${example() ? '<span class="pill warn">пример: введите свои данные</span>' : ''}<span class="pill na">${type}-регулятор</span>`;
     if (m.hasModel) {
       const s = curves.find((c) => c.goal === state.goal).s;
       let cls = 'good',
@@ -8467,8 +8534,7 @@ window.pidApp = (() => {
       render();
     }),
   );
-  /* The decimal keypad of an iPhone has no minus */
-  if (/iP(hone|ad|od)/.test(navigator.userAgent)) ['#y0', '#y1', '#inK'].forEach((id) => ($(id).inputMode = 'text'));
+  window.pidApp.minus($('#y0'), $('#y1'), $('#inK'));
   const syncUnits = () =>
     $$('.usel').forEach((x) => {
       x.value = state.unit;
@@ -8798,7 +8864,7 @@ window.pidApp = (() => {
       )}</svg>`;
     }
 
-    const base = s2i((10 + 2 / 3) / 5, 10 + 2 / 3, 2 / 3); // SIMC PID, K=1 T=10 L=2, λ=3
+    const base = s2i(10 / 5, 10, 2 / 3); // SIMC PID, K=1 T=10 L=2, λ=3
     const PI = { Kp: 2, Ti: 10 };
     const G = {};
 
@@ -8997,11 +9063,8 @@ window.pidApp = (() => {
           src: state.src,
           loop: $('#loopSel').value,
           step: state.src === 'lvl' ? { u0: num('#lvU0'), y0: num('#lvY0') } : { u0: num('#u0'), y0: num('#y0') },
-          other: (g) => {
-            const r = recommend(cur.m, cur.type, g);
-            if (r.scale) r.p.Kp *= r.scale;
-            return r.p;
-          },
+          other: (g) => recommend(cur.m, cur.type, g).p,
+          example: example(),
         }
       );
     },
@@ -9287,6 +9350,9 @@ window.pidFind = (() => {
       td = Td * sec,
       bool = (x) => (x ? 'TRUE' : 'FALSE'),
       onlyD = (x) => (d ? x : '—');
+    /* CONT_C: TI and TD not below CYCLE, TM_LAG not below CYCLE/2 */
+    const least = d ? Math.min(ti, td, (2 * td) / N) : ti,
+      cycle = [100, 50, 20, 10, 5, 2].find((c) => least * 1000 >= c) || 1;
     return {
       gain: real(Kp),
       signed: real(back ? -Kp : Kp),
@@ -9298,6 +9364,7 @@ window.pidFind = (() => {
       tiT: time(ti),
       tdT: onlyD(time(td)),
       lagT: onlyD(time(td / N)),
+      cycle: time(cycle / 1000),
       dw: onlyD('0.0'),
       fb: onlyD('1'),
       dsel: bool(d),
@@ -9333,7 +9400,7 @@ END_IF;
             TM_LAG := ${v.lagT},`
             }
             D_SEL := ${v.dsel},
-            CYCLE := T#100ms,
+            CYCLE := ${v.cycle},
             LMN => #output);`;
 
   function fill() {
@@ -9342,7 +9409,10 @@ END_IF;
       v = r && values(r);
     for (const e of box.querySelectorAll('[data-v]')) e.textContent = v ? v[e.dataset.v] : '—';
     note.textContent = v
-      ? `Числа из вашего расчёта во вкладке «Настройка»: ${r.type}-регулятор.`
+      ? (r.example
+          ? 'Пока это числа примера. Введите свои данные во вкладке «Настройка».'
+          : `Числа из вашего расчёта во вкладке «Настройка»: ${r.type}-регулятор.`) +
+        (r.m.int || r.m.none ? ' Kp здесь в % на %: для PV в °C, бар или м³/ч пересчитайте его по второй формуле.' : '')
       : 'Расчёта сейчас нет, поэтому вместо чисел прочерки. Введите данные во вкладке «Настройка».';
     code.parentElement.hidden = !v;
     if (v) code.textContent = program(v);
@@ -9359,7 +9429,7 @@ END_IF;
   const $ = (id) => document.getElementById(id),
     KEY = 'pid-signals',
     { toNum } = window.pidTune,
-    { fixed, fill } = window.pidApp,
+    { fixed, fill, minus } = window.pidApp,
     FULL = 27648;
   /* lo, hi: the rated range; zero: the code of lo; least, most: the last codes that are still measured, with their signals.
      The limits are from the tables "Representation of analog values" of the Siemens manuals */
@@ -9483,14 +9553,14 @@ END_IF;
       return [
         'bad',
         'Overflow',
-        `Больше ${text(s.max, 3)} ${s.u}: код 32767, это уже не измерение. ${ma4 ? 'Тот же код бывает при обрыве: ET 200SP с диагностикой Wire break, S7-1200 всегда. ' : ''}${screen}`,
+        `Больше ${text(s.max, 3)} ${s.u}: код 32767, это уже не измерение. ${ma4 ? 'Тот же код бывает при обрыве: S7-1500 и ET 200SP с диагностикой Wire break, S7-1200 всегда. ' : ''}${screen}`,
       ];
     if (n < s.least)
       return s.live
         ? [
             'bad',
             'Похоже на обрыв',
-            `Меньше ${text(s.min, 3)} ${s.u}: обрыв провода или нет питания датчика. ${ma4 ? 'ET 200SP даёт код −32768, а с диагностикой Wire break 32767. S7-1200 всегда 32767. ' : ''}${screen}`,
+            `Меньше ${text(s.min, 3)} ${s.u}: обрыв провода или нет питания датчика. ${ma4 ? 'S7-1500 и ET 200SP дают код −32768, а с диагностикой Wire break 32767. S7-1200 всегда 32767. ' : ''}${screen}`,
           ]
         : ['bad', 'Underflow', `Меньше ${text(s.min, 3)} ${s.u}: проверьте полярность и выбранный диапазон модуля. ${screen}`];
     if (n > FULL) return ['warn', 'Выше диапазона', `Overrange: модуль ещё измеряет, но точность обещана только до ${s.hi} ${s.u}.`];
@@ -9683,8 +9753,7 @@ END_IF;
       $(id).value = show(get(id) + d * e.target.dataset.step, 6);
       e.target.dispatchEvent(new Event('input'));
     });
-    /* The decimal keypad of an iPhone has no minus */
-    if (/iP(hone|ad|od)/.test(navigator.userAgent)) $(id).inputMode = 'text';
+    minus($(id));
   }
   $('sgCopy').addEventListener('click', () => window.pidTune.copy($('sgCode').textContent));
 
@@ -9707,7 +9776,8 @@ END_IF;
 /* Data types: one pattern of 16 or 32 bits, read as every type at once. The formats are from "Programming with STEP 7", 26.3.2 */
 {
   const $ = (id) => document.getElementById(id),
-    KEY = 'pid-types';
+    KEY = 'pid-types',
+    { clean, minus } = window.pidApp;
   const sign = (n) => String(n).replace('-', '−');
   const hex = (n, digits) => n.toString(16).toUpperCase().padStart(digits, '0');
 
@@ -9845,8 +9915,6 @@ END_IF;
       localStorage.setItem(KEY, JSON.stringify({ size, bits: now }));
     } catch (e) {}
   }
-  const clean = (t) => t.replace(/[\s_]/g, '').replace('−', '-').toUpperCase();
-
   for (const s of [16, 32])
     for (const [id, f] of Object.entries(FIELDS[s])) {
       $(id).addEventListener('input', () => {
@@ -9855,8 +9923,7 @@ END_IF;
         else set(n < 0 ? n + 2 ** s : n, id);
       });
       $(id).addEventListener('change', () => $(id).hasAttribute('aria-invalid') || render());
-      /* The decimal keypad of an iPhone has no minus */
-      if (/iP(hone|ad|od)/.test(navigator.userAgent)) $(id).inputMode = 'text';
+      minus($(id));
     }
   for (const b of document.querySelectorAll('[data-size]'))
     b.addEventListener('click', () => {
@@ -9905,7 +9972,19 @@ END_IF;
     pn: ['y', 'o', 'w', null, null, 'b', null, null],
   };
   const SIGNAL = ['TX+', 'TX−', 'RX+', , , 'RX−'];
-  const now = { kind: 'rj45', std: 'B', cord: '0', end: '1', code: 'a', port: 'a', sensor: 'rtd', rtd: '3', ma: '2', feed: 'ai' };
+  const now = {
+    kind: 'rj45',
+    std: 'B',
+    cord: '0',
+    end: '1',
+    code: 'a',
+    port: 'a',
+    sensor: 'rtd',
+    rtd: '3',
+    mod: 's7',
+    ma: '2',
+    feed: 'ai',
+  };
 
   const wire = (id, d) => {
     const [, colour, stripes] = WIRE[id];
@@ -10050,19 +10129,21 @@ END_IF;
     );
   }
 
-  /* Pt100: red wires on one end of the resistor, white on the other */
+  /* Pt100: wires of one colour go to one end of the resistor. With three wires the jumper stands at the single
+     one: IC+ and M+ of S7-1500 (figure 4-5) and S7-1200 (table A-175), IC− and M− of SM 331 (figure 6-15) */
   function rtd(n) {
-    const top = n > 2 ? [0, 1] : [1],
-      low = n > 3 ? [2, 3] : [2];
+    const alone = n === 3 && now.mod === 's7',
+      top = n > 2 && !alone ? [0, 1] : [1],
+      low = n > 3 || alone ? [2, 3] : [2];
     const inside = (rows, y) =>
       `M36 ${y}V${(Y(rows[0]) + Y(rows[rows.length - 1])) / 2}H62` +
       rows.map((r) => `M62 ${(Y(rows[0]) + Y(rows[rows.length - 1])) / 2}V${Y(r)}H${LEFT}`).join('');
     const bridge = (from, to) => wire('k', `M${RIGHT} ${Y(from)}H198V${Y(to)}`) + node(198, to);
     return (
-      top.map((r) => across('r', r)).join('') +
-      low.map((r) => across('w', r)).join('') +
-      (n < 3 ? bridge(0, 1) : '') +
-      (n < 4 ? bridge(3, 2) : '') +
+      top.map((r) => across(alone ? 'w' : 'r', r)).join('') +
+      low.map((r) => across(alone ? 'r' : 'w', r)).join('') +
+      (top.length < 2 ? bridge(0, 1) : '') +
+      (low.length < 2 ? bridge(3, 2) : '') +
       terminals(LEFT, 'Pt100', ['', '', '', '']) +
       `<path class="lead" d="${inside(top, 74)}${inside(low, 96)}"/><rect class="rod" x="29" y="68" width="14" height="34" rx="2"/>` +
       terminals(RIGHT, 'Вход', ['IC+', 'M+', 'M−', 'IC−'])
@@ -10267,8 +10348,15 @@ END_IF;
           ],
           3: [
             ['Жилы', 'две красные и белая, одного сечения'],
-            ['Перемычка', 'на модуле: IC− с M−'],
-            ['Линия', 'сопротивление компенсирует модуль, но не SM 331 7KF02'],
+            ...(now.mod === 's7'
+              ? [
+                  ['Перемычка', 'на модуле: IC+ с M+'],
+                  ['Линия', 'сопротивление компенсирует модуль'],
+                ]
+              : [
+                  ['Перемычка', 'на модуле: IC− с M−'],
+                  ['Линия', 'SM 331 7KF02 не компенсирует: 1 Ω белой жилы прибавляет 2,6 °C'],
+                ]),
           ],
           4: [
             ['Жилы', 'две красные и две белые'],
@@ -10780,7 +10868,8 @@ const TC = {
     const net = (a & mask(p)) >>> 0,
       last = (net | ~mask(p)) >>> 0,
       small = p > 30;
-    const taken = (x) => !small && (x === net || x === last);
+    const taken = (x) => !small && (x === net || x === last),
+      odd = (x) => x < 2 ** 24 || x >>> 24 === 127 || x >>> 24 > 223; /* 0, loopback, multicast and above */
     $('iFacts').innerHTML = [
       ['Сеть', `${dots(net)}/${p}`],
       ['Первый', dots(small ? net : net + 1)],
@@ -10795,13 +10884,15 @@ const TC = {
       'i',
       taken(a) || (second && taken(b))
         ? ['bad', 'Занят', 'Адрес сети и Broadcast устройству не дают.']
-        : !second || isNaN(b)
-          ? undefined
-          : a === b
-            ? ['bad', 'Совпадают', 'У двух устройств один адрес.']
-            : same
-              ? ['good', 'Одна подсеть', 'Связь без маршрутизатора.']
-              : ['warn', 'Разные подсети', 'Нужен маршрутизатор или другая маска.'],
+        : odd(a) || (second && odd(b))
+          ? ['bad', 'Служебный', 'Адреса 0.x, 127.x и от 224.x устройству не дают.']
+          : !second || isNaN(b)
+            ? undefined
+            : a === b
+              ? ['bad', 'Совпадают', 'У двух устройств один адрес.']
+              : same
+                ? ['good', 'Одна подсеть', 'Связь без маршрутизатора.']
+                : ['warn', 'Разные подсети', 'Нужен маршрутизатор или другая маска.'],
     );
   }
 
@@ -10880,8 +10971,7 @@ const TC = {
     for (const id in d.v) if ($(id)) $(id).value = String(d.v[id]);
     if (d.loads.length) loads.splice(0, loads.length, ...d.loads.slice(0, 12).map((r) => [0, 1, 2].map((c) => String(r[c] ?? ''))));
   } catch (e) {}
-  if (/iP(hone|ad|od)/.test(navigator.userAgent))
-    for (const id of ['uC', 'uF', 'gT', 'lLo', 'lHi', 'lX', 'lP', 'sT', 'sR']) $(id).inputMode = 'text'; /* no minus on its keypad */
+  app.minus(...['uC', 'uF', 'gP', 'gT', 'lLo', 'lHi', 'lX', 'lP', 'sT', 'sR', 'sCold'].map($));
   rows();
   for (const f of Object.values(CALC)) f();
   render();
@@ -10901,7 +10991,6 @@ const TC = {
   const blank = () => Array.from({ length: 5 }, () => ['', '']);
   /* What is typed: [given, measured] of each point. An empty "given" stands for the exact point */
   const typed = { in: blank(), out: blank(), dev: blank() };
-  let saved = [];
 
   const get = (id) => toNum($(id).value);
   const local = (s) => s.replace(/[.,]/, app.dec);
@@ -10991,17 +11080,19 @@ const TC = {
       e.textContent = k % 2 ? signed(row.err) : fixed(row.must, r.to.d);
       if (k % 2 && Math.abs(row.err) > p.tol) e.className = 'over';
     });
-    const ready = r && r.count > 0 && p.tol >= 0 && !wrong.flat().includes(true);
-    const [kind, name, say] = noScale
-      ? ['', '', 'Минимум и максимум шкалы должны быть разными числами.']
-      : ready
-        ? verdict(p, r)
-        : ['', '', 'Заполните столбец «Измерено».'];
+    const missing = noScale
+      ? 'Минимум и максимум шкалы должны быть разными числами.'
+      : !(p.tol >= 0)
+        ? 'Введите допуск: число от нуля.'
+        : wrong.flat().includes(true)
+          ? 'В таблице введено не число.'
+          : !r.count && 'Заполните столбец «Измерено».';
+    const [kind, name, say] = missing ? ['', '', missing] : verdict(p, r);
     $('pcPill').className = 'pill ' + kind;
     $('pcPill').textContent = name;
     $('pcPill').hidden = !name;
     $('pcSay').textContent = say;
-    $('pcSave').disabled = !ready;
+    $('pcSave').disabled = !!missing;
     const v = { unit: p.unit, own: p.own };
     for (const id in FIELDS) v[id] = $(id).value;
     write(KEY, { ...now, v, typed });
@@ -11079,18 +11170,34 @@ const TC = {
     const del = body.appendChild(el('button', 'btn', 'Удалить'));
     del.type = 'button';
     app.twice(del, 'Точно удалить? Нажмите ещё раз', () => {
-      saved = saved.filter((x) => x !== p);
-      write(KEPT, saved);
-      box.remove();
+      write(
+        KEPT,
+        kept().filter((x) => x?.at !== p.at),
+      );
+      list();
     });
     return box;
   }
+  /* Read anew each time: another window may have saved or deleted one */
+  function kept() {
+    const x = load(KEPT);
+    return Array.isArray(x) ? x : [];
+  }
+  const good = (p) =>
+    p &&
+    Object.hasOwn(NAME, p.kind) &&
+    Object.hasOwn(SIG, p.sig) &&
+    [p.at, p.lo, p.hi, p.tol].every(Number.isFinite) &&
+    p.lo !== p.hi &&
+    p.points?.length === 5 &&
+    p.points.every((r) => Array.isArray(r) && [r[0], r[1]].every((x) => x === null || Number.isFinite(x)));
+  const list = () => $('pcSaved').replaceChildren(...kept().filter(good).map(record));
+  window.addEventListener('storage', (e) => e.key === KEPT && list());
   $('pcSave').addEventListener('click', () => {
     const p = { at: Date.now(), ...read() };
-    if (!write(KEPT, [p, ...saved])) return window.pidTune.toast('Не сохранилось: браузер не даёт места');
+    if (!write(KEPT, [p, ...kept()])) return window.pidTune.toast('Не сохранилось: браузер не даёт места');
     navigator.storage?.persist?.(); /* the browser then does not clear it to free some space */
-    saved.unshift(p);
-    $('pcSaved').prepend(record(p));
+    list();
     /* the next loop has the same scale more often than not, but a tag and readings of its own */
     typed[now.kind] = blank();
     $('pcTag').value = '';
@@ -11117,11 +11224,8 @@ const TC = {
   for (const k in typed)
     for (const [i, r] of typed[k].entries())
       for (const c of [0, 1]) if (typeof d.typed?.[k]?.[i]?.[c] === 'string') r[c] = local(d.typed[k][i][c]);
-  const good = (p) =>
-    p && Object.hasOwn(NAME, p.kind) && Object.hasOwn(SIG, p.sig) && [p.at, p.lo, p.hi, p.tol].every(isFinite) && Array.isArray(p.points);
-  const list = load(KEPT);
-  if (Array.isArray(list)) saved = list.filter(good);
-  $('pcSaved').append(...saved.map(record));
+  app.minus($('pcLo'), $('pcHi'), ...inputs);
+  list();
   render();
 }
 /* Error codes of Siemens instructions by groups: code, instruction or CPU, meaning, what to check.
@@ -11191,6 +11295,7 @@ const ERRORS = {
     ['80A3', 'TDISCON', 'Соединения нет, или оно уже разорвано.'],
     ['80A3', 'TSEND_C, TRCV_C', 'Встроенный T_DIAG сообщил, что соединение закрыто.'],
     ['80A4', 'TCON', 'IP-адрес партнёра неверный или совпадает со своим.'],
+    ['80A5', 'TCON, S7-1200 до V4.0', 'ID соединения уже занят.'],
     ['80A7', 'TCON', 'TDISCON вызван раньше, чем TCON закончил работу.'],
     ['80A7', 'TSEND_C, TRCV_C', 'COM_RST = 1 до конца задания.'],
     ['80AA', 'TSEND_C, TRCV_C', 'Другой блок устанавливает соединение с тем же ID.', 'Повторите задание новым фронтом REQ или EN_R.'],
@@ -11207,6 +11312,12 @@ const ERRORS = {
       'TCON',
       'Неверный порт или IP-адрес партнёра в описании соединения.',
       'Порт 0 и адрес 0.0.0.0 недопустимы, T selector не длиннее 32 байт.',
+    ],
+    [
+      '80B7',
+      'TCON с TCON_Param',
+      'Неверная длина в описании соединения.',
+      'Проверьте block_length, local_tsap_id_len, rem_tsap_id_len, rem_staddr_len, rem_subnet_id_len и next_staddr_len.',
     ],
     ['80B8', 'TCON', 'ID в описании соединения и ID инструкции разные.'],
     ['80C3', '', 'Заняты все ресурсы соединений, или блок с этим ID уже работает в другом приоритете.'],
@@ -11407,6 +11518,7 @@ const ERRORS = {
     ['80B8', '', 'Недопустимый параметр.'],
     ['80B9', '', 'Недопустимый тип, или буфер слишком мал.'],
     ['80BA', 'S7-1500R/H', 'Во время передачи отказала primary AR.', 'Задание само не повторяется.'],
+    ['80BA', 'S7-300/400', 'Ошибка изготовителя при доступе.', 'В H-системе с PROFINET повторите задание.'],
     ['80BB–80BF', '', 'Ошибка изготовителя при доступе.', 'Смотрите документацию устройства.'],
     ['80C0', '', 'Запись возможна только в STOP. При чтении: данных нет, или они доступны только в STOP.'],
     ['80C1', '', 'Модуль ещё не обработал прежнюю запись этого data record.'],
@@ -11418,6 +11530,12 @@ const ERRORS = {
     ['80C7', '', 'Задание прервано перезапуском DP master.'],
     ['80C8–80CF', '', 'Ошибка ресурсов, код изготовителя.', 'Смотрите документацию устройства.'],
     ['80Dx, 80Ex', '', 'Код изготовителя.', 'Смотрите документацию устройства.'],
+    ['8xyy', '', 'Ошибка в параметре вызова.', 'Вторая цифра это номер параметра. У RALRM: 1 MODE, 8 TINFO, 9 AINFO.'],
+    ['8x01', '', 'Неверный syntax ID в указателе.'],
+    ['8x23', '', 'Выход за границы, или область приёма мала.'],
+    ['8x24', '', 'Недопустимая область.'],
+    ['8x32', '', 'Номер DB вне допустимого диапазона.'],
+    ['8x3A', '', 'Номер DB равен 0, или такого DB нет.'],
   ],
   ret: [
     ['0000', '', 'Выполнено без ошибок.'],
@@ -11444,7 +11562,7 @@ const ERRORS = {
       'S7-1200 и S7-1500: RECORD не короче, S7-300/400: длина равна.',
     ],
     ['80B2, 80B3, 80C2', 'S7-300/400', 'Системная ошибка внешнего интерфейса DP.'],
-    ['808x, 80Fx, 87xy', 'S7-300/400', 'Системная ошибка внешнего интерфейса DP.'],
+    ['808x, 80Fx, 85xy, 87xy', 'S7-300/400', 'Системная ошибка внешнего интерфейса DP.'],
     ['80C0', 'DPRD_DAT', 'Модуль ещё не прочитал данные.'],
     ['80C1', 'DPWR_DAT', 'Модуль ещё не обработал прежнюю запись.'],
     ['8x01', '', 'Неверный syntax ID в указателе ANY.'],
@@ -11494,11 +11612,10 @@ const ERRORS = {
       }),
     }));
 
-  const clean = (typed) => typed.toUpperCase().replace(/[\s_]/g, '').replace('−', '-');
   /* What is typed as hexadecimal digits: 80C8, 16#80C8, W#16#80C8, the decimal −32568 and 32968.
      Of a double word (STATUS of RDREC: DE80_B000) the two middle bytes are the code */
   function digits(typed) {
-    const s = clean(typed),
+    const s = app.clean(typed),
       h = s.replace(/^((D?W#)?16#|0X)/, '');
     if (s[0] === '-' && s.length < 6) return ''; /* not all typed yet */
     const decimal = s === h && /^(-\d+|\d{5}|\d{9,10})$/.test(s),
@@ -11537,7 +11654,7 @@ const ERRORS = {
       others = rows.length ? [] : Object.keys(TABLE).filter((set) => find(set, typed, d).length);
     app.choose('codes', now);
     $('ecSay').textContent = rows.length
-      ? d && !clean(typed).includes(d)
+      ? d && !app.clean(typed).includes(d)
         ? '16#' + d
         : ''
       : others.length
@@ -11747,7 +11864,7 @@ const ERRORS = {
     if (/\s/.test(name)) out.push('пробел');
     if (/[^\w\p{Script=Cyrillic}.\s-]/u.test(name)) out.push('другие символы');
     if (/^\d/.test(name)) out.push('начинается с цифры');
-    if (/^-|-$/.test(name)) out.push('дефис с краю');
+    if (/(^|\.)-|-(\.|$)/.test(name)) out.push('дефис с краю');
     if (parts.some((p) => !p)) out.push('пусто между точками');
     if (name.length > 240) out.push(`длина ${name.length}`);
     if (parts.some((p) => p.length > 63)) out.push('часть длиннее 63');
@@ -11775,7 +11892,7 @@ const ERRORS = {
       else $(id).setAttribute('aria-invalid', 'true');
     $('ntWd').textContent = okUpd && okMiss ? String(t).replace('.', app.dec) : '—';
     const need = Math.floor(200 / upd + 1e-9) + 1;
-    $('ntMrp').textContent = okUpd ? String(need) : '—';
+    $('ntMrp').textContent = need < 256 ? String(need) : '—';
     app.pill(
       'ntWd',
       !okUpd || !okMiss
@@ -11784,7 +11901,7 @@ const ERRORS = {
           ? ['bad', 'Много', 'Watchdog не может быть больше 1920 мс.']
           : t > 200
             ? ['good', 'Для MRP хватает', 'Обрыв кольца не прервёт обмен.']
-            : ['warn', 'Для MRP мало', 'В кольце нужно больше 200 мс.'],
+            : ['warn', 'Для MRP мало', need < 256 ? 'В кольце нужно больше 200 мс.' : 'Увеличьте время обновления: циклов не больше 255.'],
     );
   }
 
@@ -12215,7 +12332,7 @@ const ERRORS = {
 стойка, рейка|rack|Baugruppenträger|корзина
 строка|string|String
 структура|structure|Struktur
-схема подключения|wiring diagram|Prinzipschaltbild
+схема подключения|wiring diagram|Anschlussbild
 схема электрическая|circuit diagram|Schaltplan
 счётчик|counter|Zähler
 таблица наблюдения|watch table|Beobachtungstabelle
@@ -12443,6 +12560,69 @@ const ST = {
   'fv-y': ['мигает жёлтым с переменной частотой', 'y v'],
 };
 
+/* The front of an H-CPU: V6 has four LEDs more */
+const H_LEDS = [
+  { k: 'RUN', c: 'g', s: ['off', 'on', 'f05', 'f2'] },
+  { k: 'STOP', c: 'y', s: ['off', 'on', 'f05', 'f2'] },
+  { k: 'INTF', c: 'r', s: ['off', 'on'] },
+  { k: 'EXTF', c: 'r', s: ['off', 'on'] },
+  { k: 'FRCE', c: 'y', s: ['off', 'on'] },
+  { k: 'REDF', c: 'r', d: 'резервирование', s: ['off', 'on', 'f05', 'f2'] },
+  { k: 'MSTR', c: 'y', s: ['off', 'on'] },
+  { k: 'RACK0', c: 'y', s: ['off', 'on'] },
+  { k: 'RACK1', c: 'y', s: ['off', 'on'] },
+  { k: 'IFM1F', c: 'r', d: 'sync-модуль 1', s: ['off', 'on'] },
+  { k: 'IFM2F', c: 'r', d: 'sync-модуль 2', s: ['off', 'on'] },
+  { k: 'BUS1F', c: 'r', d: 'MPI/DP', s: ['off', 'on', 'fl'] },
+  { k: 'BUS2F', c: 'r', d: 'PROFIBUS DP', s: ['off', 'on', 'fl'] },
+];
+const H_RULES = [
+  { l: { RUN: 'on', STOP: 'off' }, m: 'CPU в RUN', a: [] },
+  { l: { RUN: 'off', STOP: 'on' }, m: 'CPU в STOP', a: ['Если STOP из-за ошибки, горит также INTF или EXTF'] },
+  { l: { RUN: 'f2', STOP: 'f2' }, m: 'CPU неисправен', a: ['Все остальные светодиоды тоже мигают 2 Гц'] },
+  { l: { RUN: 'f05', STOP: 'on' }, m: 'HOLD, вызванный тестовой функцией', a: [] },
+  {
+    l: { RUN: 'f2', STOP: 'on' },
+    m: 'Запущен холодный/тёплый перезапуск',
+    a: ['Может занять минуту и больше', 'Если CPU не переходит в RUN, возможна ошибка конфигурации системы'],
+  },
+  {
+    l: { RUN: 'off', STOP: 'f2' },
+    m: 'Самотест после POWER ON без буферизации или сброс памяти',
+    a: ['Самотест длится не менее 10 минут, с большой загрузочной памятью дольше', 'Пока идёт самотест, доступа к CPU нет'],
+  },
+  { l: { STOP: 'f05' }, m: 'CPU запрашивает сброс памяти', a: [] },
+  {
+    l: { RUN: 'f05', STOP: 'f05' },
+    m: 'Режим поиска ошибок (troubleshooting mode)',
+    a: ['Так же мигает, пока CPU V6 занят: запуск с большим числом блоков, сброс памяти с большой Memory Card'],
+  },
+  { l: { MSTR: 'on' }, m: 'Этот CPU управляет переключаемой периферией (master)', a: [] },
+  { l: { RACK0: 'on', RACK1: 'off' }, m: 'CPU в стойке 0', a: [] },
+  { l: { RACK0: 'off', RACK1: 'on' }, m: 'CPU в стойке 1', a: [] },
+  {
+    l: { INTF: 'on' },
+    m: 'Внутренняя ошибка (программирование или параметрирование)',
+    a: ['Буфер диагностики: PLC → Module Information'],
+  },
+  { l: { EXTF: 'on' }, m: 'Внешняя ошибка (причина вне модуля CPU)', a: [] },
+  { l: { FRCE: 'on' }, m: 'Активна команда Force', a: [] },
+  { l: { BUS1F: 'on' }, m: 'Ошибка на интерфейсе MPI/DP', a: [] },
+  { l: { BUS1F: 'fl' }, m: 'DP1: нет ответа от одного или нескольких slaves (DP master) / CPU не опрашивается (DP slave)', a: [] },
+  { l: { BUS2F: 'on' }, m: 'Ошибка на интерфейсе PROFIBUS DP', a: [] },
+  { l: { BUS2F: 'fl' }, m: 'DP2: нет ответа от одного или нескольких slaves (DP master) / CPU не опрашивается (DP slave)', a: [] },
+  { l: { IFM1F: 'on' }, m: 'Ошибка синхронизационного модуля 1', a: [] },
+  { l: { IFM2F: 'on' }, m: 'Ошибка синхронизационного модуля 2', a: [] },
+  { l: { REDF: 'f05' }, m: 'Связывание CPU (link-up)', a: [] },
+  { l: { REDF: 'f2' }, m: 'Обновление (update)', a: [] },
+  { l: { REDF: 'off' }, m: 'Система резервирована, ошибки резервирования нет', a: [] },
+  {
+    l: { REDF: 'on' },
+    m: 'Система резервирована, но есть ошибка резервирования I/O',
+    a: ['Отказ DP master, частичный или полный отказ системы DP master', 'Потеря резервирования на DP slave'],
+  },
+];
+
 const DEV = {
   s7300: {
     grp: 'Контроллеры',
@@ -12624,62 +12804,39 @@ const DEV = {
     sub: 'CPU 412-3H, 414-4H, 417-4H',
     x: ['x-ob400h'],
     routes: ['pb-line', 'h-linkup', 'cpu-stop'],
+    leds: H_LEDS,
+    rules: H_RULES,
+  },
+  s7400h6: {
+    grp: 'Контроллеры',
+    name: 'S7-400H CPU V6',
+    sub: 'CPU 412-5H, 414-5H, 416-5H, 417-5H',
+    x: ['x-ob400h'],
+    routes: ['pb-line', 'h-linkup', 'cpu-stop', 'pn-device'],
     leds: [
-      { k: 'RUN', c: 'g', s: ['off', 'on', 'f05', 'f2'] },
-      { k: 'STOP', c: 'y', s: ['off', 'on', 'f05', 'f2'] },
-      { k: 'INTF', c: 'r', s: ['off', 'on'] },
-      { k: 'EXTF', c: 'r', s: ['off', 'on'] },
-      { k: 'FRCE', c: 'y', s: ['off', 'on'] },
-      { k: 'REDF', c: 'r', d: 'резервирование', s: ['off', 'on', 'f05', 'f2'] },
-      { k: 'MSTR', c: 'y', s: ['off', 'on'] },
-      { k: 'RACK0', c: 'y', s: ['off', 'on'] },
-      { k: 'RACK1', c: 'y', s: ['off', 'on'] },
-      { k: 'IFM1F', c: 'r', d: 'sync-модуль 1', s: ['off', 'on'] },
-      { k: 'IFM2F', c: 'r', d: 'sync-модуль 2', s: ['off', 'on'] },
-      { k: 'BUS1F', c: 'r', d: 'MPI/DP', s: ['off', 'on', 'fl'] },
-      { k: 'BUS2F', c: 'r', d: 'PROFIBUS DP', s: ['off', 'on', 'fl'] },
+      ...H_LEDS,
+      { k: 'BUS5F', c: 'r', d: 'PROFINET', s: ['off', 'on', 'fl'] },
+      { k: 'MAINT', c: 'y', s: ['off', 'on'] },
+      { k: 'LINK1 OK', c: 'g', d: 'sync 1', s: ['off', 'on', 'fl'] },
+      { k: 'LINK2 OK', c: 'g', d: 'sync 2', s: ['off', 'on', 'fl'] },
     ],
     rules: [
-      { l: { RUN: 'on', STOP: 'off' }, m: 'CPU в RUN', a: [] },
-      { l: { RUN: 'off', STOP: 'on' }, m: 'CPU в STOP', a: ['Если STOP из-за ошибки, горит также INTF или EXTF'] },
-      { l: { RUN: 'f2', STOP: 'f2' }, m: 'CPU неисправен', a: ['Все остальные светодиоды тоже мигают 2 Гц'] },
-      { l: { RUN: 'f05', STOP: 'on' }, m: 'HOLD, вызванный тестовой функцией', a: [] },
-      {
-        l: { RUN: 'f2', STOP: 'on' },
-        m: 'Запущен холодный/тёплый перезапуск',
-        a: ['Может занять минуту и больше', 'Если CPU не переходит в RUN, возможна ошибка конфигурации системы'],
-      },
-      {
-        l: { RUN: 'off', STOP: 'f2' },
-        m: 'Самотест после POWER ON без буферизации или сброс памяти',
-        a: ['Самотест длится не менее 10 минут, с большой загрузочной памятью дольше', 'Пока идёт самотест, доступа к CPU нет'],
-      },
-      { l: { STOP: 'f05' }, m: 'CPU запрашивает сброс памяти', a: [] },
-      { l: { RUN: 'f05', STOP: 'f05' }, m: 'Режим поиска ошибок (troubleshooting mode)', a: [] },
-      { l: { MSTR: 'on' }, m: 'Этот CPU управляет переключаемой периферией (master)', a: [] },
-      { l: { RACK0: 'on', RACK1: 'off' }, m: 'CPU в стойке 0', a: [] },
-      { l: { RACK0: 'off', RACK1: 'on' }, m: 'CPU в стойке 1', a: [] },
-      {
-        l: { INTF: 'on' },
-        m: 'Внутренняя ошибка (программирование или параметрирование)',
-        a: ['Буфер диагностики: PLC → Module Information'],
-      },
-      { l: { EXTF: 'on' }, m: 'Внешняя ошибка (причина вне модуля CPU)', a: [] },
-      { l: { FRCE: 'on' }, m: 'Активна команда Force', a: [] },
-      { l: { BUS1F: 'on' }, m: 'Ошибка на интерфейсе MPI/DP', a: [] },
-      { l: { BUS1F: 'fl' }, m: 'DP1: нет ответа от одного или нескольких slaves (DP master) / CPU не опрашивается (DP slave)', a: [] },
-      { l: { BUS2F: 'on' }, m: 'Ошибка на интерфейсе PROFIBUS DP', a: [] },
-      { l: { BUS2F: 'fl' }, m: 'DP2: нет ответа от одного или нескольких slaves (DP master) / CPU не опрашивается (DP slave)', a: [] },
-      { l: { IFM1F: 'on' }, m: 'Ошибка синхронизационного модуля 1', a: [] },
-      { l: { IFM2F: 'on' }, m: 'Ошибка синхронизационного модуля 2', a: [] },
-      { l: { REDF: 'f05' }, m: 'Связывание CPU (link-up)', a: [] },
-      { l: { REDF: 'f2' }, m: 'Обновление (update)', a: [] },
-      { l: { REDF: 'off' }, m: 'Система резервирована, ошибки резервирования нет', a: [] },
-      {
-        l: { REDF: 'on' },
-        m: 'Система резервирована, но есть ошибка резервирования I/O',
-        a: ['Отказ DP master, частичный или полный отказ системы DP master', 'Потеря резервирования на DP slave'],
-      },
+      ...H_RULES,
+      { l: { BUS5F: 'on' }, m: 'Ошибка на интерфейсе PROFINET, или PROFINET IO сконфигурирован, но не подключён', a: [] },
+      { l: { BUS5F: 'fl' }, m: 'PROFINET: нет ответа от одного или нескольких устройств', a: [] },
+      { l: { MAINT: 'on' }, m: 'Требуется обслуживание', a: ['Буфер диагностики: PLC → Module Information'] },
+      ...[1, 2].flatMap((n) => [
+        { l: { ['LINK' + n + ' OK']: 'on' }, m: `Связь через sync-модуль ${n} в порядке`, a: [] },
+        {
+          l: { ['LINK' + n + ' OK']: 'fl' },
+          m: `Связь через sync-модуль ${n} ненадёжна, сигнал с помехами`,
+          a: [
+            'Проверить разъёмы и кабели, прокладку оптики',
+            'Проверить, работает ли sync-модуль в другом CPU',
+            'Если светодиод не горит, связь прервана или света мало: проверить то же самое',
+          ],
+        },
+      ]),
     ],
   },
   s71200: {
@@ -12711,10 +12868,20 @@ const DEV = {
         m: 'Ошибка',
         a: [
           'Например: внутренняя ошибка CPU, ошибка карты памяти, ошибка конфигурации (модули не совпадают с проектом)',
+          'Мигание только 3 секунды: ошибка уже прошла, например часы сбросились после потери питания',
           'Читать буфер диагностики',
         ],
       },
-      { l: { 'STOP/RUN': ['on-y', 'on-g'], MAINT: 'on-y' }, m: 'Запрошено обслуживание', a: [] },
+      {
+        l: { 'STOP/RUN': ['on-y', 'on-g'], MAINT: 'on-y' },
+        m: 'Запрошено обслуживание, активный Force или пора менять батарею',
+        a: ['Батарея есть только на плате Battery Board', 'Проверить таблицу Force'],
+      },
+      {
+        l: { 'STOP/RUN': 'on-y', ERROR: 'fl-r', MAINT: 'fl-y' },
+        m: 'Неизвестная или несовместимая версия конфигурации CPU',
+        a: ['Сверить номер CPU и версию прошивки с проектом'],
+      },
       { l: { 'STOP/RUN': 'on-y', ERROR: 'on-r', MAINT: 'off' }, m: 'Неисправная аппаратура', a: [] },
       { l: { 'STOP/RUN': 'fl-yg', ERROR: 'fl-r', MAINT: 'fl-y' }, m: 'Тест светодиодов или неисправная прошивка CPU', a: [] },
     ],
@@ -12745,7 +12912,7 @@ const DEV = {
       },
       {
         l: { 'RUN/STOP': 'on-g', ERROR: 'off', MAINT: 'on-y' },
-        m: 'Maintenance demanded, активный Force или пауза PROFIenergy',
+        m: 'Maintenance demanded, активный Force, пауза PROFIenergy, или OPC UA server ждёт списки доверия от GDS Push',
         a: ['Maintenance demanded: проверить/заменить оборудование в короткий срок', 'Проверить таблицу Force'],
       },
       {
@@ -12754,25 +12921,34 @@ const DEV = {
         a: ['Maintenance required: проверить/заменить оборудование в обозримый срок'],
       },
       { l: { 'RUN/STOP': 'on-y', ERROR: 'off', MAINT: 'fl-y' }, m: 'Обновление прошивки успешно завершено', a: [] },
-      { l: { 'RUN/STOP': 'on-y', ERROR: 'off', MAINT: 'off' }, m: 'CPU в STOP', a: [] },
+      {
+        l: { 'RUN/STOP': 'on-y', ERROR: 'off', MAINT: 'off' },
+        m: 'CPU в STOP, или программа стоит на breakpoint',
+        a: ['Если горит STOP-ACTIVE, CPU остановлен кнопкой STOP: в RUN его переводит только кнопка RUN'],
+      },
+      {
+        l: { 'RUN/STOP': 'on-y', ERROR: 'fl-r', MAINT: 'off' },
+        m: 'CPU в STOP, есть диагностическое событие',
+        a: ['Прочитать причину: дисплей CPU, Diagnostics → Diagnostic buffer, или TIA Portal, Online & diagnostics'],
+      },
       {
         l: { 'RUN/STOP': 'on-y', ERROR: 'fl-r', MAINT: 'fl-y' },
-        m: 'Программа на SIMATIC Memory Card вызывает ошибку, или CPU неисправен',
-        a: [],
+        m: 'Программа на SIMATIC Memory Card вызывает ошибку, не удалось обновление прошивки, или CPU неисправен',
+        a: ['Прочитать Diagnostic buffer'],
       },
       {
         l: { 'RUN/STOP': 'fl-y', ERROR: 'off', MAINT: 'off' },
-        m: 'CPU выполняет внутренние действия в STOP',
+        m: 'CPU выполняет внутренние действия в STOP или обновляет прошивку',
         a: ['Например, запуск после STOP или загрузка программы с SIMATIC Memory Card'],
       },
       {
         l: { 'RUN/STOP': 'fl-yg', ERROR: 'off', MAINT: 'off' },
-        m: 'Запуск (переход STOP → RUN) или загрузка CPU после включения (booting)',
+        m: 'Запуск: переход STOP → RUN',
         a: [],
       },
       {
         l: { 'RUN/STOP': 'fl-yg', ERROR: 'fl-r', MAINT: 'fl-y' },
-        m: 'Тест светодиодов при запуске, установке модуля или тест мигания',
+        m: 'Загрузка CPU после включения (booting), тест светодиодов или установка модуля',
         a: [],
       },
     ],
@@ -12781,14 +12957,18 @@ const DEV = {
     grp: 'Модули ввода-вывода',
     name: 'S7-1200 SM',
     sub: 'сигнальный модуль',
-    x: ['x-ana'],
+    x: ['x-ana12'],
     routes: ['ai-420', 'dio'],
     leds: [
       { k: 'DIAG', c: 'g', s: ['on-g', 'fl-g', 'fl-r'] },
       { k: 'I/O канал', c: 'g', s: ['off', 'on-g', 'fl-r'] },
     ],
     rules: [
-      { l: { DIAG: 'fl-r', 'I/O канал': 'fl-r' }, m: 'Выключено питание со стороны поля (field-side power)', a: [] },
+      {
+        l: { DIAG: 'fl-r', 'I/O канал': 'fl-r' },
+        m: 'Аналоговый модуль: выключено питание со стороны поля (field-side power)',
+        a: ['Проверить 24 В на клеммах модуля'],
+      },
       { l: { DIAG: 'fl-g', 'I/O канал': 'off' }, m: 'Модуль не сконфигурирован или идёт обновление', a: [] },
       { l: { DIAG: 'on-g', 'I/O канал': 'on-g' }, m: 'Модуль сконфигурирован, ошибок нет', a: [] },
       { l: { DIAG: 'fl-r' }, m: 'Ошибка', a: [] },
@@ -14910,7 +15090,7 @@ const SCN = {
                   'TIA Portal: Online access > Update accessible devices — имя устройства должно совпадать с PROFINET device name в проекте. STEP 7: PLC > Edit Ethernet Node > Browse.',
                   'Имя назначить по MAC-адресу: в TIA Portal — Assign device name в контекстном меню устройства в Network view.',
                   'IP-адрес устройства не занят другим узлом.',
-                  'G120: A50010 — недопустимое имя станции, исправить p8920 и активировать p8925 = 2; A08526 — нет циклического обмена, проверить имя и IP (r61000, r61001).',
+                  'G120: A50010 — недопустимое имя станции, исправить p8920, записать p8925 = 2, выключить и включить питание; A08526 — нет циклического обмена, проверить имя и IP (r61000, r61001).',
                 ],
               },
             ],
@@ -15461,7 +15641,7 @@ const SCN = {
                 li: [
                   'Быстро мигает — нет связи с контроллером, медленно — полевая шина сконфигурирована неправильно.',
                   'F08501 (PROFINET, setpoint timeout): проверить связь и что контроллер в RUN. A01920 — прерван циклический обмен PROFIBUS.',
-                  'PROFINET: имя станции p8920 совпадает с проектом, после изменения активировать p8925 = 2. PROFIBUS: адрес переключателем или p0918, после изменения выключить питание до погасания всех светодиодов.',
+                  'PROFINET: имя станции p8920 совпадает с проектом, после изменения записать p8925 = 2, затем выключить и включить питание. PROFIBUS: адрес переключателем или p0918, после изменения выключить питание до погасания всех светодиодов.',
                   'Телеграмма p0922 совпадает с телеграммой в конфигурации контроллера.',
                 ],
               },
@@ -16089,7 +16269,7 @@ function side() {
           .filter((id) => from[id].grp === g)
           .map(
             (id) =>
-              `<button class="choice" type="button" data-id="${id}" aria-pressed="${id === cur}"><b>${whole(esc(from[id].name))}</b><span>${esc(from[id].sub)}</span></button>`,
+              `<button class="choice" type="button" data-id="${id}" aria-pressed="${id === cur}"><b>${whole(esc(from[id].name))}</b><span>${whole(esc(from[id].sub))}</span></button>`,
           )
           .join('') +
         '</div>',
@@ -17854,7 +18034,7 @@ window.pidApp.start();
 <script>
 /* The site as an installed app: opens without a network, takes a new version in the background */
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-  const sw = navigator.serviceWorker, bar = document.getElementById('newVer'), build = '7cd22e509345';
+  const sw = navigator.serviceWorker, bar = document.getElementById('newVer'), build = 'a5b332734ee0';
   let checked = Date.now();
   bar.querySelector('button').addEventListener('click', () => location.reload()); /* the inputs are saved, nothing is lost */
   /* The page compares its build with the one that is ready for the next start. The event alone is not enough:

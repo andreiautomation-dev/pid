@@ -633,6 +633,7 @@ ol.steps li::before {
 }
 .seg button {
   flex: 1;
+  min-height: 36px;
   font: 500 0.86rem var(--f-body);
   background: var(--card);
   color: var(--ink);
@@ -2082,6 +2083,7 @@ select.usel {
   font-size: 0.72rem;
 }
 .errs p {
+  overflow-wrap: anywhere;
   text-wrap: pretty;
 }
 .errs p + p {
@@ -2710,6 +2712,10 @@ h3 + .facts {
   display: grid;
   gap: 2px;
 }
+/* The padding of a link does not move the lines, it is only easier to hit */
+.docs a {
+  padding-block: 10px;
+}
 .docs span {
   font-size: 0.84rem;
   color: var(--muted);
@@ -2902,6 +2908,12 @@ h3 + .facts {
   padding: 4px 0 8px;
   font-size: 0.9rem;
 }
+/* Safari on iPhone enlarges the page around a field with letters below 16 px */
+@supports (-webkit-touch-callout: none) {
+  :is(input, select, textarea) {
+    font-size: 16px !important;
+  }
+}
 </style>
 </head>
 <body>
@@ -3025,7 +3037,7 @@ window.addEventListener('error', function (e) {
             </div>
             <p class="note">The photo is sent to Claude from your account. A picture that shows both curves (output and PV) and the axis labels works best.</p>
           </div>
-          <p class="hint">In manual mode change the output in one step by 5–10 % and wait until PV settles. It is easier to enter the values in % of the scale.</p>
+          <p class="hint">In manual mode change the output in one step by 5–10 % and wait until PV settles. Enter the output in %, PV in the units of the controller: °C, bar, m³/h. CTRL_PID needs % of the scale.</p>
           <div class="pairs">
             <span class="plabel">Output</span>
             <label class="fl" for="u0">before<input type="text" inputmode="decimal" autocomplete="off" id="u0" value="40" data-step="1"></label>
@@ -3045,7 +3057,7 @@ window.addEventListener('error', function (e) {
         </div>
 
         <div id="srcModel" class="grid" style="gap:10px" hidden>
-          <p class="hint">K is how many times the change of PV is larger than the change of the output (with its sign); T is the time constant; L is the dead time, before the response starts. T and L are in <select class="usel" aria-label="Time units"><option value="s">seconds</option><option value="min">minutes</option><option value="h">hours</option></select>.</p>
+          <p class="hint">K is how much PV changes when the output changes by 1 %, with its sign; T is the time constant; L is the dead time, before the response starts. T and L are in <select class="usel" aria-label="Time units"><option value="s">seconds</option><option value="min">minutes</option><option value="h">hours</option></select>.</p>
           <div class="fields">
             <label class="fl" for="inK"><b>K</b>gain<input type="text" inputmode="decimal" autocomplete="off" id="inK" value="2" data-step="0.1"></label>
             <label class="fl" for="inT"><b>T</b>time constant<input type="text" inputmode="decimal" autocomplete="off" id="inT" value="10" data-step="0.5"></label>
@@ -3263,10 +3275,27 @@ window.addEventListener('error', function (e) {
     <details class="acc" id="siemens"><summary><span>Where to enter in Siemens<small>PID_Compact, PID_3Step, CONT_C and PCS 7: parameter names, units, your numbers</small></span></summary><div class="acc-body">
       <p id="siNote"></p>
       <div class="card">
+        <h4>The scale of K<sub>p</sub>: the most common mistake</h4>
+        <p>The blocks understand K<sub>p</sub> differently: in % of output per unit of PV (%/unit) or per % of its scale (%/%). If PV on the “Tuning” tab was entered in other units, the loop will be many times more aggressive or more sluggish than calculated.</p>
+        <div class="tw"><table class="par">
+          <thead><tr><th>Block</th><th>K<sub>p</sub> in the block</th><th>How to enter PV on the “Tuning” tab</th></tr></thead>
+          <tbody>
+            <tr><td>PID_Compact, PID_3Step</td><td>%/unit</td><td>in the same units as ScaledInput</td></tr>
+            <tr><td>CONT_C</td><td>%/unit</td><td>in the same units as PV_IN; through PV_PER it is % of the scale</td></tr>
+            <tr><td>PIDConL: NormPV and NormMV 0…100, the default</td><td>%/unit</td><td>in the same units as PV of the block</td></tr>
+            <tr><td>PIDConL: the real ranges in NormPV and NormMV</td><td>%/%</td><td>in % of the scale</td></tr>
+            <tr><td>CTRL_PID</td><td>%/%</td><td>in % of the scale NM_PVLR…NM_PVHR</td></tr>
+          </tbody>
+        </table></div>
+        <div class="block-formula">K<sub>p</sub>[%/%] = K<sub>p</sub>[%/unit] · (top of scale − bottom of scale) / 100</div>
+        <div class="block-formula">K<sub>p</sub>[%/unit] = K<sub>p</sub>[%/%] · 100 / (scale top − scale bottom)</div>
+        <p class="note">Example: K<sub>p</sub> = 1.5 % per °C, scale 0…200 °C. For CTRL_PID enter 1.5 · 200 / 100 = 3.</p>
+      </div>
+      <div class="card">
         <h4>PID_Compact and PID_3Step</h4>
         <p class="note">S7-1200 and S7-1500, block version 2 and later. Time in seconds.</p>
         <div class="tw"><table class="par"><thead><tr><th>Parameter</th><th>Value</th><th>Comment</th></tr></thead><tbody>
-          <tr><td class="f">Retain.<wbr>CtrlParams.<wbr>Gain</td><td class="f" data-v="gain">—</td><td>K<sub>p</sub>, only positive</td></tr>
+          <tr><td class="f">Retain.<wbr>CtrlParams.<wbr>Gain</td><td class="f" data-v="gain">—</td><td>K<sub>p</sub>, % of output per unit of ScaledInput; positive only</td></tr>
           <tr><td class="f">Retain.<wbr>CtrlParams.<wbr>Ti</td><td class="f" data-v="ti">—</td><td>T<sub>i</sub>; 0.0 switches I off</td></tr>
           <tr><td class="f">Retain.<wbr>CtrlParams.<wbr>Td</td><td class="f" data-v="td">—</td><td>T<sub>d</sub>; 0.0 switches D off</td></tr>
           <tr><td class="f">Retain.<wbr>CtrlParams.<wbr>TdFiltRatio</td><td class="f" data-v="ratio">—</td><td>D filter, equals 1/N; default 0.2</td></tr>
@@ -3279,13 +3308,13 @@ window.addEventListener('error', function (e) {
         <h4>CONT_C</h4>
         <p class="note">S7-1500; on S7-300/400 it is FB 41 and SFB 41. Time in the TIME format.</p>
         <div class="tw"><table class="par"><thead><tr><th>Parameter</th><th>Value</th><th>Comment</th></tr></thead><tbody>
-          <tr><td class="f">GAIN</td><td class="f" data-v="signed">—</td><td>K<sub>p</sub>; with a minus sign for reverse action</td></tr>
+          <tr><td class="f">GAIN</td><td class="f" data-v="signed">—</td><td>K<sub>p</sub>, % of output per unit of PV_IN; negative for reverse action</td></tr>
           <tr><td class="f">TI</td><td class="f" data-v="tiT">—</td><td>T<sub>i</sub>, not less than CYCLE</td></tr>
           <tr><td class="f">TD</td><td class="f" data-v="tdT">—</td><td>T<sub>d</sub>, not less than CYCLE</td></tr>
           <tr><td class="f">TM_LAG</td><td class="f" data-v="lagT">—</td><td>D filter, equals T<sub>d</sub>/N, not less than CYCLE/2</td></tr>
           <tr><td class="f">D_SEL</td><td class="f" data-v="dsel">—</td><td>switches D on; default FALSE</td></tr>
           <tr><td class="f">MAN_ON</td><td class="f">FALSE</td><td>automatic; default TRUE, the block starts in manual mode</td></tr>
-          <tr><td class="f">CYCLE</td><td>OB period</td><td>call interval of the block, for example T#100ms</td></tr>
+          <tr><td class="f">CYCLE</td><td class="f" data-v="cycle">—</td><td>period of the OB that calls the block: this or shorter</td></tr>
         </tbody></table></div>
         <p class="note">D always acts on the error here, so a setpoint step kicks the output. Change the setpoint smoothly.</p>
       </div>
@@ -3293,7 +3322,7 @@ window.addEventListener('error', function (e) {
         <h4>PCS 7: PIDConL</h4>
         <p class="note">Advanced Process Library. Time in seconds.</p>
         <div class="tw"><table class="par"><thead><tr><th>Parameter</th><th>Value</th><th>Comment</th></tr></thead><tbody>
-          <tr><td class="f">Gain</td><td class="f" data-v="gain">—</td><td>K<sub>p</sub></td></tr>
+          <tr><td class="f">Gain</td><td class="f" data-v="gain">—</td><td>K<sub>p</sub>, % of output per unit of PV</td></tr>
           <tr><td class="f">TI</td><td class="f" data-v="ti">—</td><td>T<sub>i</sub>; 0 switches I off</td></tr>
           <tr><td class="f">TD</td><td class="f" data-v="td">—</td><td>T<sub>d</sub>; 0 switches D off</td></tr>
           <tr><td class="f">DiffGain</td><td class="f" data-v="dgain">—</td><td>D filter, equals N, from 1 to 10; default 5</td></tr>
@@ -3305,28 +3334,12 @@ window.addEventListener('error', function (e) {
         <h4>PCS 7: CTRL_PID</h4>
         <p class="note">The former PCS 7 Standard Library. Time in seconds.</p>
         <div class="tw"><table class="par"><thead><tr><th>Parameter</th><th>Value</th><th>Comment</th></tr></thead><tbody>
-          <tr><td class="f">GAIN</td><td class="f" data-v="signed">—</td><td>K<sub>p</sub>; with a minus sign for reverse action</td></tr>
+          <tr><td class="f">GAIN</td><td class="f" data-v="signed">—</td><td>K<sub>p</sub>, % per %; negative for reverse action</td></tr>
           <tr><td class="f">TN</td><td class="f" data-v="ti">—</td><td>T<sub>i</sub>; 0 switches I off</td></tr>
           <tr><td class="f">TV</td><td class="f" data-v="td">—</td><td>T<sub>d</sub>; 0 switches D off</td></tr>
           <tr><td class="f">TM_LAG</td><td class="f" data-v="lag">—</td><td>D filter, equals T<sub>d</sub>/N, not less than SAMPLE_T/2</td></tr>
           <tr><td class="f">DFDB_SEL</td><td class="f" data-v="fb">—</td><td>1: D acts only on PV; default 0</td></tr>
         </tbody></table></div>
-      </div>
-      <div class="card">
-        <h4>The scale of K<sub>p</sub>: the most common mistake</h4>
-        <p>The blocks understand K<sub>p</sub> differently. If PV on the “Tuning” tab was entered in other units, the loop will be many times more aggressive or more sluggish than calculated.</p>
-        <div class="tw"><table class="par">
-          <thead><tr><th>Block</th><th>K<sub>p</sub> in the block</th><th>How to enter PV on the “Tuning” tab</th></tr></thead>
-          <tbody>
-            <tr><td>PID_Compact, PID_3Step</td><td>% of output per PV unit</td><td>in the same units as ScaledInput</td></tr>
-            <tr><td>CONT_C</td><td>% of output per PV unit</td><td>in the same units as PV_IN; through PV_PER it is % of the scale</td></tr>
-            <tr><td>PIDConL: NormPV and NormMV 0…100, the default</td><td>% of output per PV unit</td><td>in the same units as PV of the block</td></tr>
-            <tr><td>PIDConL: the real ranges in NormPV and NormMV</td><td>% per %</td><td>in % of the scale</td></tr>
-            <tr><td>CTRL_PID</td><td>% per %, scale NM_PVLR…NM_PVHR</td><td>in % of the scale</td></tr>
-          </tbody>
-        </table></div>
-        <div class="block-formula">K<sub>p</sub>[%/%] = K<sub>p</sub>[%/unit] · (top of scale − bottom of scale) / 100</div>
-        <p class="note">Example: K<sub>p</sub> = 1.5 % per °C, scale 0…200 °C. For CTRL_PID enter 1.5 · 200 / 100 = 3.</p>
       </div>
       <div class="card">
         <div class="code-head">
@@ -3453,7 +3466,7 @@ window.addEventListener('error', function (e) {
           <tr><td>PID</td><td class="f">(2T+L)/(2(λ+L))</td><td class="f">T + L/2</td><td class="f">T·L/(2T+L)</td><td class="f">λ &gt; 0.8·L</td></tr>
         </tbody>
       </table></div>
-      <p class="note">One tuning knob λ, the desired closed-loop time constant. The larger λ, the slower and safer. Tracks the setpoint very well but rejects slow disturbances sluggishly at T ≫ L (SIMC was made for that).</p>
+      <p class="note">One tuning knob λ, the desired closed-loop time constant. The larger λ, the slower and safer. Tracks the setpoint very well but rejects slow disturbances sluggishly at T ≫ L (SIMC was made for that). The PID here goes with a filter on the output, its time constant is λ·L/(2(λ+L)).</p>
     </div>
 
     <div class="card">
@@ -3462,7 +3475,7 @@ window.addEventListener('error', function (e) {
         <thead><tr><th>Variant</th><th>K<sub>p</sub>·K</th><th>T<sub>i</sub></th><th>T<sub>d</sub></th></tr></thead>
         <tbody>
           <tr><td>SIMC PI</td><td class="f">T/(τ<sub>c</sub>+L)</td><td class="f">min(T, 4(τ<sub>c</sub>+L))</td><td>—</td></tr>
-          <tr><td>SIMC PID*, series</td><td class="f">(T+L/3)/(τ<sub>c</sub>+L)</td><td class="f">min(T+L/3, 4(τ<sub>c</sub>+L))</td><td class="f">L/3</td></tr>
+          <tr><td>SIMC PID*, series</td><td class="f">T/(τ<sub>c</sub>+L)</td><td class="f">min(T, 4(τ<sub>c</sub>+L))</td><td class="f">L/3</td></tr>
           <tr><td>Integrating PI</td><td class="f">1/(k′(τ<sub>c</sub>+L))</td><td class="f">4(τ<sub>c</sub>+L)</td><td>—</td></tr>
           <tr><td>Lambda PI</td><td class="f">T/(λ+L)</td><td class="f">T</td><td>—</td></tr>
         </tbody>
@@ -3549,7 +3562,7 @@ window.addEventListener('error', function (e) {
       </div>
       <p><a class="btn" href="#tune" id="toLvl">Calculate for your tank</a></p>
       <div class="callout info"><b>Example.</b> The permitted level deviation is ±20 %, inflow steps are up to 10 %: K<sub>p</sub> = 10/20 = 0.5. With k′ = 0.01 1/s, T<sub>i</sub> = 4/(0.01·0.5) = 800 s ≈ 13 min.</div>
-      <div class="callout">For an integrating process T<sub>i</sub> must not be reduced without looking at K<sub>p</sub>: at K<sub>p</sub>·T<sub>i</sub> &lt; 4/k′ slow oscillations appear that hardly decay. If the level cycles with a long period, increase T<sub>i</sub> or K<sub>p</sub>. For averaging level a pure P controller is also acceptable: a small offset of the level does not matter, and the outflow changes as smoothly as possible.</div>
+      <div class="callout">For an integrating process T<sub>i</sub> must not be reduced without looking at K<sub>p</sub>: at K<sub>p</sub>·T<sub>i</sub> &lt; 4/k′ slow oscillations appear that take long to decay. If the level cycles with a long period, increase T<sub>i</sub> or K<sub>p</sub>. For averaging level a pure P controller is also acceptable: a small offset of the level does not matter, and the outflow changes as smoothly as possible.</div>
     </div></details>
     <details class="acc"><summary><span>Typical loops and their features<small>Flow, pressure, level, temperature, pH, motors, analysers</small></span></summary><div class="acc-body">
 
@@ -3934,6 +3947,10 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
       <button type="button" data-rtd="2">2 wires</button>
       <button type="button" data-rtd="3">3 wires</button>
       <button type="button" data-rtd="4">4 wires</button>
+    </div>
+    <div class="seg" role="group" aria-label="Module" data-for="kind=temp sensor=rtd rtd=3">
+      <button type="button" data-mod="s7">S7-1500, S7-1200</button>
+      <button type="button" data-mod="et">ET 200M</button>
     </div>
     <div class="seg" role="group" aria-label="Sensor wires" data-for="kind=ma">
       <button type="button" data-ma="2">2 wires</button>
@@ -5009,7 +5026,10 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
     </dl>
   </div>
 
-  <div class="card slim" data-for="part=ports"><ul class="errs" id="ntPorts"></ul></div>
+  <div class="card slim" data-for="part=ports">
+    <h3>CPU S7-1500, ET&nbsp;200, S7-1200&nbsp;G2</h3>
+    <ul class="errs" id="ntPorts"></ul>
+  </div>
 </section>
 <section id="dict" data-view="dict" hidden>
   <h2 class="sr">Dictionary</h2>
@@ -5113,6 +5133,8 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
 <tr><td>Power supply: battery, backup voltage, 24 V</td><td class="c">OB81</td><td class="c">EXTF</td><td><span class="pill good">RUN</span></td></tr>
 <tr><td>Diagnostic interrupt</td><td class="c">OB82</td><td class="c">EXTF</td><td><span class="pill bad">STOP</span></td></tr>
 <tr><td>SM removed or inserted, wrong module type</td><td class="c">OB83</td><td class="c">EXTF</td><td><span class="pill bad">STOP</span></td></tr>
+<tr><td>I/O redundancy error: failure of the DP master, loss of redundancy on a DP slave</td><td class="c">OB70</td><td class="c">REDF</td><td><span class="pill good">RUN</span></td></tr>
+<tr><td>CPU redundancy error: one CPU dropped out, master changeover, sync module fault</td><td class="c">OB72</td><td class="c">EXTF</td><td><span class="pill good">RUN</span></td></tr>
 <tr><td>CPU hardware fault; transfer errors on the redundant link</td><td class="c">OB84</td><td class="c">INTF</td><td><span class="pill good">RUN</span></td></tr>
 <tr><td>Priority class without its OB, instance DB of an SFB</td><td class="c">OB85</td><td class="c">INTF</td><td><span class="pill bad">STOP</span></td></tr>
 <tr><td>Rack or station failure: power of an expansion rack, PROFIBUS subnet, communication segment</td><td class="c">OB86</td><td class="c">EXTF</td><td><span class="pill bad">STOP</span></td></tr>
@@ -5121,7 +5143,7 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
 <tr><td>Program error</td><td class="c">OB121</td><td class="c">INTF</td><td><span class="pill bad">STOP</span></td></tr>
 <tr><td>MC7 code error</td><td class="c">—</td><td class="c">INTF</td><td><span class="pill bad">STOP</span> Restart or memory reset</td></tr>
 </tbody></table></div>
-<p><b>Important.</b> Siemens requires these OBs to be always loaded in the S7-400H: OB 70 (I/O redundancy error), OB 72 (CPU redundancy error), OB 80, 82, 83, 85, 86, 87, 88, 121 and 122. Without them the H system goes to STOP on an error.</p>
+<p><b>Important.</b> Siemens requires these OBs to be always loaded in the S7-400H: OB 70, 72, 80, 82, 83, 85, 86, 87, 88, 121 and 122. Without an OB of the rows marked STOP the system stops on that error. Without the others it keeps running, but the program does not learn about the error.</p>
 </div></details>
   </template>
   <template id="x-ob1200">
@@ -5132,6 +5154,7 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
 <tr><td>Cycle time exceeded twice in one cycle without RE_TRIGR</td><td><span class="pill bad">STOP</span> at once, even with OB80</td></tr>
 <tr><td>Diagnostic error, no OB82</td><td><span class="pill good">RUN</span> the error is ignored</td></tr>
 <tr><td>PROFINET/PROFIBUS: rack or station failure, module removed or inserted, I/O access error</td><td><span class="pill good">RUN</span> entry in the diagnostic buffer</td></tr>
+<tr><td>Removal/insertion of a module in the central rack, unsuitable module</td><td><span class="pill bad">STOP</span> even with OB83</td></tr>
 </tbody></table></div>
 <p class="note">The buffer entry is made whether or not OB80 exists.</p>
 </div></details>
@@ -5172,6 +5195,19 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
 <tr><td>Supply voltage missing</td><td class="c">11H</td><td>L+ missing or too low</td><td class="fix">Check L+ on the BaseUnit and the BaseUnit type</td></tr>
 </tbody></table></div>
 <p class="note">Other modules have their own set of messages.</p>
+</div></details>
+  </template>
+  <template id="x-ana12">
+<details class="acc"><summary>Analog values 4–20 mA in the S7-1200</summary><div class="acc-body">
+<div class="tw"><table><thead><tr><th>Decimal</th><th>Hex</th><th>Current</th><th>Range</th></tr></thead><tbody>
+<tr><td class="c">32767</td><td class="c">7FFF</td><td class="c">&gt; 22.81 mA</td><td>Overflow</td></tr>
+<tr><td class="c">32511</td><td class="c">7EFF</td><td class="c">22.81 mA</td><td>Overshoot (top)</td></tr>
+<tr><td class="c">27648</td><td class="c">6C00</td><td class="c">20 mA</td><td>Nominal (high)</td></tr>
+<tr><td class="c">0</td><td class="c">0000</td><td class="c">4 mA</td><td>Nominal (low)</td></tr>
+<tr><td class="c">−4864</td><td class="c">ED00</td><td class="c">1.185 mA</td><td>Undershoot (bottom)</td></tr>
+<tr><td class="c">32767</td><td class="c">7FFF</td><td class="c">&lt; 1.185 mA</td><td>Wire break</td></tr>
+</tbody></table></div>
+<p class="note">At a wire break always 32767, even with the Wire break diagnostics off. The program sees the same number at a wire break and at an overflow.</p>
 </div></details>
   </template>
   <template id="x-ana">
@@ -5247,10 +5283,16 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
         <p>5.1–5.3: LEDs of the CPU 41x-H. 3.7, 12.2: mandatory OBs. 8.5: self-test.</p></li>
       <li><b>S7-400H</b><span>System Manual, 07/2014, A5E00267695-13, <a href="https://support.industry.siemens.com/cs/ww/en/view/82478488" target="_blank" rel="noopener">SIOS 82478488</a></span>
         <p>5.2, 7.1, 11.2, 11.4, 12.2–12.4: redundant PROFIBUS, link-up and update. 15.1.4, 17.1: CPU replacement and buffer codes.</p></li>
+      <li><b>S7-400H</b><span>System Manual, 11/2025, A5E00267695-AP, <a href="https://support.industry.siemens.com/cs/ww/en/view/109997299" target="_blank" rel="noopener">SIOS 109997299</a></span>
+        <p>5.2: response of the CPU without the error OB. 5.3: LEDs of the CPU 41x-5H. OB 70 as in System and Standard Functions, 05/2010, section 1.13.</p></li>
       <li><b>CPU 410-5H Process Automation</b><span>System Manual, 09/2014, A5E31622160-AB, <a href="https://support.industry.siemens.com/cs/ww/en/view/74736822" target="_blank" rel="noopener">SIOS 74736822</a></span>
         <p>11.2.4: LEDs at a failure of a DP line.</p></li>
       <li><b>S7-1200 Programmable controller</b><span>System Manual, 11/2011, A5E02486680-05, <a href="https://support.industry.siemens.com/cs/ww/en/view/61777246" target="_blank" rel="noopener">SIOS 61777246</a></span>
         <p>14.1: LEDs. 4.1: CPU reaction without an error OB. 12.5: parameters and codes of MB_COMM_LOAD and MB_MASTER.</p></li>
+      <li><b>S7-1200 Programmable controller</b><span>TIA Portal online help, 12/2026</span>
+        <p>Status LEDs: LEDs of the CPU and the modules. Measurement ranges for current: the code at a wire break with 4–20 mA. Pull or plug OB: removal of a module.</p></li>
+      <li><b>CPU 1516-3 PN/DP</b><span>TIA Portal online help, S7-1500 Manual Collection, 12/2026</span>
+        <p>Status and error display: LEDs, startup, firmware update, STOP-ACTIVE.</p></li>
       <li><b>CPU 1511-1 PN</b><span>Manual, 12/2014, A5E31264526-AC, <a href="https://support.industry.siemens.com/cs/ww/en/view/68020492" target="_blank" rel="noopener">SIOS 68020492</a></span>
         <p>4.1: LEDs.</p></li>
       <li><b>S7-1500, ET 200MP</b><span>System Manual, 11/2023, A5E03461182-AL, <a href="https://support.industry.siemens.com/cs/ww/en/view/59191792" target="_blank" rel="noopener">SIOS 59191792</a></span>
@@ -5298,11 +5340,11 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
       <li><b>PROFIBUS Network Manual</b><span>System Manual, 04/2009, C79000-G8976-C124-03, <a href="https://support.industry.siemens.com/cs/ww/en/view/35222591" target="_blank" rel="noopener">SIOS 35222591</a></span>
         <p>3.1: segment length, terminator, repeaters, spur lines. 4.1.3: separate terminator. 6.3 and 6.4: wires A and B, input and output, shield, D-sub contacts. The drawing follows the connectors 6ES7 972-0B.12 and 0B.52.</p></li>
       <li><b>S7-1200 Programmable controller</b><span>System Manual V4.2, 09/2016, A5E02486680-AK</span>
-        <p>11.2.12: PROFINET name and IP address. 11.3.3.3: PROFIBUS addresses. 13.2: terminator resistances. A.10: SM 1231, terminals and sensor wiring. A.16.4: CM 1241 and CB 1241, pins and cable length.</p></li>
+        <p>11.2.12: PROFINET name and IP address. 11.3.3.3: PROFIBUS addresses. 13.2: terminator resistances. A.10 and A.11: SM 1231, terminals and sensor wiring, table A-175: the Pt100 bridge. A.16.4: CM 1241 and CB 1241, pins and cable length.</p></li>
       <li><b>Analog value processing</b><span>Function Manual, 06/2014, A5E03461439-AC, <a href="https://support.industry.siemens.com/cs/ww/en/view/67989094" target="_blank" rel="noopener">SIOS 67989094</a></span>
-        <p>4.5: 4–20 mA transducers with two and four wires, measurement type. 4.6: thermal resistors with two, three and four wires, bridges. Chapter 5: extending a thermocouple.</p></li>
+        <p>4.5: 4–20 mA transducers with two and four wires, measurement type. 4.6: thermal resistors with two, three and four wires, the place of the bridge depends on the module. Chapter 5: extending a thermocouple.</p></li>
       <li><b>Analog input module AI 8xU/I/RTD/TC ST</b><span>Equipment Manual, 11/2026, A5E03484864-AF, <a href="https://support.industry.siemens.com/cs/ww/en/view/59193205" target="_blank" rel="noopener">SIOS 59193205</a></span>
-        <p>Figures 4-3, 4-4 and 4-5: terminals.</p></li>
+        <p>Figures 4-3, 4-4 and 4-5: terminals and bridges.</p></li>
       <li><b>Analog Input Module AI 4xI 2-/4-wire ST</b><span>Equipment Manual, 09/2026, A5E03551866-AG</span>
         <p>4.1: ET 200SP terminals.</p></li>
       <li><b>S7-300 Module data</b><span>Equipment Manual, 05/2022, A5E00105505-AK, <a href="https://support.industry.siemens.com/cs/ww/en/view/8859629" target="_blank" rel="noopener">SIOS 8859629</a></span>
@@ -5352,8 +5394,8 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
         <p>r0313: number of pole pairs from the rating plate. r0330: rated slip in hertz. p1335: slip compensation.</p></li>
       <li><b>S7-1200 Programmable controller</b><span>System Manual V4.2, 09/2016, A5E02486680-AK</span>
         <p>11.2.3: IP address and subnet mask.</p></li>
-      <li><b>RFC 4632 and RFC 3021</b><span>IETF, 08/2006 and 12/2000</span>
-        <p>Prefix of a subnet and the /31 subnet of two addresses.</p></li>
+      <li><b>RFC 4632, RFC 3021, RFC 6890 and RFC 5771</b><span>IETF, 08/2006, 12/2000, 04/2013 and 03/2010</span>
+        <p>Subnet prefix, the /31 subnet of two addresses, special addresses, multicast.</p></li>
       <li><b>MODBUS over serial line</b><span>Modbus Organization, V1.02, 12/2006</span>
         <p>6.2.2: calculation of the CRC and the order of the bytes. 2.5.1: an RTU frame has at most 256 bytes.</p></li>
     </ul>
@@ -5404,6 +5446,13 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
         <p>Terms of drives.</p></li>
       <li><b>S7-1200 Programmable controller</b><span>System Manual in Russian, 11/2009, A5E02669003-02</span>
         <p>Russian terms. The second source: “Programming with STEP 7 V5.3” in Russian, 01/2004, A5E00261405-01, <a href="https://support.industry.siemens.com/cs/ww/en/view/18652056" target="_blank" rel="noopener">SIOS 18652056</a>. What they do not name is called as is usual in commissioning.</p></li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>PID tuning</h3>
+    <ul class="docs">
+      <li><b>Optimal PI and PID control of first-order plus delay processes</b><span>Grimholt, Skogestad, Journal of Process Control 70, 06/2018, doi:10.1016/j.jprocont.2018.06.011</span>
+        <p>Equations 15 and 16: the SIMC rules for PI and PID.</p></li>
     </ul>
   </div>
   <div class="card">
@@ -6295,6 +6344,11 @@ textarea {
 .cap {
   font-size: 0.92rem;
 }
+@supports (-webkit-touch-callout: none) {
+  :is(input, select, textarea) {
+    font-size: 16px !important;
+  }
+}
 </style>
 <div class="main" id="main">
   <section class="card coef" aria-label="Parameters">
@@ -6414,7 +6468,7 @@ textarea {
       <button class="switch" id="awake" type="button" role="switch" aria-checked="false" aria-labelledby="awakeT"></button>
     </div>
     <div class="m-item m-line">
-      <span>Commissioning Tool<small>Version 1.27 (25.12.2026)</small><small id="updateMsg" role="status"></small></span>
+      <span>Commissioning Tool<small>Version 1.28 (25.12.2026)</small><small id="updateMsg" role="status"></small></span>
       <button class="btn" id="update" type="button" hidden>Check</button>
     </div>
     <div class="m-item">
@@ -7439,13 +7493,20 @@ window.pidApp = (() => {
     for (const t of [more].flat()) if (t) about.append(el('p', t));
     return li;
   }
+  /* The decimal keypad of an iPhone has no minus: a field that may need one gets the full keyboard */
+  const minus = (...fields) => {
+    if (/iP(hone|ad|od)/.test(navigator.userAgent)) for (const e of fields) e.inputMode = 'text';
+  };
   const hex = (n) => n.toString(16).toUpperCase().padStart(2, '0');
-  /* 00 0C 00, 000C00, B#16#00, a dump with addresses before a colon; null where it is not hexadecimal */
+  /* А, В, С, Е, Х of the Russian keyboard look the same: they are taken for the Latin ones */
+  const latin = (s) =>
+    s.toUpperCase().replace(/[\u0410\u0412\u0421\u0415\u0425]/g, (c) => 'ABCEX'['\u0410\u0412\u0421\u0415\u0425'.indexOf(c)]);
+  const clean = (s) => latin(s).replace(/[\s_]/g, '').replace('−', '-');
+  /* 00 0C 00, 00-0C-00, 000C00, B#16#00, a dump with addresses before a colon; null where it is not hexadecimal */
   function bytesOf(typed) {
-    const list = typed
-      .toUpperCase()
+    const list = latin(typed)
       .replace(/(B|W|DW)?#?16#|\b0X|\b[0-9A-F]+:/g, ' ')
-      .split(/[\s,;.]+/)
+      .split(/[\s,;.\-–]+/)
       .filter(Boolean)
       .flatMap((w) => (w.length < 3 ? [w] : w.match(/..?/g)));
     return list.every((w) => /^[0-9A-F]{1,2}$/.test(w)) ? list.map((w) => parseInt(w, 16)) : null;
@@ -7464,7 +7525,9 @@ window.pidApp = (() => {
     pill,
     entry,
     hex,
+    clean,
     bytesOf,
+    minus,
     canTry,
     tryOut,
     calculate,
@@ -7580,7 +7643,7 @@ window.pidApp = (() => {
   /* ---------- SIMC (main recommendation) ---------- */
   function simc(m, type, lam) {
     if (type === 'PI') return { Kp: m.T / (m.K * (lam + m.L)), Ti: Math.min(m.T, 4 * (lam + m.L)), Td: 0 };
-    return s2i((m.T + m.L / 3) / (m.K * (lam + m.L)), Math.min(m.T + m.L / 3, 4 * (lam + m.L)), m.L / 3);
+    return s2i(m.T / (m.K * (lam + m.L)), Math.min(m.T, 4 * (lam + m.L)), m.L / 3);
   }
 
   /* ---------- all methods (comparison) ---------- */
@@ -7816,6 +7879,12 @@ window.pidApp = (() => {
     return { K, T, L, sign, a: (K * L) / T, Ku: u.Ku, Pu: u.Pu, N, umax, hasModel: true };
   }
 
+  /* The fields still hold what the page opens with */
+  function example() {
+    const fields = $$('[id^="src"]:not([hidden]) input[inputmode]');
+    return fields.length > 0 && [...fields].every((e) => Object.is(toNum(e.value), toNum(e.defaultValue)));
+  }
+
   function resolveType(m) {
     if (state.type !== 'auto') return { type: state.type, why: '' };
     if (m.none) return { type: m.preset.type, why: `For the loop type “${m.preset.name}” the usual choice is a ${m.preset.type} controller.` };
@@ -7853,17 +7922,16 @@ window.pidApp = (() => {
       return { p: simc(m, type, lam), method: `SIMC (Skogestad), desired loop speed λ = ${fmt(GOALS[goal].mult, 2)}·L` };
     }
     // Ku/Pu only
+    const luyben = (p) =>
+      goal === 'smooth'
+        ? { p: { ...p, Kp: 0.75 * p.Kp }, method: 'Tyreus–Luyben, K<sub>p</sub> reduced by 25 %' }
+        : { p, method: 'Tyreus–Luyben' };
     if (type === 'PI') {
       if (goal === 'fast') return { p: { Kp: 0.45 * m.Ku, Ti: m.Pu / 1.2, Td: 0 }, method: 'Ziegler–Nichols by Ku and Pu' };
-      return {
-        p: { Kp: m.Ku / 3.2, Ti: 2.2 * m.Pu, Td: 0 },
-        method: `Tyreus–Luyben${goal === 'bal' ? '' : ', K<sub>p</sub> reduced by 25 %'}`,
-        scale: goal === 'smooth' ? 0.75 : 1,
-      };
+      return luyben({ Kp: m.Ku / 3.2, Ti: 2.2 * m.Pu, Td: 0 });
     }
-    if (goal === 'smooth') return { p: { Kp: 0.2 * m.Ku, Ti: m.Pu / 2, Td: m.Pu / 3 }, method: 'Ziegler–Nichols “no overshoot”' };
-    if (goal === 'bal') return { p: { Kp: m.Ku / 2.2, Ti: 2.2 * m.Pu, Td: m.Pu / 6.3 }, method: 'Tyreus–Luyben' };
-    return { p: { Kp: 0.6 * m.Ku, Ti: m.Pu / 2, Td: m.Pu / 8 }, method: 'Ziegler–Nichols by Ku and Pu' };
+    if (goal === 'fast') return { p: { Kp: 0.6 * m.Ku, Ti: m.Pu / 2, Td: m.Pu / 8 }, method: 'Ziegler–Nichols by Ku and Pu' };
+    return luyben({ Kp: m.Ku / 2.2, Ti: 2.2 * m.Pu, Td: m.Pu / 6.3 });
   }
 
   /* ---------- object illustration ---------- */
@@ -8081,7 +8149,6 @@ window.pidApp = (() => {
     $('#typeWhy').textContent = rt.why;
     $('#typeNow').textContent = (state.type === 'auto' ? 'auto: ' : '') + rt.type;
     const rec = recommend(m, rt.type, state.goal);
-    if (rec.scale) rec.p.Kp *= rec.scale;
     const curves = [];
     if (m.hasModel) {
       for (const g of ['smooth', 'bal', 'fast']) {
@@ -8113,7 +8180,7 @@ window.pidApp = (() => {
         ['K<sub>d</sub>', fmt(p.Kp * p.Td), `K<sub>p</sub>·T<sub>d</sub>, ${u}`],
       ],
       pb: [
-        ['PB', `${fmt(100 / p.Kp)} %`, 'proportional band'],
+        ['PB', `${fmt(100 / p.Kp)} %`, 'proportional band, if PV is in %'],
         ['T<sub>i</sub>', hasI ? `${fmt(p.Ti * toMin)} min` : '∞', hasI ? `${fmt(1 / (p.Ti * toMin))} repeats/min` : ''],
         ['T<sub>d</sub>', `${fmt(p.Td * toMin)} min`, 'derivative time'],
       ],
@@ -8126,7 +8193,7 @@ window.pidApp = (() => {
     if (type === 'PI') cells = cells.slice(0, 2);
     $('#bignums').classList.toggle('two', cells.length === 2);
     $('#bignums').innerHTML = cells.map(([a, b, c]) => `<div><span>${a}</span><b>${b}</b><small>${c}</small></div>`).join('');
-    let v = `<span class="pill na">${type} controller</span>`;
+    let v = `${example() ? '<span class="pill warn">example: enter your own data</span>' : ''}<span class="pill na">${type} controller</span>`;
     if (m.hasModel) {
       const s = curves.find((c) => c.goal === state.goal).s;
       let cls = 'good',
@@ -8467,8 +8534,7 @@ window.pidApp = (() => {
       render();
     }),
   );
-  /* The decimal keypad of an iPhone has no minus */
-  if (/iP(hone|ad|od)/.test(navigator.userAgent)) ['#y0', '#y1', '#inK'].forEach((id) => ($(id).inputMode = 'text'));
+  window.pidApp.minus($('#y0'), $('#y1'), $('#inK'));
   const syncUnits = () =>
     $$('.usel').forEach((x) => {
       x.value = state.unit;
@@ -8798,7 +8864,7 @@ window.pidApp = (() => {
       )}</svg>`;
     }
 
-    const base = s2i((10 + 2 / 3) / 5, 10 + 2 / 3, 2 / 3); // SIMC PID, K=1 T=10 L=2, λ=3
+    const base = s2i(10 / 5, 10, 2 / 3); // SIMC PID, K=1 T=10 L=2, λ=3
     const PI = { Kp: 2, Ti: 10 };
     const G = {};
 
@@ -8997,11 +9063,8 @@ window.pidApp = (() => {
           src: state.src,
           loop: $('#loopSel').value,
           step: state.src === 'lvl' ? { u0: num('#lvU0'), y0: num('#lvY0') } : { u0: num('#u0'), y0: num('#y0') },
-          other: (g) => {
-            const r = recommend(cur.m, cur.type, g);
-            if (r.scale) r.p.Kp *= r.scale;
-            return r.p;
-          },
+          other: (g) => recommend(cur.m, cur.type, g).p,
+          example: example(),
         }
       );
     },
@@ -9287,6 +9350,9 @@ window.pidFind = (() => {
       td = Td * sec,
       bool = (x) => (x ? 'TRUE' : 'FALSE'),
       onlyD = (x) => (d ? x : '—');
+    /* CONT_C: TI and TD not below CYCLE, TM_LAG not below CYCLE/2 */
+    const least = d ? Math.min(ti, td, (2 * td) / N) : ti,
+      cycle = [100, 50, 20, 10, 5, 2].find((c) => least * 1000 >= c) || 1;
     return {
       gain: real(Kp),
       signed: real(back ? -Kp : Kp),
@@ -9298,6 +9364,7 @@ window.pidFind = (() => {
       tiT: time(ti),
       tdT: onlyD(time(td)),
       lagT: onlyD(time(td / N)),
+      cycle: time(cycle / 1000),
       dw: onlyD('0.0'),
       fb: onlyD('1'),
       dsel: bool(d),
@@ -9333,7 +9400,7 @@ END_IF;
             TM_LAG := ${v.lagT},`
             }
             D_SEL := ${v.dsel},
-            CYCLE := T#100ms,
+            CYCLE := ${v.cycle},
             LMN => #output);`;
 
   function fill() {
@@ -9342,7 +9409,10 @@ END_IF;
       v = r && values(r);
     for (const e of box.querySelectorAll('[data-v]')) e.textContent = v ? v[e.dataset.v] : '—';
     note.textContent = v
-      ? `Numbers from your calculation on the “Tuning” tab: ${r.type} controller.`
+      ? (r.example
+          ? 'These are the numbers of the example so far. Enter your own data on the Tuning tab.'
+          : `Numbers from your calculation on the “Tuning” tab: ${r.type} controller.`) +
+        (r.m.int || r.m.none ? ' Kp is in % per % here: for PV in °C, bar or m³/h convert it with the second formula.' : '')
       : 'There is no calculation now, so dashes stand for the numbers. Enter the data on the “Tuning” tab.';
     code.parentElement.hidden = !v;
     if (v) code.textContent = program(v);
@@ -9359,7 +9429,7 @@ END_IF;
   const $ = (id) => document.getElementById(id),
     KEY = 'pid-signals',
     { toNum } = window.pidTune,
-    { fixed, fill } = window.pidApp,
+    { fixed, fill, minus } = window.pidApp,
     FULL = 27648;
   /* lo, hi: the rated range; zero: the code of lo; least, most: the last codes that are still measured, with their signals.
      The limits are from the tables "Representation of analog values" of the Siemens manuals */
@@ -9483,14 +9553,14 @@ END_IF;
       return [
         'bad',
         'Overflow',
-        `Above ${text(s.max, 3)} ${s.u}: code 32767, no longer a measurement. ${ma4 ? 'A broken wire gives the same code: ET 200SP with Wire break diagnostics, S7-1200 always. ' : ''}${screen}`,
+        `Above ${text(s.max, 3)} ${s.u}: code 32767, no longer a measurement. ${ma4 ? 'The same code also means a wire break: S7-1500 and ET 200SP with Wire break diagnostics, S7-1200 always. ' : ''}${screen}`,
       ];
     if (n < s.least)
       return s.live
         ? [
             'bad',
             'Probably a wire break',
-            `Below ${text(s.min, 3)} ${s.u}: a broken wire or no sensor supply. ${ma4 ? 'ET 200SP gives −32768, or 32767 with Wire break diagnostics. S7-1200 always gives 32767. ' : ''}${screen}`,
+            `Below ${text(s.min, 3)} ${s.u}: a broken wire or no sensor supply. ${ma4 ? 'S7-1500 and ET 200SP give the code −32768, with Wire break diagnostics 32767. The S7-1200 always gives 32767. ' : ''}${screen}`,
           ]
         : ['bad', 'Underflow', `Below ${text(s.min, 3)} ${s.u}: check the polarity and the range set in the module. ${screen}`];
     if (n > FULL) return ['warn', 'Above the range', `Overrange: the module still measures, but its accuracy is stated only up to ${s.hi} ${s.u}.`];
@@ -9683,8 +9753,7 @@ END_IF;
       $(id).value = show(get(id) + d * e.target.dataset.step, 6);
       e.target.dispatchEvent(new Event('input'));
     });
-    /* The decimal keypad of an iPhone has no minus */
-    if (/iP(hone|ad|od)/.test(navigator.userAgent)) $(id).inputMode = 'text';
+    minus($(id));
   }
   $('sgCopy').addEventListener('click', () => window.pidTune.copy($('sgCode').textContent));
 
@@ -9707,7 +9776,8 @@ END_IF;
 /* Data types: one pattern of 16 or 32 bits, read as every type at once. The formats are from "Programming with STEP 7", 26.3.2 */
 {
   const $ = (id) => document.getElementById(id),
-    KEY = 'pid-types';
+    KEY = 'pid-types',
+    { clean, minus } = window.pidApp;
   const sign = (n) => String(n).replace('-', '−');
   const hex = (n, digits) => n.toString(16).toUpperCase().padStart(digits, '0');
 
@@ -9845,8 +9915,6 @@ END_IF;
       localStorage.setItem(KEY, JSON.stringify({ size, bits: now }));
     } catch (e) {}
   }
-  const clean = (t) => t.replace(/[\s_]/g, '').replace('−', '-').toUpperCase();
-
   for (const s of [16, 32])
     for (const [id, f] of Object.entries(FIELDS[s])) {
       $(id).addEventListener('input', () => {
@@ -9855,8 +9923,7 @@ END_IF;
         else set(n < 0 ? n + 2 ** s : n, id);
       });
       $(id).addEventListener('change', () => $(id).hasAttribute('aria-invalid') || render());
-      /* The decimal keypad of an iPhone has no minus */
-      if (/iP(hone|ad|od)/.test(navigator.userAgent)) $(id).inputMode = 'text';
+      minus($(id));
     }
   for (const b of document.querySelectorAll('[data-size]'))
     b.addEventListener('click', () => {
@@ -9905,7 +9972,19 @@ END_IF;
     pn: ['y', 'o', 'w', null, null, 'b', null, null],
   };
   const SIGNAL = ['TX+', 'TX−', 'RX+', , , 'RX−'];
-  const now = { kind: 'rj45', std: 'B', cord: '0', end: '1', code: 'a', port: 'a', sensor: 'rtd', rtd: '3', ma: '2', feed: 'ai' };
+  const now = {
+    kind: 'rj45',
+    std: 'B',
+    cord: '0',
+    end: '1',
+    code: 'a',
+    port: 'a',
+    sensor: 'rtd',
+    rtd: '3',
+    mod: 's7',
+    ma: '2',
+    feed: 'ai',
+  };
 
   const wire = (id, d) => {
     const [, colour, stripes] = WIRE[id];
@@ -10050,19 +10129,21 @@ END_IF;
     );
   }
 
-  /* Pt100: red wires on one end of the resistor, white on the other */
+  /* Pt100: wires of one colour go to one end of the resistor. With three wires the jumper stands at the single
+     one: IC+ and M+ of S7-1500 (figure 4-5) and S7-1200 (table A-175), IC− and M− of SM 331 (figure 6-15) */
   function rtd(n) {
-    const top = n > 2 ? [0, 1] : [1],
-      low = n > 3 ? [2, 3] : [2];
+    const alone = n === 3 && now.mod === 's7',
+      top = n > 2 && !alone ? [0, 1] : [1],
+      low = n > 3 || alone ? [2, 3] : [2];
     const inside = (rows, y) =>
       `M36 ${y}V${(Y(rows[0]) + Y(rows[rows.length - 1])) / 2}H62` +
       rows.map((r) => `M62 ${(Y(rows[0]) + Y(rows[rows.length - 1])) / 2}V${Y(r)}H${LEFT}`).join('');
     const bridge = (from, to) => wire('k', `M${RIGHT} ${Y(from)}H198V${Y(to)}`) + node(198, to);
     return (
-      top.map((r) => across('r', r)).join('') +
-      low.map((r) => across('w', r)).join('') +
-      (n < 3 ? bridge(0, 1) : '') +
-      (n < 4 ? bridge(3, 2) : '') +
+      top.map((r) => across(alone ? 'w' : 'r', r)).join('') +
+      low.map((r) => across(alone ? 'r' : 'w', r)).join('') +
+      (top.length < 2 ? bridge(0, 1) : '') +
+      (low.length < 2 ? bridge(3, 2) : '') +
       terminals(LEFT, 'Pt100', ['', '', '', '']) +
       `<path class="lead" d="${inside(top, 74)}${inside(low, 96)}"/><rect class="rod" x="29" y="68" width="14" height="34" rx="2"/>` +
       terminals(RIGHT, 'Input', ['IC+', 'M+', 'M−', 'IC−'])
@@ -10267,8 +10348,15 @@ END_IF;
           ],
           3: [
             ['Wires', 'two red and one white, same cross-section'],
-            ['Bridge', 'on the module: IC− to M−'],
-            ['Line', 'the module compensates it, SM 331 7KF02 does not'],
+            ...(now.mod === 's7'
+              ? [
+                  ['Bridge', 'at the module: IC+ to M+'],
+                  ['Line', 'the module compensates the resistance'],
+                ]
+              : [
+                  ['Bridge', 'on the module: IC− to M−'],
+                  ['Line', 'The SM 331 7KF02 does not compensate: 1 Ω of the white wire adds 2.6 °C'],
+                ]),
           ],
           4: [
             ['Wires', 'two red and two white'],
@@ -10780,7 +10868,8 @@ const TC = {
     const net = (a & mask(p)) >>> 0,
       last = (net | ~mask(p)) >>> 0,
       small = p > 30;
-    const taken = (x) => !small && (x === net || x === last);
+    const taken = (x) => !small && (x === net || x === last),
+      odd = (x) => x < 2 ** 24 || x >>> 24 === 127 || x >>> 24 > 223; /* 0, loopback, multicast and above */
     $('iFacts').innerHTML = [
       ['Network', `${dots(net)}/${p}`],
       ['First', dots(small ? net : net + 1)],
@@ -10795,13 +10884,15 @@ const TC = {
       'i',
       taken(a) || (second && taken(b))
         ? ['bad', 'Reserved', 'Network and broadcast addresses are not for devices.']
-        : !second || isNaN(b)
-          ? undefined
-          : a === b
-            ? ['bad', 'Duplicate', 'Two devices have one address.']
-            : same
-              ? ['good', 'Same subnet', 'No router needed.']
-              : ['warn', 'Different subnets', 'A router or another mask is needed.'],
+        : odd(a) || (second && odd(b))
+          ? ['bad', 'Reserved', 'Addresses 0.x, 127.x and from 224.x up are not given to a device.']
+          : !second || isNaN(b)
+            ? undefined
+            : a === b
+              ? ['bad', 'Duplicate', 'Two devices have one address.']
+              : same
+                ? ['good', 'Same subnet', 'No router needed.']
+                : ['warn', 'Different subnets', 'A router or another mask is needed.'],
     );
   }
 
@@ -10880,8 +10971,7 @@ const TC = {
     for (const id in d.v) if ($(id)) $(id).value = String(d.v[id]);
     if (d.loads.length) loads.splice(0, loads.length, ...d.loads.slice(0, 12).map((r) => [0, 1, 2].map((c) => String(r[c] ?? ''))));
   } catch (e) {}
-  if (/iP(hone|ad|od)/.test(navigator.userAgent))
-    for (const id of ['uC', 'uF', 'gT', 'lLo', 'lHi', 'lX', 'lP', 'sT', 'sR']) $(id).inputMode = 'text'; /* no minus on its keypad */
+  app.minus(...['uC', 'uF', 'gP', 'gT', 'lLo', 'lHi', 'lX', 'lP', 'sT', 'sR', 'sCold'].map($));
   rows();
   for (const f of Object.values(CALC)) f();
   render();
@@ -10901,7 +10991,6 @@ const TC = {
   const blank = () => Array.from({ length: 5 }, () => ['', '']);
   /* What is typed: [given, measured] of each point. An empty "given" stands for the exact point */
   const typed = { in: blank(), out: blank(), dev: blank() };
-  let saved = [];
 
   const get = (id) => toNum($(id).value);
   const local = (s) => s.replace(/[.,]/, app.dec);
@@ -10991,17 +11080,19 @@ const TC = {
       e.textContent = k % 2 ? signed(row.err) : fixed(row.must, r.to.d);
       if (k % 2 && Math.abs(row.err) > p.tol) e.className = 'over';
     });
-    const ready = r && r.count > 0 && p.tol >= 0 && !wrong.flat().includes(true);
-    const [kind, name, say] = noScale
-      ? ['', '', 'Min and Max of the scale must be different numbers.']
-      : ready
-        ? verdict(p, r)
-        : ['', '', 'Fill in the column “Measured”.'];
+    const missing = noScale
+      ? 'Min and Max of the scale must be different numbers.'
+      : !(p.tol >= 0)
+        ? 'Enter the tolerance: a number from zero up.'
+        : wrong.flat().includes(true)
+          ? 'Something in the table is not a number.'
+          : !r.count && 'Fill in the column “Measured”.';
+    const [kind, name, say] = missing ? ['', '', missing] : verdict(p, r);
     $('pcPill').className = 'pill ' + kind;
     $('pcPill').textContent = name;
     $('pcPill').hidden = !name;
     $('pcSay').textContent = say;
-    $('pcSave').disabled = !ready;
+    $('pcSave').disabled = !!missing;
     const v = { unit: p.unit, own: p.own };
     for (const id in FIELDS) v[id] = $(id).value;
     write(KEY, { ...now, v, typed });
@@ -11079,18 +11170,34 @@ const TC = {
     const del = body.appendChild(el('button', 'btn', 'Delete'));
     del.type = 'button';
     app.twice(del, 'Delete it? Press again', () => {
-      saved = saved.filter((x) => x !== p);
-      write(KEPT, saved);
-      box.remove();
+      write(
+        KEPT,
+        kept().filter((x) => x?.at !== p.at),
+      );
+      list();
     });
     return box;
   }
+  /* Read anew each time: another window may have saved or deleted one */
+  function kept() {
+    const x = load(KEPT);
+    return Array.isArray(x) ? x : [];
+  }
+  const good = (p) =>
+    p &&
+    Object.hasOwn(NAME, p.kind) &&
+    Object.hasOwn(SIG, p.sig) &&
+    [p.at, p.lo, p.hi, p.tol].every(Number.isFinite) &&
+    p.lo !== p.hi &&
+    p.points?.length === 5 &&
+    p.points.every((r) => Array.isArray(r) && [r[0], r[1]].every((x) => x === null || Number.isFinite(x)));
+  const list = () => $('pcSaved').replaceChildren(...kept().filter(good).map(record));
+  window.addEventListener('storage', (e) => e.key === KEPT && list());
   $('pcSave').addEventListener('click', () => {
     const p = { at: Date.now(), ...read() };
-    if (!write(KEPT, [p, ...saved])) return window.pidTune.toast('Not saved: the browser gives no space');
+    if (!write(KEPT, [p, ...kept()])) return window.pidTune.toast('Not saved: the browser gives no space');
     navigator.storage?.persist?.(); /* the browser then does not clear it to free some space */
-    saved.unshift(p);
-    $('pcSaved').prepend(record(p));
+    list();
     /* the next loop has the same scale more often than not, but a tag and readings of its own */
     typed[now.kind] = blank();
     $('pcTag').value = '';
@@ -11117,11 +11224,8 @@ const TC = {
   for (const k in typed)
     for (const [i, r] of typed[k].entries())
       for (const c of [0, 1]) if (typeof d.typed?.[k]?.[i]?.[c] === 'string') r[c] = local(d.typed[k][i][c]);
-  const good = (p) =>
-    p && Object.hasOwn(NAME, p.kind) && Object.hasOwn(SIG, p.sig) && [p.at, p.lo, p.hi, p.tol].every(isFinite) && Array.isArray(p.points);
-  const list = load(KEPT);
-  if (Array.isArray(list)) saved = list.filter(good);
-  $('pcSaved').append(...saved.map(record));
+  app.minus($('pcLo'), $('pcHi'), ...inputs);
+  list();
   render();
 }
 /* Error codes of Siemens instructions by groups: code, instruction or CPU, meaning, what to check.
@@ -11191,6 +11295,7 @@ const ERRORS = {
     ['80A3', 'TDISCON', 'There is no connection, or it is already terminated.'],
     ['80A3', 'TSEND_C, TRCV_C', 'The built-in T_DIAG reported a closed connection.'],
     ['80A4', 'TCON', 'The IP address of the partner is wrong or equals the own one.'],
+    ['80A5', 'TCON, S7-1200 before V4.0', 'The connection ID is already in use.'],
     ['80A7', 'TCON', 'TDISCON was called before TCON had finished.'],
     ['80A7', 'TSEND_C, TRCV_C', 'COM_RST = 1 before the end of the job.'],
     ['80AA', 'TSEND_C, TRCV_C', 'Another block is establishing a connection with the same ID.', 'Repeat the job with a new edge at REQ or EN_R.'],
@@ -11207,6 +11312,12 @@ const ERRORS = {
       'TCON',
       'Wrong port or partner IP address in the connection description.',
       'Port 0 and address 0.0.0.0 are not allowed, a T selector has at most 32 bytes.',
+    ],
+    [
+      '80B7',
+      'TCON with TCON_Param',
+      'Wrong length in the connection description.',
+      'Check block_length, local_tsap_id_len, rem_tsap_id_len, rem_staddr_len, rem_subnet_id_len and next_staddr_len.',
     ],
     ['80B8', 'TCON', 'The ID in the connection description differs from the ID of the instruction.'],
     ['80C3', '', 'All connection resources are in use, or a block with this ID is running in another priority class.'],
@@ -11407,6 +11518,7 @@ const ERRORS = {
     ['80B8', '', 'Invalid parameter.'],
     ['80B9', '', 'Invalid type, or the buffer is too small.'],
     ['80BA', 'S7-1500R/H', 'The primary AR failed during the transfer.', 'The job is not repeated by itself.'],
+    ['80BA', 'S7-300/400', 'Manufacturer-specific error during access.', 'In an H system with PROFINET repeat the job.'],
     ['80BB–80BF', '', 'Manufacturer-specific error during access.', 'See the documentation of the device.'],
     ['80C0', '', 'Writing is possible only in STOP. When reading: no data, or it is available only in STOP.'],
     ['80C1', '', 'The module has not yet processed the previous write job of this data record.'],
@@ -11418,6 +11530,12 @@ const ERRORS = {
     ['80C7', '', 'The job was aborted by a restart of the DP master.'],
     ['80C8–80CF', '', 'Resource error, manufacturer-specific.', 'See the documentation of the device.'],
     ['80Dx, 80Ex', '', 'Manufacturer-specific code.', 'See the documentation of the device.'],
+    ['8xyy', '', 'Error in a call parameter.', 'The second digit is the number of the parameter. With RALRM: 1 MODE, 8 TINFO, 9 AINFO.'],
+    ['8x01', '', 'Wrong syntax ID in the pointer.'],
+    ['8x23', '', 'Limits exceeded, or the destination area is too small.'],
+    ['8x24', '', 'Invalid area.'],
+    ['8x32', '', 'The DB number is out of range.'],
+    ['8x3A', '', 'The DB number is 0, or there is no such DB.'],
   ],
   ret: [
     ['0000', '', 'Done without errors.'],
@@ -11444,7 +11562,7 @@ const ERRORS = {
       'S7-1200 and S7-1500: RECORD is not shorter, S7-300/400: the length is equal.',
     ],
     ['80B2, 80B3, 80C2', 'S7-300/400', 'System error of the external DP interface.'],
-    ['808x, 80Fx, 87xy', 'S7-300/400', 'System error of the external DP interface.'],
+    ['808x, 80Fx, 85xy, 87xy', 'S7-300/400', 'System error of the external DP interface.'],
     ['80C0', 'DPRD_DAT', 'The module has not read the data yet.'],
     ['80C1', 'DPWR_DAT', 'The module has not yet processed the previous write job.'],
     ['8x01', '', 'Wrong syntax ID in the ANY pointer.'],
@@ -11494,11 +11612,10 @@ const ERRORS = {
       }),
     }));
 
-  const clean = (typed) => typed.toUpperCase().replace(/[\s_]/g, '').replace('−', '-');
   /* What is typed as hexadecimal digits: 80C8, 16#80C8, W#16#80C8, the decimal −32568 and 32968.
      Of a double word (STATUS of RDREC: DE80_B000) the two middle bytes are the code */
   function digits(typed) {
-    const s = clean(typed),
+    const s = app.clean(typed),
       h = s.replace(/^((D?W#)?16#|0X)/, '');
     if (s[0] === '-' && s.length < 6) return ''; /* not all typed yet */
     const decimal = s === h && /^(-\d+|\d{5}|\d{9,10})$/.test(s),
@@ -11537,7 +11654,7 @@ const ERRORS = {
       others = rows.length ? [] : Object.keys(TABLE).filter((set) => find(set, typed, d).length);
     app.choose('codes', now);
     $('ecSay').textContent = rows.length
-      ? d && !clean(typed).includes(d)
+      ? d && !app.clean(typed).includes(d)
         ? '16#' + d
         : ''
       : others.length
@@ -11747,7 +11864,7 @@ const ERRORS = {
     if (/\s/.test(name)) out.push('space');
     if (/[^\w\p{Script=Cyrillic}.\s-]/u.test(name)) out.push('other characters');
     if (/^\d/.test(name)) out.push('starts with a digit');
-    if (/^-|-$/.test(name)) out.push('hyphen at an end');
+    if (/(^|\.)-|-(\.|$)/.test(name)) out.push('hyphen at an end');
     if (parts.some((p) => !p)) out.push('nothing between dots');
     if (name.length > 240) out.push(`length ${name.length}`);
     if (parts.some((p) => p.length > 63)) out.push('a part is longer than 63');
@@ -11775,7 +11892,7 @@ const ERRORS = {
       else $(id).setAttribute('aria-invalid', 'true');
     $('ntWd').textContent = okUpd && okMiss ? String(t).replace('.', app.dec) : '—';
     const need = Math.floor(200 / upd + 1e-9) + 1;
-    $('ntMrp').textContent = okUpd ? String(need) : '—';
+    $('ntMrp').textContent = need < 256 ? String(need) : '—';
     app.pill(
       'ntWd',
       !okUpd || !okMiss
@@ -11784,7 +11901,7 @@ const ERRORS = {
           ? ['bad', 'Too high', 'The watchdog cannot be longer than 1920 ms.']
           : t > 200
             ? ['good', 'Enough for MRP', 'A break of the ring will not interrupt the exchange.']
-            : ['warn', 'Too short for MRP', 'A ring needs more than 200 ms.'],
+            : ['warn', 'Too short for MRP', need < 256 ? 'A ring needs more than 200 ms.' : 'Increase the update time: not more than 255 cycles.'],
     );
   }
 
@@ -12215,7 +12332,7 @@ const ERRORS = {
 стойка, рейка|rack|Baugruppenträger|корзина
 строка|string|String
 структура|structure|Struktur
-схема подключения|wiring diagram|Prinzipschaltbild
+схема подключения|wiring diagram|Anschlussbild
 схема электрическая|circuit diagram|Schaltplan
 счётчик|counter|Zähler
 таблица наблюдения|watch table|Beobachtungstabelle
@@ -12443,6 +12560,69 @@ const ST = {
   'fv-y': ['yellow, varying frequency', 'y v'],
 };
 
+/* The front of an H-CPU: V6 has four LEDs more */
+const H_LEDS = [
+  { k: 'RUN', c: 'g', s: ['off', 'on', 'f05', 'f2'] },
+  { k: 'STOP', c: 'y', s: ['off', 'on', 'f05', 'f2'] },
+  { k: 'INTF', c: 'r', s: ['off', 'on'] },
+  { k: 'EXTF', c: 'r', s: ['off', 'on'] },
+  { k: 'FRCE', c: 'y', s: ['off', 'on'] },
+  { k: 'REDF', c: 'r', d: 'redundancy', s: ['off', 'on', 'f05', 'f2'] },
+  { k: 'MSTR', c: 'y', s: ['off', 'on'] },
+  { k: 'RACK0', c: 'y', s: ['off', 'on'] },
+  { k: 'RACK1', c: 'y', s: ['off', 'on'] },
+  { k: 'IFM1F', c: 'r', d: 'sync module 1', s: ['off', 'on'] },
+  { k: 'IFM2F', c: 'r', d: 'sync module 2', s: ['off', 'on'] },
+  { k: 'BUS1F', c: 'r', d: 'MPI/DP', s: ['off', 'on', 'fl'] },
+  { k: 'BUS2F', c: 'r', d: 'PROFIBUS DP', s: ['off', 'on', 'fl'] },
+];
+const H_RULES = [
+  { l: { RUN: 'on', STOP: 'off' }, m: 'CPU in RUN', a: [] },
+  { l: { RUN: 'off', STOP: 'on' }, m: 'CPU in STOP', a: ['If the STOP was caused by an error, INTF or EXTF is also on'] },
+  { l: { RUN: 'f2', STOP: 'f2' }, m: 'CPU is faulty', a: ['All other LEDs also flash at 2 Hz'] },
+  { l: { RUN: 'f05', STOP: 'on' }, m: 'HOLD caused by a test function', a: [] },
+  {
+    l: { RUN: 'f2', STOP: 'on' },
+    m: 'Cold or warm restart started',
+    a: ['May take a minute or more', 'If the CPU does not go to RUN, there may be an error in the system configuration'],
+  },
+  {
+    l: { RUN: 'off', STOP: 'f2' },
+    m: 'Self-test after unbuffered POWER ON, or memory reset',
+    a: ['The self-test takes at least 10 minutes, longer with a large load memory', 'During the self-test the CPU cannot be accessed'],
+  },
+  { l: { STOP: 'f05' }, m: 'CPU requests a memory reset', a: [] },
+  {
+    l: { RUN: 'f05', STOP: 'f05' },
+    m: 'Troubleshooting mode',
+    a: ['Also flashes while a CPU V6 is busy: startup with many blocks, memory reset with a large Memory Card'],
+  },
+  { l: { MSTR: 'on' }, m: 'This CPU controls the switched I/O (master)', a: [] },
+  { l: { RACK0: 'on', RACK1: 'off' }, m: 'CPU in rack 0', a: [] },
+  { l: { RACK0: 'off', RACK1: 'on' }, m: 'CPU in rack 1', a: [] },
+  {
+    l: { INTF: 'on' },
+    m: 'Internal error (programming or parameter error)',
+    a: ['Diagnostic buffer: PLC → Module Information'],
+  },
+  { l: { EXTF: 'on' }, m: 'External error (the cause is outside the CPU module)', a: [] },
+  { l: { FRCE: 'on' }, m: 'Force command is active', a: [] },
+  { l: { BUS1F: 'on' }, m: 'Error on the MPI/DP interface', a: [] },
+  { l: { BUS1F: 'fl' }, m: 'DP1: no response from one or more slaves (DP master) / the CPU is not addressed (DP slave)', a: [] },
+  { l: { BUS2F: 'on' }, m: 'Error on the PROFIBUS DP interface', a: [] },
+  { l: { BUS2F: 'fl' }, m: 'DP2: no response from one or more slaves (DP master) / the CPU is not addressed (DP slave)', a: [] },
+  { l: { IFM1F: 'on' }, m: 'Error of synchronization module 1', a: [] },
+  { l: { IFM2F: 'on' }, m: 'Error of synchronization module 2', a: [] },
+  { l: { REDF: 'f05' }, m: 'Linking the CPUs (link-up)', a: [] },
+  { l: { REDF: 'f2' }, m: 'Updating (update)', a: [] },
+  { l: { REDF: 'off' }, m: 'System is redundant, no redundancy error', a: [] },
+  {
+    l: { REDF: 'on' },
+    m: 'System is redundant, but there is an I/O redundancy error',
+    a: ['Failure of a DP master, partial or complete failure of a DP master system', 'Loss of redundancy on a DP slave'],
+  },
+];
+
 const DEV = {
   s7300: {
     grp: 'Controllers',
@@ -12624,62 +12804,39 @@ const DEV = {
     sub: 'CPU 412-3H, 414-4H, 417-4H',
     x: ['x-ob400h'],
     routes: ['pb-line', 'h-linkup', 'cpu-stop'],
+    leds: H_LEDS,
+    rules: H_RULES,
+  },
+  s7400h6: {
+    grp: 'Controllers',
+    name: 'S7-400H CPU V6',
+    sub: 'CPU 412-5H, 414-5H, 416-5H, 417-5H',
+    x: ['x-ob400h'],
+    routes: ['pb-line', 'h-linkup', 'cpu-stop', 'pn-device'],
     leds: [
-      { k: 'RUN', c: 'g', s: ['off', 'on', 'f05', 'f2'] },
-      { k: 'STOP', c: 'y', s: ['off', 'on', 'f05', 'f2'] },
-      { k: 'INTF', c: 'r', s: ['off', 'on'] },
-      { k: 'EXTF', c: 'r', s: ['off', 'on'] },
-      { k: 'FRCE', c: 'y', s: ['off', 'on'] },
-      { k: 'REDF', c: 'r', d: 'redundancy', s: ['off', 'on', 'f05', 'f2'] },
-      { k: 'MSTR', c: 'y', s: ['off', 'on'] },
-      { k: 'RACK0', c: 'y', s: ['off', 'on'] },
-      { k: 'RACK1', c: 'y', s: ['off', 'on'] },
-      { k: 'IFM1F', c: 'r', d: 'sync module 1', s: ['off', 'on'] },
-      { k: 'IFM2F', c: 'r', d: 'sync module 2', s: ['off', 'on'] },
-      { k: 'BUS1F', c: 'r', d: 'MPI/DP', s: ['off', 'on', 'fl'] },
-      { k: 'BUS2F', c: 'r', d: 'PROFIBUS DP', s: ['off', 'on', 'fl'] },
+      ...H_LEDS,
+      { k: 'BUS5F', c: 'r', d: 'PROFINET', s: ['off', 'on', 'fl'] },
+      { k: 'MAINT', c: 'y', s: ['off', 'on'] },
+      { k: 'LINK1 OK', c: 'g', d: 'sync 1', s: ['off', 'on', 'fl'] },
+      { k: 'LINK2 OK', c: 'g', d: 'sync 2', s: ['off', 'on', 'fl'] },
     ],
     rules: [
-      { l: { RUN: 'on', STOP: 'off' }, m: 'CPU in RUN', a: [] },
-      { l: { RUN: 'off', STOP: 'on' }, m: 'CPU in STOP', a: ['If the STOP was caused by an error, INTF or EXTF is also on'] },
-      { l: { RUN: 'f2', STOP: 'f2' }, m: 'CPU is faulty', a: ['All other LEDs also flash at 2 Hz'] },
-      { l: { RUN: 'f05', STOP: 'on' }, m: 'HOLD caused by a test function', a: [] },
-      {
-        l: { RUN: 'f2', STOP: 'on' },
-        m: 'Cold or warm restart started',
-        a: ['May take a minute or more', 'If the CPU does not go to RUN, there may be an error in the system configuration'],
-      },
-      {
-        l: { RUN: 'off', STOP: 'f2' },
-        m: 'Self-test after unbuffered POWER ON, or memory reset',
-        a: ['The self-test takes at least 10 minutes, longer with a large load memory', 'During the self-test the CPU cannot be accessed'],
-      },
-      { l: { STOP: 'f05' }, m: 'CPU requests a memory reset', a: [] },
-      { l: { RUN: 'f05', STOP: 'f05' }, m: 'Troubleshooting mode', a: [] },
-      { l: { MSTR: 'on' }, m: 'This CPU controls the switched I/O (master)', a: [] },
-      { l: { RACK0: 'on', RACK1: 'off' }, m: 'CPU in rack 0', a: [] },
-      { l: { RACK0: 'off', RACK1: 'on' }, m: 'CPU in rack 1', a: [] },
-      {
-        l: { INTF: 'on' },
-        m: 'Internal error (programming or parameter error)',
-        a: ['Diagnostic buffer: PLC → Module Information'],
-      },
-      { l: { EXTF: 'on' }, m: 'External error (the cause is outside the CPU module)', a: [] },
-      { l: { FRCE: 'on' }, m: 'Force command is active', a: [] },
-      { l: { BUS1F: 'on' }, m: 'Error on the MPI/DP interface', a: [] },
-      { l: { BUS1F: 'fl' }, m: 'DP1: no response from one or more slaves (DP master) / the CPU is not addressed (DP slave)', a: [] },
-      { l: { BUS2F: 'on' }, m: 'Error on the PROFIBUS DP interface', a: [] },
-      { l: { BUS2F: 'fl' }, m: 'DP2: no response from one or more slaves (DP master) / the CPU is not addressed (DP slave)', a: [] },
-      { l: { IFM1F: 'on' }, m: 'Error of synchronization module 1', a: [] },
-      { l: { IFM2F: 'on' }, m: 'Error of synchronization module 2', a: [] },
-      { l: { REDF: 'f05' }, m: 'Linking the CPUs (link-up)', a: [] },
-      { l: { REDF: 'f2' }, m: 'Updating (update)', a: [] },
-      { l: { REDF: 'off' }, m: 'System is redundant, no redundancy error', a: [] },
-      {
-        l: { REDF: 'on' },
-        m: 'System is redundant, but there is an I/O redundancy error',
-        a: ['Failure of a DP master, partial or complete failure of a DP master system', 'Loss of redundancy on a DP slave'],
-      },
+      ...H_RULES,
+      { l: { BUS5F: 'on' }, m: 'Error at the PROFINET interface, or PROFINET IO is configured but not connected', a: [] },
+      { l: { BUS5F: 'fl' }, m: 'PROFINET: one or several devices do not respond', a: [] },
+      { l: { MAINT: 'on' }, m: 'Maintenance required', a: ['Diagnostic buffer: PLC → Module Information'] },
+      ...[1, 2].flatMap((n) => [
+        { l: { ['LINK' + n + ' OK']: 'on' }, m: `The link through sync module ${n} is OK`, a: [] },
+        {
+          l: { ['LINK' + n + ' OK']: 'fl' },
+          m: `The link through sync module ${n} is unreliable, the signal is disturbed`,
+          a: [
+            'Check the connectors and cables, the routing of the fiber optics',
+            'Check whether the sync module works in the other CPU',
+            'If the LED is off, the link is broken or there is too little light: check the same',
+          ],
+        },
+      ]),
     ],
   },
   s71200: {
@@ -12711,10 +12868,20 @@ const DEV = {
         m: 'Error',
         a: [
           'For example: internal CPU error, memory card error, configuration error (modules do not match the project)',
+          'Flashing for only 3 seconds: the error is already gone, for example the clock was reset by a power failure',
           'Read the diagnostic buffer',
         ],
       },
-      { l: { 'STOP/RUN': ['on-y', 'on-g'], MAINT: 'on-y' }, m: 'Maintenance requested', a: [] },
+      {
+        l: { 'STOP/RUN': ['on-y', 'on-g'], MAINT: 'on-y' },
+        m: 'Maintenance requested, an active Force or the battery is due for replacement',
+        a: ['Only a Battery Board has a battery', 'Check the Force table'],
+      },
+      {
+        l: { 'STOP/RUN': 'on-y', ERROR: 'fl-r', MAINT: 'fl-y' },
+        m: 'Unknown or incompatible version of the CPU configuration',
+        a: ['Compare the CPU number and the firmware version with the project'],
+      },
       { l: { 'STOP/RUN': 'on-y', ERROR: 'on-r', MAINT: 'off' }, m: 'Hardware is defective', a: [] },
       { l: { 'STOP/RUN': 'fl-yg', ERROR: 'fl-r', MAINT: 'fl-y' }, m: 'LED test or defective CPU firmware', a: [] },
     ],
@@ -12745,7 +12912,7 @@ const DEV = {
       },
       {
         l: { 'RUN/STOP': 'on-g', ERROR: 'off', MAINT: 'on-y' },
-        m: 'Maintenance demanded, active Force or PROFIenergy pause',
+        m: 'Maintenance demanded, an active Force, a PROFIenergy pause, or the OPC UA server waits for trust lists from GDS Push',
         a: ['Maintenance demanded: check or replace the hardware within a short time', 'Check the Force table'],
       },
       {
@@ -12754,25 +12921,34 @@ const DEV = {
         a: ['Maintenance required: check or replace the hardware in the foreseeable future'],
       },
       { l: { 'RUN/STOP': 'on-y', ERROR: 'off', MAINT: 'fl-y' }, m: 'Firmware update completed successfully', a: [] },
-      { l: { 'RUN/STOP': 'on-y', ERROR: 'off', MAINT: 'off' }, m: 'CPU in STOP', a: [] },
+      {
+        l: { 'RUN/STOP': 'on-y', ERROR: 'off', MAINT: 'off' },
+        m: 'CPU in STOP, or the program stands at a breakpoint',
+        a: ['If STOP-ACTIVE is lit, the CPU was stopped with the STOP button: only the RUN button takes it to RUN'],
+      },
+      {
+        l: { 'RUN/STOP': 'on-y', ERROR: 'fl-r', MAINT: 'off' },
+        m: 'CPU in STOP, a diagnostics event is pending',
+        a: ['Read the cause: CPU display, Diagnostics → Diagnostic buffer, or TIA Portal, Online & diagnostics'],
+      },
       {
         l: { 'RUN/STOP': 'on-y', ERROR: 'fl-r', MAINT: 'fl-y' },
-        m: 'The program on the SIMATIC Memory Card causes an error, or the CPU is faulty',
-        a: [],
+        m: 'The program on the SIMATIC Memory Card causes an error, a firmware update failed, or the CPU is defective',
+        a: ['Read the diagnostic buffer'],
       },
       {
         l: { 'RUN/STOP': 'fl-y', ERROR: 'off', MAINT: 'off' },
-        m: 'CPU performs internal activities in STOP',
+        m: 'The CPU carries out internal activities in STOP or updates the firmware',
         a: ['For example, startup after STOP or loading the program from the SIMATIC Memory Card'],
       },
       {
         l: { 'RUN/STOP': 'fl-yg', ERROR: 'off', MAINT: 'off' },
-        m: 'Startup (transition STOP → RUN) or booting of the CPU after power-up',
+        m: 'Startup: transition STOP → RUN',
         a: [],
       },
       {
         l: { 'RUN/STOP': 'fl-yg', ERROR: 'fl-r', MAINT: 'fl-y' },
-        m: 'LED test at startup or on inserting a module, or the flashing test',
+        m: 'The CPU boots after power on, LED test or insertion of a module',
         a: [],
       },
     ],
@@ -12781,14 +12957,18 @@ const DEV = {
     grp: 'I/O modules',
     name: 'S7-1200 SM',
     sub: 'signal module',
-    x: ['x-ana'],
+    x: ['x-ana12'],
     routes: ['ai-420', 'dio'],
     leds: [
       { k: 'DIAG', c: 'g', s: ['on-g', 'fl-g', 'fl-r'] },
       { k: 'I/O channel', c: 'g', s: ['off', 'on-g', 'fl-r'] },
     ],
     rules: [
-      { l: { DIAG: 'fl-r', 'I/O channel': 'fl-r' }, m: 'Field-side power is off', a: [] },
+      {
+        l: { DIAG: 'fl-r', 'I/O channel': 'fl-r' },
+        m: 'Analog module: the field-side power is off',
+        a: ['Check 24 V at the terminals of the module'],
+      },
       { l: { DIAG: 'fl-g', 'I/O channel': 'off' }, m: 'Module is not configured or an update is in progress', a: [] },
       { l: { DIAG: 'on-g', 'I/O channel': 'on-g' }, m: 'Module is configured, no errors', a: [] },
       { l: { DIAG: 'fl-r' }, m: 'Error', a: [] },
@@ -14910,7 +15090,7 @@ const SCN = {
                   'TIA Portal: Online access > Update accessible devices: the device name must match the PROFINET device name in the project. STEP 7: PLC > Edit Ethernet Node > Browse.',
                   'Assign the name by MAC address: in TIA Portal, Assign device name in the context menu of the device in Network view.',
                   'The IP address of the device is not used by another node.',
-                  'G120: A50010 means an invalid station name, correct p8920 and activate it with p8925 = 2; A08526 means no cyclic exchange, check the name and IP (r61000, r61001).',
+                  'G120: A50010 means an invalid station name, correct p8920, write p8925 = 2, switch the power off and on; A08526 means no cyclic exchange, check the name and IP (r61000, r61001).',
                 ],
               },
             ],
@@ -15461,7 +15641,7 @@ const SCN = {
                 li: [
                   'Fast flashing: no communication with the controller; slow: the fieldbus is configured incorrectly.',
                   'F08501 (PROFINET, setpoint timeout): check the connection and that the controller is in RUN. A01920: cyclic PROFIBUS exchange interrupted.',
-                  'PROFINET: the station name p8920 matches the project, activate a change with p8925 = 2. PROFIBUS: address by the switch or p0918, after a change switch the power off until all LEDs go out.',
+                  'PROFINET: the station name p8920 matches the project, after a change write p8925 = 2, then switch the power off and on. PROFIBUS: address by the switch or p0918, after a change switch the power off until all LEDs go out.',
                   'The telegram p0922 matches the telegram in the controller configuration.',
                 ],
               },
@@ -16089,7 +16269,7 @@ function side() {
           .filter((id) => from[id].grp === g)
           .map(
             (id) =>
-              `<button class="choice" type="button" data-id="${id}" aria-pressed="${id === cur}"><b>${whole(esc(from[id].name))}</b><span>${esc(from[id].sub)}</span></button>`,
+              `<button class="choice" type="button" data-id="${id}" aria-pressed="${id === cur}"><b>${whole(esc(from[id].name))}</b><span>${whole(esc(from[id].sub))}</span></button>`,
           )
           .join('') +
         '</div>',
@@ -17854,7 +18034,7 @@ window.pidApp.start();
 <script>
 /* The site as an installed app: opens without a network, takes a new version in the background */
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-  const sw = navigator.serviceWorker, bar = document.getElementById('newVer'), build = '7cd22e509345';
+  const sw = navigator.serviceWorker, bar = document.getElementById('newVer'), build = 'a5b332734ee0';
   let checked = Date.now();
   bar.querySelector('button').addEventListener('click', () => location.reload()); /* the inputs are saved, nothing is lost */
   /* The page compares its build with the one that is ready for the next start. The event alone is not enough:
