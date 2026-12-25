@@ -2,6 +2,8 @@
 const $ = (id) => document.getElementById(id),
   KEY = 'pid-diag';
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+/* ET 200SP and 155-6 stay in one line */
+const whole = (s) => s.replace(/ET (?=200)/g, 'ET\u00a0').replace(/(\d)-(?=\d)/g, '$1-\u2060');
 const list = (a) => (a?.length ? `<ul>${a.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : '');
 const led = (state, colour) => `<i class="led ${(ST[state]?.[1] ?? '').replace('x', colour)}"></i>`;
 const now = { mode: 'led', dev: null, leds: {}, route: null, ans: {} };
@@ -50,7 +52,7 @@ function side() {
           .filter((id) => from[id].grp === g)
           .map(
             (id) =>
-              `<button class="choice" type="button" data-id="${id}" aria-pressed="${id === cur}"><b>${esc(from[id].name)}</b><span>${esc(from[id].sub)}</span></button>`,
+              `<button class="choice" type="button" data-id="${id}" aria-pressed="${id === cur}"><b>${whole(esc(from[id].name))}</b><span>${esc(from[id].sub)}</span></button>`,
           )
           .join('') +
         '</div>',

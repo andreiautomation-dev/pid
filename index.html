@@ -40,9 +40,6 @@ try { if (document.documentElement.lang === 'ru' && localStorage.getItem('pid-la
 @font-face { font-family: 'IBM Plex Sans'; font-style: normal; font-weight: 600; font-display: swap; src: url(fonts/Sans400-cyrillic.woff2) format('woff2'); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
 @font-face { font-family: 'IBM Plex Sans'; font-style: normal; font-weight: 600; font-display: swap; src: url(fonts/Sans400-greek.woff2) format('woff2'); unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF; }
 @font-face { font-family: 'IBM Plex Sans'; font-style: normal; font-weight: 600; font-display: swap; src: url(fonts/Sans400-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-@font-face { font-family: 'IBM Plex Sans Condensed'; font-style: normal; font-weight: 500; font-display: swap; src: url(fonts/SansCondensed500-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-@font-face { font-family: 'IBM Plex Sans Condensed'; font-style: normal; font-weight: 600; font-display: swap; src: url(fonts/SansCondensed600-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-@font-face { font-family: 'IBM Plex Sans Condensed'; font-style: normal; font-weight: 700; font-display: swap; src: url(fonts/SansCondensed700-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 .newver { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(76px + env(safe-area-inset-bottom, 0px)); z-index: 20; display: flex; gap: 12px; align-items: center; background: var(--card); color: var(--ink); border: 1px solid var(--accent); border-radius: 8px; padding: 8px 8px 8px 14px; box-shadow: 0 6px 24px rgb(0 0 0 / .3); width: max-content; max-width: calc(100vw - 32px); }
 .newver[hidden] { display: none; }
 </style>
@@ -70,7 +67,6 @@ try { if (document.documentElement.lang === 'ru' && localStorage.getItem('pid-la
   --s4: #8a3fbf;
   --s5: #b8860b;
   --s6: #d0347a;
-  --f-display: 'IBM Plex Sans Condensed', 'Arial Narrow', 'Roboto Condensed', sans-serif;
   --f-body: 'IBM Plex Sans', 'Segoe UI', Roboto, Arial, sans-serif;
   --f-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Consolas, monospace;
 }
@@ -167,7 +163,7 @@ h1,
 h2,
 h3,
 h4 {
-  font-family: var(--f-display);
+  font-family: var(--f-body);
   text-wrap: balance;
   line-height: 1.2;
   margin: 0;
@@ -185,7 +181,8 @@ h3 {
   font-size: 1.2rem;
   font-weight: 600;
 }
-h4 {
+h4,
+h3.sub {
   font-size: 1rem;
   font-weight: 600;
 }
@@ -287,7 +284,7 @@ nav.toc a {
   margin: 2px;
 }
 #where {
-  font: 600 1.2rem var(--f-display);
+  font: 600 1.2rem var(--f-body);
   padding-left: 8px;
 }
 :root[data-view='home'] #homeBtn,
@@ -510,7 +507,7 @@ td {
   vertical-align: top;
 }
 th {
-  font-family: var(--f-display);
+  font-family: var(--f-body);
   font-weight: 600;
   background: var(--soft);
   white-space: nowrap;
@@ -663,6 +660,7 @@ label.fl {
   gap: 3px;
   font-size: 0.8rem;
   color: var(--muted);
+  text-align: center;
 }
 label.fl > input {
   align-self: end;
@@ -680,6 +678,7 @@ label.fl :is(input, textarea) {
   border-radius: 5px;
   background: var(--paper);
   color: var(--ink);
+  text-align: center;
   font-variant-numeric: tabular-nums;
 }
 label.fl input:disabled {
@@ -833,7 +832,8 @@ pre.code {
   gap: 2px;
 }
 .choice b {
-  font-family: var(--f-display);
+  text-wrap: pretty;
+  font-family: var(--f-body);
   font-size: 1rem;
   font-weight: 600;
 }
@@ -957,7 +957,7 @@ details.acc > summary {
   justify-content: space-between;
   align-items: center;
   gap: 12px;
-  font-family: var(--f-display);
+  font-family: var(--f-body);
   font-weight: 600;
   font-size: 1.1rem;
 }
@@ -1100,6 +1100,11 @@ select {
   padding: 10px max(16px, env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px))
     max(16px, env(safe-area-inset-left, 0px));
   font: 500 0.8rem var(--f-mono);
+}
+#mbarTxt {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 14px;
 }
 .mbar .btn {
   text-decoration: none;
@@ -1577,7 +1582,7 @@ select.usel {
 }
 .tile b {
   margin-top: auto;
-  font: 600 min(1.15rem, 3.6vw) / 1.2 var(--f-display);
+  font: 600 min(1.15rem, 3.6vw) / 1.2 var(--f-body);
 }
 .tile span {
   text-wrap: pretty;
@@ -1717,9 +1722,17 @@ select.usel {
 .unit:has(input:not([hidden])) {
   grid-template-columns: minmax(0, 1fr) 28px;
 }
+.sig3 .unit {
+  grid-template-rows: auto 1fr;
+  padding-bottom: 3px; /* the third, empty row of a field */
+}
 .unit label.fl {
   display: block;
   grid-column: 1 / -1;
+}
+.sig3 .unit label.fl {
+  display: grid;
+  grid-template-rows: auto;
 }
 .unit input {
   min-width: 0;
@@ -1833,10 +1846,6 @@ select.usel {
   white-space: nowrap;
   text-overflow: ellipsis;
 }
-#signal :is(.fl, .fl input),
-.duo :is(.fl, input, textarea) {
-  text-align: center;
-}
 /* Results that are only read: a caption above a number, as at the fields */
 .outs {
   display: grid;
@@ -1913,7 +1922,6 @@ select.usel {
 .loads input[aria-invalid='true'] {
   border-color: var(--bad);
 }
-.slim :is(.fl, .fl input),
 #sSay {
   text-align: center;
 }
@@ -2015,7 +2023,7 @@ select.usel {
 }
 .choices.five > .choice {
   padding: 9px 2px;
-  font: 600 1rem var(--f-display);
+  font: 600 1rem var(--f-body);
   text-align: center;
 }
 .choices.eight {
@@ -2072,6 +2080,9 @@ select.usel {
 .errs b small {
   font-weight: 400;
   font-size: 0.72rem;
+}
+.errs p {
+  text-wrap: pretty;
 }
 .errs p + p {
   color: var(--muted);
@@ -3014,7 +3025,7 @@ window.addEventListener('error', function (e) {
             </div>
             <p class="note">Фото отправляется Claude от вашей учётной записи. Лучше всего распознаётся снимок, где видны обе кривые (выход и PV) и подписи осей.</p>
           </div>
-          <p class="hint">В ручном режиме измените выход ступенькой на 5–10 % и дождитесь, пока PV установится. Удобнее вводить значения в % шкалы.</p>
+          <p class="hint">В ручном режиме измените выход ступенькой на 5–10 % и дождитесь, пока PV установится. Удобнее вводить значения в % шкалы.</p>
           <div class="pairs">
             <span class="plabel">Выход</span>
             <label class="fl" for="u0">было<input type="text" inputmode="decimal" autocomplete="off" id="u0" value="40" data-step="1"></label>
@@ -3025,9 +3036,9 @@ window.addEventListener('error', function (e) {
           </div>
           <p class="hint">Найдите на тренде, через сколько <select class="usel" aria-label="Единицы времени"><option value="s">секунд</option><option value="min">минут</option><option value="h">часов</option></select> после ступеньки PV достигла этих значений:</p>
           <div class="pairs">
-            <span class="plabel"><b class="mono" id="lvl28">—</b><small>PV на 28 % пути</small></span>
+            <span class="plabel"><b class="mono" id="lvl28">—</b><small>PV на 28 % пути</small></span>
             <label class="fl span2" for="idT28">через<input type="text" inputmode="decimal" autocomplete="off" id="idT28" value="5,33" data-step="0.1"></label>
-            <span class="plabel"><b class="mono" id="lvl63">—</b><small>PV на 63 % пути</small></span>
+            <span class="plabel"><b class="mono" id="lvl63">—</b><small>PV на 63 % пути</small></span>
             <label class="fl span2" for="idT63">через<input type="text" inputmode="decimal" autocomplete="off" id="idT63" value="12" data-step="0.1"></label>
           </div>
           <div class="derived" id="idOut"></div>
@@ -3043,7 +3054,7 @@ window.addEventListener('error', function (e) {
         </div>
 
         <div id="srcLvl" class="grid" style="gap:10px" hidden>
-          <p class="hint">Уровень сам не останавливается. В ручном режиме дождитесь, пока он стоит, сместите выход на 5–10 % и засеките, как меняется уровень. Время в <select class="usel" aria-label="Единицы времени"><option value="s">секундах</option><option value="min">минутах</option><option value="h">часах</option></select>.</p>
+          <p class="hint">Уровень сам не останавливается. В ручном режиме дождитесь, пока он стоит, сместите выход на 5–10 % и засеките, как меняется уровень. Время в <select class="usel" aria-label="Единицы времени"><option value="s">секундах</option><option value="min">минутах</option><option value="h">часах</option></select>.</p>
           <div class="pairs">
             <span class="plabel">Выход, %</span>
             <label class="fl" for="lvU0">было<input type="text" inputmode="decimal" autocomplete="off" id="lvU0" value="50" data-step="1"></label>
@@ -3158,8 +3169,8 @@ window.addEventListener('error', function (e) {
         <h4>После включения</h4>
         <ul>
           <li>Переключитесь в автомат и измените уставку на небольшую величину. Посмотрите на ответ.</li>
-          <li>Раскачивается быстро — уменьшите K<sub>p</sub> на 30 %. Медленно «плавает» — увеличьте T<sub>i</sub> в 1,5 раза.</li>
-          <li>Слишком вяло — выберите цель «Быстро» или увеличьте K<sub>p</sub> на 20 %.</li>
+          <li>Раскачивается быстро — уменьшите K<sub>p</sub> на 30 %. Медленно «плавает» — увеличьте T<sub>i</sub> в 1,5 раза.</li>
+          <li>Слишком вяло — выберите цель «Быстро» или увеличьте K<sub>p</sub> на 20 %.</li>
           <li>Другие проблемы ищите в таблице <a href="#symptoms">«Если что-то не так»</a> в справочнике.</li>
         </ul>
       </div>
@@ -3198,7 +3209,7 @@ window.addEventListener('error', function (e) {
         <tbody>
           <tr><td>Регулируемая величина</td><td class="f">PV, Process Value, X</td><td>Измеренное значение: температура, давление, уровень</td></tr>
           <tr><td>Уставка</td><td class="f">SP, Setpoint, W</td><td>Значение, которое регулятор должен поддерживать</td></tr>
-          <tr><td>Выход регулятора</td><td class="f">OP, CV, MV, Y, Output</td><td>Сигнал на исполнительный механизм, обычно 0–100 %</td></tr>
+          <tr><td>Выход регулятора</td><td class="f">OP, CV, MV, Y, Output</td><td>Сигнал на исполнительный механизм, обычно 0–100 %</td></tr>
           <tr><td>Рассогласование</td><td class="f">e, Error, E</td><td>Разница между уставкой и PV</td></tr>
           <tr><td>Коэффициент усиления</td><td class="f">K<sub>p</sub>, K<sub>c</sub>, Gain, K<sub>R</sub></td><td>Сила пропорциональной части</td></tr>
           <tr><td>Зона пропорциональности</td><td class="f">PB, Xp</td><td>PB = 100 / K<sub>p</sub>, %: на сколько процентов шкалы должна измениться PV, чтобы выход прошёл весь диапазон</td></tr>
@@ -3206,7 +3217,7 @@ window.addEventListener('error', function (e) {
           <tr><td>Интегральный коэффициент</td><td class="f">K<sub>i</sub>, repeats/min</td><td>K<sub>i</sub> = K<sub>p</sub>/T<sub>i</sub>; «повторы в минуту» = 1/T<sub>i</sub>[мин]</td></tr>
           <tr><td>Время дифференцирования</td><td class="f">T<sub>d</sub>, T<sub>v</sub>, Rate, TD</td><td>Сила производной части; T<sub>v</sub> — немецкое обозначение</td></tr>
           <tr><td>Запаздывание</td><td class="f">L, θ, τ<sub>d</sub>, Dead time</td><td>Время от изменения выхода до начала реакции PV</td></tr>
-          <tr><td>Постоянная времени</td><td class="f">T, τ, Time constant</td><td>Время от начала реакции до 63 % нового значения</td></tr>
+          <tr><td>Постоянная времени</td><td class="f">T, τ, Time constant</td><td>Время от начала реакции до 63 % нового значения</td></tr>
           <tr><td>Модель FOPDT</td><td class="f">K·e<sup>−Ls</sup>/(Ts+1)</td><td>Апериодическое звено с запаздыванием: основа большинства методов настройки</td></tr>
           <tr><td>Режимы</td><td class="f">MAN, AUTO, CAS</td><td>Ручной, автоматический, каскадный (уставка приходит от другого регулятора)</td></tr>
           <tr><td>Интегральное насыщение</td><td class="f">Windup, anti-windup</td><td>Накопление интеграла, когда выход упёрся в предел, и защита от него</td></tr>
@@ -3240,7 +3251,7 @@ window.addEventListener('error', function (e) {
   <div class="tw"><table>
     <thead><tr><th>Параметр в ПЛК</th><th>Как перевести</th><th>Пример</th></tr></thead>
     <tbody>
-      <tr><td>Зона пропорциональности PB, %</td><td class="f">PB = 100 / K<sub>p</sub></td><td>K<sub>p</sub> = 2 → PB = 50 %</td></tr>
+      <tr><td>Зона пропорциональности PB, %</td><td class="f">PB = 100 / K<sub>p</sub></td><td>K<sub>p</sub> = 2 → PB = 50 %</td></tr>
       <tr><td>T<sub>i</sub> в минутах</td><td class="f">T<sub>i</sub>[мин] = T<sub>i</sub>[с] / 60</td><td>90 с → 1,5 мин</td></tr>
       <tr><td>Интеграл «повторов в минуту» (repeats/min)</td><td class="f">R = 1 / T<sub>i</sub>[мин]</td><td>T<sub>i</sub> = 2 мин → 0,5 повт./мин</td></tr>
       <tr><td>K<sub>i</sub> в 1/с при дискретной реализации</td><td class="f">K<sub>i</sub>·T<sub>s</sub> — приращение за такт</td><td>Проверьте, умножает ли библиотека на T<sub>s</sub> сама</td></tr>
@@ -3315,7 +3326,7 @@ window.addEventListener('error', function (e) {
           </tbody>
         </table></div>
         <div class="block-formula">K<sub>p</sub>[%/%] = K<sub>p</sub>[%/ед.] · (верх шкалы − низ шкалы) / 100</div>
-        <p class="note">Пример: K<sub>p</sub> = 1,5 % на °C, шкала 0…200 °C. Для CTRL_PID нужно ввести 1,5 · 200 / 100 = 3.</p>
+        <p class="note">Пример: K<sub>p</sub> = 1,5 % на °C, шкала 0…200 °C. Для CTRL_PID нужно ввести 1,5 · 200 / 100 = 3.</p>
       </div>
       <div class="card">
         <div class="code-head">
@@ -3416,16 +3427,16 @@ window.addEventListener('error', function (e) {
       <div class="tw"><table>
         <thead><tr><th>Цель</th><th>Тип</th><th>K<sub>p</sub></th><th>T<sub>i</sub></th><th>T<sub>d</sub></th></tr></thead>
         <tbody>
-          <tr><td rowspan="3">Уставка, 0 %</td><td>P</td><td class="f">0,3/a</td><td>∞</td><td>—</td></tr>
+          <tr><td rowspan="3">Уставка, 0 %</td><td>P</td><td class="f">0,3/a</td><td>∞</td><td>—</td></tr>
           <tr><td>PI</td><td class="f">0,35/a</td><td class="f">1,2·T</td><td>—</td></tr>
           <tr><td>PID</td><td class="f">0,6/a</td><td class="f">T</td><td class="f">0,5·L</td></tr>
-          <tr><td rowspan="3">Уставка, 20 %</td><td>P</td><td class="f">0,7/a</td><td>∞</td><td>—</td></tr>
+          <tr><td rowspan="3">Уставка, 20 %</td><td>P</td><td class="f">0,7/a</td><td>∞</td><td>—</td></tr>
           <tr><td>PI</td><td class="f">0,6/a</td><td class="f">T</td><td>—</td></tr>
           <tr><td>PID</td><td class="f">0,95/a</td><td class="f">1,4·T</td><td class="f">0,47·L</td></tr>
-          <tr><td rowspan="3">Возмущение, 0 %</td><td>P</td><td class="f">0,3/a</td><td>∞</td><td>—</td></tr>
+          <tr><td rowspan="3">Возмущение, 0 %</td><td>P</td><td class="f">0,3/a</td><td>∞</td><td>—</td></tr>
           <tr><td>PI</td><td class="f">0,6/a</td><td class="f">4·L</td><td>—</td></tr>
           <tr><td>PID</td><td class="f">0,95/a</td><td class="f">2,4·L</td><td class="f">0,42·L</td></tr>
-          <tr><td rowspan="3">Возмущение, 20 %</td><td>P</td><td class="f">0,7/a</td><td>∞</td><td>—</td></tr>
+          <tr><td rowspan="3">Возмущение, 20 %</td><td>P</td><td class="f">0,7/a</td><td>∞</td><td>—</td></tr>
           <tr><td>PI</td><td class="f">0,7/a</td><td class="f">2,3·L</td><td>—</td></tr>
           <tr><td>PID</td><td class="f">1,2/a</td><td class="f">2·L</td><td class="f">0,42·L</td></tr>
         </tbody>
@@ -3504,8 +3515,8 @@ window.addEventListener('error', function (e) {
       <tr><td>Есть шаговый тест, нужен надёжный PI</td><td><b>SIMC, τ<sub>c</sub> = L</b></td><td>Простые формулы, хорошее подавление возмущений, M<sub>s</sub> ≈ 1,6</td></tr>
       <tr><td>Нужен PID общего назначения</td><td><b>AMIGO</b> или <b>IMC</b> при λ ≈ L</td><td>Оптимизирован под ограничение робастности</td></tr>
       <tr><td>Модели нет, есть возможность раскачать контур</td><td><b>Релейный тест + Тирес–Люйбен</b></td><td>Безопасный эксперимент, умеренные коэффициенты</td></tr>
-      <tr><td>Нужна быстрая грубая отправная точка</td><td><b>Циглер–Никольс</b>, затем ослабить K<sub>p</sub> на 30–50 %</td><td>Агрессивен, но даёт порядок величин</td></tr>
-      <tr><td>Важно отсутствие перерегулирования (дозирование, давление)</td><td><b>CHR 0 %</b>, IMC с большим λ, вес уставки b &lt; 1</td><td>Апериодический ответ на уставку</td></tr>
+      <tr><td>Нужна быстрая грубая отправная точка</td><td><b>Циглер–Никольс</b>, затем ослабить K<sub>p</sub> на 30–50 %</td><td>Агрессивен, но даёт порядок величин</td></tr>
+      <tr><td>Важно отсутствие перерегулирования (дозирование, давление)</td><td><b>CHR 0 %</b>, IMC с большим λ, вес уставки b &lt; 1</td><td>Апериодический ответ на уставку</td></tr>
       <tr><td>Главное — подавление возмущений</td><td><b>CHR «возмущение»</b>, SIMC, AMIGO</td><td>Короче T<sub>i</sub>, сильнее интеграл</td></tr>
       <tr><td>Большое запаздывание (L &gt; T)</td><td><b>PI по SIMC или IMC</b>, предиктор Смита</td><td>D почти не помогает, ZN и CC неустойчивы</td></tr>
       <tr><td>Уровень, интегрирующий объект</td><td><b>SIMC для интегрирующих</b>, P/PI с большим T<sub>i</sub> для усредняющего уровня</td><td>Обычные формулы для FOPDT здесь неприменимы</td></tr>
@@ -3521,7 +3532,7 @@ window.addEventListener('error', function (e) {
         <div class="card">
           <h4>Тест и модель</h4>
           <ol class="steps">
-            <li><div>В ручном режиме создайте небаланс: измените выход на Δu (3–10 %).</div></li>
+            <li><div>В ручном режиме создайте небаланс: измените выход на Δu (3–10 %).</div></li>
             <li><div>Измерьте наклон PV: скорость изменения ΔPV/Δt.</div></li>
             <li><div>k′ = (ΔPV/Δt) / Δu — усиление интегрирующего объекта, в 1/с или 1/мин.</div></li>
             <li><div>L — время от ступеньки до начала изменения наклона.</div></li>
@@ -3537,7 +3548,7 @@ window.addEventListener('error', function (e) {
         </div>
       </div>
       <p><a class="btn" href="#tune" id="toLvl">Посчитать для своего бака</a></p>
-      <div class="callout info"><b>Пример.</b> Допустимо отклонение уровня ±20 %, скачки притока до 10 %: K<sub>p</sub> = 10/20 = 0,5. При k′ = 0,01 1/с получаем T<sub>i</sub> = 4/(0,01·0,5) = 800 с ≈ 13 мин.</div>
+      <div class="callout info"><b>Пример.</b> Допустимо отклонение уровня ±20 %, скачки притока до 10 %: K<sub>p</sub> = 10/20 = 0,5. При k′ = 0,01 1/с получаем T<sub>i</sub> = 4/(0,01·0,5) = 800 с ≈ 13 мин.</div>
       <div class="callout">У интегрирующего объекта нельзя уменьшать T<sub>i</sub> без оглядки на K<sub>p</sub>: при K<sub>p</sub>·T<sub>i</sub> &lt; 4/k′ появляются медленные незатухающие колебания. Если уровень «плавает» с большим периодом, увеличьте T<sub>i</sub> или K<sub>p</sub>. Для усредняющего уровня допустим и чистый P-регулятор: небольшое смещение уровня не важно, а расход на выходе меняется плавнее всего.</div>
     </div></details>
     <details class="acc"><summary><span>Типовые контуры и их особенности<small>Расход, давление, уровень, температура, pH, двигатели, анализаторы</small></span></summary><div class="acc-body">
@@ -3576,14 +3587,14 @@ window.addEventListener('error', function (e) {
     <details class="acc"><summary><span>Клапан и исполнительный механизм<small>Характеристика, залипание, позиционер, нормально открытый и закрытый</small></span></summary><div class="acc-body">
 
       <div class="grid g2">
-        <div class="card"><h4>Рабочий диапазон и размер</h4><p>В нормальном режиме клапан должен работать в пределах 10–90 % хода. У краёв управляемость теряется. Завышенный по размеру клапан всё время работает почти закрытым: усиление там большое, а точность низкая.</p></div>
+        <div class="card"><h4>Рабочий диапазон и размер</h4><p>В нормальном режиме клапан должен работать в пределах 10–90 % хода. У краёв управляемость теряется. Завышенный по размеру клапан всё время работает почти закрытым: усиление там большое, а точность низкая.</p></div>
         <div class="card"><h4>Характеристика</h4><p>Линейная — расход пропорционален ходу. Равнопроцентная — каждый процент хода меняет расход на одинаковую долю, поэтому усиление растёт с открытием. Реальная характеристика зависит от доли перепада на клапане (авторитета). Если усиление сильно меняется по ходу, настраивайте по наибольшему усилению или линеаризуйте выход таблицей.</p></div>
-        <div class="card"><h4>Залипание и люфт</h4><p>Признак залипания — устойчивые автоколебания: выход регулятора медленно «пилит» треугольником, а PV меняется ступеньками. Изменением коэффициентов это не лечится.</p><p><b>Тест:</b> в ручном режиме подавайте шаги выхода по 0,5–1 % вверх, затем вниз. Если на мелкие шаги PV не реагирует, а потом прыгает, клапан залипает. Нужны ремонт, смена набивки или позиционер.</p></div>
-        <div class="card"><h4>Позиционер</h4><p>Позиционер точно ставит шток по сигналу и снижает влияние трения. Проверка: подайте 25, 50 и 75 % — фактическое положение должно совпадать с точностью до 1–2 %. Внутренний контур позиционера должен быть намного быстрее основного контура.</p></div>
+        <div class="card"><h4>Залипание и люфт</h4><p>Признак залипания — устойчивые автоколебания: выход регулятора медленно «пилит» треугольником, а PV меняется ступеньками. Изменением коэффициентов это не лечится.</p><p><b>Тест:</b> в ручном режиме подавайте шаги выхода по 0,5–1 % вверх, затем вниз. Если на мелкие шаги PV не реагирует, а потом прыгает, клапан залипает. Нужны ремонт, смена набивки или позиционер.</p></div>
+        <div class="card"><h4>Позиционер</h4><p>Позиционер точно ставит шток по сигналу и снижает влияние трения. Проверка: подайте 25, 50 и 75 % — фактическое положение должно совпадать с точностью до 1–2 %. Внутренний контур позиционера должен быть намного быстрее основного контура.</p></div>
         <div class="card"><h4>Нормально открытый и закрытый</h4><p>Положение при потере сигнала или воздуха (НО/НЗ, fail-open/fail-closed) выбирают по безопасности процесса. Если у клапана «сигнал ↑ → закрытие», знак объекта для регулятора меняется: учитывайте это при выборе инверсии или инвертируйте выход.</p></div>
-        <div class="card"><h4>Частотный привод вместо клапана</h4><p>Насос или вентилятор с частотником обычно работает быстрее и почти без люфта. Но у центробежного насоса расход и напор нелинейно зависят от частоты, а ниже 20–30 % частоты подача может прекратиться.</p></div>
+        <div class="card"><h4>Частотный привод вместо клапана</h4><p>Насос или вентилятор с частотником обычно работает быстрее и почти без люфта. Но у центробежного насоса расход и напор нелинейно зависят от частоты, а ниже 20–30 % частоты подача может прекратиться.</p></div>
       </div>
-    <div class="ggrid one"><figure class="gcard"><h4>Характеристики регулирующего клапана</h4><div class="gfx" data-g="valve"></div><div class="glegend"><span><i class="sw sw-c3"></i>равнопроцентная</span><span><i class="sw sw-pv"></i>линейная</span><span><i class="sw sw-c2"></i>быстрого открытия</span></div><figcaption>Линейная: расход пропорционален ходу. Равнопроцентная (R = 50): усиление растёт с открытием, на малых открытиях клапан работает мягко. Быстрого открытия: основной расход в первых 30–40 % хода, для регулирования подходит плохо.</figcaption></figure></div>
+    <div class="ggrid one"><figure class="gcard"><h4>Характеристики регулирующего клапана</h4><div class="gfx" data-g="valve"></div><div class="glegend"><span><i class="sw sw-c3"></i>равнопроцентная</span><span><i class="sw sw-pv"></i>линейная</span><span><i class="sw sw-c2"></i>быстрого открытия</span></div><figcaption>Линейная: расход пропорционален ходу. Равнопроцентная (R = 50): усиление растёт с открытием, на малых открытиях клапан работает мягко. Быстрого открытия: основной расход в первых 30–40 % хода, для регулирования подходит плохо.</figcaption></figure></div>
     </div></details>
     <details class="acc"><summary><span>Фильтрация сигнала и такт опроса<small>Как убрать шум и не раскачать контур</small></span></summary><div class="acc-body">
 
@@ -3678,18 +3689,18 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
   <div class="grid g3">
     <div class="card"><h4>Каскадное</h4><p>Внутренний контур (например, расход пара) подавляет свои возмущения раньше, чем они дойдут до основной величины (температуры). Внутренний контур должен быть в 3–5 раз быстрее. Настройка идёт изнутри наружу; внутренний контур при этом часто P или PI с высоким K<sub>p</sub>.</p></div>
     <div class="card"><h4>Упреждение (feedforward)</h4><p>Измеряемое возмущение компенсируется до того, как оно повлияет на PV: u<sub>ff</sub> = −(G<sub>d</sub>/G<sub>p</sub>)·d. Обычно достаточно статического коэффициента и звена опережения/запаздывания. ПИД при этом дорабатывает остаток.</p></div>
-    <div class="card"><h4>Предиктор Смита</h4><p>Для объектов с L &gt; T. Модель без запаздывания выносится в обратную связь, и регулятор настраивается как для объекта без запаздывания. Требует точной оценки L: ошибка в 20–30 % уже заметно ухудшает работу.</p></div>
+    <div class="card"><h4>Предиктор Смита</h4><p>Для объектов с L &gt; T. Модель без запаздывания выносится в обратную связь, и регулятор настраивается как для объекта без запаздывания. Требует точной оценки L: ошибка в 20–30 % уже заметно ухудшает работу.</p></div>
     <div class="card"><h4>Адаптация по нагрузке</h4><p>Таблица K<sub>p</sub>, T<sub>i</sub>, T<sub>d</sub> по рабочей точке: нагрузке, расходу, положению клапана. Между точками коэффициенты интерполируются. Это классическое решение для нелинейных клапанов и pH.</p></div>
     <div class="card"><h4>Соотношение и выбор (override)</h4><p>Регулятор соотношения поддерживает пропорцию потоков. Селекторы min/max переключают управление между регуляторами при выходе за ограничения. Каждому регулятору нужен свой anti-windup с внешней обратной связью.</p></div>
     <div class="card"><h4>Когда ПИД недостаточно</h4><p>Сильная взаимосвязь многих переменных, ограничения и экономическая оптимизация — тогда переходят к MPC (прогнозирующее управление). Но и под MPC почти всегда работают хорошо настроенные ПИД-контуры.</p></div>
-  <div class="card"><h4>Разделённый диапазон (split range)</h4><p>Один выход регулятора управляет двумя исполнительными механизмами: например, 0–50 % открывает охлаждение, 50–100 % — нагрев. Усиление объекта в двух половинах обычно разное, поэтому настраивайте по худшей половине или переключайте коэффициенты. В середине оставляют небольшую мёртвую зону или перекрытие, чтобы клапаны не работали друг против друга.</p></div>
+  <div class="card"><h4>Разделённый диапазон (split range)</h4><p>Один выход регулятора управляет двумя исполнительными механизмами: например, 0–50 % открывает охлаждение, 50–100 % — нагрев. Усиление объекта в двух половинах обычно разное, поэтому настраивайте по худшей половине или переключайте коэффициенты. В середине оставляют небольшую мёртвую зону или перекрытие, чтобы клапаны не работали друг против друга.</p></div>
   </div>
 
     </div></details>
     <h3 class="acc-group">На объекте</h3>
     <details class="acc"><summary><span>Пять правил настройки<small>Короткие правила, которые экономят время на объекте</small></span></summary><div class="acc-body">
 <ol class="steps">
-        <li><div>Меняйте один коэффициент за раз: K<sub>p</sub> шагами по 20–30 %, T<sub>i</sub> — в 1,5 раза.</div></li>
+        <li><div>Меняйте один коэффициент за раз: K<sub>p</sub> шагами по 20–30 %, T<sub>i</sub> — в 1,5 раза.</div></li>
         <li><div>Проверяйте и смену уставки, и реакцию на возмущение.</div></li>
         <li><div>Если выход упирается в предел, нужна защита от насыщения интеграла (anti-windup).</div></li>
         <li><div>Производную берите по измерению, а не по ошибке, и всегда с фильтром.</div></li>
@@ -3698,13 +3709,13 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
     </div></details>
     <details class="acc"><summary><span>Как выглядит тренд: типовые картины<small>Узнайте проблему по форме кривых PV и выхода</small></span></summary><div class="acc-body">
 <p>Сверху — PV и уставка, снизу — выход регулятора. Ступенька уставки в начале, на большинстве графиков потом возмущение.</p>
-<div class="ggrid"><figure class="gcard"><h4>Хорошая настройка</h4><div class="gfx" data-g="good"></div><div class="glegend"><span><i class="sw sw-pv"></i>PV</span><span><i class="sw sw-sp"></i>уставка</span><span><i class="sw sw-u"></i>выход OP</span></div><figcaption>PV выходит на уставку быстро, с небольшим перерегулированием или без него. После возмущения быстро возвращается. Выход меняется плавно.</figcaption></figure><figure class="gcard"><h4>Слишком большой K<sub>p</sub></h4><div class="gfx" data-g="highkp"></div><div class="glegend"><span><i class="sw sw-pv"></i>PV</span><span><i class="sw sw-sp"></i>уставка</span><span><i class="sw sw-u"></i>выход OP</span></div><figcaption>Быстрые затухающие колебания с периодом около P<sub>u</sub>, выход «мечется». <b>Что делать:</b> уменьшить K<sub>p</sub> на 30–50 %.</figcaption></figure><figure class="gcard"><h4>Слишком сильный интеграл</h4><div class="gfx" data-g="strongi"></div><div class="glegend"><span><i class="sw sw-pv"></i>PV</span><span><i class="sw sw-sp"></i>уставка</span><span><i class="sw sw-u"></i>выход OP</span></div><figcaption>Медленные плавные колебания с большим периодом, PV и выход сдвинуты по фазе. <b>Что делать:</b> увеличить T<sub>i</sub> в 1,5–2 раза.</figcaption></figure><figure class="gcard"><h4>Вялая настройка</h4><div class="gfx" data-g="slow"></div><div class="glegend"><span><i class="sw sw-pv"></i>PV</span><span><i class="sw sw-sp"></i>уставка</span><span><i class="sw sw-u"></i>выход OP</span></div><figcaption>PV медленно ползёт к уставке, возмущение отрабатывается долго. <b>Что делать:</b> увеличить K<sub>p</sub>, затем уменьшить T<sub>i</sub>.</figcaption></figure><figure class="gcard"><h4>Интегральное насыщение</h4><div class="gfx" data-g="windup"></div><div class="glegend"><span><i class="sw sw-pv"></i>без anti-windup</span><span><i class="sw sw-faint"></i>с anti-windup</span><span><i class="sw sw-u"></i>выход</span></div><figcaption>Выход упёрся в предел, интеграл продолжает копиться — большое перерегулирование и долгий выход из насыщения. Бледные линии — то же с anti-windup. <b>Что делать:</b> включить anti-windup.</figcaption></figure><figure class="gcard"><h4>Залипание клапана</h4><div class="gfx" data-g="stick"></div><div class="glegend"><span><i class="sw sw-pv"></i>PV</span><span><i class="sw sw-u"></i>выход</span><span><i class="sw sw-faint"></i>положение клапана</span></div><figcaption>Контур в установившемся режиме, но не успокаивается: выход регулятора «пилит» треугольником, клапан (бледная линия) двигается рывками, PV колеблется почти прямоугольно. <b>Что делать:</b> проверить клапан, коэффициентами не лечится.</figcaption></figure><figure class="gcard"><h4>Шум и большая производная</h4><div class="gfx" data-g="noise"></div><div class="glegend"><span><i class="sw sw-pv"></i>PV</span><span><i class="sw sw-u"></i>выход с D</span><span><i class="sw sw-faint"></i>выход без D</span></div><figcaption>При шумном измерении большая D превращает выход в «щётку» — клапан изнашивается. Бледная линия — выход PI без D. <b>Что делать:</b> фильтр PV, меньше T<sub>d</sub> или N, либо PI.</figcaption></figure></div>
+<div class="ggrid"><figure class="gcard"><h4>Хорошая настройка</h4><div class="gfx" data-g="good"></div><div class="glegend"><span><i class="sw sw-pv"></i>PV</span><span><i class="sw sw-sp"></i>уставка</span><span><i class="sw sw-u"></i>выход OP</span></div><figcaption>PV выходит на уставку быстро, с небольшим перерегулированием или без него. После возмущения быстро возвращается. Выход меняется плавно.</figcaption></figure><figure class="gcard"><h4>Слишком большой K<sub>p</sub></h4><div class="gfx" data-g="highkp"></div><div class="glegend"><span><i class="sw sw-pv"></i>PV</span><span><i class="sw sw-sp"></i>уставка</span><span><i class="sw sw-u"></i>выход OP</span></div><figcaption>Быстрые затухающие колебания с периодом около P<sub>u</sub>, выход «мечется». <b>Что делать:</b> уменьшить K<sub>p</sub> на 30–50 %.</figcaption></figure><figure class="gcard"><h4>Слишком сильный интеграл</h4><div class="gfx" data-g="strongi"></div><div class="glegend"><span><i class="sw sw-pv"></i>PV</span><span><i class="sw sw-sp"></i>уставка</span><span><i class="sw sw-u"></i>выход OP</span></div><figcaption>Медленные плавные колебания с большим периодом, PV и выход сдвинуты по фазе. <b>Что делать:</b> увеличить T<sub>i</sub> в 1,5–2 раза.</figcaption></figure><figure class="gcard"><h4>Вялая настройка</h4><div class="gfx" data-g="slow"></div><div class="glegend"><span><i class="sw sw-pv"></i>PV</span><span><i class="sw sw-sp"></i>уставка</span><span><i class="sw sw-u"></i>выход OP</span></div><figcaption>PV медленно ползёт к уставке, возмущение отрабатывается долго. <b>Что делать:</b> увеличить K<sub>p</sub>, затем уменьшить T<sub>i</sub>.</figcaption></figure><figure class="gcard"><h4>Интегральное насыщение</h4><div class="gfx" data-g="windup"></div><div class="glegend"><span><i class="sw sw-pv"></i>без anti-windup</span><span><i class="sw sw-faint"></i>с anti-windup</span><span><i class="sw sw-u"></i>выход</span></div><figcaption>Выход упёрся в предел, интеграл продолжает копиться — большое перерегулирование и долгий выход из насыщения. Бледные линии — то же с anti-windup. <b>Что делать:</b> включить anti-windup.</figcaption></figure><figure class="gcard"><h4>Залипание клапана</h4><div class="gfx" data-g="stick"></div><div class="glegend"><span><i class="sw sw-pv"></i>PV</span><span><i class="sw sw-u"></i>выход</span><span><i class="sw sw-faint"></i>положение клапана</span></div><figcaption>Контур в установившемся режиме, но не успокаивается: выход регулятора «пилит» треугольником, клапан (бледная линия) двигается рывками, PV колеблется почти прямоугольно. <b>Что делать:</b> проверить клапан, коэффициентами не лечится.</figcaption></figure><figure class="gcard"><h4>Шум и большая производная</h4><div class="gfx" data-g="noise"></div><div class="glegend"><span><i class="sw sw-pv"></i>PV</span><span><i class="sw sw-u"></i>выход с D</span><span><i class="sw sw-faint"></i>выход без D</span></div><figcaption>При шумном измерении большая D превращает выход в «щётку» — клапан изнашивается. Бледная линия — выход PI без D. <b>Что делать:</b> фильтр PV, меньше T<sub>d</sub> или N, либо PI.</figcaption></figure></div>
     </div></details>
     <details class="acc" id="symptoms"><summary><span>Если что-то не так: симптом → действие<small>Причины типовых проблем и что с ними делать</small></span></summary><div class="acc-body">
 <div class="tw"><table>
     <thead><tr><th>Симптом</th><th>Вероятная причина</th><th>Что делать</th></tr></thead>
     <tbody>
-      <tr><td>Быстрые колебания с периодом около P<sub>u</sub></td><td>Слишком большой K<sub>p</sub> или T<sub>d</sub></td><td>Уменьшить K<sub>p</sub> на 30–50 %</td></tr>
+      <tr><td>Быстрые колебания с периодом около P<sub>u</sub></td><td>Слишком большой K<sub>p</sub> или T<sub>d</sub></td><td>Уменьшить K<sub>p</sub> на 30–50 %</td></tr>
       <tr><td>Медленные колебания, период в 2–4 раза больше P<sub>u</sub></td><td>Слишком сильный интеграл (мал T<sub>i</sub>)</td><td>Увеличить T<sub>i</sub> в 1,5–2 раза</td></tr>
       <tr><td>Вялый ответ, ошибка устраняется долго</td><td>Мал K<sub>p</sub> и/или велик T<sub>i</sub></td><td>Поднять K<sub>p</sub>, затем уменьшить T<sub>i</sub></td></tr>
       <tr><td>Постоянная статическая ошибка</td><td>Нет интеграла или выход в насыщении</td><td>Добавить I; проверить, хватает ли исполнительного механизма</td></tr>
@@ -3723,7 +3734,7 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
 
       <ol class="steps">
         <li><div><b>Датчик:</b> диапазон и масштабирование совпадают в датчике, ПЛК и SCADA; единицы верные; сигнал не «плавает» без причины.</div></li>
-        <li><div><b>Исполнительный механизм:</b> проходит полный ход; позиционер откалиброван; тест на залипание шагами по 1 % пройден.</div></li>
+        <li><div><b>Исполнительный механизм:</b> проходит полный ход; позиционер откалиброван; тест на залипание шагами по 1 % пройден.</div></li>
         <li><div><b>Знак объекта:</b> проверьте, растёт или падает PV при увеличении выхода, и выставьте инверсию в регуляторе.</div></li>
         <li><div><b>Ограничения:</b> пределы выхода, скорость изменения выхода, безопасное положение при отказе датчика.</div></li>
         <li><div><b>Программа:</b> постоянный такт вызова, фильтр PV, anti-windup, безударное переключение MAN↔AUTO.</div></li>
@@ -3737,8 +3748,8 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
       <div class="tw"><table>
         <thead><tr><th>Показатель</th><th>Норма</th><th>О чём говорит отклонение</th></tr></thead>
         <tbody>
-          <tr><td>Доля времени в автомате</td><td class="num">&gt; 90 %</td><td>Операторы не доверяют контуру и держат его в ручном режиме</td></tr>
-          <tr><td>Доля времени в насыщении выхода</td><td class="num">&lt; 5 %</td><td>Клапан мал, неверный режим или контуру не хватает ресурса</td></tr>
+          <tr><td>Доля времени в автомате</td><td class="num">&gt; 90 %</td><td>Операторы не доверяют контуру и держат его в ручном режиме</td></tr>
+          <tr><td>Доля времени в насыщении выхода</td><td class="num">&lt; 5 %</td><td>Клапан мал, неверный режим или контуру не хватает ресурса</td></tr>
           <tr><td>Разброс ошибки (σ)</td><td>сравнивать с допуском</td><td>Рост со временем — износ клапана, изменение объекта</td></tr>
           <tr><td>Регулярные колебания</td><td>отсутствуют</td><td>Период ≈ P<sub>u</sub> — велик K<sub>p</sub>; период намного больше — велик интеграл или залипание клапана</td></tr>
           <tr><td>Ход клапана за смену</td><td>минимально нужный</td><td>Лишняя «дрожь» выхода — шум, большая D или K<sub>p</sub>; износ сальника и позиционера</td></tr>
@@ -4592,11 +4603,11 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
       <dt>Корень</dt>
       <dd>только в одном месте: в датчике или в ПЛК</dd>
       <dt>SITRANS P</dt>
-      <dd>с srli2 до 10 % расхода идёт по прямым, не по корню</dd>
+      <dd>с srli2 до 10 % расхода идёт по прямым, не по корню</dd>
     </dl>
   </div>
   <div class="card slim" data-for="tool=flow">
-    <h3>Точки для проверки калибратором</h3>
+    <h3 class="sub">Точки для проверки калибратором</h3>
     <div class="tw">
       <table class="even">
         <thead>
@@ -4636,7 +4647,7 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
     </dl>
   </div>
   <div class="card slim" data-for="tool=level">
-    <h3>Точки для проверки калибратором</h3>
+    <h3 class="sub">Точки для проверки калибратором</h3>
     <div class="tw">
       <table class="even">
         <thead>
@@ -4677,7 +4688,7 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
     <p class="hint" id="sSay" role="status"></p>
   </div>
   <div class="card slim" data-for="tool=temp">
-    <h3>Точки для проверки калибратором</h3>
+    <h3 class="sub">Точки для проверки калибратором</h3>
     <div class="tw">
       <table class="even">
         <thead>
@@ -4858,11 +4869,11 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
       <button class="choice" type="button" data-sig="v1"><b>1–5 В</b></button>
       <button class="choice" type="button" data-sig="pm10"><b>±10 В</b></button>
     </div>
-    <div class="fields">
-      <label class="fl" for="pcLo">Минимум<input type="text" inputmode="decimal" autocomplete="off" id="pcLo" /></label>
-      <label class="fl" for="pcHi">Максимум<input type="text" inputmode="decimal" autocomplete="off" id="pcHi" /></label>
+    <div class="sig3">
+      <label class="fl" for="pcLo"><b>Минимум</b><input type="text" inputmode="decimal" autocomplete="off" id="pcLo" /></label>
+      <label class="fl" for="pcHi"><b>Максимум</b><input type="text" inputmode="decimal" autocomplete="off" id="pcHi" /></label>
       <div class="unit">
-        <label class="fl" for="pcUnit">Единица</label>
+        <label class="fl" for="pcUnit"><b>Единица</b></label>
         <input
           type="text"
           autocomplete="off"
@@ -4893,16 +4904,18 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
 
   <div class="card slim">
     <div class="choices pair" role="group" aria-label="Инструкция">
-      <button class="choice" type="button" data-set="s7"><b>PUT, GET</b></button>
-      <button class="choice" type="button" data-set="ouc"><b>TSEND, TRCV, TCON</b></button>
-      <button class="choice" type="button" data-set="rtu"><b>Modbus RTU</b></button>
-      <button class="choice" type="button" data-set="tcp"><b>Modbus TCP</b></button>
-      <button class="choice" type="button" data-set="rec"><b>RDREC, WRREC</b></button>
-      <button class="choice" type="button" data-set="ret"><b>RET_VAL</b></button>
+      <button class="choice" type="button" data-set="s7">PUT, GET</button>
+      <button class="choice" type="button" data-set="ouc">TSEND, TRCV, TCON</button>
+      <button class="choice" type="button" data-set="rtu">Modbus RTU</button>
+      <button class="choice" type="button" data-set="tcp">Modbus TCP</button>
+      <button class="choice" type="button" data-set="rec">RDREC, WRREC</button>
+      <button class="choice" type="button" data-set="ret">RET_VAL</button>
     </div>
-    <label class="fl" for="ecCode"
-      ><b>Код</b><input type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="16" id="ecCode"
-    /></label>
+    <div class="duo">
+      <label class="fl wide" for="ecCode"
+        ><b>Код</b><input type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="16" id="ecCode"
+      /></label>
+    </div>
     <p class="hint" id="ecSay" role="status"></p>
     <div class="choices pair" id="ecElse" role="group" aria-label="Инструкция"></div>
   </div>
@@ -5349,9 +5362,9 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
     <h3>Протокол</h3>
     <ul class="docs">
       <li><b>Process measurement and control devices, Part 2: Tests under reference conditions</b><span>IEC 61298-2, издание 3, 06/2026</span>
-        <p>Table 2, упрощённая проверка: пять точек 0, 25, 50, 75 и 100 %. 4.1.6: ошибка каждой точки в % от шкалы выхода. Обратный ход, который есть в стандарте, в протокол не записывается.</p></li>
+        <p>Table 2, упрощённая проверка: пять точек 0, 25, 50, 75 и 100 %. 4.1.6: ошибка каждой точки в % от шкалы выхода. Обратный ход, который есть в стандарте, в протокол не записывается.</p></li>
       <li><b>Loop check</b><span>IEC 62382, издание 3, 08/2024</span>
-        <p>Стандарт описывает, что проверять в контуре. Допуск берут из проекта, значение 0,5 % в поле только пример.</p></li>
+        <p>Стандарт описывает, что проверять в контуре. Допуск берут из проекта, значение 0,5 % в поле только пример.</p></li>
     </ul>
   </div>
   <div class="card">
@@ -5429,7 +5442,7 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
 h1,
 h2,
 h3 {
-  font-family: var(--f-display);
+  font-family: var(--f-body);
   line-height: 1.2;
   margin: 0;
 }
@@ -5672,11 +5685,11 @@ select {
 .read {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.86rem;
+  font-size: min(0.86rem, 4vw);
 }
 .read th,
 .read td {
-  padding: 0 6px;
+  padding: 0 min(6px, 1vw);
   text-align: right;
   font-weight: 500;
   color: var(--muted);
@@ -6235,10 +6248,10 @@ textarea {
     padding-top: 4px;
   }
   .mim.one .hd b {
-    font-size: 1.55rem;
+    font-size: min(1.55rem, 20vw - 44px);
   }
   .mim.one small {
-    font-size: 0.88rem;
+    font-size: min(0.88rem, 4vw);
   }
   #cv {
     height: 200px;
@@ -6401,7 +6414,7 @@ textarea {
       <button class="switch" id="awake" type="button" role="switch" aria-checked="false" aria-labelledby="awakeT"></button>
     </div>
     <div class="m-item m-line">
-      <span>Наладчик<small>Версия 1.26 (24.12.2026)</small><small id="updateMsg" role="status"></small></span>
+      <span>Наладчик<small>Версия 1.27 (25.12.2026)</small><small id="updateMsg" role="status"></small></span>
       <button class="btn" id="update" type="button" hidden>Проверить</button>
     </div>
     <div class="m-item">
@@ -6412,6 +6425,8 @@ textarea {
           <p><b>Проверить в песочнице.</b> Кнопка под результатом показывает этот контур в движении: ход клапана и PV.</p>
           <p><b>Справочник.</b> Методы, структуры и признаки плохой настройки, поиск сверху.</p>
           <p><b>Масштабирование.</b> Вход или выход: мА или В, код ПЛК и ваши единицы, обрыв, пороги NAMUR, код SCL.</p>
+          <p><b>Типы данных, Расчёты.</b> Введите число в любое поле, остальные пересчитаются.</p>
+          <p><b>Протокол.</b> Впишите измеренное, ошибка посчитается сама. Сохранённые протоколы лежат внизу раздела.</p>
         </div>
       </details>
       <details class="mini">
@@ -6429,7 +6444,7 @@ textarea {
     </div>
     <div class="m-item">
       <button class="btn" id="reset" type="button">Сбросить введённые данные</button>
-      <small>Расчёт, песочница и пересчёт вернутся к примеру, тема и язык останутся.</small>
+      <small>Все разделы вернутся к начальным значениям. Сохранённые протоколы, тема и язык останутся.</small>
     </div>
   </div>
 </dialog>
@@ -8031,6 +8046,7 @@ window.pidApp = (() => {
   let cur = null;
   function render() {
     const m = readModel();
+    save();
     FIELDS.forEach((id) => $(id).setAttribute('aria-invalid', String($(id).value.trim() !== '' && isNaN(num(id)))));
     drawObj(m);
     // derived line for step test
@@ -8078,7 +8094,6 @@ window.pidApp = (() => {
     renderResult();
     if ($('#compare').open) renderTable();
     drawChart();
-    save();
     document.dispatchEvent(new Event('pid-result'));
   }
 
@@ -8143,14 +8158,14 @@ window.pidApp = (() => {
     if (m.int)
       act = `${
         m.sign > 0
-          ? '<b>Объект прямого действия:</b> <span>при увеличении выхода уровень растёт, клапан стоит на притоке.</span> <span>Настройка в ПЛК: Siemens PID_Compact — «Инверсия регулирования» выключена; Rockwell PIDE — ControlAction = «E = SP − PV»'
-          : '<b>Объект обратного действия:</b> <span>при увеличении выхода уровень падает, клапан стоит на сливе.</span> <span>Настройка в ПЛК: Siemens PID_Compact — «Инверсия регулирования» включена; Rockwell PIDE — ControlAction = «E = PV − SP».</span> <span>Если объект таким не кажется, проверьте значения «было» и «стало» или знак K'
+          ? '<b>Объект прямого действия:</b> <span>при увеличении выхода уровень растёт, клапан стоит на притоке.</span> <span>Настройка в ПЛК: Siemens PID_Compact — «Invert control logic» выключено; Rockwell PIDE — ControlAction = «E = SP − PV»'
+          : '<b>Объект обратного действия:</b> <span>при увеличении выхода уровень падает, клапан стоит на сливе.</span> <span>Настройка в ПЛК: Siemens PID_Compact — «Invert control logic» включено; Rockwell PIDE — ControlAction = «E = PV − SP».</span> <span>Если объект таким не кажется, проверьте значения «было» и «стало» или знак K'
       }.</span>`;
     else if (m.sign)
       act =
         m.sign > 0
-          ? '<b>Объект прямого действия:</b> <span>при увеличении выхода PV растёт (K &gt; 0), как при нагреве.</span> <span>Настройка в ПЛК: Siemens PID_Compact — «Инверсия регулирования» выключена; Rockwell PIDE — ControlAction = «E = SP − PV».</span>'
-          : '<b>Объект обратного действия:</b> <span>при увеличении выхода PV падает (K &lt; 0), как при охлаждении.</span> <span>Настройка в ПЛК: Siemens PID_Compact — «Инверсия регулирования» включена; Rockwell PIDE — ControlAction = «E = PV − SP».</span> <span>Если объект таким не кажется, проверьте значения «было» и «стало» или знак K.</span>';
+          ? '<b>Объект прямого действия:</b> <span>при увеличении выхода PV растёт (K &gt; 0), как при нагреве.</span> <span>Настройка в ПЛК: Siemens PID_Compact — «Invert control logic» выключено; Rockwell PIDE — ControlAction = «E = SP − PV».</span>'
+          : '<b>Объект обратного действия:</b> <span>при увеличении выхода PV падает (K &lt; 0), как при охлаждении.</span> <span>Настройка в ПЛК: Siemens PID_Compact — «Invert control logic» включено; Rockwell PIDE — ControlAction = «E = PV − SP».</span> <span>Если объект таким не кажется, проверьте значения «было» и «стало» или знак K.</span>';
     v += act ? `<div class="action">${act}</div>` : '';
     $('#verdict').innerHTML = v;
     $('#methodLine').innerHTML = `Как посчитано: ${rec.method}.${
@@ -8508,8 +8523,8 @@ window.pidApp = (() => {
       n = cur.type === 'PI' ? 2 : 3;
     $('#mbarTxt').innerHTML = f
       .slice(0, n)
-      .map((c) => `${c[0]} ${c[1]}`)
-      .join(' · ');
+      .map((c) => `<span>${c[0]} ${c[1]}</span>`)
+      .join('');
     bar.hidden = resultVisible;
   }
   try {
@@ -11492,7 +11507,8 @@ const ERRORS = {
     return d.length > 4 || /^(DE|DF|C0)/.test(d) ? d.slice(2, 6) : d;
   }
   /* The second digit of a common code is the number of a parameter, and that is never 0 */
-  const fits = (code, d) => d.length < 5 && [...d].every((c, i) => c === code[i] || ('xy'.includes(code[i]) && !(i === 1 && c === '0')));
+  const fits = (code, d) =>
+    d.length < 5 && [...d].every((c, i) => c === code[i] || ('xy'.includes(code[i]) && (i === 1 ? /[1-9A-F]/ : /[\dA-F]/).test(c)));
   function find(set, typed, d) {
     const rows = TABLE[set];
     if (!d) return rows;
@@ -16023,6 +16039,8 @@ const SCN = {
 const $ = (id) => document.getElementById(id),
   KEY = 'pid-diag';
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+/* ET 200SP and 155-6 stay in one line */
+const whole = (s) => s.replace(/ET (?=200)/g, 'ET\u00a0').replace(/(\d)-(?=\d)/g, '$1-\u2060');
 const list = (a) => (a?.length ? `<ul>${a.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : '');
 const led = (state, colour) => `<i class="led ${(ST[state]?.[1] ?? '').replace('x', colour)}"></i>`;
 const now = { mode: 'led', dev: null, leds: {}, route: null, ans: {} };
@@ -16071,7 +16089,7 @@ function side() {
           .filter((id) => from[id].grp === g)
           .map(
             (id) =>
-              `<button class="choice" type="button" data-id="${id}" aria-pressed="${id === cur}"><b>${esc(from[id].name)}</b><span>${esc(from[id].sub)}</span></button>`,
+              `<button class="choice" type="button" data-id="${id}" aria-pressed="${id === cur}"><b>${whole(esc(from[id].name))}</b><span>${esc(from[id].sub)}</span></button>`,
           )
           .join('') +
         '</div>',
@@ -17836,7 +17854,7 @@ window.pidApp.start();
 <script>
 /* The site as an installed app: opens without a network, takes a new version in the background */
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-  const sw = navigator.serviceWorker, bar = document.getElementById('newVer'), build = '3841fe3edaa7';
+  const sw = navigator.serviceWorker, bar = document.getElementById('newVer'), build = '7cd22e509345';
   let checked = Date.now();
   bar.querySelector('button').addEventListener('click', () => location.reload()); /* the inputs are saved, nothing is lost */
   /* The page compares its build with the one that is ready for the next start. The event alone is not enough:

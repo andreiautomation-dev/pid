@@ -34,7 +34,8 @@
     return d.length > 4 || /^(DE|DF|C0)/.test(d) ? d.slice(2, 6) : d;
   }
   /* The second digit of a common code is the number of a parameter, and that is never 0 */
-  const fits = (code, d) => d.length < 5 && [...d].every((c, i) => c === code[i] || ('xy'.includes(code[i]) && !(i === 1 && c === '0')));
+  const fits = (code, d) =>
+    d.length < 5 && [...d].every((c, i) => c === code[i] || ('xy'.includes(code[i]) && (i === 1 ? /[1-9A-F]/ : /[\dA-F]/).test(c)));
   function find(set, typed, d) {
     const rows = TABLE[set];
     if (!d) return rows;

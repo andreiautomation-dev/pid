@@ -2521,7 +2521,7 @@ the stability margin cannot be rated without a model
 при увеличении выхода уровень растёт, клапан стоит на притоке.
 when the output rises, the level rises; the valve is on the inflow.
 
-Настройка в ПЛК: Siemens PID_Compact — «Инверсия регулирования» выключена; Rockwell PIDE — ControlAction = «E = SP − PV»
+Настройка в ПЛК: Siemens PID_Compact — «Invert control logic» выключено; Rockwell PIDE — ControlAction = «E = SP − PV»
 PLC setting: Siemens PID_Compact, “Invert control logic” is off; Rockwell PIDE, ControlAction = “E = SP − PV”
 
 <b>Объект обратного действия:</b>
@@ -2530,7 +2530,7 @@ PLC setting: Siemens PID_Compact, “Invert control logic” is off; Rockwell PI
 при увеличении выхода уровень падает, клапан стоит на сливе.
 when the output rises, the level falls; the valve is on the outflow.
 
-Настройка в ПЛК: Siemens PID_Compact — «Инверсия регулирования» включена; Rockwell PIDE — ControlAction = «E = PV − SP».
+Настройка в ПЛК: Siemens PID_Compact — «Invert control logic» включено; Rockwell PIDE — ControlAction = «E = PV − SP».
 PLC setting: Siemens PID_Compact, “Invert control logic” is on; Rockwell PIDE, ControlAction = “E = PV − SP”.
 
 Если объект таким не кажется, проверьте значения «было» и «стало» или знак K
@@ -2539,7 +2539,7 @@ If the process is not like that, check the values “before” and “after” o
 при увеличении выхода PV растёт (K &gt; 0), как при нагреве.
 when the output rises, PV rises (K &gt; 0), as in heating.
 
-Настройка в ПЛК: Siemens PID_Compact — «Инверсия регулирования» выключена; Rockwell PIDE — ControlAction = «E = SP − PV».
+Настройка в ПЛК: Siemens PID_Compact — «Invert control logic» выключено; Rockwell PIDE — ControlAction = «E = SP − PV».
 PLC setting: Siemens PID_Compact, “Invert control logic” is off; Rockwell PIDE, ControlAction = “E = SP − PV”.
 
 при увеличении выхода PV падает (K &lt; 0), как при охлаждении.
@@ -3531,9 +3531,6 @@ lower limit
 
 значение
 value
-
-Расчёт, песочница и пересчёт вернутся к примеру, тема и язык останутся.
-The calculation, the sandbox and the conversion return to the example, the theme and the language stay.
 
 Наладчик: расчёт ПИД по шаговому тесту, живая песочница с клапаном, справочник и пересчёт аналоговых сигналов. Работает без интернета.
 Commissioning Tool: PID tuning from a step test, a live sandbox with a valve, a handbook and conversion of analog signals. Works offline.
@@ -10830,3 +10827,21 @@ Nothing found.
 
 Что значит
 Meaning
+
+<b>Минимум</b>
+<b>Min</b>
+
+<b>Максимум</b>
+<b>Max</b>
+
+<b>Единица</b>
+<b>Unit</b>
+
+<b>Типы данных, Расчёты.</b> Введите число в любое поле, остальные пересчитаются.
+<b>Data types, Calculations.</b> Enter a number in any field, the others are recalculated.
+
+<b>Протокол.</b> Впишите измеренное, ошибка посчитается сама. Сохранённые протоколы лежат внизу раздела.
+<b>Protocol.</b> Enter what was measured, the error is calculated. Saved protocols are at the bottom of the section.
+
+Все разделы вернутся к начальным значениям. Сохранённые протоколы, тема и язык останутся.
+All sections return to their start values. Saved protocols, the theme and the language stay.

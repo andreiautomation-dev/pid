@@ -40,9 +40,6 @@ try { if (document.documentElement.lang === 'ru' && localStorage.getItem('pid-la
 @font-face { font-family: 'IBM Plex Sans'; font-style: normal; font-weight: 600; font-display: swap; src: url(fonts/Sans400-cyrillic.woff2) format('woff2'); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
 @font-face { font-family: 'IBM Plex Sans'; font-style: normal; font-weight: 600; font-display: swap; src: url(fonts/Sans400-greek.woff2) format('woff2'); unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF; }
 @font-face { font-family: 'IBM Plex Sans'; font-style: normal; font-weight: 600; font-display: swap; src: url(fonts/Sans400-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-@font-face { font-family: 'IBM Plex Sans Condensed'; font-style: normal; font-weight: 500; font-display: swap; src: url(fonts/SansCondensed500-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-@font-face { font-family: 'IBM Plex Sans Condensed'; font-style: normal; font-weight: 600; font-display: swap; src: url(fonts/SansCondensed600-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-@font-face { font-family: 'IBM Plex Sans Condensed'; font-style: normal; font-weight: 700; font-display: swap; src: url(fonts/SansCondensed700-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 .newver { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(76px + env(safe-area-inset-bottom, 0px)); z-index: 20; display: flex; gap: 12px; align-items: center; background: var(--card); color: var(--ink); border: 1px solid var(--accent); border-radius: 8px; padding: 8px 8px 8px 14px; box-shadow: 0 6px 24px rgb(0 0 0 / .3); width: max-content; max-width: calc(100vw - 32px); }
 .newver[hidden] { display: none; }
 </style>
@@ -70,7 +67,6 @@ try { if (document.documentElement.lang === 'ru' && localStorage.getItem('pid-la
   --s4: #8a3fbf;
   --s5: #b8860b;
   --s6: #d0347a;
-  --f-display: 'IBM Plex Sans Condensed', 'Arial Narrow', 'Roboto Condensed', sans-serif;
   --f-body: 'IBM Plex Sans', 'Segoe UI', Roboto, Arial, sans-serif;
   --f-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Consolas, monospace;
 }
@@ -167,7 +163,7 @@ h1,
 h2,
 h3,
 h4 {
-  font-family: var(--f-display);
+  font-family: var(--f-body);
   text-wrap: balance;
   line-height: 1.2;
   margin: 0;
@@ -185,7 +181,8 @@ h3 {
   font-size: 1.2rem;
   font-weight: 600;
 }
-h4 {
+h4,
+h3.sub {
   font-size: 1rem;
   font-weight: 600;
 }
@@ -287,7 +284,7 @@ nav.toc a {
   margin: 2px;
 }
 #where {
-  font: 600 1.2rem var(--f-display);
+  font: 600 1.2rem var(--f-body);
   padding-left: 8px;
 }
 :root[data-view='home'] #homeBtn,
@@ -510,7 +507,7 @@ td {
   vertical-align: top;
 }
 th {
-  font-family: var(--f-display);
+  font-family: var(--f-body);
   font-weight: 600;
   background: var(--soft);
   white-space: nowrap;
@@ -663,6 +660,7 @@ label.fl {
   gap: 3px;
   font-size: 0.8rem;
   color: var(--muted);
+  text-align: center;
 }
 label.fl > input {
   align-self: end;
@@ -680,6 +678,7 @@ label.fl :is(input, textarea) {
   border-radius: 5px;
   background: var(--paper);
   color: var(--ink);
+  text-align: center;
   font-variant-numeric: tabular-nums;
 }
 label.fl input:disabled {
@@ -833,7 +832,8 @@ pre.code {
   gap: 2px;
 }
 .choice b {
-  font-family: var(--f-display);
+  text-wrap: pretty;
+  font-family: var(--f-body);
   font-size: 1rem;
   font-weight: 600;
 }
@@ -957,7 +957,7 @@ details.acc > summary {
   justify-content: space-between;
   align-items: center;
   gap: 12px;
-  font-family: var(--f-display);
+  font-family: var(--f-body);
   font-weight: 600;
   font-size: 1.1rem;
 }
@@ -1100,6 +1100,11 @@ select {
   padding: 10px max(16px, env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px))
     max(16px, env(safe-area-inset-left, 0px));
   font: 500 0.8rem var(--f-mono);
+}
+#mbarTxt {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 14px;
 }
 .mbar .btn {
   text-decoration: none;
@@ -1577,7 +1582,7 @@ select.usel {
 }
 .tile b {
   margin-top: auto;
-  font: 600 min(1.15rem, 3.6vw) / 1.2 var(--f-display);
+  font: 600 min(1.15rem, 3.6vw) / 1.2 var(--f-body);
 }
 .tile span {
   text-wrap: pretty;
@@ -1717,9 +1722,17 @@ select.usel {
 .unit:has(input:not([hidden])) {
   grid-template-columns: minmax(0, 1fr) 28px;
 }
+.sig3 .unit {
+  grid-template-rows: auto 1fr;
+  padding-bottom: 3px; /* the third, empty row of a field */
+}
 .unit label.fl {
   display: block;
   grid-column: 1 / -1;
+}
+.sig3 .unit label.fl {
+  display: grid;
+  grid-template-rows: auto;
 }
 .unit input {
   min-width: 0;
@@ -1833,10 +1846,6 @@ select.usel {
   white-space: nowrap;
   text-overflow: ellipsis;
 }
-#signal :is(.fl, .fl input),
-.duo :is(.fl, input, textarea) {
-  text-align: center;
-}
 /* Results that are only read: a caption above a number, as at the fields */
 .outs {
   display: grid;
@@ -1913,7 +1922,6 @@ select.usel {
 .loads input[aria-invalid='true'] {
   border-color: var(--bad);
 }
-.slim :is(.fl, .fl input),
 #sSay {
   text-align: center;
 }
@@ -2015,7 +2023,7 @@ select.usel {
 }
 .choices.five > .choice {
   padding: 9px 2px;
-  font: 600 1rem var(--f-display);
+  font: 600 1rem var(--f-body);
   text-align: center;
 }
 .choices.eight {
@@ -2072,6 +2080,9 @@ select.usel {
 .errs b small {
   font-weight: 400;
   font-size: 0.72rem;
+}
+.errs p {
+  text-wrap: pretty;
 }
 .errs p + p {
   color: var(--muted);
@@ -3014,7 +3025,7 @@ window.addEventListener('error', function (e) {
             </div>
             <p class="note">The photo is sent to Claude from your account. A picture that shows both curves (output and PV) and the axis labels works best.</p>
           </div>
-          <p class="hint">In manual mode change the output in one step by 5–10 % and wait until PV settles. It is easier to enter the values in % of the scale.</p>
+          <p class="hint">In manual mode change the output in one step by 5–10 % and wait until PV settles. It is easier to enter the values in % of the scale.</p>
           <div class="pairs">
             <span class="plabel">Output</span>
             <label class="fl" for="u0">before<input type="text" inputmode="decimal" autocomplete="off" id="u0" value="40" data-step="1"></label>
@@ -3025,9 +3036,9 @@ window.addEventListener('error', function (e) {
           </div>
           <p class="hint">Read from the trend how many <select class="usel" aria-label="Time units"><option value="s">seconds</option><option value="min">minutes</option><option value="h">hours</option></select> after the step PV reached these values:</p>
           <div class="pairs">
-            <span class="plabel"><b class="mono" id="lvl28">—</b><small>PV at 28 % of the way</small></span>
+            <span class="plabel"><b class="mono" id="lvl28">—</b><small>PV at 28 % of the way</small></span>
             <label class="fl span2" for="idT28">after<input type="text" inputmode="decimal" autocomplete="off" id="idT28" value="5.33" data-step="0.1"></label>
-            <span class="plabel"><b class="mono" id="lvl63">—</b><small>PV at 63 % of the way</small></span>
+            <span class="plabel"><b class="mono" id="lvl63">—</b><small>PV at 63 % of the way</small></span>
             <label class="fl span2" for="idT63">after<input type="text" inputmode="decimal" autocomplete="off" id="idT63" value="12" data-step="0.1"></label>
           </div>
           <div class="derived" id="idOut"></div>
@@ -3043,7 +3054,7 @@ window.addEventListener('error', function (e) {
         </div>
 
         <div id="srcLvl" class="grid" style="gap:10px" hidden>
-          <p class="hint">The level does not stop by itself. In manual mode wait until it stands still, move the output by 5–10 % and time how the level changes. Time is in <select class="usel" aria-label="Time units"><option value="s">seconds</option><option value="min">minutes</option><option value="h">hours</option></select>.</p>
+          <p class="hint">The level does not stop by itself. In manual mode wait until it stands still, move the output by 5–10 % and time how the level changes. Time is in <select class="usel" aria-label="Time units"><option value="s">seconds</option><option value="min">minutes</option><option value="h">hours</option></select>.</p>
           <div class="pairs">
             <span class="plabel">Output, %</span>
             <label class="fl" for="lvU0">before<input type="text" inputmode="decimal" autocomplete="off" id="lvU0" value="50" data-step="1"></label>
@@ -3158,8 +3169,8 @@ window.addEventListener('error', function (e) {
         <h4>After switching on</h4>
         <ul>
           <li>Switch to automatic and change the setpoint by a small amount. Watch the response.</li>
-          <li>Fast oscillations: reduce K<sub>p</sub> by 30 %. Slow cycling: increase T<sub>i</sub> 1.5 times.</li>
-          <li>Too sluggish: choose the goal “Fast” or increase K<sub>p</sub> by 20 %.</li>
+          <li>Fast oscillations: reduce K<sub>p</sub> by 30 %. Slow cycling: increase T<sub>i</sub> 1.5 times.</li>
+          <li>Too sluggish: choose the goal “Fast” or increase K<sub>p</sub> by 20 %.</li>
           <li>For other problems see the table <a href="#symptoms">“If something is wrong”</a> in the handbook.</li>
         </ul>
       </div>
@@ -3198,7 +3209,7 @@ window.addEventListener('error', function (e) {
         <tbody>
           <tr><td>Process variable</td><td class="f">PV, Process Value, X</td><td>The measured value: temperature, pressure, level</td></tr>
           <tr><td>Setpoint</td><td class="f">SP, Setpoint, W</td><td>The value that the controller must hold</td></tr>
-          <tr><td>Controller output</td><td class="f">OP, CV, MV, Y, Output</td><td>The signal to the actuator, usually 0–100 %</td></tr>
+          <tr><td>Controller output</td><td class="f">OP, CV, MV, Y, Output</td><td>The signal to the actuator, usually 0–100 %</td></tr>
           <tr><td>Error</td><td class="f">e, Error, E</td><td>The difference between the setpoint and PV</td></tr>
           <tr><td>Proportional gain</td><td class="f">K<sub>p</sub>, K<sub>c</sub>, Gain, K<sub>R</sub></td><td>The strength of the proportional part</td></tr>
           <tr><td>Proportional band</td><td class="f">PB, Xp</td><td>PB = 100 / K<sub>p</sub>, %: how many percent of the scale PV must change for the output to go through its whole range</td></tr>
@@ -3206,7 +3217,7 @@ window.addEventListener('error', function (e) {
           <tr><td>Integral gain</td><td class="f">K<sub>i</sub>, repeats/min</td><td>K<sub>i</sub> = K<sub>p</sub>/T<sub>i</sub>; “repeats per minute” = 1/T<sub>i</sub>[min]</td></tr>
           <tr><td>Derivative time</td><td class="f">T<sub>d</sub>, T<sub>v</sub>, Rate, TD</td><td>The strength of the derivative part; T<sub>v</sub> is the German symbol</td></tr>
           <tr><td>Dead time</td><td class="f">L, θ, τ<sub>d</sub>, Dead time</td><td>The time from a change of the output to the start of the PV response</td></tr>
-          <tr><td>Time constant</td><td class="f">T, τ, Time constant</td><td>The time from the start of the response to 63 % of the new value</td></tr>
+          <tr><td>Time constant</td><td class="f">T, τ, Time constant</td><td>The time from the start of the response to 63 % of the new value</td></tr>
           <tr><td>FOPDT model</td><td class="f">K·e<sup>−Ls</sup>/(Ts+1)</td><td>First order plus dead time: the basis of most tuning methods</td></tr>
           <tr><td>Modes</td><td class="f">MAN, AUTO, CAS</td><td>Manual, automatic, cascade (the setpoint comes from another controller)</td></tr>
           <tr><td>Integral windup</td><td class="f">Windup, anti-windup</td><td>The integral keeps growing while the output is at its limit; anti-windup prevents it</td></tr>
@@ -3240,7 +3251,7 @@ window.addEventListener('error', function (e) {
   <div class="tw"><table>
     <thead><tr><th>PLC parameter</th><th>How to convert</th><th>Example</th></tr></thead>
     <tbody>
-      <tr><td>Proportional band PB, %</td><td class="f">PB = 100 / K<sub>p</sub></td><td>K<sub>p</sub> = 2 → PB = 50 %</td></tr>
+      <tr><td>Proportional band PB, %</td><td class="f">PB = 100 / K<sub>p</sub></td><td>K<sub>p</sub> = 2 → PB = 50 %</td></tr>
       <tr><td>T<sub>i</sub> in minutes</td><td class="f">T<sub>i</sub>[min] = T<sub>i</sub>[s] / 60</td><td>90 s → 1.5 min</td></tr>
       <tr><td>Integral in repeats per minute (repeats/min)</td><td class="f">R = 1 / T<sub>i</sub>[min]</td><td>T<sub>i</sub> = 2 min → 0.5 repeats/min</td></tr>
       <tr><td>K<sub>i</sub> in 1/s in a discrete implementation</td><td class="f">K<sub>i</sub>·T<sub>s</sub> is the increment per cycle</td><td>Check whether the library multiplies by T<sub>s</sub> itself</td></tr>
@@ -3315,7 +3326,7 @@ window.addEventListener('error', function (e) {
           </tbody>
         </table></div>
         <div class="block-formula">K<sub>p</sub>[%/%] = K<sub>p</sub>[%/unit] · (top of scale − bottom of scale) / 100</div>
-        <p class="note">Example: K<sub>p</sub> = 1.5 % per °C, scale 0…200 °C. For CTRL_PID enter 1.5 · 200 / 100 = 3.</p>
+        <p class="note">Example: K<sub>p</sub> = 1.5 % per °C, scale 0…200 °C. For CTRL_PID enter 1.5 · 200 / 100 = 3.</p>
       </div>
       <div class="card">
         <div class="code-head">
@@ -3416,16 +3427,16 @@ window.addEventListener('error', function (e) {
       <div class="tw"><table>
         <thead><tr><th>Goal</th><th>Type</th><th>K<sub>p</sub></th><th>T<sub>i</sub></th><th>T<sub>d</sub></th></tr></thead>
         <tbody>
-          <tr><td rowspan="3">Setpoint, 0 %</td><td>P</td><td class="f">0.3/a</td><td>∞</td><td>—</td></tr>
+          <tr><td rowspan="3">Setpoint, 0 %</td><td>P</td><td class="f">0.3/a</td><td>∞</td><td>—</td></tr>
           <tr><td>PI</td><td class="f">0.35/a</td><td class="f">1.2·T</td><td>—</td></tr>
           <tr><td>PID</td><td class="f">0.6/a</td><td class="f">T</td><td class="f">0.5·L</td></tr>
-          <tr><td rowspan="3">Setpoint, 20 %</td><td>P</td><td class="f">0.7/a</td><td>∞</td><td>—</td></tr>
+          <tr><td rowspan="3">Setpoint, 20 %</td><td>P</td><td class="f">0.7/a</td><td>∞</td><td>—</td></tr>
           <tr><td>PI</td><td class="f">0.6/a</td><td class="f">T</td><td>—</td></tr>
           <tr><td>PID</td><td class="f">0.95/a</td><td class="f">1.4·T</td><td class="f">0.47·L</td></tr>
-          <tr><td rowspan="3">Disturbance, 0 %</td><td>P</td><td class="f">0.3/a</td><td>∞</td><td>—</td></tr>
+          <tr><td rowspan="3">Disturbance, 0 %</td><td>P</td><td class="f">0.3/a</td><td>∞</td><td>—</td></tr>
           <tr><td>PI</td><td class="f">0.6/a</td><td class="f">4·L</td><td>—</td></tr>
           <tr><td>PID</td><td class="f">0.95/a</td><td class="f">2.4·L</td><td class="f">0.42·L</td></tr>
-          <tr><td rowspan="3">Disturbance, 20 %</td><td>P</td><td class="f">0.7/a</td><td>∞</td><td>—</td></tr>
+          <tr><td rowspan="3">Disturbance, 20 %</td><td>P</td><td class="f">0.7/a</td><td>∞</td><td>—</td></tr>
           <tr><td>PI</td><td class="f">0.7/a</td><td class="f">2.3·L</td><td>—</td></tr>
           <tr><td>PID</td><td class="f">1.2/a</td><td class="f">2·L</td><td class="f">0.42·L</td></tr>
         </tbody>
@@ -3504,8 +3515,8 @@ window.addEventListener('error', function (e) {
       <tr><td>A step test is available, a safe PI is needed</td><td><b>SIMC, τ<sub>c</sub> = L</b></td><td>Simple formulas, good disturbance rejection, M<sub>s</sub> ≈ 1.6</td></tr>
       <tr><td>A general-purpose PID is needed</td><td><b>AMIGO</b> or <b>IMC</b> at λ ≈ L</td><td>Optimised for a robustness limit</td></tr>
       <tr><td>No model, but the loop may be made to oscillate</td><td><b>Relay test + Tyreus–Luyben</b></td><td>A safe experiment, moderate parameters</td></tr>
-      <tr><td>A quick rough starting point is needed</td><td><b>Ziegler–Nichols</b>, then reduce K<sub>p</sub> by 30–50 %</td><td>Aggressive but gives the order of magnitude</td></tr>
-      <tr><td>No overshoot is allowed (dosing, pressure)</td><td><b>CHR 0 %</b>, IMC with a large λ, setpoint weight b &lt; 1</td><td>A setpoint response without overshoot</td></tr>
+      <tr><td>A quick rough starting point is needed</td><td><b>Ziegler–Nichols</b>, then reduce K<sub>p</sub> by 30–50 %</td><td>Aggressive but gives the order of magnitude</td></tr>
+      <tr><td>No overshoot is allowed (dosing, pressure)</td><td><b>CHR 0 %</b>, IMC with a large λ, setpoint weight b &lt; 1</td><td>A setpoint response without overshoot</td></tr>
       <tr><td>Disturbance rejection matters most</td><td><b>CHR “disturbance”</b>, SIMC, AMIGO</td><td>A shorter T<sub>i</sub>, a stronger integral</td></tr>
       <tr><td>A long dead time (L &gt; T)</td><td><b>PI by SIMC or IMC</b>, a Smith predictor</td><td>D hardly helps, ZN and CC are unstable</td></tr>
       <tr><td>Level, an integrating process</td><td><b>SIMC for integrating processes</b>, P/PI with a large T<sub>i</sub> for averaging level</td><td>The usual FOPDT formulas do not apply here</td></tr>
@@ -3521,7 +3532,7 @@ window.addEventListener('error', function (e) {
         <div class="card">
           <h4>Test and model</h4>
           <ol class="steps">
-            <li><div>In manual mode create an imbalance: change the output by Δu (3–10 %).</div></li>
+            <li><div>In manual mode create an imbalance: change the output by Δu (3–10 %).</div></li>
             <li><div>Measure the slope of PV: the rate of change ΔPV/Δt.</div></li>
             <li><div>k′ = (ΔPV/Δt) / Δu is the gain of the integrating process, in 1/s or 1/min.</div></li>
             <li><div>L is the time from the step to the start of the change of the slope.</div></li>
@@ -3537,7 +3548,7 @@ window.addEventListener('error', function (e) {
         </div>
       </div>
       <p><a class="btn" href="#tune" id="toLvl">Calculate for your tank</a></p>
-      <div class="callout info"><b>Example.</b> The permitted level deviation is ±20 %, inflow steps are up to 10 %: K<sub>p</sub> = 10/20 = 0.5. With k′ = 0.01 1/s, T<sub>i</sub> = 4/(0.01·0.5) = 800 s ≈ 13 min.</div>
+      <div class="callout info"><b>Example.</b> The permitted level deviation is ±20 %, inflow steps are up to 10 %: K<sub>p</sub> = 10/20 = 0.5. With k′ = 0.01 1/s, T<sub>i</sub> = 4/(0.01·0.5) = 800 s ≈ 13 min.</div>
       <div class="callout">For an integrating process T<sub>i</sub> must not be reduced without looking at K<sub>p</sub>: at K<sub>p</sub>·T<sub>i</sub> &lt; 4/k′ slow oscillations appear that hardly decay. If the level cycles with a long period, increase T<sub>i</sub> or K<sub>p</sub>. For averaging level a pure P controller is also acceptable: a small offset of the level does not matter, and the outflow changes as smoothly as possible.</div>
     </div></details>
     <details class="acc"><summary><span>Typical loops and their features<small>Flow, pressure, level, temperature, pH, motors, analysers</small></span></summary><div class="acc-body">
@@ -3576,14 +3587,14 @@ window.addEventListener('error', function (e) {
     <details class="acc"><summary><span>Valve and actuator<small>Characteristic, stiction, positioner, fail-open and fail-closed</small></span></summary><div class="acc-body">
 
       <div class="grid g2">
-        <div class="card"><h4>Operating range and size</h4><p>In normal operation the valve should work within 10–90 % of its travel. Control gets worse near the ends. An oversized valve always works almost closed: the gain is high there and the accuracy is low.</p></div>
+        <div class="card"><h4>Operating range and size</h4><p>In normal operation the valve should work within 10–90 % of its travel. Control gets worse near the ends. An oversized valve always works almost closed: the gain is high there and the accuracy is low.</p></div>
         <div class="card"><h4>Characteristic</h4><p>Linear: flow is proportional to travel. Equal percentage: each percent of travel changes the flow by the same fraction, so the gain rises with opening. The real characteristic depends on the share of the pressure drop across the valve (authority). If the gain changes a lot over the travel, tune for the highest gain or linearise the output with a table.</p></div>
-        <div class="card"><h4>Stiction and backlash</h4><p>The sign of stiction is a steady limit cycle: the controller output slowly draws a triangle wave, and PV changes in steps. Tuning does not cure it.</p><p><b>Test:</b> in manual mode move the output in steps of 0.5–1 % up, then down. If PV does not respond to small steps and then jumps, the valve sticks. It needs repair, new packing or a positioner.</p></div>
-        <div class="card"><h4>Positioner</h4><p>A positioner sets the stem exactly by the signal and reduces the effect of friction. Check: send 25, 50 and 75 %; the actual position must match within 1–2 %. The inner loop of the positioner must be much faster than the main loop.</p></div>
+        <div class="card"><h4>Stiction and backlash</h4><p>The sign of stiction is a steady limit cycle: the controller output slowly draws a triangle wave, and PV changes in steps. Tuning does not cure it.</p><p><b>Test:</b> in manual mode move the output in steps of 0.5–1 % up, then down. If PV does not respond to small steps and then jumps, the valve sticks. It needs repair, new packing or a positioner.</p></div>
+        <div class="card"><h4>Positioner</h4><p>A positioner sets the stem exactly by the signal and reduces the effect of friction. Check: send 25, 50 and 75 %; the actual position must match within 1–2 %. The inner loop of the positioner must be much faster than the main loop.</p></div>
         <div class="card"><h4>Fail-open and fail-closed</h4><p>The position on loss of signal or air (normally open / normally closed, fail-open / fail-closed) is chosen for process safety. If the valve closes when the signal rises, the sign of the process changes for the controller: take it into account when you choose inversion, or invert the output.</p></div>
-        <div class="card"><h4>A variable speed drive instead of a valve</h4><p>A pump or fan with a frequency converter is usually faster and has almost no backlash. But the flow and head of a centrifugal pump depend on the frequency nonlinearly, and below 20–30 % of the frequency the flow may stop.</p></div>
+        <div class="card"><h4>A variable speed drive instead of a valve</h4><p>A pump or fan with a frequency converter is usually faster and has almost no backlash. But the flow and head of a centrifugal pump depend on the frequency nonlinearly, and below 20–30 % of the frequency the flow may stop.</p></div>
       </div>
-    <div class="ggrid one"><figure class="gcard"><h4>Control valve characteristics</h4><div class="gfx" data-g="valve"></div><div class="glegend"><span><i class="sw sw-c3"></i>equal percentage</span><span><i class="sw sw-pv"></i>linear</span><span><i class="sw sw-c2"></i>quick opening</span></div><figcaption>Linear: flow is proportional to travel. Equal percentage (R = 50): the gain rises with opening, at small openings the valve acts gently. Quick opening: most of the flow comes in the first 30–40 % of travel, poorly suited to control.</figcaption></figure></div>
+    <div class="ggrid one"><figure class="gcard"><h4>Control valve characteristics</h4><div class="gfx" data-g="valve"></div><div class="glegend"><span><i class="sw sw-c3"></i>equal percentage</span><span><i class="sw sw-pv"></i>linear</span><span><i class="sw sw-c2"></i>quick opening</span></div><figcaption>Linear: flow is proportional to travel. Equal percentage (R = 50): the gain rises with opening, at small openings the valve acts gently. Quick opening: most of the flow comes in the first 30–40 % of travel, poorly suited to control.</figcaption></figure></div>
     </div></details>
     <details class="acc"><summary><span>Signal filtering and sample time<small>How to remove noise without making the loop oscillate</small></span></summary><div class="acc-body">
 
@@ -3678,18 +3689,18 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
   <div class="grid g3">
     <div class="card"><h4>Cascade</h4><p>The inner loop (for example, steam flow) rejects its own disturbances before they reach the main variable (temperature). The inner loop must be 3–5 times faster. Tune from the inside out; the inner loop is often P or PI with a high K<sub>p</sub>.</p></div>
     <div class="card"><h4>Feedforward</h4><p>A measured disturbance is compensated before it affects PV: u<sub>ff</sub> = −(G<sub>d</sub>/G<sub>p</sub>)·d. A static gain and a lead/lag block are usually enough. PID then corrects the rest.</p></div>
-    <div class="card"><h4>Smith predictor</h4><p>For processes with L &gt; T. A model without dead time is placed in the feedback, and the controller is tuned as for a process without dead time. Needs an accurate estimate of L: an error of 20–30 % already makes it noticeably worse.</p></div>
+    <div class="card"><h4>Smith predictor</h4><p>For processes with L &gt; T. A model without dead time is placed in the feedback, and the controller is tuned as for a process without dead time. Needs an accurate estimate of L: an error of 20–30 % already makes it noticeably worse.</p></div>
     <div class="card"><h4>Gain scheduling</h4><p>A table of K<sub>p</sub>, T<sub>i</sub>, T<sub>d</sub> by operating point: load, flow, valve position. Between the points the parameters are interpolated. This is the classic solution for nonlinear valves and pH.</p></div>
     <div class="card"><h4>Ratio and override</h4><p>A ratio controller keeps the proportion of flows. Min/max selectors switch control between controllers when limits are exceeded. Each controller needs its own anti-windup with external feedback.</p></div>
     <div class="card"><h4>When PID is not enough</h4><p>Strong interaction of many variables, limits and economic optimisation: then MPC (model predictive control) is used. But even under MPC there are almost always well-tuned PID loops.</p></div>
-  <div class="card"><h4>Split range</h4><p>One controller output drives two actuators: for example, 0–50 % opens cooling, 50–100 % opens heating. The process gain in the two halves is usually different, so tune for the worse half or switch the parameters. A small dead zone or an overlap is left in the middle so that the valves do not work against each other.</p></div>
+  <div class="card"><h4>Split range</h4><p>One controller output drives two actuators: for example, 0–50 % opens cooling, 50–100 % opens heating. The process gain in the two halves is usually different, so tune for the worse half or switch the parameters. A small dead zone or an overlap is left in the middle so that the valves do not work against each other.</p></div>
   </div>
 
     </div></details>
     <h3 class="acc-group">On site</h3>
     <details class="acc"><summary><span>Five rules of tuning<small>Short rules that save time on site</small></span></summary><div class="acc-body">
 <ol class="steps">
-        <li><div>Change one parameter at a time: K<sub>p</sub> in steps of 20–30 %, T<sub>i</sub> 1.5 times.</div></li>
+        <li><div>Change one parameter at a time: K<sub>p</sub> in steps of 20–30 %, T<sub>i</sub> 1.5 times.</div></li>
         <li><div>Check both a setpoint change and the response to a disturbance.</div></li>
         <li><div>If the output reaches its limit, anti-windup is needed.</div></li>
         <li><div>Take the derivative of the measurement, not of the error, and always with a filter.</div></li>
@@ -3698,13 +3709,13 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
     </div></details>
     <details class="acc"><summary><span>What the trend looks like: typical pictures<small>Recognise the problem by the shape of the PV and output curves</small></span></summary><div class="acc-body">
 <p>PV and the setpoint are at the top, the controller output is at the bottom. A setpoint step at the start, then a disturbance on most charts.</p>
-<div class="ggrid"><figure class="gcard"><h4>Good tuning</h4><div class="gfx" data-g="good"></div><div class="glegend"><span><i class="sw sw-pv"></i>PV</span><span><i class="sw sw-sp"></i>setpoint</span><span><i class="sw sw-u"></i>output OP</span></div><figcaption>PV reaches the setpoint quickly with little or no overshoot. It returns quickly after a disturbance. The output changes smoothly.</figcaption></figure><figure class="gcard"><h4>K<sub>p</sub> too large</h4><div class="gfx" data-g="highkp"></div><div class="glegend"><span><i class="sw sw-pv"></i>PV</span><span><i class="sw sw-sp"></i>setpoint</span><span><i class="sw sw-u"></i>output OP</span></div><figcaption>Fast decaying oscillations with a period of about P<sub>u</sub>, the output swings hard. <b>What to do:</b> reduce K<sub>p</sub> by 30–50 %.</figcaption></figure><figure class="gcard"><h4>Integral too strong</h4><div class="gfx" data-g="strongi"></div><div class="glegend"><span><i class="sw sw-pv"></i>PV</span><span><i class="sw sw-sp"></i>setpoint</span><span><i class="sw sw-u"></i>output OP</span></div><figcaption>Slow smooth oscillations with a long period, PV and the output are shifted in phase. <b>What to do:</b> increase T<sub>i</sub> 1.5–2 times.</figcaption></figure><figure class="gcard"><h4>Sluggish tuning</h4><div class="gfx" data-g="slow"></div><div class="glegend"><span><i class="sw sw-pv"></i>PV</span><span><i class="sw sw-sp"></i>setpoint</span><span><i class="sw sw-u"></i>output OP</span></div><figcaption>PV creeps to the setpoint, a disturbance is rejected slowly. <b>What to do:</b> increase K<sub>p</sub>, then reduce T<sub>i</sub>.</figcaption></figure><figure class="gcard"><h4>Integral windup</h4><div class="gfx" data-g="windup"></div><div class="glegend"><span><i class="sw sw-pv"></i>without anti-windup</span><span><i class="sw sw-faint"></i>with anti-windup</span><span><i class="sw sw-u"></i>output</span></div><figcaption>The output has reached its limit, the integral keeps growing: a large overshoot and a long recovery from saturation. The pale lines are the same with anti-windup. <b>What to do:</b> switch anti-windup on.</figcaption></figure><figure class="gcard"><h4>Valve stiction</h4><div class="gfx" data-g="stick"></div><div class="glegend"><span><i class="sw sw-pv"></i>PV</span><span><i class="sw sw-u"></i>output</span><span><i class="sw sw-faint"></i>valve position</span></div><figcaption>The loop is at steady state but does not settle: the controller output draws a triangle wave, the valve (pale line) moves in jerks, PV oscillates almost as a square wave. <b>What to do:</b> check the valve, tuning does not cure it.</figcaption></figure><figure class="gcard"><h4>Noise and a large derivative</h4><div class="gfx" data-g="noise"></div><div class="glegend"><span><i class="sw sw-pv"></i>PV</span><span><i class="sw sw-u"></i>output with D</span><span><i class="sw sw-faint"></i>output without D</span></div><figcaption>With a noisy measurement a large D turns the output into a brush, and the valve wears out. The pale line is the output of PI without D. <b>What to do:</b> a PV filter, a smaller T<sub>d</sub> or N, or PI.</figcaption></figure></div>
+<div class="ggrid"><figure class="gcard"><h4>Good tuning</h4><div class="gfx" data-g="good"></div><div class="glegend"><span><i class="sw sw-pv"></i>PV</span><span><i class="sw sw-sp"></i>setpoint</span><span><i class="sw sw-u"></i>output OP</span></div><figcaption>PV reaches the setpoint quickly with little or no overshoot. It returns quickly after a disturbance. The output changes smoothly.</figcaption></figure><figure class="gcard"><h4>K<sub>p</sub> too large</h4><div class="gfx" data-g="highkp"></div><div class="glegend"><span><i class="sw sw-pv"></i>PV</span><span><i class="sw sw-sp"></i>setpoint</span><span><i class="sw sw-u"></i>output OP</span></div><figcaption>Fast decaying oscillations with a period of about P<sub>u</sub>, the output swings hard. <b>What to do:</b> reduce K<sub>p</sub> by 30–50 %.</figcaption></figure><figure class="gcard"><h4>Integral too strong</h4><div class="gfx" data-g="strongi"></div><div class="glegend"><span><i class="sw sw-pv"></i>PV</span><span><i class="sw sw-sp"></i>setpoint</span><span><i class="sw sw-u"></i>output OP</span></div><figcaption>Slow smooth oscillations with a long period, PV and the output are shifted in phase. <b>What to do:</b> increase T<sub>i</sub> 1.5–2 times.</figcaption></figure><figure class="gcard"><h4>Sluggish tuning</h4><div class="gfx" data-g="slow"></div><div class="glegend"><span><i class="sw sw-pv"></i>PV</span><span><i class="sw sw-sp"></i>setpoint</span><span><i class="sw sw-u"></i>output OP</span></div><figcaption>PV creeps to the setpoint, a disturbance is rejected slowly. <b>What to do:</b> increase K<sub>p</sub>, then reduce T<sub>i</sub>.</figcaption></figure><figure class="gcard"><h4>Integral windup</h4><div class="gfx" data-g="windup"></div><div class="glegend"><span><i class="sw sw-pv"></i>without anti-windup</span><span><i class="sw sw-faint"></i>with anti-windup</span><span><i class="sw sw-u"></i>output</span></div><figcaption>The output has reached its limit, the integral keeps growing: a large overshoot and a long recovery from saturation. The pale lines are the same with anti-windup. <b>What to do:</b> switch anti-windup on.</figcaption></figure><figure class="gcard"><h4>Valve stiction</h4><div class="gfx" data-g="stick"></div><div class="glegend"><span><i class="sw sw-pv"></i>PV</span><span><i class="sw sw-u"></i>output</span><span><i class="sw sw-faint"></i>valve position</span></div><figcaption>The loop is at steady state but does not settle: the controller output draws a triangle wave, the valve (pale line) moves in jerks, PV oscillates almost as a square wave. <b>What to do:</b> check the valve, tuning does not cure it.</figcaption></figure><figure class="gcard"><h4>Noise and a large derivative</h4><div class="gfx" data-g="noise"></div><div class="glegend"><span><i class="sw sw-pv"></i>PV</span><span><i class="sw sw-u"></i>output with D</span><span><i class="sw sw-faint"></i>output without D</span></div><figcaption>With a noisy measurement a large D turns the output into a brush, and the valve wears out. The pale line is the output of PI without D. <b>What to do:</b> a PV filter, a smaller T<sub>d</sub> or N, or PI.</figcaption></figure></div>
     </div></details>
     <details class="acc" id="symptoms"><summary><span>If something is wrong: symptom → action<small>Causes of typical problems and what to do about them</small></span></summary><div class="acc-body">
 <div class="tw"><table>
     <thead><tr><th>Symptom</th><th>Probable cause</th><th>What to do</th></tr></thead>
     <tbody>
-      <tr><td>Fast oscillations with a period of about P<sub>u</sub></td><td>K<sub>p</sub> or T<sub>d</sub> too large</td><td>Reduce K<sub>p</sub> by 30–50 %</td></tr>
+      <tr><td>Fast oscillations with a period of about P<sub>u</sub></td><td>K<sub>p</sub> or T<sub>d</sub> too large</td><td>Reduce K<sub>p</sub> by 30–50 %</td></tr>
       <tr><td>Slow oscillations, the period is 2–4 times longer than P<sub>u</sub></td><td>Integral too strong (T<sub>i</sub> too small)</td><td>Increase T<sub>i</sub> 1.5–2 times</td></tr>
       <tr><td>A sluggish response, the error goes away slowly</td><td>K<sub>p</sub> too small and/or T<sub>i</sub> too large</td><td>Raise K<sub>p</sub>, then reduce T<sub>i</sub></td></tr>
       <tr><td>A constant steady-state error</td><td>No integral, or the output is saturated</td><td>Add I; check whether the actuator has enough capacity</td></tr>
@@ -3723,7 +3734,7 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
 
       <ol class="steps">
         <li><div><b>Sensor:</b> the range and scaling match in the sensor, the PLC and SCADA; the units are right; the signal does not drift without a reason.</div></li>
-        <li><div><b>Actuator:</b> goes through its full travel; the positioner is calibrated; the stiction test in 1 % steps is passed.</div></li>
+        <li><div><b>Actuator:</b> goes through its full travel; the positioner is calibrated; the stiction test in 1 % steps is passed.</div></li>
         <li><div><b>Process sign:</b> check whether PV rises or falls when the output rises, and set the inversion in the controller.</div></li>
         <li><div><b>Limits:</b> output limits, output rate of change, the safe position on a sensor failure.</div></li>
         <li><div><b>Program:</b> a constant call interval, PV filter, anti-windup, bumpless transfer MAN↔AUTO.</div></li>
@@ -3737,8 +3748,8 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
       <div class="tw"><table>
         <thead><tr><th>Measure</th><th>Normal</th><th>What a deviation means</th></tr></thead>
         <tbody>
-          <tr><td>Share of time in automatic</td><td class="num">&gt; 90 %</td><td>Operators do not trust the loop and keep it in manual</td></tr>
-          <tr><td>Share of time with the output saturated</td><td class="num">&lt; 5 %</td><td>The valve is too small, the operating mode is wrong or the loop lacks capacity</td></tr>
+          <tr><td>Share of time in automatic</td><td class="num">&gt; 90 %</td><td>Operators do not trust the loop and keep it in manual</td></tr>
+          <tr><td>Share of time with the output saturated</td><td class="num">&lt; 5 %</td><td>The valve is too small, the operating mode is wrong or the loop lacks capacity</td></tr>
           <tr><td>Spread of the error (σ)</td><td>compare with the tolerance</td><td>Growth over time means valve wear or a change of the process</td></tr>
           <tr><td>Regular oscillations</td><td>none</td><td>A period of ≈ P<sub>u</sub> means K<sub>p</sub> is too large; a much longer period means too much integral or valve stiction</td></tr>
           <tr><td>Valve travel per shift</td><td>as little as needed</td><td>Extra jitter of the output means noise, a large D or K<sub>p</sub>; it wears the packing and the positioner</td></tr>
@@ -4592,11 +4603,11 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
       <dt>Root</dt>
       <dd>in one place only: in the sensor or in the PLC</dd>
       <dt>SITRANS P</dt>
-      <dd>with srli2 follows straight lines up to 10 % of the flow, not the root</dd>
+      <dd>with srli2 follows straight lines up to 10 % of the flow, not the root</dd>
     </dl>
   </div>
   <div class="card slim" data-for="tool=flow">
-    <h3>Points for a check with a calibrator</h3>
+    <h3 class="sub">Points for a check with a calibrator</h3>
     <div class="tw">
       <table class="even">
         <thead>
@@ -4636,7 +4647,7 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
     </dl>
   </div>
   <div class="card slim" data-for="tool=level">
-    <h3>Points for a check with a calibrator</h3>
+    <h3 class="sub">Points for a check with a calibrator</h3>
     <div class="tw">
       <table class="even">
         <thead>
@@ -4677,7 +4688,7 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
     <p class="hint" id="sSay" role="status"></p>
   </div>
   <div class="card slim" data-for="tool=temp">
-    <h3>Points for a check with a calibrator</h3>
+    <h3 class="sub">Points for a check with a calibrator</h3>
     <div class="tw">
       <table class="even">
         <thead>
@@ -4858,11 +4869,11 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
       <button class="choice" type="button" data-sig="v1"><b>1–5 V</b></button>
       <button class="choice" type="button" data-sig="pm10"><b>±10 V</b></button>
     </div>
-    <div class="fields">
-      <label class="fl" for="pcLo">Min<input type="text" inputmode="decimal" autocomplete="off" id="pcLo" /></label>
-      <label class="fl" for="pcHi">Max<input type="text" inputmode="decimal" autocomplete="off" id="pcHi" /></label>
+    <div class="sig3">
+      <label class="fl" for="pcLo"><b>Min</b><input type="text" inputmode="decimal" autocomplete="off" id="pcLo" /></label>
+      <label class="fl" for="pcHi"><b>Max</b><input type="text" inputmode="decimal" autocomplete="off" id="pcHi" /></label>
       <div class="unit">
-        <label class="fl" for="pcUnit">Unit</label>
+        <label class="fl" for="pcUnit"><b>Unit</b></label>
         <input
           type="text"
           autocomplete="off"
@@ -4893,16 +4904,18 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
 
   <div class="card slim">
     <div class="choices pair" role="group" aria-label="Instruction">
-      <button class="choice" type="button" data-set="s7"><b>PUT, GET</b></button>
-      <button class="choice" type="button" data-set="ouc"><b>TSEND, TRCV, TCON</b></button>
-      <button class="choice" type="button" data-set="rtu"><b>Modbus RTU</b></button>
-      <button class="choice" type="button" data-set="tcp"><b>Modbus TCP</b></button>
-      <button class="choice" type="button" data-set="rec"><b>RDREC, WRREC</b></button>
-      <button class="choice" type="button" data-set="ret"><b>RET_VAL</b></button>
+      <button class="choice" type="button" data-set="s7">PUT, GET</button>
+      <button class="choice" type="button" data-set="ouc">TSEND, TRCV, TCON</button>
+      <button class="choice" type="button" data-set="rtu">Modbus RTU</button>
+      <button class="choice" type="button" data-set="tcp">Modbus TCP</button>
+      <button class="choice" type="button" data-set="rec">RDREC, WRREC</button>
+      <button class="choice" type="button" data-set="ret">RET_VAL</button>
     </div>
-    <label class="fl" for="ecCode"
-      ><b>Code</b><input type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="16" id="ecCode"
-    /></label>
+    <div class="duo">
+      <label class="fl wide" for="ecCode"
+        ><b>Code</b><input type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="16" id="ecCode"
+      /></label>
+    </div>
     <p class="hint" id="ecSay" role="status"></p>
     <div class="choices pair" id="ecElse" role="group" aria-label="Instruction"></div>
   </div>
@@ -5349,9 +5362,9 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
     <h3>Protocol</h3>
     <ul class="docs">
       <li><b>Process measurement and control devices, Part 2: Tests under reference conditions</b><span>IEC 61298-2, edition 3, 06/2026</span>
-        <p>Table 2, simplified test: five points 0, 25, 50, 75 and 100 %. 4.1.6: the error of each point in % of the output span. The way back, which the standard has, is not written in the protocol.</p></li>
+        <p>Table 2, simplified test: five points 0, 25, 50, 75 and 100 %. 4.1.6: the error of each point in % of the output span. The way back, which the standard has, is not written in the protocol.</p></li>
       <li><b>Loop check</b><span>IEC 62382, edition 3, 08/2024</span>
-        <p>The standard says what to check in a loop. The tolerance comes from the project, the 0.5 % in the field is only an example.</p></li>
+        <p>The standard says what to check in a loop. The tolerance comes from the project, the 0.5 % in the field is only an example.</p></li>
     </ul>
   </div>
   <div class="card">
@@ -5429,7 +5442,7 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
 h1,
 h2,
 h3 {
-  font-family: var(--f-display);
+  font-family: var(--f-body);
   line-height: 1.2;
   margin: 0;
 }
@@ -5672,11 +5685,11 @@ select {
 .read {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.86rem;
+  font-size: min(0.86rem, 4vw);
 }
 .read th,
 .read td {
-  padding: 0 6px;
+  padding: 0 min(6px, 1vw);
   text-align: right;
   font-weight: 500;
   color: var(--muted);
@@ -6235,10 +6248,10 @@ textarea {
     padding-top: 4px;
   }
   .mim.one .hd b {
-    font-size: 1.55rem;
+    font-size: min(1.55rem, 20vw - 44px);
   }
   .mim.one small {
-    font-size: 0.88rem;
+    font-size: min(0.88rem, 4vw);
   }
   #cv {
     height: 200px;
@@ -6401,7 +6414,7 @@ textarea {
       <button class="switch" id="awake" type="button" role="switch" aria-checked="false" aria-labelledby="awakeT"></button>
     </div>
     <div class="m-item m-line">
-      <span>Commissioning Tool<small>Version 1.26 (24.12.2026)</small><small id="updateMsg" role="status"></small></span>
+      <span>Commissioning Tool<small>Version 1.27 (25.12.2026)</small><small id="updateMsg" role="status"></small></span>
       <button class="btn" id="update" type="button" hidden>Check</button>
     </div>
     <div class="m-item">
@@ -6412,6 +6425,8 @@ textarea {
           <p><b>Try in the sandbox.</b> The button under the result shows this loop in motion: valve travel and PV.</p>
           <p><b>Handbook.</b> Methods, structures and signs of bad tuning, with a search at the top.</p>
           <p><b>Scaling.</b> Input or output: mA or V, the PLC code and your units, a wire break, NAMUR limits, SCL code.</p>
+          <p><b>Data types, Calculations.</b> Enter a number in any field, the others are recalculated.</p>
+          <p><b>Protocol.</b> Enter what was measured, the error is calculated. Saved protocols are at the bottom of the section.</p>
         </div>
       </details>
       <details class="mini">
@@ -6429,7 +6444,7 @@ textarea {
     </div>
     <div class="m-item">
       <button class="btn" id="reset" type="button">Reset the entered data</button>
-      <small>The calculation, the sandbox and the conversion return to the example, the theme and the language stay.</small>
+      <small>All sections return to their start values. Saved protocols, the theme and the language stay.</small>
     </div>
   </div>
 </dialog>
@@ -8031,6 +8046,7 @@ window.pidApp = (() => {
   let cur = null;
   function render() {
     const m = readModel();
+    save();
     FIELDS.forEach((id) => $(id).setAttribute('aria-invalid', String($(id).value.trim() !== '' && isNaN(num(id)))));
     drawObj(m);
     // derived line for step test
@@ -8078,7 +8094,6 @@ window.pidApp = (() => {
     renderResult();
     if ($('#compare').open) renderTable();
     drawChart();
-    save();
     document.dispatchEvent(new Event('pid-result'));
   }
 
@@ -8508,8 +8523,8 @@ window.pidApp = (() => {
       n = cur.type === 'PI' ? 2 : 3;
     $('#mbarTxt').innerHTML = f
       .slice(0, n)
-      .map((c) => `${c[0]} ${c[1]}`)
-      .join(' · ');
+      .map((c) => `<span>${c[0]} ${c[1]}</span>`)
+      .join('');
     bar.hidden = resultVisible;
   }
   try {
@@ -11492,7 +11507,8 @@ const ERRORS = {
     return d.length > 4 || /^(DE|DF|C0)/.test(d) ? d.slice(2, 6) : d;
   }
   /* The second digit of a common code is the number of a parameter, and that is never 0 */
-  const fits = (code, d) => d.length < 5 && [...d].every((c, i) => c === code[i] || ('xy'.includes(code[i]) && !(i === 1 && c === '0')));
+  const fits = (code, d) =>
+    d.length < 5 && [...d].every((c, i) => c === code[i] || ('xy'.includes(code[i]) && (i === 1 ? /[1-9A-F]/ : /[\dA-F]/).test(c)));
   function find(set, typed, d) {
     const rows = TABLE[set];
     if (!d) return rows;
@@ -16023,6 +16039,8 @@ const SCN = {
 const $ = (id) => document.getElementById(id),
   KEY = 'pid-diag';
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+/* ET 200SP and 155-6 stay in one line */
+const whole = (s) => s.replace(/ET (?=200)/g, 'ET\u00a0').replace(/(\d)-(?=\d)/g, '$1-\u2060');
 const list = (a) => (a?.length ? `<ul>${a.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : '');
 const led = (state, colour) => `<i class="led ${(ST[state]?.[1] ?? '').replace('x', colour)}"></i>`;
 const now = { mode: 'led', dev: null, leds: {}, route: null, ans: {} };
@@ -16071,7 +16089,7 @@ function side() {
           .filter((id) => from[id].grp === g)
           .map(
             (id) =>
-              `<button class="choice" type="button" data-id="${id}" aria-pressed="${id === cur}"><b>${esc(from[id].name)}</b><span>${esc(from[id].sub)}</span></button>`,
+              `<button class="choice" type="button" data-id="${id}" aria-pressed="${id === cur}"><b>${whole(esc(from[id].name))}</b><span>${esc(from[id].sub)}</span></button>`,
           )
           .join('') +
         '</div>',
@@ -17836,7 +17854,7 @@ window.pidApp.start();
 <script>
 /* The site as an installed app: opens without a network, takes a new version in the background */
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-  const sw = navigator.serviceWorker, bar = document.getElementById('newVer'), build = '3841fe3edaa7';
+  const sw = navigator.serviceWorker, bar = document.getElementById('newVer'), build = '7cd22e509345';
   let checked = Date.now();
   bar.querySelector('button').addEventListener('click', () => location.reload()); /* the inputs are saved, nothing is lost */
   /* The page compares its build with the one that is ready for the next start. The event alone is not enough:

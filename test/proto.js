@@ -234,7 +234,7 @@ const SIG = { ma4: [4, 20], ma0: [0, 20], v10: [0, 10], v1: [1, 5], pm10: [-10, 
         for (const e of document.querySelectorAll('#proto :is(button, b, b span, input, output, th, td, summary)'))
           if (e.getClientRects().length && e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== 'inline')
             r.push('обрезано ' + (e.value || e.textContent));
-        for (const g of document.querySelectorAll('#proto :is(.duo, .points, .choices, .fields, .seg)')) {
+        for (const g of document.querySelectorAll('#proto :is(.duo, .points, .choices, .sig3, .seg)')) {
           const at = {};
           for (const e of g.querySelectorAll(':is(input, output, button):not([hidden])')) {
             const q = e.getBoundingClientRect();

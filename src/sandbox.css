@@ -16,7 +16,7 @@
 h1,
 h2,
 h3 {
-  font-family: var(--f-display);
+  font-family: var(--f-body);
   line-height: 1.2;
   margin: 0;
 }
@@ -259,11 +259,11 @@ select {
 .read {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.86rem;
+  font-size: min(0.86rem, 4vw);
 }
 .read th,
 .read td {
-  padding: 0 6px;
+  padding: 0 min(6px, 1vw);
   text-align: right;
   font-weight: 500;
   color: var(--muted);
@@ -822,10 +822,10 @@ textarea {
     padding-top: 4px;
   }
   .mim.one .hd b {
-    font-size: 1.55rem;
+    font-size: min(1.55rem, 20vw - 44px);
   }
   .mim.one small {
-    font-size: 0.88rem;
+    font-size: min(0.88rem, 4vw);
   }
   #cv {
     height: 200px;

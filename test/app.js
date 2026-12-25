@@ -229,6 +229,8 @@ const n = (s) =>
             .replace('Куда вводить в Siemens', '')
             .replace(/\s+/g, ' ')
             .replace('K_p', 'Kp')
+            .replace('«Инверсия регулирования» выключена', '«Invert control logic» выключено')
+            .replace('«Инверсия регулирования» включена', '«Invert control logic» включено')
             .replace(/Установление дольше [\d,]+ [а-я]+/, 'Установление ≈ —') +
           '|' +
           document.getElementById('compare').textContent.replace(/\s+/g, ' '),

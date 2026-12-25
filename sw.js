@@ -3,10 +3,10 @@
    and an old page from a server cache is not taken for a new one.
    The files are kept in IndexedDB, not in Cache Storage: all sites of one github.io account share an origin,
    and a neighbour that clears the caches it does not know would leave this app without its offline copy. */
-const BUILD = '3841fe3edaa7',
+const BUILD = '7cd22e509345',
   FILES = {
-  "index.html": "sha256-PukiEl2oZ665X2NknIoxJPn9Azsj7snaWXeQB97xGW4=",
-  "en.html": "sha256-bMfCvpJFpAY0MS4KSs9wraWnxrj+hPX21GsohwWmwl4=",
+  "index.html": "sha256-AYWnnKYdIJ2v8z0CfAZqWCOmjgncRjHl7vkLccGeAJU=",
+  "en.html": "sha256-QBxrZrX4Xi4be465XszPVKgz2I/+eW5kV/7px3Dtj1o=",
   "manifest.webmanifest": "sha256-dmfYFg9K7KtnOw/o6mOiUaVBOJ655XrJ3Xw7BKPHBrU=",
   "icon.svg": "sha256-BSIAozfV7wWektNiHGoj4j9ZyZl5V58JZrUE/Y3vq4U=",
   "icon-192.png": "sha256-39aE6352jJyPUw0H8qUON0Dkfyy4n4Arb5ZTsCHuweE=",
@@ -24,10 +24,7 @@ const BUILD = '3841fe3edaa7',
   "fonts/Sans400-latin.woff2": "sha256-4ikehCz1rxZxIqIogadAx/Ldp3FvHozXZoAmT0qFlHA=",
   "fonts/Sans400i-cyrillic.woff2": "sha256-6HMafisA/E9eSuR7/1Fo6lTnBsGDyyE6u/iORgGeaHk=",
   "fonts/Sans400i-greek.woff2": "sha256-G8ELAWiLqfr6XCTXA3LZ2/wLOMCKlhJjhU01dRqJggo=",
-  "fonts/Sans400i-latin.woff2": "sha256-bekS5TG2yYCE8bLV5akbrXe+Tmi8TjluQ8RvxDXl89k=",
-  "fonts/SansCondensed500-latin.woff2": "sha256-47T9l/0gvHD9pm2NXwdF2NaVgGigJMtHJLvB/7bLwYM=",
-  "fonts/SansCondensed600-latin.woff2": "sha256-PXKgkjxYMDWLCo4lsliuytvsv1QrbumiXzh4A+N9Vrk=",
-  "fonts/SansCondensed700-latin.woff2": "sha256-R2iHjBB9ksUoplu6IGqHzc8saUUU51kH+5F3LPijiKU="
+  "fonts/Sans400i-latin.woff2": "sha256-bekS5TG2yYCE8bLV5akbrXe+Tmi8TjluQ8RvxDXl89k="
 };
 const TYPES = {
   html: 'text/html; charset=utf-8',

@@ -4,7 +4,7 @@ claude/index.html: one file for a Claude artifact, which can also read a trend f
 import base64, hashlib, json, re, shutil
 from pathlib import Path
 from translate import Dictionary
-VERSION = '1.26 (24.12.2026)'  # shown in the menu, change with every release
+VERSION = '1.27 (25.12.2026)'  # shown in the menu, change with every release
 root = Path(__file__).parent
 src, pwa = root / 'src', root / 'pwa'
 read = lambda p: p.read_text(encoding='utf-8').rstrip('\n')
@@ -27,8 +27,12 @@ def pages(text):
     return (fill(page, {'<!--HEAD-->': fill(text(pwa / 'head.html'), {'/*FONTS*/': read(pwa / 'fonts.css')}), '<!--TAIL-->': text(pwa / 'tail.html')}),
             fill(page, {'<!--HEAD-->': text(src / 'head_claude.html'), '<!--TAIL-->\n': ''}))
 
-site, claude = pages(read)
-site_en, claude_en = pages(lambda p: (en.js if p.suffix == '.js' else en.html)(read(p) + '\n').rstrip('\n'))
+def text(translate):
+    """A number and its % sign stay in one line"""
+    return lambda p: re.sub(r'(?<=\d) (?=%)', '\u00a0', translate(p)) if p.suffix == '.html' else translate(p)
+
+site, claude = pages(text(read))
+site_en, claude_en = pages(text(lambda p: (en.js if p.suffix == '.js' else en.html)(read(p) + '\n').rstrip('\n')))
 en.check()
 
 (root / 'claude').mkdir(exist_ok=True)

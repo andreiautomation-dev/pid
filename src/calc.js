@@ -570,6 +570,7 @@
   let cur = null;
   function render() {
     const m = readModel();
+    save();
     FIELDS.forEach((id) => $(id).setAttribute('aria-invalid', String($(id).value.trim() !== '' && isNaN(num(id)))));
     drawObj(m);
     // derived line for step test
@@ -617,7 +618,6 @@
     renderResult();
     if ($('#compare').open) renderTable();
     drawChart();
-    save();
     document.dispatchEvent(new Event('pid-result'));
   }
 
@@ -682,14 +682,14 @@
     if (m.int)
       act = `${
         m.sign > 0
-          ? '<b>Объект прямого действия:</b> <span>при увеличении выхода уровень растёт, клапан стоит на притоке.</span> <span>Настройка в ПЛК: Siemens PID_Compact — «Инверсия регулирования» выключена; Rockwell PIDE — ControlAction = «E = SP − PV»'
-          : '<b>Объект обратного действия:</b> <span>при увеличении выхода уровень падает, клапан стоит на сливе.</span> <span>Настройка в ПЛК: Siemens PID_Compact — «Инверсия регулирования» включена; Rockwell PIDE — ControlAction = «E = PV − SP».</span> <span>Если объект таким не кажется, проверьте значения «было» и «стало» или знак K'
+          ? '<b>Объект прямого действия:</b> <span>при увеличении выхода уровень растёт, клапан стоит на притоке.</span> <span>Настройка в ПЛК: Siemens PID_Compact — «Invert control logic» выключено; Rockwell PIDE — ControlAction = «E = SP − PV»'
+          : '<b>Объект обратного действия:</b> <span>при увеличении выхода уровень падает, клапан стоит на сливе.</span> <span>Настройка в ПЛК: Siemens PID_Compact — «Invert control logic» включено; Rockwell PIDE — ControlAction = «E = PV − SP».</span> <span>Если объект таким не кажется, проверьте значения «было» и «стало» или знак K'
       }.</span>`;
     else if (m.sign)
       act =
         m.sign > 0
-          ? '<b>Объект прямого действия:</b> <span>при увеличении выхода PV растёт (K &gt; 0), как при нагреве.</span> <span>Настройка в ПЛК: Siemens PID_Compact — «Инверсия регулирования» выключена; Rockwell PIDE — ControlAction = «E = SP − PV».</span>'
-          : '<b>Объект обратного действия:</b> <span>при увеличении выхода PV падает (K &lt; 0), как при охлаждении.</span> <span>Настройка в ПЛК: Siemens PID_Compact — «Инверсия регулирования» включена; Rockwell PIDE — ControlAction = «E = PV − SP».</span> <span>Если объект таким не кажется, проверьте значения «было» и «стало» или знак K.</span>';
+          ? '<b>Объект прямого действия:</b> <span>при увеличении выхода PV растёт (K &gt; 0), как при нагреве.</span> <span>Настройка в ПЛК: Siemens PID_Compact — «Invert control logic» выключено; Rockwell PIDE — ControlAction = «E = SP − PV».</span>'
+          : '<b>Объект обратного действия:</b> <span>при увеличении выхода PV падает (K &lt; 0), как при охлаждении.</span> <span>Настройка в ПЛК: Siemens PID_Compact — «Invert control logic» включено; Rockwell PIDE — ControlAction = «E = PV − SP».</span> <span>Если объект таким не кажется, проверьте значения «было» и «стало» или знак K.</span>';
     v += act ? `<div class="action">${act}</div>` : '';
     $('#verdict').innerHTML = v;
     $('#methodLine').innerHTML = `Как посчитано: ${rec.method}.${
@@ -1047,8 +1047,8 @@
       n = cur.type === 'PI' ? 2 : 3;
     $('#mbarTxt').innerHTML = f
       .slice(0, n)
-      .map((c) => `${c[0]} ${c[1]}`)
-      .join(' · ');
+      .map((c) => `<span>${c[0]} ${c[1]}</span>`)
+      .join('');
     bar.hidden = resultVisible;
   }
   try {

@@ -3,16 +3,18 @@
 
   <div class="card slim">
     <div class="choices pair" role="group" aria-label="Инструкция">
-      <button class="choice" type="button" data-set="s7"><b>PUT, GET</b></button>
-      <button class="choice" type="button" data-set="ouc"><b>TSEND, TRCV, TCON</b></button>
-      <button class="choice" type="button" data-set="rtu"><b>Modbus RTU</b></button>
-      <button class="choice" type="button" data-set="tcp"><b>Modbus TCP</b></button>
-      <button class="choice" type="button" data-set="rec"><b>RDREC, WRREC</b></button>
-      <button class="choice" type="button" data-set="ret"><b>RET_VAL</b></button>
+      <button class="choice" type="button" data-set="s7">PUT, GET</button>
+      <button class="choice" type="button" data-set="ouc">TSEND, TRCV, TCON</button>
+      <button class="choice" type="button" data-set="rtu">Modbus RTU</button>
+      <button class="choice" type="button" data-set="tcp">Modbus TCP</button>
+      <button class="choice" type="button" data-set="rec">RDREC, WRREC</button>
+      <button class="choice" type="button" data-set="ret">RET_VAL</button>
     </div>
-    <label class="fl" for="ecCode"
-      ><b>Код</b><input type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="16" id="ecCode"
-    /></label>
+    <div class="duo">
+      <label class="fl wide" for="ecCode"
+        ><b>Код</b><input type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="16" id="ecCode"
+      /></label>
+    </div>
     <p class="hint" id="ecSay" role="status"></p>
     <div class="choices pair" id="ecElse" role="group" aria-label="Инструкция"></div>
   </div>

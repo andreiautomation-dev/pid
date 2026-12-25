@@ -21,7 +21,6 @@
   --s4: #8a3fbf;
   --s5: #b8860b;
   --s6: #d0347a;
-  --f-display: 'IBM Plex Sans Condensed', 'Arial Narrow', 'Roboto Condensed', sans-serif;
   --f-body: 'IBM Plex Sans', 'Segoe UI', Roboto, Arial, sans-serif;
   --f-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Consolas, monospace;
 }
@@ -118,7 +117,7 @@ h1,
 h2,
 h3,
 h4 {
-  font-family: var(--f-display);
+  font-family: var(--f-body);
   text-wrap: balance;
   line-height: 1.2;
   margin: 0;
@@ -136,7 +135,8 @@ h3 {
   font-size: 1.2rem;
   font-weight: 600;
 }
-h4 {
+h4,
+h3.sub {
   font-size: 1rem;
   font-weight: 600;
 }
@@ -238,7 +238,7 @@ nav.toc a {
   margin: 2px;
 }
 #where {
-  font: 600 1.2rem var(--f-display);
+  font: 600 1.2rem var(--f-body);
   padding-left: 8px;
 }
 :root[data-view='home'] #homeBtn,
@@ -461,7 +461,7 @@ td {
   vertical-align: top;
 }
 th {
-  font-family: var(--f-display);
+  font-family: var(--f-body);
   font-weight: 600;
   background: var(--soft);
   white-space: nowrap;
@@ -614,6 +614,7 @@ label.fl {
   gap: 3px;
   font-size: 0.8rem;
   color: var(--muted);
+  text-align: center;
 }
 label.fl > input {
   align-self: end;
@@ -631,6 +632,7 @@ label.fl :is(input, textarea) {
   border-radius: 5px;
   background: var(--paper);
   color: var(--ink);
+  text-align: center;
   font-variant-numeric: tabular-nums;
 }
 label.fl input:disabled {
@@ -784,7 +786,8 @@ pre.code {
   gap: 2px;
 }
 .choice b {
-  font-family: var(--f-display);
+  text-wrap: pretty;
+  font-family: var(--f-body);
   font-size: 1rem;
   font-weight: 600;
 }
@@ -908,7 +911,7 @@ details.acc > summary {
   justify-content: space-between;
   align-items: center;
   gap: 12px;
-  font-family: var(--f-display);
+  font-family: var(--f-body);
   font-weight: 600;
   font-size: 1.1rem;
 }
@@ -1051,6 +1054,11 @@ select {
   padding: 10px max(16px, env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px))
     max(16px, env(safe-area-inset-left, 0px));
   font: 500 0.8rem var(--f-mono);
+}
+#mbarTxt {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 14px;
 }
 .mbar .btn {
   text-decoration: none;
@@ -1528,7 +1536,7 @@ select.usel {
 }
 .tile b {
   margin-top: auto;
-  font: 600 min(1.15rem, 3.6vw) / 1.2 var(--f-display);
+  font: 600 min(1.15rem, 3.6vw) / 1.2 var(--f-body);
 }
 .tile span {
   text-wrap: pretty;
@@ -1668,9 +1676,17 @@ select.usel {
 .unit:has(input:not([hidden])) {
   grid-template-columns: minmax(0, 1fr) 28px;
 }
+.sig3 .unit {
+  grid-template-rows: auto 1fr;
+  padding-bottom: 3px; /* the third, empty row of a field */
+}
 .unit label.fl {
   display: block;
   grid-column: 1 / -1;
+}
+.sig3 .unit label.fl {
+  display: grid;
+  grid-template-rows: auto;
 }
 .unit input {
   min-width: 0;
@@ -1784,10 +1800,6 @@ select.usel {
   white-space: nowrap;
   text-overflow: ellipsis;
 }
-#signal :is(.fl, .fl input),
-.duo :is(.fl, input, textarea) {
-  text-align: center;
-}
 /* Results that are only read: a caption above a number, as at the fields */
 .outs {
   display: grid;
@@ -1864,7 +1876,6 @@ select.usel {
 .loads input[aria-invalid='true'] {
   border-color: var(--bad);
 }
-.slim :is(.fl, .fl input),
 #sSay {
   text-align: center;
 }
@@ -1966,7 +1977,7 @@ select.usel {
 }
 .choices.five > .choice {
   padding: 9px 2px;
-  font: 600 1rem var(--f-display);
+  font: 600 1rem var(--f-body);
   text-align: center;
 }
 .choices.eight {
@@ -2023,6 +2034,9 @@ select.usel {
 .errs b small {
   font-weight: 400;
   font-size: 0.72rem;
+}
+.errs p {
+  text-wrap: pretty;
 }
 .errs p + p {
   color: var(--muted);
