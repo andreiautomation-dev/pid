@@ -11,8 +11,8 @@ const ok = (name, good, got = '') => {
   console.log((good ? 'OK   ' : 'FAIL ') + name, good ? '' : ` [${got}]`);
 };
 const src = (f) => fs.readFileSync(path.join(__dirname, '../src', f), 'utf8');
-const { ST, DEV, FAULTS, LV, TAG, SCN } = new Function(
-  src('diag_data.js') + src('diag_routes.js') + 'return { ST, DEV, FAULTS, LV, TAG, SCN }',
+const { ST, DEV, ERRORS, LV, TAG, SCN } = new Function(
+  src('codes_data.js') + src('diag_data.js') + src('diag_routes.js') + 'return { ST, DEV, ERRORS, LV, TAG, SCN }',
 )();
 
 /* ---------- the data itself ---------- */
@@ -120,7 +120,7 @@ function data() {
   await p.click('#dgWork details:has(#dgF) summary');
   const rows = () => p.locator('#dgCodes details').count();
   await p.waitForSelector('#dgCodes details');
-  ok('коды G120: все', (await rows()) === FAULTS.length, await rows());
+  ok('коды G120: все', (await rows()) === ERRORS.g120.length, await rows());
   await p.fill('#dgF', 'f08501');
   ok('коды G120: поиск', (await rows()) === 1 && (await p.textContent('#dgCodes')).includes('F08501'));
 

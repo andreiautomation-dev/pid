@@ -10,7 +10,7 @@ const ok = (name, good, got = '') => {
   console.log((good ? 'OK   ' : 'FAIL ') + name, good ? '' : ` [${got}]`);
 };
 /* The codes as they stand in the tables of the TIA Portal help V21.1, of the S7-300/400 manual, 2.1 and 35 (8xNN as 89NN),
-   and of the APL manual, 2.1.5 */
+   of the APL manual, 2.1.5, of the fail-safe modules and of the G120 List Manual */
 const CODES = {
   s7: '0 1 2 4 8 10 11 12 20 25 27 80C3',
   ouc: `0000 0001 0003 7000 7001 7002 7003 7004 7005 7006 8085 8086 8087 8088 8089 8090 8091 809A 809B 809C 80A0 80A1 80A2 80A3 80A4 80A5 80A7
@@ -44,6 +44,55 @@ const CODES = {
     8930 8931 8932 8933 8934 8935 8936 8940 8941 8942 8943 8944 8945 8946 8950 8951 8952 8953 8954 8955 8956 8957 8960 8961 8962 8963
     8964 8966 8970 8971 8972 8973 8974 8975 8980 8981 8982 8983 8984 8985 8986 8987 89B0 89B1 89B2 89B3 89B4 89B5`,
   apl: '00 28 60 68 78 80 A4 FF',
+  pide: `0000_0001 0000_0002 0000_0004 0000_0008 0000_0010 0000_0020 0000_0040 0000_0080 0000_0100 0000_0200 0000_0400 0000_0800 0000_1000
+    0000_2000 0000_4000 0000_8000 0001_0000 0002_0000 0004_0000 0020_0000 0040_0000 0080_0000 0100_0000 0200_0000 0400_0000 0800_0000`,
+  pidw: `0000_0001 0000_0004 0000_0008 0000_0010 0000_0020 0000_0040 0000_0080 0000_0100 0000_0200 0000_0400 0000_0800 0000_1000 0000_2000
+    0000_4000 0000_8000 0001_0000 0002_0000 0004_0000`,
+  diag: '16#00 16#01 16#02 16#04 16#08 16#10 16#20 16#40 16#80',
+  fmod: `01 05 06 07 08 10 11 13 19 1E 1F 40 41 42 43 44 45 46 47 48 49 4A 4B 4C 4D 4E 4F 51 52 54 100 103 104 105 106 118 11B 13E 140 141 142
+    143 144 145 146 147 149 300 301 302 303 304 305 306 307 30A 30B 30D 30E 310 311 312 313 314 316 317 318 319 31A 31C 31D 31E 320 321 322
+    323 32A 32B 32C 32F 331 332 334`,
+  b15: `2500 2503 2504 2505 2520 2521 2522 2523 2524 2525 2526 2527 2528 2529 252C 2530 2531 2532 2533 2534 2535 2538 2539 253A 253B 253C 253D
+    253E 253F 2550 2551 2575 2576 2577 25A1 25A2 2942 2943 3267 3268 32C9 32CF 3367 33C9 33CF 3501 3502 3505 3506 3507 3508 3509 350B 350C
+    3842 3854 3855 3856 3857 3858 3861 3872 3873 38C4 38C5 38C6 38C7 38C8 38CB 38CC 38CD 38CE 38F8 38F9 3942 3951 3954 3961 3971 39C3 39C4
+    39CA 39CB 39F8`,
+  g120: `F01000 A01009 F01018 A01028 F01030 F01040 F01042 F01107 F01112 F01505 A01590 F01600 F01611 N01620 F01650 A01666 A01699 F01770 A01900
+    F01910 A01920 F03505 A05000 A05001 A05002 A05004 A05006 F06310 A06921 F06922 F07011 A07012 A07015 F07016 F07080 A07200 F07220 F07300
+    F07320 A07321 F07330 F07331 A07352 A07400 A07401 A07402 F07404 F07405 F07406 A07409 F07410 F07411 F07426 A07428 F07435 F07445 A07530
+    F07800 F07801 F07802 A07805 F07806 F07807 F07810 A07850 A07851 A07852 F07860 F07861 F07862 A07891 F07894 A07892 F07895 A07893 F07896
+    F07900 F07901 F07902 A07903 A07910 A07920 F07923 A07921 F07924 A07922 F07925 A07927 A07929 F07936 F07950 A07980 A07981 F07983 F07990
+    A07991 A07994 F08501 F08502 A08511 A08526 A08565 F30001 F30002 F30003 F30004 F30005 F30011 F30012 F30013 F30015 A30016 F30017 F30021
+    F30022 F30024 F30025 F30027 A30030 A30031 F30035 F30036 F30037 A30042 A30049 F30051 F30052 A30054 F30055 A30057 F30059 F30068 F30071
+    F30072 F30074 F30075 F30081 A30502 F30600 F30611 A30920 A50001 A50010 A50020`,
+};
+/* Which PID block has the bit: C PID_Compact, 3 PID_3Step, T PID_Temp; the bits not named here are in all three */
+const BLOCKS = {
+  pide: {
+    '0000_0008': 'CT',
+    '0000_0040': 'T',
+    '0000_0080': 'C3',
+    '0000_2000': '3',
+    '0000_4000': '3',
+    '0000_8000': '3',
+    '0002_0000': 'CT 3',
+    '0020_0000': 'T',
+    '0040_0000': 'T',
+    '0080_0000': 'T',
+    '0100_0000': 'T',
+    '0200_0000': 'T',
+    '0400_0000': 'T',
+    '0800_0000': 'T',
+  },
+  pidw: {
+    '0000_0400': '3',
+    '0000_0800': '3',
+    '0000_2000': '3',
+    '0000_4000': 'T',
+    '0000_8000': 'T',
+    '0001_0000': 'T',
+    '0002_0000': 'T',
+    '0004_0000': 'T',
+  },
 };
 /* What is typed, the group, the codes that are left, words of the answer */
 const CASES = [
@@ -93,6 +142,44 @@ const CASES = [
   ['40', 'apl', '2840', /в процессе/],
   ['0', 'apl', '000', /недействительно/],
   ['a4', 'apl', 'A4164', /обслуживания/],
+  ['16#0001_0800', 'pide', '0000_0800 0001_0000', /OB циклического прерывания.*ManualValue/],
+  ['10800', 'pide', '0000_0800 0001_0000', /OB циклического прерывания.*ManualValue/],
+  ['3', 'pide', '0000_0001 0000_0002', /InputUpperLimit.*Input_PER/],
+  ['2048', 'pide', '0000_0800', /EnMonitoring/, '16#0000_0800'],
+  ['67584', 'pide', '0000_0800 0001_0000', /ManualValue/, '16#0001_0800'],
+  ['16#2048', 'pide', '0000_0008 0000_0040 0000_2000', /Feedback_PER/],
+  ['DW#16#0002_0000', 'pide', '0002_0000 0002_0000', /SubstituteOutput.*SavePosition/],
+  ['16#0008_0001', 'pide', '0000_0001', /InputUpperLimit/, 'Нет в документах: 16#0008_0000'],
+  ['16#0000_0000', 'pide', '', /./, 'Ошибок нет.'],
+  ['0', 'pidw', '', /./, 'Предупреждений нет.'],
+  ['16#0000_0005', 'pidw', '0000_0001 0000_0004', /точку перегиба.*пределами/],
+  ['16#12', 'diag', 'Бит 116#02|Бит 416#10', /канала.*время контроля/],
+  ['16', 'diag', 'Бит 416#10', /F-система обнаружила timeout/, '16#10'],
+  ['16#0000_0040', 'diag', 'Бит 616#40', /CRC/],
+  ['0', 'diag', 'DIAG = 016#00', /PASS_ON.*ACK_REQ/],
+  ['4D', 'fmod', '4D, 31977, 793', /CRC/],
+  ['4DH', 'fmod', '4D, 31977, 793', /CRC/],
+  ['0x004D', 'fmod', '4D, 31977, 793', /CRC/],
+  ['77', 'fmod', '4D, 31977, 793', /CRC/],
+  ['16D', 'fmod', '1016', /параметрах/],
+  ['10', 'fmod', '1016', /параметрах/],
+  ['5', 'fmod', '05', /Перегрев/],
+  ['774D', 'fmod', '306774', /Питание датчиков/],
+  ['0x0301', 'fmod', '300, 301, 302, 303768, 769, 770, 771', /1 это 0\/1/],
+  ['31', 'fmod', '1F31', /прошивки/],
+  ['common mode', 'fmod', '118280|ET 200M', /MANA/],
+  ['F07011', 'g120', 'F07011', /Перегрев двигателя/],
+  ['7011', 'g120', 'F07011', /Перегрев двигателя/],
+  ['f30001', 'g120', 'F30001', /перегрузку по току/],
+  ['Ф30001', 'g120', 'F30001', /перегрузку по току/],
+  ['А7851', 'g120', 'A07850, A07851, A07852', /p2116/] /* the Russian А */,
+  ['шильдик', 'g120', 'F07801|F07950|F07983', /шильдик/],
+  ['16#02:2522', 'b15', '2522', /индекс массива.*остаётся в RUN/],
+  ['DW#16#0002:3507', 'b15', '3507', /Events to be queued/],
+  ['3501', 'b15', '3501', /RE_TRIGR/],
+  ['39cb', 'b15', '39CB, 38CB', /имя устройства/],
+  ['i-device', 'b15', '39F8, 38F8|38F9', /submodules/],
+  ['stop', 'b15', 'STOP|STOP|STOP|STOP|STOP', /Help on event/],
 ];
 (async () => {
   const b = await chromium.launch({ args: ['--font-render-hinting=none'] }),
@@ -102,7 +189,11 @@ const CASES = [
   p.on('pageerror', (e) => errs.push(e.message));
   await p.goto(page);
   await p.tap('.tile[data-tab=codes]');
-  const pick = (set) => p.tap(`#codes .choices:not(#ecElse) [data-set=${set}]`);
+  const pick = async (set) => {
+    const b = `#codes .choices:not(#ecElse) [data-set=${set}]`;
+    await p.tap(`#codes [data-part=${await p.$eval(b, (e) => e.parentNode.dataset.for.split('=')[1])}]`);
+    await p.tap(b);
+  };
   const rows = () => p.$$eval('#ecList li', (l) => l.map((e) => [e.querySelector('b').textContent, e.querySelector('div').innerText]));
   const say = () => p.textContent('#ecSay');
   const others = () => p.$$eval('#ecElse:not([hidden]) button', (l) => l.map((e) => e.dataset.set).join());
@@ -129,11 +220,13 @@ const CASES = [
     await p.fill('#ecCode', typed);
     const r = await rows(),
       left = r.map(([c]) => c),
-      want = codes.includes('|') ? codes.split('|') : /[–,]/.test(codes) ? [codes] : codes.split(' ').filter(Boolean);
+      want = codes.includes('|') ? codes.split('|') : /[–,]|^Бит|^DIAG/.test(codes) ? [codes] : codes.split(' ').filter(Boolean);
     ok(
       `${typed.trim()} в группе ${set}`,
       left.join('|') === want.join('|') &&
-        (!want.length || (words.test(r.map(([, t]) => t.replace(/\s+/g, ' ')).join(' ')) && (await say()) === hint)),
+        (want.length
+          ? words.test(r.map(([, t]) => t.replace(/\s+/g, ' ')).join(' ')) && (await say()) === hint
+          : !hint || (await say()) === hint),
       left.join('|') + ' ' + (await say()),
     );
   }
@@ -154,11 +247,7 @@ const CASES = [
 
   await pick('s7');
   await p.fill('#ecCode', '80A1');
-  ok(
-    'кода нет в группе: показано, где он есть',
-    /Он есть здесь/.test(await say()) && (await others()) === 'ouc,tcp,rec,ret',
-    await others(),
-  );
+  ok('кода нет в группе: показано, где он есть', /Есть здесь/.test(await say()) && (await others()) === 'ouc,tcp,rec,ret', await others());
   await p.tap('#ecElse [data-set=tcp]');
   ok(
     'переход в другую группу с тем же кодом',
@@ -166,12 +255,48 @@ const CASES = [
   );
   await p.fill('#ecCode', '20');
   ok('20 не из Modbus TCP: это PUT и GET', (await others()) === 's7', await others());
-  for (const t of ['0999', 'кот', '<b>', '80C8F', '123456789012']) {
+  await p.fill('#ecCode', 'F07011');
+  ok('код привода есть только у G120', (await others()) === 'g120', await others());
+  await p.fill('#ecCode', 'обрыв провода');
+  ok('слово: группы, где оно есть', (await others()) === 'buf,fmod,g120', await others());
+  await p.tap('#ecElse [data-set=fmod]');
+  ok(
+    'переход по слову: вкладка группы и её строки',
+    (await p.getAttribute('#codes [data-part=cpu]', 'aria-pressed')) === 'true' &&
+      (await rows()).every(([, t]) => /обрыв/i.test(t)) &&
+      !(await others()),
+  );
+  await p.tap('#codes [data-part=net]');
+  ok('вкладка помнит свою группу', (await p.getAttribute('#codes [data-set=tcp]', 'aria-pressed')) === 'true' && (await others()) !== '');
+  for (const t of ['0999', 'кукушка', '<b>', '80C8F', '123456789012']) {
     await p.fill('#ecCode', t);
     const r = await rows();
     ok(`«${t}»: нет такого кода`, !r.length && /нет/.test(await say()) && (await p.isHidden('#ecCard')), r.length + (await say()));
   }
 
+  for (const set in BLOCKS) {
+    await pick(set);
+    const no = [];
+    for (const c of CODES[set].split(/\s+/)) {
+      await p.fill('#ecCode', '16#' + c);
+      const tags = await p.$$eval('#ecList li div', (l) => l.map((e) => e.querySelector('small')?.textContent || ''));
+      const got = tags
+        .map((t) =>
+          t
+            .split(', ')
+            .map((b) => ({ PID_Compact: 'C', PID_3Step: '3', PID_Temp: 'T' })[b] || '')
+            .join(''),
+        )
+        .join(' ');
+      if (got !== (BLOCKS[set][c] || '')) no.push(c + ' ' + got);
+    }
+    ok(`${set}: у каждого бита названы его блоки`, !no.length, no.join());
+  }
+
+  await pick('diag');
+  await p.fill('#ecCode', '16#10');
+  await p.reload();
+  ok('после перезагрузки открыта вкладка этой группы', (await p.isVisible('#codes [data-set=diag]')) && (await rows()).length === 1);
   await pick('rec');
   await p.fill('#ecCode', '80B0');
   await p.reload();
@@ -188,10 +313,10 @@ const CASES = [
   }
   await p.fill('#ecCode', '');
 
-  for (const width of [320, 360, 412, 1280]) {
+  for (const width of [320, 360, 393, 412, 1280]) {
     await p.setViewportSize({ width, height: 740 });
     const out = [];
-    for (const [set, code] of [...Object.keys(CODES).map((s) => [s, '']), ['s7', '80A1'], ['ret', '8722']]) {
+    for (const [set, code] of [...Object.keys(CODES).map((s) => [s, '']), ['s7', '80A1'], ['ret', '8722'], ['s7', 'обрыв']]) {
       await pick(set);
       await p.fill('#ecCode', code);
       const e = await p.evaluate(() => {
@@ -206,8 +331,12 @@ const CASES = [
           if (q.width && (q.left < w.left || q.right > w.right)) r.push('не помещается ' + e.textContent);
         }
         const size = (e) => [e.getBoundingClientRect().width, e.getBoundingClientRect().height].map((x) => x.toFixed(1)).join('×');
-        for (const g of document.querySelectorAll('#codes .choices:not([hidden])'))
-          if (new Set([...g.children].map(size)).size > 1) r.push('разные кнопки ' + [...g.children].map(size));
+        // The odd last button takes the whole row
+        for (const g of document.querySelectorAll('#codes .choices:not([hidden])')) {
+          const all = [...g.children];
+          if (new Set(all.slice(0, all.length & ~1).map(size)).size > 1 || new Set(all.map((e) => e.offsetHeight)).size > 1)
+            r.push('разные кнопки ' + all.map(size));
+        }
         const left = [...document.querySelectorAll('#ecList li div')].map((e) => e.getBoundingClientRect().left.toFixed(1));
         if (new Set(left).size > 1) r.push('столбец не ровный');
         return r;
@@ -223,6 +352,8 @@ const CASES = [
       for (const [set, code] of [
         ['ouc', ''],
         ['s7', '80A1'],
+        ['pide', ''],
+        ['fmod', '4D'],
       ]) {
         await p.evaluate((ui) => document.documentElement.setAttribute('data-ui', ui), ui);
         await pick(set);

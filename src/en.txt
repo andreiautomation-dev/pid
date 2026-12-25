@@ -4240,8 +4240,8 @@ SINAMICS fault codes
 Поиск кода
 Search for a code
 
-Текущий код в r2131. Буфер: r0945 код, r0949 значение, r0948 время в мс. Источник квитирования p2103. Коды даны для G120C, у другого CU возможны отличия.
-The active code is in r2131. Buffer: r0945 code, r0949 value, r0948 time in ms. Acknowledgement source p2103. The codes are given for the G120C, another CU may differ.
+Текущий код в r2131. Буфер: r0945 код, r0949 значение, r0948 время в мс. Источник квитирования p2103. Коды даны для CU240B-2 и CU240E-2, у другого CU возможны отличия.
+The active code is in r2131. Buffer: r0945 code, r0949 value, r0948 time in ms. Acknowledgement source p2103. The codes are given for CU240B-2 and CU240E-2, another CU may differ.
 
 не горит
 off
@@ -9817,20 +9817,8 @@ Error codes
 STATUS и RET_VAL Siemens
 Siemens STATUS and RET_VAL
 
-Инструкция
-Instruction
-
-В этой группе такого кода нет. Он есть здесь:
-This group has no such code. It is here:
-
-Такого кода нет в таблицах.
-The tables have no such code.
-
 <b>Коды ошибок</b>
 <b>Error codes</b>
-
-<b>Код</b>
-<b>Code</b>
 
 Номер параметра:
 Parameter number:
@@ -9838,8 +9826,8 @@ Parameter number:
 онлайн-справка STEP 7, версия V21.1, 11/2026
 STEP 7 online help, version V21.1, 11/2026
 
-S7 communication: GET, PUT. Open User Communication: TSEND_C, TRCV_C, TCON, TDISCON, TSEND, TRCV. MODBUS (RTU): Error messages, у прежних блоков MB_COMM_LOAD, MB_MASTER, MB_SLAVE их описания. MODBUS (TCP): MB_CLIENT и MB_SERVER, Parameter STATUS. Extended instructions: Parameter STATUS у RDREC, WRREC и RALRM, а также DPRD_DAT и DPWR_DAT. Для S7-300/400 взяты их отдельные главы. Коды буфера: Functional description of S7-300/400 CPUs, Event class 1–6, 8 и 9.
-S7 communication: GET, PUT. Open User Communication: TSEND_C, TRCV_C, TCON, TDISCON, TSEND, TRCV. MODBUS (RTU): Error messages, for the former blocks MB_COMM_LOAD, MB_MASTER, MB_SLAVE their descriptions. MODBUS (TCP): MB_CLIENT and MB_SERVER, Parameter STATUS. Extended instructions: Parameter STATUS of RDREC, WRREC and RALRM, and also DPRD_DAT and DPWR_DAT. The S7-300/400 have chapters of their own. Codes of the buffer: Functional description of S7-300/400 CPUs, Event class 1–6, 8 and 9.
+S7 communication: GET, PUT. Open User Communication: TSEND_C, TRCV_C, TCON, TDISCON, TSEND, TRCV. MODBUS (RTU): Error messages, у прежних блоков MB_COMM_LOAD, MB_MASTER, MB_SLAVE их описания. MODBUS (TCP): MB_CLIENT и MB_SERVER, Parameter STATUS. Extended instructions: Parameter STATUS у RDREC, WRREC и RALRM, а также DPRD_DAT и DPWR_DAT. Для S7-300/400 взяты их отдельные главы. Буфер S7-300/400: Functional description of S7-300/400 CPUs, Event class 1–6, 8 и 9. Буфер S7-1200/1500: GET_ERR_ID и стартовая информация OB 80, 82, 83, 86, 121 и 122. PID_Compact, PID_3Step, PID_Temp: параметры ErrorBits и Warning.
+S7 communication: GET, PUT. Open User Communication: TSEND_C, TRCV_C, TCON, TDISCON, TSEND, TRCV. MODBUS (RTU): Error messages, for the former blocks MB_COMM_LOAD, MB_MASTER, MB_SLAVE their descriptions. MODBUS (TCP): MB_CLIENT and MB_SERVER, Parameter STATUS. Extended instructions: Parameter STATUS of RDREC, WRREC and RALRM, and also DPRD_DAT and DPWR_DAT. The S7-300/400 have chapters of their own. S7-300/400 buffer: Functional description of S7-300/400 CPUs, Event class 1–6, 8 and 9. S7-1200/1500 buffer: GET_ERR_ID and the start information of OB 80, 82, 83, 86, 121 and 122. PID_Compact, PID_3Step, PID_Temp: the ErrorBits and Warning parameters.
 
 2.1: общие коды RET_VAL от 8x01 до 8x7F, номер параметра вместо x. Глава 1 и 35 (Volume 2/2): события OB и коды буфера, для S7-400H и F-систем только здесь. Где онлайн-справка даёт другой код, показаны оба.
 2.1: common codes of RET_VAL from 8x01 to 8x7F, the number of the parameter in place of x. Chapters 1 and 35 (Volume 2/2): OB events and codes of the buffer, for the S7-400H and F systems only here. Where the online help gives another code, both are shown.
@@ -12499,8 +12487,8 @@ The input of the block is not connected.
 В общий статус блока не входит.
 Not counted in the group status of the block.
 
-Буфер S7-⁠300/400
-S7-⁠300/400 buffer
+Буфер 300/400
+Buffer 300/400
 
 Статус APL
 APL status
@@ -23550,3 +23538,1635 @@ The faceplate does not start a motor
 
 Два контроллера обмениваются через DP/DP Coupler. Наш в сети 1, и данные от соседа неверны.
 Two controllers exchange data through a DP/DP Coupler. Ours is on network 1, and the data from the neighbour is wrong.
+
+Перегрев Control Unit.
+Overtemperature of the Control Unit.
+
+Приток воздуха и вентилятор Control Unit. Предупреждение снимается само.
+The air intake and the fan of the Control Unit. The alarm is withdrawn automatically.
+
+Внутренняя ошибка прошивки.
+Internal software error.
+
+Выключить и включить питание; обновить прошивку; если повторяется, заменить Control Unit.
+Switch the power off and on; update the firmware; if it repeats, replace the Control Unit.
+
+Запуск несколько раз прервался: пропадало питание, неверные параметры. Control Unit запустился с заводскими настройками.
+Booting was interrupted several times: power failures, invalid parameters. The Control Unit started with the factory setting.
+
+Выключить и включить питание; загрузить сохранённые параметры, например с карты памяти.
+Switch the power off and on; load the saved parameters, for example from the memory card.
+
+Загруженные параметры созданы для модуля другого типа (MLFB).
+The downloaded parameters were generated for a different module type (MLFB).
+
+Сохранить параметры: p0971 = 1.
+Save the parameters: p0971 = 1.
+
+Изменён параметр, который действует только после перезапуска.
+A parameter was changed that takes effect only after a restart.
+
+Сохранить параметры (p0971), выключить и включить питание Control Unit.
+Save the parameters (p0971), switch the Control Unit off and on.
+
+При загрузке проекта параметр не принят. В r0949 (hex) последние четыре цифры это номер параметра.
+A parameter was rejected during the project download. In r0949 (hex) the last four digits are the parameter number.
+
+Исправить значение этого параметра или параметра, который его ограничивает.
+Correct the value of this parameter or of the parameter that limits it.
+
+Не удалось записать на карту памяти: карта неисправна или заполнена.
+Saving to the memory card failed: the card is defective or full.
+
+Повторить; заменить карту.
+Try again; replace the card.
+
+Силовой модуль не подходит к этому Control Unit.
+The power unit cannot be used with this Control Unit.
+
+Заменить силовой модуль на совместимый.
+Replace the power unit with a compatible one.
+
+Выбрана телеграмма p0922, но одно из соединений в ней создать нельзя. r0949: параметр.
+A telegram was set with p0922, but one of its interconnections cannot be established. r0949: the parameter.
+
+Изменить это соединение.
+Establish another interconnection.
+
+Наработка двигателя p0650 достигла интервала обслуживания p0651.
+The motor operating hours p0650 reached the maintenance interval p0651.
+
+Обслужить двигатель, задать новый интервал.
+Carry out the maintenance, set a new interval.
+
+Safety Integrated, процессор 1: ошибка, выполнен STOP A. r0949 = 1005: DIP-переключатели STO_A и STO_B включены, а функция STO через клеммы в p9601.7 не включена. 9999: следствие F01611.
+Safety Integrated, processor 1: error, STOP A was initiated. r0949 = 1005: the DIP switches STO_A and STO_B are on, but the function STO via terminals is not enabled in p9601.7. 9999: subsequent response to F01611.
+
+Выбрать и снять STO; выключить и включить питание; DIP-переключатели STO_A и STO_B на силовом модуле; если повторяется, заменить силовой модуль.
+Select and deselect STO; switch the power off and on; the DIP switches STO_A and STO_B on the power module; if it repeats, replace the power module.
+
+Safety Integrated, процессор 1: данные двух каналов контроля не совпали. r0949 от 1 до 999: номер данных; 1000: сигнал F-DI слишком часто переключался.
+Safety Integrated, processor 1: the data of the two monitoring channels differ. r0949 from 1 to 999: the number of the data; 1000: the F-DI signal switched too often.
+
+Проводка F-DI, время p9650 и p9850; выбрать и снять STO; выключить и включить питание.
+The F-DI wiring, the times p9650 and p9850; select and deselect STO; switch the power off and on.
+
+STO выбрана через клеммы и действует.
+STO is selected with the terminals and is active.
+
+Это сообщение, не ошибка. Если STO не ждали, проверить цепь F-DI.
+This is a message, not a fault. If STO was not expected, check the F-DI circuit.
+
+Safety Integrated: нужна приёмочная проверка. r0949 = 130: первый ввод в работу; 1000 и 2000: контрольная сумма не совпала; 2003: параметр безопасности изменён.
+Safety Integrated: an acceptance test is required. r0949 = 130: first commissioning; 1000 and 2000: the checksum differs; 2003: a safety parameter was changed.
+
+Проверить параметры безопасности, провести и оформить приёмочную проверку.
+Check the safety parameters, carry out and document the acceptance test.
+
+На F-DI для подтверждения (p10006) дольше 10 с стоит 1.
+The F-DI for the acknowledgment (p10006) has for more than 10 s been 1.
+
+Снять сигнал: в покое там должен быть 0.
+Remove the signal: it must be 0 in the idle state.
+
+Истёк срок p9659 принудительной проверки STO.
+The time p9659 for the forced checking of STO has expired.
+
+Выбрать и снять STO. Проверка нужна до того, как люди войдут в опасную зону.
+Select and deselect STO. The test is required before persons enter the hazardous area.
+
+Два сигнала F-DI различались дольше p10002. Бит в r0949: номер F-DI.
+The two signals of an F-DI differed for longer than p10002. The bit in r0949: the number of the F-DI.
+
+Проводка и контакты F-DI. Подтвердить через F-DI или PROFIsafe.
+The wiring and contacts of the F-DI. Acknowledge with an F-DI or PROFIsafe.
+
+PROFIBUS: ведущий прислал неверную конфигурацию. r2124 = 2: слишком много слов PZD; 501: PROFIsafe-адрес; 502: телеграмма PROFIsafe.
+PROFIBUS: the master sent an incorrect configuration. r2124 = 2: too many PZD words; 501: the PROFIsafe address; 502: the PROFIsafe telegram.
+
+Телеграмма в проекте и в приводе должны совпадать; адрес p9610; включение F-DI p9501.30.
+The telegram in the project and in the drive must match; the address p9610; the enable of the F-DI p9501.30.
+
+PROFIBUS: прервана циклическая связь с ведущим.
+PROFIBUS: the cyclic connection to the master is interrupted.
+
+Кабель, разъёмы, ведущий в RUN. Если ведущего нет, p2030 = 0.
+The cable, the connectors, the master in RUN. If there is no master, p2030 = 0.
+
+Аналоговый вход: сигнал ниже порога p0761, обрыв провода. r0949, первая цифра: номер входа.
+Analog input: the signal is below the threshold p0761, wire breakage. r0949, the first digit: the number of the input.
+
+Провод до датчика и его питание; значение входа в r0752.
+The wire to the sensor and its supply; the input value in r0752.
+
+Радиатор силового модуля перегревается. Дальше будет F30004.
+The heat sink of the power unit is overheating. F30004 follows.
+
+Температура среды, вентилятор и охлаждение, нагрузка.
+Ambient temperature, the fan and cooling, the load.
+
+Перегреваются силовые транзисторы. Дальше будет F30025.
+The power semiconductors are overheating. F30025 follows.
+
+Температура среды, охлаждение, нагрузка, частота ШИМ.
+Ambient temperature, cooling, the load, the pulse frequency.
+
+Воздух на входе силового модуля слишком тёплый. Дальше будет F30035.
+The air intake of the power unit is too warm. F30035 follows.
+
+Температура среды; вентилятор и направление его вращения.
+Ambient temperature; the fan and its direction of rotation.
+
+Перегревается выпрямитель. Дальше будет F30037.
+The rectifier is overheating. F30037 follows.
+
+Температура среды, вентилятор, нагрузка, фазы сети.
+Ambient temperature, the fan, the load, the line phases.
+
+Разность температур транзисторов и радиатора слишком велика.
+The temperature difference between chip and heat sink is too high.
+
+Предупреждение снимается само. Если нет, снизить нагрузку: дальше будет F30024.
+The alarm disappears automatically. If not, reduce the load: F30024 follows.
+
+Напряжение звена не подходит к напряжению сети в p0210.
+The DC link voltage does not match the line voltage in p0210.
+
+Измерить напряжение сети, исправить p0210. Квитируется только при выключенном приводе.
+Measure the line voltage, correct p0210. It can only be acknowledged when the drive is switched off.
+
+Три сопротивления тормозного резистора неодинаковы.
+The three resistances of the braking resistor are not equal.
+
+Кабели к тормозному резистору; при необходимости увеличить p1364.
+The cables to the braking resistor; if required, increase p1364.
+
+Обрыв фазы тормозного резистора. r0949: 11 фаза U, 12 V, 13 W.
+Phase failure of the braking resistor. r0949: 11 phase U, 12 V, 13 W.
+
+Кабели к тормозному резистору.
+The cables to the braking resistor.
+
+По расчёту двигатель перегревается: перегрузка по I2t.
+According to the calculation the motor is overheating: I2t overload.
+
+Нагрузка двигателя (r0034), температура среды; параметры модели p0611, p0612.
+The motor load (r0034), ambient temperature; the model parameters p0611, p0612.
+
+Датчик температуры двигателя: обрыв (KTY и PT1000 больше 2120 Ом) или замыкание. Через время p0607 будет F07016.
+Motor temperature sensor: wire breakage (KTY and PT1000 above 2120 Ω) or short-circuit. After the time p0607 F07016 follows.
+
+Подключение датчика; его тип в p0601.
+The connection of the sensor; its type in p0601.
+
+Датчик температуры двигателя: обрыв или замыкание. Замыкание: PTC меньше 20 Ом, KTY меньше 50 Ом, PT1000 меньше 603 Ом.
+Motor temperature sensor: wire breakage or short-circuit. Short-circuit: PTC below 20 Ω, KTY below 50 Ω, PT1000 below 603 Ω.
+
+Неверный параметр регулирования. Его номер в r0949.
+Incorrect closed-loop control parameter. Its number is in r0949.
+
+Исправить этот параметр, например p0640 должен быть больше 0.
+Correct this parameter, for example p0640 must be above 0.
+
+Команда ON уже стоит на p0840.
+The ON command is already present at p0840.
+
+Снять команду ON, затем подать её снова.
+Remove the ON command, then give it again.
+
+Пропал сигнал «управление от ПЛК» (p0854): его снял контроллер, или прервалась связь по шине.
+The signal “master control by PLC” (p0854) is missing: the controller withdrew it, or the fieldbus connection was interrupted.
+
+Бит 10 управляющего слова 1 должен быть 1; связь по шине; куда подключён p0854.
+Bit 10 of control word 1 must be 1; the fieldbus connection; the interconnection of p0854.
+
+Сетевой контактор не включился или не отключился за время p0861, либо отпал в работе.
+The line contactor did not close or open within the time p0861, or dropped out during operation.
+
+Цепь обратной связи контактора; p0860; увеличить p0861.
+The feedback circuit of the contactor; p0860; increase p0861.
+
+Автоматический перезапуск прекращён: попытки p1211 закончились.
+The automatic restart was interrupted: the attempts p1211 are used up.
+
+Причина прежних ошибок; число попыток p1211, время p1212 и p1213.
+The cause of the previous faults; the number of attempts p1211, the times p1212 and p1213.
+
+Включён автоматический перезапуск: двигатель может запуститься сам.
+The automatic restart is active: the motor can start by itself.
+
+Если он не нужен, p1210 = 0. Снятие команды ON прерывает его сразу.
+If it is not required, p1210 = 0. Withdrawing the ON command interrupts it at once.
+
+Подхват на ходу: ток поиска слишком мал, двигатель, возможно, не подключён.
+Flying restart: the search current is too low, the motor may not be connected.
+
+Кабель к двигателю.
+The motor cable.
+
+Подхват на ходу для этого двигателя и способа управления не поддерживается.
+The flying restart is not supported for this motor and control mode.
+
+Отключить его: p1200 = 0.
+Deactivate it: p1200 = 0.
+
+Концевые выключатели: оба сигнала равны 0.
+Limit switches: both signals are 0.
+
+Концевые и их питание; соединения p3342 и p3343.
+The limit switches and their supply; the interconnections p3342 and p3343.
+
+Регулятор Vdc_max не удерживает напряжение звена и отключился: сеть выше нормы, или нагрузка всё время крутит двигатель.
+The Vdc_max controller cannot hold the DC link voltage and was deactivated: the line voltage is too high, or the load drives the motor permanently.
+
+Напряжение сети и p0210; нагрузка.
+The line voltage and p0210; the load.
+
+Просело напряжение сети, привод тормозит двигатель и питается от него.
+The line voltage dropped, the drive brakes the motor and feeds itself from it.
+
+Предупреждение снимается, когда сеть вернётся.
+The alarm disappears when the line supply returns.
+
+U/f: напряжение звена выше порога p1284.
+U/f: the DC link voltage is above the threshold p1284.
+
+Напряжение сети и p0210; тормозной модуль; порог p1284.
+The line voltage and p0210; the braking module; the threshold p1284.
+
+Сеть не вернулась, а скорость упала ниже p1257 или p1297.
+The line supply did not return, and the speed fell below p1257 or p1297.
+
+Причина провала сети; порог скорости.
+The cause of the line failure; the speed threshold.
+
+Сеть не вернулась за время p1255 или p1295.
+The line supply did not return within p1255 or p1295.
+
+Причина провала сети; допустимое время.
+The cause of the line failure; the permitted time.
+
+U/f: превышено ограничение тока, привод снижает скорость.
+U/f: the current limit was exceeded, the current limiting controller is active.
+
+Уменьшить нагрузку; удлинить рампу разгона; увеличить p0640.
+Reduce the load; extend the up ramp; increase p0640.
+
+Ток равен нулю, а регулятор тока на пределе: двигатель не подключён, контактор двигателя разомкнут, неверна звезда или треугольник, нет напряжения звена.
+The current is zero while the current controller is at its limit: motor not connected, motor contactor open, wrong star or delta connection, no DC link voltage.
+
+Кабель и контактор двигателя; схема соединения; напряжение звена r0070; подхват на ходу p1200.
+The motor cable and contactor; the connection type; the DC link voltage r0070; the flying restart p1200.
+
+При быстром намагничивании поток не достиг задания: неверные данные двигателя, мало ограничение тока, мал силовой модуль.
+During quick magnetizing the flux did not reach the setpoint: incorrect motor data, current limit too low, power unit too small.
+
+Данные двигателя и их идентификация; p0640; увеличить p0346.
+The motor data and their identification; p0640; increase p0346.
+
+Технологический регулятор: измеренное значение (p2264) упёрлось в предел. r0949: 1 верхний, 2 нижний.
+Technology controller: the actual value (p2264) reached a limit. r0949: 1 upper, 2 lower.
+
+Датчик и аналоговый вход; пределы p2267, p2268; нормирование p0595, p0596.
+The sensor and the analog input; the limits p2267, p2268; the normalization p0595, p0596.
+
+Технологический регулятор: верхний предел выхода p2291 ниже нижнего p2292.
+Technology controller: the upper output limit p2291 is below the lower one p2292.
+
+Исправить пределы.
+Correct the limits.
+
+Векторное управление без датчика: задатчик интенсивности остановлен командой p1141.
+Sensorless vector control: the ramp-function generator was stopped with p1141.
+
+Снять команду остановки. Бит 5 управляющего слова 1 должен быть 1.
+Deactivate the holding command. Bit 5 of control word 1 must be 1.
+
+Автонастройка ПИД прервана из-за ошибки.
+The PID autotuning was canceled because of an error.
+
+Увеличить смещение; проверить контур.
+Increase the offset; check the system.
+
+Выбран набор данных привода, которого нет.
+The selected drive data set does not exist.
+
+Выбор набора p0820, p0821; число наборов p0180.
+The selection of the data set p0820, p0821; the number of data sets p0180.
+
+Control Unit не читает силовой модуль.
+The Control Unit cannot read the power unit.
+
+Выключить и включить питание; посадка Control Unit на силовом модуле; заменить силовой модуль или Control Unit.
+Switch the power off and on; the seating of the Control Unit on the power unit; replace the power unit or the Control Unit.
+
+После команды включения силовой модуль не сообщил о готовности.
+After the ON command the power unit did not signal ready.
+
+Напряжение звена и сети; p0210; увеличить p0857; если не помогло, заменить силовой модуль.
+The DC link and line voltage; p0210; increase p0857; if this does not help, replace the power unit.
+
+Силовой модуль близок к перегрузке по I2t (порог p0294). Дальше будет F30005.
+The power unit is close to I2t overload (threshold p0294). F30005 follows.
+
+Снизить длительную нагрузку; сравнить номинальные токи двигателя и силового модуля.
+Reduce the continuous load; compare the rated currents of motor and power unit.
+
+PM250, PM260: мощность рекуперации выше номинальной дольше 10 с.
+PM250, PM260: the regenerative power was above the rated one for more than 10 s.
+
+Удлинить рампу торможения; уменьшить нагрузку, которая крутит двигатель.
+Extend the down ramp; reduce the load that drives the motor.
+
+В силовом модуле нет номинальных данных.
+No rated data are stored in the power unit.
+
+Заменить силовой модуль.
+Replace the power unit.
+
+Внешнее предупреждение 1, 2 или 3: сигнал на p2112, p2116 или p2117 стал 0.
+External alarm 1, 2 or 3: the signal at p2112, p2116 or p2117 became 0.
+
+Что подключено к этому параметру: обычно дискретный вход.
+What is connected to this parameter: usually a digital input.
+
+Внешняя неисправность 2 или 3: сигнал на p2107 или p2108 стал 0.
+External fault 2 or 3: the signal at p2107 or p2108 became 0.
+
+Насос или вентилятор заблокирован.
+The pump or fan is blocked.
+
+Должен свободно проворачиваться; при тяжёлом пуске поднять порог p2168.
+It must turn freely; for heavy duty starting increase the threshold p2168.
+
+Насос работает всухую, или у вентилятора порван ремень.
+The pump runs dry, or the fan belt is broken.
+
+Подача жидкости к насосу; ремень вентилятора; порог p2191.
+The supply of the medium to the pump; the fan belt; the threshold p2191.
+
+Утечка в контуре насоса: момент ниже обычного.
+Leakage in the pump circuit: the torque is lower than normal.
+
+Найти утечку; при ложном срабатывании уменьшить пороги p2186, p2188, p2190.
+Find the leak; for a nuisance trip reduce the thresholds p2186, p2188, p2190.
+
+Скорость отличается от задания больше чем на p2163.
+The speed deviates from the setpoint by more than p2163.
+
+Нагрузка; пределы момента, тока и мощности; p2163, p2166.
+The load; the torque, current and power limits; p2163, p2166.
+
+Контроль нагрузки: момент или скорость ниже нормы.
+Load monitoring: torque or speed is too low.
+
+Муфта, ремень между двигателем и механизмом; параметры контроля.
+The coupling, the belt between motor and machine; the monitoring parameters.
+
+Контроль нагрузки: момент или скорость выше нормы.
+Load monitoring: torque or speed is too high.
+
+Механизм заедает; параметры контроля.
+The machine is jammed; the monitoring parameters.
+
+Контроль нагрузки: момент или скорость вне допуска.
+Load monitoring: torque or speed is out of tolerance.
+
+Механизм, муфта, ремень; параметры контроля.
+The machine, the coupling, the belt; the monitoring parameters.
+
+Идёт торможение постоянным током.
+DC braking is active.
+
+Это сообщение, не ошибка: снимается само.
+This is a message, not a fault: it disappears automatically.
+
+После включения ток почти равен нулю: двигатель не обнаружен.
+The current is almost zero after switching on: no motor is detected.
+
+Кабель и контактор двигателя; порог p2179; повышение напряжения p1310.
+The motor cable and contactor; the threshold p2179; the voltage boost p1310.
+
+Контроль нагрузки: нагрузка пропала.
+Load monitoring: load failure.
+
+Датчик контроля нагрузки и механизм; p2193.
+The load monitoring sensor and the machine; p2193.
+
+Неверный параметр двигателя. Его номер в r0949.
+Incorrect motor parameter. Its number is in r0949.
+
+Сравнить данные двигателя с шильдиком.
+Compare the motor data with the rating plate.
+
+Включено измерение с вращением. При следующем пуске двигатель будет вращаться.
+The rotating measurement is activated. At the next start the motor will turn.
+
+Это сообщение, не ошибка. Отмена: p1900 = 0.
+This is a message, not a fault. To cancel: p1900 = 0.
+
+Измерение с вращением не начинается: не хватает разрешений.
+The rotating measurement does not start: enable signals are missing.
+
+Квитировать ошибки; каких разрешений нет, показывает r0046.
+Acknowledge the faults; r0046 shows which enable signals are missing.
+
+Измерение с вращением не удалось. r0949 от 6 до 8: мешают ограничения скорости; 10: слишком большой момент нагрузки.
+The rotating measurement failed. r0949 from 6 to 8: speed limits interfere; 10: the load torque is too high.
+
+Данные двигателя с шильдика; пределы скорости; по возможности отсоединить нагрузку.
+The motor data from the rating plate; the speed limits; disconnect the load if possible.
+
+Идентификация двигателя не удалась. r0949 = 10: двигатель подключён неверно; 11: вал вращается; 12: замыкание на землю.
+The motor data identification failed. r0949 = 10: the motor is connected incorrectly; 11: the shaft rotates; 12: ground fault.
+
+Данные двигателя и схема звезда или треугольник; кабель; вал должен стоять.
+The motor data and the star or delta connection; the cable; the shaft must be at standstill.
+
+Выбрано векторное управление, а идентификации двигателя ещё не было.
+Vector control is selected, but the motor data identification has not been performed.
+
+Выполнить идентификацию: p1900.
+Perform the identification: p1900.
+
+PROFINET: прервана связь с интерфейсом привода.
+PROFINET: the connection to the interface of the drive was interrupted.
+
+Выключить и включить питание. Если повторяется, обратиться в Technical Support.
+Switch the power off and on. If it repeats, contact Technical Support.
+
+PROFINET: привод не принял конфигурацию. r2124 = 2: слишком много слов PZD; 501: PROFIsafe-адрес; 502: телеграмма PROFIsafe.
+PROFINET: the drive did not accept the configuration. r2124 = 2: too many PZD words; 501: the PROFIsafe address; 502: the PROFIsafe telegram.
+
+PROFINET: нет связи с контроллером.
+PROFINET: there is no connection to a controller.
+
+Имя устройства и IP (r61000, r61001); кабель; контроллер в RUN.
+The device name and IP (r61000, r61001); the cable; the controller in RUN.
+
+PROFINET: новые настройки не приняты. r2124 = 1: IP, маска или шлюз; 2: имя устройства.
+PROFINET: the new settings were not accepted. r2124 = 1: IP, subnet mask or gateway; 2: the device name.
+
+Исправить p8920 и следующие, активировать через p8925.
+Correct p8920 and following, activate with p8925.
+
+Датчик температуры в силовом модуле: обрыв или замыкание.
+Temperature sensor in the power unit: wire breakage or short-circuit.
+
+Ремонт или замена силового модуля.
+Repair or replace the power unit.
+
+Обрыв фазы в кабеле двигателя. Бывает и когда привод опрокинулся при U/f.
+Phase failure in the motor cable. It also occurs if the drive has stalled in U/f control.
+
+Кабель и контактор двигателя; удлинить рампу p1120.
+The motor cable and contactor; extend the ramp p1120.
+
+Напряжение звена слишком низкое: силовое питание, возможно, отключено.
+The DC link voltage is too low: the line supply may be switched off.
+
+Включить силовое питание.
+Switch on the line supply.
+
+Аппаратное ограничение тока срабатывало слишком часто. Бит в r0949: 0 фаза U, 1 V, 2 W.
+The hardware current limit responded too often. The bit in r0949: 0 phase U, 1 V, 2 W.
+
+Данные двигателя и схема звезда или треугольник; нагрузка; кабель: замыкание, длина. Если не помогло, заменить силовой модуль.
+The motor data and the star or delta connection; the load; the cable: short-circuit, length. If this does not help, replace the power unit.
+
+Замыкание на выходе силового модуля, или неисправен его транзистор.
+Short-circuit at the power unit output, or a defective semiconductor.
+
+Силовые кабели и двигатель на замыкание. Если они исправны, заменить силовой модуль.
+Power cables and motor for a short-circuit. If they are intact, replace the power unit.
+
+Перегрев силовых транзисторов: перегрузка, охлаждение, температура среды, высокая частота ШИМ.
+Overtemperature of the power semiconductors: overload, cooling, ambient temperature, high pulse frequency.
+
+Вентилятор; температура среды; нагрузка двигателя; снизить частоту ШИМ.
+The fan; ambient temperature; the motor load; reduce the pulse frequency.
+
+Перегрев внутри преобразователя.
+Overtemperature inside the drive converter.
+
+Вентилятор; температура среды; при необходимости дополнительный вентилятор.
+The fan; ambient temperature; an additional fan if required.
+
+Сработало аппаратное ограничение тока. Код один для всех фаз. Если это часто, будет F30017.
+The hardware current limiting responded. The code is the same for all phases. If it happens often, F30017 follows.
+
+Данные двигателя и схема соединения; нагрузка; кабель: замыкание, длина.
+The motor data and the connection type; the load; the cable: short-circuit, length.
+
+Перегрев выпрямителя.
+Overtemperature of the rectifier.
+
+Вентилятор; температура среды; нагрузка; фазы сети. Квитируется только после снятия A05004.
+The fan; ambient temperature; the load; the line phases. It can only be acknowledged after A05004 is gone.
+
+Вентилятор отработал свой ресурс, или до этого осталось 500 ч.
+The fan reached its maximum operating time, or 500 h are left.
+
+Заменить вентилятор и сбросить счётчик p0251 или p0254.
+Replace the fan and reset the counter p0251 or p0254.
+
+Отказал внутренний вентилятор.
+The internal fan has failed.
+
+Проверить и заменить вентилятор.
+Check and replace the fan.
+
+Замыкание в цепи тормоза двигателя.
+Short-circuit in the motor holding brake circuit.
+
+Тормоз, его кабель и подключение.
+The brake, its cable and connection.
+
+Данные в силовом модуле повреждены или не подходят к прошивке Control Unit.
+The data in the power unit are inconsistent or incompatible with the Control Unit firmware.
+
+При отпускании тормоза питание ниже 21.4 В.
+When opening the brake the supply is below 21.4 V.
+
+Блок питания 24 В и его нагрузка.
+The 24 V power supply and its load.
+
+Слишком большой ток тормозного ключа.
+Overcurrent in the braking chopper.
+
+Тормозной резистор: замыкание, слишком малое сопротивление.
+The braking resistor: short-circuit, too low resistance.
+
+Перекос или обрыв фазы сети, возможен и обрыв фазы двигателя. Не позже чем через 5 мин будет F30011.
+Line asymmetry or failure of a line phase, a motor phase failure is also possible. After 5 min at the latest F30011 follows.
+
+Предохранители и фазы сети; кабель двигателя. Если фазы на месте, снизить мощность.
+The fuses and line phases; the motor cable. If the phases are present, reduce the power.
+
+Радиатор силового модуля слишком холодный.
+The heat sink of the power unit is too cold.
+
+Температура среды. Если она в норме, заменить силовой модуль.
+Ambient temperature. If it is correct, replace the power unit.
+
+Нарушен обмен между Control Unit и силовым модулем.
+The exchange between the Control Unit and the power module is disturbed.
+
+Посадка и защёлка Control Unit на силовом модуле.
+The seating and locking of the Control Unit on the power module.
+
+Нет связи с силовым модулем: Control Unit сняли во время работы, или при выключенном силовом модуле пропадали внешние 24 В.
+No communication with the power module: the Control Unit was withdrawn during operation, or the external 24 V failed while the power module was off.
+
+Посадка Control Unit; силовое питание; выключить и включить Control Unit.
+The seating of the Control Unit; the line supply; switch the Control Unit off and on.
+
+Не удалось настроить силовой модуль.
+The configuration of the power unit failed.
+
+Квитировать; если повторяется, выключить и включить питание; затем заменить силовой модуль.
+Acknowledge; if it repeats, switch the power off and on; then replace the power unit.
+
+Слишком много переключений из-за ограничения тока. Бит в r0949: 0 фаза U, 1 V, 2 W.
+Too many switching operations for current limitation. The bit in r0949: 0 phase U, 1 V, 2 W.
+
+Данные двигателя и схема соединения; удлинить рампу разгона; кабель: замыкание, длина.
+The motor data and the connection type; extend the up ramp; the cable: short-circuit, length.
+
+Напряжение звена слишком высокое, хотя импульсы закрыты.
+The DC link voltage is too high although the pulses are inhibited.
+
+Напряжение сети и p0210; сетевой дроссель.
+The line voltage and p0210; the line reactor.
+
+Safety Integrated, процессор 2: то же, что F01600.
+Safety Integrated, processor 2: the same as F01600.
+
+Как у F01600.
+As for F01600.
+
+Safety Integrated, процессор 2: то же, что F01611.
+Safety Integrated, processor 2: the same as F01611.
+
+Как у F01611.
+As for F01611.
+
+Датчик температуры. r2124: 1 обрыв, 2 замыкание.
+Temperature sensor. r2124: 1 wire breakage, 2 short-circuit.
+
+Подключение датчика; заменить датчик.
+The connection of the sensor; replace the sensor.
+
+PROFINET, Shared Device: конфигурация одного из контроллеров не подходит.
+PROFINET, Shared Device: the configuration of one of the controllers does not match.
+
+Телеграммы обычного и F-контроллера; p8929.
+The telegrams of the standard controller and the F-controller; p8929.
+
+PROFINET, Shared Device: есть связь только с одним контроллером.
+PROFINET, Shared Device: there is a connection to one controller only.
+
+Второй контроллер; если его нет, p8929.
+The second controller; if there is none, p8929.
+
+Input вне пределов регулируемой величины: больше Config.InputUpperLimit или меньше Config.InputLowerLimit.
+Input is outside the process value limits: above Config.InputUpperLimit or below Config.InputLowerLimit.
+
+Датчик и канал AI, масштабирование, оба предела в настройках блока.
+Check the sensor and the AI channel, the scaling and both limits in the block settings.
+
+Недопустимое значение на Input_PER.
+Invalid value at Input_PER.
+
+Диагностика аналогового входа: обрыв, перегрузка, питание канала.
+Diagnostics of the analog input: wire break, overflow, channel supply.
+
+Точная настройка: не удалось удержать колебания регулируемой величины.
+Fine tuning: the oscillation of the process value could not be maintained.
+
+Выход не должен упираться в предел, возмущений быть не должно. PID_Temp с нагревом и охлаждением: у задания PidOutputSum должен быть больше нуля для настройки нагрева и меньше нуля для охлаждения, иначе задайте PIDSelfTune.TIR.OutputOffsetHeat или OutputOffsetCool.
+The output must not be at its limit, there must be no disturbances. PID_Temp with heating and cooling: at the setpoint PidOutputSum must be above zero for tuning of heating and below zero for cooling, otherwise set PIDSelfTune.TIR.OutputOffsetHeat or OutputOffsetCool.
+
+Предварительная настройка не началась: регулируемая величина слишком близко к заданию.
+Pretuning did not start: the process value is too close to the setpoint.
+
+Запустите сразу точную настройку.
+Start fine tuning right away.
+
+Во время настройки изменилось задание.
+The setpoint was changed during tuning.
+
+Допустимое изменение задаёт CancelTuningLevel.
+CancelTuningLevel sets the permitted fluctuation.
+
+Предварительную настройку нельзя запустить во время точной.
+Pretuning is not permitted during fine tuning.
+
+Предварительная настройка: охлаждение не снизило регулируемую величину.
+Pretuning: cooling could not reduce the process value.
+
+Предварительная настройка: неверные пределы выхода, или регулируемая величина ведёт себя не так, как ожидалось.
+Pretuning: wrong output limits, or the process value does not react as expected.
+
+Пределы выхода и направление действия. До запуска выход не должен стоять на пределе, привод на упоре, а величина сильно колебаться.
+Output limits and control logic. Before the start the output must not be at its limit, the actuator at an endstop, and the value must not oscillate strongly.
+
+Точная настройка дала недопустимые параметры.
+Fine tuning resulted in invalid parameters.
+
+На Input не число: неверный формат REAL.
+Input is not a number: invalid REAL format.
+
+Расчёт перед блоком: деление на ноль, корень или логарифм отрицательного числа.
+The calculation before the block: division by zero, square root or logarithm of a negative number.
+
+Не удалось рассчитать выход.
+Calculation of the output value failed.
+
+Параметры ПИД.
+PID parameters.
+
+Блок вызывается не в такт с циклическим OB.
+The block is not called within the sampling time of the cyclic interrupt OB.
+
+Вызов должен быть в OB циклического прерывания и без условий, включать и выключать регулятор нужно через Mode. Контроль отключает CycleTime.EnMonitoring = FALSE.
+The call must be in a cyclic interrupt OB and without conditions, switch the controller on and off with Mode. CycleTime.EnMonitoring = FALSE disables the monitoring.
+
+На Setpoint не число: неверный формат REAL. У PID_Temp также SubstituteSetpoint.
+Setpoint is not a number: invalid REAL format. PID_Temp: also SubstituteSetpoint.
+
+Расчёт задания в программе и число с панели.
+The setpoint calculation in the program and the number from the HMI.
+
+Недопустимое значение на Feedback_PER. Привод остаётся на месте.
+Invalid value at Feedback_PER. The actuator remains in its position.
+
+Диагностика аналогового входа датчика положения. Вручную привод двигают Manual_UP и Manual_DN, но не ManualValue.
+Diagnostics of the analog input of the position feedback. In manual mode move the actuator with Manual_UP and Manual_DN, not with ManualValue.
+
+На Feedback не число: неверный формат REAL. Привод остаётся на месте.
+Feedback is not a number: invalid REAL format. The actuator remains in its position.
+
+Расчёт положения перед блоком. Вручную привод двигают Manual_UP и Manual_DN, но не ManualValue.
+The position calculation before the block. In manual mode move the actuator with Manual_UP and Manual_DN, not with ManualValue.
+
+Оба концевых сразу: Actuator_H и Actuator_L равны TRUE. Привод остаётся на месте, ручной режим невозможен.
+Both endstops at once: Actuator_H and Actuator_L are TRUE. The actuator remains in its position, manual mode is not possible.
+
+Концевые выключатели и их провода. Сдвинуть привод можно в режиме Mode = 10 или с Config.ActuatorEndStopOn = FALSE.
+Limit switches and their wiring. The actuator can be moved with Mode = 10 or with Config.ActuatorEndStopOn = FALSE.
+
+В ManualValue не число: неверный формат REAL.
+ManualValue is not a number: invalid REAL format.
+
+Ручное значение с панели или из программы. PID_3Step до исправления стоит на месте, двигать его можно через Manual_UP и Manual_DN.
+The manual value from the HMI or the program. Until it is corrected PID_3Step stays in position, it can be moved with Manual_UP and Manual_DN.
+
+В SubstituteOutput не число: неверный формат REAL.
+SubstituteOutput is not a number: invalid REAL format.
+
+Замещающее значение выхода. Пока оно неверно, PID_Compact выдаёт нижний предел выхода.
+The substitute output value. While it is invalid, PID_Compact outputs the low limit of the output.
+
+В SavePosition не число: неверный формат REAL. Привод остаётся на месте.
+SavePosition is not a number: invalid REAL format. The actuator remains in its position.
+
+На Disturbance не число: неверный формат REAL.
+Disturbance is not a number: invalid REAL format.
+
+Расчёт упреждения. В автоматическом режиме с ActivateRecoverMode = TRUE блок берёт вместо него ноль.
+The feedforward calculation. In automatic mode with ActivateRecoverMode = TRUE the block uses zero instead.
+
+Каскад: ведущий не настраивается, пока ведомые не в автоматическом режиме или работают с замещающим заданием.
+Cascade: the master cannot be tuned while slaves are not in automatic mode or use a substitute setpoint.
+
+Предварительная настройка нагрева недопустима, пока работает охлаждение.
+Pretuning of heating is not permitted while cooling is active.
+
+Предварительная настройка охлаждения не началась: регулируемая величина должна быть либо близко к заданию, либо достаточно далеко от него.
+Pretuning of cooling did not start: the process value must be either close to the setpoint or far enough from it.
+
+Настройка не началась: Heat.EnableTuning и Cool.EnableTuning не заданы или не подходят к конфигурации.
+Tuning did not start: Heat.EnableTuning and Cool.EnableTuning are not set or do not match the configuration.
+
+Для предварительной настройки охлаждения около задания сначала нужна успешная настройка нагрева.
+Pretuning of cooling close to the setpoint first requires successful pretuning of heating.
+
+Точная настройка не началась: Heat.EnableTuning и Cool.EnableTuning включены одновременно.
+Fine tuning did not start: Heat.EnableTuning and Cool.EnableTuning are set simultaneously.
+
+Настраивайте нагрев и охлаждение по очереди.
+Tune heating and cooling one after the other.
+
+Расчёт дал недопустимые параметры ПИД. Они отброшены, остались прежние.
+The calculation resulted in invalid PID parameters. They are discarded, the previous ones remain.
+
+Предварительная настройка не нашла точку перегиба.
+The point of inflection was not found during pretuning.
+
+Задание ограничено настроенными пределами.
+The setpoint was limited to the configured limits.
+
+Пределы задания и пределы регулируемой величины.
+Setpoint limits and process value limits.
+
+Для выбранного метода определены не все свойства объекта. Параметры рассчитаны по TIR.TuneRule = 3.
+Not all controlled system properties were defined for the selected method. The parameters were calculated using TIR.TuneRule = 3.
+
+У PID_Temp метод задают TIR.TuneRuleHeat и TIR.TuneRuleCool.
+In PID_Temp the method is set by TIR.TuneRuleHeat and TIR.TuneRuleCool.
+
+Режим не переключился.
+The operating mode could not be changed.
+
+Reset или ManualEnable равен TRUE.
+Reset or ManualEnable is TRUE.
+
+Период вызова OB ограничивает время дискретизации регулятора.
+The cycle time of the calling OB limits the sampling time of the controller.
+
+Вызывайте блок в OB с более коротким периодом.
+Call the block in an OB with a shorter cycle time.
+
+Регулируемая величина вышла за предел предупреждения.
+The process value exceeded one of its warning limits.
+
+Недопустимое значение Mode, режим не переключился.
+Invalid value at Mode, the operating mode was not switched.
+
+Ручное значение ограничено пределами выхода.
+The manual value was limited to the limits of the output.
+
+Заданное правило настройки не поддерживается, параметры не рассчитаны.
+The specified tuning rule is not supported, no parameters are calculated.
+
+TuneRule в PIDSelfTune.
+TuneRule in PIDSelfTune.
+
+Время хода не измерить: настройки привода не подходят к выбранному способу измерения.
+The transition time cannot be measured: the actuator settings do not match the selected measuring method.
+
+Измерение времени хода может быть неточным: ход меньше 50 % всего диапазона.
+The measured transition time may be incorrect: the travel is less than 50 % of the entire range.
+
+Замещающее значение выхода недостижимо: оно за пределами выхода.
+The substitute output value cannot be reached: it is outside the output limits.
+
+Привод движется в одну сторону дольше, чем Config.VirtualActuatorLimit × Retain.TransitTime.
+The actuator was moved in one direction for longer than Config.VirtualActuatorLimit × Retain.TransitTime.
+
+Дошёл ли привод до концевого? Исправен ли сам концевой?
+Has the actuator reached the endstop? Does the limit switch work?
+
+Выбранный выход нагрева или охлаждения не поддерживается. Работают только OutputHeat и OutputCool.
+The selected output for heating or cooling is not supported. Only OutputHeat and OutputCool are used.
+
+Недопустимое значение PIDSelfTune.SUT.AdaptDelayTime, взято 0.
+Invalid value at PIDSelfTune.SUT.AdaptDelayTime, 0 is used.
+
+Недопустимое значение PIDSelfTune.SUT.CoolingMode, взято 0.
+Invalid value at PIDSelfTune.SUT.CoolingMode, 0 is used.
+
+Ведущий каскада не может одновременно греть и охлаждать. Работает только нагрев.
+The master of a cascade cannot heat and cool at the same time. Only heating works.
+
+Установите Config.ActivateHeating или Config.ActivateCooling в FALSE.
+Set Config.ActivateHeating or Config.ActivateCooling to FALSE.
+
+Heat.Gain, Cool.Gain или CoolFactor не больше нуля. Автоматический режим остаётся, но выход равен нулю, интегрирование остановлено.
+Heat.Gain, Cool.Gain or CoolFactor is not above zero. Automatic mode remains active, but the output is zero and the integral component is stopped.
+
+PID_Temp принимает только положительные коэффициенты.
+PID_Temp supports only positive gains.
+
+F-I/O обнаружила timeout: телеграмма PROFIsafe от CPU не пришла за время контроля.
+F-I/O detected a timeout: no PROFIsafe frame from the CPU within the monitoring time.
+
+Связь PROFIBUS или PROFINET, помехи. Не слишком ли мало F-monitoring time? Параметры F-I/O: скомпилируйте и загрузите HW-конфигурацию и программу безопасности. Посмотрите буфер станции, выключите и включите питание F-I/O. Если не помогло, неисправен модуль или F-CPU.
+The PROFIBUS or PROFINET connection, interference. Is the F-monitoring time too low? The F-I/O parameters: compile and download the hardware configuration and the safety program. See the buffer of the station, switch the supply of the F-I/O off and on. If this does not help, the module or the F-CPU is faulty.
+
+F-I/O обнаружила неисправность модуля или канала.
+F-I/O detected a module fault or a channel fault.
+
+Какая именно, показывает диагностика модуля: коды в группе «F-модули». С профилем RIOforFA-Safety этот бит не используется.
+The diagnostics of the module shows which one: the codes are in the group “F-modules”. With the RIOforFA-Safety profile this bit is not used.
+
+F-I/O обнаружила ошибку CRC или нарушение порядка телеграмм.
+F-I/O detected a CRC error or a sequence number error.
+
+Помехи и качество линии PROFIBUS или PROFINET: разъёмы, экран, терминаторы. Параметры F-I/O в проекте и в CPU одинаковы?
+Interference and quality of the PROFIBUS or PROFINET line: connectors, shield, terminators. Are the F-I/O parameters in the project and in the CPU the same?
+
+Резерв, не используется.
+Reserved, not used.
+
+F-система обнаружила timeout: ответ F-I/O не пришёл за время контроля.
+The F-system detected a timeout: no answer from the F-I/O within the monitoring time.
+
+Станция доступна и под напряжением? Связь PROFIBUS или PROFINET. F-monitoring time должно быть больше, чем цикл F-программы вместе с обменом по шине.
+Is the station accessible and powered? The PROFIBUS or PROFINET connection. The F-monitoring time must be longer than the cycle of the F-program together with the exchange on the bus.
+
+F-система обнаружила нарушение порядка телеграмм.
+The F-system detected a sequence number error.
+
+Помехи и качество линии PROFIBUS или PROFINET, F-monitoring time.
+Interference and quality of the PROFIBUS or PROFINET line, the F-monitoring time.
+
+F-система обнаружила ошибку CRC.
+The F-system detected a CRC error.
+
+Помехи и качество линии PROFIBUS или PROFINET. Параметры F-I/O в проекте и в CPU одинаковы?
+Interference and quality of the PROFIBUS or PROFINET line. Are the F-I/O parameters in the project and in the CPU the same?
+
+Ошибка адресации.
+Addressing error.
+
+Siemens советует обратиться в Service & Support. У S7-300/400 этот бит резервный.
+Siemens advises to contact Service & Support. For S7-300/400 this bit is reserved.
+
+DIAG = 0, а F-I/O всё ещё пассивирована: ошибки связи и модуля нет.
+DIAG = 0, but the F-I/O is still passivated: there is no communication or module fault.
+
+Идёт пуск F-системы, на PASS_ON стоит 1 или модуль отключён через DISABLE. Возможна и ошибка канала у модуля с профилем RIOforFA-Safety: в DIAG её нет, смотрите диагностику модуля. Если ACK_REQ = 1, причина устранена и нужен фронт на ACK_REI.
+The F-system is starting, PASS_ON is 1 or the module is disabled with DISABLE. It can also be a channel fault of a module with the RIOforFA-Safety profile: it is not in DIAG, see the diagnostics of the module. If ACK_REQ = 1, the cause is gone and an edge at ACK_REI is required.
+
+SM 1226 F-DQ: на клемме P или M неожиданное напряжение.
+SM 1226 F-DQ: unexpected potential at the P or M terminal.
+
+Короткое замыкание выхода, перегрузка, соединение с другим каналом. Maximum readback time switch on test. Если не помогло, замените модуль.
+Short-circuit of the output, overload, connection to another channel. Maximum readback time switch on test. If this does not help, replace the module.
+
+Перегрев модуля.
+Overtemperature of the module.
+
+Температура в шкафу, вентиляция, соседние модули. После охлаждения снимите и вставьте модуль или выключите и включите питание.
+Temperature in the cabinet, ventilation, neighboring modules. After cooling down remove and insert the module or switch the power off and on.
+
+Провод к датчику или нагрузке, клеммы. Канал не подключён: отключите его или контроль обрыва в параметрах. У F-AI также тип датчика.
+The wire to the sensor or load, the terminals. The channel is not connected: disable it or the wire break detection in the parameters. F-AI: also the sensor type.
+
+F-AI: измеренное значение выше диапазона.
+F-AI: the measured value is above the range.
+
+Датчик, его диапазон и схема подключения.
+The sensor, its range and the wiring diagram.
+
+F-AI: измеренное значение ниже диапазона.
+F-AI: the measured value is below the range.
+
+Ошибка в параметрах: модуль не может их применить или не получил.
+Parameter error: the module cannot use the parameters or has not received them.
+
+Параметры модуля в проекте. ET 200SP: кодирующий элемент на месте?
+The module parameters in the project. ET 200SP: is the coding element in place?
+
+Нет напряжения L+ или оно мало.
+Supply voltage L+ is missing or insufficient.
+
+L+ на BaseUnit или фронтштекере, предохранитель, тип BaseUnit.
+L+ at the BaseUnit or front connector, the fuse, the BaseUnit type.
+
+Внутренняя ошибка модуля или сильные помехи.
+Internal error of the module or strong interference.
+
+Устраните помехи, снимите и вставьте модуль. Если не помогло, замените его.
+Eliminate the interference, remove and insert the module. If this does not help, replace it.
+
+Канал отключён из-за ошибки на другом канале.
+The channel was switched off because of an error on another channel.
+
+Короткое замыкание. F-DQ: также большая ёмкость нагрузки, тогда увеличьте время тестов.
+Short-circuit. F-DQ: also a high capacitive load, then increase the test times.
+
+Внутренняя ошибка модуля или неудачное обновление прошивки.
+Internal fault of the module or a failed firmware update.
+
+Повторите обновление прошивки. Если не помогло, замените модуль.
+Repeat the firmware update. If this does not help, replace the module.
+
+F-адрес назначения в проекте и в модуле разный.
+The F-destination address in the project and in the module differs.
+
+Назначьте модулю PROFIsafe-адрес заново.
+Assign the PROFIsafe address to the module again.
+
+Недопустимый F-адрес назначения.
+Invalid F-destination address.
+
+F-параметры модуля в проекте и назначенный PROFIsafe-адрес.
+The F-parameters of the module in the project and the assigned PROFIsafe address.
+
+F-адрес источника неверный или не тот, что в модуле.
+The F-source address is invalid or differs from the one in the module.
+
+Недопустимое F-monitoring time.
+Invalid F-monitoring time.
+
+F-параметры модуля в проекте.
+The F-parameters of the module in the project.
+
+SIL в F-параметрах не подходит к применению модуля.
+The SIL in the F-parameters does not match the application of the module.
+
+Не совпадает длина CRC.
+Discrepancy in the CRC length.
+
+Неверная версия F-параметров или F_Block_ID.
+Incorrect version of the F-parameters or F_Block_ID.
+
+F-параметры противоречат друг другу.
+The F-parameters are inconsistent.
+
+F-параметры модуля в проекте: скомпилируйте и загрузите заново.
+The F-parameters of the module in the project: compile and download again.
+
+Получены противоречивые F-параметры.
+Inconsistent F-parameters were received.
+
+Сервер iPar не ответил на сохранение за 4.4 мин.
+The iPar server did not respond to saving within 4.4 min.
+
+Параметры сервера iPar.
+The parameters of the iPar server.
+
+Сервер iPar не ответил на восстановление за 4.4 мин.
+The iPar server did not respond to restoring within 4.4 min.
+
+iParameters противоречат друг другу.
+The iParameters are inconsistent.
+
+Параметры модуля в проекте.
+The parameters of the module in the project.
+
+Неверный F_Block_ID.
+Incorrect F_Block_ID.
+
+PROFIsafe: ошибка CRC, данные искажены или нет признака жизни.
+PROFIsafe: CRC error, the data are corrupted or the sign of life is missing.
+
+Связь между F-CPU и модулем, помехи.
+The connection between the F-CPU and the module, interference.
+
+PROFIsafe: телеграмма не пришла за время контроля.
+PROFIsafe: no frame within the monitoring time.
+
+F-monitoring time и шина. S7-1200: также загрузка CPU прерываниями, связью и длинной программой.
+The F-monitoring time and the bus. S7-1200: also the CPU load from interrupts, communication and a long program.
+
+Ошибка канала устранена, модуль ждёт подтверждения.
+The channel fault is gone, the module is waiting for acknowledgment.
+
+Подтвердите ошибку: фронт на ACK_REI.
+Acknowledge the fault: an edge at ACK_REI.
+
+Помехи, затем снять и вставить модуль или выключить и включить питание. Если не помогло, замените модуль.
+Interference, then remove and insert the module or switch the power off and on. If this does not help, replace the module.
+
+Сработал внутренний контроль времени модуля.
+The internal watchdog of the module tripped.
+
+Внутреннее напряжение модуля мало.
+The internal voltage of the module is too low.
+
+Замените модуль.
+Replace the module.
+
+Выход замкнут на L+.
+The output is short-circuited to L+.
+
+Провод на L+ или на другой выход. Большая ёмкость нагрузки или длинный кабель: увеличьте время тестов (dark, light, switch-on), у S7-1200 Maximum readback time. S7-1500: устраните ошибку за 100 ч, потом её уже не подтвердить.
+The wire to L+ or to another output. High capacitive load or long cable: increase the test times (dark, light, switch-on), for S7-1200 the Maximum readback time. S7-1500: eliminate the error within 100 h, after that it can no longer be acknowledged.
+
+Выход замкнут на M.
+The output is short-circuited to ground.
+
+Провод на M или на другой выход. Большая ёмкость нагрузки или длинный кабель: увеличьте время тестов (dark, light, switch-on), у S7-1200 Maximum readback time. S7-1500: устраните ошибку за 100 ч, потом её уже не подтвердить.
+The wire to ground or to another output. High capacitive load or long cable: increase the test times (dark, light, switch-on), for S7-1200 the Maximum readback time. S7-1500: eliminate the error within 100 h, after that it can no longer be acknowledged.
+
+F-AI: слишком большое напряжение между двумя входами.
+F-AI: the voltage between two input channels is too high.
+
+Подключение входов, уравнивание потенциалов.
+The wiring of the inputs, equipotential bonding.
+
+Прошивка неполная или не подходит к модулю.
+The firmware is incomplete or incompatible with the module.
+
+Обновите прошивку целиком версией для этого модуля.
+Update the complete firmware with a version released for this module.
+
+Диагностических сообщений слишком много, часть не отправлена.
+Too many diagnostic messages, some were not sent.
+
+Устраните причину предыдущих сообщений.
+Eliminate the cause of the previous messages.
+
+F-AI HART: ошибка в записи параметров HART.
+F-AI HART: error in the HART parameter data record.
+
+Параметры HART в проекте.
+The HART parameters in the project.
+
+F-AI HART: прибор не отвечает или не понял команду.
+F-AI HART: the field device does not reply or did not understand the command.
+
+Провода, ток не меньше 4 мА, число повторов.
+The wiring, a current of at least 4 mA, the number of repetitions.
+
+F-AI HART: переменная прибора вне пределов: 142 первичная, 149 другая.
+F-AI HART: a variable of the field device is out of limits: 142 the primary one, 149 another one.
+
+Пределы в приборе и имитация в нём. Тот ли прибор подключён?
+The limits in the field device and a simulation in it. Is the right device connected?
+
+F-AI HART: ток прибора упёрся в предел (143) или зафиксирован (144).
+F-AI HART: the output current of the field device is saturated (143) or fixed (144).
+
+Параметры прибора, имитация или проверка токовой петли в нём.
+The parameters of the field device, a simulation or loop test in it.
+
+F-AI HART: у прибора есть дополнительный статус.
+F-AI HART: the field device has additional status information.
+
+Прочитайте его командой HART 48.
+Read it with HART command 48.
+
+F-AI HART: параметры прибора изменили.
+F-AI HART: the field device was reparameterized.
+
+F-AI HART: прибор сообщает о своей неисправности.
+F-AI HART: the field device reports a malfunction.
+
+Прочитайте статус командой HART 48, при необходимости замените прибор.
+Read the status with HART command 48, replace the device if necessary.
+
+F-DI, 1oo2: два датчика расходились дольше discrepancy time. Последняя цифра кода: 0 это состояние 0/0, 1 это 0/1, 2 это 1/0, 3 это 1/1.
+F-DI, 1oo2: the two sensors differed for longer than the discrepancy time. The last digit of the code: 0 is state 0/0, 1 is 0/1, 2 is 1/0, 3 is 1/1.
+
+Оба датчика и их установка, обрыв или замыкание провода, discrepancy time.
+Both sensors and their mounting, wire break or short-circuit, the discrepancy time.
+
+F-AI: измеренные значения неправдоподобны.
+F-AI: the measured values are not plausible.
+
+Помехи, связь модуля с датчиком. Если не помогло, замените модуль.
+Interference, the connection of the module to the sensor. If this does not help, replace the module.
+
+F-DI: сигнал читается неоднозначно.
+F-DI: the input signal is not read unambiguously.
+
+Помехи, плохой контакт, дребезг, слишком частые переключения. Экранированный кабель.
+Interference, loose contact, bouncing, too frequent switching. Shielded cable.
+
+Питание датчиков замкнуто на L+.
+The sensor supply is short-circuited to L+.
+
+Замыкание на L+ или между двумя питаниями датчиков. F-DI: также ёмкость датчика велика для времени теста.
+Short-circuit to L+ or between two sensor supplies. F-DI: also the capacitance of the sensor is too high for the test time.
+
+Питание датчиков перегружено или замкнуто на M.
+The sensor supply is overloaded or short-circuited to ground.
+
+Провода датчиков и их ток, параметр Sensor supply.
+The sensor wires and their current, the parameter Sensor supply.
+
+F-PM-E: за Pulse monitoring window не было импульса нужной длины.
+F-PM-E: no pulse of the required length within the Pulse monitoring window.
+
+Обрыв провода, Pulse monitoring window и Minimum pulse time.
+Wire break, Pulse monitoring window and Minimum pulse time.
+
+F-адреса в кодирующем элементе не читаются.
+The F-addresses in the coding element cannot be accessed.
+
+Кодирующий элемент на месте? При необходимости замените его.
+Is the coding element in place? Replace it if necessary.
+
+В модуле нет действительного PROFIsafe-адреса.
+There is no valid PROFIsafe address in the module.
+
+Обычно при первом пуске или после замены: назначьте PROFIsafe-адрес.
+Usually at the first commissioning or after replacement: assign the PROFIsafe address.
+
+F-DI: сигнал меняется слишком часто.
+F-DI: the signal changes too often.
+
+Плохой контакт, дребезг, помехи. Параметры Monitoring window и Number of signal changes.
+Loose contact, bouncing, interference. The parameters Monitoring window and Number of signal changes.
+
+Частота переключения выше допустимой.
+The switching frequency is too high.
+
+Программа или датчик переключает канал слишком часто: дребезг, условие без гистерезиса.
+The program or the sensor switches the channel too often: bouncing, a condition without hysteresis.
+
+Температура модуля ниже допустимой.
+The temperature of the module is below the permissible limit.
+
+Обогрев шкафа.
+The heating of the cabinet.
+
+Внутренняя ошибка в цепи входа или теста.
+Internal error in the input or test circuit.
+
+Помехи. Если повторяется, замените модуль.
+Interference. If it repeats, replace the module.
+
+1oo2: два датчика расходились дольше discrepancy time. У F-DI ET 200SP код приходит на канал n+4.
+1oo2: the two sensors differed for longer than the discrepancy time. For F-DI ET 200SP the code is output for channel n+4.
+
+Датчики, обрыв провода, discrepancy time.
+The sensors, wire break, the discrepancy time.
+
+SM 1226 F-DQ Relay: реле не включается.
+SM 1226 F-DQ Relay: the relay does not turn on.
+
+Напряжение питания модуля. Если оно в норме, замените модуль.
+The supply voltage of the module. If it is correct, replace the module.
+
+SM 1226 F-DQ Relay: реле не отключается, контакты приварились.
+SM 1226 F-DQ Relay: the relay does not turn off, the contacts are welded.
+
+Замените модуль. Ток нагрузки вместе с пусковым, гашение индуктивной нагрузки.
+Replace the module. The load current including inrush, suppression of the inductive load.
+
+F-PM-E: ошибка при автоматическом назначении PROFIsafe-адреса.
+F-PM-E: error during the automatic PROFIsafe address assignment.
+
+Конфигурация станции.
+The configuration of the station.
+
+F-DI: вход замкнут на L+.
+F-DI: the input is short-circuited to L+.
+
+Провод датчика. Питание датчика взято не с модуля, а в параметрах включён его тест.
+The sensor wire. The sensor is not supplied by the module, but its test is enabled in the parameters.
+
+F-DQ: ошибка выхода.
+F-DQ: output error.
+
+Замыкание на L+ или M, большая ёмкость нагрузки: увеличьте время тестов. Если не помогло, замените модуль. S7-1500: устраните ошибку за 100 ч, потом её уже не подтвердить.
+Short-circuit to L+ or ground, high capacitive load: increase the test times. If this does not help, replace the module. S7-1500: eliminate the error within 100 h, after that it can no longer be acknowledged.
+
+Обратное чтение не совпало с заданным состоянием.
+The read back state does not match the specified one.
+
+F-DQ: ёмкость нагрузки, время тестов, у S7-1200 Maximum readback time. Помехи. Если не помогло, замените модуль. S7-1500: устраните ошибку за 100 ч, потом её уже не подтвердить.
+F-DQ: the capacitive load, the test times, for S7-1200 the Maximum readback time. Interference. If this does not help, replace the module. S7-1500: eliminate the error within 100 h, after that it can no longer be acknowledged.
+
+F-DQ: ток выхода больше допустимого, выход отключён.
+F-DQ: the output current is above the limit, the output is switched off.
+
+Короткое замыкание, мощность нагрузки. S7-1500: устраните ошибку за 100 ч, потом её уже не подтвердить.
+Short-circuit, the power of the load. S7-1500: eliminate the error within 100 h, after that it can no longer be acknowledged.
+
+Напряжение питания слишком высокое.
+The supply voltage is too high.
+
+Блок питания.
+The power supply.
+
+Напряжение питания слишком низкое. У F-PM-E 24VDC/8A PPM ST этот код означает слишком высокое.
+The supply voltage is too low. For F-PM-E 24VDC/8A PPM ST this code means too high.
+
+Блок питания, падение напряжения на кабеле.
+The power supply, the voltage drop on the cable.
+
+F-PM-E 24VDC/8A PPM ST: напряжение питания слишком низкое.
+F-PM-E 24VDC/8A PPM ST: the supply voltage is too low.
+
+F-AI HART: неисправно безопасное отключение HART.
+F-AI HART: the safety-related HART shutoff is faulty.
+
+F-DI ET 200SP: предел счётчика нарушен дважды без подтверждения, или ошибка в паре каналов управления.
+F-DI ET 200SP: the counting limit was violated twice without acknowledgment, or an error in the pair of control channels.
+
+Другие ошибки этих каналов в диагностике, затем сброс счётчика.
+Other errors of these channels in the diagnostics, then reset the counter.
+
+SM 1226 F-DQ Relay: реле включено дольше Relay continuous on time limit.
+SM 1226 F-DQ Relay: the relay was on for longer than the Relay continuous on time limit.
+
+Программа должна ненадолго отключать реле для проверки. Предел для SIL 3 не больше 30 дней.
+The program must switch the relay off briefly for the test. The limit for SIL 3 is 30 days at most.
+
+Внутренняя диагностика модуля нашла ошибку.
+The internal diagnostics of the module detected an error.
+
+F-AI: внутренняя ошибка АЦП.
+F-AI: internal error of the ADC.
+
+F-DI ET 200SP: два канала счётчика разошлись больше чем на 1.
+F-DI ET 200SP: the two channels of the counter differ by more than 1.
+
+Датчики обоих каналов, затем сброс счётчика.
+The sensors of both channels, then reset the counter.
+
+Провод к датчику или нагрузке. Незанятый канал: снимите у него Group Diagnostics. Датчик NAMUR с сухим контактом: последовательно с контактом нужно 10 кОм. SM 336: диапазон 4–20 мА.
+The wire to the sensor or load. Unused channel: clear its Group Diagnostics. NAMUR sensor with a dry contact: 10 kΩ in series with the contact are required. SM 336: the range 4–20 mA.
+
+Два датчика расходились дольше discrepancy time.
+The two sensors differed for longer than the discrepancy time.
+
+Датчики и провода, discrepancy time. SM 336: также tolerance window и сигнал на обоих входах.
+Sensors and wires, the discrepancy time. SM 336: also the tolerance window and the signal at both inputs.
+
+SM 326: замыкание провода датчика или выхода на L+ или M.
+SM 326: the sensor wire or the output is short-circuited to L+ or ground.
+
+Найдите замыкание. SM 326 DO 8: затем снять и подать 1L+. Если провода исправны, замените модуль.
+Find the short-circuit. SM 326 DO 8: then switch 1L+ off and on. If the wires are intact, replace the module.
+
+Нет L+, у SM 326 DO 8 нет 1L+.
+L+ is missing, for SM 326 DO 8 it is 1L+.
+
+Питание модуля и предохранитель.
+The supply of the module and the fuse.
+
+SM 326 DO 8: нет напряжения нагрузки 2L+ или 3L+.
+SM 326 DO 8: the load voltage 2L+ or 3L+ is missing.
+
+Подключение 2L+ и 3L+, замыкание между P и M.
+The connection of 2L+ and 3L+, short-circuit between P and M.
+
+Модуль не получил параметры или получил неверные.
+The module received no parameters or incorrect ones.
+
+Адрес на DIP-переключателе модуля должен совпадать с F_destination_address в HW Config. Тип модуля. Загрузите параметры заново.
+The address on the DIP switch of the module must match the F_destination_address in HW Config. The module type. Download the parameters again.
+
+Ошибка обмена между F-CPU и модулем.
+Error in the communication between the F-CPU and the module.
+
+CPU в STOP? Линия PROFIBUS, помехи, monitoring time. Обычная программа не должна писать в адреса модуля. SM 336 HART: программа и HW Config должны быть из одного проекта.
+Is the CPU in STOP? The PROFIBUS line, interference, the monitoring time. The standard program must not write to the addresses of the module. SM 336 HART: the program and HW Config must be from the same project.
+
+Телеграмма PROFIsafe не пришла за время контроля. При пуске модуля это нормально.
+No PROFIsafe frame within the monitoring time. This is normal during startup of the module.
+
+Monitoring time в свойствах модуля.
+The monitoring time in the module properties.
+
+SM 336 AI 6 x 13Bit: слишком большая разность потенциалов между M− и MANA.
+SM 336 AI 6 x 13Bit: the potential difference between M− and MANA is too high.
+
+Соедините M− с MANA.
+Interconnect M− with MANA.
+
+SM 336: измеренное значение за пределами диапазона.
+SM 336: the measured value is outside the range.
+
+Датчик, его диапазон и полярность.
+The sensor, its range and polarity.
+
+SM 326 DO 8: перегрев выхода.
+SM 326 DO 8: overtemperature at the output.
+
+Ток нагрузки. Если он в норме, замените модуль.
+The load current. If it is correct, replace the module.
+
+Слишком частый запрос диагностики через SFC, помехи. Если не помогло, замените модуль.
+Too many diagnostics requests with SFCs, interference. If this does not help, replace the module.
+
+Помехи, затем выключить и включить питание. Если повторяется, замените модуль.
+Interference, then switch the power off and on. If it repeats, replace the module.
+
+CPU перешёл в STOP. Причина в записях перед этой.
+The CPU changed to STOP. The cause is in the entries before this one.
+
+В TIA Portal: Online & diagnostics, Diagnostics buffer, выбрать запись, кнопка Help on event.
+In TIA Portal: Online & diagnostics, Diagnostics buffer, select the entry, the button Help on event.
+
+Пуск не начался или прерван: нет карты памяти, карта не подходит или не загружена HW-конфигурация.
+Startup was not performed or was canceled: no memory card, an invalid card or no hardware configuration downloaded.
+
+SIMATIC Memory Card; загрузите аппаратную конфигурацию. Если состав модулей не совпадает с проектом: параметр Supported hardware compatibility.
+The SIMATIC Memory Card; download the hardware configuration. If the modules differ from the project: the parameter Supported hardware compatibility.
+
+Пуск не начался или прерван: вставлена неподходящая карта SD или не загружена HW-конфигурация.
+Startup was not performed or was canceled: an invalid SD card is inserted or no hardware configuration was downloaded.
+
+Карта памяти; загрузите аппаратную конфигурацию.
+The memory card; download the hardware configuration.
+
+Модуль центральной стойки снят или вставлен в RUN.
+A central module was removed or inserted in RUN.
+
+Останавливаются S7-1200 и S7-1500. Исключение: CPU 1510SP-1 PN, 1512SP-1 PN, 1514SP-2 PN.
+S7-1200 and S7-1500 stop. Exception: CPU 1510SP-1 PN, 1512SP-1 PN, 1514SP-2 PN.
+
+Unknown or incompatible version of CPU configuration: проект не подходит к CPU, или различаются пароли защиты конфиденциальных данных.
+Unknown or incompatible version of CPU configuration: the project does not match the CPU, or the passwords for protection of confidential data differ.
+
+Пароль Protection of confidential PLC configuration data в CPU и в проекте должен быть один. Проверьте и карту памяти.
+The password for Protection of confidential PLC configuration data must be the same in the CPU and in the project. Also check the memory card.
+
+Вход с верным или неверным паролем, смена уровня защиты, backup и restore. Это события безопасности, на работу CPU они не влияют.
+Login with a correct or incorrect password, change of the protection level, backup and restore. These are security events, they do not affect the operation of the CPU.
+
+Кто подключается: панель, SCADA, веб-сервер. У S7-1500 частые записи можно объединять: свойства CPU, Protection, Security event.
+Who connects: HMI, SCADA, web server. For S7-1500 frequent entries can be summarized: CPU properties, Protection, Security event.
+
+Слишком глубокая вложенность вызовов блоков.
+The nesting depth of the block calls is too high.
+
+Частая причина: блок вызывает сам себя.
+A frequent cause: a block calls itself.
+
+Указатель пустой (NULL).
+The pointer is empty (NULL).
+
+Не подключён параметр VARIANT, ANY или REF. Проверка в программе: IS_NULL, NOT_NULL.
+A VARIANT, ANY or REF parameter is not connected. The check in the program: IS_NULL, NOT_NULL.
+
+У строки STRING неверная длина.
+The STRING has incorrect length information.
+
+Первые два байта строки: заданная и текущая длина.
+The first two bytes of the string: the maximum and the current length.
+
+Чтение за границей области, например индекс массива вне его пределов.
+Read access outside the valid range, for example an array index out of range.
+
+Блок и адрес указаны в записи. Проверьте индекс и длину DB. Без OB 121 S7-1500 уходит в STOP, S7-1200 остаётся в RUN.
+The block and the address are in the entry. Check the index and the length of the DB. Without OB 121 the S7-1500 goes to STOP, the S7-1200 stays in RUN.
+
+Запись за границей области, например индекс массива вне его пределов.
+Write access outside the valid range, for example an array index out of range.
+
+В указателе неверная область памяти: 2524 чтение, 2525 запись.
+Invalid memory area in the pointer: 2524 reading, 2525 writing.
+
+Нет таймера (2526) или счётчика (2527) с таким номером.
+There is no timer (2526) or counter (2527) with this number.
+
+Байт, слово или двойное слово, а в указателе номер бита не 0. 2528 чтение, 2529 запись.
+A byte, word or double word, but the bit address in the pointer is not 0. 2528 reading, 2529 writing.
+
+Запись в DB, защищённый от записи.
+Write access to a write-protected DB.
+
+Свойство DB: Data block write-protected in the device.
+The DB property: Data block write-protected in the device.
+
+Неверный номер DB или неверная ссылка (reference).
+Wrong DB number or invalid reference.
+
+Неверный номер при вызове: 2534 FC, 2535 FB.
+Wrong number in a call: 2534 FC, 2535 FB.
+
+DB, к которому обращаются через DB_ANY или указатель, не загружен.
+The DB accessed with DB_ANY or a pointer is not loaded.
+
+DB не того типа, которого ждёт программа.
+The DB is not of the type the program expects.
+
+Тип DB, номер которого передают через DB_ANY.
+The type of the DB whose number is passed with DB_ANY.
+
+Сравните блоки Online и Offline, загрузите недостающий. Без OB 121 S7-1500 уходит в STOP, S7-1200 остаётся в RUN.
+Compare the online and offline blocks and download the missing one. Without OB 121 the S7-1500 goes to STOP, the S7-1200 stays in RUN.
+
+Блок не загружен: 253C FC, 253E FB.
+The block is not loaded: 253C FC, 253E FB.
+
+В этом CPU нет такой системной инструкции: 253D SFC, 253F SFB.
+This CPU does not have the system instruction: 253D SFC, 253F SFB.
+
+Тип и версия прошивки CPU в проекте и на самом деле.
+The type and firmware version of the CPU in the project and in reality.
+
+Не хватило локальных данных (Temp).
+The available local data (Temp) were exceeded.
+
+Большие структуры и массивы перенесите из Temp в DB.
+Move large structures and arrays from Temp to a DB.
+
+У блока не включено свойство Parameter passing via registers.
+The block property Parameter passing via registers is not selected.
+
+Запись в тег, защищённый от записи.
+Write access to a write-protected tag.
+
+В теге недопустимое число.
+The tag contains an invalid numerical value.
+
+Расчёт перед этой инструкцией: деление на ноль, корень отрицательного числа.
+The calculation before this instruction: division by zero, square root of a negative number.
+
+Модуль не ответил при чтении из программы (:P).
+The module did not answer to a read access from the program (:P).
+
+Модуль на месте, есть питание, станция доступна? Без OB 122 CPU остаётся в RUN.
+Is the module in place and powered, is the station accessible? Without OB 122 the CPU stays in RUN.
+
+Модуль не ответил при записи из программы (:P).
+The module did not answer to a write access from the program (:P).
+
+Превышено максимальное время цикла.
+The maximum cycle time was exceeded.
+
+Долгие циклы в программе, частые прерывания, нагрузка от связи. Без OB 80 CPU уходит в STOP (S7-1200 с V4), а с ним при втором превышении в том же цикле. Перезапуск контроля: RE_TRIGR.
+Long loops in the program, frequent interrupts, the communication load. Without OB 80 the CPU goes to STOP (S7-1200 as of V4), with it at the second violation in the same cycle. Restarting the monitoring: RE_TRIGR.
+
+Время цикла превышено второй раз.
+The cycle time was exceeded for the second time.
+
+OB вызван снова, а прошлые его вызовы ещё не выполнены.
+The OB was called again while its previous calls are not finished.
+
+Чаще всего это циклическое прерывание: время выполнения больше периода. Увеличьте период или разгрузите OB. Порог: Event threshold for time error.
+Mostly a cyclic interrupt: the execution time is longer than the cycle time. Increase the cycle time or relieve the OB. The threshold: Event threshold for time error.
+
+Прерывание по времени суток пропущено: часы перевели вперёд больше чем на 20 с.
+A time-of-day interrupt was missed: the clock was set forward by more than 20 s.
+
+Прерывание по времени суток пропущено до возврата в RUN.
+A time-of-day interrupt was missed before the return to RUN.
+
+Очередь вызовов OB переполнена, лишние вызовы отброшены.
+The OB queue overflowed, further calls are discarded.
+
+CPU перегружен: увеличьте период циклических прерываний. Параметры OB: Events to be queued, Report event overrun into diagnostic buffer.
+The CPU is overloaded: increase the cycle time of the cyclic interrupts. OB parameters: Events to be queued, Report event overrun into diagnostic buffer.
+
+Прерывание синхронного режима: ошибка по времени.
+Isochronous mode interrupt: time error.
+
+Источник частых прерываний: аппаратные прерывания, дребезг входа.
+The source of the frequent interrupts: hardware interrupts, a bouncing input.
+
+Прерывание синхронизации технологии: ошибка по времени.
+Technology synchronization interrupt: time error.
+
+Диагностическое прерывание: ошибка модуля или канала. 3842: устранено.
+Diagnostic interrupt: module or channel error. 3842: eliminated.
+
+Модуль и канал указаны в записи: обрыв, короткое замыкание, нет L+.
+The module and the channel are in the entry: wire break, short-circuit, L+ missing.
+
+Снят модуль (3951) или submodule (3954) распределённой периферии.
+A module (3951) or a submodule (3954) of the distributed I/O was removed.
+
+Submodule вставлен, тип совпадает с проектом.
+The submodule was inserted, the type matches the project.
+
+Вставлен submodule не того типа.
+A submodule of the wrong type was inserted.
+
+Заказной номер и версия прошивки модуля в проекте.
+The article number and firmware version of the module in the project.
+
+Submodule вставлен, но ошибка в его параметрах.
+The submodule was inserted, but there is an error in its parameters.
+
+Модуль или submodule вставлен, но неисправен или требует обслуживания.
+The module or submodule was inserted, but it is faulty or requires maintenance.
+
+Submodule снова доступен.
+The submodule is accessible again.
+
+Модуль снят или не отвечает. 3861: снова вставлен.
+The module was removed or does not respond. 3861: inserted again.
+
+Новые параметры модуля через CiR: 3367 передача началась, 3267 приняты, 3268 отклонены.
+New module parameters with CiR: 3367 transfer started, 3267 accepted, 3268 rejected.
+
+Центральный модуль резервированной пары: 3971 снят, 3872 вставлен, 3873 вставлен, но неисправен.
+Central module of the redundant pair: 3971 removed, 3872 inserted, 3873 inserted, but faulty.
+
+Разъём на DP master, короткое замыкание в кабеле, терминаторы.
+The connector at the DP master, a short-circuit in the cable, the terminators.
+
+Отказ станции DP. 38C4: вернулась.
+Failure of a DP station. 38C4: it is back.
+
+Питание станции, разъём, кабель, терминаторы.
+The supply of the station, the connector, the cable, the terminators.
+
+Expansion unit вернулась, но ошибка в параметрах модулей.
+The expansion unit is back, but the module parameters have an error.
+
+Станция DP вернулась, но ошибка в параметрах модулей (38C7) или состав не совпадает с проектом (38C8).
+DP station is back, but the module parameters have an error (38C7) or its modules do not match the project (38C8).
+
+Станция DP отключена программой через D_ACT_DP. 32C9: включена.
+The DP station was deactivated by the program with D_ACT_DP. 32C9: activated.
+
+Кабель от порта CPU, первый коммутатор и его питание.
+The cable from the CPU port, the first switch and its supply.
+
+Отказ устройства PROFINET IO. 38CB: вернулось.
+Failure of a PROFINET IO device. 38CB: it is back.
+
+Устройство PROFINET IO отключено программой через D_ACT_DP. 32CF: включено.
+The PROFINET IO device was deactivated by the program with D_ACT_DP. 32CF: activated.
+
+Связь
+Communication
+
+Буфер 1200/1500
+Buffer 1200/1500
+
+F-модули
+F-modules
+
+<b>Код или слово</b>
+<b>Code or word</b>
+
+Другие группы
+Other groups
+
+В TIA Portal код записан как 16#02:3501. Здесь события, номера которых Siemens публикует в справке, остальные объясняет кнопка Help on event.
+TIA Portal shows the code as 16#02:3501. Here are the events whose numbers Siemens publishes in the help, the button Help on event explains the others.
+
+У модуля, подключённого через файл GSDML, числа в 16#40 раз больше: 16#05 становится 16#140. Текст сообщения тот же.
+For a module configured with a GSDML file the numbers are multiplied by 16#40: 16#05 becomes 16#140. The message text is the same.
+
+Ошибки складываются: 16#0000_0003 это 0001 и 0002. ErrorBits сбрасывает фронт на Reset или ErrorAck.
+Errors add up: 16#0000_0003 is 0001 and 0002. An edge at Reset or ErrorAck resets ErrorBits.
+
+Предупреждения складываются: 16#0000_0005 это 0001 и 0004. 0001, 0004, 0008, 0040, 0100 и 2000 снимаются сами, остальные сбрасывает фронт на Reset или ErrorAck.
+Warnings add up: 16#0000_0005 is 0001 and 0004. 0001, 0004, 0008, 0040, 0100 and 2000 clear themselves, an edge at Reset or ErrorAck resets the others.
+
+Текущий код в r2131. Буфер: r0945 код, r0949 значение, r2124 значение предупреждения. Коды даны для CU240B-2 и CU240E-2, у другого CU возможны отличия.
+The active code is in r2131. Buffer: r0945 code, r0949 value, r2124 alarm value. The codes are given for CU240B-2 and CU240E-2, another CU may differ.
+
+Нет в документах:
+Not in the documents:
+
+Предупреждений нет.
+There are no warnings.
+
+В этой группе этого нет. Есть здесь:
+This group does not have it. It is here:
+
+В таблицах этого нет.
+The tables do not have it.
+
+Неизвестная инструкция.
+Unknown instruction.
+
+Программа выполнила инструкцию остановки STP.
+The program executed the stop instruction STP.
+
+Найдите STP в программе через Cross-references или поиск.
+Find STP in the program with the cross-references or the search.
+
+Tags of the F-I/O DB: байт DIAG по битам, пассивация и её снятие.
+Tags of the F-I/O DB: the DIAG byte bit by bit, passivation and reintegration.
+
+<b>Manual Collection: ET 200SP, S7-1500/ET 200MP и Fail-safe modules</b>
+<b>Manual Collection: ET 200SP, S7-1500/ET 200MP and Fail-safe modules</b>
+
+Diagnostic messages: сообщения модулей F-DI, F-DQ, F-AI и F-PM-E. SM 1226: Fault types, causes, and corrective measures. CPU error behavior: сообщения S7-1200 G2.
+Diagnostic messages: messages of the F-DI, F-DQ, F-AI and F-PM-E modules. SM 1226: Fault types, causes, and corrective measures. CPU error behavior: messages of the S7-1200 G2.
+
+Сообщения SM 326 и SM 336: причины и что сделать.
+Messages of SM 326 and SM 336: causes and remedies.
+
+4.2: причина и что сделать. Взяты частые коды, полный список в руководстве.
+4.2: the cause and the remedy. The frequent codes are taken, the full list is in the manual.
+
+онлайн-справка, 11/2026
+online help, 11/2026

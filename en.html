@@ -2064,8 +2064,8 @@ select.usel {
 .errs li {
   display: grid;
   align-items: first baseline;
-  grid-template-columns: 56px minmax(0, 1fr);
-  gap: 12px;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: 8px;
   padding: 9px 0;
   border-bottom: 1px solid var(--line);
   font-size: 0.93rem;
@@ -2088,6 +2088,13 @@ select.usel {
 .errs b small {
   font-weight: 400;
   font-size: 0.72rem;
+}
+/* ErrorBits have eight digits */
+.errs.long li {
+  grid-template-columns: 80px minmax(0, 1fr);
+}
+.errs.long b {
+  font-size: 0.85rem;
 }
 .errs p {
   overflow-wrap: anywhere;
@@ -5335,26 +5342,48 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
   <h2 class="sr">Error codes</h2>
 
   <div class="card slim">
-    <div class="choices pair" role="group" aria-label="Instruction">
+    <div class="seg" role="group" aria-label="Section">
+      <button type="button" data-part="net">Communication</button>
+      <button type="button" data-part="cpu">Controller</button>
+      <button type="button" data-part="loop">Process</button>
+    </div>
+    <div class="choices pair" role="group" aria-label="Communication" data-for="part=net">
       <button class="choice" type="button" data-set="s7">PUT, GET</button>
-      <button class="choice" type="button" data-set="ouc">TSEND, TRCV, TCON</button>
+      <button class="choice" type="button" data-set="ouc">TSEND, TRCV</button>
       <button class="choice" type="button" data-set="rtu">Modbus RTU</button>
       <button class="choice" type="button" data-set="tcp">Modbus TCP</button>
       <button class="choice" type="button" data-set="rec">RDREC, WRREC</button>
       <button class="choice" type="button" data-set="ret">RET_VAL</button>
-      <button class="choice" type="button" data-set="buf">S7-⁠300/400 buffer</button>
+    </div>
+    <div class="choices pair" role="group" aria-label="Controller" data-for="part=cpu">
+      <button class="choice" type="button" data-set="buf">Buffer 300/400</button>
+      <button class="choice" type="button" data-set="b15">Buffer 1200/1500</button>
+      <button class="choice" type="button" data-set="diag">DIAG F-I/O</button>
+      <button class="choice" type="button" data-set="fmod">F-modules</button>
+    </div>
+    <div class="choices pair" role="group" aria-label="Process" data-for="part=loop">
+      <button class="choice" type="button" data-set="pide">PID ErrorBits</button>
+      <button class="choice" type="button" data-set="pidw">PID Warning</button>
+      <button class="choice" type="button" data-set="g120">G120</button>
       <button class="choice" type="button" data-set="apl">APL status</button>
     </div>
     <div class="duo">
       <label class="fl wide" for="ecCode"
-        ><b>Code</b><input type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="16" id="ecCode"
+        ><b>Code or word</b><input type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="30" id="ecCode"
       /></label>
     </div>
     <p class="hint" id="ecSay" role="status"></p>
-    <div class="choices pair" id="ecElse" role="group" aria-label="Instruction"></div>
+    <div class="choices pair" id="ecElse" role="group" aria-label="Other groups"></div>
   </div>
 
-  <div class="card slim" id="ecCard"><ul class="errs" id="ecList"></ul></div>
+  <div class="card slim" id="ecCard">
+    <ul class="errs" id="ecList"></ul>
+    <p class="note" data-for="set=b15">TIA Portal shows the code as 16#02:3501. Here are the events whose numbers Siemens publishes in the help, the button Help on event explains the others.</p>
+    <p class="note" data-for="set=fmod">For a module configured with a GSDML file the numbers are multiplied by 16#40: 16#05 becomes 16#140. The message text is the same.</p>
+    <p class="note" data-for="set=pide">Errors add up: 16#0000_0003 is 0001 and 0002. An edge at Reset or ErrorAck resets ErrorBits.</p>
+    <p class="note" data-for="set=pidw">Warnings add up: 16#0000_0005 is 0001 and 0004. 0001, 0004, 0008, 0040, 0100 and 2000 clear themselves, an edge at Reset or ErrorAck resets the others.</p>
+    <p class="note" data-for="set=g120">The active code is in r2131. Buffer: r0945 code, r0949 value, r2124 alarm value. The codes are given for CU240B-2 and CU240E-2, another CU may differ.</p>
+  </div>
 </section>
 <section id="nets" data-view="nets" hidden>
   <h2 class="sr">Networks</h2>
@@ -5691,7 +5720,7 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
 <details class="acc"><summary>SINAMICS fault codes</summary><div class="acc-body">
 <input type="search" id="dgF" placeholder="Search" aria-label="Search for a code" autocomplete="off" enterkeyhint="search">
 <div class="codes" id="dgCodes"></div>
-<p class="note">The active code is in r2131. Buffer: r0945 code, r0949 value, r0948 time in ms. Acknowledgement source p2103. The codes are given for the G120C, another CU may differ.</p>
+<p class="note">The active code is in r2131. Buffer: r0945 code, r0949 value, r0948 time in ms. Acknowledgement source p2103. The codes are given for CU240B-2 and CU240E-2, another CU may differ.</p>
 </div></details>
   </template>
 </section>
@@ -5787,7 +5816,7 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
         <p>Table 9-2: LEDs of the IM 153-2.</p></li>
       <li><b>SINAMICS G120, CU240B-2, CU240E-2</b><span>Operating Instructions, 04/2018, A5E34259001B AF, <a href="https://support.industry.siemens.com/cs/ww/en/view/109757230" target="_blank" rel="noopener">SIOS 109757230</a></span>
         <p>8.1: LEDs. 4.5, 6.5.3, 6.6, 8.6, 9.5: communication, control word, faults.</p></li>
-      <li><b>SINAMICS G120C List Manual</b><span>List Manual, 02/2023, A5E33840768, <a href="https://support.industry.siemens.com/cs/ww/en/view/109817922" target="_blank" rel="noopener">SIOS 109817922</a></span>
+      <li><b>SINAMICS G120, CU240B-2 and CU240E-2</b><span>List Manual, 02/2023, A5E33839529, <a href="https://support.industry.siemens.com/cs/ww/en/view/109817919" target="_blank" rel="noopener">SIOS 109817919</a></span>
         <p>F and A codes: cause and remedy.</p></li>
       <li><b>S7-300 Module data</b><span>Equipment Manual, 05/2022, A5E00105505-AK, <a href="https://support.industry.siemens.com/cs/ww/en/view/8859629" target="_blank" rel="noopener">SIOS 8859629</a></span>
         <p>4.4: digital inputs. 5.1, 5.3, 5.8: SM 331 analog inputs.</p></li>
@@ -5969,7 +5998,7 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
     <h3>Error codes</h3>
     <ul class="docs">
       <li><b>TIA Portal Information System</b><span>STEP 7 online help, version V21.1, 11/2026</span>
-        <p>S7 communication: GET, PUT. Open User Communication: TSEND_C, TRCV_C, TCON, TDISCON, TSEND, TRCV. MODBUS (RTU): Error messages, for the former blocks MB_COMM_LOAD, MB_MASTER, MB_SLAVE their descriptions. MODBUS (TCP): MB_CLIENT and MB_SERVER, Parameter STATUS. Extended instructions: Parameter STATUS of RDREC, WRREC and RALRM, and also DPRD_DAT and DPWR_DAT. The S7-300/400 have chapters of their own. Codes of the buffer: Functional description of S7-300/400 CPUs, Event class 1–6, 8 and 9.</p></li>
+        <p>S7 communication: GET, PUT. Open User Communication: TSEND_C, TRCV_C, TCON, TDISCON, TSEND, TRCV. MODBUS (RTU): Error messages, for the former blocks MB_COMM_LOAD, MB_MASTER, MB_SLAVE their descriptions. MODBUS (TCP): MB_CLIENT and MB_SERVER, Parameter STATUS. Extended instructions: Parameter STATUS of RDREC, WRREC and RALRM, and also DPRD_DAT and DPWR_DAT. The S7-300/400 have chapters of their own. S7-300/400 buffer: Functional description of S7-300/400 CPUs, Event class 1–6, 8 and 9. S7-1200/1500 buffer: GET_ERR_ID and the start information of OB 80, 82, 83, 86, 121 and 122. PID_Compact, PID_3Step, PID_Temp: the ErrorBits and Warning parameters.</p></li>
       <li><b>System Software for S7-300/400, System and Standard Functions</b><span>Reference Manual, 05/2010, A5E02789976-01, <a href="https://support.industry.siemens.com/cs/ww/en/view/44240604" target="_blank" rel="noopener">SIOS 44240604</a></span>
         <p>2.1: common codes of RET_VAL from 8x01 to 8x7F, the number of the parameter in place of x. Chapters 1 and 35 (Volume 2/2): OB events and codes of the buffer, for the S7-400H and F systems only here. Where the online help gives another code, both are shown.</p></li>
       <li><b>S7-400H</b><span>System Manual, 11/2025, A5E00267695-AP, <a href="https://support.industry.siemens.com/cs/ww/en/view/109997299" target="_blank" rel="noopener">SIOS 109997299</a></span>
@@ -5978,6 +6007,14 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
         <p>2.1.4 and 2.1.5: signal status, its effect on interlocks, the statuses of channel blocks.</p></li>
       <li><b>S7-1200 Programmable controller</b><span>System Manual, V4.7, 12/2024, A5E02486680-AQ, <a href="https://support.industry.siemens.com/cs/ww/en/view/109977302" target="_blank" rel="noopener">SIOS 109977302</a></span>
         <p>10.12, Table 10-237: on the S7-1200 the common codes 8x22–8x25, 8x28–8x30 and 8x3A are confirmed.</p></li>
+      <li><b>SIMATIC Safety, Configuring and Programming V21.1</b><span>online help of TIA Portal, 11/2026</span>
+        <p>Tags of the F-I/O DB: the DIAG byte bit by bit, passivation and reintegration.</p></li>
+      <li><b>Manual Collection: ET 200SP, S7-1500/ET 200MP and Fail-safe modules</b><span>online help, 11/2026</span>
+        <p>Diagnostic messages: messages of the F-DI, F-DQ, F-AI and F-PM-E modules. SM 1226: Fault types, causes, and corrective measures. CPU error behavior: messages of the S7-1200 G2.</p></li>
+      <li><b>S7-300, Fail-safe signal modules</b><span>Installation and Operating Manual, 07/2013, A5E00085586-11, <a href="https://support.industry.siemens.com/cs/ww/en/view/19026151" target="_blank" rel="noopener">SIOS 19026151</a></span>
+        <p>Messages of SM 326 and SM 336: causes and remedies.</p></li>
+      <li><b>SINAMICS G120, CU240B-2 and CU240E-2</b><span>List Manual, 02/2023, A5E33839529, <a href="https://support.industry.siemens.com/cs/ww/en/view/109817919" target="_blank" rel="noopener">SIOS 109817919</a></span>
+        <p>4.2: the cause and the remedy. The frequent codes are taken, the full list is in the manual.</p></li>
     </ul>
   </div>
   <div class="card">
@@ -7089,7 +7126,7 @@ textarea {
       <button class="switch" id="awake" type="button" role="switch" aria-checked="false" aria-labelledby="awakeT"></button>
     </div>
     <div class="m-item m-line">
-      <span>Commissioning Tool<small>Version 1.49 (26.12.2026)</small><small id="updateMsg" role="status"></small></span>
+      <span>Commissioning Tool<small>Version 1.50 (26.12.2026)</small><small id="updateMsg" role="status"></small></span>
       <button class="btn" id="update" type="button" hidden>Check</button>
     </div>
     <div class="m-item">
@@ -12376,7 +12413,7 @@ const TC = {
 }
 /* Codes by groups: code, instruction, CPU or OB, meaning, what to check. The codes of PUT and GET are decimal, the others hexadecimal.
    In a code x and y stand for any digit, in 8xNN of ret for the number of the parameter.
-   buf: Event IDs of the diagnostic buffer, apl: signal status of PCS 7 */
+   buf: Event IDs of the diagnostic buffer of S7-300/400, apl: signal status of PCS 7 */
 const ERRORS = {
   s7: [
     ['0', '', 'Neither an error nor a warning.'],
@@ -13385,14 +13422,1491 @@ const ERRORS = {
     ],
     ['FF', '', 'The input of the block is not connected.', 'Not counted in the group status of the block.'],
   ],
+  /* ErrorBits and Warning of PID_Compact, PID_3Step and PID_Temp: a row is one bit, no block name means all three */
+  pide: [
+    [
+      '0000_0001',
+      '',
+      'Input is outside the process value limits: above Config.InputUpperLimit or below Config.InputLowerLimit.',
+      'Check the sensor and the AI channel, the scaling and both limits in the block settings.',
+    ],
+    ['0000_0002', '', 'Invalid value at Input_PER.', 'Diagnostics of the analog input: wire break, overflow, channel supply.'],
+    [
+      '0000_0004',
+      '',
+      'Fine tuning: the oscillation of the process value could not be maintained.',
+      'The output must not be at its limit, there must be no disturbances. PID_Temp with heating and cooling: at the setpoint PidOutputSum must be above zero for tuning of heating and below zero for cooling, otherwise set PIDSelfTune.TIR.OutputOffsetHeat or OutputOffsetCool.',
+    ],
+    [
+      '0000_0008',
+      'PID_Compact, PID_Temp',
+      'Pretuning did not start: the process value is too close to the setpoint.',
+      'Start fine tuning right away.',
+    ],
+    ['0000_0010', '', 'The setpoint was changed during tuning.', 'CancelTuningLevel sets the permitted fluctuation.'],
+    ['0000_0020', '', 'Pretuning is not permitted during fine tuning.'],
+    ['0000_0040', 'PID_Temp', 'Pretuning: cooling could not reduce the process value.'],
+    [
+      '0000_0080',
+      'PID_Compact, PID_3Step',
+      'Pretuning: wrong output limits, or the process value does not react as expected.',
+      'Output limits and control logic. Before the start the output must not be at its limit, the actuator at an endstop, and the value must not oscillate strongly.',
+    ],
+    ['0000_0100', '', 'Fine tuning resulted in invalid parameters.'],
+    [
+      '0000_0200',
+      '',
+      'Input is not a number: invalid REAL format.',
+      'The calculation before the block: division by zero, square root or logarithm of a negative number.',
+    ],
+    ['0000_0400', '', 'Calculation of the output value failed.', 'PID parameters.'],
+    [
+      '0000_0800',
+      '',
+      'The block is not called within the sampling time of the cyclic interrupt OB.',
+      'The call must be in a cyclic interrupt OB and without conditions, switch the controller on and off with Mode. CycleTime.EnMonitoring = FALSE disables the monitoring.',
+    ],
+    [
+      '0000_1000',
+      '',
+      'Setpoint is not a number: invalid REAL format. PID_Temp: also SubstituteSetpoint.',
+      'The setpoint calculation in the program and the number from the HMI.',
+    ],
+    [
+      '0000_2000',
+      'PID_3Step',
+      'Invalid value at Feedback_PER. The actuator remains in its position.',
+      'Diagnostics of the analog input of the position feedback. In manual mode move the actuator with Manual_UP and Manual_DN, not with ManualValue.',
+    ],
+    [
+      '0000_4000',
+      'PID_3Step',
+      'Feedback is not a number: invalid REAL format. The actuator remains in its position.',
+      'The position calculation before the block. In manual mode move the actuator with Manual_UP and Manual_DN, not with ManualValue.',
+    ],
+    [
+      '0000_8000',
+      'PID_3Step',
+      'Both endstops at once: Actuator_H and Actuator_L are TRUE. The actuator remains in its position, manual mode is not possible.',
+      'Limit switches and their wiring. The actuator can be moved with Mode = 10 or with Config.ActuatorEndStopOn = FALSE.',
+    ],
+    [
+      '0001_0000',
+      '',
+      'ManualValue is not a number: invalid REAL format.',
+      'The manual value from the HMI or the program. Until it is corrected PID_3Step stays in position, it can be moved with Manual_UP and Manual_DN.',
+    ],
+    [
+      '0002_0000',
+      'PID_Compact, PID_Temp',
+      'SubstituteOutput is not a number: invalid REAL format.',
+      'The substitute output value. While it is invalid, PID_Compact outputs the low limit of the output.',
+    ],
+    ['0002_0000', 'PID_3Step', 'SavePosition is not a number: invalid REAL format. The actuator remains in its position.'],
+    [
+      '0004_0000',
+      '',
+      'Disturbance is not a number: invalid REAL format.',
+      'The feedforward calculation. In automatic mode with ActivateRecoverMode = TRUE the block uses zero instead.',
+    ],
+    [
+      '0020_0000',
+      'PID_Temp',
+      'Cascade: the master cannot be tuned while slaves are not in automatic mode or use a substitute setpoint.',
+    ],
+    ['0040_0000', 'PID_Temp', 'Pretuning of heating is not permitted while cooling is active.'],
+    [
+      '0080_0000',
+      'PID_Temp',
+      'Pretuning of cooling did not start: the process value must be either close to the setpoint or far enough from it.',
+    ],
+    ['0100_0000', 'PID_Temp', 'Tuning did not start: Heat.EnableTuning and Cool.EnableTuning are not set or do not match the configuration.'],
+    ['0200_0000', 'PID_Temp', 'Pretuning of cooling close to the setpoint first requires successful pretuning of heating.'],
+    [
+      '0400_0000',
+      'PID_Temp',
+      'Fine tuning did not start: Heat.EnableTuning and Cool.EnableTuning are set simultaneously.',
+      'Tune heating and cooling one after the other.',
+    ],
+    ['0800_0000', 'PID_Temp', 'The calculation resulted in invalid PID parameters. They are discarded, the previous ones remain.'],
+  ],
+  pidw: [
+    ['0000_0001', '', 'The point of inflection was not found during pretuning.'],
+    ['0000_0004', '', 'The setpoint was limited to the configured limits.', 'Setpoint limits and process value limits.'],
+    [
+      '0000_0008',
+      '',
+      'Not all controlled system properties were defined for the selected method. The parameters were calculated using TIR.TuneRule = 3.',
+      'In PID_Temp the method is set by TIR.TuneRuleHeat and TIR.TuneRuleCool.',
+    ],
+    ['0000_0010', '', 'The operating mode could not be changed.', 'Reset or ManualEnable is TRUE.'],
+    ['0000_0020', '', 'The cycle time of the calling OB limits the sampling time of the controller.', 'Call the block in an OB with a shorter cycle time.'],
+    ['0000_0040', '', 'The process value exceeded one of its warning limits.'],
+    ['0000_0080', '', 'Invalid value at Mode, the operating mode was not switched.'],
+    ['0000_0100', '', 'The manual value was limited to the limits of the output.'],
+    ['0000_0200', '', 'The specified tuning rule is not supported, no parameters are calculated.', 'TuneRule in PIDSelfTune.'],
+    ['0000_0400', 'PID_3Step', 'The transition time cannot be measured: the actuator settings do not match the selected measuring method.'],
+    ['0000_0800', 'PID_3Step', 'The measured transition time may be incorrect: the travel is less than 50 % of the entire range.'],
+    ['0000_1000', '', 'The substitute output value cannot be reached: it is outside the output limits.'],
+    [
+      '0000_2000',
+      'PID_3Step',
+      'The actuator was moved in one direction for longer than Config.VirtualActuatorLimit × Retain.TransitTime.',
+      'Has the actuator reached the endstop? Does the limit switch work?',
+    ],
+    ['0000_4000', 'PID_Temp', 'The selected output for heating or cooling is not supported. Only OutputHeat and OutputCool are used.'],
+    ['0000_8000', 'PID_Temp', 'Invalid value at PIDSelfTune.SUT.AdaptDelayTime, 0 is used.'],
+    ['0001_0000', 'PID_Temp', 'Invalid value at PIDSelfTune.SUT.CoolingMode, 0 is used.'],
+    [
+      '0002_0000',
+      'PID_Temp',
+      'The master of a cascade cannot heat and cool at the same time. Only heating works.',
+      'Set Config.ActivateHeating or Config.ActivateCooling to FALSE.',
+    ],
+    [
+      '0004_0000',
+      'PID_Temp',
+      'Heat.Gain, Cool.Gain or CoolFactor is not above zero. Automatic mode remains active, but the output is zero and the integral component is stopped.',
+      'PID_Temp supports only positive gains.',
+    ],
+  ],
+  /* DIAG of the F-I/O: a row is one bit */
+  diag: [
+    [
+      '01',
+      '',
+      'F-I/O detected a timeout: no PROFIsafe frame from the CPU within the monitoring time.',
+      'The PROFIBUS or PROFINET connection, interference. Is the F-monitoring time too low? The F-I/O parameters: compile and download the hardware configuration and the safety program. See the buffer of the station, switch the supply of the F-I/O off and on. If this does not help, the module or the F-CPU is faulty.',
+    ],
+    [
+      '02',
+      '',
+      'F-I/O detected a module fault or a channel fault.',
+      'The diagnostics of the module shows which one: the codes are in the group “F-modules”. With the RIOforFA-Safety profile this bit is not used.',
+    ],
+    [
+      '04',
+      '',
+      'F-I/O detected a CRC error or a sequence number error.',
+      'Interference and quality of the PROFIBUS or PROFINET line: connectors, shield, terminators. Are the F-I/O parameters in the project and in the CPU the same?',
+    ],
+    ['08', '', 'Reserved, not used.'],
+    [
+      '10',
+      '',
+      'The F-system detected a timeout: no answer from the F-I/O within the monitoring time.',
+      'Is the station accessible and powered? The PROFIBUS or PROFINET connection. The F-monitoring time must be longer than the cycle of the F-program together with the exchange on the bus.',
+    ],
+    [
+      '20',
+      'S7-300/400',
+      'The F-system detected a sequence number error.',
+      'Interference and quality of the PROFIBUS or PROFINET line, the F-monitoring time.',
+    ],
+    [
+      '40',
+      '',
+      'The F-system detected a CRC error.',
+      'Interference and quality of the PROFIBUS or PROFINET line. Are the F-I/O parameters in the project and in the CPU the same?',
+    ],
+    ['80', 'S7-1200/1500', 'Addressing error.', 'Siemens advises to contact Service & Support. For S7-300/400 this bit is reserved.'],
+    [
+      '00',
+      '',
+      'DIAG = 0, but the F-I/O is still passivated: there is no communication or module fault.',
+      'The F-system is starting, PASS_ON is 1 or the module is disabled with DISABLE. It can also be a channel fault of a module with the RIOforFA-Safety profile: it is not in DIAG, see the diagnostics of the module. If ACK_REQ = 1, the cause is gone and an edge at ACK_REI is required.',
+    ],
+  ],
+  /* Fail-safe modules: numbers of S7-1200/1500 and ET 200SP, messages without a number of ET 200M */
+  fmod: [
+    [
+      '01',
+      'Short-circuit',
+      'SM 1226 F-DQ: unexpected potential at the P or M terminal.',
+      'Short-circuit of the output, overload, connection to another channel. Maximum readback time switch on test. If this does not help, replace the module.',
+    ],
+    [
+      '05',
+      'Overtemperature',
+      'Overtemperature of the module.',
+      'Temperature in the cabinet, ventilation, neighboring modules. After cooling down remove and insert the module or switch the power off and on.',
+    ],
+    [
+      '06',
+      'Wire break',
+      'Wire break.',
+      'The wire to the sensor or load, the terminals. The channel is not connected: disable it or the wire break detection in the parameters. F-AI: also the sensor type.',
+    ],
+    ['07', 'High limit exceeded', 'F-AI: the measured value is above the range.', 'The sensor, its range and the wiring diagram.'],
+    ['08', 'Low limit violated', 'F-AI: the measured value is below the range.', 'The sensor, its range and the wiring diagram.'],
+    [
+      '10',
+      'Parameter error',
+      'Parameter error: the module cannot use the parameters or has not received them.',
+      'The module parameters in the project. ET 200SP: is the coding element in place?',
+    ],
+    ['11', 'Supply voltage missing', 'Supply voltage L+ is missing or insufficient.', 'L+ at the BaseUnit or front connector, the fuse, the BaseUnit type.'],
+    [
+      '13',
+      'Communication fault',
+      'Internal error of the module or strong interference.',
+      'Eliminate the interference, remove and insert the module. If this does not help, replace it.',
+    ],
+    [
+      '19',
+      'Safety-related shutdown, Safety event',
+      'The channel was switched off because of an error on another channel.',
+      'Short-circuit. F-DQ: also a high capacitive load, then increase the test times.',
+    ],
+    [
+      '1F',
+      'Channel/component temporarily not available',
+      'Internal fault of the module or a failed firmware update.',
+      'Repeat the firmware update. If this does not help, replace the module.',
+    ],
+    [
+      '40',
+      'Mismatch of safety destination address (F_Dest_Add)',
+      'The F-destination address in the project and in the module differs.',
+      'Assign the PROFIsafe address to the module again.',
+    ],
+    [
+      '41',
+      'Safety destination address not valid (F_Dest_Add)',
+      'Invalid F-destination address.',
+      'The F-parameters of the module in the project and the assigned PROFIsafe address.',
+    ],
+    [
+      '42',
+      'Safety source address not valid (F_Source_Add)',
+      'The F-source address is invalid or differs from the one in the module.',
+      'The F-parameters of the module in the project and the assigned PROFIsafe address.',
+    ],
+    ['43', 'Safety watchdog time value is 0 ms (F_WD_Time)', 'Invalid F-monitoring time.', 'The F-parameters of the module in the project.'],
+    [
+      '44',
+      'Parameter F_SIL exceeds SIL from specific device application',
+      'The SIL in the F-parameters does not match the application of the module.',
+      'The F-parameters of the module in the project.',
+    ],
+    ['45', 'Parameter F_CRC_Length does not match the generated values', 'Discrepancy in the CRC length.', 'The F-parameters of the module in the project.'],
+    ['46', 'Version of F-parameter set incorrect', 'Incorrect version of the F-parameters or F_Block_ID.', 'The F-parameters of the module in the project.'],
+    ['47', 'CRC1 fault', 'The F-parameters are inconsistent.', 'The F-parameters of the module in the project: compile and download again.'],
+    ['48', 'Device-specific diagnostics information, see manual', 'Inconsistent F-parameters were received.', 'The F-parameters of the module in the project.'],
+    ['49', 'Save iParameter watchdog time exceeded', 'The iPar server did not respond to saving within 4.4 min.', 'The parameters of the iPar server.'],
+    ['4A', 'Restore iParameter watchdog time exceeded', 'The iPar server did not respond to restoring within 4.4 min.', 'The parameters of the iPar server.'],
+    ['4B, 51', 'Inconsistent iParameters (iParCRC error)', 'The iParameters are inconsistent.', 'The parameters of the module in the project.'],
+    ['4C, 52', 'F_Block_ID not supported', 'Incorrect F_Block_ID.', 'The F-parameters of the module in the project.'],
+    [
+      '4D, 319',
+      'Transmission error: Inconsistent data (CRC error)',
+      'PROFIsafe: CRC error, the data are corrupted or the sign of life is missing.',
+      'The connection between the F-CPU and the module, interference.',
+    ],
+    [
+      '4E, 54, 318',
+      'Transmission error: Timeout',
+      'PROFIsafe: no frame within the monitoring time.',
+      'The F-monitoring time and the bus. S7-1200: also the CPU load from interrupts, communication and a long program.',
+    ],
+    [
+      '4F, 30B',
+      'Channel failure acknowledgment',
+      'The channel fault is gone, the module is waiting for acknowledgment.',
+      'Acknowledge the fault: an edge at ACK_REI.',
+    ],
+    [
+      '100',
+      'Module is defective',
+      'Internal error of the module.',
+      'Interference, then remove and insert the module or switch the power off and on. If this does not help, replace the module.',
+    ],
+    [
+      '103',
+      'Watchdog tripped',
+      'The internal watchdog of the module tripped.',
+      'Interference, then remove and insert the module or switch the power off and on. If this does not help, replace the module.',
+    ],
+    ['104', 'Internal supply voltage of the module failed', 'The internal voltage of the module is too low.', 'Replace the module.'],
+    [
+      '105',
+      'Short-circuit to L+',
+      'The output is short-circuited to L+.',
+      'The wire to L+ or to another output. High capacitive load or long cable: increase the test times (dark, light, switch-on), for S7-1200 the Maximum readback time. S7-1500: eliminate the error within 100 h, after that it can no longer be acknowledged.',
+    ],
+    [
+      '106',
+      'Short-circuit to ground',
+      'The output is short-circuited to ground.',
+      'The wire to ground or to another output. High capacitive load or long cable: increase the test times (dark, light, switch-on), for S7-1200 the Maximum readback time. S7-1500: eliminate the error within 100 h, after that it can no longer be acknowledged.',
+    ],
+    ['118', 'Common mode error', 'F-AI: the voltage between two input channels is too high.', 'The wiring of the inputs, equipotential bonding.'],
+    [
+      '11B',
+      'Invalid/inconsistent firmware present',
+      'The firmware is incomplete or incompatible with the module.',
+      'Update the complete firmware with a version released for this module.',
+    ],
+    [
+      '13E',
+      'Diagnostic queue overflow',
+      'Too many diagnostic messages, some were not sent.',
+      'Eliminate the cause of the previous messages.',
+    ],
+    ['140', 'HART parameter error', 'F-AI HART: error in the HART parameter data record.', 'The HART parameters in the project.'],
+    [
+      '141',
+      'HART communication error',
+      'F-AI HART: the field device does not reply or did not understand the command.',
+      'The wiring, a current of at least 4 mA, the number of repetitions.',
+    ],
+    [
+      '142, 149',
+      'HART variable out of range',
+      'F-AI HART: a variable of the field device is out of limits: 142 the primary one, 149 another one.',
+      'The limits in the field device and a simulation in it. Is the right device connected?',
+    ],
+    [
+      '143, 144',
+      'HART output current saturated, fixed',
+      'F-AI HART: the output current of the field device is saturated (143) or fixed (144).',
+      'The parameters of the field device, a simulation or loop test in it.',
+    ],
+    ['145', 'HART - more status available', 'F-AI HART: the field device has additional status information.', 'Read it with HART command 48.'],
+    ['146', 'HART configuration changed', 'F-AI HART: the field device was reparameterized.'],
+    [
+      '147',
+      'HART field device malfunction',
+      'F-AI HART: the field device reports a malfunction.',
+      'Read the status with HART command 48, replace the device if necessary.',
+    ],
+    [
+      '300, 301, 302, 303',
+      'Discrepancy failure',
+      'F-DI, 1oo2: the two sensors differed for longer than the discrepancy time. The last digit of the code: 0 is state 0/0, 1 is 0/1, 2 is 1/0, 3 is 1/1.',
+      'Both sensors and their mounting, wire break or short-circuit, the discrepancy time.',
+    ],
+    [
+      '304',
+      'Analog input signal not recorded unique',
+      'F-AI: the measured values are not plausible.',
+      'Interference, the connection of the module to the sensor. If this does not help, replace the module.',
+    ],
+    [
+      '305',
+      'Input signal not recorded unique',
+      'F-DI: the input signal is not read unambiguously.',
+      'Interference, loose contact, bouncing, too frequent switching. Shielded cable.',
+    ],
+    [
+      '306',
+      'Internal sensor supply short-circuit to P',
+      'The sensor supply is short-circuited to L+.',
+      'Short-circuit to L+ or between two sensor supplies. F-DI: also the capacitance of the sensor is too high for the test time.',
+    ],
+    [
+      '307',
+      'Overload or internal sensor supply short-circuit to ground',
+      'The sensor supply is overloaded or short-circuited to ground.',
+      'The sensor wires and their current, the parameter Sensor supply.',
+    ],
+    [
+      '30A',
+      'No pulse detected',
+      'F-PM-E: no pulse of the required length within the Pulse monitoring window.',
+      'Wire break, Pulse monitoring window and Minimum pulse time.',
+    ],
+    [
+      '1E, 30D',
+      'F-address memory not accessible',
+      'The F-addresses in the coding element cannot be accessed.',
+      'Is the coding element in place? Replace it if necessary.',
+    ],
+    [
+      '30E',
+      'No valid F-address available',
+      'There is no valid PROFIsafe address in the module.',
+      'Usually at the first commissioning or after replacement: assign the PROFIsafe address.',
+    ],
+    [
+      '310',
+      'Sensor signal flutters',
+      'F-DI: the signal changes too often.',
+      'Loose contact, bouncing, interference. The parameters Monitoring window and Number of signal changes.',
+    ],
+    [
+      '311',
+      'Frequency too high',
+      'The switching frequency is too high.',
+      'The program or the sensor switches the channel too often: bouncing, a condition without hysteresis.',
+    ],
+    ['312', 'Undertemperature', 'The temperature of the module is below the permissible limit.', 'The heating of the cabinet.'],
+    [
+      '313, 332',
+      'Fault in the input circuit, in the test circuit',
+      'Internal error in the input or test circuit.',
+      'Interference. If it repeats, replace the module.',
+    ],
+    [
+      '314',
+      'Discrepancy error',
+      '1oo2: the two sensors differed for longer than the discrepancy time. For F-DI ET 200SP the code is output for channel n+4.',
+      'The sensors, wire break, the discrepancy time.',
+    ],
+    [
+      '316',
+      'Relay cannot be turned on',
+      'SM 1226 F-DQ Relay: the relay does not turn on.',
+      'The supply voltage of the module. If it is correct, replace the module.',
+    ],
+    [
+      '317',
+      'Relay cannot be turned off',
+      'SM 1226 F-DQ Relay: the relay does not turn off, the contacts are welded.',
+      'Replace the module. The load current including inrush, suppression of the inductive load.',
+    ],
+    [
+      '31A',
+      'PROFIsafe address assignment error',
+      'F-PM-E: error during the automatic PROFIsafe address assignment.',
+      'The configuration of the station.',
+    ],
+    [
+      '31C',
+      'Input shorted to P',
+      'F-DI: the input is short-circuited to L+.',
+      'The sensor wire. The sensor is not supplied by the module, but its test is enabled in the parameters.',
+    ],
+    [
+      '31D',
+      'Output defective',
+      'F-DQ: output error.',
+      'Short-circuit to L+ or ground, high capacitive load: increase the test times. If this does not help, replace the module. S7-1500: eliminate the error within 100 h, after that it can no longer be acknowledged.',
+    ],
+    [
+      '31E',
+      'Read back failure',
+      'The read back state does not match the specified one.',
+      'F-DQ: the capacitive load, the test times, for S7-1200 the Maximum readback time. Interference. If this does not help, replace the module. S7-1500: eliminate the error within 100 h, after that it can no longer be acknowledged.',
+    ],
+    [
+      '320',
+      'Overload',
+      'F-DQ: the output current is above the limit, the output is switched off.',
+      'Short-circuit, the power of the load. S7-1500: eliminate the error within 100 h, after that it can no longer be acknowledged.',
+    ],
+    ['321', 'Supply voltage too high', 'The supply voltage is too high.', 'The power supply.'],
+    [
+      '322',
+      'Supply voltage too low',
+      'The supply voltage is too low. For F-PM-E 24VDC/8A PPM ST this code means too high.',
+      'The power supply, the voltage drop on the cable.',
+    ],
+    [
+      '323',
+      'Supply voltage too low',
+      'F-PM-E 24VDC/8A PPM ST: the supply voltage is too low.',
+      'The power supply, the voltage drop on the cable.',
+    ],
+    ['32A', 'Safety related HART shutoff defective', 'F-AI HART: the safety-related HART shutoff is faulty.', 'Replace the module.'],
+    [
+      '32B',
+      'Channel passivated',
+      'F-DI ET 200SP: the counting limit was violated twice without acknowledgment, or an error in the pair of control channels.',
+      'Other errors of these channels in the diagnostics, then reset the counter.',
+    ],
+    [
+      '32C',
+      'Failsafe error (0x032C)',
+      'SM 1226 F-DQ Relay: the relay was on for longer than the Relay continuous on time limit.',
+      'The program must switch the relay off briefly for the test. The limit for SIL 3 is 30 days at most.',
+    ],
+    [
+      '32F',
+      'F-module error (0x032F)',
+      'The internal diagnostics of the module detected an error.',
+      'Interference, then remove and insert the module or switch the power off and on. If this does not help, replace the module.',
+    ],
+    ['331', 'ADC error', 'F-AI: internal error of the ADC.', 'Interference. If it repeats, replace the module.'],
+    [
+      '334',
+      'Counter discrepancy limit exceeded',
+      'F-DI ET 200SP: the two channels of the counter differ by more than 1.',
+      'The sensors of both channels, then reset the counter.',
+    ],
+    [
+      'ET 200M',
+      'Wire break',
+      'Wire break.',
+      'The wire to the sensor or load. Unused channel: clear its Group Diagnostics. NAMUR sensor with a dry contact: 10 kΩ in series with the contact are required. SM 336: the range 4–20 mA.',
+    ],
+    [
+      'ET 200M',
+      'Discrepancy error (1oo2 evaluation)',
+      'The two sensors differed for longer than the discrepancy time.',
+      'Sensors and wires, the discrepancy time. SM 336: also the tolerance window and the signal at both inputs.',
+    ],
+    [
+      'ET 200M',
+      'Short-circuit',
+      'SM 326: the sensor wire or the output is short-circuited to L+ or ground.',
+      'Find the short-circuit. SM 326 DO 8: then switch 1L+ off and on. If the wires are intact, replace the module.',
+    ],
+    [
+      'ET 200M',
+      'No external auxiliary voltage, External load voltage missing',
+      'L+ is missing, for SM 326 DO 8 it is 1L+.',
+      'The supply of the module and the fuse.',
+    ],
+    [
+      'ET 200M',
+      'Defective load voltage or load voltage not connected',
+      'SM 326 DO 8: the load voltage 2L+ or 3L+ is missing.',
+      'The connection of 2L+ and 3L+, short-circuit between P and M.',
+    ],
+    [
+      'ET 200M',
+      'Module parameters not assigned, Incorrect module parameters',
+      'The module received no parameters or incorrect ones.',
+      'The address on the DIP switch of the module must match the F_destination_address in HW Config. The module type. Download the parameters again.',
+    ],
+    [
+      'ET 200M',
+      'Communication error, CRC signature error',
+      'Error in the communication between the F-CPU and the module.',
+      'Is the CPU in STOP? The PROFIBUS line, interference, the monitoring time. The standard program must not write to the addresses of the module. SM 336 HART: the program and HW Config must be from the same project.',
+    ],
+    [
+      'ET 200M',
+      'Timeout of safety message frame monitoring',
+      'No PROFIsafe frame within the monitoring time. This is normal during startup of the module.',
+      'The monitoring time in the module properties.',
+    ],
+    ['ET 200M', 'Common mode fault', 'SM 336 AI 6 x 13Bit: the potential difference between M− and MANA is too high.', 'Interconnect M− with MANA.'],
+    [
+      'ET 200M',
+      'Overflow or underflow of the measured value',
+      'SM 336: the measured value is outside the range.',
+      'The sensor, its range and polarity.',
+    ],
+    ['ET 200M', 'Overtemperature at output driver', 'SM 326 DO 8: overtemperature at the output.', 'The load current. If it is correct, replace the module.'],
+    [
+      'ET 200M',
+      'Time monitoring activated (watchdog)',
+      'The internal watchdog of the module tripped.',
+      'Too many diagnostics requests with SFCs, interference. If this does not help, replace the module.',
+    ],
+    [
+      'ET 200M',
+      'EPROM error, RAM error, Processor failure, ADC/DAC error',
+      'Internal error of the module.',
+      'Interference, then switch the power off and on. If it repeats, replace the module.',
+    ],
+  ],
+  /* SINAMICS G120: code, name in the List Manual, cause, remedy. The front panels use the same table */
+  g120: [
+    [
+      'F01000',
+      'Internal software error',
+      'Internal software error.',
+      'Switch the power off and on; update the firmware; if it repeats, replace the Control Unit.',
+    ],
+    [
+      'A01009',
+      'CU: Control module overtemperature',
+      'Overtemperature of the Control Unit.',
+      'The air intake and the fan of the Control Unit. The alarm is withdrawn automatically.',
+    ],
+    [
+      'F01018',
+      'Booting has been interrupted several times',
+      'Booting was interrupted several times: power failures, invalid parameters. The Control Unit started with the factory setting.',
+      'Switch the power off and on; load the saved parameters, for example from the memory card.',
+    ],
+    ['A01028', 'Configuration error', 'The downloaded parameters were generated for a different module type (MLFB).', 'Save the parameters: p0971 = 1.'],
+    [
+      'F01030',
+      'Sign-of-life failure for master control',
+      'During control from a PC (master control) no sign of life came within the monitoring time; control returned to BICO',
+      'Increase the monitoring time on the PC or disable the monitoring: Commissioning → Control panel → Fetch master control. The time must be as short as possible',
+    ],
+    [
+      'F01040',
+      'Save parameter settings and carry out a POWER ON',
+      'A parameter was changed that takes effect only after a restart.',
+      'Save the parameters (p0971), switch the Control Unit off and on.',
+    ],
+    [
+      'F01042',
+      'Parameter error during project download',
+      'A parameter was rejected during the project download. In r0949 (hex) the last four digits are the parameter number.',
+      'Correct the value of this parameter or of the parameter that limits it.',
+    ],
+    [
+      'F01107',
+      'Save to memory card unsuccessful',
+      'Saving to the memory card failed: the card is defective or full.',
+      'Try again; replace the card.',
+    ],
+    [
+      'F01112',
+      'CU: Power unit not permissible',
+      'The power unit cannot be used with this Control Unit.',
+      'Replace the power unit with a compatible one.',
+    ],
+    [
+      'F01505',
+      'BICO: Interconnection cannot be established',
+      'A telegram was set with p0922, but one of its interconnections cannot be established. r0949: the parameter.',
+      'Establish another interconnection.',
+    ],
+    [
+      'A01590',
+      'Drive: Motor maintenance interval expired',
+      'The motor operating hours p0650 reached the maintenance interval p0651.',
+      'Carry out the maintenance, set a new interval.',
+    ],
+    [
+      'F01600',
+      'SI P1 (CU): STOP A initiated',
+      'Safety Integrated, processor 1: error, STOP A was initiated. r0949 = 1005: the DIP switches STO_A and STO_B are on, but the function STO via terminals is not enabled in p9601.7. 9999: subsequent response to F01611.',
+      'Select and deselect STO; switch the power off and on; the DIP switches STO_A and STO_B on the power module; if it repeats, replace the power module.',
+    ],
+    [
+      'F01611',
+      'SI P1 (CU): Defect in a monitoring channel',
+      'Safety Integrated, processor 1: the data of the two monitoring channels differ. r0949 from 1 to 999: the number of the data; 1000: the F-DI signal switched too often.',
+      'The F-DI wiring, the times p9650 and p9850; select and deselect STO; switch the power off and on.',
+    ],
+    [
+      'N01620',
+      'SI P1 (CU): Safe Torque Off active',
+      'STO is selected with the terminals and is active.',
+      'This is a message, not a fault. If STO was not expected, check the F-DI circuit.',
+    ],
+    [
+      'F01650',
+      'SI P1 (CU): Acceptance test required',
+      'Safety Integrated: an acceptance test is required. r0949 = 130: first commissioning; 1000 and 2000: the checksum differs; 2003: a safety parameter was changed.',
+      'Check the safety parameters, carry out and document the acceptance test.',
+    ],
+    [
+      'A01666',
+      'SI Motion P1 (CU): Steady-state (static) 1 signal at the F-DI for safe acknowledgment',
+      'The F-DI for the acknowledgment (p10006) has for more than 10 s been 1.',
+      'Remove the signal: it must be 0 in the idle state.',
+    ],
+    [
+      'A01699',
+      'SI P1 (CU): Test stop for STO required',
+      'The time p9659 for the forced checking of STO has expired.',
+      'Select and deselect STO. The test is required before persons enter the hazardous area.',
+    ],
+    [
+      'F01770',
+      'SI Motion P1 (CU): Discrepancy error of the failsafe inputs',
+      'The two signals of an F-DI differed for longer than p10002. The bit in r0949: the number of the F-DI.',
+      'The wiring and contacts of the F-DI. Acknowledge with an F-DI or PROFIsafe.',
+    ],
+    [
+      'A01900',
+      'PROFIBUS: Configuration telegram error',
+      'PROFIBUS: the master sent an incorrect configuration. r2124 = 2: too many PZD words; 501: the PROFIsafe address; 502: the PROFIsafe telegram.',
+      'The telegram in the project and in the drive must match; the address p9610; the enable of the F-DI p9501.30.',
+    ],
+    [
+      'F01910',
+      'Fieldbus interface setpoint timeout',
+      'Setpoints from the fieldbus interrupted: connection broken, partner switched off; PROFIBUS: master in STOP. Monitoring time p2040 (also p2047 for PROFIBUS)',
+      'Restore the connection and switch the partner on; change p2040 if necessary; PROFIBUS: set the master to RUN, if it happens again check the response monitoring in HW Config; behind a Y-Link the device parameters must have DP alarm mode = DPV1',
+    ],
+    [
+      'A01920',
+      'PROFIBUS: Interruption cyclic connection',
+      'PROFIBUS: the cyclic connection to the master is interrupted.',
+      'The cable, the connectors, the master in RUN. If there is no master, p2030 = 0.',
+    ],
+    [
+      'F03505',
+      'Analog input wire breakage',
+      'Analog input: the signal is below the threshold p0761, wire breakage. r0949, the first digit: the number of the input.',
+      'The wire to the sensor and its supply; the input value in r0752.',
+    ],
+    [
+      'A05000',
+      'Power unit: Overtemperature heat sink AC inverter',
+      'The heat sink of the power unit is overheating. F30004 follows.',
+      'Ambient temperature, the fan and cooling, the load.',
+    ],
+    [
+      'A05001',
+      'Power unit: Overtemperature depletion layer chip',
+      'The power semiconductors are overheating. F30025 follows.',
+      'Ambient temperature, cooling, the load, the pulse frequency.',
+    ],
+    [
+      'A05002',
+      'Power unit: Air intake overtemperature',
+      'The air intake of the power unit is too warm. F30035 follows.',
+      'Ambient temperature; the fan and its direction of rotation.',
+    ],
+    [
+      'A05004',
+      'Power unit: Rectifier overtemperature',
+      'The rectifier is overheating. F30037 follows.',
+      'Ambient temperature, the fan, the load, the line phases.',
+    ],
+    [
+      'A05006',
+      'Power unit: Overtemperature thermal model',
+      'The temperature difference between chip and heat sink is too high.',
+      'The alarm disappears automatically. If not, reduce the load: F30024 follows.',
+    ],
+    [
+      'F06310',
+      'Supply voltage (p0210) incorrectly parameterized',
+      'The DC link voltage does not match the line voltage in p0210.',
+      'Measure the line voltage, correct p0210. It can only be acknowledged when the drive is switched off.',
+    ],
+    [
+      'A06921',
+      'Braking resistor phase asymmetry',
+      'The three resistances of the braking resistor are not equal.',
+      'The cables to the braking resistor; if required, increase p1364.',
+    ],
+    [
+      'F06922',
+      'Braking resistor phase failure',
+      'Phase failure of the braking resistor. r0949: 11 phase U, 12 V, 13 W.',
+      'The cables to the braking resistor.',
+    ],
+    [
+      'F07011',
+      'Drive: Motor overtemperature',
+      'Motor too hot: KTY84/PT1000: threshold p0605 exceeded or timer p0606 expired; PTC or bimetal: 1650 Ω exceeded or contact open. Causes: overload, high ambient temperature, sensor broken or not connected',
+      'Reduce the load; ambient temperature and motor ventilation; wiring and connection of the PTC or bimetal contact',
+    ],
+    [
+      'A07012',
+      'Drive: Motor temperature model 1/3 overtemperature',
+      'According to the calculation the motor is overheating: I2t overload.',
+      'The motor load (r0034), ambient temperature; the model parameters p0611, p0612.',
+    ],
+    [
+      'A07015',
+      'Drive: Motor temperature sensor alarm',
+      'Motor temperature sensor: wire breakage (KTY and PT1000 above 2120 Ω) or short-circuit. After the time p0607 F07016 follows.',
+      'The connection of the sensor; its type in p0601.',
+    ],
+    [
+      'F07016',
+      'Drive: Motor temperature sensor fault',
+      'Motor temperature sensor: wire breakage or short-circuit. Short-circuit: PTC below 20 Ω, KTY below 50 Ω, PT1000 below 603 Ω.',
+      'The connection of the sensor; its type in p0601.',
+    ],
+    [
+      'F07080',
+      'Drive: Incorrect control parameter',
+      'Incorrect closed-loop control parameter. Its number is in r0949.',
+      'Correct this parameter, for example p0640 must be above 0.',
+    ],
+    ['A07200', 'Drive: Master control ON command present', 'The ON command is already present at p0840.', 'Remove the ON command, then give it again.'],
+    [
+      'F07220',
+      'Drive: Master control by PLC missing',
+      'The signal “master control by PLC” (p0854) is missing: the controller withdrew it, or the fieldbus connection was interrupted.',
+      'Bit 10 of control word 1 must be 1; the fieldbus connection; the interconnection of p0854.',
+    ],
+    [
+      'F07300',
+      'Drive: Line contactor feedback signal missing',
+      'The line contactor did not close or open within the time p0861, or dropped out during operation.',
+      'The feedback circuit of the contactor; p0860; increase p0861.',
+    ],
+    [
+      'F07320',
+      'Drive: Automatic restart interrupted',
+      'The automatic restart was interrupted: the attempts p1211 are used up.',
+      'The cause of the previous faults; the number of attempts p1211, the times p1212 and p1213.',
+    ],
+    [
+      'A07321',
+      'Drive: Automatic restart active',
+      'The automatic restart is active: the motor can start by itself.',
+      'If it is not required, p1210 = 0. Withdrawing the ON command interrupts it at once.',
+    ],
+    [
+      'F07330',
+      'Flying restart: Measured search current too low',
+      'Flying restart: the search current is too low, the motor may not be connected.',
+      'The motor cable.',
+    ],
+    [
+      'F07331',
+      'Flying restart: Function not supported',
+      'The flying restart is not supported for this motor and control mode.',
+      'Deactivate it: p1200 = 0.',
+    ],
+    [
+      'A07352',
+      'Drive: Limit switch signals not plausible',
+      'Limit switches: both signals are 0.',
+      'The limit switches and their supply; the interconnections p3342 and p3343.',
+    ],
+    [
+      'A07400',
+      'Drive: DC link voltage maximum controller active',
+      'The Vdc_max controller is active: the ramp-down time was increased automatically to hold the DC link voltage',
+      'If the intervention is not wanted: increase the ramp-down time or disable Vdc_max (p1240 = 0 vector, p1280 = 0 U/f). If the time cannot be changed: braking chopper or regenerative feedback',
+    ],
+    [
+      'A07401',
+      'Drive: DC link voltage maximum controller deactivated',
+      'The Vdc_max controller cannot hold the DC link voltage and was deactivated: the line voltage is too high, or the load drives the motor permanently.',
+      'The line voltage and p0210; the load.',
+    ],
+    [
+      'A07402',
+      'Drive: DC link voltage minimum controller active',
+      'The line voltage dropped, the drive brakes the motor and feeds itself from it.',
+      'The alarm disappears when the line supply returns.',
+    ],
+    [
+      'F07404',
+      'Drive: DC link voltage monitoring Vdc_max',
+      'U/f: the DC link voltage is above the threshold p1284.',
+      'The line voltage and p0210; the braking module; the threshold p1284.',
+    ],
+    [
+      'F07405',
+      'Drive: Kinetic buffering minimum speed fallen below',
+      'The line supply did not return, and the speed fell below p1257 or p1297.',
+      'The cause of the line failure; the speed threshold.',
+    ],
+    [
+      'F07406',
+      'Drive: Kinetic buffering maximum time exceeded',
+      'The line supply did not return within p1255 or p1295.',
+      'The cause of the line failure; the permitted time.',
+    ],
+    [
+      'A07409',
+      'Drive: U/f control, current limiting controller active',
+      'U/f: the current limit was exceeded, the current limiting controller is active.',
+      'Reduce the load; extend the up ramp; increase p0640.',
+    ],
+    [
+      'F07410',
+      'Drive: Current controller output limited',
+      'The current is zero while the current controller is at its limit: motor not connected, motor contactor open, wrong star or delta connection, no DC link voltage.',
+      'The motor cable and contactor; the connection type; the DC link voltage r0070; the flying restart p1200.',
+    ],
+    [
+      'F07411',
+      'Drive: Flux setpoint not reached when building up excitation',
+      'During quick magnetizing the flux did not reach the setpoint: incorrect motor data, current limit too low, power unit too small.',
+      'The motor data and their identification; p0640; increase p0346.',
+    ],
+    [
+      'F07426',
+      'Technology controller actual value limited',
+      'Technology controller: the actual value (p2264) reached a limit. r0949: 1 upper, 2 lower.',
+      'The sensor and the analog input; the limits p2267, p2268; the normalization p0595, p0596.',
+    ],
+    [
+      'A07428',
+      'Technology controller parameterizing error',
+      'Technology controller: the upper output limit p2291 is below the lower one p2292.',
+      'Correct the limits.',
+    ],
+    [
+      'F07435',
+      'Drive: Setting the ramp-function generator for sensorless vector control',
+      'Sensorless vector control: the ramp-function generator was stopped with p1141.',
+      'Deactivate the holding command. Bit 5 of control word 1 must be 1.',
+    ],
+    ['F07445', 'PID autotuning canceled', 'The PID autotuning was canceled because of an error.', 'Increase the offset; check the system.'],
+    [
+      'A07530',
+      'Drive: Drive Data Set DDS not present',
+      'The selected drive data set does not exist.',
+      'The selection of the data set p0820, p0821; the number of data sets p0180.',
+    ],
+    [
+      'F07800',
+      'Drive: No power unit present',
+      'The Control Unit cannot read the power unit.',
+      'Switch the power off and on; the seating of the Control Unit on the power unit; replace the power unit or the Control Unit.',
+    ],
+    [
+      'F07801',
+      'Drive: Motor overcurrent',
+      'Permissible motor current exceeded: current limit too low, current controller set incorrectly; U/f: ramp-up time too short or load too high, short circuit or ground fault, motor and power unit currents do not match; switching on to a rotating motor without flying restart (p1200)',
+      'Current limit p0640; U/f: current limiting controller p1340…p1346; increase the ramp p1120 or reduce the load; motor and cables for short circuit and ground fault; star/delta and rating plate data; combination of power unit and motor; flying restart p1200',
+    ],
+    [
+      'F07802',
+      'Drive: Infeed or power unit not ready',
+      'After the ON command the power unit did not signal ready.',
+      'The DC link and line voltage; p0210; increase p0857; if this does not help, replace the power unit.',
+    ],
+    [
+      'A07805',
+      'Drive: Power unit overload I2t',
+      'The power unit is close to I2t overload (threshold p0294). F30005 follows.',
+      'Reduce the continuous load; compare the rated currents of motor and power unit.',
+    ],
+    [
+      'F07806',
+      'Drive: Regenerative power limit exceeded (F3E)',
+      'PM250, PM260: the regenerative power was above the rated one for more than 10 s.',
+      'Extend the down ramp; reduce the load that drives the motor.',
+    ],
+    [
+      'F07807',
+      'Drive: Short-circuit/ground fault detected',
+      'Phase-to-phase short circuit or ground fault at the output terminals. r0949: 1–3 short circuit of phases UV/UW/VW, 4 ground fault with overcurrent, 5–7 motor phase U/V/W open, 8 short circuit with hardware trip. Also trips when the line and motor cables are swapped',
+      'Phase-to-phase short circuit at the output; line and motor cables swapped; ground fault; connection of the motor cable. For a ground fault: do not enable the pulses with a rotating motor without flying restart (p1200), increase the de-energizing time p0347 and the pulse suppression delay p1228, disable the monitoring p1901 if necessary',
+    ],
+    ['F07810', 'Drive: Power unit EEPROM without rated data', 'No rated data are stored in the power unit.', 'Replace the power unit.'],
+    [
+      'A07850, A07851, A07852',
+      'External alarm 1, 2, 3',
+      'External alarm 1, 2 or 3: the signal at p2112, p2116 or p2117 became 0.',
+      'What is connected to this parameter: usually a digital input.',
+    ],
+    [
+      'F07860',
+      'External fault 1',
+      'The condition “external fault 1” is fulfilled: 1/0 edge at p2106',
+      'Remove the cause and acknowledge. See what p2106 is connected to',
+    ],
+    [
+      'F07861, F07862',
+      'External fault 2, 3',
+      'External fault 2 or 3: the signal at p2107 or p2108 became 0.',
+      'What is connected to this parameter: usually a digital input.',
+    ],
+    [
+      'A07891, F07894',
+      'Drive: Load monitoring pump/fan blocked',
+      'The pump or fan is blocked.',
+      'It must turn freely; for heavy duty starting increase the threshold p2168.',
+    ],
+    [
+      'A07892, F07895',
+      'Drive: Load monitoring pump/fan no load condition',
+      'The pump runs dry, or the fan belt is broken.',
+      'The supply of the medium to the pump; the fan belt; the threshold p2191.',
+    ],
+    [
+      'A07893, F07896',
+      'Drive: Load monitoring pump leakage',
+      'Leakage in the pump circuit: the torque is lower than normal.',
+      'Find the leak; for a nuisance trip reduce the thresholds p2186, p2188, p2190.',
+    ],
+    [
+      'F07900',
+      'Drive: Motor blocked',
+      'The motor runs at the torque limit at low speed for a long time; or the speed oscillates and the controller goes to its limit; or the thermal protection of the power unit has reduced the current limit (p0290)',
+      'Motor turns freely; torque limits r1538, r1539; direction enables for the flying restart p1110, p1111; U/f: current limit and ramp-up time p0640, p1120',
+    ],
+    [
+      'F07901',
+      'Drive: Motor overspeed',
+      'Maximum permissible speed exceeded (positive or negative)',
+      'Positive direction: r1084, p1082 if necessary; negative: r1087, p1082. Enable the precontrol of the speed limiting controller (bit 7), increase the hysteresis of the overspeed signal',
+    ],
+    [
+      'F07902',
+      'Drive: Motor stalled',
+      'The motor has been stalled for longer than the set time',
+      'Perform the motor data identification and the rotating measurement (p1900, r3925); check the control range p1755; increase p1120, p1121 and the current p1610, p1611; excitation time p0346; are the cables disconnected (A07929); tolerance p1745; current limit p0640, r0067, r0289',
+    ],
+    [
+      'A07903',
+      'Drive: Motor speed deviation',
+      'The speed deviates from the setpoint by more than p2163.',
+      'The load; the torque, current and power limits; p2163, p2166.',
+    ],
+    [
+      'A07910',
+      'Drive: Motor overtemperature',
+      'Warning: temperature of the motor or of model 2 above threshold p0604; PTC: 1650 Ω exceeded or contact open',
+      'Motor load, ambient temperature, KTY84/PT1000 sensor, model 2 (p0626…p0628)',
+    ],
+    [
+      'A07920, F07923',
+      'Drive: Torque/speed too low',
+      'Load monitoring: torque or speed is too low.',
+      'The coupling, the belt between motor and machine; the monitoring parameters.',
+    ],
+    [
+      'A07921, F07924',
+      'Drive: Torque/speed too high',
+      'Load monitoring: torque or speed is too high.',
+      'The machine is jammed; the monitoring parameters.',
+    ],
+    [
+      'A07922, F07925',
+      'Drive: Torque/speed out of tolerance',
+      'Load monitoring: torque or speed is out of tolerance.',
+      'The machine, the coupling, the belt; the monitoring parameters.',
+    ],
+    ['A07927', 'DC braking active', 'DC braking is active.', 'This is a message, not a fault: it disappears automatically.'],
+    [
+      'A07929',
+      'Drive: No motor detected',
+      'The current is almost zero after switching on: no motor is detected.',
+      'The motor cable and contactor; the threshold p2179; the voltage boost p1310.',
+    ],
+    ['F07936', 'Drive: load failure', 'Load monitoring: load failure.', 'The load monitoring sensor and the machine; p2193.'],
+    ['F07950', 'Motor parameter incorrect', 'Incorrect motor parameter. Its number is in r0949.', 'Compare the motor data with the rating plate.'],
+    [
+      'A07980',
+      'Drive: Rotating measurement activated',
+      'The rotating measurement is activated. At the next start the motor will turn.',
+      'This is a message, not a fault. To cancel: p1900 = 0.',
+    ],
+    [
+      'A07981',
+      'Drive: Enable signals for the rotating measurement missing',
+      'The rotating measurement does not start: enable signals are missing.',
+      'Acknowledge the faults; r0046 shows which enable signals are missing.',
+    ],
+    [
+      'F07983',
+      'Drive: Rotating measurement saturation characteristic',
+      'The rotating measurement failed. r0949 from 6 to 8: speed limits interfere; 10: the load torque is too high.',
+      'The motor data from the rating plate; the speed limits; disconnect the load if possible.',
+    ],
+    [
+      'F07990',
+      'Drive: Incorrect motor data identification',
+      'The motor data identification failed. r0949 = 10: the motor is connected incorrectly; 11: the shaft rotates; 12: ground fault.',
+      'The motor data and the star or delta connection; the cable; the shaft must be at standstill.',
+    ],
+    [
+      'A07991',
+      'Drive: Motor data identification activated',
+      'Motor data identification is enabled and will be performed at the next ON command',
+      'No action required: the message goes after a successful identification or with p1900 = 0. With the rotating measurement the parameters cannot be saved until the identification is completed or disabled',
+    ],
+    [
+      'A07994',
+      'Drive: motor data identification not performed',
+      'Vector control is selected, but the motor data identification has not been performed.',
+      'Perform the identification: p1900.',
+    ],
+    [
+      'F08501',
+      'PROFINET: Setpoint timeout',
+      'Setpoints from PROFINET interrupted: connection broken, controller switched off or in STOP',
+      'Restore the connection and set the controller to RUN; if it happens again, check the update time in the bus configuration',
+    ],
+    [
+      'F08502',
+      'PROFINET: Monitoring time sign-of-life expired',
+      'PROFINET: the connection to the interface of the drive was interrupted.',
+      'Switch the power off and on. If it repeats, contact Technical Support.',
+    ],
+    [
+      'A08511',
+      'PROFINET: Receive configuration data invalid',
+      'PROFINET: the drive did not accept the configuration. r2124 = 2: too many PZD words; 501: the PROFIsafe address; 502: the PROFIsafe telegram.',
+      'The telegram in the project and in the drive must match; the address p9610; the enable of the F-DI p9501.30.',
+    ],
+    [
+      'A08526',
+      'PROFINET: No cyclic connection',
+      'PROFINET: there is no connection to a controller.',
+      'The device name and IP (r61000, r61001); the cable; the controller in RUN.',
+    ],
+    [
+      'A08565, A50010',
+      'PROFINET: Consistency error affecting adjustable parameters',
+      'PROFINET: the new settings were not accepted. r2124 = 1: IP, subnet mask or gateway; 2: the device name.',
+      'Correct p8920 and following, activate with p8925.',
+    ],
+    [
+      'F30001',
+      'Power unit: Overcurrent',
+      'The power unit detected an overcurrent: incorrect closed-loop control parameters; short circuit or ground fault of the motor; U/f: ramp-up time too short or rated motor current much higher than that of the power unit; line voltage dips; no line reactor; power cables connected incorrectly or too long; power unit defective; line phase lost. r0949: bits 0–2 are phases U/V/W, bit 3 is the DC link current',
+      'Check the motor data, commission again if necessary; star/delta connection; U/f: increase the ramp-up time, check the ratio of the currents; line quality; reduce the load; reactor; power cables for short circuit and ground fault, their length; line phases; replace the power unit',
+    ],
+    [
+      'F30002',
+      'Power unit: DC link voltage overvoltage',
+      'Overvoltage in the DC link: the motor regenerates too much energy; line voltage too high; phase lost; Vdc controller disabled or set incorrectly. r0949 is the DC link voltage at the time of the trip [0.1 V]',
+      'Increase the ramp-down time p1121; rounding p1130, p1136; enable the Vdc controller (p1240, p1280) and adjust its dynamics; check the line and the DC link voltage, p0210 as low as possible; phase sequence; line phases',
+    ],
+    [
+      'F30003',
+      'Power unit: DC link voltage undervoltage',
+      'Undervoltage in the DC link: line supply lost, voltage below the permissible value, phase lost',
+      'Check the line voltage and phases; p0210',
+    ],
+    [
+      'F30004',
+      'Power unit: Overtemperature heat sink AC inverter',
+      'Heat sink of the power unit too hot: poor cooling or fan failure, overload, high ambient temperature, pulse frequency too high. r0949 is the temperature [0.01 °C]',
+      'Is the fan running, fan elements, ambient temperature, motor load; reduce the pulse frequency p1800 if it is above the rated one. Can be acknowledged only after A05000 has gone',
+    ],
+    [
+      'F30005',
+      'Power unit: Overload I2t',
+      'Power unit overload (r0036 = 100 %): rated current exceeded for too long, duty cycle not observed',
+      'Reduce the continuous load; adapt the duty cycle; check the rated currents of the motor and the power unit; reduce the current limit p0640; U/f: reduce p1341',
+    ],
+    [
+      'F30011',
+      'Power unit: Line phase failure in main circuit',
+      'DC link voltage ripple above the permissible value: line phase lost, strong phase asymmetry, resonance with the line inductance, blown phase fuse, motor phase lost',
+      'Fuses of the power circuit; single-phase loads that distort the line; line reactor against the resonance; p1810/p1806; motor cables',
+    ],
+    [
+      'F30012, F30013',
+      'Power unit: Temperature sensor heat sink wire breakage, short-circuit',
+      'Temperature sensor in the power unit: wire breakage or short-circuit.',
+      'Repair or replace the power unit.',
+    ],
+    [
+      'F30015',
+      'Power unit: Phase failure motor cable',
+      'Phase failure in the motor cable. It also occurs if the drive has stalled in U/f control.',
+      'The motor cable and contactor; extend the ramp p1120.',
+    ],
+    [
+      'A30016',
+      'Power unit: Load supply switched off',
+      'The DC link voltage is too low: the line supply may be switched off.',
+      'Switch on the line supply.',
+    ],
+    [
+      'F30017',
+      'Power unit: Hardware current limit has responded too often',
+      'The hardware current limit responded too often. The bit in r0949: 0 phase U, 1 V, 2 W.',
+      'The motor data and the star or delta connection; the load; the cable: short-circuit, length. If this does not help, replace the power unit.',
+    ],
+    [
+      'F30021',
+      'Power unit: Ground fault',
+      'Ground fault: in the power cables, in the motor, current sensor defective, trip when the brake closes, short circuit of the braking resistor',
+      'Connection of the power cables; motor; current sensor; brake cables and contacts; braking resistor; thresholds p0287',
+    ],
+    [
+      'F30022',
+      'Power unit: Monitoring U_ce',
+      'Short-circuit at the power unit output, or a defective semiconductor.',
+      'Power cables and motor for a short-circuit. If they are intact, replace the power unit.',
+    ],
+    [
+      'F30024, F30025',
+      'Power unit: Overtemperature thermal model, chip',
+      'Overtemperature of the power semiconductors: overload, cooling, ambient temperature, high pulse frequency.',
+      'The fan; ambient temperature; the motor load; reduce the pulse frequency.',
+    ],
+    [
+      'F30027',
+      'Power unit: Precharging DC link time monitoring',
+      'The DC link was not charged within the expected time: no line voltage, line contactor open, voltage too low or p0210 incorrect, precharging resistors overheated, ground fault or short circuit in the DC link, precharging circuit defective',
+      'Check the line voltage at the input terminals, the contactor, p0210; let the precharging resistors cool down (best disconnected from the line); observe the permissible precharging frequency; DC link for short circuit and ground fault',
+    ],
+    [
+      'A30030',
+      'Power unit: Internal overtemperature alarm',
+      'Overtemperature inside the drive converter.',
+      'The fan; ambient temperature; an additional fan if required.',
+    ],
+    [
+      'A30031',
+      'Power unit: Hardware current limiting in phase U',
+      'The hardware current limiting responded. The code is the same for all phases. If it happens often, F30017 follows.',
+      'The motor data and the connection type; the load; the cable: short-circuit, length.',
+    ],
+    [
+      'F30035',
+      'Power unit: Air intake overtemperature',
+      'Air intake of the power unit too hot (limit 55 °C for air cooling): high ambient temperature, poor cooling, fan failure',
+      'Fan and its elements, ambient temperature. Can be acknowledged only after A05002 has gone',
+    ],
+    [
+      'F30036',
+      'Power unit: Internal overtemperature',
+      'Converter too hot inside: cooling, fan, overload, ambient temperature',
+      'Fan and its elements, ambient temperature. Can be acknowledged when the temperature is 5 K below the limit',
+    ],
+    [
+      'F30037',
+      'Power unit: Rectifier overtemperature',
+      'Overtemperature of the rectifier.',
+      'The fan; ambient temperature; the load; the line phases. It can only be acknowledged after A05004 is gone.',
+    ],
+    [
+      'A30042',
+      'Power unit: Fan has reached the maximum operating hours',
+      'The fan reached its maximum operating time, or 500 h are left.',
+      'Replace the fan and reset the counter p0251 or p0254.',
+    ],
+    ['A30049, F30059', 'Power unit: Internal fan faulty', 'The internal fan has failed.', 'Check and replace the fan.'],
+    [
+      'F30051',
+      'Power unit: Motor holding brake short circuit detected',
+      'Short-circuit in the motor holding brake circuit.',
+      'The brake, its cable and connection.',
+    ],
+    [
+      'F30052',
+      'EEPROM data error',
+      'The data in the power unit are inconsistent or incompatible with the Control Unit firmware.',
+      'Replace the power unit.',
+    ],
+    [
+      'A30054',
+      'Power unit: Undervoltage when opening the brake',
+      'When opening the brake the supply is below 21.4 V.',
+      'The 24 V power supply and its load.',
+    ],
+    [
+      'F30055',
+      'Power unit: Braking chopper overcurrent',
+      'Overcurrent in the braking chopper.',
+      'The braking resistor: short-circuit, too low resistance.',
+    ],
+    [
+      'A30057',
+      'Power unit: Line asymmetry',
+      'Line asymmetry or failure of a line phase, a motor phase failure is also possible. After 5 min at the latest F30011 follows.',
+      'The fuses and line phases; the motor cable. If the phases are present, reduce the power.',
+    ],
+    [
+      'F30068',
+      'Power unit: undertemperature inverter heat sink',
+      'The heat sink of the power unit is too cold.',
+      'Ambient temperature. If it is correct, replace the power unit.',
+    ],
+    [
+      'F30071, F30072',
+      'No new actual values received from the Power Module, setpoints can no longer be transferred',
+      'The exchange between the Control Unit and the power module is disturbed.',
+      'The seating and locking of the Control Unit on the power module.',
+    ],
+    [
+      'F30074',
+      'Communication error between the Control Unit and Power Module',
+      'No communication with the power module: the Control Unit was withdrawn during operation, or the external 24 V failed while the power module was off.',
+      'The seating of the Control Unit; the line supply; switch the Control Unit off and on.',
+    ],
+    [
+      'F30075',
+      'Configuration of the power unit unsuccessful',
+      'The configuration of the power unit failed.',
+      'Acknowledge; if it repeats, switch the power off and on; then replace the power unit.',
+    ],
+    [
+      'F30081',
+      'Power unit: Switching operations too frequent',
+      'Too many switching operations for current limitation. The bit in r0949: 0 phase U, 1 V, 2 W.',
+      'The motor data and the connection type; extend the up ramp; the cable: short-circuit, length.',
+    ],
+    [
+      'A30502',
+      'Power unit: DC link overvoltage',
+      'The DC link voltage is too high although the pulses are inhibited.',
+      'The line voltage and p0210; the line reactor.',
+    ],
+    ['F30600', 'SI P2: STOP A initiated', 'Safety Integrated, processor 2: the same as F01600.', 'As for F01600.'],
+    ['F30611', 'SI P2: Defect in a monitoring channel', 'Safety Integrated, processor 2: the same as F01611.', 'As for F01611.'],
+    ['A30920', 'Temperature sensor fault', 'Temperature sensor. r2124: 1 wire breakage, 2 short-circuit.', 'The connection of the sensor; replace the sensor.'],
+    [
+      'A50001',
+      'PROFINET configuration error',
+      'PROFINET, Shared Device: the configuration of one of the controllers does not match.',
+      'The telegrams of the standard controller and the F-controller; p8929.',
+    ],
+    [
+      'A50020',
+      'PROFINET: Second controller missing',
+      'PROFINET, Shared Device: there is a connection to one controller only.',
+      'The second controller; if there is none, p8929.',
+    ],
+  ],
+  /* Diagnostic buffer of S7-1200/1500: Event_Class and Fault_ID of the OB start information */
+  b15: [
+    [
+      'STOP',
+      '',
+      'The CPU changed to STOP. The cause is in the entries before this one.',
+      'In TIA Portal: Online & diagnostics, Diagnostics buffer, select the entry, the button Help on event.',
+    ],
+    [
+      'STOP',
+      'S7-1500',
+      'Startup was not performed or was canceled: no memory card, an invalid card or no hardware configuration downloaded.',
+      'The SIMATIC Memory Card; download the hardware configuration. If the modules differ from the project: the parameter Supported hardware compatibility.',
+    ],
+    [
+      'STOP',
+      'S7-1200',
+      'Startup was not performed or was canceled: an invalid SD card is inserted or no hardware configuration was downloaded.',
+      'The memory card; download the hardware configuration.',
+    ],
+    [
+      'STOP',
+      '',
+      'A central module was removed or inserted in RUN.',
+      'S7-1200 and S7-1500 stop. Exception: CPU 1510SP-1 PN, 1512SP-1 PN, 1514SP-2 PN.',
+    ],
+    [
+      'STOP',
+      'S7-1200 G2',
+      'Unknown or incompatible version of CPU configuration: the project does not match the CPU, or the passwords for protection of confidential data differ.',
+      'The password for Protection of confidential PLC configuration data must be the same in the CPU and in the project. Also check the memory card.',
+    ],
+    [
+      'Login',
+      '',
+      'Login with a correct or incorrect password, change of the protection level, backup and restore. These are security events, they do not affect the operation of the CPU.',
+      'Who connects: HMI, SCADA, web server. For S7-1500 frequent entries can be summarized: CPU properties, Protection, Security event.',
+    ],
+    ['2500, 2575', 'OB 121', 'The nesting depth of the block calls is too high.', 'A frequent cause: a block calls itself.'],
+    [
+      '2503, 252C',
+      'OB 121',
+      'The pointer is empty (NULL).',
+      'A VARIANT, ANY or REF parameter is not connected. The check in the program: IS_NULL, NOT_NULL.',
+    ],
+    ['2504', 'OB 121', 'Unknown instruction.'],
+    ['2505', 'OB 121', 'The program executed the stop instruction STP.', 'Find STP in the program with the cross-references or the search.'],
+    ['2520', 'OB 121', 'The STRING has incorrect length information.', 'The first two bytes of the string: the maximum and the current length.'],
+    ['2521', 'OB 121', 'BCD conversion error: a digit of the number is above 9.'],
+    [
+      '2522',
+      'OB 121',
+      'Read access outside the valid range, for example an array index out of range.',
+      'The block and the address are in the entry. Check the index and the length of the DB. Without OB 121 the S7-1500 goes to STOP, the S7-1200 stays in RUN.',
+    ],
+    [
+      '2523',
+      'OB 121',
+      'Write access outside the valid range, for example an array index out of range.',
+      'The block and the address are in the entry. Check the index and the length of the DB. Without OB 121 the S7-1500 goes to STOP, the S7-1200 stays in RUN.',
+    ],
+    ['2524, 2525', 'OB 121', 'Invalid memory area in the pointer: 2524 reading, 2525 writing.'],
+    ['2526, 2527', 'OB 121', 'There is no timer (2526) or counter (2527) with this number.'],
+    ['2528, 2529', 'OB 121', 'A byte, word or double word, but the bit address in the pointer is not 0. 2528 reading, 2529 writing.'],
+    ['2530, 2531', 'OB 121', 'Write access to a write-protected DB.', 'The DB property: Data block write-protected in the device.'],
+    ['2532, 2533', 'OB 121', 'Wrong DB number or invalid reference.'],
+    ['2534, 2535', 'OB 121', 'Wrong number in a call: 2534 FC, 2535 FB.'],
+    [
+      '2538, 2550',
+      'OB 121',
+      'The DB accessed with DB_ANY or a pointer is not loaded.',
+      'Compare the blocks online and offline, download the missing one.',
+    ],
+    ['2539, 2551', 'OB 121', 'The DB is not of the type the program expects.', 'The type of the DB whose number is passed with DB_ANY.'],
+    [
+      '253A, 253B',
+      'OB 121',
+      'The DB is not loaded.',
+      'Compare the online and offline blocks and download the missing one. Without OB 121 the S7-1500 goes to STOP, the S7-1200 stays in RUN.',
+    ],
+    [
+      '253C, 253E',
+      'OB 121',
+      'The block is not loaded: 253C FC, 253E FB.',
+      'Compare the online and offline blocks and download the missing one. Without OB 121 the S7-1500 goes to STOP, the S7-1200 stays in RUN.',
+    ],
+    [
+      '253D, 253F',
+      'OB 121',
+      'This CPU does not have the system instruction: 253D SFC, 253F SFB.',
+      'The type and firmware version of the CPU in the project and in reality.',
+    ],
+    ['2576', 'OB 121', 'The available local data (Temp) were exceeded.', 'Move large structures and arrays from Temp to a DB.'],
+    ['2577', '', 'The block property Parameter passing via registers is not selected.'],
+    ['25A1', 'OB 121', 'Write access to a write-protected tag.'],
+    ['25A2', 'OB 121', 'The tag contains an invalid numerical value.', 'The calculation before this instruction: division by zero, square root of a negative number.'],
+    [
+      '2942',
+      'OB 122',
+      'The module did not answer to a read access from the program (:P).',
+      'Is the module in place and powered, is the station accessible? Without OB 122 the CPU stays in RUN.',
+    ],
+    [
+      '2943',
+      'OB 122',
+      'The module did not answer to a write access from the program (:P).',
+      'Is the module in place and powered, is the station accessible? Without OB 122 the CPU stays in RUN.',
+    ],
+    [
+      '3501',
+      'OB 80',
+      'The maximum cycle time was exceeded.',
+      'Long loops in the program, frequent interrupts, the communication load. Without OB 80 the CPU goes to STOP (S7-1200 as of V4), with it at the second violation in the same cycle. Restarting the monitoring: RE_TRIGR.',
+    ],
+    ['350C', 'S7-1500R/H', 'The cycle time was exceeded for the second time.'],
+    [
+      '3502',
+      'OB 80',
+      'The OB was called again while its previous calls are not finished.',
+      'Mostly a cyclic interrupt: the execution time is longer than the cycle time. Increase the cycle time or relieve the OB. The threshold: Event threshold for time error.',
+    ],
+    ['3505', 'OB 80', 'A time-of-day interrupt was missed: the clock was set forward by more than 20 s.'],
+    ['3506', 'OB 80', 'A time-of-day interrupt was missed before the return to RUN.'],
+    [
+      '3507',
+      'OB 80',
+      'The OB queue overflowed, further calls are discarded.',
+      'The CPU is overloaded: increase the cycle time of the cyclic interrupts. OB parameters: Events to be queued, Report event overrun into diagnostic buffer.',
+    ],
+    ['3508', 'OB 80', 'Isochronous mode interrupt: time error.'],
+    ['3509', 'OB 80', 'Interrupts lost: there are too many of them.', 'The source of the frequent interrupts: hardware interrupts, a bouncing input.'],
+    ['350B', 'OB 80', 'Technology synchronization interrupt: time error.'],
+    [
+      '3942, 3842',
+      'OB 82',
+      'Diagnostic interrupt: module or channel error. 3842: eliminated.',
+      'The module and the channel are in the entry: wire break, short-circuit, L+ missing.',
+    ],
+    ['3951, 3954', 'OB 83', 'A module (3951) or a submodule (3954) of the distributed I/O was removed.'],
+    ['3854', 'OB 83', 'The submodule was inserted, the type matches the project.'],
+    ['3855', 'OB 83', 'A submodule of the wrong type was inserted.', 'The article number and firmware version of the module in the project.'],
+    ['3856', 'OB 83', 'The submodule was inserted, but there is an error in its parameters.'],
+    ['3857', 'OB 83', 'The module or submodule was inserted, but it is faulty or requires maintenance.'],
+    ['3858', 'OB 83', 'The submodule is accessible again.'],
+    ['3961, 3861', 'OB 83', 'The module was removed or does not respond. 3861: inserted again.'],
+    ['3367, 3267, 3268', 'S7-1500R/H', 'New module parameters with CiR: 3367 transfer started, 3267 accepted, 3268 rejected.'],
+    ['3971, 3872, 3873', 'S7-1500R/H', 'Central module of the redundant pair: 3971 removed, 3872 inserted, 3873 inserted, but faulty.'],
+    ['39C3', 'OB 86', 'Failure of the whole DP master system.', 'The connector at the DP master, a short-circuit in the cable, the terminators.'],
+    ['39C4, 38C4', 'OB 86', 'Failure of a DP station. 38C4: it is back.', 'The supply of the station, the connector, the cable, the terminators.'],
+    ['38C5', 'OB 86', 'DP station is back, but with a fault.'],
+    ['38C6', 'S7-1200', 'The expansion unit is back, but the module parameters have an error.'],
+    ['38C7, 38C8', 'OB 86', 'DP station is back, but the module parameters have an error (38C7) or its modules do not match the project (38C8).'],
+    ['33C9, 32C9', 'OB 86', 'The DP station was deactivated by the program with D_ACT_DP. 32C9: activated.'],
+    ['39CA', 'OB 86', 'Failure of the whole PROFINET IO system.', 'The cable from the CPU port, the first switch and its supply.'],
+    ['39CB, 38CB', 'OB 86', 'Failure of a PROFINET IO device. 38CB: it is back.', 'The power supply of the device, the cable, the device name.'],
+    ['38CC', 'OB 86', 'PROFINET IO device is back, but it has a fault or needs maintenance.'],
+    ['38CD', 'OB 86', 'PROFINET IO device is back, but its modules do not match the project.'],
+    ['38CE', 'OB 86', 'PROFINET IO device is back, but the module parameters have an error.'],
+    ['33CF, 32CF', 'OB 86', 'The PROFINET IO device was deactivated by the program with D_ACT_DP. 32CF: activated.'],
+    ['39F8, 38F8', 'OB 86', 'PROFINET I-device: some submodules are lost. 38F8: they are back.'],
+    ['38F9', 'OB 86', 'PROFINET I-device: some submodules are back, but they do not match the project.'],
+  ],
 };
-/* Error codes: a group and its table from ERRORS, a typed code leaves only the rows that fit */
+/* Error codes: a group and its table from ERRORS, what is typed (a code, a sum of bits or a word) leaves only the rows that fit */
 {
   const $ = (id) => document.getElementById(id),
     KEY = 'pid-codes',
     app = window.pidApp,
-    now = { set: 's7' };
+    now = { part: 'net', set: 's7' },
+    button = (set) => document.querySelector(`#codes [data-set="${set}"]`),
+    partOf = (set) => button(set).closest('[data-for]').dataset.for.split('=')[1],
+    last = {}; /* the group that was open in each part */
   const hex = (n, digits) => n.toString(16).toUpperCase().padStart(digits, '0');
+  /* The groups where a row is one bit and a value is a sum of them, with the digits of a value */
+  const BITS = { pide: 8, pidw: 8, diag: 2 },
+    PREFIX = /^((D?W|B)?#?16#|0X)/;
 
   /* Every code of a row on its own: a range and a list are taken apart */
   const TABLE = {};
@@ -13402,40 +14916,85 @@ const ERRORS = {
       tag,
       text,
       check,
+      bit: parseInt(code.replace('_', ''), 16),
+      words: norm([code, tag, text, check].join(' ')),
       all: code.split(', ').flatMap((c) => {
         const [a, b] = c.split('–').map((x) => parseInt(x, 16));
         if (b) return Array.from({ length: b - a + 1 }, (_, i) => hex(a + i, 4));
         return set === 's7' && c.length < 4 ? hex(+c, 4) : c;
       }),
     }));
+  function norm(s) {
+    return s.toLowerCase().replaceAll('ё', 'е');
+  }
 
-  /* What is typed as hexadecimal digits: 80C8, 16#80C8, W#16#80C8, the decimal −32568 and 32968.
+  /* What is typed as hexadecimal digits: 80C8, 16#80C8, W#16#80C8, 16#02:80C8, the decimal −32568 and 32968.
      Of a double word (STATUS of RDREC: DE80_B000) the two middle bytes are the code */
   function digits(typed) {
-    const s = app.clean(typed),
-      h = s.replace(/^((D?W#)?16#|0X)/, '');
+    const s = app.clean(typed).replace(/^.*:/, ''),
+      h = s.replace(PREFIX, '');
+    if (/^[FAN]\d{5}$/.test(s)) return s; /* a drive */
     if (s[0] === '-' && s.length < 6) return ''; /* not all typed yet */
     const decimal = s === h && /^(-\d+|\d{5}|\d{9,10})$/.test(s),
       long = decimal && (s.length > 6 || +s < -32768);
     const d = decimal ? hex(long ? s >>> 0 : s & 0xffff, long ? 8 : 4) : h;
     return d.length > 4 || /^(DE|DF|C0)/.test(d) ? d.slice(2, 6) : d;
   }
+  /* A sum of bits. A panel may show it as a decimal number: 2048 is one bit, 16#2048 would be three */
+  function sum(typed) {
+    const s = app.clean(typed),
+      h = s.replace(PREFIX, ''),
+      ones = (n) => n.toString(2).replaceAll('0', '').length;
+    if (!/^[\dA-F]{1,8}$/.test(h)) return null;
+    const n = parseInt(h, 16);
+    return s === h && !typed.includes('_') && /^\d+$/.test(h) && ones(+h) < ones(n) ? +h : n;
+  }
   /* The second digit of a common code is the number of a parameter, and that is never 0 */
   const fits = (code, d) =>
     d.length < 5 && [...d].every((c, i) => c === code[i] || ('xy'.includes(code[i]) && (i === 1 ? /[1-9A-F]/ : /[\dA-F]/).test(c)));
-  function find(set, typed, d) {
-    const rows = TABLE[set];
+  const FIND = {
+    s7(rows, typed, d) {
+      const same = rows.filter((r) => r.code === typed.trim());
+      return same.length ? same : rows.filter((r) => r.all[0] === d.padStart(4, '0'));
+    },
+    /* F07011, 07011 and 7011 */
+    g120(rows, typed) {
+      const [, letter, n] =
+        app
+          .clean(typed)
+          .replace('\u0424', 'F') /* the Russian F */
+          .match(/^([FAN]?)(\d{0,5})$/) || [];
+      return rows.filter((r) => n != null && r.all.some((c) => c.startsWith(letter) && [n, '0' + n].some((x) => c.startsWith(x, 1))));
+    },
+    /* 16#4D, 4DH and the decimal 77 or 77D */
+    fmod(rows, typed) {
+      const s = app
+          .clean(typed)
+          .replace(PREFIX, '')
+          .replace(/^0+(?=.)/, ''),
+        same = (c) => rows.filter((r) => r.all.some((x) => x.replace(/^0/, '') === c)),
+        full = same(s.replace(/H$/, ''));
+      return full.length || !/^\d+D?$/.test(s) ? full : same(hex(parseInt(s), 1));
+    },
+  };
+  function find(set, typed) {
+    const rows = TABLE[set],
+      d = digits(typed);
     if (!d) return rows;
-    if (set === 's7') {
-      const n = typed.trim(),
-        same = rows.filter((r) => r.code === n);
-      if (same.length) return same;
-      const full = rows.filter((r) => r.all[0] === d.padStart(4, '0'));
-      if (full.length) return full;
+    let left;
+    if (set in BITS) {
+      const n = sum(typed);
+      left = rows.filter((r) => (n ? r.bit & n : r.bit === n));
+    } else {
+      left = FIND[set]?.(rows, typed, d) || [];
+      if (!left.length && set !== 'g120')
+        left = rows.filter((r) => r.all.some((c) => fits(c, set === 'fmod' ? d.replace(/^0+(?=.)/, '') : d)));
+      /* WinCC shows a status as a decimal number: 128 is 16#80 */
+      if (!left.length && set === 'apl') left = rows.filter((r) => String(r.bit) === typed.trim());
     }
-    const left = rows.filter((r) => r.all.some((c) => fits(c, d)));
-    /* WinCC shows a status as a decimal number: 128 is 16#80 */
-    return left.length || set !== 'apl' ? left : rows.filter((r) => String(parseInt(r.code, 16)) === typed.trim());
+    if (left.length || !/\p{L}{3}|\p{L}{2} /u.test(typed)) return left;
+    const words = norm(typed).split(/\s+/);
+    return rows.filter((r) => words.every((w) => r.words.includes(w)));
   }
 
   /* The second digit: the number of the parameter, in the diagnostic buffer an odd one means that the event has come */
@@ -13445,37 +15004,64 @@ const ERRORS = {
     if (now.set !== 'buf') return `Parameter number: ${n}`;
     return n % 2 ? 'The event has come.' : 'The event has gone.';
   }
+  const decimal = (r) => /^[\dA-F, ]+$/.test(r.code) && r.all.map((c) => parseInt(c, 16)).join(', ');
+  const SUB = {
+    s7: (r) => r.code.length < 4 && '16#' + r.all[0],
+    apl: decimal,
+    fmod: (r) => r.bit > 9 && decimal(r),
+    diag: (r) => '16#' + r.code,
+  };
   const row = (r, d) =>
     app.entry({
-      code: r.code,
-      sub: r.code.length < 4 && (now.set === 's7' ? '16#' + r.all[0] : String(parseInt(r.code, 16))),
+      code: now.set !== 'diag' ? r.code : r.bit ? `Bit ${Math.log2(r.bit)}` : 'DIAG = 0',
+      sub: SUB[now.set]?.(r),
       tag: r.tag,
       text: r.text,
       more: [r.check, second(r, d)],
     });
+  /* What the reader has to know about the number: how it was read, which bits no document describes */
+  function say(typed, d) {
+    if (!d || now.set === 'g120' || now.set === 'fmod') return '';
+    const shown = app.clean(typed);
+    if (!(now.set in BITS)) return shown.includes(d) || !/^[\dA-F]+$/.test(d) ? '' : '16#' + d;
+    const n = sum(typed),
+      full = (n) => '16#' + hex(n, BITS[now.set]).replace(/^(.{4})(.{4})$/, '$1_$2'),
+      rest = (n & ~TABLE[now.set].reduce((all, r) => all | r.bit, 0)) >>> 0;
+    return [n != null && !shown.includes(hex(n, 1)) && full(n), rest && `Not in the documents: ${full(rest)}`].filter(Boolean).join('. ');
+  }
   function render() {
     const typed = $('ecCode').value,
       d = digits(typed),
-      rows = find(now.set, typed, d),
-      others = rows.length ? [] : Object.keys(TABLE).filter((set) => find(set, typed, d).length);
+      n = sum(typed),
+      rows = find(now.set, typed),
+      zero = !rows.length && now.set in BITS && n === 0,
+      others =
+        rows.length || zero
+          ? []
+          : Object.keys(TABLE).filter(
+              (set) => !(set in BITS && n != null) && (set !== 'g120' || !/^\D?\d{1,4}$/.test(typed.trim())) && find(set, typed).length,
+            );
     app.choose('codes', now);
-    $('ecSay').textContent = rows.length
-      ? d && !app.clean(typed).includes(d)
-        ? '16#' + d
-        : ''
-      : others.length
-        ? 'This group has no such code. It is here:'
-        : 'The tables have no such code.';
+    $('ecSay').textContent = zero
+      ? now.set === 'pide'
+        ? 'No errors.'
+        : 'There are no warnings.'
+      : rows.length
+        ? say(typed, d)
+        : others.length
+          ? 'This group does not have it. It is here:'
+          : 'The tables do not have it.';
     $('ecElse').hidden = !others.length;
     $('ecElse').replaceChildren(
       ...others.map((set) => {
-        const b = document.querySelector(`#codes [data-set="${set}"]`).cloneNode(true);
+        const b = button(set).cloneNode(true);
         b.removeAttribute('aria-pressed');
         b.addEventListener('click', () => pick(set));
         return b;
       }),
     );
     $('ecCard').hidden = !rows.length;
+    $('ecList').classList.toggle('long', BITS[now.set] === 8);
     $('ecList').replaceChildren(...rows.map((r) => row(r, d)));
     try {
       localStorage.setItem(KEY, JSON.stringify({ ...now, code: typed }));
@@ -13483,17 +15069,21 @@ const ERRORS = {
   }
   function pick(set) {
     now.set = set;
+    now.part = partOf(set);
+    last[now.part] = set;
     render();
   }
 
   $('ecCode').addEventListener('input', render);
-  app.choices('codes', now, render);
+  app.choices('codes', now, (k) =>
+    pick(k === 'set' ? now.set : last[now.part] || document.querySelector(`#codes [data-for="part=${now.part}"] [data-set]`).dataset.set),
+  );
   try {
     const d = JSON.parse(localStorage.getItem(KEY));
     app.chosen('codes', now, d);
     $('ecCode').value = String(d.code ?? '');
   } catch (e) {}
-  render();
+  pick(now.set);
 }
 /* Networks: the diagnostic bytes of a PROFIBUS slave in words, the rules of PROFINET names, the watchdog against MRP, Modbus, ports of a CPU.
    The bytes are from "ET 200M Operating Instructions", 9.1.3; the names of the bits are those of STEP 7 */
@@ -14444,7 +16034,7 @@ ZV|CU|счёт вверх|count up`.split('\n\n').map((part) => part.split('\n')
 </script>
 <script>
 {
-/* Diagnostics, the front panels: states of LEDs, devices with their rules, fault codes of SINAMICS.
+/* Diagnostics, the front panels: states of LEDs, devices with their rules.
    A device: leds {k: name, c: colour, d: note, s: states}, rules {l: pattern, m: meaning, a: actions}, x: tables, routes */
 const ST = {
   off: ['off', ''],
@@ -15194,148 +16784,6 @@ const DEV = {
     ],
   },
 };
-
-/* [code, name in the List Manual, cause, remedy] */
-const FAULTS = [
-  [
-    'F30001',
-    'Power unit: Overcurrent',
-    'The power unit detected an overcurrent: incorrect closed-loop control parameters; short circuit or ground fault of the motor; U/f: ramp-up time too short or rated motor current much higher than that of the power unit; line voltage dips; no line reactor; power cables connected incorrectly or too long; power unit defective; line phase lost. r0949: bits 0–2 are phases U/V/W, bit 3 is the DC link current',
-    'Check the motor data, commission again if necessary; star/delta connection; U/f: increase the ramp-up time, check the ratio of the currents; line quality; reduce the load; reactor; power cables for short circuit and ground fault, their length; line phases; replace the power unit',
-  ],
-  [
-    'F30002',
-    'Power unit: DC link voltage overvoltage',
-    'Overvoltage in the DC link: the motor regenerates too much energy; line voltage too high; phase lost; Vdc controller disabled or set incorrectly. r0949 is the DC link voltage at the time of the trip [0.1 V]',
-    'Increase the ramp-down time p1121; rounding p1130, p1136; enable the Vdc controller (p1240, p1280) and adjust its dynamics; check the line and the DC link voltage, p0210 as low as possible; phase sequence; line phases',
-  ],
-  [
-    'F30003',
-    'Power unit: DC link voltage undervoltage',
-    'Undervoltage in the DC link: line supply lost, voltage below the permissible value, phase lost',
-    'Check the line voltage and phases; p0210',
-  ],
-  [
-    'F30004',
-    'Power unit: Overtemperature heat sink AC inverter',
-    'Heat sink of the power unit too hot: poor cooling or fan failure, overload, high ambient temperature, pulse frequency too high. r0949 is the temperature [0.01 °C]',
-    'Is the fan running, fan elements, ambient temperature, motor load; reduce the pulse frequency p1800 if it is above the rated one. Can be acknowledged only after A05000 has gone',
-  ],
-  [
-    'F30005',
-    'Power unit: Overload I2t',
-    'Power unit overload (r0036 = 100 %): rated current exceeded for too long, duty cycle not observed',
-    'Reduce the continuous load; adapt the duty cycle; check the rated currents of the motor and the power unit; reduce the current limit p0640; U/f: reduce p1341',
-  ],
-  [
-    'F30011',
-    'Power unit: Line phase failure in main circuit',
-    'DC link voltage ripple above the permissible value: line phase lost, strong phase asymmetry, resonance with the line inductance, blown phase fuse, motor phase lost',
-    'Fuses of the power circuit; single-phase loads that distort the line; line reactor against the resonance; p1810/p1806; motor cables',
-  ],
-  [
-    'F30021',
-    'Power unit: Ground fault',
-    'Ground fault: in the power cables, in the motor, current sensor defective, trip when the brake closes, short circuit of the braking resistor',
-    'Connection of the power cables; motor; current sensor; brake cables and contacts; braking resistor; thresholds p0287',
-  ],
-  [
-    'F30027',
-    'Power unit: Precharging DC link time monitoring',
-    'The DC link was not charged within the expected time: no line voltage, line contactor open, voltage too low or p0210 incorrect, precharging resistors overheated, ground fault or short circuit in the DC link, precharging circuit defective',
-    'Check the line voltage at the input terminals, the contactor, p0210; let the precharging resistors cool down (best disconnected from the line); observe the permissible precharging frequency; DC link for short circuit and ground fault',
-  ],
-  [
-    'F30035',
-    'Power unit: Air intake overtemperature',
-    'Air intake of the power unit too hot (limit 55 °C for air cooling): high ambient temperature, poor cooling, fan failure',
-    'Fan and its elements, ambient temperature. Can be acknowledged only after A05002 has gone',
-  ],
-  [
-    'F30036',
-    'Power unit: Internal overtemperature',
-    'Converter too hot inside: cooling, fan, overload, ambient temperature',
-    'Fan and its elements, ambient temperature. Can be acknowledged when the temperature is 5 K below the limit',
-  ],
-  [
-    'F07011',
-    'Drive: Motor overtemperature',
-    'Motor too hot: KTY84/PT1000: threshold p0605 exceeded or timer p0606 expired; PTC or bimetal: 1650 Ω exceeded or contact open. Causes: overload, high ambient temperature, sensor broken or not connected',
-    'Reduce the load; ambient temperature and motor ventilation; wiring and connection of the PTC or bimetal contact',
-  ],
-  [
-    'A07910',
-    'Drive: Motor overtemperature',
-    'Warning: temperature of the motor or of model 2 above threshold p0604; PTC: 1650 Ω exceeded or contact open',
-    'Motor load, ambient temperature, KTY84/PT1000 sensor, model 2 (p0626…p0628)',
-  ],
-  [
-    'F07801',
-    'Drive: Motor overcurrent',
-    'Permissible motor current exceeded: current limit too low, current controller set incorrectly; U/f: ramp-up time too short or load too high, short circuit or ground fault, motor and power unit currents do not match; switching on to a rotating motor without flying restart (p1200)',
-    'Current limit p0640; U/f: current limiting controller p1340…p1346; increase the ramp p1120 or reduce the load; motor and cables for short circuit and ground fault; star/delta and rating plate data; combination of power unit and motor; flying restart p1200',
-  ],
-  [
-    'F07807',
-    'Drive: Short-circuit/ground fault detected',
-    'Phase-to-phase short circuit or ground fault at the output terminals. r0949: 1–3 short circuit of phases UV/UW/VW, 4 ground fault with overcurrent, 5–7 motor phase U/V/W open, 8 short circuit with hardware trip. Also trips when the line and motor cables are swapped',
-    'Phase-to-phase short circuit at the output; line and motor cables swapped; ground fault; connection of the motor cable. For a ground fault: do not enable the pulses with a rotating motor without flying restart (p1200), increase the de-energizing time p0347 and the pulse suppression delay p1228, disable the monitoring p1901 if necessary',
-  ],
-  [
-    'F07860',
-    'External fault 1',
-    'The condition “external fault 1” is fulfilled: 1/0 edge at p2106',
-    'Remove the cause and acknowledge. See what p2106 is connected to',
-  ],
-  [
-    'F07900',
-    'Drive: Motor blocked',
-    'The motor runs at the torque limit at low speed for a long time; or the speed oscillates and the controller goes to its limit; or the thermal protection of the power unit has reduced the current limit (p0290)',
-    'Motor turns freely; torque limits r1538, r1539; direction enables for the flying restart p1110, p1111; U/f: current limit and ramp-up time p0640, p1120',
-  ],
-  [
-    'F07901',
-    'Drive: Motor overspeed',
-    'Maximum permissible speed exceeded (positive or negative)',
-    'Positive direction: r1084, p1082 if necessary; negative: r1087, p1082. Enable the precontrol of the speed limiting controller (bit 7), increase the hysteresis of the overspeed signal',
-  ],
-  [
-    'F07902',
-    'Drive: Motor stalled',
-    'The motor has been stalled for longer than the set time',
-    'Perform the motor data identification and the rotating measurement (p1900, r3925); check the control range p1755; increase p1120, p1121 and the current p1610, p1611; excitation time p0346; are the cables disconnected (A07929); tolerance p1745; current limit p0640, r0067, r0289',
-  ],
-  [
-    'F01910',
-    'Fieldbus interface setpoint timeout',
-    'Setpoints from the fieldbus interrupted: connection broken, partner switched off; PROFIBUS: master in STOP. Monitoring time p2040 (also p2047 for PROFIBUS)',
-    'Restore the connection and switch the partner on; change p2040 if necessary; PROFIBUS: set the master to RUN, if it happens again check the response monitoring in HW Config; behind a Y-Link the device parameters must have DP alarm mode = DPV1',
-  ],
-  [
-    'F08501',
-    'PROFINET: Setpoint timeout',
-    'Setpoints from PROFINET interrupted: connection broken, controller switched off or in STOP',
-    'Restore the connection and set the controller to RUN; if it happens again, check the update time in the bus configuration',
-  ],
-  [
-    'F01030',
-    'Sign-of-life failure for master control',
-    'During control from a PC (master control) no sign of life came within the monitoring time; control returned to BICO',
-    'Increase the monitoring time on the PC or disable the monitoring: Commissioning → Control panel → Fetch master control. The time must be as short as possible',
-  ],
-  [
-    'A07400',
-    'Drive: DC link voltage maximum controller active',
-    'The Vdc_max controller is active: the ramp-down time was increased automatically to hold the DC link voltage',
-    'If the intervention is not wanted: increase the ramp-down time or disable Vdc_max (p1240 = 0 vector, p1280 = 0 U/f). If the time cannot be changed: braking chopper or regenerative feedback',
-  ],
-  [
-    'A07991',
-    'Drive: Motor data identification activated',
-    'Motor data identification is enabled and will be performed at the next ON command',
-    'No action required: the message goes after a successful identification or with p1900 = 0. With the rotating measurement the parameters cannot be saved until the identification is completed or disabled',
-  ],
-];
 /* Diagnostics, the search routes.
    Route: name, sub, kw (words for the search), dev [ids of DEV], sym [symptoms], tags {tag: caption}, hyp {H: [name, note]},
      base {H: level 0-4}, flow [nodes], end (text after the last step), own: true when no document confirms the route.
@@ -19195,7 +20643,8 @@ function renderLeds() {
 }
 function codes(q) {
   $('dgCodes').innerHTML =
-    FAULTS.filter((f) => norm(f.join(' ')).includes(norm(q.trim())))
+    ERRORS.g120
+      .filter((f) => norm(f.join(' ')).includes(norm(q.trim())))
       .map(
         ([code, name, cause, fix]) =>
           `<details><summary><b>${code}</b> ${esc(name)}</summary><div><p>${esc(cause)}</p><h4>What to do</h4><p>${esc(fix)}</p></div></details>`,
@@ -26694,7 +28143,7 @@ window.pidApp.start();
 <script>
 /* The site as an installed app: opens without a network, takes a new version in the background */
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-  const sw = navigator.serviceWorker, bar = document.getElementById('newVer'), build = 'da609f0152e0';
+  const sw = navigator.serviceWorker, bar = document.getElementById('newVer'), build = '2686d9d7b8c5';
   let checked = Date.now();
   bar.querySelector('button').addEventListener('click', () => location.reload()); /* the inputs are saved, nothing is lost */
   /* The page compares its build with the one that is ready for the next start. The event alone is not enough:

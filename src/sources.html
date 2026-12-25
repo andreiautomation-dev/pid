@@ -71,7 +71,7 @@
         <p>Таблица 9-2: светодиоды IM 153-2.</p></li>
       <li><b>SINAMICS G120, CU240B-2, CU240E-2</b><span>Operating Instructions, 04/2018, A5E34259001B AF, <a href="https://support.industry.siemens.com/cs/ww/en/view/109757230" target="_blank" rel="noopener">SIOS 109757230</a></span>
         <p>8.1: светодиоды. 4.5, 6.5.3, 6.6, 8.6, 9.5: связь, слово управления, неисправности.</p></li>
-      <li><b>SINAMICS G120C List Manual</b><span>List Manual, 02/2023, A5E33840768, <a href="https://support.industry.siemens.com/cs/ww/en/view/109817922" target="_blank" rel="noopener">SIOS 109817922</a></span>
+      <li><b>SINAMICS G120, CU240B-2 и CU240E-2</b><span>List Manual, 02/2023, A5E33839529, <a href="https://support.industry.siemens.com/cs/ww/en/view/109817919" target="_blank" rel="noopener">SIOS 109817919</a></span>
         <p>Коды F и A: причина и что сделать.</p></li>
       <li><b>S7-300 Module data</b><span>Equipment Manual, 05/2022, A5E00105505-AK, <a href="https://support.industry.siemens.com/cs/ww/en/view/8859629" target="_blank" rel="noopener">SIOS 8859629</a></span>
         <p>4.4: дискретные входы. 5.1, 5.3, 5.8: аналоговые входы SM 331.</p></li>
@@ -253,7 +253,7 @@
     <h3>Коды ошибок</h3>
     <ul class="docs">
       <li><b>TIA Portal Information System</b><span>онлайн-справка STEP 7, версия V21.1, 11/2026</span>
-        <p>S7 communication: GET, PUT. Open User Communication: TSEND_C, TRCV_C, TCON, TDISCON, TSEND, TRCV. MODBUS (RTU): Error messages, у прежних блоков MB_COMM_LOAD, MB_MASTER, MB_SLAVE их описания. MODBUS (TCP): MB_CLIENT и MB_SERVER, Parameter STATUS. Extended instructions: Parameter STATUS у RDREC, WRREC и RALRM, а также DPRD_DAT и DPWR_DAT. Для S7-300/400 взяты их отдельные главы. Коды буфера: Functional description of S7-300/400 CPUs, Event class 1–6, 8 и 9.</p></li>
+        <p>S7 communication: GET, PUT. Open User Communication: TSEND_C, TRCV_C, TCON, TDISCON, TSEND, TRCV. MODBUS (RTU): Error messages, у прежних блоков MB_COMM_LOAD, MB_MASTER, MB_SLAVE их описания. MODBUS (TCP): MB_CLIENT и MB_SERVER, Parameter STATUS. Extended instructions: Parameter STATUS у RDREC, WRREC и RALRM, а также DPRD_DAT и DPWR_DAT. Для S7-300/400 взяты их отдельные главы. Буфер S7-300/400: Functional description of S7-300/400 CPUs, Event class 1–6, 8 и 9. Буфер S7-1200/1500: GET_ERR_ID и стартовая информация OB 80, 82, 83, 86, 121 и 122. PID_Compact, PID_3Step, PID_Temp: параметры ErrorBits и Warning.</p></li>
       <li><b>System Software for S7-300/400, System and Standard Functions</b><span>Reference Manual, 05/2010, A5E02789976-01, <a href="https://support.industry.siemens.com/cs/ww/en/view/44240604" target="_blank" rel="noopener">SIOS 44240604</a></span>
         <p>2.1: общие коды RET_VAL от 8x01 до 8x7F, номер параметра вместо x. Глава 1 и 35 (Volume 2/2): события OB и коды буфера, для S7-400H и F-систем только здесь. Где онлайн-справка даёт другой код, показаны оба.</p></li>
       <li><b>S7-400H</b><span>System Manual, 11/2025, A5E00267695-AP, <a href="https://support.industry.siemens.com/cs/ww/en/view/109997299" target="_blank" rel="noopener">SIOS 109997299</a></span>
@@ -262,6 +262,14 @@
         <p>2.1.4 и 2.1.5: статус сигнала, его влияние на блокировки, статусы канальных блоков.</p></li>
       <li><b>S7-1200 Programmable controller</b><span>System Manual, V4.7, 12/2024, A5E02486680-AQ, <a href="https://support.industry.siemens.com/cs/ww/en/view/109977302" target="_blank" rel="noopener">SIOS 109977302</a></span>
         <p>10.12, Table 10-237: на S7-1200 подтверждены общие коды 8x22–8x25, 8x28–8x30 и 8x3A.</p></li>
+      <li><b>SIMATIC Safety, Configuring and Programming V21.1</b><span>онлайн-справка TIA Portal, 11/2026</span>
+        <p>Tags of the F-I/O DB: байт DIAG по битам, пассивация и её снятие.</p></li>
+      <li><b>Manual Collection: ET 200SP, S7-1500/ET 200MP и Fail-safe modules</b><span>онлайн-справка, 11/2026</span>
+        <p>Diagnostic messages: сообщения модулей F-DI, F-DQ, F-AI и F-PM-E. SM 1226: Fault types, causes, and corrective measures. CPU error behavior: сообщения S7-1200 G2.</p></li>
+      <li><b>S7-300, Fail-safe signal modules</b><span>Installation and Operating Manual, 07/2013, A5E00085586-11, <a href="https://support.industry.siemens.com/cs/ww/en/view/19026151" target="_blank" rel="noopener">SIOS 19026151</a></span>
+        <p>Сообщения SM 326 и SM 336: причины и что сделать.</p></li>
+      <li><b>SINAMICS G120, CU240B-2 и CU240E-2</b><span>List Manual, 02/2023, A5E33839529, <a href="https://support.industry.siemens.com/cs/ww/en/view/109817919" target="_blank" rel="noopener">SIOS 109817919</a></span>
+        <p>4.2: причина и что сделать. Взяты частые коды, полный список в руководстве.</p></li>
     </ul>
   </div>
   <div class="card">

@@ -2,24 +2,46 @@
   <h2 class="sr">Коды ошибок</h2>
 
   <div class="card slim">
-    <div class="choices pair" role="group" aria-label="Инструкция">
+    <div class="seg" role="group" aria-label="Раздел">
+      <button type="button" data-part="net">Связь</button>
+      <button type="button" data-part="cpu">Контроллер</button>
+      <button type="button" data-part="loop">Процесс</button>
+    </div>
+    <div class="choices pair" role="group" aria-label="Связь" data-for="part=net">
       <button class="choice" type="button" data-set="s7">PUT, GET</button>
-      <button class="choice" type="button" data-set="ouc">TSEND, TRCV, TCON</button>
+      <button class="choice" type="button" data-set="ouc">TSEND, TRCV</button>
       <button class="choice" type="button" data-set="rtu">Modbus RTU</button>
       <button class="choice" type="button" data-set="tcp">Modbus TCP</button>
       <button class="choice" type="button" data-set="rec">RDREC, WRREC</button>
       <button class="choice" type="button" data-set="ret">RET_VAL</button>
-      <button class="choice" type="button" data-set="buf">Буфер S7-⁠300/400</button>
+    </div>
+    <div class="choices pair" role="group" aria-label="Контроллер" data-for="part=cpu">
+      <button class="choice" type="button" data-set="buf">Буфер 300/400</button>
+      <button class="choice" type="button" data-set="b15">Буфер 1200/1500</button>
+      <button class="choice" type="button" data-set="diag">DIAG F-I/O</button>
+      <button class="choice" type="button" data-set="fmod">F-модули</button>
+    </div>
+    <div class="choices pair" role="group" aria-label="Процесс" data-for="part=loop">
+      <button class="choice" type="button" data-set="pide">PID ErrorBits</button>
+      <button class="choice" type="button" data-set="pidw">PID Warning</button>
+      <button class="choice" type="button" data-set="g120">G120</button>
       <button class="choice" type="button" data-set="apl">Статус APL</button>
     </div>
     <div class="duo">
       <label class="fl wide" for="ecCode"
-        ><b>Код</b><input type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="16" id="ecCode"
+        ><b>Код или слово</b><input type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="30" id="ecCode"
       /></label>
     </div>
     <p class="hint" id="ecSay" role="status"></p>
-    <div class="choices pair" id="ecElse" role="group" aria-label="Инструкция"></div>
+    <div class="choices pair" id="ecElse" role="group" aria-label="Другие группы"></div>
   </div>
 
-  <div class="card slim" id="ecCard"><ul class="errs" id="ecList"></ul></div>
+  <div class="card slim" id="ecCard">
+    <ul class="errs" id="ecList"></ul>
+    <p class="note" data-for="set=b15">В TIA Portal код записан как 16#02:3501. Здесь события, номера которых Siemens публикует в справке, остальные объясняет кнопка Help on event.</p>
+    <p class="note" data-for="set=fmod">У модуля, подключённого через файл GSDML, числа в 16#40 раз больше: 16#05 становится 16#140. Текст сообщения тот же.</p>
+    <p class="note" data-for="set=pide">Ошибки складываются: 16#0000_0003 это 0001 и 0002. ErrorBits сбрасывает фронт на Reset или ErrorAck.</p>
+    <p class="note" data-for="set=pidw">Предупреждения складываются: 16#0000_0005 это 0001 и 0004. 0001, 0004, 0008, 0040, 0100 и 2000 снимаются сами, остальные сбрасывает фронт на Reset или ErrorAck.</p>
+    <p class="note" data-for="set=g120">Текущий код в r2131. Буфер: r0945 код, r0949 значение, r2124 значение предупреждения. Коды даны для CU240B-2 и CU240E-2, у другого CU возможны отличия.</p>
+  </div>
 </section>

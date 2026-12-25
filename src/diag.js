@@ -139,7 +139,8 @@ function renderLeds() {
 }
 function codes(q) {
   $('dgCodes').innerHTML =
-    FAULTS.filter((f) => norm(f.join(' ')).includes(norm(q.trim())))
+    ERRORS.g120
+      .filter((f) => norm(f.join(' ')).includes(norm(q.trim())))
       .map(
         ([code, name, cause, fix]) =>
           `<details><summary><b>${code}</b> ${esc(name)}</summary><div><p>${esc(cause)}</p><h4>Что сделать</h4><p>${esc(fix)}</p></div></details>`,

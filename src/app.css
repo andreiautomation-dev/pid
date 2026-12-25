@@ -2018,8 +2018,8 @@ select.usel {
 .errs li {
   display: grid;
   align-items: first baseline;
-  grid-template-columns: 56px minmax(0, 1fr);
-  gap: 12px;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: 8px;
   padding: 9px 0;
   border-bottom: 1px solid var(--line);
   font-size: 0.93rem;
@@ -2042,6 +2042,13 @@ select.usel {
 .errs b small {
   font-weight: 400;
   font-size: 0.72rem;
+}
+/* ErrorBits have eight digits */
+.errs.long li {
+  grid-template-columns: 80px minmax(0, 1fr);
+}
+.errs.long b {
+  font-size: 0.85rem;
 }
 .errs p {
   overflow-wrap: anywhere;

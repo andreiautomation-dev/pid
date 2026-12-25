@@ -66,14 +66,14 @@
 | `src/sensors.js` | формулы Pt100 (IEC 60751) и термопар (NIST ITS-90, IEC 60584-1) |
 | `src/steam.js` | вода и пар по IAPWS-IF97: `boils`, `pressure`, `water`, `steam`; давление в барах абсолютных |
 | `src/proto.html`, `src/proto.js` | «Протокол», вкладка «Масштабирования»: `solve` считает и черновик, и сохранённые записи; в `pid-proto-saved` лежат только факты |
-| `src/codes.html`, `src/codes.js` | раздел «Коды ошибок»: `digits` приводит введённое к шестнадцатеричному коду, `find` отбирает строки группы |
-| `src/codes_data.js` | коды по группам `ERRORS`: код, инструкция, CPU или OB, значение, что проверить |
+| `src/codes.html`, `src/codes.js` | раздел «Коды ошибок»: `digits` приводит введённое к шестнадцатеричному коду, `sum` раскладывает его на биты, `find` отбирает строки группы по коду или слову |
+| `src/codes_data.js` | коды по группам `ERRORS`: код, инструкция, CPU или OB, значение, что проверить; `ERRORS.g120` показывает и «Диагностика» |
 | `src/nets.html`, `src/nets.js` | раздел «Сети»: `decode` разбирает диагностику slave по блокам, `faultsOf` проверяет имя, `placeOf` и `numberOf` переводят номер Modbus в адрес |
 | `src/dict.html`, `src/dict.js` | раздел «Словарь»: `plain` приводит регистр, ё и дефис к одному виду, `find` ищет сразу на двух языках |
 | `src/dict.txt` | термины `русский\|English\|другие названия, только для поиска`, после пустой строки команды `AWL\|STL\|значение\|meaning`; в сборку попадает без перевода |
 | `src/units.html` | список единиц, общий для «Масштабирования» и «Протокола» |
 | `src/diag.html`, `src/diag.js` | раздел «Диагностика»; таблицы по устройствам лежат в `<template>` |
-| `src/diag_data.js` | состояния светодиодов `ST`, устройства с правилами `DEV`, неисправности G120 `FAULTS` |
+| `src/diag_data.js` | состояния светодиодов `ST`, устройства с правилами `DEV` |
 | `src/diag_routes.js` | маршруты `SCN`: шаги `step`, вопросы `ask`, причины `hyp` с уровнем 0–4 (`base`, ответы меняют его через `set`, `up`, `max`) |
 | `src/train.html`, `src/train.js` | раздел «Тренажёр»: `begin` выбирает причину, которую ещё не нашли, `show` рисует ситуацию целиком из `tr.run` |
 | `src/train_data.js`, `src/train_*.js` | темы с теорией `TOPICS`, ситуации `CASES` по файлу на тему: проверки с минутами, причины с тем, что они меняют в проверках (`find`), путём (`path`) и доказательством (`proof`); новой ситуации нужны только данные и перевод |
@@ -112,7 +112,7 @@ node test/types.js index.html axe.min.js                            # типы �
 node test/wiring.js index.html axe.min.js                           # расключение: рисунок против таблиц из документов
 node test/tools.js index.html axe.min.js                            # расчёты: таблицы стандартов и формулы, записанные заново
 node test/proto.js index.html axe.min.js                            # протокол: ошибка по точкам, сохранение, удаление
-node test/codes.js index.html axe.min.js                            # коды ошибок: отбор по коду, виды записи, соседние группы
+node test/codes.js index.html axe.min.js                            # коды ошибок: отбор по коду, биту и слову, соседние группы
 node test/nets.js index.html axe.min.js                             # сети: телеграммы из руководства, имена, watchdog, Modbus
 node test/dict.js index.html axe.min.js                             # словарь: поиск на двух языках, команды AWL и STL
 node test/diag.js index.html axe.min.js                             # диагностика: каждое правило, каждый ответ маршрутов, поиск
