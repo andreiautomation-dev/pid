@@ -208,6 +208,10 @@ function data() {
     ['ob 86', 'pb-slave'],
     ['имя  устройства', 'pn-device'],
     ['терминатор', 'pb-line'],
+    ['ACK_REI', 'f-passiv'],
+    ['16#48', 'f-passiv'],
+    ['LAN-Sync', 'time-sync'],
+    ['ActionOverflow', 'os-hang'],
   ])
     ok(`поиск «${q}»`, (await found(q)).includes(want), await found(q));
   ok('поиск без ответа', !(await found('ёжик')).length && (await p.isVisible('#dgNone')));

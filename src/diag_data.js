@@ -268,7 +268,7 @@ const DEV = {
     name: 'S7-400H CPU',
     sub: 'CPU 412-3H, 414-4H, 417-4H',
     x: ['x-ob400h'],
-    routes: ['pb-line', 'h-linkup', 'cpu-stop'],
+    routes: ['pb-line', 'h-linkup', 'cpu-stop', 'time-sync'],
     leds: H_LEDS,
     rules: H_RULES,
   },
@@ -277,7 +277,7 @@ const DEV = {
     name: 'S7-400H CPU V6',
     sub: 'CPU 412-5H, 414-5H, 416-5H, 417-5H',
     x: ['x-ob400h'],
-    routes: ['pb-line', 'h-linkup', 'cpu-stop', 'pn-device'],
+    routes: ['pb-line', 'h-linkup', 'cpu-stop', 'pn-device', 'f-passiv', 'time-sync'],
     leds: [
       ...H_LEDS,
       { k: 'BUS5F', c: 'r', d: 'PROFINET', s: ['off', 'on', 'fl'] },
@@ -310,7 +310,7 @@ const DEV = {
     name: 'S7-1200 CPU',
     sub: 'CPU 121x',
     x: ['x-ob1200'],
-    routes: ['cpu-stop', 'modbus'],
+    routes: ['cpu-stop', 'modbus', 'f-passiv'],
     leds: [
       { k: 'STOP/RUN', c: 'g', s: ['off', 'on-y', 'on-g', 'fl-yg'] },
       { k: 'ERROR', c: 'r', s: ['off', 'on-r', 'fl-r'] },
@@ -357,7 +357,7 @@ const DEV = {
     name: 'S7-1500 CPU',
     sub: 'CPU 151x',
     x: ['x-ob1500'],
-    routes: ['cpu-stop', 'pn-device'],
+    routes: ['cpu-stop', 'pn-device', 'f-passiv'],
     leds: [
       { k: 'RUN/STOP', c: 'g', s: ['off', 'on-g', 'on-y', 'fl-y', 'fl-yg'] },
       { k: 'ERROR', c: 'r', s: ['off', 'fl-r'] },

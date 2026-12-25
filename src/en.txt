@@ -12807,3 +12807,843 @@ instead of Gain above if NormPV holds the PV range and NormMV 0…100
 
 PID_Compact, PID_3Step, CONT_C. Дополнительно онлайн-справка TIA Portal V21: Description of PID_Compact V3 (форма регулятора, единицы), Static tags of PID_Compact (Gain, Ti, Td, InvertControl), Input parameter CONT_C, How CONT_C works (PV_PER, PV_FAC).
 PID_Compact, PID_3Step, CONT_C. Also the online help of TIA Portal V21: Description of PID_Compact V3 (form of the controller, units), Static tags of PID_Compact (Gain, Ti, Td, InvertControl), Input parameter CONT_C, How CONT_C works (PV_PER, PV_FAC).
+
+Пассивация F-каналов
+Passivation of F channels
+
+F-канал или весь F-модуль выдаёт подстановочное значение, QBAD = 1
+An F channel or a whole F module gives a fail-safe value, QBAD = 1
+
+f-система safety failsafe f-i/o profisafe passivation reintegration реинтеграция квитирование ack_req ack_rei ack_nec ack_gl ack_op pass_on pass_out qbad diag quality s7 f systems step 7 safety f_ch_di f_ch_ai f_ps_12 79e3 79e4 79e5 discrepancy sis паз
+f-system safety failsafe f-i/o profisafe passivation reintegration acknowledgment ack_req ack_rei ack_nec ack_gl ack_op pass_on pass_out qbad diag quality s7 f systems step 7 safety f_ch_di f_ch_ai f_ps_12 79e3 79e4 79e5 discrepancy sis esd
+
+F-вход в программе равен 0 при замкнутом датчике, или F-выход не включается по команде.
+The F input is 0 in the program although the sensor contact is closed, or the F output does not switch on.
+
+QBAD = 1, в Diagnostic Buffer F-CPU есть записи о пассивации F-I/O или каналов.
+QBAD = 1, the Diagnostic Buffer of the F-CPU has entries about passivated F-I/O or channels.
+
+Неисправность устранена, а канал в работу не вернулся.
+The fault is cleared, but the channel has not come back.
+
+Связь PROFIsafe
+PROFIsafe communication
+
+Обрыв или помехи на PROFIBUS или PROFINET, отказ станции, мало F-monitoring time
+Break or interference on PROFIBUS or PROFINET, station failure, F-monitoring time too short
+
+Канал
+Channel
+
+Обрыв, короткое замыкание, расхождение двух датчиков (discrepancy error)
+Wire break, short circuit, difference between two sensors (discrepancy error)
+
+F-модуль
+F module
+
+Снят, без питания 24 В или неисправен
+Removed, without 24 V supply or defective
+
+Нет квитирования
+No acknowledgment
+
+Ошибка уже устранена: ACK_REQ = 1 ждёт фронта на ACK_REI
+The fault is already cleared: ACK_REQ = 1 waits for an edge at ACK_REI
+
+Пассивация из программы
+Passivation by the program
+
+PASS_ON = 1 от логики или от группы, где пассивирован другой F-I/O
+PASS_ON = 1 from the logic or from a group in which another F-I/O is passivated
+
+Параметры F-I/O
+Parameters of the F-I/O
+
+Адрес PROFIsafe в модуле и в проекте разный, изменения не загружены
+The PROFIsafe address in the module differs from the project, changes are not downloaded
+
+Пассивация — штатная реакция F-системы: вместо значений процесса идут подстановочные. Обход и симуляция канала — только по процедуре объекта.
+Passivation is the normal reaction of the F system: fail-safe values are used instead of process values. Bypass or simulate a channel only by the site procedure.
+
+До квитирования убедиться, что причина устранена, а включение выходов и пуск оборудования безопасны.
+Before the acknowledgment make sure that the cause is cleared and that switching the outputs on and starting the equipment is safe.
+
+Сигнал на ACK_REI должен подавать человек: формировать его автоматически нельзя. ACK_NEC = 0 допустимо только там, где автоматический возврат разрешён по условиям безопасности.
+The signal at ACK_REI must come from a person: it must not be generated automatically. ACK_NEC = 0 is allowed only where an automatic return is permitted by the safety conditions.
+
+Программу безопасности и F-параметры менять только по процедуре изменений, с проверкой и приёмкой.
+Change the safety program and the F parameters only by the change procedure, with a check and acceptance.
+
+Что пассивировано: один канал, весь модуль, вся станция или группа F-I/O. Если вся станция — сначала смотреть связь и питание.
+What is passivated: one channel, the whole module, the whole station or a group of F-I/O. If it is the whole station, look at the communication and the supply first.
+
+Diagnostic Buffer F-CPU. У S7-400: 16#79E3 — входной канал пассивирован, 16#79E4 — выходной, 16#79E5 — весь F-I/O; 16#78E3…16#78E5 — пассивация снята.
+Diagnostic Buffer of the F-CPU. S7-400: 16#79E3 is a passivated input channel, 16#79E4 an output channel, 16#79E5 the whole F-I/O; 16#78E3…16#78E5 mean that the passivation is cleared.
+
+Светодиоды F-модуля и интерфейсного модуля станции: SF, BF, DIAG.
+LEDs of the F module and of the interface module of the station: SF, BF, DIAG.
+
+Значение DIAG записать до квитирования.
+Write down the value of DIAG before the acknowledgment.
+
+Система
+System
+
+Какая F-система?
+Which F system?
+
+Прочитать F-блоки в CFC
+Read the F blocks in CFC
+
+F-channel driver (F_CH_…): QBAD = 1 — значение процесса недостоверно. QUALITY: 16#80 — норма, 16#48 — подстановочное значение, 16#60 — симуляция, 16#00 — F-STOP.
+F-channel driver (F_CH_…): QBAD = 1 means that the process value is invalid. QUALITY: 16#80 is valid, 16#48 a fail-safe value, 16#60 simulation, 16#00 F-STOP.
+
+PASS_OUT = 1 — ошибка канала, модуля или связи либо пуск F-системы. QBAD = 1 при PASS_OUT = 0 — пассивация пришла через PASS_ON.
+PASS_OUT = 1 is a fault of the channel, the module or the communication, or an F-startup. QBAD = 1 with PASS_OUT = 0: the passivation came through PASS_ON.
+
+ACK_REQ = 1 — ошибка устранена, нужно квитирование.
+ACK_REQ = 1: the fault is cleared, an acknowledgment is required.
+
+F_CH_DI: QMODF и QMODF_R — модуль снят или неисправен, DISCF и DISCF_R — расхождение резервированных каналов.
+F_CH_DI: QMODF and QMODF_R mean that the module is removed or faulty, DISCF and DISCF_R a discrepancy of the redundant channels.
+
+F-module driver (F_PS_…) в системной схеме @F_(x): PROFISAFE = 1 — ошибка связи, DIAG — её причина. Блок создан при компиляции, менять его нельзя.
+F-module driver (F_PS_…) in the system chart @F_(x): PROFISAFE = 1 is a communication error, DIAG its cause. The block is inserted by the compilation and must not be changed.
+
+Прочитать F-I/O DB модуля
+Read the F-I/O DB of the module
+
+QBAD = 1 — выдаются подстановочные значения, ACK_REQ = 1 — нужно квитирование, DIAG — причина.
+QBAD = 1: fail-safe values are output, ACK_REQ = 1: an acknowledgment is required, DIAG: the cause.
+
+S7-1200F и S7-1500F, F-I/O с профилем RIOforFA-Safety: при ошибке одного канала и поканальной пассивации QBAD и PASS_OUT не меняются. Смотреть value status канала: 0 — подстановочное значение.
+S7-1200F and S7-1500F, F-I/O with the RIOforFA-Safety profile: with channel-granular passivation QBAD and PASS_OUT do not change after a fault of one channel. Look at the value status of the channel: 0 is a fail-safe value.
+
+DISABLED = 1 — F-I/O отключён программой через DISABLE.
+DISABLED = 1: the program has deactivated the F-I/O with DISABLE.
+
+Биты DIAG хранятся до квитирования или автоматической реинтеграции.
+The DIAG bits are kept until the acknowledgment or the automatic reintegration.
+
+Что показывает DIAG?
+What does DIAG show?
+
+Младший байт DIAG этого модуля.
+The low byte of DIAG of this module.
+
+Бит 0, 2, 4, 5 или 6
+Bit 0, 2, 4, 5 or 6
+
+Искать ошибку связи PROFIsafe
+Look for a PROFIsafe communication error
+
+Бит 0 — тайм-аут у F-I/O, бит 4 — тайм-аут у F-системы; бит 2 — CRC или порядковый номер у F-I/O, бит 5 — порядковый номер, бит 6 — CRC у F-системы.
+Bit 0 is a timeout detected by the F-I/O, bit 4 a timeout detected by the F system; bit 2 is a CRC or sequence number error detected by the F-I/O, bit 5 a sequence number error, bit 6 a CRC error detected by the F system.
+
+Проверить линию PROFIBUS или PROFINET до станции, источники помех и буфер диагностики F-I/O.
+Check the PROFIBUS or PROFINET line to the station, sources of interference and the diagnostic buffer of the F-I/O.
+
+F-monitoring time может быть мало. Больше время — дольше реакция F-системы, поэтому значение согласовать с ответственным за безопасность.
+The F-monitoring time may be too short. A longer time makes the reaction of the F system slower, so agree the value with the person responsible for safety.
+
+После изменения параметров скомпилировать и загрузить HW Config, затем скомпилировать программу безопасности.
+After a parameter change compile and download HW Config, then compile the safety program.
+
+Связь есть, а ошибка остаётся: по согласованию снять и подать питание F-I/O, затем заменить модуль.
+The communication works but the fault stays: with approval switch the supply of the F-I/O off and on, then replace the module.
+
+После ошибки связи квитирование нужно всегда, даже при ACK_NEC = 0.
+A communication error always needs an acknowledgment, even with ACK_NEC = 0.
+
+Бит 1
+Bit 1
+
+Искать ошибку канала или модуля
+Look for a fault of the channel or the module
+
+Диагностика модуля: STEP 7 — HW Config > Station > Open Online > Module Information, TIA Portal — Online & diagnostics. В ней канал и причина: обрыв, короткое замыкание, перегрузка, discrepancy error.
+Diagnostics of the module: STEP 7: HW Config > Station > Open Online > Module Information, TIA Portal: Online & diagnostics. It names the channel and the cause: wire break, short circuit, overload, discrepancy error.
+
+Датчик и цепь: клеммы, питание датчика, кабель. У пары датчиков 1oo2 проверить, переключаются ли оба за время discrepancy time.
+Sensor and circuit: terminals, sensor supply, cable. For a 1oo2 pair check that both sensors switch within the discrepancy time.
+
+Резервированные F-I/O в S7 F Systems: расхождение показывают DISCF и DISCF_R, на Q и QBAD оно не влияет.
+Redundant F-I/O in S7 F Systems: DISCF and DISCF_R show the discrepancy, it does not affect Q and QBAD.
+
+F-выходы: после ремонта квитирование иногда возможно только через несколько минут, когда модуль закончит тест выходов.
+F outputs: after the repair the acknowledgment is sometimes possible only after several minutes, when the module has finished the output test.
+
+Бит 7
+Bit 7
+
+Проверить адрес PROFIsafe
+Check the PROFIsafe address
+
+Бит 7 — ошибка адресации, есть только у S7-1200F и S7-1500F.
+Bit 7 is an addressing error, only S7-1200F and S7-1500F have it.
+
+Сравнить F-source address и F-destination address в проекте и в модуле, назначить заново: Assign PROFIsafe address.
+Compare the F-source address and the F-destination address in the project and in the module, assign them again: Assign PROFIsafe address.
+
+Ошибка осталась: обратиться в Siemens Service & Support.
+The fault stays: contact Siemens Service & Support.
+
+Искать PASS_ON и группу
+Look for PASS_ON and the group
+
+PASS_ON = 1: найти, что его включает, логика или группа.
+PASS_ON = 1: find what sets it, the logic or a group.
+
+Группа: PASS_OUT всех F-I/O через OR подан на PASS_ON каждого. Искать F-I/O, у которого PASS_OUT = 1: причина в нём, остальные вернутся вместе с ним.
+Group: PASS_OUT of all F-I/O goes through an OR to PASS_ON of each. Find the F-I/O with PASS_OUT = 1: the cause is there, the others come back together with it.
+
+F-I/O с профилем RIOforFA-Safety у S7-1200F и S7-1500F бит 1 не ставит: смотреть value status и диагностику модуля.
+F-I/O with the RIOforFA-Safety profile does not set bit 1 with S7-1200F and S7-1500F: look at the value status and the diagnostics of the module.
+
+После пуска F-CPU каналы пассивированы, пока не установится связь с F-I/O.
+After a startup of the F-CPU the channels are passivated until the communication with the F-I/O is established.
+
+Чему равен ACK_REQ?
+What is the value of ACK_REQ?
+
+Квитировать
+Acknowledge
+
+Причина найдена, пуск оборудования безопасен, оператор и технолог предупреждены.
+The cause is found, starting the equipment is safe, the operator and the process engineer are informed.
+
+Подать фронт 0 → 1 на ACK_REI: в S7 F Systems у F-channel driver, в STEP 7 Safety в F-I/O DB. Все F-I/O одной F-runtime group в STEP 7 Safety квитирует инструкция ACK_GL.
+Give an edge 0 → 1 at ACK_REI: in S7 F Systems at the F-channel driver, in STEP 7 Safety in the F-I/O DB. In STEP 7 Safety the instruction ACK_GL acknowledges all F-I/O of one F-runtime group.
+
+Со станции оператора: в S7 F Systems функция Fail-safe acknowledgment, в STEP 7 Safety инструкция ACK_OP: сначала значение 6, затем 9 (S7-300F, S7-400F) или ACK_ID (S7-1200F, S7-1500F).
+From the operator station: in S7 F Systems the function Fail-safe acknowledgment, in STEP 7 Safety the instruction ACK_OP: first the value 6, then 9 (S7-300F, S7-400F) or ACK_ID (S7-1200F, S7-1500F).
+
+Резервированные F-I/O в S7 F Systems: квитирование нужно и тогда, когда отказал только один модуль из двух.
+Redundant F-I/O in S7 F Systems: an acknowledgment is required even if only one module of the two has failed.
+
+Кнопка квитирования подключена к самому пассивированному F-I/O: сигнал с неё не дойдёт. Тогда квитировать со станции оператора, иначе поможет только переход F-CPU STOP > RUN.
+The acknowledgment button is connected to the passivated F-I/O itself: its signal does not arrive. Then acknowledge from the operator station, otherwise only a STOP > RUN transition of the F-CPU helps.
+
+Причина ещё действует
+The cause is still there
+
+ACK_REQ = 0 при QBAD = 1: ошибка не устранена или пассивация идёт от PASS_ON. После снятия PASS_ON квитирование не нужно.
+ACK_REQ = 0 with QBAD = 1: the fault is not cleared or the passivation comes from PASS_ON. After PASS_ON is reset no acknowledgment is needed.
+
+У F-выходов ACK_REQ может появиться через несколько минут после ремонта.
+For F outputs ACK_REQ can appear several minutes after the repair.
+
+Когда появилось
+When it appeared
+
+Когда появилась пассивация?
+When did the passivation appear?
+
+После замены модуля
+After a module was replaced
+
+Проверить новый модуль
+Check the new module
+
+Замена F-модуля в работе может вызвать ошибку связи. После неё нужно квитирование.
+Replacing an F module in operation can cause a communication error. It then needs an acknowledgment.
+
+Модуль с DIP-переключателем (например, ET 200iSP): F-destination address из проекта выставить до установки.
+A module with a DIP switch (for example ET 200iSP): set the F-destination address of the project before the installation.
+
+ET 200SP, ET 200SP HA, S7-1500/ET 200MP: адрес хранит electronic coding element, после замены модуля назначать его заново не нужно. Заменён сам coding element — назначить: Assign PROFIsafe address.
+ET 200SP, ET 200SP HA, S7-1500/ET 200MP: the electronic coding element keeps the address, it need not be assigned again after the module is replaced. If the coding element itself was replaced, assign it: Assign PROFIsafe address.
+
+S7-1200F: адрес назначается при загрузке конфигурации.
+S7-1200F: the address is assigned when the configuration is downloaded.
+
+Article number модуля совпадает с проектом.
+The article number of the module is the same as in the project.
+
+После загрузки или STOP
+After a download or STOP
+
+Проверить загрузку и пуск
+Check the download and the startup
+
+Загружены и конфигурация, и программа безопасности; collective signature online и offline совпадает.
+Both the configuration and the safety program are downloaded; the collective signature is the same online and offline.
+
+После пуска F-система реинтегрирует F-I/O сама. Если связь с F-I/O устанавливалась дольше F-monitoring time, нужно квитирование.
+After a startup the F system reintegrates the F-I/O by itself. If the communication with the F-I/O took longer than the F-monitoring time to establish, an acknowledgment is required.
+
+Появляется и проходит
+Comes and goes
+
+Искать кратковременную причину
+Look for a short cause
+
+Сопоставить время записей в буфере с включением приводов, сваркой, переключением питания.
+Compare the time of the buffer entries with starting drives, welding, switching of the supply.
+
+Провал питания F-I/O короче F-monitoring time: возврат может быть автоматическим даже при ACK_NEC = 1. Если это недопустимо, нужна защита от пуска по QBAD или PASS_OUT.
+A supply dip of the F-I/O shorter than the F-monitoring time: the return can be automatic even with ACK_NEC = 1. If this is not permitted, a startup protection with QBAD or PASS_OUT is needed.
+
+PROFIBUS: терминаторы, штекеры, экраны. PROFINET: ошибки портов коммутатора.
+PROFIBUS: terminators, connectors, shields. PROFINET: port errors of the switch.
+
+Проверка после реинтеграции
+Check after the reintegration
+
+QBAD = 0 и ACK_REQ = 0; QUALITY = 16#80 в S7 F Systems, value status = 1 у S7-1200F и S7-1500F.
+QBAD = 0 and ACK_REQ = 0; QUALITY = 16#80 in S7 F Systems, value status = 1 with S7-1200F and S7-1500F.
+
+Значение в программе совпадает с датчиком, выход отрабатывает команду.
+The value in the program agrees with the sensor, the output follows the command.
+
+Симуляция (SIM_ON) и временные обходы сняты.
+Simulation (SIM_ON) and temporary bypasses are removed.
+
+В Diagnostic Buffer есть запись о снятии пассивации, новых записей нет.
+The Diagnostic Buffer has an entry that the passivation is cleared and no new entries.
+
+Support Request в Siemens: буфер F-CPU, значение DIAG, article number F-модуля, версия S7 F Systems или STEP 7 Safety, F-monitoring time.
+Support Request to Siemens: buffer of the F-CPU, value of DIAG, article number of the F module, version of S7 F Systems or STEP 7 Safety, F-monitoring time.
+
+Время S7-400H и OS не совпадает
+The time of S7-400H and OS differs
+
+Часы контроллера, OS-серверов и клиентов расходятся, сообщения идут с неверным временем
+The clocks of the controller, the OS servers and the clients drift apart, messages have a wrong time
+
+pcs 7 часы синхронизация time synchronization sync master slave simatic mode ntp utc lan-sync timesync w32tm cp 443-1 cp 1623 cp 1628 bce ob 87 35d3 dcf77 gps siclock летнее время часовой пояс
+pcs 7 clock clocks synchronization time synchronization sync master slave simatic mode ntp utc lan-sync timesync w32tm cp 443-1 cp 1623 cp 1628 bce ob 87 35d3 dcf77 gps siclock daylight saving summer time zone
+
+Время в сообщениях и архивах OS не совпадает с временем AS.
+The time in the messages and archives of the OS differs from the time of the AS.
+
+На OS-серверах и клиентах разное время.
+The OS servers and clients have different times.
+
+В списке сообщений LAN-Sync: Time synchronization with PC … is disturbed.
+The message list has LAN-Sync: Time synchronization with PC … is disturbed.
+
+Часовой пояс и UTC
+Time zone and UTC
+
+Разница ровно на целые часы: PLC clock setting, отображение времени, летнее время
+The difference is exactly whole hours: PLC clock setting, time display, daylight saving time
+
+Нет активного мастера
+No active master
+
+Все OS-серверы в состоянии Slave, или центральные часы не работают
+All OS servers have the state Slave, or the central clock does not work
+
+Кадры времени не доходят до AS
+Time frames do not reach the AS
+
+Не та точка доступа на OS, CP или порт CPU не принимает время, обрыв сети
+Wrong access point on the OS, the CP or the CPU port does not receive the time, network break
+
+Часы CPU
+Clock of the CPU
+
+В HW Config у CPU, CP или порта не тот тип синхронизации
+Wrong synchronization type of the CPU, the CP or the port in HW Config
+
+Два источника времени
+Two time sources
+
+Второй мастер в той же сети, кадры из чужой сети
+A second master in the same network, frames from another network
+
+Windows и клиенты
+Windows and clients
+
+Клиент OS берёт время не от своего сервера, служба Windows Time не синхронизирована
+The OS client does not take the time from its own server, the Windows Time service is not synchronized
+
+Часы OS в работе вручную не переводить: скачок больше 5 с навсегда переводит компьютер-мастер в slave, а в архивах появляется разрыв.
+Do not change the clock of an OS in operation by hand: a jump of more than 5 s turns the master computer into a slave for good, and the archives get a gap.
+
+S7-400H в RUN: на вкладке Diagnostics/Clock меняется только correction factor. Режим синхронизации CPU меняется только в останов.
+S7-400H in RUN: only the correction factor can be changed on the Diagnostics/Clock tab. The synchronization mode of the CPU is changed only in a shutdown.
+
+Перевод часов на работающей установке согласовать с технологом: время нужно партиям, отчётам и разбору сообщений.
+Agree a clock change on a running plant with the process engineer: batches, reports and the analysis of messages need the time.
+
+Измерить разницу
+Measure the difference
+
+В одну минуту записать время CPU (SIMATIC Manager, меню PLC, Set Time of Day, только смотреть), обоих OS-серверов, клиента и центральных часов.
+Within one minute write down the time of the CPU (SIMATIC Manager, menu PLC, Set Time of Day, only look), of both OS servers, of a client and of the central clock.
+
+PCS 7 внутри считает в UTC, местное время только на экране. Часы AS в UTC отличаются от местных на смещение пояса: это норма.
+PCS 7 works in UTC inside, the local time is only on the screen. The clock of an AS in UTC differs from the local time by the time zone offset: this is normal.
+
+Состояние синхронизации на OS-сервере: теги @TimeSyncDevice1State и @TimeSyncDevice2State. Active master должен быть один, у второго сервера Standby master.
+Synchronization state on the OS server: the tags @TimeSyncDevice1State and @TimeSyncDevice2State. There must be one Active master, the second server is Standby master.
+
+Diagnostic Buffer CPU: 16#35D3 (OB 87) — CPU не может отправить кадры времени.
+Diagnostic Buffer of the CPU: 16#35D3 (OB 87) means that the CPU cannot send time frames.
+
+Разница
+Difference
+
+Какая разница?
+What is the difference?
+
+Ровно на целые часы
+Exactly whole hours
+
+Проверить UTC и часовой пояс
+Check UTC and the time zone
+
+Windows на всех станциях PCS 7: одинаковый часовой пояс, автоматический переход на летнее время включён.
+Windows on all PCS 7 stations: the same time zone, the automatic change to daylight saving time is on.
+
+CP 443-1 или порт CPU в режиме NTP: часовой пояс GMT (Dublin, Edinburgh, Lisbon, London), чтобы CPU шёл по UTC.
+CP 443-1 or the CPU port in NTP mode: time zone GMT (Dublin, Edinburgh, Lisbon, London), so that the CPU runs in UTC.
+
+Секунды или минуты, растёт
+Seconds or minutes, growing
+
+Время скачет
+The time jumps
+
+Искать второй источник времени
+Look for a second time source
+
+В одной сети только один активный мастер времени: центральные часы или один OS-сервер.
+Only one active time master in one network: the central clock or one OS server.
+
+Проверить, у кого включена отправка времени: центральные часы, OS-серверы, другие AS и CP.
+Check which devices send the time: the central clock, OS servers, other AS and CPs.
+
+Кадры времени из чужих сетей закрыть на роутере или на порту коммутатора.
+Block time frames from other networks at the router or at the port of the switch.
+
+H-AS на резервированной plant bus, по два CP 443-1 у каждого CPU: приём времени включён у одного CP на каждой шине, у остальных двух выключен.
+H-AS on a redundant plant bus, two CP 443-1 per CPU: one CP on each bus receives the time, the other two have it switched off.
+
+У кого неверно
+Which one is wrong
+
+У кого неверное время?
+Which clock is wrong?
+
+Только у AS
+Only the AS
+
+Проверить отправку с OS-сервера
+Check that the OS server sends the time
+
+WinCC Explorer > Time Synchronization: включено Synchronization via System Bus (Master, Slave), Access point 1 — сетевая карта plant bus, выбрано Master.
+WinCC Explorer > Time Synchronization: Synchronization via System Bus (Master, Slave) is on, Access point 1 is the network adapter of the plant bus, Master is selected.
+
+Для H-AS или больше 8 AS в OS-сервере нужен CP 1623 или CP 1628. BCE подходит до 8 AS.
+For an H-AS or more than 8 AS the OS server needs a CP 1623 or CP 1628. BCE is enough for up to 8 AS.
+
+OS-сервер отправляет только кадры SIMATIC mode. CPU, встроенный порт которого умеет только NTP, от него время не получит.
+The OS server sends only SIMATIC mode frames. A CPU whose integrated port knows only NTP does not get the time from it.
+
+Приём времени
+Receiving the time
+
+Через что AS получает время?
+How does the AS receive the time?
+
+Проверить CP 443-1 и CPU в HW Config
+Check CP 443-1 and the CPU in HW Config
+
+CP 443-1, SIMATIC mode: Apply time in CP and forward и From LAN.
+CP 443-1, SIMATIC mode: Apply time in CP and forward and From LAN.
+
+CP 443-1, NTP mode: адреса серверов, пояс GMT, включено Forward time to station.
+CP 443-1, NTP mode: server addresses, time zone GMT, Forward time to station is on.
+
+CPU, вкладка Diagnostics/Clock, синхронизация в AS: As slave.
+CPU, Diagnostics/Clock tab, synchronization in the AS: As slave.
+
+PROFIBUS DP: интерфейс CPU As master, интервал 10 с.
+PROFIBUS DP: the interface of the CPU As master, interval 10 s.
+
+Порт PROFINET CPU
+PROFINET port of the CPU
+
+Проверить CPU в HW Config
+Check the CPU in HW Config
+
+SIMATIC mode на встроенном порту есть у H-CPU с firmware от V6 и у обычных CPU от V7.
+The integrated port has SIMATIC mode in H-CPUs with firmware V6 or higher and in other CPUs from V7.
+
+PN-IO, вкладка Time synchronization: SIMATIC mode, As slave.
+PN-IO, Time synchronization tab: SIMATIC mode, As slave.
+
+Или NTP mode: адреса серверов, пояс GMT, интервал 10 с.
+Or NTP mode: server addresses, time zone GMT, interval 10 s.
+
+CPU, вкладка Diagnostics/Clock, синхронизация в AS: As master, интервал 10 с.
+CPU, Diagnostics/Clock tab, synchronization in the AS: As master, interval 10 s.
+
+У OS-сервера
+An OS server
+
+Найти мастера времени
+Find the time master
+
+Мастером становится первый запущенный OS-сервер, который не получает чужих кадров. Резервный сервер (stby) активным мастером быть не может.
+The first started OS server that receives no frames of others becomes the master. The standby server (stby) cannot be the active master.
+
+Если мастер замолчал, другой OS-сервер берёт его роль сам.
+If the master is silent, another OS server takes over its role by itself.
+
+Сообщение Time synchronization has been permanently switched to slave: был скачок больше 5 с, перезапуск не поможет. WinCC Explorer > Time Synchronization > General Settings: снять Deactivate time synchronization, закрыть диалог и проект, запустить Runtime.
+The message Time synchronization has been permanently switched to slave: there was a jump of more than 5 s, a restart does not help. WinCC Explorer > Time Synchronization > General Settings: clear Deactivate time synchronization, close the dialog and the project, start Runtime.
+
+Центральные часы: питание, антенна, контакт сигнализации.
+Central clock: supply, antenna, alarm contact.
+
+У клиента OS
+An OS client
+
+Проверить источник времени клиента
+Check the time source of the client
+
+Рабочая группа: клиент получает время от OS-сервера. Домен Windows: от контроллера домена через службу Windows Time.
+Workgroup: the client gets the time from the OS server. Windows domain: from the domain controller through the Windows Time service.
+
+Разница с сервером: команда w32tm /stripchart /computer:SERVER, вместо SERVER имя или IP-адрес.
+Difference to the server: the command w32tm /stripchart /computer:SERVER, with the name or IP address instead of SERVER.
+
+WinCC Explorer > Time Synchronization: Synchronization via Terminal Bus (Slave), в Computer 1 и Computer 2 указаны нужные компьютеры.
+WinCC Explorer > Time Synchronization: Synchronization via Terminal Bus (Slave), Computer 1 and Computer 2 name the right computers.
+
+У всех одинаково
+All in the same way
+
+Проверить центральные часы
+Check the central clock
+
+Система идёт по одному мастеру, но сам мастер не получает точного времени.
+The system follows one master, but the master itself does not get the exact time.
+
+Центральные часы: антенна DCF77 или GPS, контакт сигнализации, сеть до мастера.
+Central clock: DCF77 or GPS antenna, alarm contact, network to the master.
+
+Центральных часов нет: время задаёт OS-сервер, его часы уходят вместе со всей системой.
+No central clock: the OS server sets the time, its clock drifts together with the whole system.
+
+После ремонта разницу до 5 с система убирает плавно, больше 5 с — сразу скачком. Момент выбрать вместе с технологом.
+After the repair the system removes a difference of up to 5 s smoothly, above 5 s at once in a jump. Choose the moment together with the process engineer.
+
+Критерий: один Active master, разница AS и OS за сутки не растёт, новых сообщений LAN-Sync нет.
+Criterion: one Active master, the difference between AS and OS does not grow in a day, no new LAN-Sync messages.
+
+Support Request в Siemens: схема сети с источником времени, HW Config, версия PCS 7, firmware CPU и CP, сообщения LAN-Sync.
+Support Request to Siemens: network diagram with the time source, HW Config, PCS 7 version, firmware of the CPU and CP, LAN-Sync messages.
+
+Зависла станция оператора
+The operator station hangs
+
+OS или WinCC не реагирует на оператора или отвечает с большой задержкой
+OS or WinCC does not react to the operator or answers with a long delay
+
+wincc pcs 7 os клиент сервер runtime завис зависание тормозит freeze hang скрипт script vbs c action apdiag redundancy резервирование антивирус память процессор 1007000 1012240 1012351 1012352 health check
+wincc pcs 7 os client server runtime frozen slow freeze hang script vbs c action apdiag redundancy antivirus memory processor 1007000 1012240 1012351 1012352 health check
+
+Экран не реагирует на мышь и клавиатуру или отвечает с большой задержкой.
+The screen does not react to the mouse and the keyboard or answers with a long delay.
+
+Время на экране стоит, кадры и faceplate не открываются.
+The time on the screen stands still, pictures and faceplates do not open.
+
+Клиенты сами перешли на другой OS-сервер, или станция перезагрузилась.
+The clients have switched to the other OS server by themselves, or the station has restarted.
+
+Скрипты
+Scripts
+
+Очередь действий растёт: слишком короткий цикл, ожидание или открытый диалог внутри действия
+The queue of actions grows: the cycle is too short, an action waits or keeps a dialog open
+
+Приложение WinCC
+WinCC application
+
+Отказало одно из приложений Runtime: сервер получает состояние Fault
+One of the Runtime applications has failed: the server gets the state Fault
+
+OS-сервер или связь с ним
+The OS server or the link to it
+
+Сервер недоступен, обрыв terminal bus, нарушено резервирование
+The server is not available, the terminal bus is broken, the redundancy is disturbed
+
+Windows и другие программы
+Windows and other programs
+
+Проверка антивирусом, обновление, резервное копирование, мало памяти или места на диске
+Virus scan, update, backup, too little memory or disk space
+
+Поток сообщений
+Flood of messages
+
+Дребезг сигнала или отказ узла: сообщений больше, чем станция успевает обработать
+A chattering signal or a failed node: more messages than the station can process
+
+Компьютер
+Computer
+
+Диск, память, перегрев, монитор, KVM, мышь и клавиатура
+Disk, memory, overheating, monitor, KVM, mouse and keyboard
+
+Оператор переходит на другую станцию. Другой станции нет — местное управление по процедуре объекта.
+The operator moves to another station. If there is none: local control by the site procedure.
+
+Контроллер при зависшей OS продолжает работать: регулирование и блокировки идут в AS.
+The controller keeps working while the OS hangs: control and interlocks run in the AS.
+
+OS-серверы перезапускать только по одному, когда второй в работе и клиенты на нём.
+Restart OS servers only one at a time, when the other one is in operation and the clients are on it.
+
+Питание кнопкой не снимать, пока возможен обычный перезапуск: можно повредить архивы.
+Do not switch the power off with the button while a normal restart is possible: the archives can be damaged.
+
+Зафиксировать картину до перезапуска
+Record the picture before a restart
+
+Точное время, открытый кадр, последнее действие оператора, фото экрана.
+Exact time, open picture, last action of the operator, a photo of the screen.
+
+Состояние серверов в обзорной области OS: зелёный — исправен, красный — неисправен, жёлтый — неисправен и нарушено резервирование.
+State of the servers in the overview area of the OS: green is OK, red is faulty, yellow is faulty with disrupted redundancy.
+
+Работают ли другие клиенты того же сервера.
+Whether the other clients of the same server work.
+
+Диспетчер задач Windows, если доступен: процессор, память, какой процесс не отвечает.
+Windows Task Manager, if available: processor, memory, which process does not respond.
+
+Скопировать журналы Windows и папку Diagnose установки WinCC (WinCC_Sys_xx.log, WinCC_SStart_xx.log).
+Copy the Windows logs and the Diagnose folder of the WinCC installation (WinCC_Sys_xx.log, WinCC_SStart_xx.log).
+
+Что зависло
+What hangs
+
+Что зависло?
+What hangs?
+
+Один клиент OS
+One OS client
+
+Проверить этот клиент
+Check this client
+
+Процессор, память, место на диске, лишние программы.
+Processor, memory, disk space, unneeded programs.
+
+Монитор, KVM, мышь и клавиатура: подключить напрямую к компьютеру.
+Monitor, KVM, mouse and keyboard: connect them directly to the computer.
+
+Terminal bus: link на сетевой карте, ping до обоих OS-серверов.
+Terminal bus: link at the network adapter, ping to both OS servers.
+
+Нет значка состояния сервера: в списке автозапуска клиента нет CCEmergencyWatchRTServer.exe или не загружены данные сервера.
+No icon of the server state: CCEmergencyWatchRTServer.exe is missing in the startup list of the client or the server data are not loaded.
+
+Несколько клиентов сразу
+Several clients at once
+
+Проверить OS-серверы и terminal bus
+Check the OS servers and the terminal bus
+
+Тег @RedundantServerState на обоих серверах: Fault — причина на этом сервере.
+Tag @RedundantServerState on both servers: Fault means that the cause is on this server.
+
+Клиент сам переходит на второй сервер, если preferred server отказал или пропала сеть, и возвращается, когда тот снова доступен.
+A client switches to the second server by itself if the preferred server has failed or the network is interrupted, and returns when it is available again.
+
+Коммутаторы terminal bus: питание, link, журнал ошибок портов.
+Switches of the terminal bus: supply, link, log of port errors.
+
+OS-сервер
+OS server
+
+Найти сообщение WinCC о причине
+Find the WinCC message about the cause
+
+1012240 — отказало приложение WinCC, сервер в состоянии Fault, клиенты перешли на второй. Клиенты вернутся только после перезапуска этого сервера.
+1012240: a WinCC application has failed, the server has the state Fault, the clients have switched to the second one. The clients return only after this server is restarted.
+
+1012351 и 1012352 — обнаружена блокировка системы: перезапустить компьютер как можно скорее.
+1012351 and 1012352: a system blockage is detected, restart the computer as soon as possible.
+
+1012205 — нет связи со вторым сервером, 1012207 — на втором сервере не запущен WinCC.
+1012205: no communication with the second server, 1012207: WinCC is not started on the second server.
+
+Как выглядит
+How it looks
+
+Как это выглядит?
+How does it look?
+
+Меню работает, значения стоят
+The menu works, the values stand still
+
+Это связь, а не зависание
+This is the communication, not a hang
+
+Дальше идти по маршруту «WinCC или OS: значения с контроллера не обновляются».
+Go on with the route “WinCC or OS: values from the controller are not updated”.
+
+Отвечает с задержкой
+Answers with a delay
+
+Проверить скрипты
+Check the scripts
+
+WinCC_Sys_xx.log: 1007000, ActionOverflow — в очереди больше 10000 действий.
+WinCC_Sys_xx.log: 1007000, ActionOverflow means that more than 10000 actions are in the queue.
+
+Причины: слишком много действий в коротком цикле или действие, которое ждёт (Sleep, цикл, диалог, другая программа).
+Causes: too many actions in a short cycle, or an action that waits (Sleep, loop, dialog, another program).
+
+APDiag, функция Profile: растёт ли очередь и какое действие её держит.
+APDiag, function Profile: whether the queue grows and which action holds it.
+
+Timeout Variable — тег не ответил за 10 с: проверить связь с AS этого тега.
+Timeout Variable: a tag has not answered within 10 s, check the link to the AS of this tag.
+
+Проверить поток сообщений
+Check the flood of messages
+
+Одно и то же сообщение приходит и уходит много раз: дребезг датчика, нет гистерезиса, отказ узла.
+The same message comes and goes many times: a chattering sensor, no hysteresis, a failed node.
+
+WinCC рассчитан на 10 сообщений в секунду длительно и до 2000 за 10 с раз в 5 минут.
+WinCC is made for 10 messages per second continuously and up to 2000 in 10 s once in 5 minutes.
+
+Устранить источник. Временная блокировка сообщения — по процедуре объекта.
+Remove the source. Lock the message for a time only by the site procedure.
+
+Не реагирует совсем
+Does not react at all
+
+Перезапустить станцию
+Restart the station
+
+Клиент: завершить Runtime, перезагрузить Windows, проверить, что WinCC запустился и сервер доступен.
+Client: end Runtime, restart Windows, check that WinCC has started and the server is available.
+
+Резервированный сервер: сначала убедиться, что второй в работе и клиенты на нём.
+Redundant server: first make sure that the second one is in operation and the clients are on it.
+
+После запуска сервера дождаться сообщения 1012209: синхронизация архивов закончена.
+After the server has started wait for the message 1012209: the archive synchronization is complete.
+
+Чёрный экран или перезагрузка
+Black screen or restart
+
+Проверить компьютер
+Check the computer
+
+Windows Event Viewer, журнал System: ошибки диска, неожиданные выключения, критические ошибки.
+Windows Event Viewer, System log: disk errors, unexpected shutdowns, critical errors.
+
+Питание и UPS, вентиляторы и температура, состояние RAID.
+Supply and UPS, fans and temperature, state of the RAID.
+
+Чёрный экран при работающем компьютере: монитор, кабель, видеокарта, KVM.
+Black screen while the computer runs: monitor, cable, graphics card, KVM.
+
+Когда
+When
+
+Когда это происходит?
+When does it happen?
+
+В одно и то же время
+At the same time of day
+
+Проверить задания Windows
+Check the Windows tasks
+
+Планировщик заданий: антивирус, обновления, резервное копирование, выгрузка архивов.
+Task Scheduler: antivirus, updates, backup, archive export.
+
+Антивирус в Runtime проверяет только входящие данные на локальных дисках. Ручных и плановых проверок в работе быть не должно.
+In Runtime the antivirus scans only incoming data on the local disks. There must be no manual or scheduled scans in operation.
+
+Заставка отнимает процессор и память: допустим только экран входа Windows.
+A screen saver takes processor time and memory: only the Windows logon screen is allowed.
+
+При открытии одного кадра
+When one picture is opened
+
+Проверить этот кадр
+Check this picture
+
+Скрипты кадра: много C-действий, короткий цикл, ожидание ответа.
+Scripts of the picture: many C actions, a short cycle, waiting for an answer.
+
+Теги кадра: адреса есть в AS, связь с этим AS работает.
+Tags of the picture: the addresses exist in the AS, the link to this AS works.
+
+Сравнить с тем же кадром на другой станции и с последней загрузкой OS.
+Compare with the same picture on another station and with the last download of the OS.
+
+Чем дольше работает, тем хуже
+The longer it runs, the worse
+
+Проверить память
+Check the memory
+
+Записать память процессов WinCC сразу после запуска и через сутки: какой процесс растёт.
+Write down the memory of the WinCC processes right after the start and a day later: which process grows.
+
+Сравнить версию с последним Update для этой версии WinCC или PCS 7.
+Compare the version with the last Update for this version of WinCC or PCS 7.
+
+После обновления или загрузки
+After an update or a download
+
+Сравнить с состоянием до изменений
+Compare with the state before the change
+
+Обновления Windows и антивирус: разрешены ли они Siemens для этой версии PCS 7 или WinCC.
+Windows updates and antivirus: whether Siemens allows them for this version of PCS 7 or WinCC.
+
+Новые кадры и скрипты: проверить на одной станции.
+New pictures and scripts: check them on one station.
+
+Откат делать по резервной копии проекта и образу диска.
+Go back with the backup of the project and the disk image.
+
+Устранить причину и перезапустить только нужную станцию, по согласованию со сменой.
+Remove the cause and restart only the station that needs it, agreed with the shift.
+
+Критерий: станция сутки отвечает без задержки, оба сервера исправны, новых сообщений 1007000 и 1012351 нет.
+Criterion: the station answers without delay for a day, both servers are OK, no new messages 1007000 and 1012351.
+
+Support Request в Siemens: собрать данные программой SAS-DC, приложить папку Diagnose, версии PCS 7 и WinCC, точное время и описание.
+Support Request to Siemens: collect the data with SAS-DC, add the Diagnose folder, the versions of PCS 7 and WinCC, the exact time and a description.
+
+Разделы 8.4, 8.5, 14.2, A.2.6 и A.3.11: пассивация, реинтеграция, F-channel driver, F-module driver и биты DIAG.
+Sections 8.4, 8.5, 14.2, A.2.6 and A.3.11: passivation, reintegration, F-channel driver, F-module driver and the DIAG bits.
+
+онлайн-справка TIA Portal, 11/2026
+online help of TIA Portal, 11/2026
+
+Глава 6: OS-серверы, клиенты, CP 443-1, встроенный порт CPU; глава 7: проверка времени, w32tm.
+Chapter 6: OS servers, clients, CP 443-1, integrated port of the CPU; chapter 7: checking the time, w32tm.
+
+Мастер времени, резервный OS-сервер, UTC.
+Time master, standby OS server, UTC.
+
+Состояние подключённых серверов в обзорной области.
+State of the connected servers in the overview area.
+
+Резервирование, Application Health Check, сообщения 10122xx и 10123xx.
+Redundancy, Application Health Check, messages 10122xx and 10123xx.
+
+Нагрузка сообщениями, журналы Diagnose, APDiag, антивирус.
+Message load, Diagnose logs, APDiag, antivirus.
+
+Раздел 5.8.7: заставка Windows.
+Section 5.8.7: Windows screen saver.

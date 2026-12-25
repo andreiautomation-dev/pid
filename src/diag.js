@@ -2,9 +2,9 @@
 const $ = (id) => document.getElementById(id),
   KEY = 'pid-diag';
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-/* ET 200SP and 155-6 stay in one line */
-const whole = (s) => s.replace(/ET (?=200)/g, 'ET\u00a0').replace(/(\d)-(?=\d)/g, '$1-\u2060');
-const list = (a) => (a?.length ? `<ul>${a.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : '');
+/* ET 200SP, 155-6, F-CPU stay in one line */
+const whole = (s) => s.replace(/ET (?=200)/g, 'ET\u00a0').replace(/(\d|\bF)-(?=\S)/g, '$1-\u2060');
+const list = (a) => (a?.length ? `<ul>${a.map((t) => `<li>${whole(esc(t))}</li>`).join('')}</ul>` : '');
 const led = (state, colour) => `<i class="led ${(ST[state]?.[1] ?? '').replace('x', colour)}"></i>`;
 const now = { mode: 'led', dev: null, leds: {}, route: null, ans: {} };
 const save = () => {
@@ -176,7 +176,7 @@ function renderRoute() {
     stopped = false;
   const end = (title, text) => {
     tx.push(`${title}. ${text}`);
-    return `<li class="card end"><h4>${title}</h4><p>${esc(text)}</p></li>`;
+    return `<li class="card end"><h4>${title}</h4><p>${whole(esc(text))}</p></li>`;
   };
   const step = (s) => {
     n++;
@@ -233,7 +233,7 @@ function renderRoute() {
     .map(
       (h) =>
         `<details data-open="${h}" data-level="${level[h]}"${opened.has(h) ? ' open' : ''}><summary><b>${esc(r.hyp[h][0])}</b><span class="meter" aria-hidden="true">${'<i></i>'.repeat(4)}</span><span>${LV[level[h]]}</span></summary><div>` +
-        `<p>${esc(r.hyp[h][1])}</p>` +
+        `<p>${whole(esc(r.hyp[h][1]))}</p>` +
         (why[h] || []).map((t) => `<p>${esc(t)}</p>`).join('') +
         (checks[h]
           ? `<p class="links steps">${checks[h].map((k) => `<button class="btn" type="button" data-go="${k}">Шаг ${k}</button>`).join('')}</p>`

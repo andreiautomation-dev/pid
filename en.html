@@ -5488,6 +5488,22 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
         <p>Table 13-4: LEDs of the Y-Coupler. Design of the Y-Link.</p></li>
       <li><b>How is the Y link structured?</b><span>FAQ, <a href="https://support.industry.siemens.com/cs/ww/en/view/43688632" target="_blank" rel="noopener">SIOS 43688632</a></span>
         <p>Y-Link composition by version.</p></li>
+      <li><b>S7 F/FH Systems, Configuring and Programming V6.4</b><span>Programming and Operating Manual, 06/2021, A5E50557762-AA, <a href="https://support.industry.siemens.com/cs/ww/en/view/109802562" target="_blank" rel="noopener">SIOS 109802562</a></span>
+        <p>Sections 8.4, 8.5, 14.2, A.2.6 and A.3.11: passivation, reintegration, F-channel driver, F-module driver and the DIAG bits.</p></li>
+      <li><b>SIMATIC Safety, Configuring and Programming V21.1</b><span>online help of TIA Portal, 11/2026</span>
+        <p>F-I/O access, Passivation and reintegration of F-I/O, DIAG, Implementation of user acknowledgment, Assign PROFIsafe address.</p></li>
+      <li><b>PCS 7 Time Synchronization V9.1</b><span>Function Manual, 02/2021, A5E50316918-AA, <a href="https://support.industry.siemens.com/cs/ww/en/view/109794383" target="_blank" rel="noopener">SIOS 109794383</a></span>
+        <p>Chapter 6: OS servers, clients, CP 443-1, integrated port of the CPU; chapter 7: checking the time, w32tm.</p></li>
+      <li><b>PCS 7 Operator Station V9.1 SP2</b><span>Configuration Manual, 07/2022, A5E50302515-AC, <a href="https://support.industry.siemens.com/cs/ww/en/view/109812494" target="_blank" rel="noopener">SIOS 109812494</a></span>
+        <p>Time master, standby OS server, UTC.</p></li>
+      <li><b>PCS 7 OS Process Control V9.1 SP2</b><span>Operating Instructions, 07/2022, A5E50314218-AC, <a href="https://support.industry.siemens.com/cs/ww/en/view/109812495" target="_blank" rel="noopener">SIOS 109812495</a></span>
+        <p>State of the connected servers in the overview area.</p></li>
+      <li><b>WinCC V7.5 SP2, Configurations and Communication</b><span>System Manual, 11/2020, A5E50503017-AA, <a href="https://support.industry.siemens.com/cs/ww/en/view/109792611" target="_blank" rel="noopener">SIOS 109792611</a></span>
+        <p>Redundancy, Application Health Check, messages 10122xx and 10123xx.</p></li>
+      <li><b>WinCC V7.5 SP2, General information and installation</b><span>System Manual, 11/2020, A5E50503017-AA, <a href="https://support.industry.siemens.com/cs/ww/en/view/109792613" target="_blank" rel="noopener">SIOS 109792613</a></span>
+        <p>Message load, Diagnose logs, APDiag, antivirus.</p></li>
+      <li><b>PCS 7 PC Configuration V9.1</b><span>Installation Manual, 02/2021, A5E50303177-AA</span>
+        <p>Section 5.8.7: Windows screen saver.</p></li>
       <li><b>Siemens forum</b><span><a href="https://sieportal.siemens.com/en-ww/support/forum/posts/profibus-terminator/114648" target="_blank" rel="noopener">PROFIBUS terminator</a>, <a href="https://support.industry.siemens.com/tf/ww/en/posts/107292" target="_blank" rel="noopener">PROFINET watchdog time</a>, <a href="https://support.industry.siemens.com/forum/WW/en/posts/wincc-7-2-commans-to-check-connection/182082" target="_blank" rel="noopener">WinCC 7.2 check connection</a>, <a href="https://support.industry.siemens.com/forum/WW/en/posts/simatic-s7-protocol-suite/183267" target="_blank" rel="noopener">SIMATIC S7 Protocol Suite</a></span>
         <p>Not documentation. Terminator at the last node, PROFINET watchdog, checking the WinCC connection.</p></li>
     </ul>
@@ -6647,7 +6663,7 @@ textarea {
       <button class="switch" id="awake" type="button" role="switch" aria-checked="false" aria-labelledby="awakeT"></button>
     </div>
     <div class="m-item m-line">
-      <span>Commissioning Tool<small>Version 1.36 (25.12.2026)</small><small id="updateMsg" role="status"></small></span>
+      <span>Commissioning Tool<small>Version 1.37 (25.12.2026)</small><small id="updateMsg" role="status"></small></span>
       <button class="btn" id="update" type="button" hidden>Check</button>
     </div>
     <div class="m-item">
@@ -13883,7 +13899,7 @@ const DEV = {
     name: 'S7-400H CPU',
     sub: 'CPU 412-3H, 414-4H, 417-4H',
     x: ['x-ob400h'],
-    routes: ['pb-line', 'h-linkup', 'cpu-stop'],
+    routes: ['pb-line', 'h-linkup', 'cpu-stop', 'time-sync'],
     leds: H_LEDS,
     rules: H_RULES,
   },
@@ -13892,7 +13908,7 @@ const DEV = {
     name: 'S7-400H CPU V6',
     sub: 'CPU 412-5H, 414-5H, 416-5H, 417-5H',
     x: ['x-ob400h'],
-    routes: ['pb-line', 'h-linkup', 'cpu-stop', 'pn-device'],
+    routes: ['pb-line', 'h-linkup', 'cpu-stop', 'pn-device', 'f-passiv', 'time-sync'],
     leds: [
       ...H_LEDS,
       { k: 'BUS5F', c: 'r', d: 'PROFINET', s: ['off', 'on', 'fl'] },
@@ -13925,7 +13941,7 @@ const DEV = {
     name: 'S7-1200 CPU',
     sub: 'CPU 121x',
     x: ['x-ob1200'],
-    routes: ['cpu-stop', 'modbus'],
+    routes: ['cpu-stop', 'modbus', 'f-passiv'],
     leds: [
       { k: 'STOP/RUN', c: 'g', s: ['off', 'on-y', 'on-g', 'fl-yg'] },
       { k: 'ERROR', c: 'r', s: ['off', 'on-r', 'fl-r'] },
@@ -13972,7 +13988,7 @@ const DEV = {
     name: 'S7-1500 CPU',
     sub: 'CPU 151x',
     x: ['x-ob1500'],
-    routes: ['cpu-stop', 'pn-device'],
+    routes: ['cpu-stop', 'pn-device', 'f-passiv'],
     leds: [
       { k: 'RUN/STOP', c: 'g', s: ['off', 'on-g', 'on-y', 'fl-y', 'fl-yg'] },
       { k: 'ERROR', c: 'r', s: ['off', 'fl-r'] },
@@ -16689,6 +16705,327 @@ const SCN = {
     ],
     end: 'Swap the module for a known good one with the same article number and check the channel again.',
   },
+  'f-passiv': {
+    grp: 'I/O signals',
+    name: 'Passivation of F channels',
+    sub: 'An F channel or a whole F module gives a fail-safe value, QBAD = 1',
+    kw: 'f-system safety failsafe f-i/o profisafe passivation reintegration acknowledgment ack_req ack_rei ack_nec ack_gl ack_op pass_on pass_out qbad diag quality s7 f systems step 7 safety f_ch_di f_ch_ai f_ps_12 79e3 79e4 79e5 discrepancy sis esd',
+    dev: ['s7400h6', 's71500', 's71200'],
+    sym: [
+      'The F input is 0 in the program although the sensor contact is closed, or the F output does not switch on.',
+      'QBAD = 1, the Diagnostic Buffer of the F-CPU has entries about passivated F-I/O or channels.',
+      'The fault is cleared, but the channel has not come back.',
+    ],
+    hyp: {
+      F1: ['PROFIsafe communication', 'Break or interference on PROFIBUS or PROFINET, station failure, F-monitoring time too short'],
+      F2: ['Channel', 'Wire break, short circuit, difference between two sensors (discrepancy error)'],
+      F3: ['F module', 'Removed, without 24 V supply or defective'],
+      F4: ['No acknowledgment', 'The fault is already cleared: ACK_REQ = 1 waits for an edge at ACK_REI'],
+      F5: ['Passivation by the program', 'PASS_ON = 1 from the logic or from a group in which another F-I/O is passivated'],
+      F6: ['Parameters of the F-I/O', 'The PROFIsafe address in the module differs from the project, changes are not downloaded'],
+    },
+    base: { F1: 3, F2: 3, F3: 2, F4: 2, F5: 1, F6: 1 },
+    flow: [
+      {
+        t: 'step',
+        id: 'f-safe',
+        tag: 'rule',
+        h: 'Safety conditions',
+        li: [
+          'Passivation is the normal reaction of the F system: fail-safe values are used instead of process values. Bypass or simulate a channel only by the site procedure.',
+          'Before the acknowledgment make sure that the cause is cleared and that switching the outputs on and starting the equipment is safe.',
+          'The signal at ACK_REI must come from a person: it must not be generated automatically. ACK_NEC = 0 is allowed only where an automatic return is permitted by the safety conditions.',
+          'Change the safety program and the F parameters only by the change procedure, with a check and acceptance.',
+        ],
+      },
+      {
+        t: 'step',
+        id: 'f-snap',
+        tag: 'look',
+        h: 'Record the picture',
+        chk: ['F1', 'F3'],
+        li: [
+          'What is passivated: one channel, the whole module, the whole station or a group of F-I/O. If it is the whole station, look at the communication and the supply first.',
+          'Diagnostic Buffer of the F-CPU. S7-400: 16#79E3 is a passivated input channel, 16#79E4 an output channel, 16#79E5 the whole F-I/O; 16#78E3…16#78E5 mean that the passivation is cleared.',
+          'LEDs of the F module and of the interface module of the station: SF, BF, DIAG.',
+          'Write down the value of DIAG before the acknowledgment.',
+        ],
+      },
+      {
+        t: 'ask',
+        id: 'fsys',
+        k: 'System',
+        q: 'Which F system?',
+        def: 'cfc',
+        o: [
+          {
+            v: 'cfc',
+            l: 'S7 F Systems (S7-400H, CFC)',
+            flow: [
+              {
+                t: 'step',
+                id: 'f-cfc',
+                tag: 'look',
+                h: 'Read the F blocks in CFC',
+                chk: ['F2', 'F3', 'F4', 'F5'],
+                li: [
+                  'F-channel driver (F_CH_…): QBAD = 1 means that the process value is invalid. QUALITY: 16#80 is valid, 16#48 a fail-safe value, 16#60 simulation, 16#00 F-STOP.',
+                  'PASS_OUT = 1 is a fault of the channel, the module or the communication, or an F-startup. QBAD = 1 with PASS_OUT = 0: the passivation came through PASS_ON.',
+                  'ACK_REQ = 1: the fault is cleared, an acknowledgment is required.',
+                  'F_CH_DI: QMODF and QMODF_R mean that the module is removed or faulty, DISCF and DISCF_R a discrepancy of the redundant channels.',
+                  'F-module driver (F_PS_…) in the system chart @F_(x): PROFISAFE = 1 is a communication error, DIAG its cause. The block is inserted by the compilation and must not be changed.',
+                ],
+              },
+            ],
+          },
+          {
+            v: 'tia',
+            l: 'STEP 7 Safety (TIA Portal)',
+            flow: [
+              {
+                t: 'step',
+                id: 'f-tia',
+                tag: 'look',
+                h: 'Read the F-I/O DB of the module',
+                chk: ['F2', 'F4', 'F5'],
+                li: [
+                  'QBAD = 1: fail-safe values are output, ACK_REQ = 1: an acknowledgment is required, DIAG: the cause.',
+                  'S7-1200F and S7-1500F, F-I/O with the RIOforFA-Safety profile: with channel-granular passivation QBAD and PASS_OUT do not change after a fault of one channel. Look at the value status of the channel: 0 is a fail-safe value.',
+                  'DISABLED = 1: the program has deactivated the F-I/O with DISABLE.',
+                  'The DIAG bits are kept until the acknowledgment or the automatic reintegration.',
+                ],
+              },
+            ],
+          },
+        ],
+      },
+      {
+        t: 'ask',
+        id: 'fdiag',
+        k: 'DIAG',
+        q: 'What does DIAG show?',
+        p: 'The low byte of DIAG of this module.',
+        def: 'unk',
+        o: [
+          {
+            v: 'com',
+            l: 'Bit 0, 2, 4, 5 or 6',
+            up: { F1: 4, F6: 3 },
+            max: { F2: 1, F5: 0 },
+            flow: [
+              {
+                t: 'step',
+                id: 'f-com',
+                tag: 'look',
+                h: 'Look for a PROFIsafe communication error',
+                chk: ['F1', 'F3', 'F6'],
+                li: [
+                  'Bit 0 is a timeout detected by the F-I/O, bit 4 a timeout detected by the F system; bit 2 is a CRC or sequence number error detected by the F-I/O, bit 5 a sequence number error, bit 6 a CRC error detected by the F system.',
+                  'Check the PROFIBUS or PROFINET line to the station, sources of interference and the diagnostic buffer of the F-I/O.',
+                  'The F-monitoring time may be too short. A longer time makes the reaction of the F system slower, so agree the value with the person responsible for safety.',
+                  'After a parameter change compile and download HW Config, then compile the safety program.',
+                  'The communication works but the fault stays: with approval switch the supply of the F-I/O off and on, then replace the module.',
+                ],
+                warn: 'A communication error always needs an acknowledgment, even with ACK_NEC = 0.',
+              },
+            ],
+          },
+          {
+            v: 'ch',
+            l: 'Bit 1',
+            up: { F2: 4, F3: 3 },
+            max: { F1: 1, F5: 0, F6: 1 },
+            flow: [
+              {
+                t: 'step',
+                id: 'f-ch',
+                tag: 'run',
+                h: 'Look for a fault of the channel or the module',
+                chk: ['F2', 'F3'],
+                li: [
+                  'Diagnostics of the module: STEP 7: HW Config > Station > Open Online > Module Information, TIA Portal: Online & diagnostics. It names the channel and the cause: wire break, short circuit, overload, discrepancy error.',
+                  'Sensor and circuit: terminals, sensor supply, cable. For a 1oo2 pair check that both sensors switch within the discrepancy time.',
+                  'Redundant F-I/O in S7 F Systems: DISCF and DISCF_R show the discrepancy, it does not affect Q and QBAD.',
+                  'F outputs: after the repair the acknowledgment is sometimes possible only after several minutes, when the module has finished the output test.',
+                ],
+              },
+            ],
+          },
+          {
+            v: 'addr',
+            l: 'Bit 7',
+            up: { F6: 4 },
+            max: { F1: 1, F2: 1, F5: 0 },
+            flow: [
+              {
+                t: 'step',
+                id: 'f-addr',
+                tag: 'look',
+                h: 'Check the PROFIsafe address',
+                chk: ['F6'],
+                li: [
+                  'Bit 7 is an addressing error, only S7-1200F and S7-1500F have it.',
+                  'Compare the F-source address and the F-destination address in the project and in the module, assign them again: Assign PROFIsafe address.',
+                  'The fault stays: contact Siemens Service & Support.',
+                ],
+              },
+            ],
+          },
+          {
+            v: 'zero',
+            l: 'DIAG = 0',
+            up: { F5: 4, F4: 3 },
+            max: { F1: 1 },
+            flow: [
+              {
+                t: 'step',
+                id: 'f-group',
+                tag: 'look',
+                h: 'Look for PASS_ON and the group',
+                chk: ['F5', 'F2'],
+                li: [
+                  'PASS_ON = 1: find what sets it, the logic or a group.',
+                  'Group: PASS_OUT of all F-I/O goes through an OR to PASS_ON of each. Find the F-I/O with PASS_OUT = 1: the cause is there, the others come back together with it.',
+                  'F-I/O with the RIOforFA-Safety profile does not set bit 1 with S7-1200F and S7-1500F: look at the value status and the diagnostics of the module.',
+                  'After a startup of the F-CPU the channels are passivated until the communication with the F-I/O is established.',
+                ],
+              },
+            ],
+          },
+          { v: 'unk', l: 'Unknown' },
+        ],
+      },
+      {
+        t: 'ask',
+        id: 'fack',
+        k: 'ACK_REQ',
+        q: 'What is the value of ACK_REQ?',
+        def: 'unk',
+        o: [
+          {
+            v: 'one',
+            l: 'ACK_REQ = 1',
+            up: { F4: 4 },
+            flow: [
+              {
+                t: 'step',
+                id: 'f-ack',
+                tag: 'line',
+                h: 'Acknowledge',
+                chk: ['F4'],
+                li: [
+                  'The cause is found, starting the equipment is safe, the operator and the process engineer are informed.',
+                  'Give an edge 0 → 1 at ACK_REI: in S7 F Systems at the F-channel driver, in STEP 7 Safety in the F-I/O DB. In STEP 7 Safety the instruction ACK_GL acknowledges all F-I/O of one F-runtime group.',
+                  'From the operator station: in S7 F Systems the function Fail-safe acknowledgment, in STEP 7 Safety the instruction ACK_OP: first the value 6, then 9 (S7-300F, S7-400F) or ACK_ID (S7-1200F, S7-1500F).',
+                  'Redundant F-I/O in S7 F Systems: an acknowledgment is required even if only one module of the two has failed.',
+                ],
+                warn: 'The acknowledgment button is connected to the passivated F-I/O itself: its signal does not arrive. Then acknowledge from the operator station, otherwise only a STOP > RUN transition of the F-CPU helps.',
+              },
+            ],
+          },
+          {
+            v: 'zero',
+            l: 'ACK_REQ = 0',
+            set: { F4: 0 },
+            flow: [
+              {
+                t: 'step',
+                id: 'f-nack',
+                tag: 'note',
+                h: 'The cause is still there',
+                li: [
+                  'ACK_REQ = 0 with QBAD = 1: the fault is not cleared or the passivation comes from PASS_ON. After PASS_ON is reset no acknowledgment is needed.',
+                  'For F outputs ACK_REQ can appear several minutes after the repair.',
+                ],
+              },
+            ],
+          },
+          { v: 'unk', l: 'Unknown' },
+        ],
+      },
+      {
+        t: 'ask',
+        id: 'fwhen',
+        k: 'When it appeared',
+        q: 'When did the passivation appear?',
+        def: 'unk',
+        o: [
+          {
+            v: 'swap',
+            l: 'After a module was replaced',
+            up: { F4: 4, F6: 3 },
+            flow: [
+              {
+                t: 'step',
+                id: 'f-swap',
+                tag: 'look',
+                h: 'Check the new module',
+                chk: ['F4', 'F6', 'F3'],
+                li: [
+                  'Replacing an F module in operation can cause a communication error. It then needs an acknowledgment.',
+                  'A module with a DIP switch (for example ET 200iSP): set the F-destination address of the project before the installation.',
+                  'ET 200SP, ET 200SP HA, S7-1500/ET 200MP: the electronic coding element keeps the address, it need not be assigned again after the module is replaced. If the coding element itself was replaced, assign it: Assign PROFIsafe address.',
+                  'S7-1200F: the address is assigned when the configuration is downloaded.',
+                  'The article number of the module is the same as in the project.',
+                ],
+              },
+            ],
+          },
+          {
+            v: 'load',
+            l: 'After a download or STOP',
+            up: { F6: 3, F4: 3 },
+            flow: [
+              {
+                t: 'step',
+                id: 'f-load',
+                tag: 'look',
+                h: 'Check the download and the startup',
+                chk: ['F6', 'F1'],
+                li: [
+                  'Both the configuration and the safety program are downloaded; the collective signature is the same online and offline.',
+                  'After a startup the F system reintegrates the F-I/O by itself. If the communication with the F-I/O took longer than the F-monitoring time to establish, an acknowledgment is required.',
+                ],
+              },
+            ],
+          },
+          {
+            v: 'spor',
+            l: 'Comes and goes',
+            up: { F1: 4 },
+            flow: [
+              {
+                t: 'step',
+                id: 'f-spor',
+                tag: 'look',
+                h: 'Look for a short cause',
+                chk: ['F1', 'F2', 'F3'],
+                li: [
+                  'Compare the time of the buffer entries with starting drives, welding, switching of the supply.',
+                  'A supply dip of the F-I/O shorter than the F-monitoring time: the return can be automatic even with ACK_NEC = 1. If this is not permitted, a startup protection with QBAD or PASS_OUT is needed.',
+                  'PROFIBUS: terminators, connectors, shields. PROFINET: port errors of the switch.',
+                ],
+              },
+            ],
+          },
+          { v: 'unk', l: 'Unknown' },
+        ],
+      },
+      {
+        t: 'step',
+        id: 'f-fix',
+        tag: 'fix',
+        h: 'Check after the reintegration',
+        li: [
+          'QBAD = 0 and ACK_REQ = 0; QUALITY = 16#80 in S7 F Systems, value status = 1 with S7-1200F and S7-1500F.',
+          'The value in the program agrees with the sensor, the output follows the command.',
+          'Simulation (SIM_ON) and temporary bypasses are removed.',
+          'The Diagnostic Buffer has an entry that the passivation is cleared and no new entries.',
+        ],
+      },
+    ],
+    end: 'Support Request to Siemens: buffer of the F-CPU, value of DIAG, article number of the F module, version of S7 F Systems or STEP 7 Safety, F-monitoring time.',
+  },
   'g120-run': {
     grp: 'Drives',
     name: 'SINAMICS G120 does not start from the controller',
@@ -17341,14 +17678,574 @@ const SCN = {
     ],
     end: 'Support Request to Siemens with the channel logs from the Diagnose folder, the WinCC or PCS 7 version and a network diagram.',
   },
+  'time-sync': {
+    grp: 'SCADA and OS',
+    name: 'The time of S7-400H and OS differs',
+    sub: 'The clocks of the controller, the OS servers and the clients drift apart, messages have a wrong time',
+    kw: 'pcs 7 clock clocks synchronization time synchronization sync master slave simatic mode ntp utc lan-sync timesync w32tm cp 443-1 cp 1623 cp 1628 bce ob 87 35d3 dcf77 gps siclock daylight saving summer time zone',
+    dev: ['s7400h', 's7400h6'],
+    sym: [
+      'The time in the messages and archives of the OS differs from the time of the AS.',
+      'The OS servers and clients have different times.',
+      'The message list has LAN-Sync: Time synchronization with PC … is disturbed.',
+    ],
+    hyp: {
+      T1: ['Time zone and UTC', 'The difference is exactly whole hours: PLC clock setting, time display, daylight saving time'],
+      T2: ['No active master', 'All OS servers have the state Slave, or the central clock does not work'],
+      T3: ['Time frames do not reach the AS', 'Wrong access point on the OS, the CP or the CPU port does not receive the time, network break'],
+      T4: ['Clock of the CPU', 'Wrong synchronization type of the CPU, the CP or the port in HW Config'],
+      T5: ['Two time sources', 'A second master in the same network, frames from another network'],
+      T6: ['Windows and clients', 'The OS client does not take the time from its own server, the Windows Time service is not synchronized'],
+    },
+    base: { T1: 2, T2: 3, T3: 3, T4: 2, T5: 1, T6: 2 },
+    flow: [
+      {
+        t: 'step',
+        id: 't-safe',
+        tag: 'rule',
+        h: 'Safety conditions',
+        li: [
+          'Do not change the clock of an OS in operation by hand: a jump of more than 5 s turns the master computer into a slave for good, and the archives get a gap.',
+          'S7-400H in RUN: only the correction factor can be changed on the Diagnostics/Clock tab. The synchronization mode of the CPU is changed only in a shutdown.',
+          'Agree a clock change on a running plant with the process engineer: batches, reports and the analysis of messages need the time.',
+        ],
+      },
+      {
+        t: 'step',
+        id: 't-snap',
+        tag: 'look',
+        h: 'Measure the difference',
+        chk: ['T2'],
+        li: [
+          'Within one minute write down the time of the CPU (SIMATIC Manager, menu PLC, Set Time of Day, only look), of both OS servers, of a client and of the central clock.',
+          'PCS 7 works in UTC inside, the local time is only on the screen. The clock of an AS in UTC differs from the local time by the time zone offset: this is normal.',
+          'Synchronization state on the OS server: the tags @TimeSyncDevice1State and @TimeSyncDevice2State. There must be one Active master, the second server is Standby master.',
+          'Diagnostic Buffer of the CPU: 16#35D3 (OB 87) means that the CPU cannot send time frames.',
+        ],
+      },
+      {
+        t: 'ask',
+        id: 'tdiff',
+        k: 'Difference',
+        q: 'What is the difference?',
+        def: 'unk',
+        o: [
+          {
+            v: 'hour',
+            l: 'Exactly whole hours',
+            up: { T1: 4 },
+            max: { T2: 1, T3: 1, T4: 1 },
+            flow: [
+              {
+                t: 'step',
+                id: 't-zone',
+                tag: 'look',
+                h: 'Check UTC and the time zone',
+                chk: ['T1'],
+                li: [
+                  'WinCC Explorer > Computer > Properties > Parameters: PLC clock setting = Coordinated Universal Time (UTC), Time basis for time display in runtime = Local time zone.',
+                  'Windows on all PCS 7 stations: the same time zone, the automatic change to daylight saving time is on.',
+                  'CP 443-1 or the CPU port in NTP mode: time zone GMT (Dublin, Edinburgh, Lisbon, London), so that the CPU runs in UTC.',
+                ],
+              },
+            ],
+          },
+          { v: 'grow', l: 'Seconds or minutes, growing', up: { T3: 4, T4: 3 }, max: { T1: 0, T5: 1 } },
+          {
+            v: 'jump',
+            l: 'The time jumps',
+            up: { T5: 4 },
+            max: { T1: 1 },
+            flow: [
+              {
+                t: 'step',
+                id: 't-two',
+                tag: 'look',
+                h: 'Look for a second time source',
+                chk: ['T5'],
+                li: [
+                  'Only one active time master in one network: the central clock or one OS server.',
+                  'Check which devices send the time: the central clock, OS servers, other AS and CPs.',
+                  'Block time frames from other networks at the router or at the port of the switch.',
+                  'H-AS on a redundant plant bus, two CP 443-1 per CPU: one CP on each bus receives the time, the other two have it switched off.',
+                ],
+              },
+            ],
+          },
+          { v: 'unk', l: 'Unknown' },
+        ],
+      },
+      {
+        t: 'ask',
+        id: 'twho',
+        k: 'Which one is wrong',
+        q: 'Which clock is wrong?',
+        def: 'unk',
+        o: [
+          {
+            v: 'as',
+            l: 'Only the AS',
+            up: { T3: 4, T4: 4 },
+            max: { T6: 0 },
+            flow: [
+              {
+                t: 'step',
+                id: 't-send',
+                tag: 'look',
+                h: 'Check that the OS server sends the time',
+                chk: ['T3'],
+                li: [
+                  'WinCC Explorer > Time Synchronization: Synchronization via System Bus (Master, Slave) is on, Access point 1 is the network adapter of the plant bus, Master is selected.',
+                  'For an H-AS or more than 8 AS the OS server needs a CP 1623 or CP 1628. BCE is enough for up to 8 AS.',
+                  'The OS server sends only SIMATIC mode frames. A CPU whose integrated port knows only NTP does not get the time from it.',
+                ],
+              },
+              {
+                t: 'ask',
+                id: 'tpath',
+                k: 'Receiving the time',
+                q: 'How does the AS receive the time?',
+                o: [
+                  {
+                    v: 'cp',
+                    l: 'CP 443-1',
+                    flow: [
+                      {
+                        t: 'step',
+                        id: 't-cp',
+                        tag: 'look',
+                        h: 'Check CP 443-1 and the CPU in HW Config',
+                        chk: ['T4', 'T3'],
+                        li: [
+                          'CP 443-1, SIMATIC mode: Apply time in CP and forward and From LAN.',
+                          'CP 443-1, NTP mode: server addresses, time zone GMT, Forward time to station is on.',
+                          'CPU, Diagnostics/Clock tab, synchronization in the AS: As slave.',
+                          'PROFIBUS DP: the interface of the CPU As master, interval 10 s.',
+                        ],
+                      },
+                    ],
+                  },
+                  {
+                    v: 'pn',
+                    l: 'PROFINET port of the CPU',
+                    flow: [
+                      {
+                        t: 'step',
+                        id: 't-pn',
+                        tag: 'look',
+                        h: 'Check the CPU in HW Config',
+                        chk: ['T4', 'T3'],
+                        li: [
+                          'The integrated port has SIMATIC mode in H-CPUs with firmware V6 or higher and in other CPUs from V7.',
+                          'PN-IO, Time synchronization tab: SIMATIC mode, As slave.',
+                          'Or NTP mode: server addresses, time zone GMT, interval 10 s.',
+                          'CPU, Diagnostics/Clock tab, synchronization in the AS: As master, interval 10 s.',
+                        ],
+                      },
+                    ],
+                  },
+                ],
+              },
+            ],
+          },
+          {
+            v: 'srv',
+            l: 'An OS server',
+            up: { T2: 4 },
+            max: { T4: 1 },
+            flow: [
+              {
+                t: 'step',
+                id: 't-master',
+                tag: 'look',
+                h: 'Find the time master',
+                chk: ['T2'],
+                li: [
+                  'The first started OS server that receives no frames of others becomes the master. The standby server (stby) cannot be the active master.',
+                  'If the master is silent, another OS server takes over its role by itself.',
+                  'The message Time synchronization has been permanently switched to slave: there was a jump of more than 5 s, a restart does not help. WinCC Explorer > Time Synchronization > General Settings: clear Deactivate time synchronization, close the dialog and the project, start Runtime.',
+                  'Central clock: supply, antenna, alarm contact.',
+                ],
+              },
+            ],
+          },
+          {
+            v: 'cl',
+            l: 'An OS client',
+            up: { T6: 4 },
+            max: { T3: 1, T4: 0 },
+            flow: [
+              {
+                t: 'step',
+                id: 't-cli',
+                tag: 'look',
+                h: 'Check the time source of the client',
+                chk: ['T6'],
+                li: [
+                  'Workgroup: the client gets the time from the OS server. Windows domain: from the domain controller through the Windows Time service.',
+                  'Difference to the server: the command w32tm /stripchart /computer:SERVER, with the name or IP address instead of SERVER.',
+                  'WinCC Explorer > Time Synchronization: Synchronization via Terminal Bus (Slave), Computer 1 and Computer 2 name the right computers.',
+                ],
+              },
+            ],
+          },
+          {
+            v: 'all',
+            l: 'All in the same way',
+            up: { T2: 4 },
+            max: { T3: 0, T4: 0, T5: 0, T6: 1 },
+            flow: [
+              {
+                t: 'step',
+                id: 't-clock',
+                tag: 'look',
+                h: 'Check the central clock',
+                chk: ['T2'],
+                li: [
+                  'The system follows one master, but the master itself does not get the exact time.',
+                  'Central clock: DCF77 or GPS antenna, alarm contact, network to the master.',
+                  'No central clock: the OS server sets the time, its clock drifts together with the whole system.',
+                ],
+              },
+            ],
+          },
+          { v: 'unk', l: 'Unknown' },
+        ],
+      },
+      {
+        t: 'step',
+        id: 't-fix',
+        tag: 'fix',
+        h: 'Remedy and check',
+        li: [
+          'After the repair the system removes a difference of up to 5 s smoothly, above 5 s at once in a jump. Choose the moment together with the process engineer.',
+          'Criterion: one Active master, the difference between AS and OS does not grow in a day, no new LAN-Sync messages.',
+        ],
+      },
+    ],
+    end: 'Support Request to Siemens: network diagram with the time source, HW Config, PCS 7 version, firmware of the CPU and CP, LAN-Sync messages.',
+  },
+  'os-hang': {
+    grp: 'SCADA and OS',
+    name: 'The operator station hangs',
+    sub: 'OS or WinCC does not react to the operator or answers with a long delay',
+    kw: 'wincc pcs 7 os client server runtime frozen slow freeze hang script vbs c action apdiag redundancy antivirus memory processor 1007000 1012240 1012351 1012352 health check',
+    dev: [],
+    sym: [
+      'The screen does not react to the mouse and the keyboard or answers with a long delay.',
+      'The time on the screen stands still, pictures and faceplates do not open.',
+      'The clients have switched to the other OS server by themselves, or the station has restarted.',
+    ],
+    hyp: {
+      O1: ['Scripts', 'The queue of actions grows: the cycle is too short, an action waits or keeps a dialog open'],
+      O2: ['WinCC application', 'One of the Runtime applications has failed: the server gets the state Fault'],
+      O3: ['The OS server or the link to it', 'The server is not available, the terminal bus is broken, the redundancy is disturbed'],
+      O4: ['Windows and other programs', 'Virus scan, update, backup, too little memory or disk space'],
+      O5: ['Flood of messages', 'A chattering signal or a failed node: more messages than the station can process'],
+      O6: ['Computer', 'Disk, memory, overheating, monitor, KVM, mouse and keyboard'],
+    },
+    base: { O1: 2, O2: 2, O3: 3, O4: 3, O5: 1, O6: 2 },
+    flow: [
+      {
+        t: 'step',
+        id: 'o-safe',
+        tag: 'rule',
+        h: 'Safety conditions',
+        li: [
+          'The operator moves to another station. If there is none: local control by the site procedure.',
+          'The controller keeps working while the OS hangs: control and interlocks run in the AS.',
+          'Restart OS servers only one at a time, when the other one is in operation and the clients are on it.',
+          'Do not switch the power off with the button while a normal restart is possible: the archives can be damaged.',
+        ],
+      },
+      {
+        t: 'step',
+        id: 'o-snap',
+        tag: 'look',
+        h: 'Record the picture before a restart',
+        chk: ['O3', 'O4'],
+        li: [
+          'Exact time, open picture, last action of the operator, a photo of the screen.',
+          'State of the servers in the overview area of the OS: green is OK, red is faulty, yellow is faulty with disrupted redundancy.',
+          'Whether the other clients of the same server work.',
+          'Windows Task Manager, if available: processor, memory, which process does not respond.',
+          'Copy the Windows logs and the Diagnose folder of the WinCC installation (WinCC_Sys_xx.log, WinCC_SStart_xx.log).',
+        ],
+      },
+      {
+        t: 'ask',
+        id: 'owhat',
+        k: 'What hangs',
+        q: 'What hangs?',
+        def: 'unk',
+        o: [
+          {
+            v: 'one',
+            l: 'One OS client',
+            up: { O4: 4, O6: 3 },
+            max: { O3: 2, O5: 0 },
+            flow: [
+              {
+                t: 'step',
+                id: 'o-one',
+                tag: 'look',
+                h: 'Check this client',
+                chk: ['O4', 'O6', 'O3'],
+                li: [
+                  'Processor, memory, disk space, unneeded programs.',
+                  'Monitor, KVM, mouse and keyboard: connect them directly to the computer.',
+                  'Terminal bus: link at the network adapter, ping to both OS servers.',
+                  'No icon of the server state: CCEmergencyWatchRTServer.exe is missing in the startup list of the client or the server data are not loaded.',
+                ],
+              },
+            ],
+          },
+          {
+            v: 'many',
+            l: 'Several clients at once',
+            up: { O3: 4, O2: 3, O5: 3 },
+            max: { O6: 1 },
+            flow: [
+              {
+                t: 'step',
+                id: 'o-many',
+                tag: 'look',
+                h: 'Check the OS servers and the terminal bus',
+                chk: ['O3', 'O2'],
+                li: [
+                  'Tag @RedundantServerState on both servers: Fault means that the cause is on this server.',
+                  'A client switches to the second server by itself if the preferred server has failed or the network is interrupted, and returns when it is available again.',
+                  'Switches of the terminal bus: supply, link, log of port errors.',
+                ],
+              },
+            ],
+          },
+          {
+            v: 'srv',
+            l: 'OS server',
+            up: { O2: 4, O1: 3 },
+            max: { O3: 1 },
+            flow: [
+              {
+                t: 'step',
+                id: 'o-srv',
+                tag: 'look',
+                h: 'Find the WinCC message about the cause',
+                chk: ['O2'],
+                li: [
+                  '1012240: a WinCC application has failed, the server has the state Fault, the clients have switched to the second one. The clients return only after this server is restarted.',
+                  '1012351 and 1012352: a system blockage is detected, restart the computer as soon as possible.',
+                  '1012205: no communication with the second server, 1012207: WinCC is not started on the second server.',
+                ],
+              },
+            ],
+          },
+          { v: 'unk', l: 'Unknown' },
+        ],
+      },
+      {
+        t: 'ask',
+        id: 'ohow',
+        k: 'How it looks',
+        q: 'How does it look?',
+        def: 'unk',
+        o: [
+          {
+            v: 'vals',
+            l: 'The menu works, the values stand still',
+            up: { O3: 4 },
+            max: { O1: 1, O4: 1, O6: 0 },
+            flow: [
+              {
+                t: 'step',
+                id: 'o-vals',
+                tag: 'note',
+                h: 'This is the communication, not a hang',
+                li: ['Go on with the route “WinCC or OS: values from the controller are not updated”.'],
+              },
+            ],
+          },
+          {
+            v: 'slow',
+            l: 'Answers with a delay',
+            up: { O1: 4, O4: 4, O5: 3 },
+            flow: [
+              {
+                t: 'step',
+                id: 'o-script',
+                tag: 'look',
+                h: 'Check the scripts',
+                chk: ['O1'],
+                li: [
+                  'WinCC_Sys_xx.log: 1007000, ActionOverflow means that more than 10000 actions are in the queue.',
+                  'Causes: too many actions in a short cycle, or an action that waits (Sleep, loop, dialog, another program).',
+                  'APDiag, function Profile: whether the queue grows and which action holds it.',
+                  'Timeout Variable: a tag has not answered within 10 s, check the link to the AS of this tag.',
+                ],
+              },
+              {
+                t: 'step',
+                id: 'o-msg',
+                tag: 'look',
+                h: 'Check the flood of messages',
+                chk: ['O5'],
+                li: [
+                  'The same message comes and goes many times: a chattering sensor, no hysteresis, a failed node.',
+                  'WinCC is made for 10 messages per second continuously and up to 2000 in 10 s once in 5 minutes.',
+                  'Remove the source. Lock the message for a time only by the site procedure.',
+                ],
+              },
+            ],
+          },
+          {
+            v: 'dead',
+            l: 'Does not react at all',
+            up: { O2: 3, O6: 3 },
+            flow: [
+              {
+                t: 'step',
+                id: 'o-restart',
+                tag: 'line',
+                h: 'Restart the station',
+                chk: ['O2'],
+                li: [
+                  'Client: end Runtime, restart Windows, check that WinCC has started and the server is available.',
+                  'Redundant server: first make sure that the second one is in operation and the clients are on it.',
+                  'After the server has started wait for the message 1012209: the archive synchronization is complete.',
+                ],
+              },
+            ],
+          },
+          {
+            v: 'black',
+            l: 'Black screen or restart',
+            up: { O6: 4 },
+            max: { O1: 1, O5: 0 },
+            flow: [
+              {
+                t: 'step',
+                id: 'o-hw',
+                tag: 'look',
+                h: 'Check the computer',
+                chk: ['O6'],
+                li: [
+                  'Windows Event Viewer, System log: disk errors, unexpected shutdowns, critical errors.',
+                  'Supply and UPS, fans and temperature, state of the RAID.',
+                  'Black screen while the computer runs: monitor, cable, graphics card, KVM.',
+                ],
+              },
+            ],
+          },
+          { v: 'unk', l: 'Unknown' },
+        ],
+      },
+      {
+        t: 'ask',
+        id: 'owhen',
+        k: 'When',
+        q: 'When does it happen?',
+        def: 'unk',
+        o: [
+          {
+            v: 'time',
+            l: 'At the same time of day',
+            up: { O4: 4 },
+            flow: [
+              {
+                t: 'step',
+                id: 'o-task',
+                tag: 'look',
+                h: 'Check the Windows tasks',
+                chk: ['O4'],
+                li: [
+                  'Task Scheduler: antivirus, updates, backup, archive export.',
+                  'In Runtime the antivirus scans only incoming data on the local disks. There must be no manual or scheduled scans in operation.',
+                  'A screen saver takes processor time and memory: only the Windows logon screen is allowed.',
+                ],
+              },
+            ],
+          },
+          {
+            v: 'pic',
+            l: 'When one picture is opened',
+            up: { O1: 4 },
+            max: { O6: 0 },
+            flow: [
+              {
+                t: 'step',
+                id: 'o-pic',
+                tag: 'look',
+                h: 'Check this picture',
+                chk: ['O1'],
+                li: [
+                  'Scripts of the picture: many C actions, a short cycle, waiting for an answer.',
+                  'Tags of the picture: the addresses exist in the AS, the link to this AS works.',
+                  'Compare with the same picture on another station and with the last download of the OS.',
+                ],
+              },
+            ],
+          },
+          {
+            v: 'grow',
+            l: 'The longer it runs, the worse',
+            up: { O1: 3, O2: 3, O4: 4 },
+            flow: [
+              {
+                t: 'step',
+                id: 'o-grow',
+                tag: 'look',
+                h: 'Check the memory',
+                chk: ['O1', 'O2', 'O4'],
+                li: [
+                  'Write down the memory of the WinCC processes right after the start and a day later: which process grows.',
+                  'Compare the version with the last Update for this version of WinCC or PCS 7.',
+                ],
+              },
+            ],
+          },
+          {
+            v: 'upd',
+            l: 'After an update or a download',
+            up: { O4: 4, O1: 3 },
+            flow: [
+              {
+                t: 'step',
+                id: 'o-upd',
+                tag: 'look',
+                h: 'Compare with the state before the change',
+                chk: ['O4', 'O1'],
+                li: [
+                  'Windows updates and antivirus: whether Siemens allows them for this version of PCS 7 or WinCC.',
+                  'New pictures and scripts: check them on one station.',
+                  'Go back with the backup of the project and the disk image.',
+                ],
+              },
+            ],
+          },
+          { v: 'unk', l: 'Unknown' },
+        ],
+      },
+      {
+        t: 'step',
+        id: 'o-fix',
+        tag: 'fix',
+        h: 'Remedy and check',
+        li: [
+          'Remove the cause and restart only the station that needs it, agreed with the shift.',
+          'Criterion: the station answers without delay for a day, both servers are OK, no new messages 1007000 and 1012351.',
+        ],
+      },
+    ],
+    end: 'Support Request to Siemens: collect the data with SAS-DC, add the Diagnose folder, the versions of PCS 7 and WinCC, the exact time and a description.',
+  },
 };
 /* Diagnostics: an answer by the LEDs of a device, and search routes whose steps follow the answers. The data: diag_data.js, diag_routes.js */
 const $ = (id) => document.getElementById(id),
   KEY = 'pid-diag';
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-/* ET 200SP and 155-6 stay in one line */
-const whole = (s) => s.replace(/ET (?=200)/g, 'ET\u00a0').replace(/(\d)-(?=\d)/g, '$1-\u2060');
-const list = (a) => (a?.length ? `<ul>${a.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : '');
+/* ET 200SP, 155-6, F-CPU stay in one line */
+const whole = (s) => s.replace(/ET (?=200)/g, 'ET\u00a0').replace(/(\d|\bF)-(?=\S)/g, '$1-\u2060');
+const list = (a) => (a?.length ? `<ul>${a.map((t) => `<li>${whole(esc(t))}</li>`).join('')}</ul>` : '');
 const led = (state, colour) => `<i class="led ${(ST[state]?.[1] ?? '').replace('x', colour)}"></i>`;
 const now = { mode: 'led', dev: null, leds: {}, route: null, ans: {} };
 const save = () => {
@@ -17520,7 +18417,7 @@ function renderRoute() {
     stopped = false;
   const end = (title, text) => {
     tx.push(`${title}. ${text}`);
-    return `<li class="card end"><h4>${title}</h4><p>${esc(text)}</p></li>`;
+    return `<li class="card end"><h4>${title}</h4><p>${whole(esc(text))}</p></li>`;
   };
   const step = (s) => {
     n++;
@@ -17577,7 +18474,7 @@ function renderRoute() {
     .map(
       (h) =>
         `<details data-open="${h}" data-level="${level[h]}"${opened.has(h) ? ' open' : ''}><summary><b>${esc(r.hyp[h][0])}</b><span class="meter" aria-hidden="true">${'<i></i>'.repeat(4)}</span><span>${LV[level[h]]}</span></summary><div>` +
-        `<p>${esc(r.hyp[h][1])}</p>` +
+        `<p>${whole(esc(r.hyp[h][1]))}</p>` +
         (why[h] || []).map((t) => `<p>${esc(t)}</p>`).join('') +
         (checks[h]
           ? `<p class="links steps">${checks[h].map((k) => `<button class="btn" type="button" data-go="${k}">Step ${k}</button>`).join('')}</p>`
@@ -19162,7 +20059,7 @@ window.pidApp.start();
 <script>
 /* The site as an installed app: opens without a network, takes a new version in the background */
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-  const sw = navigator.serviceWorker, bar = document.getElementById('newVer'), build = '8d96fd10a341';
+  const sw = navigator.serviceWorker, bar = document.getElementById('newVer'), build = '6a3e7b77975c';
   let checked = Date.now();
   bar.querySelector('button').addEventListener('click', () => location.reload()); /* the inputs are saved, nothing is lost */
   /* The page compares its build with the one that is ready for the next start. The event alone is not enough:
