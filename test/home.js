@@ -38,7 +38,10 @@ const ok = (n, c, x = '') => {
     ['', 320, 568],
     ['', 360, 640],
     ['en.html', 360, 640],
+    ['', 360, 740],
+    ['en.html', 360, 740],
     ['', 393, 851],
+    ['', 412, 915],
     ['', 1280, 800],
   ]) {
     const p = await open(f, w, h);
@@ -47,14 +50,18 @@ const ok = (n, c, x = '') => {
       cut: [...document.querySelectorAll('.tile, .tile b, .tile span, #where')]
         .filter((e) => e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== 'inline')
         .map((e) => e.textContent.trim()),
+      low: [...document.querySelectorAll('.tile')].filter((e) => e.scrollHeight > e.clientHeight + 1).map((e) => e.textContent.trim()),
+      curve:
+        document.querySelector('.tile.main svg').getBoundingClientRect().left >
+        Math.max(...[...document.querySelectorAll('.tile.main :is(b, span)')].map((e) => e.getBoundingClientRect().right)),
       last: document.querySelector('.tile:last-child').getBoundingClientRect().bottom <= innerHeight,
     }));
     ok(
       `${f || 'ru'} ${w}×${h}: всё меню на одном экране`,
-      (await seen(p)) === 'home' && !r.over && !r.cut.length && r.last,
+      (await seen(p)) === 'home' && !r.over && !r.cut.length && !r.low.length && r.curve && r.last,
       JSON.stringify(r),
     );
-    if (axe && w === 360) {
+    if (axe && w === 360 && h === 640) {
       await p.evaluate(axe);
       for (const ui of ['dark', 'light']) {
         await p.evaluate((ui) => document.documentElement.setAttribute('data-ui', ui), ui);
