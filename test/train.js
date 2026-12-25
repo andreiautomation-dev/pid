@@ -11,7 +11,7 @@ const ok = (name, good, got = '') => {
   console.log((good ? 'OK   ' : 'FAIL ') + name, good ? '' : ` [${got}]`);
 };
 const src = (f) => fs.readFileSync(path.join(__dirname, '../src', f), 'utf8');
-const topics = ['data', 'sig', 'cpu', 'net', 'loop', 'drv', 'red'].map((t) => src(`train_${t}.js`)).join('\n');
+const topics = ['data', 'sig', 'cpu', 'net', 'loop', 'drv', 'red', 'pcs'].map((t) => src(`train_${t}.js`)).join('\n');
 const { TOPICS, CASES } = new Function(topics + 'return { TOPICS, CASES }')(),
   { SCN } = new Function(src('diag_data.js') + src('diag_routes.js') + 'return { SCN }')();
 const total = (c, ids) => ids.reduce((n, k) => n + c.checks[k].min, 0);

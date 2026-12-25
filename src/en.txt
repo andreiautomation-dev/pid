@@ -20061,3 +20061,1491 @@ Move the duct and keep the clearances from the installation manual.
 
 Изоляция без преобразователя
 Insulation without the converter
+
+F-вход остаётся в нуле
+An F input stays at zero
+
+S7 F Systems, F_CH_DI. Датчик замкнут, а канал выдаёт 0, QBAD = 1.
+S7 F Systems, F_CH_DI. The sensor is closed, but the channel gives 0, QBAD = 1.
+
+Установка из-за этого не запускается.
+Because of this the plant does not start.
+
+Утром у датчика меняли кабельный ввод.
+The cable gland of the sensor was replaced this morning.
+
+Рядом со шкафом шла сварка.
+There was welding next to the cabinet.
+
+Соседние каналы той же группы тоже выдают 0.
+The other channels of the same group also give 0.
+
+ACK_REQ и PASS_OUT
+ACK_REQ and PASS_OUT
+
+DIAG у F_PS_12
+DIAG of F_PS_12
+
+Биты связи равны 0.
+The communication bits are 0.
+
+Вход PASS_ON
+Input PASS_ON
+
+24 В на клемме канала
+24 V at the channel terminal
+
+24 В.
+24 V.
+
+Включить симуляцию SIM_ON
+Switch the simulation SIM_ON on
+
+QUALITY 16#60, канал выдаёт 1.
+QUALITY 16#60, the channel gives 1.
+
+Защита больше не видит датчик. Обход делают только по процедуре объекта.
+The protection no longer sees the sensor. A bypass is made only by the site procedure.
+
+Соединить ACK_REQ с ACK_REI
+Connect ACK_REQ to ACK_REI
+
+Квитирование идёт само.
+The acknowledgement works by itself.
+
+Квитировать должен человек, который убедился, что пуск безопасен.
+The acknowledgement must come from a person who has made sure that the start is safe.
+
+Канал ждёт квитирования
+The channel waits for acknowledgement
+
+ACK_REQ = 1 значит, что ошибки больше нет и канал ждёт фронта на ACK_REI.
+ACK_REQ = 1 means that the error is gone and the channel waits for an edge at ACK_REI.
+
+Найти, что было причиной, убедиться в безопасности и квитировать со станции оператора или кнопкой.
+Find out what the cause was, make sure that it is safe and acknowledge from the operator station or with the button.
+
+Обрыв в цепи датчика
+Break in the sensor circuit
+
+Ноль, хотя датчик замкнут.
+Zero, although the sensor is closed.
+
+ACK_REQ = 0: ошибка ещё есть. Связь с модулем в порядке, значит, дело в самом канале.
+ACK_REQ = 0: the error is still there. The communication with the module is fine, so it is the channel itself.
+
+Восстановить провод, дождаться ACK_REQ = 1 и квитировать.
+Repair the wire, wait for ACK_REQ = 1 and acknowledge.
+
+Пассивирует группа
+The group passivates it
+
+1: у другого канала группы PASS_OUT 1.
+1: another channel of the group has PASS_OUT 1.
+
+PASS_OUT = 0: у самого канала ошибки нет. Его держит PASS_ON от общей логики.
+PASS_OUT = 0: the channel itself has no error. PASS_ON from the common logic holds it.
+
+Искать причину у того канала, где PASS_OUT = 1. Остальные вернутся вместе с ним.
+Look for the cause at the channel with PASS_OUT = 1. The others will return together with it.
+
+Нет связи PROFIsafe с модулем
+No PROFIsafe communication with the module
+
+Биты 0 и 4: тайм-аут связи.
+Bits 0 and 4: communication timeout.
+
+F-CPU не получает верных телеграмм от модуля за F-monitoring time, поэтому пассивирован весь модуль.
+The F-CPU does not get valid telegrams from the module within the F-monitoring time, so the whole module is passivated.
+
+Проверить линию PROFIBUS до станции, экран и терминаторы. После возврата связи квитировать.
+Check the PROFIBUS line to the station, the shield and the terminators. Acknowledge when the communication is back.
+
+Новый F-модуль пассивирован целиком
+A new F module is passivated as a whole
+
+ET 200M, F-модуль с DIP-переключателем адреса. Его заменили в работе.
+ET 200M, an F module with a DIP switch for its address. It was replaced during operation.
+
+Все каналы нового модуля выдают 0.
+All channels of the new module give 0.
+
+Старый модуль сгорел из-за замыкания в поле.
+The old module burnt out because of a short circuit in the field.
+
+Новый модуль взяли из другого проекта.
+The new module was taken from another project.
+
+Менял дежурный электрик, ночью.
+The electrician on duty replaced it at night.
+
+ACK_REQ каналов
+ACK_REQ of the channels
+
+Article number модуля и проекта
+Article number of the module and project
+
+Совпадают.
+They match.
+
+SF на модуле
+SF on the module
+
+DIP-адрес PROFIsafe
+PROFIsafe DIP address
+
+Как в HW Config.
+As in HW Config.
+
+24 В на фронтштекере
+24 V at the front connector
+
+Подогнать адрес в проекте
+Fit the address in the project
+
+Подпись программы безопасности изменилась.
+The signature of the safety program has changed.
+
+После этого программу безопасности нужно проверять и принимать заново. Меняют переключатель, а не проект.
+After this the safety program must be tested and accepted again. The switch is changed, not the project.
+
+Не выставлен адрес PROFIsafe
+The PROFIsafe address is not set
+
+Остался от прежнего проекта.
+It is still the one of the former project.
+
+F-CPU говорит только с модулем, у которого адрес PROFIsafe совпадает с проектом. Так он не спутает модули.
+The F-CPU talks only to a module whose PROFIsafe address matches the project. This way it does not mix up the modules.
+
+Снять модуль, выставить адрес по HW Config, вставить и квитировать.
+Remove the module, set the address according to HW Config, insert it and acknowledge.
+
+Модуль ждёт квитирования
+The module waits for acknowledgement
+
+Когда старый модуль сняли, связь PROFIsafe прервалась. После ошибки связи квитирование нужно всегда.
+When the old module was removed, the PROFIsafe communication was interrupted. After a communication error an acknowledgement is always needed.
+
+Проверить, что пуск безопасен, и квитировать.
+Check that the start is safe and acknowledge.
+
+Фронтштекер без 24 В
+The front connector has no 24 V
+
+Ноль: штекер не дошёл до конца.
+Zero: the connector is not fully inserted.
+
+Модуль получает питание для каналов через фронтштекер. Без него он сообщает об ошибке и пассивирует каналы.
+The module gets the supply for its channels through the front connector. Without it the module reports an error and passivates the channels.
+
+Затянуть штекер до упора, дождаться конца самопроверки и квитировать.
+Tighten the connector fully, wait for the end of the self-test and acknowledge.
+
+Поставили модуль другого типа
+A module of another type was fitted
+
+В проекте F-DI, вставлен F-DO.
+The project has an F-DI, an F-DO is inserted.
+
+Корпуса похожи, а модуль другой. Станция не может передать ему параметры.
+The housings look alike, but the module is another one. The station cannot transfer the parameters to it.
+
+Поставить модуль из проекта. Проверить, не повредил ли чужой модуль цепи датчиков.
+Fit the module from the project. Check that the wrong module has not damaged the sensor circuits.
+
+Дверь иногда пассивирует F-канал
+The door sometimes passivates an F channel
+
+Два выключателя на двери подключены как пара 1oo2.
+Two switches on the door are connected as a 1oo2 pair.
+
+Иногда после закрытия двери приходит Discrepancy error, канал выдаёт 0.
+Sometimes a Discrepancy error comes after the door is closed, the channel gives 0.
+
+Дверь тяжёлая, закрывают её по-разному.
+The door is heavy, people close it in different ways.
+
+Один выключатель недавно меняли.
+One of the switches was replaced recently.
+
+Программу безопасности проверяли в прошлом году.
+The safety program was checked last year.
+
+Оба сигнала при закрытии двери
+Both signals while the door closes
+
+Второй приходит через 100 мс.
+The second one comes after 100 ms.
+
+Discrepancy time канала
+Discrepancy time of the channel
+
+500 мс.
+500 ms.
+
+То же, если закрывать медленно
+The same when it is closed slowly
+
+Второй приходит через 150 мс.
+The second one comes after 150 ms.
+
+Контакты при закрытой двери
+Contacts with the door closed
+
+Оба меньше 1 Ом.
+Both below 1 Ω.
+
+Поставить Discrepancy time 30 с
+Set the discrepancy time to 30 s
+
+Ошибок стало меньше.
+There are fewer errors.
+
+Столько же времени отказ одного выключателя остаётся незаметным. Время меняют только с расчётом безопасности.
+For the same time the failure of one switch stays unnoticed. The time is changed only with a safety calculation.
+
+Перейти на один выключатель
+Change to one switch
+
+Discrepancy error больше нет.
+There is no Discrepancy error any more.
+
+Без пары отказ выключателя никто не заметит, и уровень безопасности упадёт.
+Without the pair nobody will notice a failed switch, and the safety level drops.
+
+Выключатель сбит с места
+A switch is out of position
+
+Второй приходит через 2 с, перед самым концом хода.
+The second one comes after 2 s, at the very end of the travel.
+
+Второй выключатель срабатывает только у самого конца хода. При быстром закрытии это незаметно, при медленном время выходит.
+The second switch operates only at the very end of the travel. With a fast closing it is not noticed, with a slow one the time runs out.
+
+Отрегулировать выключатель так, чтобы оба срабатывали почти вместе, и проверить пару заново.
+Adjust the switch so that both operate almost together, and test the pair again.
+
+Плохой контакт в выключателе
+A bad contact in a switch
+
+Второй иногда пропадает и приходит снова.
+The second one sometimes disappears and comes again.
+
+Второй меняется от 1 до 900 Ом.
+The second one changes from 1 to 900 Ω.
+
+Контакт окислился. F-система нашла отказ одного из двух датчиков, для этого пара и нужна.
+The contact is oxidized. The F-system has found the failure of one of the two sensors, this is what the pair is for.
+
+Заменить выключатель и проверить обе цепи по инструкции.
+Replace the switch and test both circuits according to the instruction.
+
+Слишком малое Discrepancy time
+The discrepancy time is too short
+
+100 мс.
+100 ms.
+
+Исправная пара расходится на 100–150 мс, а разрешено 100 мс. Любое медленное закрытие даёт ошибку.
+A healthy pair differs by 100–150 ms, but 100 ms are allowed. Any slow closing gives an error.
+
+Задать время по измерению с запасом, проверить время реакции защиты и пройти приёмку изменения.
+Set the time by the measurement with a margin, check the reaction time of the protection and have the change accepted.
+
+Резервный CPU не входит в Redundant
+The standby CPU does not go to Redundant
+
+S7-400H. Резервный CPU заменили, он начинает link-up и уходит в STOP.
+S7-400H. The standby CPU was replaced, it starts the link-up and goes to STOP.
+
+Master работает, REDF горит.
+The master works, REDF is on.
+
+CPU взяли со склада, Article number тот же.
+The CPU came from the store, the article number is the same.
+
+При замене вынимали модули синхронизации.
+The synchronization modules were taken out during the replacement.
+
+На OS недавно добавили архивы.
+Archives were added on the OS recently.
+
+IFM1F и IFM2F
+IFM1F and IFM2F
+
+Не горят.
+Off.
+
+Буфер резервного CPU
+Buffer of the standby CPU
+
+Link-up отменён.
+The link-up was cancelled.
+
+Прошивка обоих CPU
+Firmware of both CPUs
+
+Одинаковая.
+The same.
+
+Карты памяти обоих CPU
+Memory cards of both CPUs
+
+Одного типа и размера.
+Of the same type and size.
+
+H-параметры и нагрузка связи
+H parameters and communication load
+
+Время update с запасом.
+The update time has a margin.
+
+Перезапустить оба CPU
+Restart both CPUs
+
+Процесс держался на одном master, и его остановили своими руками.
+The process depended on one master, and it was stopped by hand.
+
+Загрузить HW Config в RUN
+Download HW Config in RUN
+
+Резервный CPU по-прежнему в STOP.
+The standby CPU is still in STOP.
+
+Пока горит REDF, изменения в RUN запрещены: может отказать вся система.
+While REDF is on, changes in RUN are forbidden: the whole system may fail.
+
+Нет связи по оптике между CPU
+No fibre link between the CPUs
+
+IFM2F горит на обоих CPU.
+IFM2F is on at both CPUs.
+
+До запуска резервного CPU оба соединения синхронизации должны работать, а IFM1F и IFM2F погаснуть на обоих CPU.
+Before the standby CPU is started both synchronization links must work, and IFM1F and IFM2F must go out on both CPUs.
+
+Проверить посадку модулей синхронизации и разъёмы: чистые, вставлены до конца, кабели не перепутаны.
+Check the seating of the synchronization modules and the connectors: clean, fully inserted, cables not swapped.
+
+Другая прошивка у нового CPU
+Other firmware in the new CPU
+
+У нового CPU старше.
+The new CPU has an older one.
+
+При link-up CPU сравнивают прошивку. Одинаковый Article number её не гарантирует.
+During the link-up the CPUs compare the firmware. The same article number does not guarantee it.
+
+Обновить прошивку резервного CPU до версии master и повторить link-up.
+Update the firmware of the standby CPU to that of the master and repeat the link-up.
+
+Разные карты памяти
+Different memory cards
+
+У master 4 Мбайт, у резервного 2 Мбайт.
+4 MB in the master, 2 MB in the standby.
+
+С другой загрузочной памятью резервный CPU возвращается в STOP и пишет об этом в буфер.
+With a different load memory the standby CPU returns to STOP and writes this to its buffer.
+
+Поставить такую же карту, как у master, и повторить link-up.
+Insert the same card as in the master and repeat the link-up.
+
+Update не укладывается во время
+The update exceeds its time
+
+Update отменён: превышено время.
+The update was cancelled: time exceeded.
+
+Связь занята новыми архивами, запаса нет.
+The communication is busy with the new archives, there is no margin.
+
+Link-up проходит, но на update не хватает разрешённого времени. CPU повторит попытку сам, всего до 10 раз.
+The link-up succeeds, but the update does not fit into the permitted time. The CPU repeats the attempt by itself, up to 10 times.
+
+Снизить нагрузку связи и запустить link-up снова. Потом пересчитать H-параметры под новую нагрузку.
+Reduce the communication load and start the link-up again. Then recalculate the H parameters for the new load.
+
+Один CPU остановили, сигналы пропали
+One CPU was stopped, signals are gone
+
+S7-400H, проверка резервирования: остановили CPU 0, CPU 1 стал master.
+S7-400H, a redundancy test: CPU 0 was stopped, CPU 1 became the master.
+
+Процесс работает, но часть сигналов пропала.
+The process runs, but some of the signals are gone.
+
+До проверки система была в Redundant.
+The system was Redundant before the test.
+
+Станцию 9 добавили год назад.
+Station 9 was added a year ago.
+
+Проверку делают раз в год.
+The test is done once a year.
+
+Что именно пропало
+What exactly is gone
+
+Вся станция 9.
+The whole station 9.
+
+Станция 9 в HW Config
+Station 9 in HW Config
+
+ET 200M с двумя IM 153-2, линии A и B.
+ET 200M with two IM 153-2, lines A and B.
+
+Буфер до проверки
+Buffer before the test
+
+Отказов станции 9 нет.
+No failures of station 9.
+
+Соединение OS с AS в NetPro
+Connection of the OS to the AS in NetPro
+
+Fault-tolerant, через оба CPU.
+Fault-tolerant, through both CPUs.
+
+F-monitoring time модулей
+F-monitoring time of the modules
+
+Больше времени переключения.
+Longer than the changeover time.
+
+Сразу остановить и CPU 1
+Stop CPU 1 at once as well
+
+CPU 0 ещё не вернулся в Redundant, и второй CPU был последним.
+CPU 0 had not returned to Redundant yet, and the other CPU was the last one.
+
+Вынуть IM линии B для пробы
+Take out the IM of line B to try
+
+Станция недоступна.
+The station is unavailable.
+
+CPU 0 стоит, и линия B сейчас единственная.
+CPU 0 is stopped, and line B is the only one now.
+
+Станция подключена к одному CPU
+The station is connected to one CPU
+
+Один IM, только линия A, CPU 0.
+One IM, only line A, CPU 0.
+
+Это односторонняя периферия: до неё достаёт только свой CPU. Вместе с ним пропала и она.
+This is one-sided I/O: only its own CPU reaches it. It was lost together with that CPU.
+
+Перевести станцию на два IM 153-2 с активной шиной. До этого не держать на ней важные сигналы.
+Convert the station to two IM 153-2 with an active backplane bus. Until then keep no important signals on it.
+
+Второй IM давно не работал
+The second IM had failed long ago
+
+Полгода назад отказ станции 9 на линии B, возврата нет.
+Half a year ago station 9 failed on line B, it never returned.
+
+Станция полгода жила на одной линии A. Резервирование пропало раньше, а проверка это показала.
+For half a year the station lived on line A alone. The redundancy had been lost before, and the test showed it.
+
+Вернуть CPU 0, затем восстановить линию B. Сообщения о потере резерва вывести оператору.
+Bring CPU 0 back, then repair line B. Show the messages about lost redundancy to the operator.
+
+Соединение OS без резерва
+The OS connection is not redundant
+
+Все значения, но только на экранах.
+All values, but only on the screens.
+
+Обычное S7 connection, через CPU 0.
+An ordinary S7 connection, through CPU 0.
+
+Процесс управляется, но OS говорила только с CPU 0.
+The process is under control, but the OS talked only to CPU 0.
+
+Сделать в NetPro S7 connection fault-tolerant через CP обоих CPU, загрузить AS и OS.
+In NetPro make the S7 connection fault-tolerant through the CPs of both CPUs, download the AS and the OS.
+
+F-monitoring time короче переключения
+The F-monitoring time is too short
+
+Только F-каналы, они пассивированы.
+Only the F channels, they are passivated.
+
+Меньше времени переключения.
+Shorter than the changeover time.
+
+При смене активного IM телеграммы на короткое время пропадают. F-модули не дождались их и пассивировали каналы.
+When the active IM changes, the telegrams are missing for a short time. The F modules did not wait for them and passivated their channels.
+
+Рассчитать F-monitoring time больше времени переключения, проверить время реакции защиты, изменение принять.
+Calculate an F-monitoring time longer than the changeover, check the reaction time of the protection, have the change accepted.
+
+Оптическое кольцо OLM разомкнулось
+The optical OLM ring has opened
+
+Линия PROFIBUS с оптическим кольцом из шести OLM V4. Сработал сигнальный контакт OLM 3.
+A PROFIBUS line with an optical ring of six OLM V4. The signaling contact of OLM 3 has operated.
+
+Процесс работает.
+The process runs.
+
+На эстакаде между шкафами OLM 3 и OLM 4 работали монтажники.
+Fitters worked on the cable rack between the cabinets of OLM 3 and OLM 4.
+
+OLM 4 на прошлой неделе заменили.
+OLM 4 was replaced last week.
+
+В шкафу OLM 4 меняли блок питания.
+The power supply in the cabinet of OLM 4 was replaced.
+
+Светодиоды OLM 3
+LEDs of OLM 3
+
+System зелёный, CH3 красный. На нём оптика к OLM 4.
+System is green, CH3 is red. It has the fibre to OLM 4.
+
+Светодиоды OLM 4
+LEDs of OLM 4
+
+System зелёный, CH2 красный. На нём оптика к OLM 3.
+System is green, CH2 is red. It has the fibre to OLM 3.
+
+DIL-переключатели обоих OLM
+DIL switches of both OLMs
+
+Режимы обоих каналов одинаковые.
+Both channels are in the same mode.
+
+Оптические разъёмы
+Optical connectors
+
+Чистые, вставлены до конца.
+Clean, fully inserted.
+
+Уровень приёма, вольтметром
+Receiving level, with a voltmeter
+
+OLM 3: 480 мВ, OLM 4: 510 мВ.
+OLM 3: 480 mV, OLM 4: 510 mV.
+
+Перезапустить OLM 3 питанием
+Switch OLM 3 off and on
+
+Станции за OLM 3 на время пропали.
+The stations behind OLM 3 were lost for a while.
+
+Кольцо уже разомкнуто. Второй разрыв отрезает часть станций.
+The ring is already open. A second gap cuts off some of the stations.
+
+Менять режимы на ходу наугад
+Try other modes during operation
+
+Красных каналов стало больше.
+There are more red channels now.
+
+Режим OLM меняют только на выключенном модуле и сразу на обоих концах.
+The mode of an OLM is changed only with the module switched off and at both ends at once.
+
+OLM 4 без питания
+OLM 4 has no supply
+
+OLM 3: 0 мВ, на OLM 4 измерить нечего.
+OLM 3: 0 mV, nothing to measure at OLM 4.
+
+OLM 3 перестал слышать соседа. А сосед выключен: после замены блока питания ему не вернули 24 В.
+OLM 3 no longer hears its neighbour. The neighbour is off: its 24 V were not reconnected after the power supply was replaced.
+
+Вернуть 24 В, проверить станции этого OLM. Кольцо замкнётся само.
+Restore the 24 V, check the stations of this OLM. The ring closes by itself.
+
+Повреждена оптика
+The fibre is damaged
+
+OLM 3: 5 мВ, OLM 4: 510 мВ.
+OLM 3: 5 mV, OLM 4: 510 mV.
+
+Норма приёма выше 240 мВ. Разъёмы чистые, а до OLM 3 свет не доходит: одно волокно передавили на эстакаде.
+Normal reception is above 240 mV. The connectors are clean, but no light reaches OLM 3: one fibre was crushed on the cable rack.
+
+Измерить затухание волокна и заменить его или перейти на запасное.
+Measure the attenuation of the fibre and replace it or change to a spare one.
+
+Грязный оптический разъём
+A dirty optical connector
+
+На торце пыль, его держали без колпачка.
+Dust on the end face, it was kept without its cap.
+
+OLM 3: 70 мВ, OLM 4: 510 мВ.
+OLM 3: 70 mV, OLM 4: 510 mV.
+
+Пыль закрывает свет. Ниже 120 мВ приём уже не гарантирован, канал отказал.
+Dust blocks the light. Below 120 mV reception is no longer guaranteed, the channel has failed.
+
+Очистить разъёмы средством для оптики, снова измерить уровень. На свободные разъёмы надеть колпачки.
+Clean the connectors with a fibre cleaning kit, measure the level again. Put caps on unused connectors.
+
+Новый OLM в другом режиме
+The new OLM is in another mode
+
+CH2 на OLM 4 в другом режиме, чем CH3 на OLM 3.
+CH2 of OLM 4 is in another mode than CH3 of OLM 3.
+
+Два канала на одном волокне должны работать в одном режиме. Новый OLM поставили с заводскими переключателями.
+Two channels on one fibre must work in the same mode. The new OLM was installed with the factory switches.
+
+Выключить OLM 4, поставить переключатели как у старого и включить.
+Switch OLM 4 off, set the switches as on the old one and switch it on.
+
+На OS нет значений от AS
+The OS shows no values from the AS
+
+На экранах OS значения одного AS серые, другие AS показывают нормально.
+On the OS screens the values of one AS are grey, the other AS are fine.
+
+Днём правили NetPro.
+NetPro was edited in the afternoon.
+
+В шкафу этого AS меняли патч-корды.
+Patch cords were replaced in the cabinet of this AS.
+
+К контроллеру подключили новую систему отчётов.
+A new reporting system was connected to the controller.
+
+CPU и CP в шкафу AS
+CPU and CP in the AS cabinet
+
+CPU в RUN, CP без ошибок.
+The CPU is in RUN, the CP has no errors.
+
+Ping с OS на адрес CP
+Ping from the OS to the CP address
+
+Channel Diagnosis на OS
+Channel Diagnosis on the OS
+
+Соединение с этим AS: disconnected.
+Connection to this AS: disconnected.
+
+Соединение в NetPro и в AS
+Connection in NetPro and in the AS
+
+Одинаковое, загружено в AS и в OS.
+The same, downloaded to the AS and the OS.
+
+Свободные соединения CPU
+Free connections of the CPU
+
+Есть 12 свободных.
+12 are free.
+
+Перезагрузить оба OS-сервера
+Restart both OS servers
+
+Операторы остались без экранов, значений этого AS нет.
+The operators had no screens, still no values from this AS.
+
+Другие AS работали. Теперь оператор не видит всю установку.
+The other AS were working. Now the operator does not see the whole plant.
+
+Загрузить весь проект в AS
+Download the whole project to the AS
+
+CPU просит перейти в STOP.
+The CPU asks to go to STOP.
+
+Полная загрузка останавливает контроллер, а с ним и процесс.
+A full download stops the controller and the process with it.
+
+CP не подключён к сети
+The CP is not connected to the network
+
+CPU в RUN, на порту CP нет линка.
+The CPU is in RUN, there is no link on the CP port.
+
+Нет ответа.
+No answer.
+
+Нет ping и нет линка: дело не в соединении S7, а в кабеле. Патч-корд вставили не в тот порт.
+No ping and no link: it is not the S7 connection but the cable. The patch cord was put into the wrong port.
+
+Вернуть кабель в порт CP и проверить соединение в Channel Diagnosis.
+Put the cable back into the CP port and check the connection in Channel Diagnosis.
+
+Соединение не загружено в AS
+The connection was not downloaded to the AS
+
+В проекте изменено сегодня, в AS прежнее.
+Changed in the project today, the AS has the old one.
+
+Сеть исправна, но OS открывает уже новое соединение, а в AS лежит старое.
+The network is fine, but the OS already opens the new connection, while the AS has the old one.
+
+Загрузить соединения в оба конца: в AS и в OS. После правки NetPro это всегда два шага.
+Download the connections to both ends: to the AS and to the OS. After editing NetPro these are always two steps.
+
+В CPU кончились соединения
+The CPU has run out of connections
+
+Свободных нет, новая система отчётов заняла 16.
+None are free, the new reporting system has taken 16.
+
+Число соединений у CPU ограничено. После обрыва OS не смогла занять место снова: его взяли другие.
+The number of connections of a CPU is limited. After an interruption the OS could not get its place back: others had taken it.
+
+Ограничить число соединений новой системы. Брать данные для отчётов с OS, а не с контроллера.
+Limit the number of connections of the new system. Take the data for reports from the OS, not from the controller.
+
+Отказал CP
+The CP has failed
+
+CPU в RUN, на CP горит INTF, RUN не горит.
+The CPU is in RUN, on the CP INTF is on and RUN is off.
+
+Нет ответа, а линк есть.
+No answer, but there is a link.
+
+CPU управляет процессом и без CP, поэтому в поле всё спокойно.
+The CPU controls the process without the CP too, so everything is calm in the field.
+
+Прочитать буфер CP, проверить его питание и посадку, при отказе заменить таким же.
+Read the buffer of the CP, check its supply and seating, replace it with the same one if it has failed.
+
+Мотор не запускается с faceplate
+The motor does not start from its faceplate
+
+PCS 7, MotL. Оператор нажимает Start, мотор стоит.
+PCS 7, MotL. The operator presses Start, the motor stands still.
+
+На насосе ночью меняли уплотнение.
+The pump seal was replaced at night.
+
+Технолог говорит, что все условия выполнены.
+The process engineer says that all conditions are met.
+
+Вчера мотор работал.
+Yesterday the motor was running.
+
+Режим на faceplate
+Mode on the faceplate
+
+Замки Permission, Interlock, Protection
+Padlocks Permission, Interlock, Protection
+
+Все открыты.
+All are open.
+
+Строка состояния на faceplate
+Status line on the faceplate
+
+Блок в CFC, онлайн
+Block in the CFC, online
+
+Все входы блокировок 1.
+All interlock inputs are 1.
+
+Ячейка в MCC
+Feeder in the MCC
+
+Автомат включён, контактор цел.
+The breaker is on, the contactor is fine.
+
+Поставить Intlock в 1 вручную
+Set Intlock to 1 by hand
+
+Блокировка отключена.
+The interlock is disabled.
+
+Блокировка бережёт людей и насос. Её обходят только по процедуре и на время.
+The interlock protects people and the pump. It is bypassed only by the procedure and for a limited time.
+
+Нажать на контактор в MCC
+Push the contactor in the MCC by hand
+
+Мотор дёрнулся.
+The motor jerked.
+
+Мотор запустился мимо всех блокировок, рядом с открытыми частями под напряжением.
+The motor started past all interlocks, next to open live parts.
+
+Нет разрешения на пуск
+There is no permission to start
+
+Permission закрыт.
+Permission is closed.
+
+Permit 0: задвижка на всасе не открыта.
+Permit 0: the suction gate valve is not open.
+
+Permission действует только на пуск: работающий мотор он не остановит, а стоящий не пустит.
+Permission acts only on the start: it does not stop a running motor, but keeps a stopped one from starting.
+
+Открыть задвижку или проверить её концевой выключатель.
+Open the gate valve or check its limit switch.
+
+Действует Interlock
+The Interlock is active
+
+Interlock закрыт.
+Interlock is closed.
+
+Intlock 0: низкий уровень в баке.
+Intlock 0: low level in the tank.
+
+Interlock держит мотор, пока есть условие. Сброс не нужен: уйдёт условие, и мотор снова можно пустить.
+The Interlock holds the motor while its condition is present. No reset is needed: when the condition goes, the motor can be started again.
+
+Проверить уровень по стеклу. Если он нормальный, искать датчик уровня.
+Check the level in the sight glass. If it is normal, look at the level sensor.
+
+Protection ждёт Reset
+Protection waits for a Reset
+
+Готов к Reset.
+Ready to reset.
+
+Protect 1, но блок ждёт Reset.
+Protect 1, but the block waits for a Reset.
+
+Условие защиты уже ушло, поэтому технолог прав. Но после Protection блок держит мотор до Reset.
+The condition of the protection has gone, so the process engineer is right. But after Protection the block holds the motor until a Reset.
+
+Узнать, что сработало ночью, убедиться в безопасности и нажать Reset.
+Find out what operated at night, make sure that it is safe and press Reset.
+
+Мотор в режиме Local
+The motor is in Local mode
+
+Ночью механики перевели мотор на местное управление, чтобы его случайно не пустили с экрана.
+At night the mechanics switched the motor to local control so that nobody would start it from the screen.
+
+Спросить у механиков, закончена ли работа. Потом вернуть переключатель по месту.
+Ask the mechanics whether the work is finished. Then turn the local switch back.
+
+Нет сигнала, что мотор включился
+The run feedback does not come
+
+Контактор включается и через 3 с отпадает, его блок-контакт не замыкается.
+The contactor pulls in and drops out after 3 s, its auxiliary contact does not close.
+
+Блок дал пуск и ждал FbkStart в течение MonTiDynamic. Сигнал не пришёл, и блок остановил мотор.
+The block gave the start and waited for FbkStart during MonTiDynamic. The signal did not come, and the block stopped the motor.
+
+Восстановить блок-контакт и его провод, нажать Reset. Контроль не отключать.
+Repair the auxiliary contact and its wire, press Reset. Do not switch the monitoring off.
+
+Время AS и OS расходится
+The time of the AS and the OS differs
+
+Сообщения разных станций идут не по порядку.
+The messages of different stations are out of order.
+
+Время AS и OS различается.
+The time of the AS and the OS differs.
+
+На прошлой неделе был перевод часов.
+The clocks were changed last week.
+
+В сеть установки добавили новый контроллер.
+A new controller was added to the plant network.
+
+Один OS-сервер перезагружали.
+One OS server was restarted.
+
+Разница AS и OS за сутки
+Difference between AS and OS over a day
+
+Растёт на 4 с в сутки.
+It grows by 4 s a day.
+
+Time Synchronization на серверах
+Time Synchronization on the servers
+
+Один Active master, второй Standby master.
+One Active master, the other Standby master.
+
+Синхронизация CPU и CP в HW Config
+Synchronization of CPU and CP in HW Config
+
+CPU As slave, CP передаёт время.
+The CPU is As slave, the CP forwards the time.
+
+Кто ещё отправляет время в сеть
+Who else sends the time to the network
+
+Больше никто.
+Nobody else.
+
+Перевести часы OS вручную
+Set the clock of the OS by hand
+
+Время совпало, в архивах появился разрыв.
+The time matches, there is a gap in the archives.
+
+После скачка больше 5 с компьютер навсегда переходит в slave, и время в сеть никто не даёт.
+After a jump of more than 5 s the computer goes to slave permanently, and nobody sends the time to the network.
+
+Сменить режим часов CPU в RUN
+Change the clock mode of the CPU in RUN
+
+Загрузка не принята.
+The download was not accepted.
+
+У S7-400H в RUN меняется только correction factor. Режим синхронизации меняют в остановку.
+With an S7-400H only the correction factor can be changed in RUN. The synchronization mode is changed during a shutdown.
+
+Оба OS-сервера стали slave
+Both OS servers have become slaves
+
+Оба Slave: было сообщение permanently switched to slave.
+Both Slave: there was a message permanently switched to slave.
+
+Часы сервера прыгнули больше чем на 5 с, и он сам отказался быть мастером. Время в сеть больше никто не отправляет.
+The clock of the server jumped by more than 5 s, and it gave up being the master. Nobody sends the time to the network any more.
+
+В Time Synchronization снять Deactivate time synchronization и запустить Runtime снова. Найти, кто перевёл часы.
+In Time Synchronization clear Deactivate time synchronization and start Runtime again. Find out who changed the clock.
+
+В сети два мастера времени
+There are two time masters in the network
+
+Скачет то на плюс 3 с, то на минус 3 с.
+It jumps now by plus 3 s, now by minus 3 s.
+
+Новый контроллер, As master.
+The new controller, As master.
+
+AS принимает время от двух источников по очереди. Разница не растёт, а прыгает.
+The AS takes the time from two sources in turn. The difference does not grow, it jumps.
+
+Оставить одного мастера, у нового контроллера поставить As slave.
+Keep one master, set the new controller to As slave.
+
+Не тот часовой пояс
+The wrong time zone
+
+Ровно 2 часа, не меняется.
+Exactly 2 hours, it does not change.
+
+CP в режиме NTP, пояс местный.
+The CP is in NTP mode, with the local time zone.
+
+Ровные часы это не уход, а пояс. PCS 7 внутри считает в UTC, и CPU должен идти по UTC.
+Whole hours are not a drift but a time zone. PCS 7 works in UTC internally, and the CPU must run in UTC.
+
+В CP поставить пояс GMT. Перевод времени согласовать с технологом.
+Set the time zone of the CP to GMT. Agree the change of the time with the process engineer.
+
+AS не принимает время
+The AS does not accept the time
+
+Синхронизация CPU: None.
+Synchronization of the CPU: None.
+
+Сервер отправляет время, но CPU его не берёт и идёт по своим часам.
+The server sends the time, but the CPU does not take it and runs by its own clock.
+
+В остановку поставить CPU As slave и проверить, что CP передаёт время.
+During a shutdown set the CPU to As slave and check that the CP forwards the time.
+
+Сообщение не пришло оператору
+The operator did not get a message
+
+PCS 7. Уровень прошёл верхний предел аварии, а сообщения в списке нет.
+PCS 7. The level passed the high alarm limit, but there is no message in the list.
+
+Другие сообщения приходят.
+Other messages arrive.
+
+Датчик уровня обслуживали на прошлой неделе.
+The level transmitter was serviced last week.
+
+В CFC недавно меняли пределы.
+The limits were changed in the CFC recently.
+
+Аварийная сирена исправна.
+The alarm horn works.
+
+Значок блока на экране
+Block icon on the screen
+
+Показывает аварию H.
+It shows alarm H.
+
+Этого блока нет.
+This block is not there.
+
+Предел, гистерезис и задержка
+Limit, hysteresis and delay
+
+Предел 80 %, задержка 2 с.
+The limit is 80 %, the delay is 2 s.
+
+Вход MsgLock блока
+MsgLock input of the block
+
+После последней правки CFC.
+After the last change of the CFC.
+
+Разблокировать все сообщения
+Unlock all messages
+
+Список заполнился сообщениями остановленных узлов.
+The list filled with messages from stopped units.
+
+Блокировки ставили для ремонта. Среди сотни сообщений оператор пропустит важное.
+The locks were set for repairs. Among a hundred messages the operator will miss the important one.
+
+Сообщения блока заблокированы
+The messages of the block are locked
+
+Блок в списке с прошлой недели, на время обслуживания.
+The block has been in the list since last week, for the service.
+
+Сообщения заблокировали на время работ и забыли вернуть. Заблокированных сообщений оператор не видит.
+The messages were locked for the work and nobody unlocked them. The operator does not see locked messages.
+
+Разблокировать этот блок. Просматривать список блокировок при сдаче смены.
+Unlock this block. Go through the lock list at every shift handover.
+
+MsgLock включён из программы
+MsgLock is set by the program
+
+1, от шага пуска: он не завершился.
+1, from a startup step that has not finished.
+
+Программа подавляет сообщения на время пуска. Шаг завис, и подавление осталось.
+The program suppresses the messages during the startup. The step got stuck, and the suppression remained.
+
+Завершить шаг и ограничить подавление по времени.
+Finish the step and limit the suppression in time.
+
+Предел стоит выше
+The limit is set higher
+
+Аварии нет.
+No alarm.
+
+Предел 95 %, задержка 2 с.
+The limit is 95 %, the delay is 2 s.
+
+Блок не считает это аварией: предел подняли с 80 до 95 %. Сообщение и не должно было прийти.
+The block does not take this for an alarm: the limit was raised from 80 to 95 %. No message was due.
+
+Вернуть предел по списку аварий и выяснить, где его меняли: на экране или в CFC.
+Set the limit according to the alarm list and find out where it was changed: on the screen or in the CFC.
+
+OS не скомпилировали после правки
+The OS was not compiled after the change
+
+Месяц назад, а блок добавили вчера.
+A month ago, but the block was added yesterday.
+
+На экране этого блока ещё нет.
+This block is not on the screen yet.
+
+AS уже работает с новым блоком, а OS о нём не знает: его тексты и теги попадают туда при компиляции.
+The AS already works with the new block, but the OS does not know it: its texts and tags get there with the compilation.
+
+Скомпилировать OS и загрузить оба сервера и клиентов. Проверить сообщение пробой предела.
+Compile the OS and download both servers and the clients. Check the message by testing the limit.
+
+В тренде пропал кусок данных
+A piece of data is missing in the trend
+
+В тренде за вторник нет данных с 02:00 до 05:00.
+In the trend for Tuesday there are no data from 02:00 to 05:00.
+
+Процесс в это время работал.
+The process was running at that time.
+
+Ночью обслуживали OS-серверы.
+The OS servers were serviced at night.
+
+Архив настраивали два года назад.
+The archive was configured two years ago.
+
+В понедельник добавляли новые точки архива.
+New archive points were added on Monday.
+
+Другие тренды за это время
+Other trends for this time
+
+Там та же дыра.
+They have the same gap.
+
+Тот же тренд на втором сервере
+The same trend on the other server
+
+Сообщения WinCC за ночь
+WinCC messages of the night
+
+Оба сервера работали.
+Both servers were running.
+
+Связь с AS ночью
+Connection to the AS at night
+
+Обрывов не было.
+There were no interruptions.
+
+Tag Logging на обоих серверах
+Tag Logging on both servers
+
+Одинаковый.
+The same.
+
+Перезапустить исправный сервер
+Restart the healthy server
+
+Данных больше не стало.
+There are no more data.
+
+Пока синхронизация не закончена, данные есть только на нём. Так теряют и то, что было.
+Until the synchronization is finished, only this server has the data. This way even those are lost.
+
+Удалить старые файлы архива
+Delete old archive files
+
+Место освободилось.
+There is more free space.
+
+Файлы архива нельзя удалять руками: пропадут данные, а WinCC потеряет сегменты.
+Archive files must not be deleted by hand: the data are gone, and WinCC loses its segments.
+
+Оба сервера стояли одновременно
+Both servers were down at the same time
+
+Второй сервер остановили, пока первый ещё синхронизировался.
+The second server was stopped while the first one was still synchronizing.
+
+Дыру одного сервера закрывает другой. Но второй остановили раньше, чем первый получил от него данные.
+One server fills the gap of the other. But the second one was stopped before the first one had received the data from it.
+
+Эти данные не вернуть. Впредь ждать сообщения 1012209: синхронизация закончена.
+These data cannot be recovered. In future wait for message 1012209: synchronization finished.
+
+Архивы серверов настроены по-разному
+The archives of the servers differ
+
+Дыра только у новых точек.
+Only the new points have a gap.
+
+Там данных нет вообще: этой точки в архиве нет.
+No data at all there: this point is not in the archive.
+
+Первый сервер стоял с 02:00 до 05:00.
+The first server was down from 02:00 to 05:00.
+
+Новые точки есть только на первом.
+Only the first one has the new points.
+
+Новую точку писал один сервер. Пока он стоял, данные не собирал никто, и синхронизировать было нечего.
+Only one server recorded the new point. While it was down, nobody collected the data, and there was nothing to synchronize.
+
+Загружать OS на оба сервера: Tag Logging у них должен быть одинаковым.
+Download the OS to both servers: their Tag Logging must be identical.
+
+Ночью не было связи с AS
+There was no connection to the AS at night
+
+Дыра у всех точек одного AS.
+All points of one AS have a gap.
+
+Не было с 02:00 до 05:00, меняли коммутатор.
+None from 02:00 to 05:00, a switch was replaced.
+
+Серверы работали, но брать данные было неоткуда. Второй сервер ходит через тот же коммутатор.
+The servers were running, but had nowhere to get the data from. The other server uses the same switch.
+
+Развести серверы и CP по разным коммутаторам. Работы в сети делать по одной стороне.
+Put the servers and the CPs on different switches. Do network work on one side at a time.
+
+OS-клиент отвечает с задержкой
+An OS client responds with a delay
+
+WinCC. Экран открывается через 20–30 с, кнопки срабатывают не сразу.
+WinCC. A screen opens after 20–30 s, the buttons do not respond at once.
+
+Контроллер работает нормально.
+The controller works normally.
+
+На прошлой неделе загрузили новые экраны.
+New screens were downloaded last week.
+
+Антивирус обновили.
+The antivirus was updated.
+
+На установке ремонтируют датчики.
+Sensors are being repaired in the plant.
+
+Другие клиенты того же сервера
+Other clients of the same server
+
+Такая же задержка.
+The same delay.
+
+Диспетчер задач Windows
+Windows Task Manager
+
+Процессор 20 %, память есть.
+Processor 20 %, there is free memory.
+
+Список сообщений
+Message list
+
+Две-три записи в минуту.
+Two or three entries a minute.
+
+Журнал WinCC_Sys в папке Diagnose
+WinCC_Sys log in the Diagnose folder
+
+Новых ошибок нет.
+No new errors.
+
+Выключить сервер кнопкой питания
+Switch the server off with its button
+
+Сервер запускается полчаса.
+The server takes half an hour to start.
+
+Так повреждают архивы. Сервер перезапускают штатно и только при работающем втором.
+This damages the archives. A server is restarted properly and only while the other one is running.
+
+Удалить антивирус
+Remove the antivirus
+
+Станция осталась без защиты.
+The station has no protection now.
+
+Станцию не оставляют без защиты. Проверки настраивают по документации PCS 7.
+A station is not left without protection. The scans are set according to the PCS 7 documentation.
+
+Скрипты не успевают выполняться
+The scripts cannot keep up
+
+Работают нормально.
+They work normally.
+
+В новом экране действие запускается каждые 250 мс и ждёт ответа. Очередь дошла до 10000 действий.
+On the new screen an action starts every 250 ms and waits for an answer. The queue has reached 10000 actions.
+
+Найти действие в APDiag, запускать его по изменению тега, ожидание убрать.
+Find the action in APDiag, trigger it by a tag change, remove the waiting.
+
+Поток сообщений от одного датчика
+A flood of messages from one sensor
+
+Одно сообщение приходит и уходит 40 раз в секунду.
+One message comes and goes 40 times a second.
+
+WinCC рассчитан на 10 сообщений в секунду длительно. Дребезжащий датчик занимает сервер целиком.
+WinCC is designed for 10 messages a second continuously. A chattering sensor occupies the whole server.
+
+Закрепить контакт датчика, добавить задержку и гистерезис.
+Fix the contact of the sensor, add a delay and a hysteresis.
+
+Антивирус проверяет весь диск
+The antivirus scans the whole disk
+
+Диск занят на 100 %, первым стоит антивирус.
+The disk is 100 % busy, the antivirus is at the top.
+
+После обновления включилась плановая проверка. В работе она забирает диск у WinCC.
+After the update a scheduled scan was switched on. During operation it takes the disk away from WinCC.
+
+Отключить плановые проверки в работе, оставить проверку входящих файлов.
+Switch off scheduled scans during operation, keep the scan of incoming files.
+
+Не хватает памяти на сервере
+The server is short of memory
+
+На сервере память занята на 98 %.
+The memory of the server is 98 % full.
+
+Страдают все клиенты, значит, причина на сервере. Один процесс неделями набирал память.
+All clients suffer, so the cause is on the server. One process has been collecting memory for weeks.
+
+Убедиться, что второй сервер работает, и перезапустить этот. Узнать, какой процесс растёт, и поставить обновление.
+Make sure that the other server is running, and restart this one. Find out which process grows, and install the update.
+
+После правки CFC на экране не то
+The screen is wrong after a CFC change
+
+Шкалу датчика сменили в CFC с 0–10 бар на 0–1000 кПа. Манометр показывает 4,2 бар, на экране ждут 420 кПа.
+The range of a transmitter was changed in the CFC from 0–10 bar to 0–1000 kPa. The gauge shows 4.2 bar, the screen should have 420 kPa.
+
+Вместе с этим правили ещё три блока.
+Three more blocks were changed at the same time.
+
+Загрузка закончилась без ошибок.
+The download ended without errors.
+
+Проектировали два человека.
+Two people did the engineering.
+
+420, шкала 0–1000.
+420, range 0–1000.
+
+Экран клиента второго сервера
+Screen of a client of the other server
+
+То же самое.
+The same.
+
+После правки, оба сервера.
+After the change, both servers.
+
+Единица в Graphics Designer
+Unit in Graphics Designer
+
+Берётся из блока.
+It comes from the block.
+
+Подписать экран вручную
+Label the screen by hand
+
+Надпись верная до следующей загрузки.
+The label is right until the next download.
+
+Экран перестал зависеть от блока. После следующей правки ошибка вернётся, и её никто не заметит.
+The screen no longer depends on the block. After the next change the mistake returns, and nobody will notice it.
+
+Не загрузили AS
+The AS was not downloaded
+
+На экране 4,2 кПа.
+The screen shows 4.2 kPa.
+
+4,2, шкала 0–10.
+4.2, range 0–10.
+
+Единица на OS уже новая, а контроллер считает по старой шкале: правка осталась в проекте.
+The unit on the OS is new, but the controller calculates with the old range: the change stayed in the project.
+
+Скомпилировать CFC и загрузить изменения в AS. Сверить показание с манометром.
+Compile the CFC and download the changes to the AS. Compare the reading with the gauge.
+
+Загружен только один OS-сервер
+Only one OS server was downloaded
+
+На экране 420 бар.
+The screen shows 420 bar.
+
+420 кПа, верно.
+420 kPa, correct.
+
+После правки, но только второй сервер.
+After the change, but only the second server.
+
+Весь проект загружают на каждый сервер отдельно, и первый забыли. Download changes обновляет оба, но только когда оба в Runtime.
+The entire project is downloaded to each server separately, and the first one was forgotten. Download changes updates both, but only when both are in Runtime.
+
+Загрузить первый сервер, пока второй работает, и дождаться синхронизации архивов.
+Download the first server while the second one is running, and wait for the synchronization of the archives.
+
+OS не скомпилировали
+The OS was not compiled
+
+До правки.
+Before the change.
+
+Число приходит из контроллера, оно уже новое. Единица из атрибута S7_unit попадает на OS только при компиляции.
+The number comes from the controller, it is new already. The unit from the S7_unit attribute gets to the OS only with the compilation.
+
+Compile OS с изменениями, затем загрузить оба сервера.
+Compile OS with the changes, then download both servers.
+
+Единица написана на экране текстом
+The unit is plain text on the screen
+
+Обычный текст «бар».
+Plain text “bar”.
+
+Всё загружено верно, но надпись ни с чем не связана. На других экранах могут быть такие же.
+Everything is downloaded correctly, but the label is not linked to anything. Other screens may have the same.
+
+Связать надпись с блоком и просмотреть остальные экраны этого датчика.
+Link the label to the block and go through the other screens of this transmitter.
+
+У обоих CPU S7-400H одинаковы прошивка и загрузочная память, а оба соединения синхронизации работают.
+Both CPUs of an S7-400H have the same firmware and load memory, and both synchronization links work.
+
+Одностороннюю периферию видит только свой CPU. Остановили его, пропала и она.
+Only its own CPU sees one-sided I/O. When this CPU is stopped, the I/O is gone too.
+
+ACK_REQ = 1: ошибки уже нет, канал ждёт квитирования. ACK_REQ = 0: ошибка ещё есть.
+ACK_REQ = 1: the error is gone, the channel waits for acknowledgement. ACK_REQ = 0: the error is still there.
+
+F-monitoring time делают больше времени переключения активного IM. Иначе при переключении F-модули пассивируются.
+The F-monitoring time is made longer than the changeover time of the active IM. Otherwise the F modules are passivated during the changeover.
+
+Приём OLM выше 240 мВ нормальный, ниже 120 мВ не гарантирован.
+The reception of an OLM is normal above 240 mV and not guaranteed below 120 mV.
+
+Сначала сравнивают экран с блоком в CFC онлайн. Если в CFC верно, а на экране нет, ищут в OS.
+First compare the screen with the block in the CFC online. If the CFC is right and the screen is not, look in the OS.
+
+Порядок правки: скомпилировать, загрузить AS, затем OS. Для Download changes оба сервера должны быть в Runtime.
+The order of a change: compile, download the AS, then the OS. For Download changes both servers must be in Runtime.
+
+Permission действует только на пуск. Interlock останавливает мотор и снимается сам. После Protection нужен Reset.
+Permission acts only on the start. An Interlock stops the motor and clears by itself. After Protection a Reset is needed.
+
+Control error: сигнал FbkStart не пришёл за время MonTiDynamic.
+Control error: the FbkStart signal did not come within MonTiDynamic.
+
+PCS 7 внутри считает в UTC. Время в сеть даёт один мастер, резервный ждёт.
+PCS 7 works in UTC internally. One master sends the time to the network, the standby one waits.
+
+После сбоя сервер берёт недостающий архив у второго. До сообщения 1012209 второй сервер не выключают.
+After a failure a server takes the missing archive from the other one. Until message 1012209 the other server is not switched off.
+
+WinCC рассчитан на 10 сообщений в секунду длительно. Поток сообщений тормозит всю станцию.
+WinCC is designed for 10 messages a second continuously. A flood of messages slows down the whole station.
+
+Заблокированных сообщений оператор не видит. Их список проверяют при сдаче смены.
+The operator does not see locked messages. Their list is checked at every shift handover.
+
+PCS 7 и WinCC
+PCS 7 and WinCC
+
+6.5, 11.3 и 12.3: прошивка, загрузочная память, link-up и update, десять попыток. 13.2 и 13.3: односторонняя и переключаемая периферия, время F-модулей. Table 17-1: что меняют в RUN.
+6.5, 11.3 and 12.3: firmware, load memory, link-up and update, ten attempts. 13.2 and 13.3: one-sided and switched I/O, the time of F modules. Table 17-1: what can be changed in RUN.
+
+ACK_REQ, PASS_ON, PASS_OUT, SIM_ON и выход DIAG у F-драйверов, адрес PROFIsafe, Discrepancy time.
+ACK_REQ, PASS_ON, PASS_OUT, SIM_ON and the DIAG output of the F drivers, PROFIsafe address, Discrepancy time.
+
+<b>PCS 7 Advanced Process Library (V9.0 SP1), моторы и сообщения</b>
+<b>PCS 7 Advanced Process Library (V9.0 SP1), motors and messages</b>
+
+2.1.1.4 и 2.1.4.1: Permission, Interlock, Protection. FbkStart, MonTiDynamic, Control error. 2.1.11.7: MsgLock.
+2.1.1.4 and 2.1.4.1: Permission, Interlock, Protection. FbkStart, MonTiDynamic, Control error. 2.1.11.7: MsgLock.
+
+<b>PCS 7 Operator Station V9.1 SP2, загрузка и сообщения</b>
+<b>PCS 7 Operator Station V9.1 SP2, download and messages</b>
+
+11.7: блокировка и скрытие сообщений. 13: время. 18 и 19: полная загрузка и Download changes.
+11.7: locking and hiding messages. 13: time. 18 and 19: full download and Download changes.
+
+<b>WinCC V7.5 SP2, резервирование</b>
+<b>WinCC V7.5 SP2, redundancy</b>
+
+4: синхронизация архивов, сообщение 1012209.
+4: synchronization of the archives, message 1012209.
+
+<b>WinCC V7.5 SP2, нагрузка</b>
+<b>WinCC V7.5 SP2, load</b>
+
+Нагрузка сообщениями, ActionOverflow, APDiag, антивирус.
+Message load, ActionOverflow, APDiag, antivirus.
+
+Заблокированные сообщения
+Locked messages
+
+Последняя компиляция и загрузка OS
+Last compilation and download of the OS

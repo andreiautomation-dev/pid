@@ -2,8 +2,8 @@
 const $ = (id) => document.getElementById(id),
   KEY = 'pid-diag';
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-/* ET 200SP, 155-6, F-CPU stay in one line */
-const whole = (s) => s.replace(/ET (?=200)/g, 'ET\u00a0').replace(/(\d|\bF)-(?=\S)/g, '$1-\u2060');
+/* ET 200SP, 155-6, F-CPU, 0–10 stay in one line */
+const whole = (s) => s.replace(/ET (?=200)/g, 'ET\u00a0').replace(/(\d|\bF)([-–])(?=\S)/g, '$1$2\u2060');
 const list = (a) => (a?.length ? `<ul>${a.map((t) => `<li>${whole(esc(t))}</li>`).join('')}</ul>` : '');
 const led = (state, colour) => `<i class="led ${(ST[state]?.[1] ?? '').replace('x', colour)}"></i>`;
 const now = { mode: 'led', dev: null, leds: {}, route: null, ans: {} };
