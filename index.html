@@ -1643,6 +1643,17 @@ select.usel {
     display: none;
   }
 }
+@media (max-height: 420px) and (min-width: 540px) and (max-width: 699px) {
+  .tiles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .tiles > :is(.main, :last-child:nth-child(even)) {
+    grid-column: auto;
+  }
+  .tile b {
+    font-size: 0.8rem;
+  }
+}
 @media (max-height: 420px) and (max-width: 699px) {
   .tiles .tile.main svg {
     display: none;
@@ -2100,7 +2111,7 @@ select.usel {
   gap: 16px;
   align-items: start;
 }
-#dgPick {
+:is(#dgPick, #trPick) {
   display: none;
 }
 #dgList,
@@ -2458,7 +2469,7 @@ select.usel {
   }
 }
 @media (min-width: 861px) {
-  #dgSide {
+  :is(#dgSide, #trSide) {
     position: sticky;
     top: calc(var(--bar) + 12px);
     max-height: calc(100vh - var(--bar) - 24px);
@@ -2469,17 +2480,18 @@ select.usel {
   .diag {
     grid-template-columns: minmax(0, 1fr);
   }
-  #dgPick {
+  :is(#dgPick, #trPick) {
     display: grid;
     grid-template-columns: 20px minmax(0, 1fr) 20px;
     min-height: 40px;
   }
-  #dgPick span {
+  :is(#dgPick, #trPick) span {
     padding-block: 7px;
     text-align: center;
     white-space: normal;
   }
-  #diag:not(.picking) #dgList {
+  #diag:not(.picking) #dgList,
+  #train:not(.picking) #trItems {
     display: none;
   }
   #dgItems .one span {
@@ -2491,6 +2503,96 @@ select.usel {
   #dgItems .choices:not(.one) > :last-child:nth-child(odd) {
     grid-column: 1 / -1;
   }
+}
+/* Trainer: rows of one height with the minutes on the right, a row that was used opens into what it showed */
+#trItems,
+.checks {
+  display: grid;
+  gap: 8px;
+}
+#train .card {
+  padding: 16px;
+}
+#train .card h3 {
+  font-size: 1rem;
+}
+#train .acc-group {
+  margin-top: 6px;
+}
+#train .choice {
+  min-height: 54px;
+  padding: 6px 12px;
+  align-content: center;
+  place-content: center stretch;
+  text-align: left;
+}
+#train .choice b {
+  font-size: 0.93rem;
+  line-height: 1.3;
+}
+#train .choice span {
+  display: block;
+}
+.checks .choice {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+}
+#train #trItems .choice {
+  min-height: 72px;
+}
+.checks .btn {
+  min-height: 54px;
+  text-wrap: balance;
+}
+.did {
+  display: grid;
+  gap: 4px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--soft);
+  font-size: 0.93rem;
+}
+.did b {
+  font-weight: 600;
+}
+.did p {
+  text-wrap: pretty;
+}
+.did.bad {
+  border-color: var(--bad);
+}
+.did .risk {
+  color: var(--bad);
+}
+.trend {
+  width: 100%;
+  height: auto;
+  margin-top: 4px;
+}
+.trend path {
+  fill: none;
+  stroke-width: 2;
+}
+.trend .pv {
+  stroke: var(--accent);
+}
+.trend .out {
+  stroke: var(--amber);
+}
+.trend .sp {
+  stroke: var(--muted);
+  stroke-width: 1;
+  stroke-dasharray: 4 4;
+}
+.trend .ax {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+.trend text {
+  font: 500 11px var(--f-body);
+  fill: var(--muted);
 }
 /* Wiring: the colours of wires and jackets are the same in both themes */
 .slim {
@@ -2997,6 +3099,10 @@ window.addEventListener('error', function (e) {
     <a class="tile" href="#dict" data-tab="dict">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.500C10 4.800 7 4.200 3.500 4.500v13.500c3.500-.3 6.500.3 8.500 2c2-1.700 5-2.300 8.500-2V4.500C17 4.200 14 4.800 12 6.500zM12 6.500V20"/></svg>
       <b>Словарь</b><span>Русский и английский</span>
+    </a>
+    <a class="tile" href="#train" data-tab="train">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5L2.500 9.500L12 14l9.500-4.500zM6.500 11.500V16c3 2.300 8 2.300 11 0v-4.500M21.500 9.500V15"/></svg>
+      <b>Тренажёр</b><span>Учебный поиск неисправностей</span>
     </a>
   </div>
 </section>
@@ -5568,6 +5674,20 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
 </div></details>
   </template>
 </section>
+<section id="train" data-view="train" hidden>
+  <h2 class="sr">Тренажёр</h2>
+  <div class="diag">
+    <div class="panel" id="trSide">
+      <div class="seg" role="group" aria-label="Уровень">
+        <button type="button" data-lvl="easy">С подсказками</button>
+        <button type="button" data-lvl="hard">Без подсказок</button>
+      </div>
+      <button class="pick" type="button" id="trPick" aria-controls="trItems" aria-expanded="false"><span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div id="trItems"></div>
+    </div>
+    <div class="result" id="trWork"></div>
+  </div>
+</section>
 <section id="scan" data-view="scan" hidden>
   <h2 class="sr">Сканер</h2>
   <div class="card">
@@ -5684,6 +5804,18 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
         <p>Не документация. Терминатор на последнем узле, watchdog PROFINET, проверка соединения WinCC.</p></li>
     </ul>
     <p class="note">Порядок шагов в маршрутах и оценка причин инженерные, в документах их нет.</p>
+  </div>
+  <div class="card">
+    <h3>Тренажёр</h3>
+    <ul class="docs">
+      <li><b>PROFIBUS OLM V4.0</b><span>Operating Instructions, 07/2008, A2B00065774O, <a href="https://support.industry.siemens.com/cs/ww/en/view/24164176" target="_blank" rel="noopener">SIOS 24164176</a></span>
+        <p>Таблица 5-1: светодиоды SYSTEM и CH1–CH3.</p></li>
+      <li><b>ET 200M</b><span>Operating Instructions, 04/2022, EWA-4NEB7806006-09, <a href="https://support.industry.siemens.com/cs/ww/en/view/1142798" target="_blank" rel="noopener">SIOS 1142798</a></span>
+        <p>7.4: замена IM 153-2.</p></li>
+      <li><b>TIA Portal Information System</b><span>онлайн-справка STEP 7, версия V21.1, 11/2026</span>
+        <p>Команда LOOP у S7-300 и S7-400: счётчик, равный нулю. Сборник ET 200SP: что стирает сброс к заводским настройкам.</p></li>
+    </ul>
+    <p class="note">Светодиоды, коды и события буфера взяты из документов разделов «Диагностика» и «Коды ошибок». Сами ситуации учебные, минуты на проверки условные.</p>
   </div>
   <div class="card">
     <h3>Расключение</h3>
@@ -6847,7 +6979,7 @@ textarea {
       <button class="switch" id="awake" type="button" role="switch" aria-checked="false" aria-labelledby="awakeT"></button>
     </div>
     <div class="m-item m-line">
-      <span>Наладчик<small>Версия 1.38 (25.12.2026)</small><small id="updateMsg" role="status"></small></span>
+      <span>Наладчик<small>Версия 1.39 (25.12.2026)</small><small id="updateMsg" role="status"></small></span>
       <button class="btn" id="update" type="button" hidden>Проверить</button>
     </div>
     <div class="m-item">
@@ -7454,7 +7586,7 @@ const SCN = [
 <script>
 /* A menu of tiles and the sections behind it. This block switches them and carries an object and its settings between the calculator and the sandbox */
 window.pidApp = (() => {
-  const VIEWS = 'home tune box ref signal types wiring tools proto codes nets dict diag scan src'.split(' '),
+  const VIEWS = 'home tune box ref signal types wiring tools proto codes nets dict diag train scan src'.split(' '),
     PID = ['tune', 'box', 'ref'],
     root = document.documentElement;
   const nice = (x) => {
@@ -18979,6 +19111,793 @@ try {
   if (d.ans && typeof d.ans === 'object') now.ans = d.ans;
 } catch (e) {}
 choose(now.mode);
+{
+/* Trainer: topics with their theory and situations with hidden causes.
+   A situation: sees = what is known at once, noise = facts that lead nowhere (level without hints).
+   A check: min = minutes, ok = what it shows normally, risk = why it is a mistake, draw = shows the trend too.
+   A cause: sees = more of what is known at once, find = the checks that show something else, path = the recommended order,
+   proof = the checks any of which proves the cause, trend = the shape of the trend.
+   A new situation needs only its data here and its texts in en.txt */
+const TOPICS = {
+  sig: {
+    name: 'Сигналы',
+    know: [
+      'Сырое значение 4–20 мА: 4 мА это 0, 12 мА это 13824, 20 мА это 27648. Ток по нему: I = 4 + 16 × значение / 27648.',
+      'Двухпроводный датчик сам задаёт ток петли. Ток одинаков в любой её точке, разница означает утечку.',
+      'У датчика есть минимальное напряжение, оно указано в паспорте. Если его не хватает, ток не доходит до 20 мА.',
+      'Ток меряют клещами для мА или через тестовые клеммы, не размыкая петлю.',
+      'Порядок поиска: датчик, ток, сырое значение, шкала. Причина там, где показание расходится впервые.',
+    ],
+  },
+  cpu: {
+    name: 'Контроллеры',
+    know: [
+      'Сначала сохраняют Diagnostic Buffer, потом что-то меняют.',
+      'Причину показывают одна-две записи перед записью о STOP.',
+      'S7-300 и S7-400 уходят в STOP, если нужный OB не загружен: OB 80 время цикла, OB 82 диагностика модуля, OB 86 отказ станции, OB 121 ошибка программы.',
+      'S7-1500 без OB 82 и OB 86 остаётся в RUN, без OB 80 и OB 121 уходит в STOP.',
+      'Пустой OB оставляет CPU в RUN, но программа об отказе не знает.',
+    ],
+  },
+  net: {
+    name: 'Сети',
+    know: [
+      'Контроллер находит PROFINET-устройство по имени, затем даёт ему IP-адрес.',
+      'Линк говорит только о кабеле и портах. Обмен показывает RN на IM 155-6: горит, когда он идёт, и мигает, когда его нет.',
+      'У нового устройства имени нет. Его назначают по MAC-адресу. CPU присвоит имя сам, если в проекте есть топология и включена замена без съёмного носителя.',
+      'Тип устройства и состав модулей должны совпадать с проектом.',
+      'Имя и IP-адрес у каждого устройства свои.',
+    ],
+  },
+  loop: {
+    name: 'Контуры и клапаны',
+    know: [
+      'Сначала смотрят тренд, потом клапан и датчик, и только потом меняют коэффициенты.',
+      'MAN отделяет процесс от регулятора. Выход стоит, а колебания остались: они приходят из процесса.',
+      'Залипший клапан: выход идёт пилой, PV перескакивает ступенями. Проверяют шагами выхода по 0,5–1 % в MAN.',
+      'Клапан должен работать в пределах 10–90 % хода. У закрытого положения малый ход сильно меняет расход.',
+      'Меняют один параметр за раз и смотрят тренд после каждого изменения.',
+    ],
+  },
+  red: {
+    name: 'S7-400H и F-системы',
+    know: [
+      'Станция с двумя IM 153-2 стоит на линиях A и B. Отказ одной линии процесс не останавливает, но вторую в это время не трогают.',
+      'Пока горит REDF, HW Config в RUN не загружают.',
+      'Место показывают станции. Пропали все: питание, начало линии или терминатор. Пропали только дальние: дефект перед первой из них.',
+      'ON на IM гаснет: пропадает питание. ON горит, а SF и BF мигают: пропадает связь.',
+      'Y-Coupler: DP1 внутренняя шина, DP2 подчинённая. Если не горят оба, проверяют штекер, шинные модули и пару IM 153-2.',
+      'Новый модуль, который долго лежал на складе, тоже может быть неисправен.',
+    ],
+  },
+};
+const CASES = {
+  ma: {
+    topic: 'sig',
+    name: 'Датчик 4–20 мА показывает неверно',
+    route: 'ai-420',
+    sees: ['Манометр на месте показывает 8,0 бар.', 'Датчик 0–10 бар, двухпроводный, питается от канала модуля. Ошибок у канала нет.'],
+    noise: ['Вчера в шкафу подтягивали клеммы.', 'Модуль AI работает двенадцатый год.'],
+    checks: {
+      disp: { grp: 'look', min: 5, name: 'Дисплей датчика', ok: 'На датчике 8,0 бар, как на манометре.' },
+      raw: { grp: 'look', min: 3, name: 'Сырое значение канала', ok: '22118, это 16,80 мА.' },
+      scale: { grp: 'look', min: 5, name: 'Шкала в датчике и в программе', ok: 'В датчике 0–10 бар, в программе 0–10 бар.' },
+      arch: { grp: 'look', min: 5, name: 'Архив при другом давлении' },
+      loop: { grp: 'meas', min: 10, name: 'Ток у датчика', ok: '16,80 мА.' },
+      cab: { grp: 'meas', min: 5, name: 'Ток у модуля', ok: '16,80 мА.' },
+      volt: { grp: 'meas', min: 10, name: 'Напряжение на датчике', ok: '19 В. По паспорту нужно не меньше 10,5 В.' },
+      box: { grp: 'meas', min: 10, name: 'Осмотр клеммной коробки', ok: 'Сухо, клеммы чистые и затянуты.' },
+      zero: {
+        grp: 'act',
+        min: 20,
+        name: 'Ноль датчика без давления',
+        ok: 'Регулятор в MAN, давление стравлено: датчик показывает 0,0 бар.',
+      },
+      cut: {
+        grp: 'act',
+        min: 5,
+        name: 'Разомкнуть петлю под амперметр',
+        ok: 'На экране обрыв, регулятор дёрнул клапан.',
+        risk: 'Клещи для мА показывают ток без разрыва петли. Размыкают её только после перевода регулятора в MAN.',
+      },
+      ai: {
+        grp: 'act',
+        min: 40,
+        name: 'Заменить модуль AI',
+        ok: 'Показание не изменилось.',
+        risk: 'Модуль был исправен. На время замены пропали все его каналы.',
+      },
+    },
+    faults: {
+      scale: {
+        name: 'Разные шкалы в датчике и программе',
+        sees: ['На экране 12,8 бар.'],
+        find: {
+          scale: 'В датчике 0–10 бар, в программе 0–16 бар.',
+          arch: 'При 3,0 бар на манометре экран показывал 4,8 бар.',
+        },
+        path: ['disp', 'raw', 'scale'],
+        proof: ['scale'],
+        why: 'Датчик и ток верные: 8,0 бар при шкале 0–10 бар это 16,80 мА. Программа считает по шкале 0–16 бар и получает 12,8 бар.',
+        fix: 'Поставить в программе пределы датчика, для S7-1500 в SCALE_X. Проверить показание в двух точках шкалы.',
+      },
+      leak: {
+        name: 'Утечка в клеммной коробке',
+        sees: ['На экране 8,5 бар.'],
+        find: {
+          raw: '23501, это 17,60 мА.',
+          arch: 'При 3,0 бар на манометре экран показывал 3,5 бар.',
+          cab: '17,60 мА.',
+          box: 'Внутри вода, между клеммами зелёный налёт.',
+        },
+        path: ['disp', 'raw', 'loop', 'box'],
+        proof: ['box', 'cab'],
+        why: 'Датчик выдаёт 16,80 мА, а до модуля доходит 17,60 мА. Лишние 0,80 мА идут через воду между клеммами мимо датчика.',
+        fix: 'Высушить коробку, заменить клеммы, восстановить уплотнение и ввод кабеля. Проверить сопротивление изоляции кабеля.',
+      },
+      res: {
+        name: 'Лишнее сопротивление в петле',
+        sees: ['На экране 6,3 бар.'],
+        find: {
+          raw: '17280, это 14,00 мА.',
+          arch: 'При 3,0 бар на манометре экран показывал 3,0 бар. Выше 6,3 бар показание не поднималось.',
+          loop: '14,00 мА.',
+          cab: '14,00 мА.',
+          volt: '10,5 В. Это нижний предел по паспорту.',
+          box: 'Сухо, но одна клемма почернела.',
+        },
+        path: ['disp', 'raw', 'volt', 'box'],
+        proof: ['volt', 'box'],
+        why: 'Окисленная клемма добавила сопротивление, и датчику не хватает напряжения. Внизу шкалы всё верно, а выше 14 мА ток не растёт.',
+        fix: 'Заменить клемму, зачистить жилу. Проверить, что при 20 мА на датчике остаётся напряжение выше минимального.',
+      },
+      off: {
+        name: 'Датчик сбит',
+        sees: ['На экране 8,6 бар.'],
+        find: {
+          disp: 'На датчике 8,6 бар, на манометре 8,0 бар.',
+          raw: '23777, это 17,76 мА.',
+          arch: 'При 3,0 бар на манометре экран показывал 3,6 бар.',
+          loop: '17,76 мА.',
+          cab: '17,76 мА.',
+          zero: 'Регулятор в MAN, давление стравлено: датчик показывает 0,6 бар.',
+        },
+        path: ['disp', 'zero'],
+        proof: ['zero', 'disp'],
+        why: 'Датчик сам показывает 8,6 бар, и ток с ним совпадает. Без давления он даёт 0,6 бар: сбит ноль.',
+        fix: 'Выставить ноль датчика без давления и проверить его калибратором в трёх точках.',
+      },
+    },
+  },
+  stop: {
+    topic: 'cpu',
+    name: 'CPU ушёл в STOP',
+    route: 'cpu-stop',
+    sees: ['S7-300 со станцией ET 200M на PROFIBUS, адрес 5.', 'Процесс остановлен. На CPU горят STOP и SF.'],
+    noise: ['Вчера в CPU загружали изменения программы.', 'Ночью была гроза.'],
+    checks: {
+      buf: { grp: 'look', min: 5, name: 'Сохранить и прочитать Diagnostic Buffer' },
+      led: { grp: 'look', min: 1, name: 'Светодиод BF на CPU', ok: 'BF не горит.' },
+      hw: { grp: 'look', min: 5, name: 'HW Config online', ok: 'Станция 5 отвечает, ошибок у модулей нет.' },
+      cyc: { grp: 'look', min: 3, name: 'Scan Cycle Time', ok: 'Самый долгий цикл 24 мс, контроль 150 мс.' },
+      cmp: {
+        grp: 'look',
+        min: 10,
+        name: 'Сравнить блоки Online и Offline',
+        ok: 'Все блоки проекта есть в CPU. OB 80, 82, 86 и 121 в проекте нет.',
+      },
+      p24: { grp: 'meas', min: 5, name: '24 В на CPU', ok: '24,1 В.' },
+      st: { grp: 'meas', min: 10, name: 'Осмотр станции 5', ok: 'Питание есть, SF и BF не горят.' },
+      run: {
+        grp: 'act',
+        min: 2,
+        name: 'Перезапустить CPU',
+        ok: 'Причина осталась на месте.',
+        risk: 'До поиска причины CPU не перезапускают. Новые записи вытесняют из буфера старые, а процесс может снова остановиться на ходу.',
+      },
+      mres: {
+        grp: 'act',
+        min: 5,
+        name: 'Сбросить память (MRES)',
+        ok: 'Причина осталась на месте.',
+        risk: 'Текущие значения в DB потеряны, CPU взял начальные с карты памяти.',
+      },
+      obs: {
+        grp: 'act',
+        min: 10,
+        name: 'Загрузить пустые OB 80, 82, 86, 121',
+        ok: 'Причина осталась на месте.',
+        risk: 'Пустой OB прячет отказ: программа работает так, будто всё исправно. Сначала находят событие, потом пишут в OB реакцию.',
+      },
+    },
+    faults: {
+      ob86: {
+        name: 'Отказала станция, OB 86 не загружен',
+        find: {
+          buf: 'STOP: OB 86 не загружен. Перед этим: отказ станции DP, адрес 5.',
+          led: 'BF мигает.',
+          hw: 'Станция 5 не отвечает.',
+          st: 'На IM 153 ничего не горит: отключён автомат 24 В.',
+        },
+        path: ['buf', 'st'],
+        proof: ['buf'],
+        why: 'У станции 5 пропало питание. На отказ станции CPU вызывает OB 86, его в проекте нет, поэтому S7-300 остановился.',
+        fix: 'Найти, почему сработал автомат, и вернуть питание. Загрузить OB 86 и написать в нём реакцию: сообщение и замещающие значения.',
+      },
+      ob82: {
+        name: 'Диагностика модуля, OB 82 не загружен',
+        find: {
+          buf: 'STOP: OB 82 не загружен. Перед этим: диагностическое прерывание от модуля AI.',
+          hw: 'Станция 5 отвечает, у модуля AI отметка об ошибке.',
+          st: 'Питание есть. На модуле AI горит SF, у одного канала обрыв.',
+        },
+        path: ['buf', 'st'],
+        proof: ['buf'],
+        why: 'Обрыв датчика вызвал диагностическое прерывание. OB 82 в проекте нет, поэтому S7-300 остановился.',
+        fix: 'Устранить обрыв. Загрузить OB 82, чтобы обрыв одного датчика не останавливал процесс.',
+      },
+      db: {
+        name: 'Обращение к отсутствующему DB',
+        find: {
+          buf: 'STOP: OB 121 не загружен. Перед этим: DB 21 не загружен, вызов из FC 10.',
+          cmp: 'В CPU нет DB 21, в проекте он есть. OB 80, 82, 86 и 121 в проекте нет.',
+        },
+        path: ['buf', 'cmp'],
+        proof: ['buf'],
+        why: 'FC 10 обратилась к DB 21, а в CPU его нет: загрузили не все блоки. Это ошибка программы, без OB 121 CPU останавливается.',
+        fix: 'Загрузить DB 21 и снова сравнить блоки. После каждой загрузки проверять, что Online и Offline совпадают.',
+      },
+      cycle: {
+        name: 'Превышено время цикла',
+        find: {
+          buf: 'STOP: OB 80 не загружен. Перед этим: превышено время цикла, выполнялась FC 10.',
+          cyc: 'Самый долгий цикл достиг 150 мс, обычный 24 мс, контроль 150 мс.',
+        },
+        path: ['buf', 'cyc'],
+        proof: ['buf'],
+        why: 'В FC 10 счётчик LOOP начался с нуля. Команда сначала вычитает единицу и только потом сравнивает с нулём, поэтому цикл почти не кончается.',
+        fix: 'Проверять счётчик на ноль до LOOP. Увеличение контроля времени цикла причину не убирает.',
+      },
+    },
+  },
+  pn: {
+    topic: 'net',
+    name: 'PROFINET-станция не вернулась после замены',
+    route: 'pn-device',
+    sees: [
+      'S7-1500 и станция ET 200SP, в ней 18 модулей. Ночью заменили интерфейсный модуль.',
+      'Линк на порту горит, RN мигает, станция недоступна.',
+    ],
+    noise: ['Коммутатор в шкафу старый, его давно хотят заменить.', 'Вчера соседняя станция на минуту теряла связь.'],
+    checks: {
+      acc: { grp: 'look', min: 5, name: 'Accessible devices в TIA Portal', ok: 'Имя et200sp-7 верное, IP-адрес 192.168.0.17.' },
+      art: { grp: 'look', min: 5, name: 'Article number на модуле и в проекте', ok: 'Совпадают: IM 155-6 PN ST.' },
+      dia: { grp: 'look', min: 5, name: 'Diagnostic Buffer CPU', ok: 'Отказ IO device et200sp-7, новых записей нет.' },
+      port: { grp: 'look', min: 5, name: 'Порт коммутатора', ok: 'Линк 100 Мбит/с, ошибок на порту нет.' },
+      p24: { grp: 'meas', min: 5, name: '24 В на интерфейсном модуле', ok: '24,1 В.' },
+      ping: { grp: 'act', min: 10, name: 'Отключить станцию и опросить её адрес', ok: 'Адрес 192.168.0.17 не отвечает.' },
+      cpu: {
+        grp: 'act',
+        min: 5,
+        name: 'Перезапустить CPU',
+        ok: 'Станция недоступна, как и раньше.',
+        risk: 'Процесс остановили ради догадки. Причина на станции, перезапуск CPU её не убирает.',
+      },
+      fac: {
+        grp: 'act',
+        min: 5,
+        name: 'Сбросить станцию к заводским настройкам',
+        ok: 'Станция недоступна, как и раньше.',
+        risk: 'Сброс стирает имя и IP-адрес. Если имя было, теперь неисправностей две.',
+      },
+      spare: {
+        grp: 'act',
+        min: 20,
+        name: 'Поставить ещё один новый модуль',
+        ok: 'Станция недоступна, как и раньше.',
+        risk: 'Замена наугад не помогла: у нового модуля тоже нет имени.',
+      },
+    },
+    faults: {
+      name: {
+        name: 'Имя устройства не присвоено',
+        find: { acc: 'Устройство видно по MAC-адресу, имени и IP-адреса у него нет.' },
+        path: ['acc'],
+        proof: ['acc'],
+        why: 'Контроллер ищет станцию по имени. У нового модуля имени нет, поэтому IP-адреса он не получил и обмен не начался.',
+        fix: 'Назначить имя через Assign device name, станцию выбрать по MAC-адресу.',
+      },
+      model: {
+        name: 'Другой тип интерфейсного модуля',
+        find: { art: 'В проекте IM 155-6 PN ST, стоит IM 155-6 PN BA.' },
+        path: ['acc', 'art'],
+        proof: ['art'],
+        why: 'Имя и адрес верные, но тип модуля не тот. PN BA рассчитан на 12 или 16 модулей, а в станции их 18.',
+        fix: 'Поставить модуль с article number из проекта и назначить ему имя.',
+      },
+      dup: {
+        name: 'Дубль IP-адреса',
+        find: {
+          acc: 'Имя et200sp-7 верное, IP-адреса у станции нет.',
+          ping: 'Адрес 192.168.0.17 отвечает, хотя станция отключена.',
+        },
+        path: ['acc', 'ping'],
+        proof: ['ping'],
+        why: 'Адрес станции уже занят: он отвечает и тогда, когда она отключена.',
+        fix: 'Найти второе устройство по MAC-адресу и дать ему свободный адрес.',
+      },
+    },
+  },
+  osc: {
+    topic: 'loop',
+    name: 'Контур расхода качается',
+    route: null,
+    sees: ['Расход качается вокруг задания, регулятор в AUTO.', 'Сменный инженер говорит, что коэффициенты обычные.'],
+    noise: ['Неделю назад меняли датчик расхода.', 'Соседний контур вчера переводили в MAN.'],
+    checks: {
+      zoom: { grp: 'look', min: 3, name: 'Приблизить тренд', ok: 'Расход и выход качаются плавно, с одним периодом.', draw: true },
+      pos: { grp: 'look', min: 2, name: 'Открытие клапана', ok: 'Около 45 %.' },
+      set: { grp: 'look', min: 5, name: 'Kp и Ti против протокола наладки', ok: 'Kp 0,4 и Ti 8 с, как в протоколе.' },
+      arch: { grp: 'look', min: 5, name: 'Архив при большом расходе', ok: 'Контур качается так же.' },
+      near: { grp: 'look', min: 5, name: 'Тренды соседних контуров', ok: 'Спокойны.' },
+      man: { grp: 'act', min: 10, name: 'Перевести в MAN на 5 минут', ok: 'Колебания пропали.' },
+      step: { grp: 'act', min: 15, name: 'Шаги выхода по 0,5 % в MAN', ok: 'Каждый шаг меняет расход на 0,5 % шкалы.' },
+      d: {
+        grp: 'act',
+        min: 5,
+        name: 'Добавить D-составляющую',
+        ok: 'Выход задрожал, колебания остались.',
+        risk: 'Сигнал расхода шумит. D усиливает шум и изнашивает клапан.',
+      },
+      by: {
+        grp: 'act',
+        min: 5,
+        name: 'Открыть байпас клапана',
+        ok: 'Расход вырос, регулятор закрывает клапан.',
+        risk: 'Байпас меняет процесс. Без технолога его не открывают, а причину он не показывает.',
+      },
+    },
+    faults: {
+      stick: {
+        name: 'Залипает клапан',
+        trend: 'stick',
+        find: {
+          zoom: 'Выход идёт пилой. Расход стоит и перескакивает ступенями.',
+          step: 'Три шага расход стоит, на четвёртом прыгает на 2 % шкалы.',
+        },
+        path: ['zoom', 'step'],
+        proof: ['step', 'zoom'],
+        why: 'Шток стоит, пока усилие не превысит трение, затем прыгает. Регулятор медленно меняет выход, и всё повторяется. Коэффициентами это не лечится.',
+        fix: 'Проверить сальник, позиционер и привод клапана, затем повторить шаги по 0,5 %.',
+      },
+      gain: {
+        name: 'Резкая настройка: большой Kp или малое Ti',
+        trend: 'sine',
+        find: { set: 'Сейчас Kp 1,6 и Ti 3 с, в протоколе Kp 0,4 и Ti 8 с.' },
+        path: ['zoom', 'set', 'man'],
+        proof: ['set'],
+        why: 'Коэффициенты изменили, и регулятор раскачивает исправный контур. В MAN колебания пропадают, клапан отвечает на каждый шаг.',
+        fix: 'Вернуть значения из протокола и проверить контур шагом задания. Записать, кто и почему их менял.',
+      },
+      proc: {
+        name: 'Качается сам процесс',
+        trend: 'sine',
+        find: {
+          arch: 'При большом расходе тоже качается, с тем же периодом.',
+          near: 'Давление перед клапаном качается с тем же периодом.',
+          man: 'Выход стоит, а расход качается, как раньше.',
+          step: 'Расход качается сам, отдельных шагов не видно.',
+        },
+        path: ['man', 'near'],
+        proof: ['man'],
+        why: 'В MAN клапан стоит, а колебания остались: их приносит давление перед клапаном.',
+        fix: 'Искать источник выше по потоку: насос, регулятор давления, соседний контур.',
+      },
+      big: {
+        name: 'Клапан слишком большой',
+        trend: 'low',
+        find: {
+          pos: 'Около 6 %.',
+          arch: 'Клапан открыт на 30 %, колебаний нет.',
+          step: 'Каждый шаг меняет расход на 2 % шкалы.',
+        },
+        path: ['pos', 'arch'],
+        proof: ['pos', 'arch'],
+        why: 'Клапан работает почти закрытым. Там малый ход сильно меняет расход, и обычная настройка становится слишком резкой.',
+        fix: 'Пересчитать Kv и поставить клапан или седло меньше. До замены снизить Kp для малого расхода.',
+      },
+    },
+  },
+  bus1f: {
+    topic: 'red',
+    name: 'BUS1F на обоих CPU, процесс в работе',
+    route: 'pb-line',
+    sees: [
+      'S7-400H, две линии PROFIBUS. На обоих CPU мигает BUS1F, горят EXTF и REDF, сбои то появляются, то проходят.',
+      'Линия A по порядку: CPU, станции 3, 4, 5, 6, OLM, оптика, OLM, станции 7, 8, активный терминатор.',
+      'Процесс работает: станции держатся на линии B.',
+    ],
+    noise: ['Неделю назад на станции 4 меняли модуль.', 'Рядом с трассой поставили новый частотный преобразователь.'],
+    checks: {
+      buf: { grp: 'look', min: 5, name: 'Diagnostic Buffer обоих CPU' },
+      im: { grp: 'look', min: 10, name: 'IM линии A во время сбоя' },
+      imb: { grp: 'look', min: 10, name: 'IM линии B', ok: 'ACT горит, ошибок нет.' },
+      olm: { grp: 'look', min: 5, name: 'Светодиоды OLM', ok: 'Системный зелёный, красных каналов нет.' },
+      t24: { grp: 'meas', min: 5, name: '24 В на терминаторе линии A', ok: '24,0 В.' },
+      plug: { grp: 'meas', min: 10, name: 'Штекер первой отпавшей станции', ok: 'Винты затянуты, экран зажат, переключатель в OFF.' },
+      rec: { grp: 'meas', min: 30, name: 'Запись 24 В стороны A, MIN/MAX', ok: 'Минимум 23,6 В.' },
+      hw: {
+        grp: 'act',
+        min: 10,
+        name: 'Загрузить HW Config',
+        ok: 'Сбои на линии A остались.',
+        risk: 'Пока горит REDF, изменения в RUN не загружают: по руководству S7-400H система может отказать.',
+      },
+      pull: {
+        grp: 'act',
+        min: 2,
+        name: 'Вынуть штекер линии B для сравнения',
+        ok: 'Станции остались без связи, процесс остановился.',
+        risk: 'Станции держались только на линии B. При сбое одной линии вторую не трогают.',
+      },
+      cpu: {
+        grp: 'act',
+        min: 5,
+        name: 'Перезапустить CPU линии A',
+        ok: 'Сбои на линии A вернулись.',
+        risk: 'На время перезапуска процесс остался на одном CPU, а причина была на линии.',
+      },
+    },
+    faults: {
+      term: {
+        name: 'Терминатор без 24 В',
+        find: {
+          buf: 'Потеря и возврат резерва у станций 7 и 8, вразнобой.',
+          im: 'На 7 и 8 мигают SF и BF, ON горит.',
+          olm: 'Оптика в норме. На OLM у станций 7 и 8 временами краснеет CH1.',
+          t24: 'Ноль: перегорел предохранитель.',
+        },
+        path: ['buf', 'olm', 't24'],
+        proof: ['t24'],
+        why: 'Без 24 В активный терминатор не работает, и сегмент станций 7 и 8 остался с терминатором только на одном конце. Поэтому краснеет электрический канал OLM.',
+        fix: 'Найти, почему сгорел предохранитель, и заменить его. Терминатор питать от источника, который не отключают.',
+      },
+      plug: {
+        name: 'Штекер или кабель линии A',
+        find: {
+          buf: 'Потеря резерва у станций 6, 7 и 8, всегда вместе.',
+          im: 'На 6, 7 и 8 мигают SF и BF, ON горит.',
+          plug: 'Станция 6: жила B вышла из зажима.',
+        },
+        path: ['buf', 'plug'],
+        proof: ['plug'],
+        why: 'Станции 3, 4 и 5 работают, а 6, 7 и 8 пропадают вместе. Значит, контакт теряется перед станцией 6.',
+        fix: 'Заделать жилу заново, проверить винты и экран. Потом проверить всю линию тестером PROFIBUS.',
+      },
+      olm: {
+        name: 'OLM или оптика',
+        find: {
+          buf: 'Потеря резерва у станций 7 и 8, всегда вместе.',
+          im: 'На 7 и 8 мигают SF и BF, ON горит.',
+          olm: 'Канал оптики между OLM временами красный.',
+        },
+        path: ['buf', 'olm'],
+        proof: ['olm'],
+        why: 'До оптики станции работают, за ней пропадают, и красный именно оптический канал.',
+        fix: 'Проверить разъёмы, чистоту и затухание оптики, затем по очереди оба OLM. DIP-переключатели нового OLM поставить как у старого.',
+      },
+      pwr: {
+        name: 'Провалы 24 В стороны A',
+        find: {
+          buf: 'Потеря и возврат резерва у всех станций линии A сразу.',
+          im: 'На всех станциях гаснет ON.',
+          olm: 'Во время сбоя гаснут оба OLM.',
+          rec: 'Минимум 13,8 В, время совпадает со сбоем.',
+          plug: 'Первой нет: станции отпадают все сразу.',
+        },
+        path: ['buf', 'im', 'rec'],
+        proof: ['rec', 'im'],
+        why: 'ON гаснет у всех станций сразу: пропадает питание, а не связь. Источник, общий для всей стороны A, проседает.',
+        fix: 'Найти, что нагружает источник, и разделить питание. ET 200M рекомендует свой блок питания каждому IM 153-2 пары.',
+      },
+    },
+  },
+  ylink: {
+    topic: 'red',
+    name: 'Y-Link: слейвы подчинённой шины молчат',
+    route: 'ylink-lower',
+    sees: ['S7-400H и Y-Link с парой IM 153-2. Питание есть, все слейвы за Y-Link недоступны.', 'На подчинённой шине два слейва.'],
+    noise: ['IM 153-2 новые, вчера их взяли со склада.', 'Неделю назад на подчинённую шину добавили второй слейв.'],
+    checks: {
+      hw: { grp: 'look', min: 5, name: 'HW Config online', ok: 'Y-Link доступен, слейвы за ним отказали.' },
+      ims: { grp: 'look', min: 5, name: 'Светодиоды обоих IM 153-2', ok: 'ON горит, BF1 не горит: обмен с CPU есть.' },
+      yc: { grp: 'look', min: 3, name: 'Светодиоды Y-Coupler', ok: 'ON горит, DP1 и DP2 не горят.' },
+      dil: { grp: 'look', min: 5, name: 'DIL-адрес на обоих IM', ok: 'На обоих 12, в HW Config тоже 12.' },
+      num: { grp: 'look', min: 5, name: 'Article number модулей Y-Link', ok: 'Все из таблицы состава Y-Link.' },
+      plug: {
+        grp: 'meas',
+        min: 15,
+        name: 'Кабель и терминаторы за Y-Link',
+        ok: 'Кабель цел, штекер вставлен, терминаторы включены на двух концах.',
+      },
+      one: { grp: 'meas', min: 20, name: 'Один слейв коротким кабелем', ok: 'Слейв не отвечает.' },
+      yc2: { grp: 'act', min: 20, name: 'Подставить проверенный Y-Coupler', ok: 'Слейвы не появились.' },
+      im2: { grp: 'act', min: 20, name: 'Подставить проверенные IM 153-2', ok: 'Слейвы не появились.' },
+      stock: {
+        grp: 'act',
+        min: 20,
+        name: 'Поставить другие IM 153-2 со склада',
+        ok: 'Слейвы не появились.',
+        risk: 'Модуль, который много лет лежал на складе, тоже может быть неисправен. Подставляют только проверенный.',
+      },
+      hot: {
+        grp: 'act',
+        min: 5,
+        name: 'Снять IM 153-2 под напряжением',
+        ok: 'Слейвы не появились.',
+        risk: 'IM 153-2 в паре меняют только без 24 В, иначе станция может на время выдать на выходы 0.',
+      },
+    },
+    faults: {
+      im: {
+        name: 'Неисправна пара IM 153-2',
+        find: { im2: 'Слейвы появились.' },
+        path: ['yc', 'plug', 'yc2', 'im2'],
+        proof: ['im2'],
+        why: 'Кабель и Y-Coupler исправны, а DP1 и DP2 не горят. Остаётся пара IM 153-2: неисправными бывают оба сразу, и явных ошибок они не показывают.',
+        fix: 'Заменить оба IM проверенными, DIL-адрес выставить до подачи 24 В. Неисправные пометить и убрать из запаса.',
+      },
+      cable: {
+        name: 'Штекер, кабель или терминатор за Y-Link',
+        find: {
+          yc: 'ON и DP1 горят, DP2 не горит.',
+          plug: 'Обрыв жилы A сразу за штекером Y-Coupler.',
+          one: 'Слейв отвечает.',
+        },
+        path: ['yc', 'plug'],
+        proof: ['plug', 'one'],
+        why: 'DP1 горит, а DP2 нет: внутренняя шина работает, с подчинённой телеграммы не приходят.',
+        fix: 'Переделать штекер и проверить терминаторы на двух концах подчинённой шины.',
+      },
+      coup: {
+        name: 'Y-Coupler или шинный модуль',
+        find: { yc2: 'Слейвы появились.' },
+        path: ['yc', 'plug', 'yc2'],
+        proof: ['yc2'],
+        why: 'Кабель исправен, DP1 и DP2 не горят, а с другим Y-Coupler слейвы ответили.',
+        fix: 'Заменить Y-Coupler. Если не помогло, так же подставить шинные модули BM IM/IM и BM Y-Coupler.',
+      },
+      dil: {
+        name: 'Неверный DIL-адрес на IM 153-2',
+        find: {
+          hw: 'Недоступны и Y-Link, и слейвы за ним.',
+          ims: 'ON горит, BF1 мигает: обмена с CPU нет.',
+          dil: 'На обоих 21, в HW Config 12.',
+        },
+        path: ['hw', 'dil'],
+        proof: ['dil'],
+        why: 'CPU не видит сам Y-Link: на IM выставлен адрес 21, а в HW Config стоит 12.',
+        fix: 'Выставить 12 на обоих IM, снять и снова подать 24 В: новый адрес IM принимает только после этого.',
+      },
+    },
+  },
+};
+/* Trainer: a situation has one hidden cause, every check takes time and shows what it would show with that cause.
+   The data: train_data.js. Stands inside the block of diag.js and takes $, esc, whole and choose from it */
+const TKEY = 'pid-train',
+  WRONG = 30 /* minutes for a wrong answer */,
+  GRP = { look: 'Посмотреть', meas: 'Измерить и осмотреть', act: 'Вмешаться' };
+/* best: level → situation → cause → minutes. run: the hidden cause, the checks done, the wrong answers */
+let tr = { level: 'easy', id: null, run: null, best: { easy: {}, hard: {} } };
+const keep = () => {
+  try {
+    localStorage.setItem(TKEY, JSON.stringify(tr));
+  } catch (e) {}
+};
+/* 24 V, 2 %, OB 86 and IP-address stay in one line */
+const text = (s) =>
+  whole(esc(s))
+    .replace(/(\d) (?=\S{1,3}([\s.,:;]|$))/g, '$1\u00a0')
+    .replace(/([A-Z]{2}) (?=\d)/g, '$1\u00a0')
+    .replace(/([A-Z])-(?=\S)/g, '$1-\u2060');
+const bullets = (rows) => `<ul>${rows.map((r) => `<li>${text(r)}</li>`).join('')}</ul>`;
+const minutes = (ids) => ids.reduce((sum, k) => sum + CASES[tr.id].checks[k].min, 0);
+
+/* ---------- the list, on a phone it folds into one button ---------- */
+function items() {
+  for (const b of document.querySelectorAll('#train [data-lvl]')) b.setAttribute('aria-pressed', String(b.dataset.lvl === tr.level));
+  $('trPick').firstChild.textContent = tr.id ? CASES[tr.id].name : '';
+  $('trPick').hidden = !tr.id;
+  const entry = ([id, c]) => {
+    const done = Object.values(tr.best[tr.level][id] || {});
+    return (
+      `<button class="choice" type="button" data-id="${id}" aria-pressed="${id === tr.id}"><b>${text(c.name)}</b>` +
+      `<span>Найдено ${done.length} из ${Object.keys(c.faults).length}${done.length ? `, лучшее ${Math.min(...done)} мин` : ''}</span></button>`
+    );
+  };
+  $('trItems').innerHTML = Object.entries(TOPICS)
+    .map(
+      ([t, topic]) =>
+        `<h3 class="acc-group">${text(topic.name)}</h3>` +
+        Object.entries(CASES)
+          .filter(([, c]) => c.topic === t)
+          .map(entry)
+          .join(''),
+    )
+    .join('');
+}
+function unfold(on) {
+  $('train').classList.toggle('picking', on);
+  $('trPick').setAttribute('aria-expanded', String(on));
+}
+
+/* A cause that was not found yet, and never the same twice in a row */
+function begin(id) {
+  const last = tr.id === id && tr.run?.f,
+    found = tr.best[tr.level][id] || {},
+    rest = Object.keys(CASES[id].faults).filter((f) => f !== last),
+    fresh = rest.filter((f) => !(f in found)),
+    from = fresh.length ? fresh : rest;
+  tr.id = id;
+  tr.run = { f: from[Math.floor(Math.random() * from.length)], did: [], wrong: [], hint: false, over: false };
+  show();
+  window.scrollTo({ top: 0, behavior: 'instant' });
+}
+
+/* ---------- the trend: the flow above, the output of the controller below ---------- */
+function trend(kind) {
+  const line = (f, y0, h) =>
+    Array.from({ length: 241 }, (_, i) => `${i ? 'L' : 'M'}${52 + i} ${(y0 - h * f((i / 240) * 4)).toFixed(1)}`).join('');
+  const wave = (shift) => (t) => Math.sin(2 * Math.PI * (t + shift)),
+    stick = kind === 'stick',
+    flow = stick ? (t) => (t % 1 < 0.5 ? -1 : 1) : wave(0),
+    out = stick ? (t) => 1 - 4 * Math.abs((t % 1) - 0.5) : wave(0.4);
+  return (
+    '<svg class="trend" viewBox="0 0 300 120" role="img" aria-label="Тренд расхода и выхода регулятора">' +
+    '<path class="sp" d="M52 32H292"/><path class="ax" d="M52 116H292M52 70H292"/>' +
+    `<path class="pv" d="${line(flow, 32, 16)}"/><path class="out" d="${line(out, kind === 'low' ? 112.5 : 93, kind === 'low' ? 2.5 : 10)}"/>` +
+    '<text x="0" y="36">Расход</text><text x="0" y="73">100 %</text><text x="0" y="96">Выход</text><text x="0" y="119">0 %</text></svg>'
+  );
+}
+
+/* ---------- the situation ---------- */
+function show() {
+  const c = CASES[tr.id],
+    run = tr.run;
+  items();
+  unfold(!tr.id);
+  keep();
+  if (!tr.id) return ($('trWork').innerHTML = '');
+  const f = c.faults[run.f],
+    said = (k) => f.find[k] ?? c.checks[k].ok,
+    time = minutes(run.did) + WRONG * run.wrong.length,
+    slips = run.did.filter((k) => c.checks[k].risk).length + run.wrong.length,
+    next = f.path.find((k) => !run.did.includes(k));
+
+  const done = (k) =>
+    `<div class="did${c.checks[k].risk ? ' bad' : ''}" data-did="${k}" tabindex="-1"><b>${text(c.checks[k].name)}</b><p>${text(said(k))}</p>` +
+    (c.checks[k].draw ? trend(f.trend) : '') +
+    (c.checks[k].risk ? `<p class="risk">${text(c.checks[k].risk)}</p>` : '') +
+    '</div>';
+  const check = (k) =>
+    run.did.includes(k)
+      ? done(k)
+      : run.over
+        ? ''
+        : `<button class="choice" type="button" data-check="${k}"><b>${text(c.checks[k].name)}</b><span>${c.checks[k].min} мин</span></button>`;
+  const checks = Object.entries(GRP)
+    .map(([g, name]) => {
+      const rows = Object.keys(c.checks)
+        .filter((k) => c.checks[k].grp === g)
+        .map(check)
+        .join('');
+      return rows && `<h4 class="acc-group">${name}</h4>${rows}`;
+    })
+    .join('');
+
+  const answers = Object.entries(c.faults)
+    .map(([id, x]) =>
+      run.wrong.includes(id)
+        ? `<div class="did bad" data-not="${id}" tabindex="-1"><b>${text(x.name)}</b><p>Нет, причина не в этом. Плюс ${WRONG} мин.</p></div>`
+        : `<button class="btn" type="button" data-fault="${id}">${text(x.name)}</button>`,
+    )
+    .join('');
+
+  const proved = run.did.some((k) => f.proof.includes(k));
+  const review = () =>
+    `<div class="card key" id="trEnd" tabindex="-1"><div class="code-head"><h3>${text(f.name)}</h3><span class="pill ${proved ? 'good' : 'warn'}">${proved ? 'Верно' : 'Угадано'}</span></div>` +
+    (proved
+      ? ''
+      : `<p>Причина названа верно, но проверками не доказана и не засчитана. Доказывает её проверка «${text(c.checks[f.proof[0]].name)}».</p>`) +
+    `<p>${text(f.why)}</p><h4>Что сделать</h4><p>${text(f.fix)}</p>` +
+    `<h4>Рекомендуемый путь, ${minutes(f.path)} мин</h4><ol>${f.path.map((k) => `<li>${text(c.checks[k].name)}</li>`).join('')}</ol>` +
+    '<div class="links two"><button class="btn" type="button" data-again>Ещё раз</button><button class="btn" type="button" data-list>К списку</button>' +
+    (c.route ? '<button class="btn" type="button" data-route>Маршрут в «Диагностике»</button>' : '') +
+    '</div></div>';
+
+  $('trWork').innerHTML =
+    `<div class="card"><h3>Ситуация</h3>${bullets([...c.sees, ...(f.sees || []), ...(tr.level === 'hard' ? c.noise : [])])}</div>` +
+    `<details class="acc"><summary>Теория</summary><div class="acc-body">${bullets(TOPICS[c.topic].know)}</div></details>` +
+    `<div class="card"><div class="outs"><div><b>Время, мин</b><output>${time}</output></div><div><b>Проверок</b><output>${run.did.length}</output></div><div><b>Ошибок</b><output>${slips}</output></div></div></div>` +
+    (run.over ? review() : '') +
+    (checks ? `<div class="card checks"><h3>Проверки</h3>${checks}` : '') +
+    (run.over || tr.level === 'hard'
+      ? ''
+      : run.hint
+        ? `<p class="callout info" id="trHint" tabindex="-1">${next ? `Следующая проверка: «${text(c.checks[next].name)}».` : 'Проверок достаточно, назовите причину.'}</p>`
+        : '<button class="btn" type="button" data-hint>Подсказка</button>') +
+    (checks ? '</div>' : '') +
+    (run.over ? '' : `<div class="card checks"><h3>Причина</h3>${answers}</div>`);
+  for (const b of document.querySelectorAll('#trWork [data-fault]'))
+    window.pidApp.twice(b, 'Точно? Нажмите ещё раз', () => answer(b.dataset.fault));
+}
+function answer(id) {
+  const run = tr.run,
+    c = CASES[tr.id];
+  if (id !== run.f) {
+    run.wrong.push(id);
+    show();
+    return focusOn(`[data-not="${id}"]`);
+  }
+  run.over = true;
+  if (run.did.some((k) => c.faults[id].proof.includes(k))) {
+    const mine = (tr.best[tr.level][tr.id] ??= {});
+    mine[id] = Math.min(mine[id] ?? Infinity, minutes(run.did) + WRONG * run.wrong.length);
+  }
+  show();
+  focusOn('#trEnd').scrollIntoView({ block: 'center' });
+}
+function focusOn(what) {
+  const e = document.querySelector('#trWork ' + what);
+  e.focus({ preventScroll: true });
+  return e;
+}
+
+$('train').addEventListener('click', (e) => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  const { lvl, id, check } = b.dataset;
+  if (b.id === 'trPick') unfold(b.getAttribute('aria-expanded') === 'false');
+  else if (lvl && lvl !== tr.level) {
+    tr.level = lvl;
+    if (tr.id) begin(tr.id);
+    else show();
+  } else if (id) {
+    if (id === tr.id && !tr.run.over) unfold(false);
+    else begin(id);
+  } else if (check) {
+    tr.run.did.push(check);
+    tr.run.hint = false;
+    show();
+    focusOn(`[data-did="${check}"]`);
+  } else if ('hint' in b.dataset) {
+    tr.run.hint = true;
+    show();
+    focusOn('#trHint');
+  } else if ('again' in b.dataset) begin(tr.id);
+  else if ('list' in b.dataset) {
+    tr.id = tr.run = null;
+    show();
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  } else if ('route' in b.dataset) {
+    choose('route', CASES[tr.id].route);
+    window.pidApp.show('diag');
+  }
+});
+
+try {
+  const d = JSON.parse(localStorage.getItem(TKEY)),
+    known = (id, f) => !!CASES[id]?.faults[f];
+  if (d.level === 'hard') tr.level = 'hard';
+  for (const l of ['easy', 'hard'])
+    for (const [id, found] of Object.entries(d.best?.[l] || {}))
+      for (const [f, min] of Object.entries(found)) if (known(id, f) && min >= 0) (tr.best[l][id] ??= {})[f] = min;
+  const { did, wrong, over } = d.run || {};
+  if (known(d.id, d.run?.f) && did.every((k) => CASES[d.id].checks[k]) && wrong.every((f) => known(d.id, f)))
+    Object.assign(tr, { id: d.id, run: { f: d.run.f, did, wrong, hint: false, over: !!over } });
+} catch (e) {}
+show();
+}
 }
 </script>
 <script>
@@ -20480,7 +21399,7 @@ window.pidApp.start();
 <script>
 /* The site as an installed app: opens without a network, takes a new version in the background */
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-  const sw = navigator.serviceWorker, bar = document.getElementById('newVer'), build = '2bbc884f601d';
+  const sw = navigator.serviceWorker, bar = document.getElementById('newVer'), build = 'f2e86ba69fda';
   let checked = Date.now();
   bar.querySelector('button').addEventListener('click', () => location.reload()); /* the inputs are saved, nothing is lost */
   /* The page compares its build with the one that is ready for the next start. The event alone is not enough:
@@ -20654,6 +21573,7 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
         'pid-nets',
         'pid-dict',
         'pid-diag',
+        'pid-train',
       ])
         localStorage.removeItem(k);
     } catch (e) {}

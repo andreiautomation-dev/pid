@@ -8,7 +8,7 @@ run() {
   echo "=== $*"
   "$@" || failed+=" $2"
 }
-for name in accept signal types wiring tools proto codes nets dict diag live; do run node "test/$name.js" index.html "$axe"; done
+for name in accept signal types wiring tools proto codes nets dict diag train live; do run node "test/$name.js" index.html "$axe"; done
 for name in home menu pwa en; do run node "test/$name.js" . "$axe"; done
 run node test/app.js index.html $old "$axe"
 run node test/app.js claude/index.html $old "$axe" photo,lazy

@@ -130,6 +130,7 @@
         'pid-nets',
         'pid-dict',
         'pid-diag',
+        'pid-train',
       ])
         localStorage.removeItem(k);
     } catch (e) {}

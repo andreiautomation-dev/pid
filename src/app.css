@@ -1597,6 +1597,17 @@ select.usel {
     display: none;
   }
 }
+@media (max-height: 420px) and (min-width: 540px) and (max-width: 699px) {
+  .tiles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .tiles > :is(.main, :last-child:nth-child(even)) {
+    grid-column: auto;
+  }
+  .tile b {
+    font-size: 0.8rem;
+  }
+}
 @media (max-height: 420px) and (max-width: 699px) {
   .tiles .tile.main svg {
     display: none;
@@ -2054,7 +2065,7 @@ select.usel {
   gap: 16px;
   align-items: start;
 }
-#dgPick {
+:is(#dgPick, #trPick) {
   display: none;
 }
 #dgList,
@@ -2412,7 +2423,7 @@ select.usel {
   }
 }
 @media (min-width: 861px) {
-  #dgSide {
+  :is(#dgSide, #trSide) {
     position: sticky;
     top: calc(var(--bar) + 12px);
     max-height: calc(100vh - var(--bar) - 24px);
@@ -2423,17 +2434,18 @@ select.usel {
   .diag {
     grid-template-columns: minmax(0, 1fr);
   }
-  #dgPick {
+  :is(#dgPick, #trPick) {
     display: grid;
     grid-template-columns: 20px minmax(0, 1fr) 20px;
     min-height: 40px;
   }
-  #dgPick span {
+  :is(#dgPick, #trPick) span {
     padding-block: 7px;
     text-align: center;
     white-space: normal;
   }
-  #diag:not(.picking) #dgList {
+  #diag:not(.picking) #dgList,
+  #train:not(.picking) #trItems {
     display: none;
   }
   #dgItems .one span {
@@ -2445,6 +2457,96 @@ select.usel {
   #dgItems .choices:not(.one) > :last-child:nth-child(odd) {
     grid-column: 1 / -1;
   }
+}
+/* Trainer: rows of one height with the minutes on the right, a row that was used opens into what it showed */
+#trItems,
+.checks {
+  display: grid;
+  gap: 8px;
+}
+#train .card {
+  padding: 16px;
+}
+#train .card h3 {
+  font-size: 1rem;
+}
+#train .acc-group {
+  margin-top: 6px;
+}
+#train .choice {
+  min-height: 54px;
+  padding: 6px 12px;
+  align-content: center;
+  place-content: center stretch;
+  text-align: left;
+}
+#train .choice b {
+  font-size: 0.93rem;
+  line-height: 1.3;
+}
+#train .choice span {
+  display: block;
+}
+.checks .choice {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+}
+#train #trItems .choice {
+  min-height: 72px;
+}
+.checks .btn {
+  min-height: 54px;
+  text-wrap: balance;
+}
+.did {
+  display: grid;
+  gap: 4px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--soft);
+  font-size: 0.93rem;
+}
+.did b {
+  font-weight: 600;
+}
+.did p {
+  text-wrap: pretty;
+}
+.did.bad {
+  border-color: var(--bad);
+}
+.did .risk {
+  color: var(--bad);
+}
+.trend {
+  width: 100%;
+  height: auto;
+  margin-top: 4px;
+}
+.trend path {
+  fill: none;
+  stroke-width: 2;
+}
+.trend .pv {
+  stroke: var(--accent);
+}
+.trend .out {
+  stroke: var(--amber);
+}
+.trend .sp {
+  stroke: var(--muted);
+  stroke-width: 1;
+  stroke-dasharray: 4 4;
+}
+.trend .ax {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+.trend text {
+  font: 500 11px var(--f-body);
+  fill: var(--muted);
 }
 /* Wiring: the colours of wires and jackets are the same in both themes */
 .slim {

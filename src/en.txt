@@ -13863,3 +13863,1035 @@ Analog value processing, online help, 11/2026
 
 Operational and basic error limits: процент погрешности модуля берут от конца диапазона, для 4–20 мА от 20 мА. То же в S7-300 Module data, 5.4.3.
 Operational and basic error limits: the error of a module in percent is taken from the end of the range, for 4–20 mA from 20 mA. The same in S7-300 Module data, 5.4.3.
+
+<b>Тренажёр</b>
+<b>Trainer</b>
+
+Учебный поиск неисправностей
+Practice in finding faults
+
+Тренажёр
+Trainer
+
+С подсказками
+With hints
+
+Без подсказок
+Without hints
+
+Сырое значение 4–20 мА: 4 мА это 0, 12 мА это 13824, 20 мА это 27648. Ток по нему: I = 4 + 16 × значение / 27648.
+Raw value of 4–20 mA: 4 mA is 0, 12 mA is 13824, 20 mA is 27648. The current from it: I = 4 + 16 × value / 27648.
+
+Двухпроводный датчик сам задаёт ток петли. Ток одинаков в любой её точке, разница означает утечку.
+A two-wire transmitter sets the loop current itself. The current is the same at any point of the loop, a difference means leakage.
+
+У датчика есть минимальное напряжение, оно указано в паспорте. Если его не хватает, ток не доходит до 20 мА.
+A transmitter has a minimum voltage, it is given in the data sheet. If the voltage is too low, the current does not reach 20 mA.
+
+Ток меряют клещами для мА или через тестовые клеммы, не размыкая петлю.
+The current is measured with a mA clamp meter or at the test terminals, without opening the loop.
+
+Порядок поиска: датчик, ток, сырое значение, шкала. Причина там, где показание расходится впервые.
+Order of the search: transmitter, current, raw value, scale. The cause is where the reading first goes wrong.
+
+Сначала сохраняют Diagnostic Buffer, потом что-то меняют.
+First save the Diagnostic Buffer, then change anything.
+
+Причину показывают одна-две записи перед записью о STOP.
+The cause is shown by the one or two entries before the STOP entry.
+
+S7-300 и S7-400 уходят в STOP, если нужный OB не загружен: OB 80 время цикла, OB 82 диагностика модуля, OB 86 отказ станции, OB 121 ошибка программы.
+S7-300 and S7-400 go to STOP if the OB they need is not loaded: OB 80 cycle time, OB 82 module diagnostics, OB 86 station failure, OB 121 programming error.
+
+S7-1500 без OB 82 и OB 86 остаётся в RUN, без OB 80 и OB 121 уходит в STOP.
+S7-1500 stays in RUN without OB 82 and OB 86, and goes to STOP without OB 80 and OB 121.
+
+Пустой OB оставляет CPU в RUN, но программа об отказе не знает.
+An empty OB keeps the CPU in RUN, but the program does not know about the failure.
+
+Контроллер находит PROFINET-устройство по имени, затем даёт ему IP-адрес.
+The controller finds a PROFINET device by its name and then gives it an IP address.
+
+Линк говорит только о кабеле и портах. Обмен показывает RN на IM 155-6: горит, когда он идёт, и мигает, когда его нет.
+A link only speaks for the cable and the ports. The data exchange is shown by RN on IM 155-6: on while it runs, flashing while it does not.
+
+У нового устройства имени нет. Его назначают по MAC-адресу. CPU присвоит имя сам, если в проекте есть топология и включена замена без съёмного носителя.
+A new device has no name. It is assigned by the MAC address. The CPU assigns the name itself if the project has a topology and replacement without exchangeable medium is enabled.
+
+Тип устройства и состав модулей должны совпадать с проектом.
+The device type and the set of modules must match the project.
+
+Имя и IP-адрес у каждого устройства свои.
+Every device has its own name and its own IP address.
+
+Контуры и клапаны
+Loops and valves
+
+Сначала смотрят тренд, потом клапан и датчик, и только потом меняют коэффициенты.
+First look at the trend, then at the valve and the transmitter, and only then change the settings.
+
+MAN отделяет процесс от регулятора. Выход стоит, а колебания остались: они приходят из процесса.
+MAN separates the process from the controller. The output stands still and the oscillation remains: it comes from the process.
+
+Залипший клапан: выход идёт пилой, PV перескакивает ступенями. Проверяют шагами выхода по 0,5–1 % в MAN.
+A sticking valve: the output moves as a sawtooth, PV jumps in steps. Check with output steps of 0.5–1 % in MAN.
+
+Клапан должен работать в пределах 10–90 % хода. У закрытого положения малый ход сильно меняет расход.
+A valve should work within 10–90 % of its travel. Near the closed position a small movement changes the flow a lot.
+
+Меняют один параметр за раз и смотрят тренд после каждого изменения.
+Change one parameter at a time and look at the trend after each change.
+
+S7-400H и F-системы
+S7-400H and F-systems
+
+Станция с двумя IM 153-2 стоит на линиях A и B. Отказ одной линии процесс не останавливает, но вторую в это время не трогают.
+A station with two IM 153-2 is connected to lines A and B. A failure of one line does not stop the process, but the other one must not be touched meanwhile.
+
+Пока горит REDF, HW Config в RUN не загружают.
+While REDF is on, HW Config is not downloaded in RUN.
+
+Место показывают станции. Пропали все: питание, начало линии или терминатор. Пропали только дальние: дефект перед первой из них.
+The stations show the place. All are lost: power supply, beginning of the line or terminator. Only the far ones are lost: the defect is before the first of them.
+
+ON на IM гаснет: пропадает питание. ON горит, а SF и BF мигают: пропадает связь.
+ON on the IM goes off: the power is lost. ON stays on while SF and BF flash: the connection is lost.
+
+Y-Coupler: DP1 внутренняя шина, DP2 подчинённая. Если не горят оба, проверяют штекер, шинные модули и пару IM 153-2.
+Y-Coupler: DP1 is the internal bus, DP2 the subordinate one. If neither is on, check the connector, the bus modules and the pair of IM 153-2.
+
+Новый модуль, который долго лежал на складе, тоже может быть неисправен.
+A new module that lay in stock for a long time can be faulty too.
+
+Датчик 4–20 мА показывает неверно
+4–20 mA transmitter shows a wrong value
+
+Манометр на месте показывает 8,0 бар.
+The local pressure gauge shows 8.0 bar.
+
+Датчик 0–10 бар, двухпроводный, питается от канала модуля. Ошибок у канала нет.
+Two-wire transmitter 0–10 bar, powered from the module channel. The channel reports no errors.
+
+Вчера в шкафу подтягивали клеммы.
+Yesterday terminals were tightened in the cabinet.
+
+Модуль AI работает двенадцатый год.
+The AI module is in its twelfth year of service.
+
+Дисплей датчика
+Transmitter display
+
+На датчике 8,0 бар, как на манометре.
+The transmitter shows 8.0 bar, the same as the gauge.
+
+Сырое значение канала
+Raw value of the channel
+
+22118, это 16,80 мА.
+22118, that is 16.80 mA.
+
+Шкала в датчике и в программе
+Scale in the transmitter and in the program
+
+В датчике 0–10 бар, в программе 0–10 бар.
+Transmitter 0–10 bar, program 0–10 bar.
+
+Архив при другом давлении
+Archive at another pressure
+
+Ток у датчика
+Current at the transmitter
+
+16,80 мА.
+16.80 mA.
+
+Ток у модуля
+Current at the module
+
+Напряжение на датчике
+Voltage at the transmitter
+
+19 В. По паспорту нужно не меньше 10,5 В.
+19 V. The data sheet asks for at least 10.5 V.
+
+Осмотр клеммной коробки
+Inspect the junction box
+
+Сухо, клеммы чистые и затянуты.
+Dry, the terminals are clean and tight.
+
+Ноль датчика без давления
+Zero of the transmitter without pressure
+
+Регулятор в MAN, давление стравлено: датчик показывает 0,0 бар.
+Controller in MAN, pressure released: the transmitter shows 0.0 bar.
+
+Разомкнуть петлю под амперметр
+Open the loop for an ammeter
+
+На экране обрыв, регулятор дёрнул клапан.
+The screen shows a wire break, the controller jerked the valve.
+
+Клещи для мА показывают ток без разрыва петли. Размыкают её только после перевода регулятора в MAN.
+A mA clamp meter shows the current without opening the loop. The loop is opened only after the controller is in MAN.
+
+Заменить модуль AI
+Replace the AI module
+
+Показание не изменилось.
+The reading has not changed.
+
+Модуль был исправен. На время замены пропали все его каналы.
+The module was healthy. All its channels were lost during the replacement.
+
+Разные шкалы в датчике и программе
+Different scales in the transmitter and the program
+
+На экране 12,8 бар.
+The screen shows 12.8 bar.
+
+В датчике 0–10 бар, в программе 0–16 бар.
+Transmitter 0–10 bar, program 0–16 bar.
+
+При 3,0 бар на манометре экран показывал 4,8 бар.
+At 3.0 bar on the gauge the screen showed 4.8 bar.
+
+Датчик и ток верные: 8,0 бар при шкале 0–10 бар это 16,80 мА. Программа считает по шкале 0–16 бар и получает 12,8 бар.
+The transmitter and the current are right: 8.0 bar on a scale of 0–10 bar is 16.80 mA. The program uses a scale of 0–16 bar and gets 12.8 bar.
+
+Поставить в программе пределы датчика, для S7-1500 в SCALE_X. Проверить показание в двух точках шкалы.
+Enter the limits of the transmitter in the program, for S7-1500 in SCALE_X. Check the reading at two points of the scale.
+
+Утечка в клеммной коробке
+Leakage in the junction box
+
+На экране 8,5 бар.
+The screen shows 8.5 bar.
+
+23501, это 17,60 мА.
+23501, that is 17.60 mA.
+
+При 3,0 бар на манометре экран показывал 3,5 бар.
+At 3.0 bar on the gauge the screen showed 3.5 bar.
+
+17,60 мА.
+17.60 mA.
+
+Внутри вода, между клеммами зелёный налёт.
+There is water inside and a green deposit between the terminals.
+
+Датчик выдаёт 16,80 мА, а до модуля доходит 17,60 мА. Лишние 0,80 мА идут через воду между клеммами мимо датчика.
+The transmitter gives 16.80 mA, but 17.60 mA reaches the module. The extra 0.80 mA flows through the water between the terminals, past the transmitter.
+
+Высушить коробку, заменить клеммы, восстановить уплотнение и ввод кабеля. Проверить сопротивление изоляции кабеля.
+Dry the box, replace the terminals, restore the seal and the cable gland. Check the insulation resistance of the cable.
+
+Лишнее сопротивление в петле
+Extra resistance in the loop
+
+На экране 6,3 бар.
+The screen shows 6.3 bar.
+
+17280, это 14,00 мА.
+17280, that is 14.00 mA.
+
+При 3,0 бар на манометре экран показывал 3,0 бар. Выше 6,3 бар показание не поднималось.
+At 3.0 bar on the gauge the screen showed 3.0 bar. The reading never rose above 6.3 bar.
+
+14,00 мА.
+14.00 mA.
+
+10,5 В. Это нижний предел по паспорту.
+10.5 V. This is the lower limit in the data sheet.
+
+Сухо, но одна клемма почернела.
+Dry, but one terminal has turned black.
+
+Окисленная клемма добавила сопротивление, и датчику не хватает напряжения. Внизу шкалы всё верно, а выше 14 мА ток не растёт.
+An oxidised terminal added resistance, and the transmitter lacks voltage. The lower part of the scale is right, but the current does not rise above 14 mA.
+
+Заменить клемму, зачистить жилу. Проверить, что при 20 мА на датчике остаётся напряжение выше минимального.
+Replace the terminal, clean the wire. Check that at 20 mA the voltage at the transmitter stays above the minimum.
+
+Датчик сбит
+Transmitter out of calibration
+
+На экране 8,6 бар.
+The screen shows 8.6 bar.
+
+На датчике 8,6 бар, на манометре 8,0 бар.
+The transmitter shows 8.6 bar, the gauge 8.0 bar.
+
+23777, это 17,76 мА.
+23777, that is 17.76 mA.
+
+При 3,0 бар на манометре экран показывал 3,6 бар.
+At 3.0 bar on the gauge the screen showed 3.6 bar.
+
+17,76 мА.
+17.76 mA.
+
+Регулятор в MAN, давление стравлено: датчик показывает 0,6 бар.
+Controller in MAN, pressure released: the transmitter shows 0.6 bar.
+
+Датчик сам показывает 8,6 бар, и ток с ним совпадает. Без давления он даёт 0,6 бар: сбит ноль.
+The transmitter itself shows 8.6 bar, and the current agrees with it. Without pressure it gives 0.6 bar: the zero is off.
+
+Выставить ноль датчика без давления и проверить его калибратором в трёх точках.
+Set the zero of the transmitter without pressure and check it with a calibrator at three points.
+
+S7-300 со станцией ET 200M на PROFIBUS, адрес 5.
+S7-300 with an ET 200M station on PROFIBUS, address 5.
+
+Процесс остановлен. На CPU горят STOP и SF.
+The process has stopped. STOP and SF are on at the CPU.
+
+Вчера в CPU загружали изменения программы.
+Yesterday program changes were downloaded to the CPU.
+
+Ночью была гроза.
+There was a thunderstorm at night.
+
+Сохранить и прочитать Diagnostic Buffer
+Save and read the Diagnostic Buffer
+
+Светодиод BF на CPU
+LED BF on the CPU
+
+BF не горит.
+BF is off.
+
+Станция 5 отвечает, ошибок у модулей нет.
+Station 5 responds, the modules have no errors.
+
+Самый долгий цикл 24 мс, контроль 150 мс.
+The longest cycle is 24 ms, the monitoring time 150 ms.
+
+Сравнить блоки Online и Offline
+Compare the Online and Offline blocks
+
+Все блоки проекта есть в CPU. OB 80, 82, 86 и 121 в проекте нет.
+All blocks of the project are in the CPU. The project has no OB 80, 82, 86 and 121.
+
+24 В на CPU
+24 V at the CPU
+
+24,1 В.
+24.1 V.
+
+Осмотр станции 5
+Inspect station 5
+
+Питание есть, SF и BF не горят.
+The power is on, SF and BF are off.
+
+Перезапустить CPU
+Restart the CPU
+
+Причина осталась на месте.
+The cause is still there.
+
+До поиска причины CPU не перезапускают. Новые записи вытесняют из буфера старые, а процесс может снова остановиться на ходу.
+The CPU is not restarted before the cause is found. New entries push the old ones out of the buffer, and the process may stop again while running.
+
+Сбросить память (MRES)
+Reset the memory (MRES)
+
+Текущие значения в DB потеряны, CPU взял начальные с карты памяти.
+The current values in the DBs are lost, the CPU took the initial ones from the memory card.
+
+Загрузить пустые OB 80, 82, 86, 121
+Download empty OB 80, 82, 86, 121
+
+Пустой OB прячет отказ: программа работает так, будто всё исправно. Сначала находят событие, потом пишут в OB реакцию.
+An empty OB hides the failure: the program runs as if everything were fine. First find the event, then write the reaction in the OB.
+
+Отказала станция, OB 86 не загружен
+Station failure, OB 86 is not loaded
+
+STOP: OB 86 не загружен. Перед этим: отказ станции DP, адрес 5.
+STOP: OB 86 is not loaded. Before that: failure of a DP station, address 5.
+
+BF мигает.
+BF is flashing.
+
+Станция 5 не отвечает.
+Station 5 does not respond.
+
+На IM 153 ничего не горит: отключён автомат 24 В.
+Nothing is on at the IM 153: the 24 V circuit breaker is off.
+
+У станции 5 пропало питание. На отказ станции CPU вызывает OB 86, его в проекте нет, поэтому S7-300 остановился.
+Station 5 lost its power. The CPU calls OB 86 when a station fails, the project does not have it, so the S7-300 stopped.
+
+Найти, почему сработал автомат, и вернуть питание. Загрузить OB 86 и написать в нём реакцию: сообщение и замещающие значения.
+Find out why the circuit breaker tripped and restore the power. Download OB 86 and write a reaction in it: a message and substitute values.
+
+Диагностика модуля, OB 82 не загружен
+Module diagnostics, OB 82 is not loaded
+
+STOP: OB 82 не загружен. Перед этим: диагностическое прерывание от модуля AI.
+STOP: OB 82 is not loaded. Before that: a diagnostic interrupt from the AI module.
+
+Станция 5 отвечает, у модуля AI отметка об ошибке.
+Station 5 responds, the AI module is marked with an error.
+
+Питание есть. На модуле AI горит SF, у одного канала обрыв.
+The power is on. SF is on at the AI module, one channel has a wire break.
+
+Обрыв датчика вызвал диагностическое прерывание. OB 82 в проекте нет, поэтому S7-300 остановился.
+A wire break of a transmitter raised a diagnostic interrupt. The project has no OB 82, so the S7-300 stopped.
+
+Устранить обрыв. Загрузить OB 82, чтобы обрыв одного датчика не останавливал процесс.
+Repair the wire break. Download OB 82, so that a wire break of one transmitter does not stop the process.
+
+Обращение к отсутствующему DB
+Access to a missing DB
+
+STOP: OB 121 не загружен. Перед этим: DB 21 не загружен, вызов из FC 10.
+STOP: OB 121 is not loaded. Before that: DB 21 is not loaded, called from FC 10.
+
+В CPU нет DB 21, в проекте он есть. OB 80, 82, 86 и 121 в проекте нет.
+DB 21 is missing in the CPU but present in the project. The project has no OB 80, 82, 86 and 121.
+
+FC 10 обратилась к DB 21, а в CPU его нет: загрузили не все блоки. Это ошибка программы, без OB 121 CPU останавливается.
+FC 10 accessed DB 21, which is not in the CPU: not all blocks were downloaded. This is a programming error, without OB 121 the CPU stops.
+
+Загрузить DB 21 и снова сравнить блоки. После каждой загрузки проверять, что Online и Offline совпадают.
+Download DB 21 and compare the blocks again. After every download check that Online and Offline match.
+
+STOP: OB 80 не загружен. Перед этим: превышено время цикла, выполнялась FC 10.
+STOP: OB 80 is not loaded. Before that: the cycle time was exceeded while FC 10 was running.
+
+Самый долгий цикл достиг 150 мс, обычный 24 мс, контроль 150 мс.
+The longest cycle reached 150 ms, the usual one is 24 ms, the monitoring time 150 ms.
+
+В FC 10 счётчик LOOP начался с нуля. Команда сначала вычитает единицу и только потом сравнивает с нулём, поэтому цикл почти не кончается.
+In FC 10 the LOOP counter started from zero. The instruction first subtracts one and only then compares with zero, so the loop hardly ever ends.
+
+Проверять счётчик на ноль до LOOP. Увеличение контроля времени цикла причину не убирает.
+Check the counter for zero before LOOP. A longer cycle monitoring time does not remove the cause.
+
+PROFINET-станция не вернулась после замены
+PROFINET station did not return after a replacement
+
+S7-1500 и станция ET 200SP, в ней 18 модулей. Ночью заменили интерфейсный модуль.
+S7-1500 and an ET 200SP station with 18 modules in it. The interface module was replaced at night.
+
+Линк на порту горит, RN мигает, станция недоступна.
+The link at the port is on, RN is flashing, the station is not accessible.
+
+Коммутатор в шкафу старый, его давно хотят заменить.
+The switch in the cabinet is old, its replacement has been planned for a long time.
+
+Вчера соседняя станция на минуту теряла связь.
+Yesterday the neighbouring station lost its connection for a minute.
+
+Accessible devices в TIA Portal
+Accessible devices in TIA Portal
+
+Имя et200sp-7 верное, IP-адрес 192.168.0.17.
+The name et200sp-7 is right, the IP address is 192.168.0.17.
+
+Article number на модуле и в проекте
+Article number on the module and in the project
+
+Совпадают: IM 155-6 PN ST.
+They match: IM 155-6 PN ST.
+
+Отказ IO device et200sp-7, новых записей нет.
+Failure of IO device et200sp-7, no new entries.
+
+Порт коммутатора
+Port of the switch
+
+Линк 100 Мбит/с, ошибок на порту нет.
+Link at 100 Mbit/s, no errors at the port.
+
+24 В на интерфейсном модуле
+24 V at the interface module
+
+Отключить станцию и опросить её адрес
+Disconnect the station and ping its address
+
+Адрес 192.168.0.17 не отвечает.
+The address 192.168.0.17 does not respond.
+
+Станция недоступна, как и раньше.
+The station is still not accessible.
+
+Процесс остановили ради догадки. Причина на станции, перезапуск CPU её не убирает.
+The process was stopped for the sake of a guess. The cause is at the station, a restart of the CPU does not remove it.
+
+Сбросить станцию к заводским настройкам
+Reset the station to factory settings
+
+Сброс стирает имя и IP-адрес. Если имя было, теперь неисправностей две.
+The reset deletes the name and the IP address. If there was a name, there are two faults now.
+
+Поставить ещё один новый модуль
+Install one more new module
+
+Замена наугад не помогла: у нового модуля тоже нет имени.
+Replacing at random did not help: the new module has no name either.
+
+Имя устройства не присвоено
+Device name is not assigned
+
+Устройство видно по MAC-адресу, имени и IP-адреса у него нет.
+The device is seen by its MAC address, it has no name and no IP address.
+
+Контроллер ищет станцию по имени. У нового модуля имени нет, поэтому IP-адреса он не получил и обмен не начался.
+The controller looks for the station by its name. The new module has no name, so it did not get an IP address and the data exchange did not start.
+
+Назначить имя через Assign device name, станцию выбрать по MAC-адресу.
+Assign the name with Assign device name, choose the station by its MAC address.
+
+Другой тип интерфейсного модуля
+Another type of interface module
+
+В проекте IM 155-6 PN ST, стоит IM 155-6 PN BA.
+The project has IM 155-6 PN ST, IM 155-6 PN BA is installed.
+
+Имя и адрес верные, но тип модуля не тот. PN BA рассчитан на 12 или 16 модулей, а в станции их 18.
+The name and the address are right, but the module type is not. PN BA is made for 12 or 16 modules, and the station has 18.
+
+Поставить модуль с article number из проекта и назначить ему имя.
+Install the module with the article number of the project and assign the name to it.
+
+Дубль IP-адреса
+Duplicate IP address
+
+Имя et200sp-7 верное, IP-адреса у станции нет.
+The name et200sp-7 is right, the station has no IP address.
+
+Адрес 192.168.0.17 отвечает, хотя станция отключена.
+The address 192.168.0.17 responds although the station is disconnected.
+
+Адрес станции уже занят: он отвечает и тогда, когда она отключена.
+The address of the station is already taken: it responds even when the station is disconnected.
+
+Найти второе устройство по MAC-адресу и дать ему свободный адрес.
+Find the other device by its MAC address and give it a free address.
+
+Контур расхода качается
+Flow loop oscillates
+
+Расход качается вокруг задания, регулятор в AUTO.
+The flow oscillates around the setpoint, the controller is in AUTO.
+
+Сменный инженер говорит, что коэффициенты обычные.
+The shift engineer says the settings are the usual ones.
+
+Неделю назад меняли датчик расхода.
+The flow transmitter was replaced a week ago.
+
+Соседний контур вчера переводили в MAN.
+Yesterday the neighbouring loop was switched to MAN.
+
+Приблизить тренд
+Zoom in on the trend
+
+Расход и выход качаются плавно, с одним периодом.
+The flow and the output oscillate smoothly, with the same period.
+
+Открытие клапана
+Valve opening
+
+Около 45 %.
+About 45 %.
+
+Kp и Ti против протокола наладки
+Kp and Ti against the commissioning record
+
+Kp 0,4 и Ti 8 с, как в протоколе.
+Kp 0.4 and Ti 8 s, as in the record.
+
+Архив при большом расходе
+Archive at a high flow
+
+Контур качается так же.
+The loop oscillates in the same way.
+
+Тренды соседних контуров
+Trends of the neighbouring loops
+
+Спокойны.
+They are calm.
+
+Перевести в MAN на 5 минут
+Switch to MAN for 5 minutes
+
+Колебания пропали.
+The oscillation is gone.
+
+Шаги выхода по 0,5 % в MAN
+Output steps of 0.5 % in MAN
+
+Каждый шаг меняет расход на 0,5 % шкалы.
+Every step changes the flow by 0.5 % of the scale.
+
+Добавить D-составляющую
+Add the D component
+
+Выход задрожал, колебания остались.
+The output started to tremble, the oscillation remained.
+
+Сигнал расхода шумит. D усиливает шум и изнашивает клапан.
+The flow signal is noisy. D amplifies the noise and wears the valve.
+
+Открыть байпас клапана
+Open the valve bypass
+
+Расход вырос, регулятор закрывает клапан.
+The flow has risen, the controller is closing the valve.
+
+Байпас меняет процесс. Без технолога его не открывают, а причину он не показывает.
+A bypass changes the process. It is not opened without the process engineer, and it does not show the cause.
+
+Залипает клапан
+Valve is sticking
+
+Выход идёт пилой. Расход стоит и перескакивает ступенями.
+The output moves as a sawtooth. The flow stands still and jumps in steps.
+
+Три шага расход стоит, на четвёртом прыгает на 2 % шкалы.
+For three steps the flow stands still, at the fourth it jumps by 2 % of the scale.
+
+Шток стоит, пока усилие не превысит трение, затем прыгает. Регулятор медленно меняет выход, и всё повторяется. Коэффициентами это не лечится.
+The stem stands still until the force exceeds the friction, then it jumps. The controller slowly moves the output, and it all repeats. The settings cannot cure this.
+
+Проверить сальник, позиционер и привод клапана, затем повторить шаги по 0,5 %.
+Check the packing, the positioner and the actuator of the valve, then repeat the steps of 0.5 %.
+
+Резкая настройка: большой Kp или малое Ti
+Aggressive settings: large Kp or small Ti
+
+Сейчас Kp 1,6 и Ti 3 с, в протоколе Kp 0,4 и Ti 8 с.
+Now Kp 1.6 and Ti 3 s, in the record Kp 0.4 and Ti 8 s.
+
+Коэффициенты изменили, и регулятор раскачивает исправный контур. В MAN колебания пропадают, клапан отвечает на каждый шаг.
+The settings were changed, and the controller makes a healthy loop oscillate. In MAN the oscillation disappears and the valve responds to every step.
+
+Вернуть значения из протокола и проверить контур шагом задания. Записать, кто и почему их менял.
+Restore the values from the record and check the loop with a setpoint step. Write down who changed them and why.
+
+Качается сам процесс
+The process itself oscillates
+
+При большом расходе тоже качается, с тем же периодом.
+At a high flow it also oscillates, with the same period.
+
+Давление перед клапаном качается с тем же периодом.
+The pressure before the valve oscillates with the same period.
+
+Выход стоит, а расход качается, как раньше.
+The output stands still, but the flow oscillates as before.
+
+Расход качается сам, отдельных шагов не видно.
+The flow oscillates by itself, single steps cannot be seen.
+
+В MAN клапан стоит, а колебания остались: их приносит давление перед клапаном.
+In MAN the valve stands still and the oscillation remains: it is brought by the pressure before the valve.
+
+Искать источник выше по потоку: насос, регулятор давления, соседний контур.
+Look for the source upstream: pump, pressure controller, neighbouring loop.
+
+Клапан слишком большой
+Valve is too large
+
+Около 6 %.
+About 6 %.
+
+Клапан открыт на 30 %, колебаний нет.
+The valve is 30 % open, no oscillation.
+
+Каждый шаг меняет расход на 2 % шкалы.
+Every step changes the flow by 2 % of the scale.
+
+Клапан работает почти закрытым. Там малый ход сильно меняет расход, и обычная настройка становится слишком резкой.
+The valve works almost closed. There a small movement changes the flow a lot, and ordinary settings become too aggressive.
+
+Пересчитать Kv и поставить клапан или седло меньше. До замены снизить Kp для малого расхода.
+Recalculate Kv and install a smaller valve or seat. Until the replacement reduce Kp for a low flow.
+
+BUS1F на обоих CPU, процесс в работе
+BUS1F on both CPUs, the process is running
+
+S7-400H, две линии PROFIBUS. На обоих CPU мигает BUS1F, горят EXTF и REDF, сбои то появляются, то проходят.
+S7-400H, two PROFIBUS lines. On both CPUs BUS1F is flashing, EXTF and REDF are on, the faults come and go.
+
+Линия A по порядку: CPU, станции 3, 4, 5, 6, OLM, оптика, OLM, станции 7, 8, активный терминатор.
+Line A in order: CPU, stations 3, 4, 5, 6, OLM, fiber, OLM, stations 7, 8, active terminator.
+
+Процесс работает: станции держатся на линии B.
+The process is running: line B keeps the stations going.
+
+Неделю назад на станции 4 меняли модуль.
+A week ago a module was replaced in station 4.
+
+Рядом с трассой поставили новый частотный преобразователь.
+A new frequency converter was installed next to the cable route.
+
+Diagnostic Buffer обоих CPU
+Diagnostic Buffer of both CPUs
+
+IM линии A во время сбоя
+IMs of line A during a fault
+
+IM линии B
+IMs of line B
+
+ACT горит, ошибок нет.
+ACT is on, no errors.
+
+Светодиоды OLM
+LEDs of the OLMs
+
+Системный зелёный, красных каналов нет.
+The system LED is green, no channel is red.
+
+24 В на терминаторе линии A
+24 V at the terminator of line A
+
+24,0 В.
+24.0 V.
+
+Штекер первой отпавшей станции
+Connector of the first lost station
+
+Винты затянуты, экран зажат, переключатель в OFF.
+The screws are tight, the shield is clamped, the switch is at OFF.
+
+Запись 24 В стороны A, MIN/MAX
+Record 24 V of side A, MIN/MAX
+
+Минимум 23,6 В.
+Minimum 23.6 V.
+
+Загрузить HW Config
+Download HW Config
+
+Сбои на линии A остались.
+The faults on line A remained.
+
+Пока горит REDF, изменения в RUN не загружают: по руководству S7-400H система может отказать.
+While REDF is on, changes are not downloaded in RUN: according to the S7-400H manual the system may fail.
+
+Вынуть штекер линии B для сравнения
+Unplug the connector of line B for comparison
+
+Станции остались без связи, процесс остановился.
+The stations lost both lines, the process stopped.
+
+Станции держались только на линии B. При сбое одной линии вторую не трогают.
+Only line B kept the stations going. While one line is faulty, the other one must not be touched.
+
+Перезапустить CPU линии A
+Restart the CPU of line A
+
+Сбои на линии A вернулись.
+The faults on line A came back.
+
+На время перезапуска процесс остался на одном CPU, а причина была на линии.
+During the restart the process depended on one CPU, and the cause was on the line.
+
+Терминатор без 24 В
+Terminator without 24 V
+
+Потеря и возврат резерва у станций 7 и 8, вразнобой.
+Redundancy lost and restored at stations 7 and 8, not at the same time.
+
+На 7 и 8 мигают SF и BF, ON горит.
+SF and BF are flashing at 7 and 8, ON is on.
+
+Оптика в норме. На OLM у станций 7 и 8 временами краснеет CH1.
+The fiber is fine. On the OLM at stations 7 and 8 CH1 turns red at times.
+
+Ноль: перегорел предохранитель.
+Zero: the fuse has blown.
+
+Без 24 В активный терминатор не работает, и сегмент станций 7 и 8 остался с терминатором только на одном конце. Поэтому краснеет электрический канал OLM.
+Without 24 V the active terminator does not work, and the segment of stations 7 and 8 is terminated at one end only. That is why the electrical channel of the OLM turns red.
+
+Найти, почему сгорел предохранитель, и заменить его. Терминатор питать от источника, который не отключают.
+Find out why the fuse blew and replace it. Power the terminator from a supply that is never switched off.
+
+Штекер или кабель линии A
+Connector or cable of line A
+
+Потеря резерва у станций 6, 7 и 8, всегда вместе.
+Redundancy lost at stations 6, 7 and 8, always together.
+
+На 6, 7 и 8 мигают SF и BF, ON горит.
+SF and BF are flashing at 6, 7 and 8, ON is on.
+
+Станция 6: жила B вышла из зажима.
+Station 6: core B has come out of its clamp.
+
+Станции 3, 4 и 5 работают, а 6, 7 и 8 пропадают вместе. Значит, контакт теряется перед станцией 6.
+Stations 3, 4 and 5 work, while 6, 7 and 8 disappear together. So the contact is lost before station 6.
+
+Заделать жилу заново, проверить винты и экран. Потом проверить всю линию тестером PROFIBUS.
+Connect the core anew, check the screws and the shield. Then check the whole line with a PROFIBUS tester.
+
+OLM или оптика
+OLM or fiber
+
+Потеря резерва у станций 7 и 8, всегда вместе.
+Redundancy lost at stations 7 and 8, always together.
+
+Канал оптики между OLM временами красный.
+The fiber channel between the OLMs is red at times.
+
+До оптики станции работают, за ней пропадают, и красный именно оптический канал.
+The stations before the fiber work, those behind it disappear, and it is the optical channel that is red.
+
+Проверить разъёмы, чистоту и затухание оптики, затем по очереди оба OLM. DIP-переключатели нового OLM поставить как у старого.
+Check the connectors, the cleanliness and the attenuation of the fiber, then the two OLMs one after the other. Set the DIP switches of a new OLM like those of the old one.
+
+Провалы 24 В стороны A
+Dips of 24 V on side A
+
+Потеря и возврат резерва у всех станций линии A сразу.
+Redundancy lost and restored at all stations of line A at once.
+
+На всех станциях гаснет ON.
+ON goes off at all stations.
+
+Во время сбоя гаснут оба OLM.
+Both OLMs go off during the fault.
+
+Минимум 13,8 В, время совпадает со сбоем.
+Minimum 13.8 V, the time matches the fault.
+
+Первой нет: станции отпадают все сразу.
+There is no first one: all stations are lost at once.
+
+ON гаснет у всех станций сразу: пропадает питание, а не связь. Источник, общий для всей стороны A, проседает.
+ON goes off at all stations at once: the power is lost, not the connection. The supply shared by the whole side A dips.
+
+Найти, что нагружает источник, и разделить питание. ET 200M рекомендует свой блок питания каждому IM 153-2 пары.
+Find out what loads the supply and split the power. ET 200M recommends a power supply of its own for each IM 153-2 of a pair.
+
+Y-Link: слейвы подчинённой шины молчат
+Y-Link: slaves of the subordinate bus are silent
+
+S7-400H и Y-Link с парой IM 153-2. Питание есть, все слейвы за Y-Link недоступны.
+S7-400H and a Y-Link with a pair of IM 153-2. The power is on, all slaves behind the Y-Link are not accessible.
+
+На подчинённой шине два слейва.
+There are two slaves on the subordinate bus.
+
+IM 153-2 новые, вчера их взяли со склада.
+The IM 153-2 are new, they were taken from stock yesterday.
+
+Неделю назад на подчинённую шину добавили второй слейв.
+A week ago a second slave was added to the subordinate bus.
+
+Y-Link доступен, слейвы за ним отказали.
+The Y-Link is accessible, the slaves behind it have failed.
+
+Светодиоды обоих IM 153-2
+LEDs of both IM 153-2
+
+ON горит, BF1 не горит: обмен с CPU есть.
+ON is on, BF1 is off: the data exchange with the CPU runs.
+
+Светодиоды Y-Coupler
+LEDs of the Y-Coupler
+
+ON горит, DP1 и DP2 не горят.
+ON is on, DP1 and DP2 are off.
+
+DIL-адрес на обоих IM
+DIL address on both IMs
+
+На обоих 12, в HW Config тоже 12.
+12 on both, HW Config also has 12.
+
+Article number модулей Y-Link
+Article numbers of the Y-Link modules
+
+Все из таблицы состава Y-Link.
+All are from the Y-Link component table.
+
+Кабель и терминаторы за Y-Link
+Cable and terminators behind the Y-Link
+
+Кабель цел, штекер вставлен, терминаторы включены на двух концах.
+The cable is intact, the connector is plugged in, the terminators are on at both ends.
+
+Один слейв коротким кабелем
+One slave on a short cable
+
+Слейв не отвечает.
+The slave does not respond.
+
+Подставить проверенный Y-Coupler
+Try a tested Y-Coupler
+
+Слейвы не появились.
+The slaves did not appear.
+
+Подставить проверенные IM 153-2
+Try a tested pair of IM 153-2
+
+Поставить другие IM 153-2 со склада
+Install other IM 153-2 from stock
+
+Модуль, который много лет лежал на складе, тоже может быть неисправен. Подставляют только проверенный.
+A module that lay in stock for many years can be faulty too. Only a tested one is used for a trial.
+
+Снять IM 153-2 под напряжением
+Remove an IM 153-2 under voltage
+
+IM 153-2 в паре меняют только без 24 В, иначе станция может на время выдать на выходы 0.
+An IM 153-2 of a pair is replaced only with 24 V off, otherwise the station may output 0 for a while.
+
+Неисправна пара IM 153-2
+Pair of IM 153-2 is faulty
+
+Слейвы появились.
+The slaves appeared.
+
+Кабель и Y-Coupler исправны, а DP1 и DP2 не горят. Остаётся пара IM 153-2: неисправными бывают оба сразу, и явных ошибок они не показывают.
+The cable and the Y-Coupler are healthy, but DP1 and DP2 are off. The pair of IM 153-2 remains: both can be faulty at once, and they show no clear errors.
+
+Заменить оба IM проверенными, DIL-адрес выставить до подачи 24 В. Неисправные пометить и убрать из запаса.
+Replace both IMs with tested ones, set the DIL address before 24 V is switched on. Mark the faulty ones and remove them from stock.
+
+Штекер, кабель или терминатор за Y-Link
+Connector, cable or terminator behind the Y-Link
+
+ON и DP1 горят, DP2 не горит.
+ON and DP1 are on, DP2 is off.
+
+Обрыв жилы A сразу за штекером Y-Coupler.
+Core A is broken right behind the connector of the Y-Coupler.
+
+Слейв отвечает.
+The slave responds.
+
+DP1 горит, а DP2 нет: внутренняя шина работает, с подчинённой телеграммы не приходят.
+DP1 is on and DP2 is off: the internal bus works, no frames come from the subordinate one.
+
+Переделать штекер и проверить терминаторы на двух концах подчинённой шины.
+Redo the connector and check the terminators at both ends of the subordinate bus.
+
+Y-Coupler или шинный модуль
+Y-Coupler or bus module
+
+Кабель исправен, DP1 и DP2 не горят, а с другим Y-Coupler слейвы ответили.
+The cable is healthy, DP1 and DP2 are off, and with another Y-Coupler the slaves responded.
+
+Заменить Y-Coupler. Если не помогло, так же подставить шинные модули BM IM/IM и BM Y-Coupler.
+Replace the Y-Coupler. If it did not help, try the bus modules BM IM/IM and BM Y-Coupler in the same way.
+
+Неверный DIL-адрес на IM 153-2
+Wrong DIL address on the IM 153-2
+
+Недоступны и Y-Link, и слейвы за ним.
+Both the Y-Link and the slaves behind it are not accessible.
+
+ON горит, BF1 мигает: обмена с CPU нет.
+ON is on, BF1 is flashing: no data exchange with the CPU.
+
+На обоих 21, в HW Config 12.
+21 on both, HW Config has 12.
+
+CPU не видит сам Y-Link: на IM выставлен адрес 21, а в HW Config стоит 12.
+The CPU does not see the Y-Link itself: address 21 is set on the IMs, while HW Config has 12.
+
+Выставить 12 на обоих IM, снять и снова подать 24 В: новый адрес IM принимает только после этого.
+Set 12 on both IMs, switch 24 V off and on again: only then the IM accepts a new address.
+
+Посмотреть
+Look
+
+Измерить и осмотреть
+Measure and inspect
+
+Вмешаться
+Intervene
+
+Найдено
+Found
+
+из
+of
+
+, лучшее
+, best
+
+Тренд расхода и выхода регулятора
+Trend of the flow and the controller output
+
+Нет, причина не в этом. Плюс
+No, this is not the cause. Plus
+
+мин.
+min.
+
+Верно
+Correct
+
+Угадано
+Guessed
+
+Причина названа верно, но проверками не доказана и не засчитана. Доказывает её проверка «
+The cause is right, but the checks have not proved it and it does not count. It is proved by the check “
+
+».
+”.
+
+Рекомендуемый путь,
+Recommended path,
+
+Ещё раз
+Again
+
+К списку
+To the list
+
+Маршрут в «Диагностике»
+Route in Diagnostics
+
+Теория
+Theory
+
+<b>Время, мин</b>
+<b>Time, min</b>
+
+<b>Проверок</b>
+<b>Checks</b>
+
+<b>Ошибок</b>
+<b>Mistakes</b>
+
+Проверки
+Checks
+
+Следующая проверка: «
+Next check: “
+
+Проверок достаточно, назовите причину.
+The checks are enough, name the cause.
+
+Подсказка
+Hint
+
+Точно? Нажмите ещё раз
+Sure? Press again
+
+Таблица 5-1: светодиоды SYSTEM и CH1–CH3.
+Table 5-1: LEDs SYSTEM and CH1–CH3.
+
+7.4: замена IM 153-2.
+7.4: replacing the IM 153-2.
+
+Команда LOOP у S7-300 и S7-400: счётчик, равный нулю. Сборник ET 200SP: что стирает сброс к заводским настройкам.
+LOOP instruction of S7-300 and S7-400: a counter equal to zero. ET 200SP collection: what a reset to factory settings deletes.
+
+Светодиоды, коды и события буфера взяты из документов разделов «Диагностика» и «Коды ошибок». Сами ситуации учебные, минуты на проверки условные.
+LEDs, codes and buffer events are taken from the documents of “Diagnostics” and “Error codes”. The situations themselves are for training, the minutes of the checks are nominal.

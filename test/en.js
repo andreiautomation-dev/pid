@@ -204,6 +204,30 @@ const ok = (n, c, x = '') => {
             "[document.getElementById('dgWork').innerText]",
           );
       }
+    /* Trainer: every cause with all its checks, then a wrong answer and the right one */
+    const { CASES } = new Function(fs.readFileSync(path.join(__dirname, '../src/train_data.js'), 'utf8') + 'return { CASES }')(),
+      train = "[document.getElementById('train').innerText]",
+      press = (f) => `for (let i = 0; i < 2; i++) document.querySelector('#trWork [data-fault="${f}"]').click()`;
+    for (const [id, c] of Object.entries(CASES)) {
+      const all = Object.keys(c.faults);
+      for (const f of all) {
+        const run = { f, did: all[0] === f ? [] : Object.keys(c.checks), wrong: [] };
+        await Promise.all(
+          [ru, en].map(async (p) => {
+            await p.evaluate(
+              (v) => localStorage.setItem('pid-train', v),
+              JSON.stringify({ level: run.did.length ? 'hard' : 'easy', id, run }),
+            );
+            await p.reload();
+            await p.waitForFunction(() => window.pidBox && document.documentElement.dataset.view);
+          }),
+        );
+        await both(`train ${id} ${f}`, "window.pidApp.show('train'); document.querySelector('#trWork details').open = true", train);
+        if (!run.did.length) await both(`train ${id} ${f} hint`, "document.querySelector('[data-hint]').click()", train);
+        await both(`train ${id} ${f} wrong`, press(all.find((x) => x !== f)), train);
+        await both(`train ${id} ${f} right`, press(f), train);
+      }
+    }
     await both('menu', "document.getElementById('menuBtn').click(); document.getElementById('reset').click()");
     ok(`на английской странице нет русского текста (${states} состояний)`, !left.size, [...left].slice(0, 12).join(' | '));
     ok('дробные числа с точкой', !comma.size, [...comma].slice(0, 8).join(' | '));
@@ -314,6 +338,7 @@ const ok = (n, c, x = '') => {
         'nets',
         'dict',
         'diag',
+        'train',
         'src',
       ]) {
         await p.evaluate((v) => {
@@ -355,6 +380,7 @@ const ok = (n, c, x = '') => {
           'nets',
           'dict',
           'diag',
+          'train',
           'src',
         ]) {
           if (v === 'home') await p.evaluate(() => document.getElementById('menu').close());

@@ -1643,6 +1643,17 @@ select.usel {
     display: none;
   }
 }
+@media (max-height: 420px) and (min-width: 540px) and (max-width: 699px) {
+  .tiles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .tiles > :is(.main, :last-child:nth-child(even)) {
+    grid-column: auto;
+  }
+  .tile b {
+    font-size: 0.8rem;
+  }
+}
 @media (max-height: 420px) and (max-width: 699px) {
   .tiles .tile.main svg {
     display: none;
@@ -2100,7 +2111,7 @@ select.usel {
   gap: 16px;
   align-items: start;
 }
-#dgPick {
+:is(#dgPick, #trPick) {
   display: none;
 }
 #dgList,
@@ -2458,7 +2469,7 @@ select.usel {
   }
 }
 @media (min-width: 861px) {
-  #dgSide {
+  :is(#dgSide, #trSide) {
     position: sticky;
     top: calc(var(--bar) + 12px);
     max-height: calc(100vh - var(--bar) - 24px);
@@ -2469,17 +2480,18 @@ select.usel {
   .diag {
     grid-template-columns: minmax(0, 1fr);
   }
-  #dgPick {
+  :is(#dgPick, #trPick) {
     display: grid;
     grid-template-columns: 20px minmax(0, 1fr) 20px;
     min-height: 40px;
   }
-  #dgPick span {
+  :is(#dgPick, #trPick) span {
     padding-block: 7px;
     text-align: center;
     white-space: normal;
   }
-  #diag:not(.picking) #dgList {
+  #diag:not(.picking) #dgList,
+  #train:not(.picking) #trItems {
     display: none;
   }
   #dgItems .one span {
@@ -2491,6 +2503,96 @@ select.usel {
   #dgItems .choices:not(.one) > :last-child:nth-child(odd) {
     grid-column: 1 / -1;
   }
+}
+/* Trainer: rows of one height with the minutes on the right, a row that was used opens into what it showed */
+#trItems,
+.checks {
+  display: grid;
+  gap: 8px;
+}
+#train .card {
+  padding: 16px;
+}
+#train .card h3 {
+  font-size: 1rem;
+}
+#train .acc-group {
+  margin-top: 6px;
+}
+#train .choice {
+  min-height: 54px;
+  padding: 6px 12px;
+  align-content: center;
+  place-content: center stretch;
+  text-align: left;
+}
+#train .choice b {
+  font-size: 0.93rem;
+  line-height: 1.3;
+}
+#train .choice span {
+  display: block;
+}
+.checks .choice {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+}
+#train #trItems .choice {
+  min-height: 72px;
+}
+.checks .btn {
+  min-height: 54px;
+  text-wrap: balance;
+}
+.did {
+  display: grid;
+  gap: 4px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--soft);
+  font-size: 0.93rem;
+}
+.did b {
+  font-weight: 600;
+}
+.did p {
+  text-wrap: pretty;
+}
+.did.bad {
+  border-color: var(--bad);
+}
+.did .risk {
+  color: var(--bad);
+}
+.trend {
+  width: 100%;
+  height: auto;
+  margin-top: 4px;
+}
+.trend path {
+  fill: none;
+  stroke-width: 2;
+}
+.trend .pv {
+  stroke: var(--accent);
+}
+.trend .out {
+  stroke: var(--amber);
+}
+.trend .sp {
+  stroke: var(--muted);
+  stroke-width: 1;
+  stroke-dasharray: 4 4;
+}
+.trend .ax {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+.trend text {
+  font: 500 11px var(--f-body);
+  fill: var(--muted);
 }
 /* Wiring: the colours of wires and jackets are the same in both themes */
 .slim {
@@ -2997,6 +3099,10 @@ window.addEventListener('error', function (e) {
     <a class="tile" href="#dict" data-tab="dict">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.500C10 4.800 7 4.200 3.500 4.500v13.500c3.500-.3 6.500.3 8.500 2c2-1.700 5-2.300 8.500-2V4.500C17 4.200 14 4.800 12 6.500zM12 6.500V20"/></svg>
       <b>Dictionary</b><span>English and Russian</span>
+    </a>
+    <a class="tile" href="#train" data-tab="train">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5L2.500 9.500L12 14l9.500-4.500zM6.500 11.500V16c3 2.300 8 2.300 11 0v-4.500M21.500 9.500V15"/></svg>
+      <b>Trainer</b><span>Practice in finding faults</span>
     </a>
   </div>
 </section>
@@ -5568,6 +5674,20 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
 </div></details>
   </template>
 </section>
+<section id="train" data-view="train" hidden>
+  <h2 class="sr">Trainer</h2>
+  <div class="diag">
+    <div class="panel" id="trSide">
+      <div class="seg" role="group" aria-label="Level">
+        <button type="button" data-lvl="easy">With hints</button>
+        <button type="button" data-lvl="hard">Without hints</button>
+      </div>
+      <button class="pick" type="button" id="trPick" aria-controls="trItems" aria-expanded="false"><span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div id="trItems"></div>
+    </div>
+    <div class="result" id="trWork"></div>
+  </div>
+</section>
 <section id="scan" data-view="scan" hidden>
   <h2 class="sr">Scanner</h2>
   <div class="card">
@@ -5684,6 +5804,18 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
         <p>Not documentation. Terminator at the last node, PROFINET watchdog, checking the WinCC connection.</p></li>
     </ul>
     <p class="note">The order of the steps in the routes and the estimate of causes are engineering, they are not in the documents.</p>
+  </div>
+  <div class="card">
+    <h3>Trainer</h3>
+    <ul class="docs">
+      <li><b>PROFIBUS OLM V4.0</b><span>Operating Instructions, 07/2008, A2B00065774O, <a href="https://support.industry.siemens.com/cs/ww/en/view/24164176" target="_blank" rel="noopener">SIOS 24164176</a></span>
+        <p>Table 5-1: LEDs SYSTEM and CH1–CH3.</p></li>
+      <li><b>ET 200M</b><span>Operating Instructions, 04/2022, EWA-4NEB7806006-09, <a href="https://support.industry.siemens.com/cs/ww/en/view/1142798" target="_blank" rel="noopener">SIOS 1142798</a></span>
+        <p>7.4: replacing the IM 153-2.</p></li>
+      <li><b>TIA Portal Information System</b><span>STEP 7 online help, version V21.1, 11/2026</span>
+        <p>LOOP instruction of S7-300 and S7-400: a counter equal to zero. ET 200SP collection: what a reset to factory settings deletes.</p></li>
+    </ul>
+    <p class="note">LEDs, codes and buffer events are taken from the documents of “Diagnostics” and “Error codes”. The situations themselves are for training, the minutes of the checks are nominal.</p>
   </div>
   <div class="card">
     <h3>Wiring</h3>
@@ -6847,7 +6979,7 @@ textarea {
       <button class="switch" id="awake" type="button" role="switch" aria-checked="false" aria-labelledby="awakeT"></button>
     </div>
     <div class="m-item m-line">
-      <span>Commissioning Tool<small>Version 1.38 (25.12.2026)</small><small id="updateMsg" role="status"></small></span>
+      <span>Commissioning Tool<small>Version 1.39 (25.12.2026)</small><small id="updateMsg" role="status"></small></span>
       <button class="btn" id="update" type="button" hidden>Check</button>
     </div>
     <div class="m-item">
@@ -7454,7 +7586,7 @@ const SCN = [
 <script>
 /* A menu of tiles and the sections behind it. This block switches them and carries an object and its settings between the calculator and the sandbox */
 window.pidApp = (() => {
-  const VIEWS = 'home tune box ref signal types wiring tools proto codes nets dict diag scan src'.split(' '),
+  const VIEWS = 'home tune box ref signal types wiring tools proto codes nets dict diag train scan src'.split(' '),
     PID = ['tune', 'box', 'ref'],
     root = document.documentElement;
   const nice = (x) => {
@@ -18979,6 +19111,793 @@ try {
   if (d.ans && typeof d.ans === 'object') now.ans = d.ans;
 } catch (e) {}
 choose(now.mode);
+{
+/* Trainer: topics with their theory and situations with hidden causes.
+   A situation: sees = what is known at once, noise = facts that lead nowhere (level without hints).
+   A check: min = minutes, ok = what it shows normally, risk = why it is a mistake, draw = shows the trend too.
+   A cause: sees = more of what is known at once, find = the checks that show something else, path = the recommended order,
+   proof = the checks any of which proves the cause, trend = the shape of the trend.
+   A new situation needs only its data here and its texts in en.txt */
+const TOPICS = {
+  sig: {
+    name: 'Signals',
+    know: [
+      'Raw value of 4–20 mA: 4 mA is 0, 12 mA is 13824, 20 mA is 27648. The current from it: I = 4 + 16 × value / 27648.',
+      'A two-wire transmitter sets the loop current itself. The current is the same at any point of the loop, a difference means leakage.',
+      'A transmitter has a minimum voltage, it is given in the data sheet. If the voltage is too low, the current does not reach 20 mA.',
+      'The current is measured with a mA clamp meter or at the test terminals, without opening the loop.',
+      'Order of the search: transmitter, current, raw value, scale. The cause is where the reading first goes wrong.',
+    ],
+  },
+  cpu: {
+    name: 'Controllers',
+    know: [
+      'First save the Diagnostic Buffer, then change anything.',
+      'The cause is shown by the one or two entries before the STOP entry.',
+      'S7-300 and S7-400 go to STOP if the OB they need is not loaded: OB 80 cycle time, OB 82 module diagnostics, OB 86 station failure, OB 121 programming error.',
+      'S7-1500 stays in RUN without OB 82 and OB 86, and goes to STOP without OB 80 and OB 121.',
+      'An empty OB keeps the CPU in RUN, but the program does not know about the failure.',
+    ],
+  },
+  net: {
+    name: 'Networks',
+    know: [
+      'The controller finds a PROFINET device by its name and then gives it an IP address.',
+      'A link only speaks for the cable and the ports. The data exchange is shown by RN on IM 155-6: on while it runs, flashing while it does not.',
+      'A new device has no name. It is assigned by the MAC address. The CPU assigns the name itself if the project has a topology and replacement without exchangeable medium is enabled.',
+      'The device type and the set of modules must match the project.',
+      'Every device has its own name and its own IP address.',
+    ],
+  },
+  loop: {
+    name: 'Loops and valves',
+    know: [
+      'First look at the trend, then at the valve and the transmitter, and only then change the settings.',
+      'MAN separates the process from the controller. The output stands still and the oscillation remains: it comes from the process.',
+      'A sticking valve: the output moves as a sawtooth, PV jumps in steps. Check with output steps of 0.5–1 % in MAN.',
+      'A valve should work within 10–90 % of its travel. Near the closed position a small movement changes the flow a lot.',
+      'Change one parameter at a time and look at the trend after each change.',
+    ],
+  },
+  red: {
+    name: 'S7-400H and F-systems',
+    know: [
+      'A station with two IM 153-2 is connected to lines A and B. A failure of one line does not stop the process, but the other one must not be touched meanwhile.',
+      'While REDF is on, HW Config is not downloaded in RUN.',
+      'The stations show the place. All are lost: power supply, beginning of the line or terminator. Only the far ones are lost: the defect is before the first of them.',
+      'ON on the IM goes off: the power is lost. ON stays on while SF and BF flash: the connection is lost.',
+      'Y-Coupler: DP1 is the internal bus, DP2 the subordinate one. If neither is on, check the connector, the bus modules and the pair of IM 153-2.',
+      'A new module that lay in stock for a long time can be faulty too.',
+    ],
+  },
+};
+const CASES = {
+  ma: {
+    topic: 'sig',
+    name: '4–20 mA transmitter shows a wrong value',
+    route: 'ai-420',
+    sees: ['The local pressure gauge shows 8.0 bar.', 'Two-wire transmitter 0–10 bar, powered from the module channel. The channel reports no errors.'],
+    noise: ['Yesterday terminals were tightened in the cabinet.', 'The AI module is in its twelfth year of service.'],
+    checks: {
+      disp: { grp: 'look', min: 5, name: 'Transmitter display', ok: 'The transmitter shows 8.0 bar, the same as the gauge.' },
+      raw: { grp: 'look', min: 3, name: 'Raw value of the channel', ok: '22118, that is 16.80 mA.' },
+      scale: { grp: 'look', min: 5, name: 'Scale in the transmitter and in the program', ok: 'Transmitter 0–10 bar, program 0–10 bar.' },
+      arch: { grp: 'look', min: 5, name: 'Archive at another pressure' },
+      loop: { grp: 'meas', min: 10, name: 'Current at the transmitter', ok: '16.80 mA.' },
+      cab: { grp: 'meas', min: 5, name: 'Current at the module', ok: '16.80 mA.' },
+      volt: { grp: 'meas', min: 10, name: 'Voltage at the transmitter', ok: '19 V. The data sheet asks for at least 10.5 V.' },
+      box: { grp: 'meas', min: 10, name: 'Inspect the junction box', ok: 'Dry, the terminals are clean and tight.' },
+      zero: {
+        grp: 'act',
+        min: 20,
+        name: 'Zero of the transmitter without pressure',
+        ok: 'Controller in MAN, pressure released: the transmitter shows 0.0 bar.',
+      },
+      cut: {
+        grp: 'act',
+        min: 5,
+        name: 'Open the loop for an ammeter',
+        ok: 'The screen shows a wire break, the controller jerked the valve.',
+        risk: 'A mA clamp meter shows the current without opening the loop. The loop is opened only after the controller is in MAN.',
+      },
+      ai: {
+        grp: 'act',
+        min: 40,
+        name: 'Replace the AI module',
+        ok: 'The reading has not changed.',
+        risk: 'The module was healthy. All its channels were lost during the replacement.',
+      },
+    },
+    faults: {
+      scale: {
+        name: 'Different scales in the transmitter and the program',
+        sees: ['The screen shows 12.8 bar.'],
+        find: {
+          scale: 'Transmitter 0–10 bar, program 0–16 bar.',
+          arch: 'At 3.0 bar on the gauge the screen showed 4.8 bar.',
+        },
+        path: ['disp', 'raw', 'scale'],
+        proof: ['scale'],
+        why: 'The transmitter and the current are right: 8.0 bar on a scale of 0–10 bar is 16.80 mA. The program uses a scale of 0–16 bar and gets 12.8 bar.',
+        fix: 'Enter the limits of the transmitter in the program, for S7-1500 in SCALE_X. Check the reading at two points of the scale.',
+      },
+      leak: {
+        name: 'Leakage in the junction box',
+        sees: ['The screen shows 8.5 bar.'],
+        find: {
+          raw: '23501, that is 17.60 mA.',
+          arch: 'At 3.0 bar on the gauge the screen showed 3.5 bar.',
+          cab: '17.60 mA.',
+          box: 'There is water inside and a green deposit between the terminals.',
+        },
+        path: ['disp', 'raw', 'loop', 'box'],
+        proof: ['box', 'cab'],
+        why: 'The transmitter gives 16.80 mA, but 17.60 mA reaches the module. The extra 0.80 mA flows through the water between the terminals, past the transmitter.',
+        fix: 'Dry the box, replace the terminals, restore the seal and the cable gland. Check the insulation resistance of the cable.',
+      },
+      res: {
+        name: 'Extra resistance in the loop',
+        sees: ['The screen shows 6.3 bar.'],
+        find: {
+          raw: '17280, that is 14.00 mA.',
+          arch: 'At 3.0 bar on the gauge the screen showed 3.0 bar. The reading never rose above 6.3 bar.',
+          loop: '14.00 mA.',
+          cab: '14.00 mA.',
+          volt: '10.5 V. This is the lower limit in the data sheet.',
+          box: 'Dry, but one terminal has turned black.',
+        },
+        path: ['disp', 'raw', 'volt', 'box'],
+        proof: ['volt', 'box'],
+        why: 'An oxidised terminal added resistance, and the transmitter lacks voltage. The lower part of the scale is right, but the current does not rise above 14 mA.',
+        fix: 'Replace the terminal, clean the wire. Check that at 20 mA the voltage at the transmitter stays above the minimum.',
+      },
+      off: {
+        name: 'Transmitter out of calibration',
+        sees: ['The screen shows 8.6 bar.'],
+        find: {
+          disp: 'The transmitter shows 8.6 bar, the gauge 8.0 bar.',
+          raw: '23777, that is 17.76 mA.',
+          arch: 'At 3.0 bar on the gauge the screen showed 3.6 bar.',
+          loop: '17.76 mA.',
+          cab: '17.76 mA.',
+          zero: 'Controller in MAN, pressure released: the transmitter shows 0.6 bar.',
+        },
+        path: ['disp', 'zero'],
+        proof: ['zero', 'disp'],
+        why: 'The transmitter itself shows 8.6 bar, and the current agrees with it. Without pressure it gives 0.6 bar: the zero is off.',
+        fix: 'Set the zero of the transmitter without pressure and check it with a calibrator at three points.',
+      },
+    },
+  },
+  stop: {
+    topic: 'cpu',
+    name: 'CPU went to STOP',
+    route: 'cpu-stop',
+    sees: ['S7-300 with an ET 200M station on PROFIBUS, address 5.', 'The process has stopped. STOP and SF are on at the CPU.'],
+    noise: ['Yesterday program changes were downloaded to the CPU.', 'There was a thunderstorm at night.'],
+    checks: {
+      buf: { grp: 'look', min: 5, name: 'Save and read the Diagnostic Buffer' },
+      led: { grp: 'look', min: 1, name: 'LED BF on the CPU', ok: 'BF is off.' },
+      hw: { grp: 'look', min: 5, name: 'HW Config online', ok: 'Station 5 responds, the modules have no errors.' },
+      cyc: { grp: 'look', min: 3, name: 'Scan Cycle Time', ok: 'The longest cycle is 24 ms, the monitoring time 150 ms.' },
+      cmp: {
+        grp: 'look',
+        min: 10,
+        name: 'Compare the Online and Offline blocks',
+        ok: 'All blocks of the project are in the CPU. The project has no OB 80, 82, 86 and 121.',
+      },
+      p24: { grp: 'meas', min: 5, name: '24 V at the CPU', ok: '24.1 V.' },
+      st: { grp: 'meas', min: 10, name: 'Inspect station 5', ok: 'The power is on, SF and BF are off.' },
+      run: {
+        grp: 'act',
+        min: 2,
+        name: 'Restart the CPU',
+        ok: 'The cause is still there.',
+        risk: 'The CPU is not restarted before the cause is found. New entries push the old ones out of the buffer, and the process may stop again while running.',
+      },
+      mres: {
+        grp: 'act',
+        min: 5,
+        name: 'Reset the memory (MRES)',
+        ok: 'The cause is still there.',
+        risk: 'The current values in the DBs are lost, the CPU took the initial ones from the memory card.',
+      },
+      obs: {
+        grp: 'act',
+        min: 10,
+        name: 'Download empty OB 80, 82, 86, 121',
+        ok: 'The cause is still there.',
+        risk: 'An empty OB hides the failure: the program runs as if everything were fine. First find the event, then write the reaction in the OB.',
+      },
+    },
+    faults: {
+      ob86: {
+        name: 'Station failure, OB 86 is not loaded',
+        find: {
+          buf: 'STOP: OB 86 is not loaded. Before that: failure of a DP station, address 5.',
+          led: 'BF is flashing.',
+          hw: 'Station 5 does not respond.',
+          st: 'Nothing is on at the IM 153: the 24 V circuit breaker is off.',
+        },
+        path: ['buf', 'st'],
+        proof: ['buf'],
+        why: 'Station 5 lost its power. The CPU calls OB 86 when a station fails, the project does not have it, so the S7-300 stopped.',
+        fix: 'Find out why the circuit breaker tripped and restore the power. Download OB 86 and write a reaction in it: a message and substitute values.',
+      },
+      ob82: {
+        name: 'Module diagnostics, OB 82 is not loaded',
+        find: {
+          buf: 'STOP: OB 82 is not loaded. Before that: a diagnostic interrupt from the AI module.',
+          hw: 'Station 5 responds, the AI module is marked with an error.',
+          st: 'The power is on. SF is on at the AI module, one channel has a wire break.',
+        },
+        path: ['buf', 'st'],
+        proof: ['buf'],
+        why: 'A wire break of a transmitter raised a diagnostic interrupt. The project has no OB 82, so the S7-300 stopped.',
+        fix: 'Repair the wire break. Download OB 82, so that a wire break of one transmitter does not stop the process.',
+      },
+      db: {
+        name: 'Access to a missing DB',
+        find: {
+          buf: 'STOP: OB 121 is not loaded. Before that: DB 21 is not loaded, called from FC 10.',
+          cmp: 'DB 21 is missing in the CPU but present in the project. The project has no OB 80, 82, 86 and 121.',
+        },
+        path: ['buf', 'cmp'],
+        proof: ['buf'],
+        why: 'FC 10 accessed DB 21, which is not in the CPU: not all blocks were downloaded. This is a programming error, without OB 121 the CPU stops.',
+        fix: 'Download DB 21 and compare the blocks again. After every download check that Online and Offline match.',
+      },
+      cycle: {
+        name: 'Cycle time exceeded',
+        find: {
+          buf: 'STOP: OB 80 is not loaded. Before that: the cycle time was exceeded while FC 10 was running.',
+          cyc: 'The longest cycle reached 150 ms, the usual one is 24 ms, the monitoring time 150 ms.',
+        },
+        path: ['buf', 'cyc'],
+        proof: ['buf'],
+        why: 'In FC 10 the LOOP counter started from zero. The instruction first subtracts one and only then compares with zero, so the loop hardly ever ends.',
+        fix: 'Check the counter for zero before LOOP. A longer cycle monitoring time does not remove the cause.',
+      },
+    },
+  },
+  pn: {
+    topic: 'net',
+    name: 'PROFINET station did not return after a replacement',
+    route: 'pn-device',
+    sees: [
+      'S7-1500 and an ET 200SP station with 18 modules in it. The interface module was replaced at night.',
+      'The link at the port is on, RN is flashing, the station is not accessible.',
+    ],
+    noise: ['The switch in the cabinet is old, its replacement has been planned for a long time.', 'Yesterday the neighbouring station lost its connection for a minute.'],
+    checks: {
+      acc: { grp: 'look', min: 5, name: 'Accessible devices in TIA Portal', ok: 'The name et200sp-7 is right, the IP address is 192.168.0.17.' },
+      art: { grp: 'look', min: 5, name: 'Article number on the module and in the project', ok: 'They match: IM 155-6 PN ST.' },
+      dia: { grp: 'look', min: 5, name: 'Diagnostic Buffer CPU', ok: 'Failure of IO device et200sp-7, no new entries.' },
+      port: { grp: 'look', min: 5, name: 'Port of the switch', ok: 'Link at 100 Mbit/s, no errors at the port.' },
+      p24: { grp: 'meas', min: 5, name: '24 V at the interface module', ok: '24.1 V.' },
+      ping: { grp: 'act', min: 10, name: 'Disconnect the station and ping its address', ok: 'The address 192.168.0.17 does not respond.' },
+      cpu: {
+        grp: 'act',
+        min: 5,
+        name: 'Restart the CPU',
+        ok: 'The station is still not accessible.',
+        risk: 'The process was stopped for the sake of a guess. The cause is at the station, a restart of the CPU does not remove it.',
+      },
+      fac: {
+        grp: 'act',
+        min: 5,
+        name: 'Reset the station to factory settings',
+        ok: 'The station is still not accessible.',
+        risk: 'The reset deletes the name and the IP address. If there was a name, there are two faults now.',
+      },
+      spare: {
+        grp: 'act',
+        min: 20,
+        name: 'Install one more new module',
+        ok: 'The station is still not accessible.',
+        risk: 'Replacing at random did not help: the new module has no name either.',
+      },
+    },
+    faults: {
+      name: {
+        name: 'Device name is not assigned',
+        find: { acc: 'The device is seen by its MAC address, it has no name and no IP address.' },
+        path: ['acc'],
+        proof: ['acc'],
+        why: 'The controller looks for the station by its name. The new module has no name, so it did not get an IP address and the data exchange did not start.',
+        fix: 'Assign the name with Assign device name, choose the station by its MAC address.',
+      },
+      model: {
+        name: 'Another type of interface module',
+        find: { art: 'The project has IM 155-6 PN ST, IM 155-6 PN BA is installed.' },
+        path: ['acc', 'art'],
+        proof: ['art'],
+        why: 'The name and the address are right, but the module type is not. PN BA is made for 12 or 16 modules, and the station has 18.',
+        fix: 'Install the module with the article number of the project and assign the name to it.',
+      },
+      dup: {
+        name: 'Duplicate IP address',
+        find: {
+          acc: 'The name et200sp-7 is right, the station has no IP address.',
+          ping: 'The address 192.168.0.17 responds although the station is disconnected.',
+        },
+        path: ['acc', 'ping'],
+        proof: ['ping'],
+        why: 'The address of the station is already taken: it responds even when the station is disconnected.',
+        fix: 'Find the other device by its MAC address and give it a free address.',
+      },
+    },
+  },
+  osc: {
+    topic: 'loop',
+    name: 'Flow loop oscillates',
+    route: null,
+    sees: ['The flow oscillates around the setpoint, the controller is in AUTO.', 'The shift engineer says the settings are the usual ones.'],
+    noise: ['The flow transmitter was replaced a week ago.', 'Yesterday the neighbouring loop was switched to MAN.'],
+    checks: {
+      zoom: { grp: 'look', min: 3, name: 'Zoom in on the trend', ok: 'The flow and the output oscillate smoothly, with the same period.', draw: true },
+      pos: { grp: 'look', min: 2, name: 'Valve opening', ok: 'About 45 %.' },
+      set: { grp: 'look', min: 5, name: 'Kp and Ti against the commissioning record', ok: 'Kp 0.4 and Ti 8 s, as in the record.' },
+      arch: { grp: 'look', min: 5, name: 'Archive at a high flow', ok: 'The loop oscillates in the same way.' },
+      near: { grp: 'look', min: 5, name: 'Trends of the neighbouring loops', ok: 'They are calm.' },
+      man: { grp: 'act', min: 10, name: 'Switch to MAN for 5 minutes', ok: 'The oscillation is gone.' },
+      step: { grp: 'act', min: 15, name: 'Output steps of 0.5 % in MAN', ok: 'Every step changes the flow by 0.5 % of the scale.' },
+      d: {
+        grp: 'act',
+        min: 5,
+        name: 'Add the D component',
+        ok: 'The output started to tremble, the oscillation remained.',
+        risk: 'The flow signal is noisy. D amplifies the noise and wears the valve.',
+      },
+      by: {
+        grp: 'act',
+        min: 5,
+        name: 'Open the valve bypass',
+        ok: 'The flow has risen, the controller is closing the valve.',
+        risk: 'A bypass changes the process. It is not opened without the process engineer, and it does not show the cause.',
+      },
+    },
+    faults: {
+      stick: {
+        name: 'Valve is sticking',
+        trend: 'stick',
+        find: {
+          zoom: 'The output moves as a sawtooth. The flow stands still and jumps in steps.',
+          step: 'For three steps the flow stands still, at the fourth it jumps by 2 % of the scale.',
+        },
+        path: ['zoom', 'step'],
+        proof: ['step', 'zoom'],
+        why: 'The stem stands still until the force exceeds the friction, then it jumps. The controller slowly moves the output, and it all repeats. The settings cannot cure this.',
+        fix: 'Check the packing, the positioner and the actuator of the valve, then repeat the steps of 0.5 %.',
+      },
+      gain: {
+        name: 'Aggressive settings: large Kp or small Ti',
+        trend: 'sine',
+        find: { set: 'Now Kp 1.6 and Ti 3 s, in the record Kp 0.4 and Ti 8 s.' },
+        path: ['zoom', 'set', 'man'],
+        proof: ['set'],
+        why: 'The settings were changed, and the controller makes a healthy loop oscillate. In MAN the oscillation disappears and the valve responds to every step.',
+        fix: 'Restore the values from the record and check the loop with a setpoint step. Write down who changed them and why.',
+      },
+      proc: {
+        name: 'The process itself oscillates',
+        trend: 'sine',
+        find: {
+          arch: 'At a high flow it also oscillates, with the same period.',
+          near: 'The pressure before the valve oscillates with the same period.',
+          man: 'The output stands still, but the flow oscillates as before.',
+          step: 'The flow oscillates by itself, single steps cannot be seen.',
+        },
+        path: ['man', 'near'],
+        proof: ['man'],
+        why: 'In MAN the valve stands still and the oscillation remains: it is brought by the pressure before the valve.',
+        fix: 'Look for the source upstream: pump, pressure controller, neighbouring loop.',
+      },
+      big: {
+        name: 'Valve is too large',
+        trend: 'low',
+        find: {
+          pos: 'About 6 %.',
+          arch: 'The valve is 30 % open, no oscillation.',
+          step: 'Every step changes the flow by 2 % of the scale.',
+        },
+        path: ['pos', 'arch'],
+        proof: ['pos', 'arch'],
+        why: 'The valve works almost closed. There a small movement changes the flow a lot, and ordinary settings become too aggressive.',
+        fix: 'Recalculate Kv and install a smaller valve or seat. Until the replacement reduce Kp for a low flow.',
+      },
+    },
+  },
+  bus1f: {
+    topic: 'red',
+    name: 'BUS1F on both CPUs, the process is running',
+    route: 'pb-line',
+    sees: [
+      'S7-400H, two PROFIBUS lines. On both CPUs BUS1F is flashing, EXTF and REDF are on, the faults come and go.',
+      'Line A in order: CPU, stations 3, 4, 5, 6, OLM, fiber, OLM, stations 7, 8, active terminator.',
+      'The process is running: line B keeps the stations going.',
+    ],
+    noise: ['A week ago a module was replaced in station 4.', 'A new frequency converter was installed next to the cable route.'],
+    checks: {
+      buf: { grp: 'look', min: 5, name: 'Diagnostic Buffer of both CPUs' },
+      im: { grp: 'look', min: 10, name: 'IMs of line A during a fault' },
+      imb: { grp: 'look', min: 10, name: 'IMs of line B', ok: 'ACT is on, no errors.' },
+      olm: { grp: 'look', min: 5, name: 'LEDs of the OLMs', ok: 'The system LED is green, no channel is red.' },
+      t24: { grp: 'meas', min: 5, name: '24 V at the terminator of line A', ok: '24.0 V.' },
+      plug: { grp: 'meas', min: 10, name: 'Connector of the first lost station', ok: 'The screws are tight, the shield is clamped, the switch is at OFF.' },
+      rec: { grp: 'meas', min: 30, name: 'Record 24 V of side A, MIN/MAX', ok: 'Minimum 23.6 V.' },
+      hw: {
+        grp: 'act',
+        min: 10,
+        name: 'Download HW Config',
+        ok: 'The faults on line A remained.',
+        risk: 'While REDF is on, changes are not downloaded in RUN: according to the S7-400H manual the system may fail.',
+      },
+      pull: {
+        grp: 'act',
+        min: 2,
+        name: 'Unplug the connector of line B for comparison',
+        ok: 'The stations lost both lines, the process stopped.',
+        risk: 'Only line B kept the stations going. While one line is faulty, the other one must not be touched.',
+      },
+      cpu: {
+        grp: 'act',
+        min: 5,
+        name: 'Restart the CPU of line A',
+        ok: 'The faults on line A came back.',
+        risk: 'During the restart the process depended on one CPU, and the cause was on the line.',
+      },
+    },
+    faults: {
+      term: {
+        name: 'Terminator without 24 V',
+        find: {
+          buf: 'Redundancy lost and restored at stations 7 and 8, not at the same time.',
+          im: 'SF and BF are flashing at 7 and 8, ON is on.',
+          olm: 'The fiber is fine. On the OLM at stations 7 and 8 CH1 turns red at times.',
+          t24: 'Zero: the fuse has blown.',
+        },
+        path: ['buf', 'olm', 't24'],
+        proof: ['t24'],
+        why: 'Without 24 V the active terminator does not work, and the segment of stations 7 and 8 is terminated at one end only. That is why the electrical channel of the OLM turns red.',
+        fix: 'Find out why the fuse blew and replace it. Power the terminator from a supply that is never switched off.',
+      },
+      plug: {
+        name: 'Connector or cable of line A',
+        find: {
+          buf: 'Redundancy lost at stations 6, 7 and 8, always together.',
+          im: 'SF and BF are flashing at 6, 7 and 8, ON is on.',
+          plug: 'Station 6: core B has come out of its clamp.',
+        },
+        path: ['buf', 'plug'],
+        proof: ['plug'],
+        why: 'Stations 3, 4 and 5 work, while 6, 7 and 8 disappear together. So the contact is lost before station 6.',
+        fix: 'Connect the core anew, check the screws and the shield. Then check the whole line with a PROFIBUS tester.',
+      },
+      olm: {
+        name: 'OLM or fiber',
+        find: {
+          buf: 'Redundancy lost at stations 7 and 8, always together.',
+          im: 'SF and BF are flashing at 7 and 8, ON is on.',
+          olm: 'The fiber channel between the OLMs is red at times.',
+        },
+        path: ['buf', 'olm'],
+        proof: ['olm'],
+        why: 'The stations before the fiber work, those behind it disappear, and it is the optical channel that is red.',
+        fix: 'Check the connectors, the cleanliness and the attenuation of the fiber, then the two OLMs one after the other. Set the DIP switches of a new OLM like those of the old one.',
+      },
+      pwr: {
+        name: 'Dips of 24 V on side A',
+        find: {
+          buf: 'Redundancy lost and restored at all stations of line A at once.',
+          im: 'ON goes off at all stations.',
+          olm: 'Both OLMs go off during the fault.',
+          rec: 'Minimum 13.8 V, the time matches the fault.',
+          plug: 'There is no first one: all stations are lost at once.',
+        },
+        path: ['buf', 'im', 'rec'],
+        proof: ['rec', 'im'],
+        why: 'ON goes off at all stations at once: the power is lost, not the connection. The supply shared by the whole side A dips.',
+        fix: 'Find out what loads the supply and split the power. ET 200M recommends a power supply of its own for each IM 153-2 of a pair.',
+      },
+    },
+  },
+  ylink: {
+    topic: 'red',
+    name: 'Y-Link: slaves of the subordinate bus are silent',
+    route: 'ylink-lower',
+    sees: ['S7-400H and a Y-Link with a pair of IM 153-2. The power is on, all slaves behind the Y-Link are not accessible.', 'There are two slaves on the subordinate bus.'],
+    noise: ['The IM 153-2 are new, they were taken from stock yesterday.', 'A week ago a second slave was added to the subordinate bus.'],
+    checks: {
+      hw: { grp: 'look', min: 5, name: 'HW Config online', ok: 'The Y-Link is accessible, the slaves behind it have failed.' },
+      ims: { grp: 'look', min: 5, name: 'LEDs of both IM 153-2', ok: 'ON is on, BF1 is off: the data exchange with the CPU runs.' },
+      yc: { grp: 'look', min: 3, name: 'LEDs of the Y-Coupler', ok: 'ON is on, DP1 and DP2 are off.' },
+      dil: { grp: 'look', min: 5, name: 'DIL address on both IMs', ok: '12 on both, HW Config also has 12.' },
+      num: { grp: 'look', min: 5, name: 'Article numbers of the Y-Link modules', ok: 'All are from the Y-Link component table.' },
+      plug: {
+        grp: 'meas',
+        min: 15,
+        name: 'Cable and terminators behind the Y-Link',
+        ok: 'The cable is intact, the connector is plugged in, the terminators are on at both ends.',
+      },
+      one: { grp: 'meas', min: 20, name: 'One slave on a short cable', ok: 'The slave does not respond.' },
+      yc2: { grp: 'act', min: 20, name: 'Try a tested Y-Coupler', ok: 'The slaves did not appear.' },
+      im2: { grp: 'act', min: 20, name: 'Try a tested pair of IM 153-2', ok: 'The slaves did not appear.' },
+      stock: {
+        grp: 'act',
+        min: 20,
+        name: 'Install other IM 153-2 from stock',
+        ok: 'The slaves did not appear.',
+        risk: 'A module that lay in stock for many years can be faulty too. Only a tested one is used for a trial.',
+      },
+      hot: {
+        grp: 'act',
+        min: 5,
+        name: 'Remove an IM 153-2 under voltage',
+        ok: 'The slaves did not appear.',
+        risk: 'An IM 153-2 of a pair is replaced only with 24 V off, otherwise the station may output 0 for a while.',
+      },
+    },
+    faults: {
+      im: {
+        name: 'Pair of IM 153-2 is faulty',
+        find: { im2: 'The slaves appeared.' },
+        path: ['yc', 'plug', 'yc2', 'im2'],
+        proof: ['im2'],
+        why: 'The cable and the Y-Coupler are healthy, but DP1 and DP2 are off. The pair of IM 153-2 remains: both can be faulty at once, and they show no clear errors.',
+        fix: 'Replace both IMs with tested ones, set the DIL address before 24 V is switched on. Mark the faulty ones and remove them from stock.',
+      },
+      cable: {
+        name: 'Connector, cable or terminator behind the Y-Link',
+        find: {
+          yc: 'ON and DP1 are on, DP2 is off.',
+          plug: 'Core A is broken right behind the connector of the Y-Coupler.',
+          one: 'The slave responds.',
+        },
+        path: ['yc', 'plug'],
+        proof: ['plug', 'one'],
+        why: 'DP1 is on and DP2 is off: the internal bus works, no frames come from the subordinate one.',
+        fix: 'Redo the connector and check the terminators at both ends of the subordinate bus.',
+      },
+      coup: {
+        name: 'Y-Coupler or bus module',
+        find: { yc2: 'The slaves appeared.' },
+        path: ['yc', 'plug', 'yc2'],
+        proof: ['yc2'],
+        why: 'The cable is healthy, DP1 and DP2 are off, and with another Y-Coupler the slaves responded.',
+        fix: 'Replace the Y-Coupler. If it did not help, try the bus modules BM IM/IM and BM Y-Coupler in the same way.',
+      },
+      dil: {
+        name: 'Wrong DIL address on the IM 153-2',
+        find: {
+          hw: 'Both the Y-Link and the slaves behind it are not accessible.',
+          ims: 'ON is on, BF1 is flashing: no data exchange with the CPU.',
+          dil: '21 on both, HW Config has 12.',
+        },
+        path: ['hw', 'dil'],
+        proof: ['dil'],
+        why: 'The CPU does not see the Y-Link itself: address 21 is set on the IMs, while HW Config has 12.',
+        fix: 'Set 12 on both IMs, switch 24 V off and on again: only then the IM accepts a new address.',
+      },
+    },
+  },
+};
+/* Trainer: a situation has one hidden cause, every check takes time and shows what it would show with that cause.
+   The data: train_data.js. Stands inside the block of diag.js and takes $, esc, whole and choose from it */
+const TKEY = 'pid-train',
+  WRONG = 30 /* minutes for a wrong answer */,
+  GRP = { look: 'Look', meas: 'Measure and inspect', act: 'Intervene' };
+/* best: level → situation → cause → minutes. run: the hidden cause, the checks done, the wrong answers */
+let tr = { level: 'easy', id: null, run: null, best: { easy: {}, hard: {} } };
+const keep = () => {
+  try {
+    localStorage.setItem(TKEY, JSON.stringify(tr));
+  } catch (e) {}
+};
+/* 24 V, 2 %, OB 86 and IP-address stay in one line */
+const text = (s) =>
+  whole(esc(s))
+    .replace(/(\d) (?=\S{1,3}([\s.,:;]|$))/g, '$1\u00a0')
+    .replace(/([A-Z]{2}) (?=\d)/g, '$1\u00a0')
+    .replace(/([A-Z])-(?=\S)/g, '$1-\u2060');
+const bullets = (rows) => `<ul>${rows.map((r) => `<li>${text(r)}</li>`).join('')}</ul>`;
+const minutes = (ids) => ids.reduce((sum, k) => sum + CASES[tr.id].checks[k].min, 0);
+
+/* ---------- the list, on a phone it folds into one button ---------- */
+function items() {
+  for (const b of document.querySelectorAll('#train [data-lvl]')) b.setAttribute('aria-pressed', String(b.dataset.lvl === tr.level));
+  $('trPick').firstChild.textContent = tr.id ? CASES[tr.id].name : '';
+  $('trPick').hidden = !tr.id;
+  const entry = ([id, c]) => {
+    const done = Object.values(tr.best[tr.level][id] || {});
+    return (
+      `<button class="choice" type="button" data-id="${id}" aria-pressed="${id === tr.id}"><b>${text(c.name)}</b>` +
+      `<span>Found ${done.length} of ${Object.keys(c.faults).length}${done.length ? `, best ${Math.min(...done)} min` : ''}</span></button>`
+    );
+  };
+  $('trItems').innerHTML = Object.entries(TOPICS)
+    .map(
+      ([t, topic]) =>
+        `<h3 class="acc-group">${text(topic.name)}</h3>` +
+        Object.entries(CASES)
+          .filter(([, c]) => c.topic === t)
+          .map(entry)
+          .join(''),
+    )
+    .join('');
+}
+function unfold(on) {
+  $('train').classList.toggle('picking', on);
+  $('trPick').setAttribute('aria-expanded', String(on));
+}
+
+/* A cause that was not found yet, and never the same twice in a row */
+function begin(id) {
+  const last = tr.id === id && tr.run?.f,
+    found = tr.best[tr.level][id] || {},
+    rest = Object.keys(CASES[id].faults).filter((f) => f !== last),
+    fresh = rest.filter((f) => !(f in found)),
+    from = fresh.length ? fresh : rest;
+  tr.id = id;
+  tr.run = { f: from[Math.floor(Math.random() * from.length)], did: [], wrong: [], hint: false, over: false };
+  show();
+  window.scrollTo({ top: 0, behavior: 'instant' });
+}
+
+/* ---------- the trend: the flow above, the output of the controller below ---------- */
+function trend(kind) {
+  const line = (f, y0, h) =>
+    Array.from({ length: 241 }, (_, i) => `${i ? 'L' : 'M'}${52 + i} ${(y0 - h * f((i / 240) * 4)).toFixed(1)}`).join('');
+  const wave = (shift) => (t) => Math.sin(2 * Math.PI * (t + shift)),
+    stick = kind === 'stick',
+    flow = stick ? (t) => (t % 1 < 0.5 ? -1 : 1) : wave(0),
+    out = stick ? (t) => 1 - 4 * Math.abs((t % 1) - 0.5) : wave(0.4);
+  return (
+    '<svg class="trend" viewBox="0 0 300 120" role="img" aria-label="Trend of the flow and the controller output">' +
+    '<path class="sp" d="M52 32H292"/><path class="ax" d="M52 116H292M52 70H292"/>' +
+    `<path class="pv" d="${line(flow, 32, 16)}"/><path class="out" d="${line(out, kind === 'low' ? 112.5 : 93, kind === 'low' ? 2.5 : 10)}"/>` +
+    '<text x="0" y="36">Flow</text><text x="0" y="73">100 %</text><text x="0" y="96">Output</text><text x="0" y="119">0 %</text></svg>'
+  );
+}
+
+/* ---------- the situation ---------- */
+function show() {
+  const c = CASES[tr.id],
+    run = tr.run;
+  items();
+  unfold(!tr.id);
+  keep();
+  if (!tr.id) return ($('trWork').innerHTML = '');
+  const f = c.faults[run.f],
+    said = (k) => f.find[k] ?? c.checks[k].ok,
+    time = minutes(run.did) + WRONG * run.wrong.length,
+    slips = run.did.filter((k) => c.checks[k].risk).length + run.wrong.length,
+    next = f.path.find((k) => !run.did.includes(k));
+
+  const done = (k) =>
+    `<div class="did${c.checks[k].risk ? ' bad' : ''}" data-did="${k}" tabindex="-1"><b>${text(c.checks[k].name)}</b><p>${text(said(k))}</p>` +
+    (c.checks[k].draw ? trend(f.trend) : '') +
+    (c.checks[k].risk ? `<p class="risk">${text(c.checks[k].risk)}</p>` : '') +
+    '</div>';
+  const check = (k) =>
+    run.did.includes(k)
+      ? done(k)
+      : run.over
+        ? ''
+        : `<button class="choice" type="button" data-check="${k}"><b>${text(c.checks[k].name)}</b><span>${c.checks[k].min} min</span></button>`;
+  const checks = Object.entries(GRP)
+    .map(([g, name]) => {
+      const rows = Object.keys(c.checks)
+        .filter((k) => c.checks[k].grp === g)
+        .map(check)
+        .join('');
+      return rows && `<h4 class="acc-group">${name}</h4>${rows}`;
+    })
+    .join('');
+
+  const answers = Object.entries(c.faults)
+    .map(([id, x]) =>
+      run.wrong.includes(id)
+        ? `<div class="did bad" data-not="${id}" tabindex="-1"><b>${text(x.name)}</b><p>No, this is not the cause. Plus ${WRONG} min.</p></div>`
+        : `<button class="btn" type="button" data-fault="${id}">${text(x.name)}</button>`,
+    )
+    .join('');
+
+  const proved = run.did.some((k) => f.proof.includes(k));
+  const review = () =>
+    `<div class="card key" id="trEnd" tabindex="-1"><div class="code-head"><h3>${text(f.name)}</h3><span class="pill ${proved ? 'good' : 'warn'}">${proved ? 'Correct' : 'Guessed'}</span></div>` +
+    (proved
+      ? ''
+      : `<p>The cause is right, but the checks have not proved it and it does not count. It is proved by the check “${text(c.checks[f.proof[0]].name)}”.</p>`) +
+    `<p>${text(f.why)}</p><h4>What to do</h4><p>${text(f.fix)}</p>` +
+    `<h4>Recommended path, ${minutes(f.path)} min</h4><ol>${f.path.map((k) => `<li>${text(c.checks[k].name)}</li>`).join('')}</ol>` +
+    '<div class="links two"><button class="btn" type="button" data-again>Again</button><button class="btn" type="button" data-list>To the list</button>' +
+    (c.route ? '<button class="btn" type="button" data-route>Route in Diagnostics</button>' : '') +
+    '</div></div>';
+
+  $('trWork').innerHTML =
+    `<div class="card"><h3>Situation</h3>${bullets([...c.sees, ...(f.sees || []), ...(tr.level === 'hard' ? c.noise : [])])}</div>` +
+    `<details class="acc"><summary>Theory</summary><div class="acc-body">${bullets(TOPICS[c.topic].know)}</div></details>` +
+    `<div class="card"><div class="outs"><div><b>Time, min</b><output>${time}</output></div><div><b>Checks</b><output>${run.did.length}</output></div><div><b>Mistakes</b><output>${slips}</output></div></div></div>` +
+    (run.over ? review() : '') +
+    (checks ? `<div class="card checks"><h3>Checks</h3>${checks}` : '') +
+    (run.over || tr.level === 'hard'
+      ? ''
+      : run.hint
+        ? `<p class="callout info" id="trHint" tabindex="-1">${next ? `Next check: “${text(c.checks[next].name)}”.` : 'The checks are enough, name the cause.'}</p>`
+        : '<button class="btn" type="button" data-hint>Hint</button>') +
+    (checks ? '</div>' : '') +
+    (run.over ? '' : `<div class="card checks"><h3>Cause</h3>${answers}</div>`);
+  for (const b of document.querySelectorAll('#trWork [data-fault]'))
+    window.pidApp.twice(b, 'Sure? Press again', () => answer(b.dataset.fault));
+}
+function answer(id) {
+  const run = tr.run,
+    c = CASES[tr.id];
+  if (id !== run.f) {
+    run.wrong.push(id);
+    show();
+    return focusOn(`[data-not="${id}"]`);
+  }
+  run.over = true;
+  if (run.did.some((k) => c.faults[id].proof.includes(k))) {
+    const mine = (tr.best[tr.level][tr.id] ??= {});
+    mine[id] = Math.min(mine[id] ?? Infinity, minutes(run.did) + WRONG * run.wrong.length);
+  }
+  show();
+  focusOn('#trEnd').scrollIntoView({ block: 'center' });
+}
+function focusOn(what) {
+  const e = document.querySelector('#trWork ' + what);
+  e.focus({ preventScroll: true });
+  return e;
+}
+
+$('train').addEventListener('click', (e) => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  const { lvl, id, check } = b.dataset;
+  if (b.id === 'trPick') unfold(b.getAttribute('aria-expanded') === 'false');
+  else if (lvl && lvl !== tr.level) {
+    tr.level = lvl;
+    if (tr.id) begin(tr.id);
+    else show();
+  } else if (id) {
+    if (id === tr.id && !tr.run.over) unfold(false);
+    else begin(id);
+  } else if (check) {
+    tr.run.did.push(check);
+    tr.run.hint = false;
+    show();
+    focusOn(`[data-did="${check}"]`);
+  } else if ('hint' in b.dataset) {
+    tr.run.hint = true;
+    show();
+    focusOn('#trHint');
+  } else if ('again' in b.dataset) begin(tr.id);
+  else if ('list' in b.dataset) {
+    tr.id = tr.run = null;
+    show();
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  } else if ('route' in b.dataset) {
+    choose('route', CASES[tr.id].route);
+    window.pidApp.show('diag');
+  }
+});
+
+try {
+  const d = JSON.parse(localStorage.getItem(TKEY)),
+    known = (id, f) => !!CASES[id]?.faults[f];
+  if (d.level === 'hard') tr.level = 'hard';
+  for (const l of ['easy', 'hard'])
+    for (const [id, found] of Object.entries(d.best?.[l] || {}))
+      for (const [f, min] of Object.entries(found)) if (known(id, f) && min >= 0) (tr.best[l][id] ??= {})[f] = min;
+  const { did, wrong, over } = d.run || {};
+  if (known(d.id, d.run?.f) && did.every((k) => CASES[d.id].checks[k]) && wrong.every((f) => known(d.id, f)))
+    Object.assign(tr, { id: d.id, run: { f: d.run.f, did, wrong, hint: false, over: !!over } });
+} catch (e) {}
+show();
+}
 }
 </script>
 <script>
@@ -20480,7 +21399,7 @@ window.pidApp.start();
 <script>
 /* The site as an installed app: opens without a network, takes a new version in the background */
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-  const sw = navigator.serviceWorker, bar = document.getElementById('newVer'), build = '2bbc884f601d';
+  const sw = navigator.serviceWorker, bar = document.getElementById('newVer'), build = 'f2e86ba69fda';
   let checked = Date.now();
   bar.querySelector('button').addEventListener('click', () => location.reload()); /* the inputs are saved, nothing is lost */
   /* The page compares its build with the one that is ready for the next start. The event alone is not enough:
@@ -20654,6 +21573,7 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
         'pid-nets',
         'pid-dict',
         'pid-diag',
+        'pid-train',
       ])
         localStorage.removeItem(k);
     } catch (e) {}

@@ -1,6 +1,6 @@
 /* A menu of tiles and the sections behind it. This block switches them and carries an object and its settings between the calculator and the sandbox */
 window.pidApp = (() => {
-  const VIEWS = 'home tune box ref signal types wiring tools proto codes nets dict diag scan src'.split(' '),
+  const VIEWS = 'home tune box ref signal types wiring tools proto codes nets dict diag train scan src'.split(' '),
     PID = ['tune', 'box', 'ref'],
     root = document.documentElement;
   const nice = (x) => {

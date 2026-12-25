@@ -4,7 +4,7 @@ claude/index.html: one file for a Claude artifact, which can also read a trend f
 import base64, hashlib, json, re, shutil
 from pathlib import Path
 from translate import Dictionary
-VERSION = '1.38 (25.12.2026)'  # shown in the menu, change with every release
+VERSION = '1.39 (25.12.2026)'  # shown in the menu, change with every release
 root = Path(__file__).parent
 src, pwa = root / 'src', root / 'pwa'
 read = lambda p: p.read_text(encoding='utf-8').rstrip('\n')
