@@ -3523,8 +3523,8 @@ Tuning, sandbox, handbook
 <b>Масштабирование</b>
 <b>Scaling</b>
 
-4–20 мА, 0–10 В и код ПЛК
-4–20 mA, 0–10 V and the PLC code
+4–20 мА, код ПЛК и протокол
+4–20 mA, PLC code and protocol
 
 Масштабирование
 Scaling
@@ -3643,8 +3643,8 @@ B.2, B.3: limits of the outputs, current from 3.6 to 21 mA.
 2.4.6, 14.1.5: пороги NAMUR NE 43: 3,6, 3,8, 20,5 и 21 мА.
 2.4.6, 14.1.5: NAMUR NE 43 limits: 3.6, 3.8, 20.5 and 21 mA.
 
-<b>Масштабирование.</b> Вход или выход: мА или В, код ПЛК и ваши единицы, обрыв, пороги NAMUR, код SCL.
-<b>Scaling.</b> Input or output: mA or V, the PLC code and your units, a wire break, NAMUR limits, SCL code.
+<b>Масштабирование.</b> Вход или выход: мА или В, код ПЛК и ваши единицы, обрыв, пороги NAMUR, код SCL. Вкладка «Протокол»: впишите измеренное, ошибка посчитается сама. Сохранённые протоколы лежат внизу.
+<b>Scaling.</b> Input or output: mA or V, the PLC code and your units, a wire break, NAMUR limits, SCL code. Protocol tab: enter what was measured, the error is calculated. Saved protocols are at the bottom.
 
 мм рт. ст.
 mmHg
@@ -8788,12 +8788,6 @@ Resistance of a class 5 copper conductor at 20 °C, the maximum by the standard.
 11.2.3: IP-адрес и маска подсети.
 11.2.3: IP address and subnet mask.
 
-<b>Протокол</b>
-<b>Protocol</b>
-
-Проверка контура по точкам
-Loop check by points
-
 Протокол
 Protocol
 
@@ -10675,8 +10669,11 @@ Meaning
 <b>Типы данных, Расчёты.</b> Введите число в любое поле, остальные пересчитаются.
 <b>Data types, Calculations.</b> Enter a number in any field, the others are recalculated.
 
-<b>Протокол.</b> Впишите измеренное, ошибка посчитается сама. Сохранённые протоколы лежат внизу раздела.
-<b>Protocol.</b> Enter what was measured, the error is calculated. Saved protocols are at the bottom of the section.
+<a href="#signal" data-tab="signal">Пересчёт</a>
+<a href="#signal" data-tab="signal">Conversion</a>
+
+<a href="#proto" data-tab="proto">Протокол</a>
+<a href="#proto" data-tab="proto">Protocol</a>
 
 Все разделы вернутся к начальным значениям. Сохранённые протоколы, тема и язык останутся.
 All sections return to their start values. Saved protocols, the theme and the language stay.

@@ -209,7 +209,8 @@ nav.toc .inner {
 }
 .tabs {
   display: grid;
-  grid-template-columns: repeat(3, minmax(max-content, 1fr));
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(max-content, 1fr);
   gap: 4px;
   padding-inline: 12px 4px;
 }
@@ -231,7 +232,7 @@ nav.toc a {
     padding-inline: 0;
   }
 }
-/* The bar shows the name of the app or of the section. The tabs of the PID section stand beside it, on a phone below it */
+/* The bar shows the name of the app or of the section. The tabs of a section stand beside it, on a phone below it */
 .logo {
   width: 32px;
   height: 32px;
@@ -243,8 +244,7 @@ nav.toc a {
 }
 :root[data-view='home'] #homeBtn,
 :root:not([data-view='home']) .logo,
-:root:not([data-view='home']) #home,
-:root:not([data-view='tune'], [data-view='box'], [data-view='ref']) .tabs {
+:root:not([data-view='home']) #home {
   display: none;
 }
 nav.toc a:hover {
@@ -264,7 +264,7 @@ nav.toc a:hover {
     grid-area: 2 / 1 / 3 / 4;
     padding-inline: 0;
   }
-  :root:is([data-view='tune'], [data-view='box'], [data-view='ref']) {
+  :root:has(.tabs:not([hidden])) {
     --nav: 93px;
   }
 }
@@ -1601,8 +1601,8 @@ select.usel {
   .tiles {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-  .tiles > :is(.main, :last-child:nth-child(even)) {
-    grid-column: auto;
+  .tiles .tile.main {
+    grid-column: span 2;
   }
   .tile b {
     font-size: 0.8rem;

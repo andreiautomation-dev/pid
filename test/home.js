@@ -95,7 +95,7 @@ const ok = (n, c, x = '') => {
   const tiles = await p.$$eval('.tile', (l) => l.map((e) => [e.dataset.tab, e.getAttribute('href')]));
   ok(
     'порядок плиток',
-    tiles.map((t) => t[0]).join(' ') === 'tune signal proto types diag wiring nets scan tools codes dict train',
+    tiles.map((t) => t[0]).join(' ') === 'tune signal types diag wiring nets scan tools codes dict train',
     tiles.map((t) => t[0]).join(' '),
   );
   for (const [v, href] of tiles) {
@@ -110,6 +110,27 @@ const ok = (n, c, x = '') => {
   await p.evaluate(() => document.querySelector('nav [data-tab=ref]').click());
   ok('после трёх вкладок «Назад» сразу в меню', (await after(p, () => p.goBack())) === 'home');
   ok('«Вперёд» возвращает в раздел', (await after(p, () => p.goForward())) === 'ref');
+
+  await p.goBack();
+  await p.tap('.tile[data-tab=signal]');
+  const bar = () =>
+    p.evaluate(() =>
+      [
+        document.getElementById('where').textContent,
+        ...[...document.querySelectorAll('.tabs a')].filter((e) => e.offsetWidth).map((e) => e.textContent),
+      ].join(),
+    );
+  ok('«Масштабирование»: две вкладки', (await bar()) === 'Масштабирование,Пересчёт,Протокол', await bar());
+  await p.tap('nav [data-tab=proto]');
+  ok(
+    'протокол открывается вкладкой',
+    (await seen(p)) === 'proto' && (await p.isVisible('#pcRows')) && /^Масштабирование/.test(await bar()),
+  );
+  ok('и «Назад» из него сразу в меню', (await after(p, () => p.goBack())) === 'home');
+  await p.tap('.tile[data-tab=types]');
+  ok('у раздела без вкладок их нет', (await bar()) === 'Типы данных', await bar());
+  await p.goBack();
+  await p.tap('.tile[data-tab=tune]');
 
   /* a jump by a link inside a section returns to where it was made */
   await p.tap('nav [data-tab=tune]');
@@ -146,7 +167,7 @@ const ok = (n, c, x = '') => {
   ]) {
     const q = await open('', w, h),
       away = [];
-    for (const v of ['tune', 'box', 'ref', 'src', ...tiles.slice(1).map((t) => t[0])]) {
+    for (const v of ['tune', 'box', 'ref', 'proto', 'src', ...tiles.slice(1).map((t) => t[0])]) {
       const at = await q.evaluate(async (v) => {
         window.pidApp.show(v);
         await new Promise((r) => setTimeout(r, 60));

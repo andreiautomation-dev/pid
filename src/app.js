@@ -1,7 +1,6 @@
 /* A menu of tiles and the sections behind it. This block switches them and carries an object and its settings between the calculator and the sandbox */
 window.pidApp = (() => {
-  const VIEWS = 'home tune box ref signal types wiring tools proto codes nets dict diag train scan src'.split(' '),
-    PID = ['tune', 'box', 'ref'],
+  const VIEWS = 'home tune box ref signal proto types wiring tools codes nets dict diag train scan src'.split(' '),
     root = document.documentElement;
   const nice = (x) => {
     const m = 10 ** Math.floor(Math.log10(x)),
@@ -12,6 +11,8 @@ window.pidApp = (() => {
   const copy = (x) => JSON.parse(JSON.stringify(x));
   const top = (y = 0) => window.scrollTo({ top: y, behavior: 'instant' });
   const scroll = {};
+  /* The tabs in the bar make one section of several views, the first of them is the view that its tile opens */
+  const tabsOf = (v) => document.querySelector(`.tabs:has([data-tab=${v}])`);
   let view = null,
     depth = 0 /* steps in the history above the menu */,
     then = null /* the tab to open after a return in the history */,
@@ -33,7 +34,12 @@ window.pidApp = (() => {
       e.hidden = e.dataset.view !== v;
     });
     document.getElementById('pages').hidden = v === 'box';
-    document.getElementById('where').textContent = PID.includes(v) ? 'ПИД' : document.querySelector(`#${v} h2`).textContent;
+    const tabs = tabsOf(v),
+      main = tabs?.firstElementChild.dataset.tab || v;
+    document.querySelectorAll('.tabs').forEach((e) => {
+      e.hidden = e !== tabs;
+    });
+    document.getElementById('where').textContent = main === 'tune' ? 'ПИД' : document.querySelector(`#${main} h2`).textContent;
     document.querySelectorAll('nav a').forEach((e) => {
       if (e.dataset.tab === v) e.setAttribute('aria-current', 'page');
       else e.removeAttribute('aria-current');
@@ -46,7 +52,7 @@ window.pidApp = (() => {
   }
   /* The menu lies at the bottom of the history. The tabs of one section replace each other, so one Back leads to the menu from any of them */
   function go(v) {
-    const d = v === 'home' ? 0 : PID.includes(v) && PID.includes(view) ? 1 : depth + 1;
+    const d = v === 'home' ? 0 : tabsOf(v)?.contains(tabsOf(view)) ? 1 : depth + 1;
     if (d < depth) {
       then = v;
       history.go(d - depth);

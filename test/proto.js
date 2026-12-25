@@ -17,7 +17,8 @@ const SIG = { ma4: [4, 20], ma0: [0, 20], v10: [0, 10], v1: [1, 5], pm10: [-10, 
   p.setDefaultTimeout(6000);
   p.on('pageerror', (e) => errs.push(e.message));
   await p.goto(page);
-  await p.tap('.tile[data-tab=proto]');
+  await p.tap('.tile[data-tab=signal]');
+  await p.tap('nav [data-tab=proto]');
   const pick = (s) => p.tap(`#proto [data-${s}]`);
   const cell = (r, c) => `#pcRows [data-r="${r}"][data-c="${c}"]`;
   const num = (s) => (s === '' ? null : +s.replace(',', '.').replace('−', '-'));

@@ -255,7 +255,8 @@ nav.toc .inner {
 }
 .tabs {
   display: grid;
-  grid-template-columns: repeat(3, minmax(max-content, 1fr));
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(max-content, 1fr);
   gap: 4px;
   padding-inline: 12px 4px;
 }
@@ -277,7 +278,7 @@ nav.toc a {
     padding-inline: 0;
   }
 }
-/* The bar shows the name of the app or of the section. The tabs of the PID section stand beside it, on a phone below it */
+/* The bar shows the name of the app or of the section. The tabs of a section stand beside it, on a phone below it */
 .logo {
   width: 32px;
   height: 32px;
@@ -289,8 +290,7 @@ nav.toc a {
 }
 :root[data-view='home'] #homeBtn,
 :root:not([data-view='home']) .logo,
-:root:not([data-view='home']) #home,
-:root:not([data-view='tune'], [data-view='box'], [data-view='ref']) .tabs {
+:root:not([data-view='home']) #home {
   display: none;
 }
 nav.toc a:hover {
@@ -310,7 +310,7 @@ nav.toc a:hover {
     grid-area: 2 / 1 / 3 / 4;
     padding-inline: 0;
   }
-  :root:is([data-view='tune'], [data-view='box'], [data-view='ref']) {
+  :root:has(.tabs:not([hidden])) {
     --nav: 93px;
   }
 }
@@ -1647,8 +1647,8 @@ select.usel {
   .tiles {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-  .tiles > :is(.main, :last-child:nth-child(even)) {
-    grid-column: auto;
+  .tiles .tile.main {
+    grid-column: span 2;
   }
   .tile b {
     font-size: 0.8rem;
@@ -3021,10 +3021,14 @@ h3 + .facts {
     <svg class="logo" viewBox="0 0 512 512" aria-hidden="true"><defs><linearGradient id="logoG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#21c6cd"/><stop offset=".5" stop-color="#1e91d3"/><stop offset="1" stop-color="#1957dc"/></linearGradient></defs><rect width="512" height="512" rx="112" fill="url(#logoG)"/><g fill="none" stroke="#fff" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"><path d="M76 96V416H430"/><path d="M79 388H100C150 388 170 318 186 253C202 188 214 142 239 142C266 142 277 200 291 253C300 288 310 297 324 297C340 297 349 275 358.5 253C366 236 374 228 385 228C406 228 414 253 436 253"/></g></svg>
     <button class="iconbtn" id="homeBtn" type="button" data-tab="home" aria-label="All sections" title="All sections"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 4.500h5.500v5.500h-5.500zM14 4.500h5.500v5.500h-5.500zM4.500 14h5.500v5.500h-5.500zM14 14h5.500v5.500h-5.500z" stroke-linejoin="round"/></svg></button>
     <b id="where" aria-hidden="true">Commissioning Tool</b>
-    <div class="tabs">
+    <div class="tabs" hidden>
       <a href="#tune" data-tab="tune">Tuning</a>
       <a href="#box" data-tab="box">Sandbox</a>
       <a href="#ref" data-tab="ref">Handbook</a>
+    </div>
+    <div class="tabs" hidden>
+      <a href="#signal" data-tab="signal">Conversion</a>
+      <a href="#proto" data-tab="proto">Protocol</a>
     </div>
     <button class="iconbtn" id="menuBtn" type="button" aria-label="Menu" title="Menu" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
@@ -3062,11 +3066,7 @@ window.addEventListener('error', function (e) {
     </a>
     <a class="tile" href="#signal" data-tab="signal">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16h16M7.500 16.500L18 6"/><circle cx="12.750" cy="11.250" r="1.900"/></svg>
-      <b>Scaling</b><span>4–20 mA, 0–10 V and the PLC code</span>
-    </a>
-    <a class="tile" href="#proto" data-tab="proto">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.500H5.500V21h13V4.500H15M9 3h6v3H9zM8.500 13.500l2.500 2.500l4.500-5"/></svg>
-      <b>Protocol</b><span>Loop check by points</span>
+      <b>Scaling</b><span>4–20 mA, PLC code and protocol</span>
     </a>
     <a class="tile" href="#types" data-tab="types">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.500h6v6H4zM14 13.500h6v6h-6zM17 4.500v6M15.500 6l1.500-1.500M7 13.500v6M5.500 15L7 13.500"/></svg>
@@ -6979,7 +6979,7 @@ textarea {
       <button class="switch" id="awake" type="button" role="switch" aria-checked="false" aria-labelledby="awakeT"></button>
     </div>
     <div class="m-item m-line">
-      <span>Commissioning Tool<small>Version 1.39 (25.12.2026)</small><small id="updateMsg" role="status"></small></span>
+      <span>Commissioning Tool<small>Version 1.40 (25.12.2026)</small><small id="updateMsg" role="status"></small></span>
       <button class="btn" id="update" type="button" hidden>Check</button>
     </div>
     <div class="m-item">
@@ -6989,9 +6989,8 @@ textarea {
           <p><b>Tuning.</b> Enter the result of a step test or the process model and get the controller parameters.</p>
           <p><b>Try in the sandbox.</b> The button under the result shows this loop in motion: valve travel and PV.</p>
           <p><b>Handbook.</b> Methods, structures and signs of bad tuning, with a search at the top.</p>
-          <p><b>Scaling.</b> Input or output: mA or V, the PLC code and your units, a wire break, NAMUR limits, SCL code.</p>
+          <p><b>Scaling.</b> Input or output: mA or V, the PLC code and your units, a wire break, NAMUR limits, SCL code. Protocol tab: enter what was measured, the error is calculated. Saved protocols are at the bottom.</p>
           <p><b>Data types, Calculations.</b> Enter a number in any field, the others are recalculated.</p>
-          <p><b>Protocol.</b> Enter what was measured, the error is calculated. Saved protocols are at the bottom of the section.</p>
         </div>
       </details>
       <details class="mini">
@@ -7586,8 +7585,7 @@ const SCN = [
 <script>
 /* A menu of tiles and the sections behind it. This block switches them and carries an object and its settings between the calculator and the sandbox */
 window.pidApp = (() => {
-  const VIEWS = 'home tune box ref signal types wiring tools proto codes nets dict diag train scan src'.split(' '),
-    PID = ['tune', 'box', 'ref'],
+  const VIEWS = 'home tune box ref signal proto types wiring tools codes nets dict diag train scan src'.split(' '),
     root = document.documentElement;
   const nice = (x) => {
     const m = 10 ** Math.floor(Math.log10(x)),
@@ -7598,6 +7596,8 @@ window.pidApp = (() => {
   const copy = (x) => JSON.parse(JSON.stringify(x));
   const top = (y = 0) => window.scrollTo({ top: y, behavior: 'instant' });
   const scroll = {};
+  /* The tabs in the bar make one section of several views, the first of them is the view that its tile opens */
+  const tabsOf = (v) => document.querySelector(`.tabs:has([data-tab=${v}])`);
   let view = null,
     depth = 0 /* steps in the history above the menu */,
     then = null /* the tab to open after a return in the history */,
@@ -7619,7 +7619,12 @@ window.pidApp = (() => {
       e.hidden = e.dataset.view !== v;
     });
     document.getElementById('pages').hidden = v === 'box';
-    document.getElementById('where').textContent = PID.includes(v) ? 'PID' : document.querySelector(`#${v} h2`).textContent;
+    const tabs = tabsOf(v),
+      main = tabs?.firstElementChild.dataset.tab || v;
+    document.querySelectorAll('.tabs').forEach((e) => {
+      e.hidden = e !== tabs;
+    });
+    document.getElementById('where').textContent = main === 'tune' ? 'PID' : document.querySelector(`#${main} h2`).textContent;
     document.querySelectorAll('nav a').forEach((e) => {
       if (e.dataset.tab === v) e.setAttribute('aria-current', 'page');
       else e.removeAttribute('aria-current');
@@ -7632,7 +7637,7 @@ window.pidApp = (() => {
   }
   /* The menu lies at the bottom of the history. The tabs of one section replace each other, so one Back leads to the menu from any of them */
   function go(v) {
-    const d = v === 'home' ? 0 : PID.includes(v) && PID.includes(view) ? 1 : depth + 1;
+    const d = v === 'home' ? 0 : tabsOf(v)?.contains(tabsOf(view)) ? 1 : depth + 1;
     if (d < depth) {
       then = v;
       history.go(d - depth);
@@ -21399,7 +21404,7 @@ window.pidApp.start();
 <script>
 /* The site as an installed app: opens without a network, takes a new version in the background */
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-  const sw = navigator.serviceWorker, bar = document.getElementById('newVer'), build = 'f2e86ba69fda';
+  const sw = navigator.serviceWorker, bar = document.getElementById('newVer'), build = '97c263f3920b';
   let checked = Date.now();
   bar.querySelector('button').addEventListener('click', () => location.reload()); /* the inputs are saved, nothing is lost */
   /* The page compares its build with the one that is ready for the next start. The event alone is not enough:
