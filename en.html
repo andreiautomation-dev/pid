@@ -1989,6 +1989,9 @@ select.usel {
 .choices:is(.sig, .five) > :last-child {
   grid-column: auto !important;
 }
+#tools .choices.sig > :last-child:nth-child(3n + 1) {
+  grid-column: 1 / -1 !important;
+}
 .choices.pair {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
@@ -4522,6 +4525,7 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
       <button type="button" class="choice" data-tool="motor">Motor</button>
       <button type="button" class="choice" data-tool="ip">IP subnet</button>
       <button type="button" class="choice" data-tool="crc">CRC</button>
+      <button type="button" class="choice" data-tool="kv">Kv of a valve</button>
     </div>
   </div>
 
@@ -4857,6 +4861,75 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
       <dd>at most 256 bytes with the CRC</dd>
     </dl>
   </div>
+
+  <div class="card slim" data-for="tool=kv">
+    <div class="seg" role="group" aria-label="Medium">
+      <button type="button" data-medium="liquid">Liquid</button>
+      <button type="button" data-medium="gas">Gas</button>
+    </div>
+    <div class="seg" role="group" aria-label="What to find">
+      <button type="button" data-find="kv">Find Kv</button>
+      <button type="button" data-find="flow">Find the flow</button>
+    </div>
+    <div class="choices sig" role="group" aria-label="Gas" data-for="medium=gas">
+      <button type="button" class="choice" data-kind="air">Air</button>
+      <button type="button" class="choice" data-kind="ng">Natural</button>
+      <button type="button" class="choice" data-kind="n2">Nitrogen</button>
+      <button type="button" class="choice" data-kind="o2">Oxygen</button>
+      <button type="button" class="choice" data-kind="co2">CO₂</button>
+      <button type="button" class="choice" data-kind="h2">Hydrogen</button>
+    </div>
+    <div class="duo">
+      <label class="fl" for="vQ" data-for="medium=liquid find=kv"
+        ><b>Flow, m³/h</b><input type="text" inputmode="decimal" autocomplete="off" id="vQ"
+      /></label>
+      <label class="fl" for="vN" data-for="medium=gas find=kv"
+        ><b>Flow, Nm³/h</b><input type="text" inputmode="decimal" autocomplete="off" id="vN"
+      /></label>
+      <label class="fl" for="vK" data-for="find=flow"><b>Kv</b><input type="text" inputmode="decimal" autocomplete="off" id="vK" /></label>
+      <label class="fl" for="vD" data-for="medium=liquid"
+        ><b>Pressure drop, bar</b><input type="text" inputmode="decimal" autocomplete="off" id="vD"
+      /></label>
+      <label class="fl wide" for="vR" data-for="medium=liquid"
+        ><b>Density, kg/m³</b><input type="text" inputmode="decimal" autocomplete="off" id="vR"
+      /></label>
+      <label class="fl" for="vX" data-for="medium=gas"
+        ><b>xT of the valve</b><input type="text" inputmode="decimal" autocomplete="off" id="vX"
+      /></label>
+      <label class="fl" for="v1" data-for="medium=gas"
+        ><b>Before, bar (g)</b><input type="text" inputmode="decimal" autocomplete="off" id="v1"
+      /></label>
+      <label class="fl" for="v2" data-for="medium=gas"
+        ><b>After, bar (g)</b><input type="text" inputmode="decimal" autocomplete="off" id="v2"
+      /></label>
+      <label class="fl" for="vT" data-for="medium=gas"
+        ><b>Temperature, °C</b><input type="text" inputmode="decimal" autocomplete="off" id="vT"
+      /></label>
+      <label class="fl" for="vG" data-for="medium=gas"
+        ><b>Density, kg/Nm³</b><input type="text" inputmode="decimal" autocomplete="off" id="vG"
+      /></label>
+    </div>
+    <div class="outs" role="status" data-for="find=kv">
+      <div><b>Kv</b><output id="vKv"></output></div>
+      <div><b>Cv</b><output id="vCv"></output></div>
+    </div>
+    <div class="outs" role="status" data-for="find=flow">
+      <div data-for="medium=liquid"><b>m³/h</b><output id="vM3"></output></div>
+      <div data-for="medium=gas"><b>Nm³/h</b><output id="vNm3"></output></div>
+      <div><b>kg/h</b><output id="vKg"></output></div>
+    </div>
+    <p class="sig-say" role="status"><span class="pill" id="vPill"></span><span id="vSay"></span></p>
+    <dl class="facts" data-for="medium=liquid">
+      <dt>Liquid</dt>
+      <dd>viscosity like water, does not boil in the valve</dd>
+    </dl>
+    <dl class="facts" data-for="medium=gas">
+      <dt>Nm³</dt>
+      <dd>at 0 °C and 1.01325 bar</dd>
+      <dt>xT</dt>
+      <dd>from the valve catalogue: about 0.7 for a globe valve, 0.14 for an open ball valve</dd>
+    </dl>
+  </div>
 </section>
 <section id="proto" data-view="proto" hidden>
   <h2 class="sr">Protocol</h2>
@@ -4939,10 +5012,11 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
   <h2 class="sr">Networks</h2>
 
   <div class="card slim">
-    <div class="seg" role="group" aria-label="Section">
-      <button type="button" data-part="dp">PROFIBUS</button>
-      <button type="button" data-part="pn">PROFINET</button>
-      <button type="button" data-part="ports">Ports</button>
+    <div class="choices pair" role="group" aria-label="Section">
+      <button class="choice" type="button" data-part="dp">PROFIBUS</button>
+      <button class="choice" type="button" data-part="pn">PROFINET</button>
+      <button class="choice" type="button" data-part="mb">Modbus</button>
+      <button class="choice" type="button" data-part="ports">Ports</button>
     </div>
   </div>
 
@@ -5020,6 +5094,46 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
       <dt>IRT</dt>
       <dd>not together with MRP, use MRPD for it</dd>
     </dl>
+  </div>
+
+  <div class="card slim" data-for="part=mb">
+    <div class="choices pair" role="group" aria-label="Area">
+      <button class="choice" type="button" data-area="0">Coils</button>
+      <button class="choice" type="button" data-area="1">Discrete inputs</button>
+      <button class="choice" type="button" data-area="3">Input registers</button>
+      <button class="choice" type="button" data-area="4">Holding registers</button>
+    </div>
+    <div class="duo">
+      <label class="fl" for="mbNum"><b>Number</b><input type="text" inputmode="numeric" autocomplete="off" id="mbNum" /></label>
+      <label class="fl" for="mbAddr"
+        ><b>Request address</b
+        ><input type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="10" id="mbAddr"
+      /></label>
+    </div>
+    <dl class="facts" id="mbFacts"></dl>
+  </div>
+
+  <div class="card slim" data-for="part=mb">
+    <h3>REAL from two registers</h3>
+    <div class="duo">
+      <label class="fl" for="mbR1"
+        ><b>Register 1</b><input type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="10" id="mbR1"
+      /></label>
+      <label class="fl" for="mbR2"
+        ><b>Register 2</b><input type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="10" id="mbR2"
+      /></label>
+    </div>
+    <ul class="errs" id="mbReal"></ul>
+  </div>
+
+  <div class="card slim" data-for="part=mb">
+    <h3>Functions</h3>
+    <ul class="errs" id="mbFunc"></ul>
+  </div>
+
+  <div class="card slim" data-for="part=mb">
+    <h3>Exception response</h3>
+    <ul class="errs" id="mbExc"></ul>
   </div>
 
   <div class="card slim" data-for="part=ports">
@@ -5404,6 +5518,8 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
         <p>Subnet prefix, the /31 subnet of two addresses, special addresses, multicast.</p></li>
       <li><b>MODBUS over serial line</b><span>Modbus Organization, V1.02, 12/2006</span>
         <p>6.2.2: calculation of the CRC and the order of the bytes. 2.5.1: an RTU frame has at most 256 bytes.</p></li>
+      <li><b>Control Valve Handbook</b><span>Emerson, Sixth Edition, 08/2023, D101881X012, <a href="https://www.emerson.com/documents/automation/control-valve-handbook-en-3661206.pdf" target="_blank" rel="noopener">emerson.com</a></span>
+        <p>5.7–5.9: Cv by IEC 60534-2-1, Kv = 0.865 · Cv, expansion factor Y, choked pressure drop and xT. 13.3–13.5: molar mass and ratio of specific heats of the gases. A valve without reducers, turbulent flow, an ideal gas.</p></li>
     </ul>
   </div>
   <div class="card">
@@ -5436,11 +5552,13 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
       <li><b>ET 200M</b><span>Operating Instructions, 04/2022, EWA-4NEB7806006-09, <a href="https://support.industry.siemens.com/cs/ww/en/view/1142798" target="_blank" rel="noopener">SIOS 1142798</a></span>
         <p>9.1.3: diagnostic bytes of a slave, slot numbers, channel errors (tables 9-8 and 9-9), H status, interrupts. With a slave of another manufacturer the bytes from 6 on may mean something else.</p></li>
       <li><b>TIA Portal Information System</b><span>STEP 7 online help, version V21.1, 11/2026</span>
-        <p>DP slave diagnostics: names of the bits. Assigning addresses and names to PROFINET devices: rules of a name. Setting the watchdog time: at most 1.92 s. What you should know about media redundancy: a watchdog over 200 ms.</p></li>
+        <p>DP slave diagnostics: names of the bits. Assigning addresses and names to PROFINET devices: rules of a name. Setting the watchdog time: at most 1.92 s. What you should know about media redundancy: a watchdog over 200 ms. MB_CLIENT, MB_MODE, MB_DATA_ADDR and MB_DATA_LEN parameters: numbers and modes of Modbus. SWAP, ROL: byte order.</p></li>
       <li><b>PROFINET with STEP 7</b><span>Function Manual, 11/2026, A5E03444486-AR, <a href="https://support.industry.siemens.com/cs/ww/en/view/49948856" target="_blank" rel="noopener">SIOS 49948856</a></span>
         <p>5.1: update time and watchdog. 8.4: rules of an MRP ring.</p></li>
       <li><b>Communication</b><span>Function Manual, 11/2026, A5E03735815-AP, <a href="https://support.industry.siemens.com/cs/ww/en/view/59192925" target="_blank" rel="noopener">SIOS 59192925</a></span>
         <p>Table 6-3: ports of the CPUs S7-1500, ET 200 and S7-1200 G2 from V4.2.</p></li>
+      <li><b>MODBUS Application Protocol Specification V1.1b3</b><span>Modbus Organization, 26.04.2012, <a href="https://www.modbus.org/file/secure/modbusprotocolspecification.pdf" target="_blank" rel="noopener">modbus.org</a></span>
+        <p>4.4: the number starts at 1, the address in the request at 0. Section 6: functions and their limits. Section 7: exception codes.</p></li>
     </ul>
   </div>
   <div class="card">
@@ -6484,7 +6602,7 @@ textarea {
       <button class="switch" id="awake" type="button" role="switch" aria-checked="false" aria-labelledby="awakeT"></button>
     </div>
     <div class="m-item m-line">
-      <span>Commissioning Tool<small>Version 1.34 (25.12.2026)</small><small id="updateMsg" role="status"></small></span>
+      <span>Commissioning Tool<small>Version 1.35 (25.12.2026)</small><small id="updateMsg" role="status"></small></span>
       <button class="btn" id="update" type="button" hidden>Check</button>
     </div>
     <div class="m-item">
@@ -9824,6 +9942,7 @@ END_IF;
       a = Math.abs(s);
     return (Object.is(x, -0) ? '-0' : a && (a >= 1e7 || a < 1e-4) ? s.toExponential() : String(s)).replace('.', window.pidApp.dec);
   }
+  window.pidApp.showReal = showReal; /* Modbus in the networks shows REAL too */
   function readReal(t) {
     const x = /^[+-]?(\d+[.,]?\d*|[.,]\d+)(E[+-]?\d+)?$/.test(t) ? Number(t.replace(',', '.')) : NaN,
       n = bitsOf(x),
@@ -10537,7 +10656,7 @@ const TC = {
     ],
   },
 };
-/* Calculations: units, gas under normal conditions, flow and level by pressure, temperature sensors, 24 V supply, motor, IP subnets, CRC.
+/* Calculations: units, gas under normal conditions, flow and level by pressure, temperature sensors, 24 V supply, motor, IP subnets, CRC, Kv of a valve.
   What is typed stays as it is, the rest follows */
 {
   const $ = (id) => document.getElementById(id),
@@ -10557,6 +10676,9 @@ const TC = {
     dc: 'wire',
     area: '1.5',
     crc: 'make',
+    medium: 'liquid',
+    find: 'kv',
+    kind: 'air',
   };
   /* by: the last field typed in of those that follow each other */
   const by = { p: 'uBar', t: 'uC', f: 'uM3h', gas: 'gQ', flow: 'fY', level: 'lX', temp: 'sT', motor: 'rF', ip: 'iM' };
@@ -10594,6 +10716,16 @@ const TC = {
     iM: '255.255.255.0',
     iB: '192.168.0.10',
     xB: '',
+    vQ: '10',
+    vN: '1000',
+    vK: '10',
+    vD: '1',
+    vR: '1000',
+    v1: '4',
+    v2: '2',
+    vT: '20',
+    vG: '1.293',
+    vX: '0.7',
   };
   const loads = [
     ['', '1', '500'],
@@ -10949,7 +11081,54 @@ const TC = {
     );
   }
 
-  const CALC = { units, gas, flow, level, temp, dc: () => (wire(), psu()), motor, ip: subnet, crc };
+  /* "Control Valve Handbook", chapters 5 and 13. A gas: molar mass, ratio of specific heats */
+  const GASES = { air: [28.97, 1.4], ng: [17.38, 1.32], n2: [28.02, 1.4], o2: [32, 1.4], co2: [44.01, 1.29], h2: [2.016, 1.4] };
+  /* IEC 60534-2-1 for a valve without reducers: kg/h = √1000 · Kv · Y · √(Δp · ρ), bar and kg/m³, Y = 1 for a liquid */
+  function valve() {
+    const isGas = now.medium === 'gas',
+      toKv = now.find === 'kv',
+      from = toKv ? (isGas ? 'vN' : 'vQ') : 'vK';
+    let ok = positive([from, ...(isGas ? ['vG', 'vX'] : ['vD', 'vR'])]),
+      rho = get('vR'),
+      dp = get('vD'),
+      y = 1,
+      choked = false;
+    if (isGas) {
+      const [p1, p2] = [get('v1') + 1.01325, get('v2') + 1.01325],
+        t = get('vT') + 273.15,
+        most = (GASES[now.kind][1] / 1.4) * get('vX');
+      bad('v1', !(p1 > 0));
+      bad('v2', !(p2 >= 0 && p2 < p1));
+      bad('vT', !(t > 0));
+      ok &&= p2 >= 0 && p2 < p1 && t > 0;
+      choked = 1 - p2 / p1 >= most;
+      const x = Math.min(1 - p2 / p1, most);
+      y = 1 - x / (3 * most);
+      dp = x * p1;
+      rho = get('vG') * (p1 / 1.01325) * (273.15 / t);
+    }
+    /* What passes at Kv = 1, in kg/h; a m³ of the flow is a normal one for a gas */
+    const mass = Math.sqrt(1000 * dp * rho) * y,
+      per = get(isGas ? 'vG' : 'vR'),
+      kv = toKv ? (get(from) * per) / mass : get(from),
+      /* Four digits, whatever the size */
+      say = (id, x) => ($(id).textContent = ok ? fixed(x, Math.max(0, 3 - Math.floor(Math.log10(x.toPrecision(4))))) : '—');
+    say('vKv', kv);
+    say('vCv', kv / 0.865);
+    say('vKg', kv * mass);
+    say('vM3', (kv * mass) / per);
+    say('vNm3', (kv * mass) / per);
+    pill(
+      'v',
+      ok && isGas
+        ? choked
+          ? ['warn', 'Choked', 'The flow does not grow any more, even if the pressure after the valve is lowered.']
+          : ['good', 'Not choked', '']
+        : undefined,
+    );
+  }
+
+  const CALC = { units, gas, flow, level, temp, dc: () => (wire(), psu()), motor, ip: subnet, crc, kv: valve };
   function render() {
     app.choose('tools', now);
     CALC[now.tool]();
@@ -10983,6 +11162,7 @@ const TC = {
   app.choices('tools', now, (k) => {
     /* The other sensor at the same temperature */
     if (k === 'sensor' || k === 'tc') by.temp = 'sT';
+    if (k === 'kind') put('vG', GASES[now.kind][0] / 22.414, 4);
     render();
   });
   for (const [id, x] of Object.entries(START)) $(id).value = local(x);
@@ -10996,7 +11176,7 @@ const TC = {
   } catch (e) {}
   app.minus(
     ...document.querySelectorAll('#tools [data-link=p] input'),
-    ...['uC', 'uF', 'gP', 'gT', 'lLo', 'lHi', 'lX', 'lP', 'sT', 'sR', 'sCold'].map($),
+    ...['uC', 'uF', 'gP', 'gT', 'lLo', 'lHi', 'lX', 'lP', 'sT', 'sR', 'sCold', 'v1', 'v2', 'vT'].map($),
   );
   rows();
   for (const f of Object.values(CALC)) f();
@@ -12375,7 +12555,7 @@ const ERRORS = {
   } catch (e) {}
   render();
 }
-/* Networks: the diagnostic bytes of a PROFIBUS slave in words, the rules of PROFINET names, the watchdog against MRP, ports of a CPU.
+/* Networks: the diagnostic bytes of a PROFIBUS slave in words, the rules of PROFINET names, the watchdog against MRP, Modbus, ports of a CPU.
    The bytes are from "ET 200M Operating Instructions", 9.1.3; the names of the bits are those of STEP 7 */
 {
   const $ = (id) => document.getElementById(id),
@@ -12383,8 +12563,8 @@ const ERRORS = {
     app = window.pidApp,
     { toNum } = window.pidTune,
     { bytesOf, hex } = app,
-    now = { part: 'dp' },
-    START = { ntDp: '', ntName: '', ntUpd: '2', ntMiss: '3' };
+    now = { part: 'dp', area: '4' },
+    START = { ntDp: '', ntName: '', ntUpd: '2', ntMiss: '3', mbNum: '40001', mbAddr: '0', mbR1: '16#41C8', mbR2: '0' };
 
   /* ---------- PROFIBUS ---------- */
   /* Station status 1 to 3, [bit, name, meaning, what to do, own]: "own" are the bits that are seen while all is well */
@@ -12591,6 +12771,112 @@ const ERRORS = {
     );
   }
 
+  /* ---------- Modbus: "MODBUS Application Protocol Specification V1.1b3", the numbers and modes are those of MB_CLIENT ---------- */
+  /* Areas by the first digit of a number. A number counts from 1 up to "last", the address in a request from 0 */
+  const AREA = {
+    0: { last: 9999, modes: ['101', '105', '115'], read: 'function 01, up to 2000 bits', write: 'function 05 one bit, 15 up to 1968 bits' },
+    1: { last: 9999, modes: ['102'], read: 'function 02, up to 2000 bits', write: 'none' },
+    3: { last: 9999, modes: ['104'], read: 'function 04, up to 125 registers', write: 'none' },
+    4: {
+      last: 65535,
+      modes: ['103', '106', '116'],
+      read: 'function 03, up to 125 registers',
+      write: 'function 06 one register, 16 up to 123 registers',
+    },
+  };
+  /* 40001 and 400001 are both the first holding register */
+  function placeOf(typed) {
+    const n = /^\d{1,6}$/.test(typed) ? +typed : 0;
+    if (n > 400000 && n <= 465535) return ['4', n - 400001];
+    return n % 10000 && AREA[Math.floor(n / 10000)] ? [String(Math.floor(n / 10000)), (n % 10000) - 1] : null;
+  }
+  const numberOf = (area, addr) =>
+    addr < 9999 ? area + String(addr + 1).padStart(4, '0') : addr < AREA[area].last ? String(400001 + addr) : '';
+  /* 16 bits: decimal, as INT with a minus, hexadecimal with 16# or 0x or by its letters; NaN where it is nothing of these */
+  function word(typed) {
+    const s = app.clean(typed),
+      n = /^-?\d+$/.test(s) ? +s : /^(W?#?16#|0X)?[\dA-F]+$/.test(s) ? parseInt(s.replace(/^(W?#?16#|0X)/, ''), 16) : NaN;
+    return n >= -32768 && n <= 65535 ? n & 0xffff : NaN;
+  }
+  const mark = (id, good) => (good ? $(id).removeAttribute('aria-invalid') : $(id).setAttribute('aria-invalid', 'true'));
+  function register(e) {
+    const byNumber = e?.target?.id === 'mbNum',
+      place = byNumber && placeOf($('mbNum').value.trim());
+    if (place) now.area = place[0];
+    if (byNumber) $('mbAddr').value = place ? place[1] : '';
+    const addr = app.clean($('mbAddr').value).startsWith('-') ? NaN : word($('mbAddr').value),
+      good = !isNaN(addr),
+      { modes, read, write } = AREA[now.area],
+      number = good ? numberOf(now.area, addr) : '';
+    if (!byNumber) $('mbNum').value = number;
+    mark('mbNum', !byNumber || place);
+    mark('mbAddr', byNumber || good);
+    const client = (at, modes) =>
+      `MB_DATA_ADDR ${at}, MB_MODE ${modes[0]} read` + (modes[1] ? `, ${modes.slice(1).join(', ')} write` : '');
+    const rows = [
+      ['Read', read],
+      ['Write', write],
+      ['Address, HEX', good && '16#' + addr.toString(16).toUpperCase().padStart(4, '0')],
+      ['MB_CLIENT', number && client(+number, modes[1] ? ['0', '1'] : ['0'])],
+      [number ? 'or' : 'MB_CLIENT', good && client(addr, modes)],
+    ];
+    $('mbFacts').replaceChildren(
+      ...rows
+        .filter(([, text]) => text)
+        .flatMap(([name, text]) => [
+          Object.assign(document.createElement('dt'), { textContent: name }),
+          Object.assign(document.createElement('dd'), { textContent: text }),
+        ]),
+    );
+  }
+  /* The bytes of the two registers in the four orders of the devices, what S7 needs to do with them */
+  const ORDER = [
+    ['AB CD', [0, 1, 2, 3], 'The order of S7, nothing to change.'],
+    ['CD AB', [2, 3, 0, 1], 'Swap the registers: ROL of the DWORD by 16.'],
+    ['BA DC', [1, 0, 3, 2], 'Swap the bytes in each register: SWAP of a WORD.'],
+    ['DC BA', [3, 2, 1, 0], 'Reverse all bytes: SWAP of a DWORD.'],
+  ];
+  function real() {
+    const r = ['mbR1', 'mbR2'].map((id) => word($(id).value));
+    r.forEach((n, i) => mark(['mbR1', 'mbR2'][i], !isNaN(n)));
+    const b = r.flatMap((n) => [n >> 8, n & 255]);
+    $('mbReal').replaceChildren(
+      ...ORDER.map(([code, order, more]) => {
+        const n = order.reduce((sum, i) => sum * 256 + b[i], 0);
+        return app.entry({ code, text: r.some(isNaN) ? '—' : (app.showReal(n) ?? 'not a number'), more });
+      }),
+    );
+  }
+  const FUNC = [
+    ['01', 'Read Coils', 'Reads output bits, up to 2000.'],
+    ['02', 'Read Discrete Inputs', 'Reads input bits, up to 2000.'],
+    ['03', 'Read Holding Registers', 'Reads holding registers, up to 125.'],
+    ['04', 'Read Input Registers', 'Reads input registers, up to 125.'],
+    ['05', 'Write Single Coil', 'Writes one bit: 16#FF00 for on, 16#0000 for off.'],
+    ['06', 'Write Single Register', 'Writes one register.'],
+    ['15', 'Write Multiple Coils', 'Writes several bits, up to 1968.', '16#0F'],
+    ['16', 'Write Multiple Registers', 'Writes several registers, up to 123.', '16#10'],
+    ['23', 'Read/Write Multiple Registers', 'Writes up to 121 registers and reads up to 125 with one request.', '16#17'],
+  ];
+  $('mbFunc').replaceChildren(...FUNC.map(([code, tag, text, sub]) => app.entry({ code, tag, text, sub })));
+  const EXC = [
+    ['01', 'Illegal function', 'The device does not know this function.', 'For example, a write where only a read is possible, or 04 instead of 03.'],
+    [
+      '02',
+      'Illegal data address',
+      'There is no such address.',
+      'Check the offset by 1 and the length: the last register of the request must exist too.',
+    ],
+    ['03', 'Illegal data value', 'The request is built wrongly, for example the length is wrong.', 'This code says nothing about the value to be written.'],
+    ['04', 'Server device failure', 'The device failed while it carried out the request.'],
+    ['05', 'Acknowledge', 'The request is accepted, but it will take a long time.'],
+    ['06', 'Server device busy', 'The device is busy, repeat the request later.'],
+    ['08', 'Memory parity error', 'Parity error in the memory of the device.'],
+    ['0A', 'Gateway path unavailable', 'The gateway found no path to the device.', 'Mostly it is configured wrongly or overloaded.'],
+    ['0B', 'Gateway target device failed to respond', 'The device behind the gateway did not respond.', 'Mostly it is not on the network.'],
+  ];
+  $('mbExc').replaceChildren(...EXC.map(([code, tag, text, more]) => app.entry({ code, tag, text, more })));
+
   /* ---------- ports of an S7-1500 CPU: "Communication", table 6-3 ---------- */
   const PORTS = [
     ['102', 'TCP', 'TIA Portal and HMI over the S7 protocol', 'Always on.'],
@@ -12611,7 +12897,9 @@ const ERRORS = {
   ];
   $('ntPorts').replaceChildren(...PORTS.map(([code, tag, text, more]) => app.entry({ code, tag, text, more })));
 
-  function render() {
+  function render(e) {
+    register(e);
+    real();
     app.choose('nets', now);
     slave();
     name();
@@ -18765,7 +19053,7 @@ window.pidApp.start();
 <script>
 /* The site as an installed app: opens without a network, takes a new version in the background */
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-  const sw = navigator.serviceWorker, bar = document.getElementById('newVer'), build = 'b2c9560486b3';
+  const sw = navigator.serviceWorker, bar = document.getElementById('newVer'), build = '4257b48e01f9';
   let checked = Date.now();
   bar.querySelector('button').addEventListener('click', () => location.reload()); /* the inputs are saved, nothing is lost */
   /* The page compares its build with the one that is ready for the next start. The event alone is not enough:

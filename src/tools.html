@@ -11,6 +11,7 @@
       <button type="button" class="choice" data-tool="motor">Двигатель</button>
       <button type="button" class="choice" data-tool="ip">IP-подсеть</button>
       <button type="button" class="choice" data-tool="crc">CRC</button>
+      <button type="button" class="choice" data-tool="kv">Kv клапана</button>
     </div>
   </div>
 
@@ -344,6 +345,75 @@
       <dd>первым идёт младший байт CRC</dd>
       <dt>Длина</dt>
       <dd>не больше 256 байт вместе с CRC</dd>
+    </dl>
+  </div>
+
+  <div class="card slim" data-for="tool=kv">
+    <div class="seg" role="group" aria-label="Среда">
+      <button type="button" data-medium="liquid">Жидкость</button>
+      <button type="button" data-medium="gas">Газ</button>
+    </div>
+    <div class="seg" role="group" aria-label="Что найти">
+      <button type="button" data-find="kv">Найти Kv</button>
+      <button type="button" data-find="flow">Найти расход</button>
+    </div>
+    <div class="choices sig" role="group" aria-label="Газ" data-for="medium=gas">
+      <button type="button" class="choice" data-kind="air">Воздух</button>
+      <button type="button" class="choice" data-kind="ng">Природный</button>
+      <button type="button" class="choice" data-kind="n2">Азот</button>
+      <button type="button" class="choice" data-kind="o2">Кислород</button>
+      <button type="button" class="choice" data-kind="co2">CO₂</button>
+      <button type="button" class="choice" data-kind="h2">Водород</button>
+    </div>
+    <div class="duo">
+      <label class="fl" for="vQ" data-for="medium=liquid find=kv"
+        ><b>Расход, м³/ч</b><input type="text" inputmode="decimal" autocomplete="off" id="vQ"
+      /></label>
+      <label class="fl" for="vN" data-for="medium=gas find=kv"
+        ><b>Расход, Нм³/ч</b><input type="text" inputmode="decimal" autocomplete="off" id="vN"
+      /></label>
+      <label class="fl" for="vK" data-for="find=flow"><b>Kv</b><input type="text" inputmode="decimal" autocomplete="off" id="vK" /></label>
+      <label class="fl" for="vD" data-for="medium=liquid"
+        ><b>Перепад, бар</b><input type="text" inputmode="decimal" autocomplete="off" id="vD"
+      /></label>
+      <label class="fl wide" for="vR" data-for="medium=liquid"
+        ><b>Плотность, кг/м³</b><input type="text" inputmode="decimal" autocomplete="off" id="vR"
+      /></label>
+      <label class="fl" for="vX" data-for="medium=gas"
+        ><b>xT клапана</b><input type="text" inputmode="decimal" autocomplete="off" id="vX"
+      /></label>
+      <label class="fl" for="v1" data-for="medium=gas"
+        ><b>До, бар изб.</b><input type="text" inputmode="decimal" autocomplete="off" id="v1"
+      /></label>
+      <label class="fl" for="v2" data-for="medium=gas"
+        ><b>После, бар изб.</b><input type="text" inputmode="decimal" autocomplete="off" id="v2"
+      /></label>
+      <label class="fl" for="vT" data-for="medium=gas"
+        ><b>Температура, °C</b><input type="text" inputmode="decimal" autocomplete="off" id="vT"
+      /></label>
+      <label class="fl" for="vG" data-for="medium=gas"
+        ><b>Плотность, кг/Нм³</b><input type="text" inputmode="decimal" autocomplete="off" id="vG"
+      /></label>
+    </div>
+    <div class="outs" role="status" data-for="find=kv">
+      <div><b>Kv</b><output id="vKv"></output></div>
+      <div><b>Cv</b><output id="vCv"></output></div>
+    </div>
+    <div class="outs" role="status" data-for="find=flow">
+      <div data-for="medium=liquid"><b>м³/ч</b><output id="vM3"></output></div>
+      <div data-for="medium=gas"><b>Нм³/ч</b><output id="vNm3"></output></div>
+      <div><b>кг/ч</b><output id="vKg"></output></div>
+    </div>
+    <p class="sig-say" role="status"><span class="pill" id="vPill"></span><span id="vSay"></span></p>
+    <dl class="facts" data-for="medium=liquid">
+      <dt>Жидкость</dt>
+      <dd>вязкость как у воды, в клапане не вскипает</dd>
+    </dl>
+    <dl class="facts" data-for="medium=gas">
+      <dt>Нм³</dt>
+      <dd>при 0 °C и 1,01325 бар</dd>
+      <dt>xT</dt>
+      <dd>из каталога клапана: седельный около 0,7, открытый шаровой 0,14</dd>
     </dl>
   </div>
 </section>

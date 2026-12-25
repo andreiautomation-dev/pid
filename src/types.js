@@ -26,6 +26,7 @@
       a = Math.abs(s);
     return (Object.is(x, -0) ? '-0' : a && (a >= 1e7 || a < 1e-4) ? s.toExponential() : String(s)).replace('.', window.pidApp.dec);
   }
+  window.pidApp.showReal = showReal; /* Modbus in the networks shows REAL too */
   function readReal(t) {
     const x = /^[+-]?(\d+[.,]?\d*|[.,]\d+)(E[+-]?\d+)?$/.test(t) ? Number(t.replace(',', '.')) : NaN,
       n = bitsOf(x),

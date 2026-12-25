@@ -1,4 +1,4 @@
-/* Calculations: units, gas under normal conditions, flow and level by pressure, temperature sensors, 24 V supply, motor, IP subnets, CRC.
+/* Calculations: units, gas under normal conditions, flow and level by pressure, temperature sensors, 24 V supply, motor, IP subnets, CRC, Kv of a valve.
   What is typed stays as it is, the rest follows */
 {
   const $ = (id) => document.getElementById(id),
@@ -18,6 +18,9 @@
     dc: 'wire',
     area: '1.5',
     crc: 'make',
+    medium: 'liquid',
+    find: 'kv',
+    kind: 'air',
   };
   /* by: the last field typed in of those that follow each other */
   const by = { p: 'uBar', t: 'uC', f: 'uM3h', gas: 'gQ', flow: 'fY', level: 'lX', temp: 'sT', motor: 'rF', ip: 'iM' };
@@ -55,6 +58,16 @@
     iM: '255.255.255.0',
     iB: '192.168.0.10',
     xB: '',
+    vQ: '10',
+    vN: '1000',
+    vK: '10',
+    vD: '1',
+    vR: '1000',
+    v1: '4',
+    v2: '2',
+    vT: '20',
+    vG: '1.293',
+    vX: '0.7',
   };
   const loads = [
     ['', '1', '500'],
@@ -410,7 +423,54 @@
     );
   }
 
-  const CALC = { units, gas, flow, level, temp, dc: () => (wire(), psu()), motor, ip: subnet, crc };
+  /* "Control Valve Handbook", chapters 5 and 13. A gas: molar mass, ratio of specific heats */
+  const GASES = { air: [28.97, 1.4], ng: [17.38, 1.32], n2: [28.02, 1.4], o2: [32, 1.4], co2: [44.01, 1.29], h2: [2.016, 1.4] };
+  /* IEC 60534-2-1 for a valve without reducers: kg/h = √1000 · Kv · Y · √(Δp · ρ), bar and kg/m³, Y = 1 for a liquid */
+  function valve() {
+    const isGas = now.medium === 'gas',
+      toKv = now.find === 'kv',
+      from = toKv ? (isGas ? 'vN' : 'vQ') : 'vK';
+    let ok = positive([from, ...(isGas ? ['vG', 'vX'] : ['vD', 'vR'])]),
+      rho = get('vR'),
+      dp = get('vD'),
+      y = 1,
+      choked = false;
+    if (isGas) {
+      const [p1, p2] = [get('v1') + 1.01325, get('v2') + 1.01325],
+        t = get('vT') + 273.15,
+        most = (GASES[now.kind][1] / 1.4) * get('vX');
+      bad('v1', !(p1 > 0));
+      bad('v2', !(p2 >= 0 && p2 < p1));
+      bad('vT', !(t > 0));
+      ok &&= p2 >= 0 && p2 < p1 && t > 0;
+      choked = 1 - p2 / p1 >= most;
+      const x = Math.min(1 - p2 / p1, most);
+      y = 1 - x / (3 * most);
+      dp = x * p1;
+      rho = get('vG') * (p1 / 1.01325) * (273.15 / t);
+    }
+    /* What passes at Kv = 1, in kg/h; a m³ of the flow is a normal one for a gas */
+    const mass = Math.sqrt(1000 * dp * rho) * y,
+      per = get(isGas ? 'vG' : 'vR'),
+      kv = toKv ? (get(from) * per) / mass : get(from),
+      /* Four digits, whatever the size */
+      say = (id, x) => ($(id).textContent = ok ? fixed(x, Math.max(0, 3 - Math.floor(Math.log10(x.toPrecision(4))))) : '—');
+    say('vKv', kv);
+    say('vCv', kv / 0.865);
+    say('vKg', kv * mass);
+    say('vM3', (kv * mass) / per);
+    say('vNm3', (kv * mass) / per);
+    pill(
+      'v',
+      ok && isGas
+        ? choked
+          ? ['warn', 'Критический', 'Расход больше не растёт, даже если давление после клапана опустить.']
+          : ['good', 'Докритический', '']
+        : undefined,
+    );
+  }
+
+  const CALC = { units, gas, flow, level, temp, dc: () => (wire(), psu()), motor, ip: subnet, crc, kv: valve };
   function render() {
     app.choose('tools', now);
     CALC[now.tool]();
@@ -444,6 +504,7 @@
   app.choices('tools', now, (k) => {
     /* The other sensor at the same temperature */
     if (k === 'sensor' || k === 'tc') by.temp = 'sT';
+    if (k === 'kind') put('vG', GASES[now.kind][0] / 22.414, 4);
     render();
   });
   for (const [id, x] of Object.entries(START)) $(id).value = local(x);
@@ -457,7 +518,7 @@
   } catch (e) {}
   app.minus(
     ...document.querySelectorAll('#tools [data-link=p] input'),
-    ...['uC', 'uF', 'gP', 'gT', 'lLo', 'lHi', 'lX', 'lP', 'sT', 'sR', 'sCold'].map($),
+    ...['uC', 'uF', 'gP', 'gT', 'lLo', 'lHi', 'lX', 'lP', 'sT', 'sR', 'sCold', 'v1', 'v2', 'vT'].map($),
   );
   rows();
   for (const f of Object.values(CALC)) f();

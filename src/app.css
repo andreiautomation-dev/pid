@@ -1943,6 +1943,9 @@ select.usel {
 .choices:is(.sig, .five) > :last-child {
   grid-column: auto !important;
 }
+#tools .choices.sig > :last-child:nth-child(3n + 1) {
+  grid-column: 1 / -1 !important;
+}
 .choices.pair {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }

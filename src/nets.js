@@ -1,4 +1,4 @@
-/* Networks: the diagnostic bytes of a PROFIBUS slave in words, the rules of PROFINET names, the watchdog against MRP, ports of a CPU.
+/* Networks: the diagnostic bytes of a PROFIBUS slave in words, the rules of PROFINET names, the watchdog against MRP, Modbus, ports of a CPU.
    The bytes are from "ET 200M Operating Instructions", 9.1.3; the names of the bits are those of STEP 7 */
 {
   const $ = (id) => document.getElementById(id),
@@ -6,8 +6,8 @@
     app = window.pidApp,
     { toNum } = window.pidTune,
     { bytesOf, hex } = app,
-    now = { part: 'dp' },
-    START = { ntDp: '', ntName: '', ntUpd: '2', ntMiss: '3' };
+    now = { part: 'dp', area: '4' },
+    START = { ntDp: '', ntName: '', ntUpd: '2', ntMiss: '3', mbNum: '40001', mbAddr: '0', mbR1: '16#41C8', mbR2: '0' };
 
   /* ---------- PROFIBUS ---------- */
   /* Station status 1 to 3, [bit, name, meaning, what to do, own]: "own" are the bits that are seen while all is well */
@@ -214,6 +214,112 @@
     );
   }
 
+  /* ---------- Modbus: "MODBUS Application Protocol Specification V1.1b3", the numbers and modes are those of MB_CLIENT ---------- */
+  /* Areas by the first digit of a number. A number counts from 1 up to "last", the address in a request from 0 */
+  const AREA = {
+    0: { last: 9999, modes: ['101', '105', '115'], read: 'функция 01, до 2000 битов', write: 'функция 05 один бит, 15 до 1968 битов' },
+    1: { last: 9999, modes: ['102'], read: 'функция 02, до 2000 битов', write: 'нет' },
+    3: { last: 9999, modes: ['104'], read: 'функция 04, до 125 регистров', write: 'нет' },
+    4: {
+      last: 65535,
+      modes: ['103', '106', '116'],
+      read: 'функция 03, до 125 регистров',
+      write: 'функция 06 один регистр, 16 до 123 регистров',
+    },
+  };
+  /* 40001 and 400001 are both the first holding register */
+  function placeOf(typed) {
+    const n = /^\d{1,6}$/.test(typed) ? +typed : 0;
+    if (n > 400000 && n <= 465535) return ['4', n - 400001];
+    return n % 10000 && AREA[Math.floor(n / 10000)] ? [String(Math.floor(n / 10000)), (n % 10000) - 1] : null;
+  }
+  const numberOf = (area, addr) =>
+    addr < 9999 ? area + String(addr + 1).padStart(4, '0') : addr < AREA[area].last ? String(400001 + addr) : '';
+  /* 16 bits: decimal, as INT with a minus, hexadecimal with 16# or 0x or by its letters; NaN where it is nothing of these */
+  function word(typed) {
+    const s = app.clean(typed),
+      n = /^-?\d+$/.test(s) ? +s : /^(W?#?16#|0X)?[\dA-F]+$/.test(s) ? parseInt(s.replace(/^(W?#?16#|0X)/, ''), 16) : NaN;
+    return n >= -32768 && n <= 65535 ? n & 0xffff : NaN;
+  }
+  const mark = (id, good) => (good ? $(id).removeAttribute('aria-invalid') : $(id).setAttribute('aria-invalid', 'true'));
+  function register(e) {
+    const byNumber = e?.target?.id === 'mbNum',
+      place = byNumber && placeOf($('mbNum').value.trim());
+    if (place) now.area = place[0];
+    if (byNumber) $('mbAddr').value = place ? place[1] : '';
+    const addr = app.clean($('mbAddr').value).startsWith('-') ? NaN : word($('mbAddr').value),
+      good = !isNaN(addr),
+      { modes, read, write } = AREA[now.area],
+      number = good ? numberOf(now.area, addr) : '';
+    if (!byNumber) $('mbNum').value = number;
+    mark('mbNum', !byNumber || place);
+    mark('mbAddr', byNumber || good);
+    const client = (at, modes) =>
+      `MB_DATA_ADDR ${at}, MB_MODE ${modes[0]} чтение` + (modes[1] ? `, ${modes.slice(1).join(', ')} запись` : '');
+    const rows = [
+      ['Чтение', read],
+      ['Запись', write],
+      ['Адрес, HEX', good && '16#' + addr.toString(16).toUpperCase().padStart(4, '0')],
+      ['MB_CLIENT', number && client(+number, modes[1] ? ['0', '1'] : ['0'])],
+      [number ? 'или' : 'MB_CLIENT', good && client(addr, modes)],
+    ];
+    $('mbFacts').replaceChildren(
+      ...rows
+        .filter(([, text]) => text)
+        .flatMap(([name, text]) => [
+          Object.assign(document.createElement('dt'), { textContent: name }),
+          Object.assign(document.createElement('dd'), { textContent: text }),
+        ]),
+    );
+  }
+  /* The bytes of the two registers in the four orders of the devices, what S7 needs to do with them */
+  const ORDER = [
+    ['AB CD', [0, 1, 2, 3], 'Порядок S7, менять ничего не нужно.'],
+    ['CD AB', [2, 3, 0, 1], 'Поменять регистры местами: ROL для DWORD на 16.'],
+    ['BA DC', [1, 0, 3, 2], 'Поменять байты в каждом регистре: SWAP для WORD.'],
+    ['DC BA', [3, 2, 1, 0], 'Поменять все байты: SWAP для DWORD.'],
+  ];
+  function real() {
+    const r = ['mbR1', 'mbR2'].map((id) => word($(id).value));
+    r.forEach((n, i) => mark(['mbR1', 'mbR2'][i], !isNaN(n)));
+    const b = r.flatMap((n) => [n >> 8, n & 255]);
+    $('mbReal').replaceChildren(
+      ...ORDER.map(([code, order, more]) => {
+        const n = order.reduce((sum, i) => sum * 256 + b[i], 0);
+        return app.entry({ code, text: r.some(isNaN) ? '—' : (app.showReal(n) ?? 'не число'), more });
+      }),
+    );
+  }
+  const FUNC = [
+    ['01', 'Read Coils', 'Чтение выходных битов, до 2000.'],
+    ['02', 'Read Discrete Inputs', 'Чтение входных битов, до 2000.'],
+    ['03', 'Read Holding Registers', 'Чтение holding registers, до 125.'],
+    ['04', 'Read Input Registers', 'Чтение input registers, до 125.'],
+    ['05', 'Write Single Coil', 'Запись одного бита: 16#FF00 включить, 16#0000 выключить.'],
+    ['06', 'Write Single Register', 'Запись одного регистра.'],
+    ['15', 'Write Multiple Coils', 'Запись нескольких битов, до 1968.', '16#0F'],
+    ['16', 'Write Multiple Registers', 'Запись нескольких регистров, до 123.', '16#10'],
+    ['23', 'Read/Write Multiple Registers', 'Запись до 121 регистра и чтение до 125 одним запросом.', '16#17'],
+  ];
+  $('mbFunc').replaceChildren(...FUNC.map(([code, tag, text, sub]) => app.entry({ code, tag, text, sub })));
+  const EXC = [
+    ['01', 'Illegal function', 'Устройство не знает эту функцию.', 'Например, запись там, где есть только чтение, или 04 вместо 03.'],
+    [
+      '02',
+      'Illegal data address',
+      'Нет такого адреса.',
+      'Проверьте сдвиг на 1 и длину: последний регистр запроса тоже должен существовать.',
+    ],
+    ['03', 'Illegal data value', 'Запрос составлен неверно, например неверная длина.', 'Значение для записи этот код не оценивает.'],
+    ['04', 'Server device failure', 'Отказ устройства при выполнении запроса.'],
+    ['05', 'Acknowledge', 'Запрос принят, выполнение займёт много времени.'],
+    ['06', 'Server device busy', 'Устройство занято, повторите запрос позже.'],
+    ['08', 'Memory parity error', 'Ошибка чётности в памяти устройства.'],
+    ['0A', 'Gateway path unavailable', 'Шлюз не нашёл путь к устройству.', 'Чаще всего он неверно настроен или перегружен.'],
+    ['0B', 'Gateway target device failed to respond', 'Устройство за шлюзом не ответило.', 'Чаще всего его нет в сети.'],
+  ];
+  $('mbExc').replaceChildren(...EXC.map(([code, tag, text, more]) => app.entry({ code, tag, text, more })));
+
   /* ---------- ports of an S7-1500 CPU: "Communication", table 6-3 ---------- */
   const PORTS = [
     ['102', 'TCP', 'TIA Portal и HMI по протоколу S7', 'Включён всегда.'],
@@ -234,7 +340,9 @@
   ];
   $('ntPorts').replaceChildren(...PORTS.map(([code, tag, text, more]) => app.entry({ code, tag, text, more })));
 
-  function render() {
+  function render(e) {
+    register(e);
+    real();
     app.choose('nets', now);
     slave();
     name();

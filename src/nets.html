@@ -2,10 +2,11 @@
   <h2 class="sr">Сети</h2>
 
   <div class="card slim">
-    <div class="seg" role="group" aria-label="Раздел">
-      <button type="button" data-part="dp">PROFIBUS</button>
-      <button type="button" data-part="pn">PROFINET</button>
-      <button type="button" data-part="ports">Порты</button>
+    <div class="choices pair" role="group" aria-label="Раздел">
+      <button class="choice" type="button" data-part="dp">PROFIBUS</button>
+      <button class="choice" type="button" data-part="pn">PROFINET</button>
+      <button class="choice" type="button" data-part="mb">Modbus</button>
+      <button class="choice" type="button" data-part="ports">Порты</button>
     </div>
   </div>
 
@@ -83,6 +84,46 @@
       <dt>IRT</dt>
       <dd>вместе с MRP нельзя, для него есть MRPD</dd>
     </dl>
+  </div>
+
+  <div class="card slim" data-for="part=mb">
+    <div class="choices pair" role="group" aria-label="Область">
+      <button class="choice" type="button" data-area="0">Coils</button>
+      <button class="choice" type="button" data-area="1">Discrete inputs</button>
+      <button class="choice" type="button" data-area="3">Input registers</button>
+      <button class="choice" type="button" data-area="4">Holding registers</button>
+    </div>
+    <div class="duo">
+      <label class="fl" for="mbNum"><b>Номер</b><input type="text" inputmode="numeric" autocomplete="off" id="mbNum" /></label>
+      <label class="fl" for="mbAddr"
+        ><b>Адрес в запросе</b
+        ><input type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="10" id="mbAddr"
+      /></label>
+    </div>
+    <dl class="facts" id="mbFacts"></dl>
+  </div>
+
+  <div class="card slim" data-for="part=mb">
+    <h3>REAL из двух регистров</h3>
+    <div class="duo">
+      <label class="fl" for="mbR1"
+        ><b>Регистр 1</b><input type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="10" id="mbR1"
+      /></label>
+      <label class="fl" for="mbR2"
+        ><b>Регистр 2</b><input type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="10" id="mbR2"
+      /></label>
+    </div>
+    <ul class="errs" id="mbReal"></ul>
+  </div>
+
+  <div class="card slim" data-for="part=mb">
+    <h3>Функции</h3>
+    <ul class="errs" id="mbFunc"></ul>
+  </div>
+
+  <div class="card slim" data-for="part=mb">
+    <h3>Ответ с ошибкой</h3>
+    <ul class="errs" id="mbExc"></ul>
   </div>
 
   <div class="card slim" data-for="part=ports">

@@ -9949,8 +9949,8 @@ not together with MRP, use MRPD for it
 9.1.3: байты диагностики slave, номера слотов, ошибки каналов (таблицы 9-8 и 9-9), H status, прерывания. У slave другого изготовителя байты с 6 могут значить другое.
 9.1.3: diagnostic bytes of a slave, slot numbers, channel errors (tables 9-8 and 9-9), H status, interrupts. With a slave of another manufacturer the bytes from 6 on may mean something else.
 
-DP slave diagnostics: названия битов. Assigning addresses and names to PROFINET devices: правила имени. Setting the watchdog time: не больше 1,92 с. What you should know about media redundancy: watchdog больше 200 мс.
-DP slave diagnostics: names of the bits. Assigning addresses and names to PROFINET devices: rules of a name. Setting the watchdog time: at most 1.92 s. What you should know about media redundancy: a watchdog over 200 ms.
+DP slave diagnostics: названия битов. Assigning addresses and names to PROFINET devices: правила имени. Setting the watchdog time: не больше 1,92 с. What you should know about media redundancy: watchdog больше 200 мс. MB_CLIENT, MB_MODE, MB_DATA_ADDR and MB_DATA_LEN parameters: номера и режимы Modbus. SWAP, ROL: порядок байтов.
+DP slave diagnostics: names of the bits. Assigning addresses and names to PROFINET devices: rules of a name. Setting the watchdog time: at most 1.92 s. What you should know about media redundancy: a watchdog over 200 ms. MB_CLIENT, MB_MODE, MB_DATA_ADDR and MB_DATA_LEN parameters: numbers and modes of Modbus. SWAP, ROL: byte order.
 
 5.1: время обновления и watchdog. 8.4: правила кольца MRP.
 5.1: update time and watchdog. 8.4: rules of an MRP ring.
@@ -12525,3 +12525,231 @@ Codes 16#39C3, 16#39C4, 16#6523, 16#6547, 16#72A3 and 16#73A3 of the S7-400H.
 
 2.1.4 и 2.1.5: статус сигнала, его влияние на блокировки, статусы канальных блоков.
 2.1.4 and 2.1.5: signal status, its effect on interlocks, the statuses of channel blocks.
+
+Область
+Area
+
+<b>Номер</b>
+<b>Number</b>
+
+<b>Адрес в запросе</b
+<b>Request address</b
+
+REAL из двух регистров
+REAL from two registers
+
+<b>Регистр 1</b>
+<b>Register 1</b>
+
+<b>Регистр 2</b>
+<b>Register 2</b>
+
+Функции
+Functions
+
+Ответ с ошибкой
+Exception response
+
+функция 01, до 2000 битов
+function 01, up to 2000 bits
+
+функция 05 один бит, 15 до 1968 битов
+function 05 one bit, 15 up to 1968 bits
+
+функция 02, до 2000 битов
+function 02, up to 2000 bits
+
+функция 04, до 125 регистров
+function 04, up to 125 registers
+
+функция 03, до 125 регистров
+function 03, up to 125 registers
+
+функция 06 один регистр, 16 до 123 регистров
+function 06 one register, 16 up to 123 registers
+
+чтение
+read
+
+запись
+write
+
+Чтение
+Read
+
+Запись
+Write
+
+Адрес, HEX
+Address, HEX
+
+Порядок S7, менять ничего не нужно.
+The order of S7, nothing to change.
+
+Поменять регистры местами: ROL для DWORD на 16.
+Swap the registers: ROL of the DWORD by 16.
+
+Поменять байты в каждом регистре: SWAP для WORD.
+Swap the bytes in each register: SWAP of a WORD.
+
+Поменять все байты: SWAP для DWORD.
+Reverse all bytes: SWAP of a DWORD.
+
+не число
+not a number
+
+Чтение выходных битов, до 2000.
+Reads output bits, up to 2000.
+
+Чтение входных битов, до 2000.
+Reads input bits, up to 2000.
+
+Чтение holding registers, до 125.
+Reads holding registers, up to 125.
+
+Чтение input registers, до 125.
+Reads input registers, up to 125.
+
+Запись одного бита: 16#FF00 включить, 16#0000 выключить.
+Writes one bit: 16#FF00 for on, 16#0000 for off.
+
+Запись одного регистра.
+Writes one register.
+
+Запись нескольких битов, до 1968.
+Writes several bits, up to 1968.
+
+Запись нескольких регистров, до 123.
+Writes several registers, up to 123.
+
+Запись до 121 регистра и чтение до 125 одним запросом.
+Writes up to 121 registers and reads up to 125 with one request.
+
+Устройство не знает эту функцию.
+The device does not know this function.
+
+Например, запись там, где есть только чтение, или 04 вместо 03.
+For example, a write where only a read is possible, or 04 instead of 03.
+
+Нет такого адреса.
+There is no such address.
+
+Проверьте сдвиг на 1 и длину: последний регистр запроса тоже должен существовать.
+Check the offset by 1 and the length: the last register of the request must exist too.
+
+Запрос составлен неверно, например неверная длина.
+The request is built wrongly, for example the length is wrong.
+
+Значение для записи этот код не оценивает.
+This code says nothing about the value to be written.
+
+Отказ устройства при выполнении запроса.
+The device failed while it carried out the request.
+
+Запрос принят, выполнение займёт много времени.
+The request is accepted, but it will take a long time.
+
+Устройство занято, повторите запрос позже.
+The device is busy, repeat the request later.
+
+Ошибка чётности в памяти устройства.
+Parity error in the memory of the device.
+
+Шлюз не нашёл путь к устройству.
+The gateway found no path to the device.
+
+Чаще всего он неверно настроен или перегружен.
+Mostly it is configured wrongly or overloaded.
+
+Устройство за шлюзом не ответило.
+The device behind the gateway did not respond.
+
+Чаще всего его нет в сети.
+Mostly it is not on the network.
+
+Kv клапана
+Kv of a valve
+
+Среда
+Medium
+
+Жидкость
+Liquid
+
+Что найти
+What to find
+
+Найти Kv
+Find Kv
+
+Найти расход
+Find the flow
+
+Воздух
+Air
+
+Природный
+Natural
+
+Азот
+Nitrogen
+
+Кислород
+Oxygen
+
+Водород
+Hydrogen
+
+<b>Расход, м³/ч</b>
+<b>Flow, m³/h</b>
+
+<b>Расход, Нм³/ч</b>
+<b>Flow, Nm³/h</b>
+
+<b>Перепад, бар</b>
+<b>Pressure drop, bar</b>
+
+<b>Плотность, кг/м³</b>
+<b>Density, kg/m³</b>
+
+<b>xT клапана</b>
+<b>xT of the valve</b>
+
+<b>До, бар изб.</b>
+<b>Before, bar (g)</b>
+
+<b>После, бар изб.</b>
+<b>After, bar (g)</b>
+
+<b>Плотность, кг/Нм³</b>
+<b>Density, kg/Nm³</b>
+
+<b>Нм³/ч</b>
+<b>Nm³/h</b>
+
+вязкость как у воды, в клапане не вскипает
+viscosity like water, does not boil in the valve
+
+Нм³
+Nm³
+
+при 0 °C и 1,01325 бар
+at 0 °C and 1.01325 bar
+
+из каталога клапана: седельный около 0,7, открытый шаровой 0,14
+from the valve catalogue: about 0.7 for a globe valve, 0.14 for an open ball valve
+
+5.7–5.9: расчёт Cv по IEC 60534-2-1, Kv = 0,865 · Cv, коэффициент расширения Y, критический перепад и xT. 13.3–13.5: молярная масса и показатель адиабаты газов. Клапан без переходов, течение турбулентное, газ идеальный.
+5.7–5.9: Cv by IEC 60534-2-1, Kv = 0.865 · Cv, expansion factor Y, choked pressure drop and xT. 13.3–13.5: molar mass and ratio of specific heats of the gases. A valve without reducers, turbulent flow, an ideal gas.
+
+4.4: номер с 1, адрес в запросе с 0. Раздел 6: функции и их пределы. Раздел 7: коды ответа с ошибкой.
+4.4: the number starts at 1, the address in the request at 0. Section 6: functions and their limits. Section 7: exception codes.
+
+Критический
+Choked
+
+Расход больше не растёт, даже если давление после клапана опустить.
+The flow does not grow any more, even if the pressure after the valve is lowered.
+
+Докритический
+Not choked

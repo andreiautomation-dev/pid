@@ -333,6 +333,74 @@ const TABLE = {
     return c;
   };
   const hex = (n, w = 2) => n.toString(16).toUpperCase().padStart(w, '0');
+  /* Kv: the worked examples of the "Control Valve Handbook" 5.10–5.12, in bar, °C and Nm³ */
+  await pick('tool=kv');
+  const put = async (v) => {
+      for (const id in v) await type(id, v[id]);
+    },
+    kv = () => shown('vKv'),
+    PSI = 0.0689476,
+    shown = async (id) => +(await text(id)).replace(/\s/g, ''),
+    is = (a, b, by = 0.005) => Math.abs(a - b) <= by * Math.abs(b);
+  await put({ vQ: 10, vD: 1, vR: 1000 });
+  ok('10 м³/ч воды при 1 бар: Kv 10', is(await kv(), 10) && is(await shown('vCv'), 11.56), [await kv(), await shown('vCv')]);
+  await put({ vQ: 800 * 0.2271247, vD: 25 * PSI, vR: 500 });
+  ok('пропан: Fp · Cv = 113,1', is(await shown('vCv'), 0.9 * 125.7), await shown('vCv'));
+  await pick('medium=gas');
+  await put({ vN: 160747, v1: 214.7 * PSI - 1.01325, v2: 64.7 * PSI - 1.01325, vT: 15.74, vG: 17.38 / 22.414 });
+  for (const [x, cv] of [
+    [0.14, 1504],
+    [0.219, 1203],
+    [0.372, 923],
+  ]) {
+    await pick('kind=ng');
+    await put({ vG: 17.38 / 22.414, vX: x });
+    ok(`газ, xT ${x}: Cv ${cv}`, is(await shown('vCv'), cv, 0.01) && (await text('vPill')) === 'Критический', await shown('vCv'));
+  }
+  const wrongKv = [];
+  for (const kind of ['air', 'n2', 'o2', 'co2', 'h2', 'ng'])
+    for (const v2 of [0, 2, 3.9]) {
+      await pick('kind=' + kind);
+      await pick('find=kv');
+      await put({ vN: 1000, v1: 4, v2, vT: 20, vX: 0.7 });
+      const k = await kv(),
+        rho = await num('vG'),
+        g = { air: 1.4, n2: 1.4, o2: 1.4, co2: 1.29, h2: 1.4, ng: 1.32 }[kind],
+        m = { air: 28.97, n2: 28.02, o2: 32, co2: 44.01, h2: 2.016, ng: 17.38 }[kind],
+        /* the same by equation with N9 = 2120, which has a rounded constant */
+        most = (g / 1.4) * 0.7,
+        p1 = 5.01325,
+        x = Math.min((4 - v2) / p1, most),
+        cv = (1000 / (2120 * p1 * (1 - x / (3 * most)))) * Math.sqrt((m * 293.15) / x),
+        limit = (4 - v2) / p1 >= most;
+      if (!is(k / 0.865, cv, 0.01) || !is(rho, m / 22.414, 0.002)) wrongKv.push([kind, v2, k / 0.865, cv, rho]);
+      if (((await text('vPill')) === 'Критический') !== limit) wrongKv.push([kind, v2, await text('vPill')]);
+      await pick('find=flow');
+      await type('vK', k);
+      if (!is(await shown('vNm3'), 1000) || !is(await shown('vKg'), 1000 * rho))
+        wrongKv.push([kind, v2, await shown('vNm3'), await shown('vKg')]);
+    }
+  ok('газы туда и обратно', !wrongKv.length, wrongKv.slice(0, 4).join(' | '));
+  await put({ v2: 5 });
+  ok(
+    'после клапана больше, чем до: ошибка',
+    (await invalid('v2')) === 'true' && (await text('vNm3')) === '—' && !(await p.isVisible('#vPill')),
+  );
+  await put({ v2: -1.02 });
+  ok('ниже вакуума: ошибка', (await invalid('v2')) === 'true');
+  await put({ v2: 2, vT: -274 });
+  ok('ниже абсолютного нуля: ошибка', (await invalid('vT')) === 'true' && (await text('vNm3')) === '—');
+  await put({ vT: 20 });
+  await pick('medium=liquid');
+  await put({ vK: 10, vD: 4, vR: 1000 });
+  ok('Kv 10 при 4 бар: 20 м³/ч воды', is(await shown('vM3'), 20) && is(await shown('vKg'), 20000), [
+    await shown('vM3'),
+    await shown('vKg'),
+  ]);
+  await put({ vD: 0 });
+  ok('перепад 0: ошибка', (await invalid('vD')) === 'true' && (await text('vM3')) === '—');
+  await put({ vD: 1 });
+
   await pick('tool=crc');
   ok('CRC: пусто', (await text('xWord')) === '' && !(await p.isVisible('#xPill')));
   const missed = [];
@@ -471,6 +539,10 @@ const TABLE = {
       'tool=motor',
       'tool=ip',
       'tool=crc',
+      'tool=kv',
+      'find=kv',
+      'medium=gas',
+      'find=flow',
     ]) {
       await pick(s);
       const e = await p.evaluate(() => {
@@ -510,6 +582,9 @@ const TABLE = {
         'tool=motor',
         'tool=ip',
         'tool=crc',
+        'tool=kv',
+        'medium=gas',
+        'medium=liquid',
       ]) {
         await pick(k);
         await p.evaluate((ui) => document.documentElement.setAttribute('data-ui', ui), ui);

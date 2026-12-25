@@ -179,6 +179,108 @@ const NAMES = {
     const got = [await p.textContent('#ntWd'), await p.textContent('#ntMrp'), await pill('ntWd')];
     ok(`watchdog ${upd} × ${miss}`, got.join() === [wd, need, v].join(), got.join());
   }
+  /* Modbus: numbers and modes by the MB_CLIENT table, functions and exceptions by the Modbus specification V1.1b3 */
+  await part('mb');
+  const val = (id) => p.inputValue('#' + id),
+    invalid = (id) => p.getAttribute('#' + id, 'aria-invalid');
+  ok('Modbus: исходное', (await val('mbNum')) === '40001' && (await val('mbAddr')) === '0');
+  for (const [area, num, addr] of [
+    ['0', '1', '0'],
+    ['0', '9999', '9998'],
+    ['1', '10001', '0'],
+    ['1', '19999', '9998'],
+    ['3', '30001', '0'],
+    ['3', '39999', '9998'],
+    ['4', '40001', '0'],
+    ['4', '49999', '9998'],
+    ['4', '400001', '0'],
+    ['4', '465535', '65534'],
+    ['4', '40108', '107'],
+  ]) {
+    await p.tap(`#nets [data-area="${area === '4' ? '3' : '4'}"]`);
+    await p.fill('#mbNum', num);
+    const there = await p.getAttribute(`#nets [data-area="${area}"]`, 'aria-pressed');
+    ok(`номер ${num} это адрес ${addr}`, there === 'true' && (await val('mbAddr')) === addr, there + ' ' + (await val('mbAddr')));
+  }
+  for (const n of ['0', '10000', '20000', '29999', '30000', '40000', '50000', '400000', '465536', '1,5', 'x', '-1']) {
+    await p.fill('#mbNum', n);
+    ok(`номера ${n} нет`, (await invalid('mbNum')) === 'true' && (await val('mbAddr')) === '', await val('mbAddr'));
+  }
+  for (const [area, addr, num] of [
+    ['4', '0', '40001'],
+    ['4', '9998', '49999'],
+    ['4', '9999', '410000'],
+    ['4', '65534', '465535'],
+    ['3', '9998', '39999'],
+    ['1', '0', '10001'],
+    ['0', '0', '1'],
+  ]) {
+    await p.tap(`#nets [data-area="${area}"]`);
+    await p.fill('#mbAddr', addr);
+    ok(`адрес ${addr} в ${area}x это номер ${num}`, (await val('mbNum')).replace(/^0+(?=\d)/, '') === num, await val('mbNum'));
+  }
+  for (const [area, addr] of [
+    ['4', '65536'],
+    ['3', '-1'],
+    ['4', '1,5'],
+  ]) {
+    await p.tap(`#nets [data-area="${area}"]`);
+    await p.fill('#mbAddr', addr);
+    ok(`адреса ${addr} в ${area}x нет`, (await invalid('mbAddr')) === 'true' && (await val('mbNum')) === '');
+  }
+  /* An address without a number of its own is still a valid address of a request */
+  for (const [area, addr] of [
+    ['4', '65535'],
+    ['3', '9999'],
+  ]) {
+    await p.tap(`#nets [data-area="${area}"]`);
+    await p.fill('#mbAddr', addr);
+    const facts = await p.innerText('#mbFacts');
+    ok(
+      `адрес ${addr} в ${area}x без номера`,
+      !(await invalid('mbAddr')) &&
+        (await val('mbNum')) === '' &&
+        facts.includes(`MB_MODE 10${{ 4: 3, 3: 4 }[area]} чтение`) &&
+        !facts.includes('MB_MODE 0 '),
+      facts,
+    );
+  }
+  const mbReal = async (a, b) => {
+    await p.fill('#mbR1', a);
+    await p.fill('#mbR2', b);
+    return lines('mbReal');
+  };
+  /* The four orders of 25.0 = 16#41C8_0000 and of 123.456 = 16#42F6_E979 */
+  for (const [a, b, at, want] of [
+    ['16#41C8', '0', 0, '25'],
+    ['0', '16#41C8', 1, '25'],
+    ['C841', '0', 2, '25'],
+    ['0', '0xC841', 3, '25'],
+    ['16#42F6', '16#E979', 0, '123,456'],
+    ['16#E979', '16#42F6', 1, '123,456'],
+    ['16#F642', '16#79E9', 2, '123,456'],
+    ['16#79E9', '16#F642', 3, '123,456'],
+    ['16840', '0', 0, '25'],
+  ]) {
+    const got = await mbReal(a, b);
+    ok(`REAL ${a} и ${b}`, got.length === 4 && got[at].split(' ').includes(want), got.join(' | '));
+  }
+  await p.fill('#mbR1', '16#1FFFF');
+  ok('регистр больше слова: ошибка', (await invalid('mbR1')) === 'true');
+  const fn = await lines('mbFunc'),
+    exc = await lines('mbExc');
+  ok('функции 01–06, 15, 16, 23', fn.map((x) => x.slice(0, 2)).join() === '01,02,03,04,05,06,15,16,23', fn.join(' | '));
+  for (const [i, max] of [
+    [0, 2000],
+    [1, 2000],
+    [2, 125],
+    [3, 125],
+    [6, 1968],
+    [7, 123],
+    [8, 121],
+  ])
+    ok(`предел ${max}`, fn[i].replace(/\s/g, '').includes(max), fn[i]);
+  ok('ответы с ошибкой', exc.map((x) => x.split(' ')[0]).join() === '01,02,03,04,05,06,08,0A,0B', exc.join(' | '));
   await part('ports');
   const ports = await lines('ntPorts');
   ok(
@@ -209,7 +311,7 @@ const NAMES = {
   for (const s of ['{"part":"zz","v":{"ntDp":5}}', 'null', '{"part":"pn"}', '{']) {
     await p.evaluate((s) => localStorage.setItem('pid-nets', s), s);
     await p.reload();
-    ok(`испорченная запись ${s}`, (await p.isVisible('#nets .seg')) && !errs.length, errs.join());
+    ok(`испорченная запись ${s}`, (await p.isVisible('#nets .choices')) && !errs.length, errs.join());
   }
 
   await part('dp');
@@ -222,7 +324,7 @@ const NAMES = {
   for (const width of [320, 360, 412, 1280]) {
     await p.setViewportSize({ width, height: 740 });
     const out = [];
-    for (const x of ['dp', 'pn', 'ports']) {
+    for (const x of ['dp', 'pn', 'mb', 'ports']) {
       await part(x);
       const e = await p.evaluate(() => {
         const r = [];
@@ -235,7 +337,7 @@ const NAMES = {
           )
             r.push('обрезано ' + (e.id || e.textContent));
         const size = (e) => [e.getBoundingClientRect().width, e.getBoundingClientRect().height].map((x) => x.toFixed(1)).join('×');
-        for (const g of document.querySelectorAll('#nets :is(.seg, .duo, .outs)'))
+        for (const g of document.querySelectorAll('#nets :is(.seg, .choices, .duo, .outs)'))
           if (g.getClientRects().length && new Set([...g.querySelectorAll('button, input, output')].map(size)).size > 1)
             r.push('разный размер ' + g.textContent.trim());
         return r;
@@ -248,7 +350,7 @@ const NAMES = {
     await p.setViewportSize({ width: 360, height: 740 });
     await p.evaluate(axe);
     for (const ui of ['dark', 'light'])
-      for (const x of ['dp', 'pn', 'ports']) {
+      for (const x of ['dp', 'pn', 'mb', 'ports']) {
         await p.evaluate((ui) => document.documentElement.setAttribute('data-ui', ui), ui);
         await part(x);
         const v = await p.evaluate(async () =>
