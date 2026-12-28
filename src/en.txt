@@ -25159,8 +25159,8 @@ Messages of SM 326 and SM 336: causes and remedies.
 онлайн-справка, 11/2026
 online help, 11/2026
 
-Коды ошибок, словарь, провода, датчики, Ex, IP
-Error codes, dictionary, wires, sensors, Ex, IP
+Расчёты, коды ошибок и словарь
+Calculations, error codes and dictionary
 
 Провода
 Wires

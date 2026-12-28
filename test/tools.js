@@ -28,6 +28,7 @@ const TABLE = {
   p.setDefaultTimeout(6000);
   p.on('pageerror', (e) => errs.push(e.message));
   await p.goto(page);
+  await p.tap('.tile[data-tab=book]');
   await p.tap('.tile[data-tab=tools]');
   /* A calculation is behind the button of its part */
   const pick = async (s) => {
