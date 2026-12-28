@@ -81,7 +81,8 @@
   /* The fields are text: a numeric field of the browser drops the comma when its language is English, 5,5 became 55 */
   const toNum = (s) => {
     const t = s.replace(/\s/g, '').replace(',', '.').replace('−', '-');
-    return /^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/i.test(t) ? Number(t) : NaN;
+    const x = /^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/i.test(t) ? Number(t) : NaN;
+    return Math.abs(x) < 1e15 ? x : NaN; /* no plant has more, and larger ones overflow in the formulas */
   };
   const num = (id) => toNum($(id).value);
   const put = (id, x) => {

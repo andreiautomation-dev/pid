@@ -243,16 +243,18 @@ const ok = (n, c, x = '') => {
       await both(`train ${id} wrong`, press(all[0]), train);
       await both(`train ${id} right`, press(all[1]), train);
     }
-    /* Test: the choice, a question without hints and with them, the statistics with every kind of an answer */
+    /* Test: the choice, a question, the statistics with every kind of an answer */
     const asked = Object.entries(CASES).map(([id, c], i) => {
       const [f, other] = Object.keys(c.faults);
       return { id, run: { f, did: i % 3 ? [] : Object.keys(c.checks), wrong: [], over: i % 4 > 0, ...(i % 4 === 1 && { missed: other }) } };
     });
+    const { QUIZ } = new Function(fs.readFileSync(path.join(__dirname, '../src/quiz_data.js'), 'utf8') + 'return { QUIZ }')(),
+      general = Object.entries(QUIZ).flatMap(([topic, l]) => l.map((_, k) => ({ topic, k, order: [2, 0, 3, 1], pick: k % 4, over: true })));
     for (const [name, v] of Object.entries({
       set: {},
-      blind: { list: asked, i: 0 },
-      hints: { list: asked, i: 2, hints: true },
-      end: { list: asked, i: asked.length },
+      ask: { list: asked, i: 0 },
+      end: { list: [...asked, ...general], i: asked.length + general.length },
+      questions: { list: general.map((q) => ({ ...q, over: false })), i: 0 },
     })) {
       await Promise.all(
         [ru, en].map(async (p) => {
@@ -266,6 +268,13 @@ const ok = (n, c, x = '') => {
         "window.pidApp.show('exam'); document.querySelectorAll('#exWork details').forEach((e) => (e.open = true))",
         "[document.getElementById('exam').innerText]",
       );
+      if (name === 'questions')
+        for (const i of general.keys())
+          await both(
+            `question ${i}`,
+            "document.querySelector('#exWork [data-answer]')?.click()",
+            "[document.getElementById('exWork').innerText]",
+          );
     }
     await both('menu', "document.getElementById('menuBtn').click(); document.getElementById('reset').click()");
     ok(`на английской странице нет русского текста (${states} состояний)`, !left.size, [...left].slice(0, 12).join(' | '));

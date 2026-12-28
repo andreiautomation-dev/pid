@@ -1828,7 +1828,11 @@ select.usel {
   min-height: 2.6rem;
   border-radius: 5px;
   background: var(--soft);
-  font: 600 1.25rem var(--f-mono);
+  font: 600 min(1.25rem, 5.4vw) var(--f-mono);
+}
+/* A number too long for its place goes on in the next line */
+output {
+  overflow-wrap: anywhere;
 }
 /* The consumers of a supply: name, number, current */
 .loads {
@@ -2646,7 +2650,8 @@ select.usel {
 #exSet .seg {
   margin-bottom: 16px;
 }
-#exSet .btn {
+#exSet .btn,
+[data-answer] {
   width: 100%;
   min-height: 44px;
 }
@@ -2663,6 +2668,34 @@ select.usel {
 }
 #exWork .acc-body {
   padding-inline: 14px;
+}
+/* A question with four answers */
+#exWork .choices {
+  grid-template-columns: 1fr;
+  margin: 14px 0;
+}
+#exWork [data-pick] {
+  min-height: 48px;
+  place-items: center;
+  text-align: center;
+}
+/* The grade of a test: a failed one is a solid red field */
+.grade {
+  margin: 10px 0 14px;
+  padding: 12px;
+  border: 2px solid var(--good);
+  border-radius: 6px;
+  color: var(--good);
+  text-align: center;
+}
+.grade b {
+  display: block;
+  font-size: 1.35rem;
+}
+.grade.bad {
+  border-color: var(--bad);
+  background: var(--bad);
+  color: var(--card);
 }
 #exWork .outs + .outs {
   margin-top: 12px;

@@ -1,21 +1,59 @@
 name: Tests
 on:
   push:
-    branches: [main]
+    branches: [main, 'claude/**']
 permissions:
   contents: read
 jobs:
-  test:
+  build:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v7
       - name: The built files match the sources
         run: python3 build.py && git diff --exit-code
+  suites:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
       - name: Install Playwright, axe and NumPy
         run: |
           npm install --no-save --no-package-lock playwright@1.66.1 axe-core@4.10.2
           npx playwright install --with-deps --only-shell chromium
           sudo apt-get install -y python3-numpy
-      - name: Run every suite
-        run: bash test/all.sh node_modules/axe-core/axe.min.js
+      - name: Run this part of the suites
+        run: bash test/all.sh node_modules/axe-core/axe.min.js ${{ matrix.part }}/4
+  browsers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [webkit, firefox]
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install Playwright
+        run: |
+          npm install --no-save --no-package-lock playwright@1.66.1
+          npx playwright install --with-deps chromium ${{ matrix.browser }}
+      - name: The same page in ${{ matrix.browser }}
+        run: node test/browsers.js . ${{ matrix.browser }}
+  site:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install Playwright
+        run: |
+          npm install --no-save --no-package-lock playwright@1.66.1
+          npx playwright install --with-deps --only-shell chromium
+      - name: The published site is this build
+        run: node test/site.js . https://andreiautomation-dev.github.io/pid/

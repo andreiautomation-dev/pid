@@ -25879,11 +25879,11 @@ Table 1: colour codes. Clause 5: several colours on one core, in one cable and a
 Искробезопасный кабель, если его отмечают цветом, голубой: требование IEC 60079-14.
 An intrinsically safe cable that is identified by a colour is light blue: a requirement of IEC 60079-14.
 
-GT Engineering, изложение раздела 13.2.4, проверено 12/2026
-GT Engineering, a summary of clause 13.2.4, checked 12/2026
+раздел 13.2.4, издание 5, 2005, проверено 12/2026
+clause 13.2.4, edition 5, 2005, checked 12/2026
 
-Цвета цепей машины, рекомендация. Сам текст стандарта не проверен, он платный.
-Colours of the circuits of a machine, a recommendation. The text of the standard itself was not checked, it has to be bought.
+Цвета цепей машины. Сверено по открытому тексту национального стандарта, который повторяет издание 2005 года. В издании 6, 2016, цвета те же, но это рекомендация: по обзорам IDEC и GT Engineering.
+Colours of the circuits of a machine. Checked against the open text of a national standard that repeats the edition of 2005. Edition 6, 2016, has the same colours, but as a recommendation: by the overviews of IDEC and GT Engineering.
 
 <b>Manual Collection: ET 200SP и S7-1500/ET 200MP</b>
 <b>Manual Collection: ET 200SP and S7-1500/ET 200MP</b>
@@ -26353,8 +26353,8 @@ Normal cubic metre: 0 °C and 101.325 kPa. The condition of 20 °C and 101.325 k
 формулы издания 1, 2003, проверено 12/2026, <a href="https://fluids.readthedocs.io/fluids.flow_meter.html" target="_blank" rel="noopener">fluids.readthedocs.io</a>
 equations of edition 1, 2003, checked 12/2026, <a href="https://fluids.readthedocs.io/fluids.flow_meter.html" target="_blank" rel="noopener">fluids.readthedocs.io</a>
 
-Диафрагма: коэффициент истечения Reader-Harris/Gallagher, коэффициент расширения, пределы D, d, β и Re. Сам стандарт платный и не проверен, формулы взяты из описания библиотеки fluids, её пример совпал.
-Orifice plate: the Reader-Harris/Gallagher discharge coefficient, the expansibility factor, limits of D, d, β and Re. The standard itself is not free and was not checked, the equations are from the documentation of the fluids library, its example agrees.
+Диафрагма: коэффициент истечения Reader-Harris/Gallagher, коэффициент расширения, пределы D, d, β и Re. Формулы и пределы сверены по открытому тексту национального стандарта, который повторяет издание 2003 года, множитель 0,011 для труб меньше 71,12 мм по описанию библиотеки fluids, её пример совпал.
+Orifice: the Reader-Harris/Gallagher coefficient of discharge, the expansibility factor, the limits of D, d, β and Re. The equations and the limits were checked against the open text of a national standard that repeats the edition of 2003, the factor 0.011 for pipes below 71.12 mm is from the description of the fluids library, its example agrees.
 
 описание библиотеки fluids, проверено 12/2026, <a href="https://fluids.readthedocs.io/fluids.friction.html" target="_blank" rel="noopener">fluids.readthedocs.io</a>
 documentation of the fluids library, checked 12/2026, <a href="https://fluids.readthedocs.io/fluids.friction.html" target="_blank" rel="noopener">fluids.readthedocs.io</a>
@@ -26689,15 +26689,6 @@ Test
 Вопросов
 Questions
 
-Подсказки
-Hints
-
-Без подсказок
-Without hints
-
-С подсказками
-With hints
-
 Начать тест
 Start the test
 
@@ -26731,12 +26722,6 @@ Questions
 Новый тест
 New test
 
-Следующий вопрос
-Next question
-
-Результат теста
-Test result
-
 Завершить тест
 Finish the test
 
@@ -26767,8 +26752,8 @@ Modifier after the first letter
 Следующие буквы
 Following letters
 
-таблица букв для PCE, действующая редакция 2016 года
-the table of letters for PCE, the edition in force is of 2016
+таблица букв для PCE, издание 2, 2016
+the letter tables for PCE, edition 2, 2016
 
 Текст стандарта платный и не сверен. Буквы взяты из учебника Prozessleittechnik in Chemieanlagen (Europa-Lehrmittel, 2015, раздел 5.4) и справки WSCAD P+I. Буквы, о которых источники расходятся, не включены.
 The text of the standard is sold and was not checked. The letters are from the textbook Prozessleittechnik in Chemieanlagen (Europa-Lehrmittel, 2015, section 5.4) and the help of WSCAD P+I. Letters on which the sources differ are left out.
@@ -26979,3 +26964,2010 @@ Number
 
 Нужны буквы и номер, например PIRC-1. Коды KKS устроены иначе.
 Letters and a number are needed, for example PIRC-1. KKS codes are built differently.
+
+Тест сдан
+Test passed
+
+Тест не сдан
+Test failed
+
+Буквы по учебнику и справочным таблицам, с текстом стандарта не сверены.
+The letters are from a textbook and reference tables, not checked against the text of the standard.
+
+Нужно
+Needed
+
+%, верно
+%, correct
+
+Датчик 4–20 мА, шкала 0–100 °C. Сигнал 12 мА. Какая температура?
+A 4–20 mA transmitter, range 0–100 °C. The signal is 12 mA. What is the temperature?
+
+(12 − 4) / 16 = 0,5, то есть половина шкалы.
+(12 − 4) / 16 = 0.5, which is half of the range.
+
+Какой код у S7 соответствует 100 % шкалы аналогового входа?
+Which code of an S7 analog input is 100 % of the range?
+
+Номинальный диапазон 0–27648. Выше до 32511 идёт запас, дальше переполнение.
+The rated range is 0–27648. Above it there is a reserve up to 32511, then overflow.
+
+Почему токовый сигнал начинают с 4 мА, а не с нуля?
+Why does a current signal start at 4 mA and not at zero?
+
+Обрыв виден: ток ниже 4 мА
+A break shows: the current is below 4 mA
+
+Меньше греется кабель
+The cable heats up less
+
+Быстрее работает АЦП
+The ADC works faster
+
+Сигнал идёт дальше по воздуху
+The signal goes further through the air
+
+Нуль шкалы отличается от обрыва, а двухпроводному датчику хватает тока на питание.
+The zero of the range differs from a break, and a two-wire transmitter has enough current to live on.
+
+Какое сопротивление у Pt100 при 0 °C?
+What is the resistance of a Pt100 at 0 °C?
+
+100 Ом
+100 ohm
+
+0 Ом
+0 ohm
+
+138,5 Ом
+138.5 ohm
+
+1000 Ом
+1000 ohm
+
+У Pt100 при 100 °C уже 138,5 Ом.
+A Pt100 at 100 °C has 138.5 ohm.
+
+Зачем Pt100 подключают по трём или четырём проводам?
+Why is a Pt100 connected with three or four wires?
+
+Убрать влияние сопротивления проводов
+To remove the effect of the wire resistance
+
+Увеличить ток через датчик
+To raise the current through the sensor
+
+Измерять температуру в двух точках
+To measure the temperature at two points
+
+Защитить датчик от молнии
+To protect the sensor from lightning
+
+При двух проводах их сопротивление добавляется к датчику, и показание завышено.
+With two wires their resistance adds to the sensor and the reading is too high.
+
+От чего зависит напряжение термопары?
+What does the voltage of a thermocouple depend on?
+
+От разности температур горячего и холодного спая
+On the temperature difference of the hot and the cold junction
+
+Только от температуры горячего спая
+Only on the temperature of the hot junction
+
+От длины проводов
+On the length of the wires
+
+От тока питания датчика
+On the supply current of the sensor
+
+Поэтому температуру холодного спая измеряют и учитывают: это компенсация.
+That is why the temperature of the cold junction is measured and taken into account: this is the compensation.
+
+Каким кабелем продлевают термопару типа K?
+Which cable extends a type K thermocouple?
+
+Кабелем для термопары типа K
+Cable for a type K thermocouple
+
+Обычным медным
+Ordinary copper cable
+
+Коаксиальным
+Coaxial cable
+
+Кабелем для термопары типа J
+Cable for a type J thermocouple
+
+Другой металл создаёт лишний спай в месте соединения, и появляется ошибка.
+Another metal makes an extra junction where it is connected, and an error appears.
+
+Перепад на диафрагме вырос в 4 раза. Как изменился расход?
+The differential pressure of an orifice became 4 times higher. How did the flow change?
+
+Вырос в 2 раза
+It became 2 times higher
+
+Вырос в 4 раза
+It became 4 times higher
+
+Вырос в 16 раз
+It became 16 times higher
+
+Не изменился
+It did not change
+
+Расход пропорционален корню из перепада.
+The flow is proportional to the square root of the differential pressure.
+
+Какой столб воды создаёт давление 1 бар?
+Which column of water makes a pressure of 1 bar?
+
+Около 10 м
+About 10 m
+
+Около 1 м
+About 1 m
+
+Около 100 м
+About 100 m
+
+Около 5 м
+About 5 m
+
+100000 Па / (1000 кг/м³ · 9,81 м/с²) = 10,2 м.
+100000 Pa / (1000 kg/m³ · 9.81 m/s²) = 10.2 m.
+
+Какой ток датчика 4–20 мА по NAMUR NE 43 означает отказ?
+Which current of a 4–20 mA transmitter means a failure by NAMUR NE 43?
+
+3,6 мА
+3.6 mA
+
+4,0 мА
+4.0 mA
+
+12,0 мА
+12.0 mA
+
+20,0 мА
+20.0 mA
+
+Отказ: 3,6 мА и ниже либо 21 мА и выше.
+Failure: 3.6 mA and below or 21 mA and above.
+
+Как HART передаёт данные?
+How does HART carry its data?
+
+Частотным сигналом поверх 4–20 мА
+By a frequency signal on top of 4–20 mA
+
+По отдельной паре проводов
+Over a separate pair of wires
+
+Изменением напряжения питания
+By changing the supply voltage
+
+Только по радио
+Only by radio
+
+Средний ток частотного сигнала равен нулю, поэтому измерению он не мешает.
+The mean current of the frequency signal is zero, so it does not disturb the measurement.
+
+Что делает датчик PNP, NO, когда видит предмет?
+What does a PNP, NO sensor do when it sees an object?
+
+Подаёт на выход плюс
+It switches its output to plus
+
+Подаёт на выход минус
+It switches its output to minus
+
+Отключает своё питание
+It switches off its own supply
+
+Выдаёт 4–20 мА
+It gives 4–20 mA
+
+NPN соединяет выход с минусом.
+An NPN one connects the output to minus.
+
+На что реагирует индуктивный датчик?
+What does an inductive sensor react to?
+
+На металл
+Metal
+
+На любую жидкость
+Any liquid
+
+На стекло
+Glass
+
+На свет
+Light
+
+Металл гасит его высокочастотное поле. Неметаллы видит ёмкостный датчик.
+Metal damps its high-frequency field. A capacitive sensor sees non-metals.
+
+Откуда берёт питание двухпроводный датчик 4–20 мА?
+Where does a two-wire 4–20 mA transmitter get its supply?
+
+Из той же пары, по которой идёт сигнал
+From the same pair that carries the signal
+
+Из отдельной пары
+From a separate pair
+
+Из встроенной батареи
+From a built-in battery
+
+Ему питание не нужно
+It needs no supply
+
+Поэтому самому датчику должно хватать тока меньше 4 мА.
+That is why the transmitter itself must manage with less than 4 mA.
+
+Датчик 0–10 бар, погрешность 0,5 % шкалы. Сколько это в барах?
+A transmitter of 0–10 bar, the error is 0.5 % of the range. How much is it in bar?
+
+0,05 бар
+0.05 bar
+
+0,5 бар
+0.5 bar
+
+0,005 бар
+0.005 bar
+
+0,1 бар
+0.1 bar
+
+10 · 0,5 / 100 = 0,05 бар, одинаково во всей шкале.
+10 · 0.5 / 100 = 0.05 bar, the same over the whole range.
+
+Как радарный уровнемер находит уровень?
+How does a radar level transmitter find the level?
+
+По отражению микроволн
+By the reflection of microwaves
+
+По давлению столба жидкости
+By the pressure of the liquid column
+
+По массе ёмкости
+By the mass of the vessel
+
+По температуре стенки
+By the temperature of the wall
+
+Время пути сигнала туда и обратно даёт расстояние до поверхности.
+The travel time of the signal there and back gives the distance to the surface.
+
+Какая среда нужна электромагнитному расходомеру?
+Which medium does a magnetic flowmeter need?
+
+Проводящая жидкость
+A conductive liquid
+
+Сухой газ
+A dry gas
+
+Масло
+Oil
+
+Он измеряет напряжение, которое наводится в движущейся проводящей жидкости.
+It measures the voltage induced in a moving conductive liquid.
+
+Что прямо измеряет кориолисов расходомер?
+What does a Coriolis flowmeter measure directly?
+
+Массовый расход
+Mass flow
+
+Объёмный расход
+Volume flow
+
+Перепад давления
+Differential pressure
+
+Трубки колеблются, и сдвиг фаз между их концами пропорционален массовому расходу.
+The tubes vibrate, and the phase shift between their ends is proportional to the mass flow.
+
+Манометр показывает 3 бар избыточного давления. Сколько это абсолютного на уровне моря?
+A gauge shows 3 bar of gauge pressure. How much is it absolute at sea level?
+
+Около 4 бар
+About 4 bar
+
+Около 3 бар
+About 3 bar
+
+Около 2 бар
+About 2 bar
+
+Около 30 бар
+About 30 bar
+
+Прибавляют давление атмосферы, 1,013 бар.
+The pressure of the atmosphere is added, 1.013 bar.
+
+Нагрузка 120 Вт при 24 В DC. Какой ток?
+A load of 120 W at 24 V DC. What is the current?
+
+5 А
+5 A
+
+2,5 А
+2.5 A
+
+10 А
+10 A
+
+0,2 А
+0.2 A
+
+120 / 24 = 5 А.
+120 / 24 = 5 A.
+
+Кабель стал вдвое длиннее, ток прежний. Что с падением напряжения?
+The cable became twice as long, the current is the same. What happens to the voltage drop?
+
+Вырастет в 2 раза
+It becomes 2 times higher
+
+Не изменится
+It does not change
+
+Уменьшится в 2 раза
+It becomes 2 times lower
+
+Вырастет в 4 раза
+It becomes 4 times higher
+
+Сопротивление провода пропорционально его длине.
+The resistance of a wire is proportional to its length.
+
+Сечение жилы увеличили с 0,75 до 1,5 мм². Что с её сопротивлением?
+The cross-section of a core was raised from 0.75 to 1.5 mm². What happens to its resistance?
+
+Уменьшится в 4 раза
+It becomes 4 times lower
+
+Сопротивление обратно пропорционально сечению.
+The resistance is inversely proportional to the cross-section.
+
+Катушка реле 24 В DC, сопротивление 480 Ом. Какой ток?
+A relay coil for 24 V DC with a resistance of 480 ohm. What is the current?
+
+50 мА
+50 mA
+
+5 мА
+5 mA
+
+200 мА
+200 mA
+
+24 / 480 = 0,05 А.
+24 / 480 = 0.05 A.
+
+Зачем параллельно катушке реле DC ставят диод?
+Why is a diode put across the coil of a DC relay?
+
+Гасить выброс напряжения при отключении
+To absorb the voltage surge at switch-off
+
+Ускорить включение
+To make it switch on faster
+
+Снизить ток удержания
+To lower the holding current
+
+Питать катушку от сети AC
+To feed the coil from an AC mains
+
+Без него выброс может пробить выход модуля. Отпускает реле с диодом медленнее.
+Without it the surge can destroy the output of the module. With a diode the relay releases more slowly.
+
+Какого цвета защитный проводник PE?
+What colour is the protective conductor PE?
+
+Зелёно-жёлтый
+Green-yellow
+
+Чёрный
+Black
+
+Этим сочетанием нельзя отмечать никакой другой проводник.
+No other conductor may be marked with this combination.
+
+Какой проводник по IEC отмечают синим цветом?
+Which conductor is marked blue by IEC?
+
+Нейтраль N
+Neutral N
+
+Фазу L1
+Phase L1
+
+Защитный PE
+Protective PE
+
+Плюс 24 В
+Plus 24 V
+
+В цепях постоянного тока синим отмечают средний проводник M.
+In DC circuits blue marks the mid-point conductor M.
+
+Что означает селективность защиты?
+What does selectivity of protection mean?
+
+Отключается только ближайший к аварии автомат
+Only the breaker nearest to the fault trips
+
+Все автоматы отключаются сразу
+All breakers trip at once
+
+Всегда отключается вводной автомат
+The main breaker always trips
+
+Автомат сам включается обратно
+The breaker switches on again by itself
+
+Остальные цепи остаются в работе.
+The other circuits stay in operation.
+
+На что реагирует УЗО?
+What does a residual current device react to?
+
+На утечку тока
+Leakage current
+
+На перегрузку
+Overload
+
+На низкое напряжение
+Low voltage
+
+На обрыв фазы
+Loss of a phase
+
+Оно сравнивает токи прямого и обратного проводов: разница уходит в землю.
+It compares the currents of the outgoing and the return wires: the difference flows to earth.
+
+Зачем два блока питания соединяют через модуль резервирования?
+Why are two power supplies connected through a redundancy module?
+
+Отказ одного не посадит другой
+The failure of one does not pull down the other
+
+Напряжение станет вдвое выше
+The voltage becomes twice as high
+
+Исчезнут пульсации
+The ripple disappears
+
+Минус станет заземлён
+The minus becomes earthed
+
+Диоды или транзисторы отделяют неисправный блок от общей шины.
+Diodes or transistors separate the faulty unit from the common bus.
+
+Как обычно соединяют экран кабеля PROFIBUS?
+How is the screen of a PROFIBUS cable usually connected?
+
+С землёй на обоих концах
+To earth at both ends
+
+С минусом 24 В
+To the minus of 24 V
+
+С проводом A
+To wire A
+
+Оставляют свободным
+It is left free
+
+Так экран работает против высокочастотных помех. Потенциалы концов должны быть выровнены.
+This way the screen works against high-frequency interference. The potentials of the ends must be equalized.
+
+Два резистора по 500 Ом включены параллельно. Общее сопротивление?
+Two resistors of 500 ohm each are in parallel. What is the total resistance?
+
+250 Ом
+250 ohm
+
+500 Ом
+500 ohm
+
+125 Ом
+125 ohm
+
+У двух одинаковых параллельных резисторов сопротивление вдвое меньше одного.
+Two equal resistors in parallel have half the resistance of one.
+
+Нагреватель 2,3 кВт на 230 В AC. Какой ток?
+A heater of 2.3 kW at 230 V AC. What is the current?
+
+23 А
+23 A
+
+1 А
+1 A
+
+2300 / 230 = 10 А, у нагревателя cos φ = 1.
+2300 / 230 = 10 A, a heater has cos φ = 1.
+
+Между фазами 400 В. Сколько между фазой и нейтралью?
+There are 400 V between phases. How much is there between a phase and neutral?
+
+Около 230 В
+About 230 V
+
+Около 400 В
+About 400 V
+
+Около 690 В
+About 690 V
+
+Около 115 В
+About 115 V
+
+400 / √3 = 231 В.
+400 / √3 = 231 V.
+
+Чем автомат с характеристикой C отличается от B?
+How does a breaker with characteristic C differ from B?
+
+Выдерживает больший пусковой ток
+It withstands a higher inrush current
+
+Срабатывает при меньшем токе
+It trips at a lower current
+
+Не защищает от перегрузки
+It does not protect against overload
+
+Годится только для DC
+It is only for DC
+
+Мгновенное отключение: B при 3–5 номинальных токах, C при 5–10.
+Instantaneous tripping: B at 3–5 times the rated current, C at 5–10.
+
+Что даёт гальваническая развязка сигнала?
+What does galvanic isolation of a signal give?
+
+Между цепями нет электрической связи
+There is no electrical connection between the circuits
+
+Сигнал становится сильнее
+The signal becomes stronger
+
+Сигнал становится цифровым
+The signal becomes digital
+
+Кабель можно не экранировать
+The cable needs no screen
+
+Разность потенциалов земли не создаёт ток в сигнальных проводах.
+A difference of earth potentials makes no current in the signal wires.
+
+Источник 24 В, датчику нужно 10,5 В, ток до 22 мА. Какая нагрузка допустима?
+The supply is 24 V, the transmitter needs 10.5 V, the current is up to 22 mA. Which load is allowed?
+
+Около 610 Ом
+About 610 ohm
+
+Около 1090 Ом
+About 1090 ohm
+
+Около 480 Ом
+About 480 ohm
+
+Около 50 Ом
+About 50 ohm
+
+(24 − 10,5) / 0,022 = 614 Ом, вместе с проводами.
+(24 − 10.5) / 0.022 = 614 ohm, the wires included.
+
+Чем цепь PELV отличается от SELV?
+How does a PELV circuit differ from SELV?
+
+PELV можно заземлять
+PELV may be earthed
+
+PELV не отделена от сети
+PELV is not separated from the mains
+
+PELV бывает только AC
+PELV is only AC
+
+У PELV напряжение 230 В
+PELV has 230 V
+
+Обе питаются малым напряжением и надёжно отделены от сети.
+Both have extra-low voltage and are safely separated from the mains.
+
+Сколько бит в WORD?
+How many bits are in a WORD?
+
+BYTE 8 бит, WORD 16, DWORD 32, LWORD 64.
+BYTE has 8 bits, WORD 16, DWORD 32, LWORD 64.
+
+Какое наибольшее число помещается в INT?
+What is the largest number an INT holds?
+
+INT со знаком: от −32768 до 32767. Прибавьте единицу, и число станет отрицательным.
+INT is signed: from −32768 to 32767. Add one, and the number becomes negative.
+
+Сколько байт занимает REAL?
+How many bytes does a REAL take?
+
+REAL это 32 бита по IEEE 754, LREAL 64 бита.
+REAL is 32 bits by IEEE 754, LREAL is 64 bits.
+
+Чему равно 16#FF?
+What is 16#FF?
+
+Когда ПЛК обновляет образ процесса входов для OB 1?
+When does a PLC update the process image of the inputs for OB 1?
+
+Один раз за цикл, до программы
+Once per cycle, before the program
+
+При каждом обращении к входу
+At every access to an input
+
+Только при пуске
+Only at startup
+
+Когда вход изменился
+When an input has changed
+
+Поэтому в пределах одного цикла вход не меняется.
+That is why an input does not change within one cycle.
+
+Где вызывают ПИД-регулятор?
+Where is a PID controller called?
+
+В OB циклического прерывания
+In a cyclic interrupt OB
+
+В OB 1 без таймера
+In OB 1 without a timer
+
+В OB пуска
+In a startup OB
+
+В OB диагностики
+In a diagnostic OB
+
+Регулятору нужен постоянный период вызова: от него зависят I и D.
+The controller needs a constant call period: I and D depend on it.
+
+Время цикла S7-1500 превышено, OB 80 не загружен. Что будет?
+The cycle time of an S7-1500 is exceeded and OB 80 is not loaded. What happens?
+
+CPU перейдёт в STOP
+The CPU goes to STOP
+
+Ничего, только запись в буфер
+Nothing, only an entry in the buffer
+
+CPU сотрёт программу
+The CPU erases the program
+
+OB 1 станет короче
+OB 1 becomes shorter
+
+С OB 80 первое превышение остаётся записью в диагностическом буфере.
+With OB 80 the first excess stays an entry in the diagnostic buffer.
+
+Чем FB отличается от FC?
+How does an FB differ from an FC?
+
+FB хранит данные в экземплярном DB
+An FB keeps its data in an instance DB
+
+FB можно вызвать только один раз
+An FB can be called only once
+
+FC нельзя передать параметры
+An FC takes no parameters
+
+FC пишут только на LAD
+An FC is written only in LAD
+
+У FC памяти между вызовами нет.
+An FC has no memory between calls.
+
+Что делает таймер TON?
+What does the timer TON do?
+
+Задерживает включение
+It delays switching on
+
+Задерживает отключение
+It delays switching off
+
+Выдаёт импульс заданной длины
+It gives a pulse of a set length
+
+Считает импульсы
+It counts pulses
+
+Отключение задерживает TOF, импульс выдаёт TP.
+TOF delays switching off, TP gives a pulse.
+
+Что выдаёт R_TRIG, когда вход перешёл из 0 в 1?
+What does R_TRIG give when its input goes from 0 to 1?
+
+Единицу на один вызов
+A one for one call
+
+Единицу, пока вход равен 1
+A one while the input is 1
+
+Единицу на 1 секунду
+A one for 1 second
+
+Ноль на один вызов
+A zero for one call
+
+Так команда выполняется один раз, а не в каждом цикле.
+This way an instruction runs once and not in every cycle.
+
+TIA Portal: у триггера SR на S и R1 единицы. Что на выходе Q?
+TIA Portal: S and R1 of the flip-flop SR are both one. What is at the output Q?
+
+Прежнее значение
+The former value
+
+0 и 1 по очереди
+0 and 1 in turn
+
+Главный тот вход, у которого цифра 1: у SR это сброс, у RS это установка.
+The input with the digit 1 has priority: in SR it is reset, in RS it is set.
+
+Сколько будет 7 / 2, если оба числа INT?
+What is 7 / 2 if both numbers are INT?
+
+Дробная часть отбрасывается. Остаток 1 даёт MOD.
+The fraction is dropped. MOD gives the remainder 1.
+
+В каком порядке S7-400 хранит байты слова?
+In which order does an S7-400 keep the bytes of a word?
+
+Старший байт первым
+High byte first
+
+Младший байт первым
+Low byte first
+
+Порядок выбирает TIA Portal
+TIA Portal chooses the order
+
+Порядок зависит от типа данных
+The order depends on the data type
+
+У ПК с процессором x86 порядок обратный, при обмене байты переставляют.
+A PC with an x86 processor has the reverse order, so bytes are swapped in an exchange.
+
+Какие байты занимает MW10?
+Which bytes does MW10 take?
+
+MB10 и MB11
+MB10 and MB11
+
+MB9 и MB10
+MB9 and MB10
+
+Только MB10
+Only MB10
+
+MB20 и MB21
+MB20 and MB21
+
+MW11 уже перекрывается с MW10, поэтому слова берут с чётных адресов.
+MW11 already overlaps MW10, so words are taken from even addresses.
+
+Какой из этих адресов существует?
+Which of these addresses exists?
+
+Биты в байте нумеруют от 0 до 7.
+The bits of a byte are numbered from 0 to 7.
+
+Как обращаются к переменной в оптимизированном DB?
+How is a variable in an optimized DB accessed?
+
+По имени
+By its name
+
+По смещению в байтах
+By its offset in bytes
+
+По номеру строки
+By its row number
+
+По номеру бита в DB
+By its bit number in the DB
+
+Абсолютных адресов у него нет, место в памяти выбирает CPU.
+It has no absolute addresses, the CPU chooses the place in the memory.
+
+Чем Force отличается от Modify?
+How does Force differ from Modify?
+
+Программа не может изменить значение
+The program cannot change the value
+
+Force действует только один цикл
+Force works for one cycle only
+
+Force работает без связи с CPU
+Force works without a connection to the CPU
+
+Force меняет саму программу
+Force changes the program itself
+
+Force остаётся и после отключения программатора, поэтому его обязательно снимают.
+Force stays when the programming device is disconnected, so it must be removed.
+
+Чему равно 17 MOD 5?
+What is 17 MOD 5?
+
+Кнопка «Стоп» с контактом NC. Что на входе ПЛК, пока её не нажали?
+A Stop button with an NC contact. What is at the PLC input while it is not pressed?
+
+Импульсы
+Pulses
+
+Зависит от времени цикла
+It depends on the cycle time
+
+При обрыве провода вход тоже станет 0, и машина остановится.
+If the wire breaks, the input also becomes 0 and the machine stops.
+
+Сколько адресов для устройств в сети с маской 255.255.255.0?
+How many addresses for devices are in a network with the mask 255.255.255.0?
+
+Первый адрес принадлежит самой сети, последний служит для broadcast.
+The first address is the network itself, the last one is for broadcast.
+
+Какая маска у сети /26?
+What is the mask of a /26 network?
+
+26 единиц: 24 в трёх первых числах и 2 в последнем, 128 + 64 = 192.
+26 ones: 24 in the first three numbers and 2 in the last one, 128 + 64 = 192.
+
+По чему IO-контроллер находит устройство PROFINET?
+By what does an IO controller find a PROFINET device?
+
+По имени устройства
+By its device name
+
+По серийному номеру
+By its serial number
+
+По номеру порта
+By its port number
+
+По адресу PROFIBUS
+By its PROFIBUS address
+
+IP-адрес контроллер назначает сам, когда нашёл имя.
+The controller assigns the IP address itself when it has found the name.
+
+Где включают терминаторы PROFIBUS DP?
+Where are the terminators of PROFIBUS DP switched on?
+
+На обоих концах сегмента
+At both ends of the segment
+
+Только у ведущего
+Only at the master
+
+На каждом устройстве
+At every device
+
+Посередине сегмента
+In the middle of the segment
+
+Терминатору нужно питание 5 В от устройства, поэтому крайнее устройство не выключают.
+A terminator needs a 5 V supply from its device, so the last device is not switched off.
+
+Какая наибольшая скорость у PROFIBUS DP?
+What is the highest speed of PROFIBUS DP?
+
+100 Мбит/с
+100 Mbit/s
+
+На 12 Мбит/с длина сегмента не больше 100 м.
+At 12 Mbit/s a segment is not longer than 100 m.
+
+Сколько участников допускает один сегмент RS-485 в PROFIBUS без повторителя?
+How many nodes does one RS-485 segment of PROFIBUS allow without a repeater?
+
+Повторитель сам считается участником. Адресов во всей сети больше.
+A repeater counts as a node itself. The whole network has more addresses.
+
+Как RS-485 передаёт сигнал?
+How does RS-485 carry a signal?
+
+Разностью напряжений двух проводов
+By the voltage difference of two wires
+
+Напряжением относительно земли
+By a voltage against earth
+
+Током 4–20 мА
+By a current of 4–20 mA
+
+Светом
+By light
+
+Помеха наводится на оба провода одинаково, и разность почти не меняется.
+Interference acts on both wires alike, and the difference hardly changes.
+
+Какой код функции Modbus читает Holding Registers?
+Which Modbus function code reads Holding Registers?
+
+01 читает Coils, 06 пишет один регистр, 16 пишет несколько.
+01 reads Coils, 06 writes one register, 16 writes several.
+
+Какой TCP-порт у Modbus TCP?
+Which TCP port does Modbus TCP use?
+
+Порт 102 использует связь S7.
+Port 102 is used by S7 communication.
+
+Что даёт кольцо MRP?
+What does an MRP ring give?
+
+Связь переживает один обрыв
+The connection survives one break
+
+Скорость вдвое выше
+Twice the speed
+
+Данные зашифрованы
+The data are encrypted
+
+Устройства получают питание
+The devices get their supply
+
+Кольцо перестраивается не дольше 200 мс, watchdog должен быть больше.
+The ring reconfigures within 200 ms, the watchdog has to be longer.
+
+Куда коммутатор отправляет кадр для известного ему MAC-адреса?
+Where does a switch send a frame for a MAC address it knows?
+
+Только в порт получателя
+Only to the port of the receiver
+
+Во все порты
+To all ports
+
+В порт с меньшей нагрузкой
+To the port with less load
+
+Обратно отправителю
+Back to the sender
+
+Во все порты уходят broadcast и кадры для неизвестных адресов.
+Broadcast and frames for unknown addresses go to all ports.
+
+Сколько бит в MAC-адресе?
+How many bits are in a MAC address?
+
+Шесть байт. У адреса IPv4 их четыре, 32 бита.
+Six bytes. An IPv4 address has four, 32 bits.
+
+Какая наибольшая длина медной линии Ethernet между двумя устройствами?
+What is the greatest length of a copper Ethernet line between two devices?
+
+10 м
+10 m
+
+Дальше ставят коммутатор или переходят на оптику.
+Beyond that a switch or fibre optics is used.
+
+Что проверяет команда ping?
+What does the command ping check?
+
+Отвечает ли узел по своему IP
+Whether a node answers at its IP
+
+Верно ли имя PROFINET
+Whether the PROFINET name is right
+
+Работает ли программа ПЛК
+Whether the PLC program runs
+
+Цел ли экран кабеля
+Whether the cable screen is intact
+
+Ответ на ping ещё не означает, что обмен данными настроен.
+An answer to a ping does not yet mean that the data exchange is set up.
+
+Сколько устройств подключают к одному порту мастера IO-Link?
+How many devices are connected to one port of an IO-Link master?
+
+Два
+Two
+
+Восемь
+Eight
+
+Тридцать два
+Thirty-two
+
+IO-Link это соединение точка-точка, а не шина.
+IO-Link is a point-to-point connection, not a bus.
+
+Два устройства получили одинаковый IP-адрес. Что будет?
+Two devices have got the same IP address. What happens?
+
+Связь с ними пропадает или прерывается
+The connection to them is lost or interrupted
+
+Скорость сети удвоится
+The speed of the network doubles
+
+Коммутатор сам сменит один адрес
+The switch changes one address itself
+
+Ничего не изменится
+Nothing changes
+
+Пакеты попадают то одному, то другому.
+The packets reach now one, now the other.
+
+Когда для связи двух узлов нужен маршрутизатор?
+When do two nodes need a router to communicate?
+
+Они в разных подсетях
+They are in different subnets
+
+Кабель длиннее 10 м
+The cable is longer than 10 m
+
+У них разные изготовители
+They have different makers
+
+Узлов больше десяти
+There are more than ten nodes
+
+В одной подсети узлы обмениваются напрямую.
+In one subnet the nodes exchange data directly.
+
+Какое волновое сопротивление у кабеля PROFIBUS типа A?
+What is the characteristic impedance of a PROFIBUS type A cable?
+
+150 Ом
+150 ohm
+
+50 Ом
+50 ohm
+
+75 Ом
+75 ohm
+
+600 Ом
+600 ohm
+
+Допуск 135–165 Ом. Другой кабель даёт отражения сигнала.
+The tolerance is 135–165 ohm. Another cable causes reflections of the signal.
+
+Какая составляющая ПИД убирает статическую ошибку?
+Which PID term removes the steady-state error?
+
+Интегральная
+Integral
+
+Пропорциональная
+Proportional
+
+Дифференциальная
+Derivative
+
+Она меняет выход, пока ошибка не станет нулевой.
+It changes the output until the error is zero.
+
+На что действует дифференциальная составляющая?
+What does the derivative term act on?
+
+На скорость изменения
+The rate of change
+
+На величину ошибки
+The size of the error
+
+На накопленную ошибку
+The accumulated error
+
+На давление воздуха клапана
+The air pressure of the valve
+
+Поэтому она усиливает шум измерения и требует фильтра.
+That is why it amplifies measuring noise and needs a filter.
+
+Proportional Band равен 50 %. Какой это Kp?
+The proportional band is 50 %. What Kp is it?
+
+Что такое integral windup?
+What is integral windup?
+
+Интеграл растёт, хотя выход уже на пределе
+The integral grows although the output is at its limit
+
+Интеграл сбрасывается в каждом цикле
+The integral is reset in every cycle
+
+Выход повторяет шум датчика
+The output repeats the noise of the sensor
+
+Регулятор сам меняет Kp
+The controller changes Kp itself
+
+После этого регулятор долго не уходит с предела. Интеграл на пределе останавливают.
+After that the controller stays at the limit for long. The integral is stopped at the limit.
+
+Kp увеличили слишком сильно. Что вероятнее всего случится?
+Kp was raised too much. What will most likely happen?
+
+Контур начнёт колебаться
+The loop starts to oscillate
+
+Контур станет медленнее
+The loop becomes slower
+
+Выход замрёт
+The output freezes
+
+Появится статическая ошибка
+A steady-state error appears
+
+Запас устойчивости уменьшается с ростом усиления.
+The stability margin falls as the gain grows.
+
+Время интегрирования Ti уменьшили. Как изменится действие интеграла?
+The integral time Ti was reduced. How does the integral action change?
+
+Станет сильнее
+It becomes stronger
+
+Станет слабее
+It becomes weaker
+
+Отключится
+It switches off
+
+Ti стоит в знаменателе: Kp / Ti.
+Ti stands in the denominator: Kp / Ti.
+
+Каким должен быть внутренний контур каскада?
+What should the inner loop of a cascade be like?
+
+Быстрее внешнего
+Faster than the outer one
+
+Медленнее внешнего
+Slower than the outer one
+
+Таким же по скорости
+Of the same speed
+
+Всегда в Manual
+Always in Manual
+
+Тогда он убирает возмущение раньше, чем его почувствует внешний контур.
+Then it removes a disturbance before the outer loop feels it.
+
+Что такое запаздывание объекта?
+What is the dead time of a process?
+
+Время до начала реакции PV
+The time until PV starts to react
+
+Время до 63 % изменения
+The time to 63 % of the change
+
+Период вызова регулятора
+The call period of the controller
+
+Время полного хода клапана
+The full stroke time of the valve
+
+Чем больше запаздывание против постоянной времени, тем труднее контур.
+The longer the dead time against the time constant, the harder the loop.
+
+Объект первого порядка. Какая часть изменения пройдёт за постоянную времени T?
+A first-order process. Which part of the change is done in one time constant T?
+
+Около 63 %
+About 63 %
+
+Около 50 %
+About 50 %
+
+Около 95 %
+About 95 %
+
+1 − 1/e = 0,632. За 3 T проходит около 95 %.
+1 − 1/e = 0.632. In 3 T about 95 % is done.
+
+Что показывает Kv клапана?
+What does the Kv of a valve show?
+
+Расход воды в м³/ч при перепаде 1 бар
+The water flow in m³/h at a drop of 1 bar
+
+Диаметр седла в мм
+The seat diameter in mm
+
+Наибольшее давление в барах
+The highest pressure in bar
+
+Время хода в секундах
+The stroke time in seconds
+
+Kvs это Kv полностью открытого клапана.
+Kvs is the Kv of the fully open valve.
+
+Kv клапана 10, перепад 4 бар. Какой расход воды?
+The valve has Kv 10, the drop is 4 bar. What is the water flow?
+
+20 м³/ч
+20 m³/h
+
+40 м³/ч
+40 m³/h
+
+10 м³/ч
+10 m³/h
+
+2,5 м³/ч
+2.5 m³/h
+
+Воздух открывает клапан, пружина закрывает. Что будет при потере воздуха?
+Air opens the valve, a spring closes it. What happens when the air is lost?
+
+Клапан закроется
+The valve closes
+
+Клапан откроется
+The valve opens
+
+Клапан останется на месте
+The valve stays where it is
+
+Клапан откроется наполовину
+The valve opens halfway
+
+Безопасное положение задаёт пружина. Его выбирают по процессу.
+The spring sets the safe position. It is chosen by the process.
+
+Что даёт равнопроцентная характеристика клапана?
+What does an equal percentage valve characteristic give?
+
+Равный ход меняет расход на равный процент
+Equal travel changes the flow by an equal percentage
+
+Равный ход меняет расход на равные м³/ч
+Equal travel changes the flow by equal m³/h
+
+Полный расход уже при 20 % хода
+Full flow already at 20 % of travel
+
+Расход не зависит от хода
+The flow does not depend on the travel
+
+Процент берут от текущего расхода. Это при постоянном перепаде на клапане.
+The percentage is of the current flow. This is at a constant drop across the valve.
+
+Что делает позиционер?
+What does a positioner do?
+
+Приводит шток в заданное положение
+It brings the stem to the set position
+
+Измеряет расход через клапан
+It measures the flow through the valve
+
+Меняет Kv седла
+It changes the Kv of the seat
+
+Очищает воздух
+It cleans the air
+
+Он сравнивает задание с положением штока и меняет давление воздуха.
+It compares the setpoint with the stem position and changes the air pressure.
+
+Клапан залипает, контур расхода в Auto. Что видно на тренде?
+The valve sticks, the flow loop is in Auto. What does the trend show?
+
+Выход пилой, расход ступенями
+The output like a saw, the flow in steps
+
+Обе линии ровные
+Both lines are flat
+
+Только частый мелкий шум
+Only fast small noise
+
+Расход медленно уходит вверх
+The flow slowly drifts up
+
+Интеграл копит выход, пока шток не сорвётся с места.
+The integral builds up the output until the stem breaks loose.
+
+Нагрев паром, PV ниже SP. Куда должен идти выход на клапан пара?
+Steam heating, PV is below SP. Where should the output to the steam valve go?
+
+Вверх
+Up
+
+Вниз
+Down
+
+Сразу на 0 %
+Straight to 0 %
+
+Остаться на месте
+It should stay
+
+Это обратное действие: PV падает, выход растёт.
+This is reverse action: PV falls, the output rises.
+
+Что даёт упреждение, feedforward?
+What does feedforward give?
+
+Реакцию на возмущение раньше, чем изменится PV
+A reaction to a disturbance before PV changes
+
+Защиту от обрыва датчика
+Protection against a sensor break
+
+Меньший шум измерения
+Less measuring noise
+
+Работу без регулятора
+Operation without a controller
+
+Возмущение для этого нужно измерять. Остаток ошибки убирает обычный регулятор.
+The disturbance has to be measured for this. The rest of the error is removed by the ordinary controller.
+
+Что означает безударный переход из Manual в Auto?
+What does a bumpless transfer from Manual to Auto mean?
+
+Выход не делает скачка
+The output does not jump
+
+PV сразу равно SP
+PV equals SP at once
+
+Клапан закрывается
+The valve closes
+
+Интеграл отключён
+The integral is off
+
+Интеграл перед переходом подстраивают под текущий выход.
+Before the transfer the integral is matched to the current output.
+
+Двигатель с 4 полюсами, сеть 50 Гц. Какая синхронная скорость?
+A motor with 4 poles at 50 Hz. What is the synchronous speed?
+
+1500 об/мин
+1500 rpm
+
+3000 об/мин
+3000 rpm
+
+1000 об/мин
+1000 rpm
+
+750 об/мин
+750 rpm
+
+60 · 50 / 2 пары полюсов = 1500.
+60 · 50 / 2 pole pairs = 1500.
+
+Что такое скольжение асинхронного двигателя?
+What is the slip of an induction motor?
+
+Отставание ротора от поля статора
+The lag of the rotor behind the stator field
+
+Проскальзывание ремня
+The slip of the belt
+
+Биение вала
+The runout of the shaft
+
+Потери в кабеле
+The losses in the cable
+
+Без скольжения в роторе нет тока и нет момента.
+Without slip there is no current in the rotor and no torque.
+
+Зачем при U/f управлении вместе с частотой снижают напряжение?
+Why is the voltage lowered together with the frequency in U/f control?
+
+Чтобы магнитный поток остался прежним
+To keep the magnetic flux the same
+
+Чтобы увеличить скорость
+To raise the speed
+
+Чтобы повысить cos φ сети
+To raise the cos φ of the mains
+
+Чтобы изменить направление вращения
+To change the direction of rotation
+
+При полном напряжении и низкой частоте двигатель насыщается и греется.
+At full voltage and low frequency the motor saturates and heats up.
+
+Скорость центробежного насоса снизили вдвое. Во сколько раз упадёт мощность?
+The speed of a centrifugal pump was halved. How many times does the power fall?
+
+В 8 раз
+8 times
+
+В 2 раза
+2 times
+
+В 4 раза
+4 times
+
+В 16 раз
+16 times
+
+Мощность пропорциональна кубу скорости, если статического напора нет.
+The power is proportional to the cube of the speed if there is no static head.
+
+Во сколько раз пусковой ток сети в звезде меньше, чем в треугольнике?
+How many times is the starting current from the mains lower in star than in delta?
+
+В 3 раза
+3 times
+
+В 1,7 раза
+1.7 times
+
+В 6 раз
+6 times
+
+Во столько же раз меньше и пусковой момент.
+The starting torque is lower by the same factor.
+
+Чем устройство плавного пуска отличается от преобразователя частоты?
+How does a soft starter differ from a frequency converter?
+
+Не регулирует скорость в работе
+It does not control the speed in operation
+
+Не снижает пусковой ток
+It does not lower the starting current
+
+Работает только с DC
+It works only with DC
+
+Меняет частоту, а не напряжение
+It changes the frequency, not the voltage
+
+Он снижает напряжение при пуске, частота остаётся сетевой.
+It lowers the voltage at the start, the frequency stays that of the mains.
+
+Как изменить направление вращения трёхфазного двигателя?
+How is the direction of a three-phase motor changed?
+
+Поменять местами две фазы
+Swap two phases
+
+Сдвинуть все три фазы по кругу
+Shift all three phases round
+
+Отключить одну фазу
+Disconnect one phase
+
+Поменять местами PE и N
+Swap PE and N
+
+Сдвиг всех трёх по кругу порядок чередования не меняет.
+Shifting all three round does not change the phase sequence.
+
+Что контролируют термисторы PTC в двигателе?
+What do the PTC thermistors in a motor monitor?
+
+Температуру обмотки
+The temperature of the winding
+
+Скорость ротора
+The speed of the rotor
+
+Вибрацию подшипника
+The vibration of the bearing
+
+Ток утечки
+The leakage current
+
+При температуре срабатывания их сопротивление резко растёт.
+At the trip temperature their resistance rises sharply.
+
+Что помнит абсолютный энкодер после отключения питания?
+What does an absolute encoder know after its supply was off?
+
+Своё положение
+Its position
+
+Только скорость
+Only the speed
+
+Число пусков
+The number of starts
+
+Ничего, нужен reference point
+Nothing, it needs a reference point
+
+Инкрементальный только считает импульсы, поэтому после включения ищет нулевую метку.
+An incremental one only counts pulses, so after switch-on it looks for its zero mark.
+
+Зачем кабель от преобразователя частоты к двигателю экранируют?
+Why is the cable from a frequency converter to the motor screened?
+
+Чтобы снизить помехи от импульсного напряжения
+To reduce the interference of the pulsed voltage
+
+Чтобы увеличить мощность двигателя
+To raise the power of the motor
+
+Чтобы снизить скольжение
+To reduce the slip
+
+Чтобы заменить автомат
+To replace the breaker
+
+Экран соединяют с землёй широким хомутом на обоих концах.
+The screen is connected to earth with a wide clamp at both ends.
+
+Куда уходит энергия торможения, если стоит тормозной резистор?
+Where does the braking energy go if there is a braking resistor?
+
+В тепло на резисторе
+Into heat at the resistor
+
+Обратно в сеть
+Back to the mains
+
+В батарею CPU
+Into the battery of the CPU
+
+В обмотку возбуждения
+Into the field winding
+
+Без резистора напряжение звена DC растёт, и привод отключается с ошибкой.
+Without the resistor the DC link voltage rises and the drive trips.
+
+Что делает функция привода STO?
+What does the drive function STO do?
+
+Снимает момент, вал останавливается сам
+It removes the torque, the shaft coasts to a stop
+
+Тормозит по рампе и держит вал
+It brakes along a ramp and holds the shaft
+
+Отключает привод от сети
+It disconnects the drive from the mains
+
+Снижает скорость до безопасной
+It reduces the speed to a safe one
+
+STO не гарантирует отсутствие напряжения: для работ на двигателе привод отключают от сети.
+STO does not mean there is no voltage: for work at the motor the drive is disconnected from the mains.
+
+Какая категория контактора нужна для пуска двигателя с короткозамкнутым ротором?
+Which contactor category is for starting a squirrel-cage motor?
+
+AC-1 для нагревателей, AC-15 и DC-13 для катушек и цепей управления.
+AC-1 is for heaters, AC-15 and DC-13 for coils and control circuits.
+
+От чего защищает тепловое реле двигателя?
+What does the thermal overload relay of a motor protect against?
+
+От перегрузки
+Overload
+
+От короткого замыкания
+Short circuit
+
+От перенапряжения
+Overvoltage
+
+От неверного порядка фаз
+A wrong phase sequence
+
+От короткого замыкания защищает автомат или предохранитель.
+A breaker or a fuse protects against a short circuit.
+
+Зачем контакторы реверса блокируют друг другом?
+Why do reversing contactors interlock each other?
+
+Одновременное включение замкнёт две фазы
+Both on together would short two phases
+
+Чтобы двигатель меньше шумел
+To make the motor quieter
+
+Чтобы увеличить пусковой момент
+To raise the starting torque
+
+Чтобы контакторы изнашивались поровну
+To wear the contactors evenly
+
+Блокировку делают контактами и механически, одной программы мало.
+The interlock is made by contacts and mechanically, the program alone is not enough.
+
+Активная мощность 10 кВт, cos φ = 0,8. Какая полная мощность?
+The active power is 10 kW, cos φ = 0.8. What is the apparent power?
+
+12,5 кВА
+12.5 kVA
+
+8 кВА
+8 kVA
+
+10 кВА
+10 kVA
+
+18 кВА
+18 kVA
+
+Двигатель 1,5 кВт, 1500 об/мин. Какой момент на валу?
+A motor of 1.5 kW at 1500 rpm. What is the shaft torque?
+
+Около 9,5 Н·м
+About 9.5 N·m
+
+Около 1 Н·м
+About 1 N·m
+
+Около 95 Н·м
+About 95 N·m
+
+Около 30 Н·м
+About 30 N·m
+
+Почему у кнопки аварийного останова контакты NC?
+Why does an emergency stop button have NC contacts?
+
+Обрыв провода тоже остановит машину
+A broken wire also stops the machine
+
+NC контакты дешевле
+NC contacts are cheaper
+
+Так быстрее реагирует ПЛК
+The PLC reacts faster
+
+Чтобы кнопка светилась
+To make the button light up
+
+Неисправность цепи ведёт в безопасное состояние.
+A fault of the circuit leads to the safe state.
+
+Сколько уровней SIL в IEC 61508?
+How many SIL levels are in IEC 61508?
+
+SIL 4 самый строгий.
+SIL 4 is the strictest.
+
+Какая PFDavg соответствует SIL 2 в режиме low demand?
+Which PFDavg belongs to SIL 2 in low demand mode?
+
+от 0,001 до 0,01
+from 0.001 to 0.01
+
+от 0,01 до 0,1
+from 0.01 to 0.1
+
+от 0,0001 до 0,001
+from 0.0001 to 0.001
+
+от 0,1 до 1
+from 0.1 to 1
+
+SIL 1 на порядок хуже, SIL 3 на порядок лучше.
+SIL 1 is ten times worse, SIL 3 ten times better.
+
+Что означает голосование 2oo3?
+What does 2oo3 voting mean?
+
+Защита срабатывает по двум каналам из трёх
+The protection trips on two channels out of three
+
+Защита срабатывает по любому одному
+The protection trips on any one
+
+Нужны все три канала
+All three channels are needed
+
+Два канала всегда в резерве
+Two channels are always spare
+
+Отказ одного датчика не остановит процесс и не отключит защиту.
+The failure of one sensor neither stops the process nor disables the protection.
+
+Какой Performance Level по ISO 13849 самый высокий?
+Which Performance Level of ISO 13849 is the highest?
+
+Уровни идут от a до e.
+The levels go from a to e.
+
+Что означает первая цифра 6 в IP65?
+What does the first digit 6 in IP65 mean?
+
+Пыль не проникает совсем
+No dust gets in at all
+
+Защита от струй воды
+Protection against water jets
+
+Защита от удара 6 Дж
+Protection against a 6 J impact
+
+Можно погружать на 6 м
+It can be immersed to 6 m
+
+Вторая цифра 5 это струи воды.
+The second digit 5 is water jets.
+
+Что допускает вторая цифра 7 в IP67?
+What does the second digit 7 in IP67 allow?
+
+Временное погружение в воду
+Temporary immersion in water
+
+Работу под водой постоянно
+Permanent operation under water
+
+Только капли сверху
+Only drops from above
+
+Мойку горячей водой под давлением
+Hot water cleaning under pressure
+
+Обычно 1 м и 30 минут. Постоянное погружение это 8.
+Usually 1 m and 30 minutes. Permanent immersion is 8.
+
+Газовая среда бывает иногда при нормальной работе. Какая это зона?
+A gas atmosphere occurs occasionally in normal operation. Which zone is it?
+
+Зона 1
+Zone 1
+
+Зона 0
+Zone 0
+
+Зона 2
+Zone 2
+
+Зона 20
+Zone 20
+
+Зона 0: постоянно или долго. Зона 2: редко и недолго. Зона 20 относится к пыли.
+Zone 0: permanently or for long. Zone 2: rarely and briefly. Zone 20 is for dust.
+
+Какая наибольшая температура поверхности у класса T4?
+What is the highest surface temperature of class T4?
+
+T3 это 200 °C, T5 100 °C, T6 85 °C.
+T3 is 200 °C, T5 100 °C, T6 85 °C.
+
+Для какого газа нужна группа IIC?
+Which gas needs group IIC?
+
+Пропан
+Propane
+
+Этилен
+Ethylene
+
+Метан
+Methane
+
+IIC самая строгая группа, в ней водород и ацетилен.
+IIC is the strictest group, it has hydrogen and acetylene.
+
+На чём основана искробезопасная цепь Ex i?
+What is an intrinsically safe Ex i circuit based on?
+
+Её энергии не хватает для воспламенения
+Its energy is too low to ignite
+
+Корпус выдерживает взрыв внутри
+The enclosure withstands an explosion inside
+
+Корпус залит компаундом
+The enclosure is filled with compound
+
+Внутрь подают чистый воздух
+Clean air is fed inside
+
+Взрыв внутри выдерживает Ex d, компаунд это Ex m, воздух это Ex p.
+Ex d withstands an explosion inside, compound is Ex m, air is Ex p.
+
+Цепь отключена и заперта на замок. Что делают до начала работы?
+The circuit is switched off and locked. What is done before the work starts?
+
+Проверяют отсутствие напряжения
+Check that there is no voltage
+
+Снимают предупреждающий знак
+Take off the warning sign
+
+Отсоединяют PE
+Disconnect PE
+
+Ставят перемычку на автомат
+Bridge the breaker
+
+Указатель напряжения проверяют на рабочей цепи до и после.
+The voltage tester is checked on a live circuit before and after.
+
+Что такое зона в IEC 62443?
+What is a zone in IEC 62443?
+
+Активы с общими требованиями защиты
+Assets with common security requirements
+
+Одна подсеть IP
+One IP subnet
+
+Комната с серверами
+A room with servers
+
+Дальность Wi-Fi
+The range of Wi-Fi
+
+Связь между зонами проходит по каналам, conduits.
+Zones are connected through conduits.
+
+От чего защищает SL 1 по IEC 62443?
+What does SL 1 of IEC 62443 protect against?
+
+От случайных нарушений
+Casual or accidental violations
+
+От взлома с большими ресурсами
+Attacks with large resources
+
+От пожара
+Fire
+
+От отказа питания
+Loss of supply
+
+SL 2–4 рассчитаны на намеренные действия, с каждым уровнем более сложные.
+SL 2–4 are for intentional violations, more sophisticated with each level.
+
+Как безопаснее подключаться к ПЛК удалённо?
+What is the safer way to connect to a PLC remotely?
+
+Через VPN с личными учётными записями
+Through a VPN with personal accounts
+
+Через проброс порта 102 в интернет
+Through port 102 forwarded to the internet
+
+Через открытый Wi-Fi
+Through open Wi-Fi
+
+Через один общий пароль на всех
+Through one password shared by all
+
+Так видно, кто и когда подключался, а сам ПЛК из интернета недоступен.
+This shows who connected and when, and the PLC itself cannot be reached from the internet.
+
+F-модуль нашёл ошибку канала. Что он сделает?
+An F-module found a channel error. What does it do?
+
+Пассивирует канал: значение станет безопасным
+It passivates the channel: the value becomes safe
+
+Оставит последнее значение
+It keeps the last value
+
+Включит все выходы
+It switches on all outputs
+
+Сотрёт программу F-CPU
+It erases the program of the F-CPU
+
+После устранения канал возвращают в работу подтверждением, reintegration.
+After the repair the channel returns by an acknowledgement, reintegration.
+
+Что происходит при останове категории 0 по IEC 60204-1?
+What happens in a category 0 stop of IEC 60204-1?
+
+Питание приводов снимается сразу
+The drives lose power at once
+
+Привод тормозит, потом питание снимается
+The drive brakes, then the power is removed
+
+Привод тормозит, питание остаётся
+The drive brakes, the power stays
+
+Машина останавливается в конце цикла
+The machine stops at the end of its cycle
+
+Торможение перед снятием питания это категория 1, торможение с питанием категория 2.
+Braking before the power is removed is category 1, braking with the power kept is category 2.
+
+Зачем проводят proof test защиты?
+Why is a proof test of a protection done?
+
+Защита срабатывает редко, и её отказ сам себя не покажет.
+A protection trips rarely, and its failure does not show itself.
+
+Газоанализатор показывает 20 % LEL. Что это значит?
+A gas detector shows 20 % LEL. What does it mean?
+
+Пятая часть нижнего предела воспламенения
+One fifth of the lower explosive limit
+
+20 % газа в воздухе
+20 % of gas in the air
+
+20 % кислорода в воздухе
+20 % of oxygen in the air
+
+Прибор исправен на 20 %
+The device is 20 % healthy
+
+Для метана 100 % LEL это 4,4 % в воздухе по IEC 60079-20-1.
+For methane 100 % LEL is 4.4 % in the air by IEC 60079-20-1.
+
+Двигатели
+Motors
+
+Безопасность
+Safety
+
+Ответить
+Answer
+
+10 / 0,8 = 12,5 кВА.
+10 / 0.8 = 12.5 kVA.
+
+9550 · 1,5 / 1500 = 9,55 Н·м.
+9550 · 1.5 / 1500 = 9.55 N·m.
+
+Найти скрытые отказы
+Find hidden failures
+
+Продлить гарантию
+Extend the warranty
+
+Настроить ПИД
+Tune the PID
+
+Ваш ответ
+Your answer
+
+Правильный ответ
+Right answer
+
+<b>Общие вопросы теста</b>
+<b>General questions of the test</b>
+
+Не документация: основы электротехники и автоматики, 12/2026
+Not a document: the basics of electrics and automation, 12/2026
+
+Числа сигналов, сетей, Ex, IP и клапанов те же, что в разделах приложения. Уровни SIL и SL, STO, характеристики B и C сверены по открытым обзорам изготовителей, с текстами стандартов не сверены. Категории останова сверены по тексту IEC 60204-1 издания 2005 года.
+The numbers of signals, networks, Ex, IP and valves are the same as in the sections of the app. The levels SIL and SL, STO and the characteristics B and C were checked against open overviews of manufacturers, not against the texts of the standards. The stop categories were checked against the text of IEC 60204-1 of 2005.

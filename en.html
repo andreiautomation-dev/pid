@@ -1874,7 +1874,11 @@ select.usel {
   min-height: 2.6rem;
   border-radius: 5px;
   background: var(--soft);
-  font: 600 1.25rem var(--f-mono);
+  font: 600 min(1.25rem, 5.4vw) var(--f-mono);
+}
+/* A number too long for its place goes on in the next line */
+output {
+  overflow-wrap: anywhere;
 }
 /* The consumers of a supply: name, number, current */
 .loads {
@@ -2692,7 +2696,8 @@ select.usel {
 #exSet .seg {
   margin-bottom: 16px;
 }
-#exSet .btn {
+#exSet .btn,
+[data-answer] {
   width: 100%;
   min-height: 44px;
 }
@@ -2709,6 +2714,34 @@ select.usel {
 }
 #exWork .acc-body {
   padding-inline: 14px;
+}
+/* A question with four answers */
+#exWork .choices {
+  grid-template-columns: 1fr;
+  margin: 14px 0;
+}
+#exWork [data-pick] {
+  min-height: 48px;
+  place-items: center;
+  text-align: center;
+}
+/* The grade of a test: a failed one is a solid red field */
+.grade {
+  margin: 10px 0 14px;
+  padding: 12px;
+  border: 2px solid var(--good);
+  border-radius: 6px;
+  color: var(--good);
+  text-align: center;
+}
+.grade b {
+  display: block;
+  font-size: 1.35rem;
+}
+.grade.bad {
+  border-color: var(--bad);
+  background: var(--bad);
+  color: var(--card);
 }
 #exWork .outs + .outs {
   margin-top: 12px;
@@ -6459,6 +6492,7 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
   <div class="card slim">
     <h3>Following letters</h3>
     <ul class="errs" id="kpNext"></ul>
+    <p class="note">The letters are from a textbook and reference tables, not checked against the text of the standard.</p>
   </div>
 </section>
 <section id="ip" data-view="ip" hidden>
@@ -6665,8 +6699,6 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
   <div class="card" id="exSet">
     <h3 id="exN">Questions</h3>
     <div class="seg" role="group" aria-labelledby="exN"><button type="button" data-n="5">5</button><button type="button" data-n="10">10</button><button type="button" data-n="20">20</button><button type="button" data-n="30">30</button></div>
-    <h3 id="exH">Hints</h3>
-    <div class="seg" role="group" aria-labelledby="exH"><button type="button" data-hints="0">Without hints</button><button type="button" data-hints="1">With hints</button></div>
     <button class="btn primary" type="button" data-start>Start the test</button>
   </div>
   <div class="result" id="exWork"></div>
@@ -6791,6 +6823,8 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
   <div class="card">
     <h3>Trainer</h3>
     <ul class="docs">
+      <li><b>General questions of the test</b><span>Not a document: the basics of electrics and automation, 12/2026</span>
+        <p>The numbers of signals, networks, Ex, IP and valves are the same as in the sections of the app. The levels SIL and SL, STO and the characteristics B and C were checked against open overviews of manufacturers, not against the texts of the standards. The stop categories were checked against the text of IEC 60204-1 of 2005.</p></li>
       <li><b>PROFIBUS OLM V4.0</b><span>Operating Instructions, 07/2008, A2B00065774O, <a href="https://support.industry.siemens.com/cs/ww/en/view/24164176" target="_blank" rel="noopener">SIOS 24164176</a></span>
         <p>Table 5-1: LEDs SYSTEM and CH1–CH3.</p></li>
       <li><b>ET 200M</b><span>Operating Instructions, 04/2022, EWA-4NEB7806006-09, <a href="https://support.industry.siemens.com/cs/ww/en/view/1142798" target="_blank" rel="noopener">SIOS 1142798</a></span>
@@ -6921,7 +6955,7 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
       <li><b>Control Valve Handbook</b><span>Emerson, Sixth Edition, 08/2023, D101881X012, <a href="https://www.emerson.com/documents/automation/control-valve-handbook-en-3661206.pdf" target="_blank" rel="noopener">emerson.com</a></span>
         <p>5.7–5.9: Cv by IEC 60534-2-1, Kv = 0.865 · Cv, expansion factor Y, choked pressure drop and xT. 13.3–13.5: molar mass and ratio of specific heats of the gases. 5.9.5: sizing for steam, ratio of specific heats 1.33. A valve without reducers, turbulent flow, an ideal gas.</p></li>
       <li><b>ISO 5167-2, Orifice plates</b><span>equations of edition 1, 2003, checked 12/2026, <a href="https://fluids.readthedocs.io/fluids.flow_meter.html" target="_blank" rel="noopener">fluids.readthedocs.io</a></span>
-        <p>Orifice plate: the Reader-Harris/Gallagher discharge coefficient, the expansibility factor, limits of D, d, β and Re. The standard itself is not free and was not checked, the equations are from the documentation of the fluids library, its example agrees.</p></li>
+        <p>Orifice: the Reader-Harris/Gallagher coefficient of discharge, the expansibility factor, the limits of D, d, β and Re. The equations and the limits were checked against the open text of a national standard that repeats the edition of 2003, the factor 0.011 for pipes below 71.12 mm is from the description of the fluids library, its example agrees.</p></li>
       <li><b>Darcy friction factor</b><span>documentation of the fluids library, checked 12/2026, <a href="https://fluids.readthedocs.io/fluids.friction.html" target="_blank" rel="noopener">fluids.readthedocs.io</a></span>
         <p>Pressure loss in a pipe: Darcy–Weisbach and Colebrook–White, λ = 64/Re below Re 2300. The example of the library agrees.</p></li>
       <li><b>Low voltage general purpose motors</b><span>ABB, catalogue GB, 12/2004</span>
@@ -7021,8 +7055,8 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
         <p>Table 1: colour codes. Clause 5: several colours on one core, in one cable and alternating.</p></li>
       <li><b>Electrical installations design, selection and installation of equipment</b><span>IECEx International Conference, thuba Ltd., 2024, <a href="https://www.iecex.com/dmsdocument/4423/" target="_blank" rel="noopener">iecex.com</a></span>
         <p>An intrinsically safe cable that is identified by a colour is light blue: a requirement of IEC 60079-14.</p></li>
-      <li><b>IEC 60204-1, Wiring practices</b><span>GT Engineering, a summary of clause 13.2.4, checked 12/2026</span>
-        <p>Colours of the circuits of a machine, a recommendation. The text of the standard itself was not checked, it has to be bought.</p></li>
+      <li><b>IEC 60204-1, Electrical equipment of machines</b><span>clause 13.2.4, edition 5, 2005, checked 12/2026</span>
+        <p>Colours of the circuits of a machine. Checked against the open text of a national standard that repeats the edition of 2005. Edition 6, 2016, has the same colours, but as a recommendation: by the overviews of IDEC and GT Engineering.</p></li>
     </ul>
   </div>
   <div class="card">
@@ -7052,7 +7086,7 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
   <div class="card">
     <h3>Instrument tags</h3>
     <ul class="docs">
-      <li><b>IEC 62424, Representation of process control engineering</b><span>the table of letters for PCE, the edition in force is of 2016</span>
+      <li><b>IEC 62424, Representation of process control engineering</b><span>the letter tables for PCE, edition 2, 2016</span>
         <p>The text of the standard is sold and was not checked. The letters are from the textbook Prozessleittechnik in Chemieanlagen (Europa-Lehrmittel, 2015, section 5.4) and the help of WSCAD P+I. Letters on which the sources differ are left out.</p></li>
       <li><b>ANSI/ISA-S5.1-1984 (R1992), Instrumentation Symbols and Identification</b><span>the letters by the table of Control Engineering, 08/2000</span>
         <p>The modifier Z for a safety system came with ISA-5.1-2009. The texts of 2009 and later are sold and were not checked.</p></li>
@@ -8137,7 +8171,7 @@ textarea {
       <button class="switch" id="awake" type="button" role="switch" aria-checked="false" aria-labelledby="awakeT"></button>
     </div>
     <div class="m-item m-line">
-      <span>Commissioning Tool<small>Version 1.56 (29.12.2026)</small><small id="updateMsg" role="status"></small></span>
+      <span>Commissioning Tool<small>Version 1.57 (29.12.2026)</small><small id="updateMsg" role="status"></small></span>
       <button class="btn" id="update" type="button" hidden>Check</button>
     </div>
     <div class="m-item">
@@ -9450,7 +9484,8 @@ window.pidApp = (() => {
   /* The fields are text: a numeric field of the browser drops the comma when its language is English, 5,5 became 55 */
   const toNum = (s) => {
     const t = s.replace(/\s/g, '').replace(',', '.').replace('−', '-');
-    return /^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/i.test(t) ? Number(t) : NaN;
+    const x = /^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/i.test(t) ? Number(t) : NaN;
+    return Math.abs(x) < 1e15 ? x : NaN; /* no plant has more, and larger ones overflow in the formulas */
   };
   const num = (id) => toNum($(id).value);
   const put = (id, x) => {
@@ -16716,7 +16751,7 @@ const ERRORS = {
       if (good) $(id).removeAttribute('aria-invalid');
       else $(id).setAttribute('aria-invalid', 'true');
     $('ntWd').textContent = okUpd && okMiss ? String(t).replace('.', app.dec) : '—';
-    const need = Math.floor(200 / upd + 1e-9) + 1;
+    const need = okUpd ? Math.floor(200 / upd + 1e-9) + 1 : NaN;
     $('ntMrp').textContent = need < 256 ? String(need) : '—';
     app.pill(
       'ntWd',
@@ -30229,7 +30264,7 @@ function scheme(c, { id, run }, said) {
 }
 
 /* ---------- the situation ---------- */
-/* q: a situation and its run. missed: the wrong answer of a test without hints */
+/* q: a situation and its run. missed: the wrong answer of a test */
 const proved = ({ id, run }) => run.did.some((k) => CASES[id].faults[run.f].proof.includes(k));
 const spent = ({ id, run }) => minutes(CASES[id], run.did) + WRONG * run.wrong.length;
 const slips = ({ id, run }) => run.did.filter((k) => CASES[id].checks[k].risk).length + run.wrong.length;
@@ -30261,9 +30296,10 @@ function review(q) {
   );
 }
 /* The situation with its scheme, results and answers, or with the review when it is over; end: the buttons under the review.
-   blind: a test without hints, so no theory and no word about mistakes */
-function sheet(q, end, blind) {
-  const { id, run } = q,
+   Without them it is a question of a test: no theory and no word about mistakes */
+function sheet(q, end) {
+  const blind = !end,
+    { id, run } = q,
     c = CASES[id],
     f = c.faults[run.f],
     said = (k) => f.find[k] ?? c.checks[k].ok,
@@ -30404,52 +30440,756 @@ try {
   if (q) Object.assign(tr, q);
 } catch (e) {}
 show();
-/* Test: a number of random situations in a row and the statistics after the last one. Stands after train.js in the same block.
-   With hints a question goes as in the training; without them one answer, right or wrong, leads to the next question */
-const EKEY = 'pid-exam';
-/* list: the questions { id, run }, i: the one that is asked, list.length when the test is over */
-let ex = { n: 10, hints: false, list: [], i: 0 };
+/* Test: general questions of automation by topics. [question, [the right answer, three wrong ones], why].
+   New ones go to the end of a topic: a test in the memory keeps the numbers */
+const QUIZ = {
+  sig: [
+    [
+      'A 4–20 mA transmitter, range 0–100 °C. The signal is 12 mA. What is the temperature?',
+      ['50 °C', '48 °C', '60 °C', '75 °C'],
+      '(12 − 4) / 16 = 0.5, which is half of the range.',
+    ],
+    [
+      'Which code of an S7 analog input is 100 % of the range?',
+      ['27648', '32767', '20000', '4095'],
+      'The rated range is 0–27648. Above it there is a reserve up to 32511, then overflow.',
+    ],
+    [
+      'Why does a current signal start at 4 mA and not at zero?',
+      ['A break shows: the current is below 4 mA', 'The cable heats up less', 'The ADC works faster', 'The signal goes further through the air'],
+      'The zero of the range differs from a break, and a two-wire transmitter has enough current to live on.',
+    ],
+    ['What is the resistance of a Pt100 at 0 °C?', ['100 ohm', '0 ohm', '138.5 ohm', '1000 ohm'], 'A Pt100 at 100 °C has 138.5 ohm.'],
+    [
+      'Why is a Pt100 connected with three or four wires?',
+      [
+        'To remove the effect of the wire resistance',
+        'To raise the current through the sensor',
+        'To measure the temperature at two points',
+        'To protect the sensor from lightning',
+      ],
+      'With two wires their resistance adds to the sensor and the reading is too high.',
+    ],
+    [
+      'What does the voltage of a thermocouple depend on?',
+      [
+        'On the temperature difference of the hot and the cold junction',
+        'Only on the temperature of the hot junction',
+        'On the length of the wires',
+        'On the supply current of the sensor',
+      ],
+      'That is why the temperature of the cold junction is measured and taken into account: this is the compensation.',
+    ],
+    [
+      'Which cable extends a type K thermocouple?',
+      ['Cable for a type K thermocouple', 'Ordinary copper cable', 'Coaxial cable', 'Cable for a type J thermocouple'],
+      'Another metal makes an extra junction where it is connected, and an error appears.',
+    ],
+    [
+      'The differential pressure of an orifice became 4 times higher. How did the flow change?',
+      ['It became 2 times higher', 'It became 4 times higher', 'It became 16 times higher', 'It did not change'],
+      'The flow is proportional to the square root of the differential pressure.',
+    ],
+    [
+      'Which column of water makes a pressure of 1 bar?',
+      ['About 10 m', 'About 1 m', 'About 100 m', 'About 5 m'],
+      '100000 Pa / (1000 kg/m³ · 9.81 m/s²) = 10.2 m.',
+    ],
+    [
+      'Which current of a 4–20 mA transmitter means a failure by NAMUR NE 43?',
+      ['3.6 mA', '4.0 mA', '12.0 mA', '20.0 mA'],
+      'Failure: 3.6 mA and below or 21 mA and above.',
+    ],
+    [
+      'How does HART carry its data?',
+      ['By a frequency signal on top of 4–20 mA', 'Over a separate pair of wires', 'By changing the supply voltage', 'Only by radio'],
+      'The mean current of the frequency signal is zero, so it does not disturb the measurement.',
+    ],
+    [
+      'What does a PNP, NO sensor do when it sees an object?',
+      ['It switches its output to plus', 'It switches its output to minus', 'It switches off its own supply', 'It gives 4–20 mA'],
+      'An NPN one connects the output to minus.',
+    ],
+    [
+      'What does an inductive sensor react to?',
+      ['Metal', 'Any liquid', 'Glass', 'Light'],
+      'Metal damps its high-frequency field. A capacitive sensor sees non-metals.',
+    ],
+    [
+      'Where does a two-wire 4–20 mA transmitter get its supply?',
+      ['From the same pair that carries the signal', 'From a separate pair', 'From a built-in battery', 'It needs no supply'],
+      'That is why the transmitter itself must manage with less than 4 mA.',
+    ],
+    [
+      'A transmitter of 0–10 bar, the error is 0.5 % of the range. How much is it in bar?',
+      ['0.05 bar', '0.5 bar', '0.005 bar', '0.1 bar'],
+      '10 · 0.5 / 100 = 0.05 bar, the same over the whole range.',
+    ],
+    [
+      'How does a radar level transmitter find the level?',
+      ['By the reflection of microwaves', 'By the pressure of the liquid column', 'By the mass of the vessel', 'By the temperature of the wall'],
+      'The travel time of the signal there and back gives the distance to the surface.',
+    ],
+    [
+      'Which medium does a magnetic flowmeter need?',
+      ['A conductive liquid', 'A dry gas', 'Oil', 'Steam'],
+      'It measures the voltage induced in a moving conductive liquid.',
+    ],
+    [
+      'What does a Coriolis flowmeter measure directly?',
+      ['Mass flow', 'Volume flow', 'Differential pressure', 'Level'],
+      'The tubes vibrate, and the phase shift between their ends is proportional to the mass flow.',
+    ],
+    [
+      'A gauge shows 3 bar of gauge pressure. How much is it absolute at sea level?',
+      ['About 4 bar', 'About 3 bar', 'About 2 bar', 'About 30 bar'],
+      'The pressure of the atmosphere is added, 1.013 bar.',
+    ],
+  ],
+  elec: [
+    ['A load of 120 W at 24 V DC. What is the current?', ['5 A', '2.5 A', '10 A', '0.2 A'], '120 / 24 = 5 A.'],
+    [
+      'The cable became twice as long, the current is the same. What happens to the voltage drop?',
+      ['It becomes 2 times higher', 'It does not change', 'It becomes 2 times lower', 'It becomes 4 times higher'],
+      'The resistance of a wire is proportional to its length.',
+    ],
+    [
+      'The cross-section of a core was raised from 0.75 to 1.5 mm². What happens to its resistance?',
+      ['It becomes 2 times lower', 'It becomes 2 times higher', 'It becomes 4 times lower', 'It does not change'],
+      'The resistance is inversely proportional to the cross-section.',
+    ],
+    ['A relay coil for 24 V DC with a resistance of 480 ohm. What is the current?', ['50 mA', '20 mA', '5 mA', '200 mA'], '24 / 480 = 0.05 A.'],
+    [
+      'Why is a diode put across the coil of a DC relay?',
+      ['To absorb the voltage surge at switch-off', 'To make it switch on faster', 'To lower the holding current', 'To feed the coil from an AC mains'],
+      'Without it the surge can destroy the output of the module. With a diode the relay releases more slowly.',
+    ],
+    [
+      'What colour is the protective conductor PE?',
+      ['Green-yellow', 'Blue', 'Black', 'Red'],
+      'No other conductor may be marked with this combination.',
+    ],
+    [
+      'Which conductor is marked blue by IEC?',
+      ['Neutral N', 'Phase L1', 'Protective PE', 'Plus 24 V'],
+      'In DC circuits blue marks the mid-point conductor M.',
+    ],
+    [
+      'What does selectivity of protection mean?',
+      [
+        'Only the breaker nearest to the fault trips',
+        'All breakers trip at once',
+        'The main breaker always trips',
+        'The breaker switches on again by itself',
+      ],
+      'The other circuits stay in operation.',
+    ],
+    [
+      'What does a residual current device react to?',
+      ['Leakage current', 'Overload', 'Low voltage', 'Loss of a phase'],
+      'It compares the currents of the outgoing and the return wires: the difference flows to earth.',
+    ],
+    [
+      'Why are two power supplies connected through a redundancy module?',
+      ['The failure of one does not pull down the other', 'The voltage becomes twice as high', 'The ripple disappears', 'The minus becomes earthed'],
+      'Diodes or transistors separate the faulty unit from the common bus.',
+    ],
+    [
+      'How is the screen of a PROFIBUS cable usually connected?',
+      ['To earth at both ends', 'To the minus of 24 V', 'To wire A', 'It is left free'],
+      'This way the screen works against high-frequency interference. The potentials of the ends must be equalized.',
+    ],
+    [
+      'Two resistors of 500 ohm each are in parallel. What is the total resistance?',
+      ['250 ohm', '500 ohm', '1000 ohm', '125 ohm'],
+      'Two equal resistors in parallel have half the resistance of one.',
+    ],
+    ['A heater of 2.3 kW at 230 V AC. What is the current?', ['10 A', '23 A', '5 A', '1 A'], '2300 / 230 = 10 A, a heater has cos φ = 1.'],
+    [
+      'There are 400 V between phases. How much is there between a phase and neutral?',
+      ['About 230 V', 'About 400 V', 'About 690 V', 'About 115 V'],
+      '400 / √3 = 231 V.',
+    ],
+    [
+      'How does a breaker with characteristic C differ from B?',
+      ['It withstands a higher inrush current', 'It trips at a lower current', 'It does not protect against overload', 'It is only for DC'],
+      'Instantaneous tripping: B at 3–5 times the rated current, C at 5–10.',
+    ],
+    [
+      'What does galvanic isolation of a signal give?',
+      ['There is no electrical connection between the circuits', 'The signal becomes stronger', 'The signal becomes digital', 'The cable needs no screen'],
+      'A difference of earth potentials makes no current in the signal wires.',
+    ],
+    [
+      'The supply is 24 V, the transmitter needs 10.5 V, the current is up to 22 mA. Which load is allowed?',
+      ['About 610 ohm', 'About 1090 ohm', 'About 480 ohm', 'About 50 ohm'],
+      '(24 − 10.5) / 0.022 = 614 ohm, the wires included.',
+    ],
+    [
+      'How does a PELV circuit differ from SELV?',
+      ['PELV may be earthed', 'PELV is not separated from the mains', 'PELV is only AC', 'PELV has 230 V'],
+      'Both have extra-low voltage and are safely separated from the mains.',
+    ],
+  ],
+  cpu: [
+    ['How many bits are in a WORD?', ['16', '8', '32', '64'], 'BYTE has 8 bits, WORD 16, DWORD 32, LWORD 64.'],
+    [
+      'What is the largest number an INT holds?',
+      ['32767', '32768', '65535', '27648'],
+      'INT is signed: from −32768 to 32767. Add one, and the number becomes negative.',
+    ],
+    ['How many bytes does a REAL take?', ['4', '2', '8', '1'], 'REAL is 32 bits by IEEE 754, LREAL is 64 bits.'],
+    ['What is 16#FF?', ['255', '256', '127', '1515'], '15 · 16 + 15 = 255.'],
+    [
+      'When does a PLC update the process image of the inputs for OB 1?',
+      ['Once per cycle, before the program', 'At every access to an input', 'Only at startup', 'When an input has changed'],
+      'That is why an input does not change within one cycle.',
+    ],
+    [
+      'Where is a PID controller called?',
+      ['In a cyclic interrupt OB', 'In OB 1 without a timer', 'In a startup OB', 'In a diagnostic OB'],
+      'The controller needs a constant call period: I and D depend on it.',
+    ],
+    [
+      'The cycle time of an S7-1500 is exceeded and OB 80 is not loaded. What happens?',
+      ['The CPU goes to STOP', 'Nothing, only an entry in the buffer', 'The CPU erases the program', 'OB 1 becomes shorter'],
+      'With OB 80 the first excess stays an entry in the diagnostic buffer.',
+    ],
+    [
+      'How does an FB differ from an FC?',
+      ['An FB keeps its data in an instance DB', 'An FB can be called only once', 'An FC takes no parameters', 'An FC is written only in LAD'],
+      'An FC has no memory between calls.',
+    ],
+    [
+      'What does the timer TON do?',
+      ['It delays switching on', 'It delays switching off', 'It gives a pulse of a set length', 'It counts pulses'],
+      'TOF delays switching off, TP gives a pulse.',
+    ],
+    [
+      'What does R_TRIG give when its input goes from 0 to 1?',
+      ['A one for one call', 'A one while the input is 1', 'A one for 1 second', 'A zero for one call'],
+      'This way an instruction runs once and not in every cycle.',
+    ],
+    [
+      'TIA Portal: S and R1 of the flip-flop SR are both one. What is at the output Q?',
+      ['0', '1', 'The former value', '0 and 1 in turn'],
+      'The input with the digit 1 has priority: in SR it is reset, in RS it is set.',
+    ],
+    ['What is 7 / 2 if both numbers are INT?', ['3', '3,5', '4', '1'], 'The fraction is dropped. MOD gives the remainder 1.'],
+    [
+      'In which order does an S7-400 keep the bytes of a word?',
+      ['High byte first', 'Low byte first', 'TIA Portal chooses the order', 'The order depends on the data type'],
+      'A PC with an x86 processor has the reverse order, so bytes are swapped in an exchange.',
+    ],
+    [
+      'Which bytes does MW10 take?',
+      ['MB10 and MB11', 'MB9 and MB10', 'Only MB10', 'MB20 and MB21'],
+      'MW11 already overlaps MW10, so words are taken from even addresses.',
+    ],
+    ['Which of these addresses exists?', ['%I0.7', '%I0.8', '%I1.9', '%I7.12'], 'The bits of a byte are numbered from 0 to 7.'],
+    [
+      'How is a variable in an optimized DB accessed?',
+      ['By its name', 'By its offset in bytes', 'By its row number', 'By its bit number in the DB'],
+      'It has no absolute addresses, the CPU chooses the place in the memory.',
+    ],
+    [
+      'How does Force differ from Modify?',
+      [
+        'The program cannot change the value',
+        'Force works for one cycle only',
+        'Force works without a connection to the CPU',
+        'Force changes the program itself',
+      ],
+      'Force stays when the programming device is disconnected, so it must be removed.',
+    ],
+    ['What is 17 MOD 5?', ['2', '3', '5', '12'], '17 = 3 · 5 + 2.'],
+    [
+      'A Stop button with an NC contact. What is at the PLC input while it is not pressed?',
+      ['1', '0', 'Pulses', 'It depends on the cycle time'],
+      'If the wire breaks, the input also becomes 0 and the machine stops.',
+    ],
+  ],
+  net: [
+    [
+      'How many addresses for devices are in a network with the mask 255.255.255.0?',
+      ['254', '256', '255', '128'],
+      'The first address is the network itself, the last one is for broadcast.',
+    ],
+    [
+      'What is the mask of a /26 network?',
+      ['255.255.255.192', '255.255.255.224', '255.255.255.128', '255.255.255.240'],
+      '26 ones: 24 in the first three numbers and 2 in the last one, 128 + 64 = 192.',
+    ],
+    [
+      'By what does an IO controller find a PROFINET device?',
+      ['By its device name', 'By its serial number', 'By its port number', 'By its PROFIBUS address'],
+      'The controller assigns the IP address itself when it has found the name.',
+    ],
+    [
+      'Where are the terminators of PROFIBUS DP switched on?',
+      ['At both ends of the segment', 'Only at the master', 'At every device', 'In the middle of the segment'],
+      'A terminator needs a 5 V supply from its device, so the last device is not switched off.',
+    ],
+    [
+      'What is the highest speed of PROFIBUS DP?',
+      ['12 Mbit/s', '1.5 Mbit/s', '100 Mbit/s', '187.5 kbit/s'],
+      'At 12 Mbit/s a segment is not longer than 100 m.',
+    ],
+    [
+      'How many nodes does one RS-485 segment of PROFIBUS allow without a repeater?',
+      ['32', '126', '64', '247'],
+      'A repeater counts as a node itself. The whole network has more addresses.',
+    ],
+    [
+      'How does RS-485 carry a signal?',
+      ['By the voltage difference of two wires', 'By a voltage against earth', 'By a current of 4–20 mA', 'By light'],
+      'Interference acts on both wires alike, and the difference hardly changes.',
+    ],
+    [
+      'Which Modbus function code reads Holding Registers?',
+      ['03', '01', '06', '16'],
+      '01 reads Coils, 06 writes one register, 16 writes several.',
+    ],
+    ['Which TCP port does Modbus TCP use?', ['502', '102', '80', '161'], 'Port 102 is used by S7 communication.'],
+    [
+      'What does an MRP ring give?',
+      ['The connection survives one break', 'Twice the speed', 'The data are encrypted', 'The devices get their supply'],
+      'The ring reconfigures within 200 ms, the watchdog has to be longer.',
+    ],
+    [
+      'Where does a switch send a frame for a MAC address it knows?',
+      ['Only to the port of the receiver', 'To all ports', 'To the port with less load', 'Back to the sender'],
+      'Broadcast and frames for unknown addresses go to all ports.',
+    ],
+    ['How many bits are in a MAC address?', ['48', '32', '128', '64'], 'Six bytes. An IPv4 address has four, 32 bits.'],
+    [
+      'What is the greatest length of a copper Ethernet line between two devices?',
+      ['100 m', '10 m', '500 m', '1200 m'],
+      'Beyond that a switch or fibre optics is used.',
+    ],
+    [
+      'What does the command ping check?',
+      ['Whether a node answers at its IP', 'Whether the PROFINET name is right', 'Whether the PLC program runs', 'Whether the cable screen is intact'],
+      'An answer to a ping does not yet mean that the data exchange is set up.',
+    ],
+    [
+      'How many devices are connected to one port of an IO-Link master?',
+      ['One device', 'Two', 'Eight', 'Thirty-two'],
+      'IO-Link is a point-to-point connection, not a bus.',
+    ],
+    [
+      'Two devices have got the same IP address. What happens?',
+      ['The connection to them is lost or interrupted', 'The speed of the network doubles', 'The switch changes one address itself', 'Nothing changes'],
+      'The packets reach now one, now the other.',
+    ],
+    [
+      'When do two nodes need a router to communicate?',
+      ['They are in different subnets', 'The cable is longer than 10 m', 'They have different makers', 'There are more than ten nodes'],
+      'In one subnet the nodes exchange data directly.',
+    ],
+    [
+      'What is the characteristic impedance of a PROFIBUS type A cable?',
+      ['150 ohm', '50 ohm', '75 ohm', '600 ohm'],
+      'The tolerance is 135–165 ohm. Another cable causes reflections of the signal.',
+    ],
+  ],
+  loop: [
+    [
+      'Which PID term removes the steady-state error?',
+      ['Integral', 'Proportional', 'Derivative', 'PV filter'],
+      'It changes the output until the error is zero.',
+    ],
+    [
+      'What does the derivative term act on?',
+      ['The rate of change', 'The size of the error', 'The accumulated error', 'The air pressure of the valve'],
+      'That is why it amplifies measuring noise and needs a filter.',
+    ],
+    ['The proportional band is 50 %. What Kp is it?', ['2', '0,5', '5', '50'], 'Kp = 100 / PB = 100 / 50.'],
+    [
+      'What is integral windup?',
+      [
+        'The integral grows although the output is at its limit',
+        'The integral is reset in every cycle',
+        'The output repeats the noise of the sensor',
+        'The controller changes Kp itself',
+      ],
+      'After that the controller stays at the limit for long. The integral is stopped at the limit.',
+    ],
+    [
+      'Kp was raised too much. What will most likely happen?',
+      ['The loop starts to oscillate', 'The loop becomes slower', 'The output freezes', 'A steady-state error appears'],
+      'The stability margin falls as the gain grows.',
+    ],
+    [
+      'The integral time Ti was reduced. How does the integral action change?',
+      ['It becomes stronger', 'It becomes weaker', 'It does not change', 'It switches off'],
+      'Ti stands in the denominator: Kp / Ti.',
+    ],
+    [
+      'What should the inner loop of a cascade be like?',
+      ['Faster than the outer one', 'Slower than the outer one', 'Of the same speed', 'Always in Manual'],
+      'Then it removes a disturbance before the outer loop feels it.',
+    ],
+    [
+      'What is the dead time of a process?',
+      ['The time until PV starts to react', 'The time to 63 % of the change', 'The call period of the controller', 'The full stroke time of the valve'],
+      'The longer the dead time against the time constant, the harder the loop.',
+    ],
+    [
+      'A first-order process. Which part of the change is done in one time constant T?',
+      ['About 63 %', 'About 50 %', 'About 95 %', '100 %'],
+      '1 − 1/e = 0.632. In 3 T about 95 % is done.',
+    ],
+    [
+      'What does the Kv of a valve show?',
+      ['The water flow in m³/h at a drop of 1 bar', 'The seat diameter in mm', 'The highest pressure in bar', 'The stroke time in seconds'],
+      'Kvs is the Kv of the fully open valve.',
+    ],
+    ['The valve has Kv 10, the drop is 4 bar. What is the water flow?', ['20 m³/h', '40 m³/h', '10 m³/h', '2.5 m³/h'], 'Q = Kv · √Δp = 10 · √4.'],
+    [
+      'Air opens the valve, a spring closes it. What happens when the air is lost?',
+      ['The valve closes', 'The valve opens', 'The valve stays where it is', 'The valve opens halfway'],
+      'The spring sets the safe position. It is chosen by the process.',
+    ],
+    [
+      'What does an equal percentage valve characteristic give?',
+      [
+        'Equal travel changes the flow by an equal percentage',
+        'Equal travel changes the flow by equal m³/h',
+        'Full flow already at 20 % of travel',
+        'The flow does not depend on the travel',
+      ],
+      'The percentage is of the current flow. This is at a constant drop across the valve.',
+    ],
+    [
+      'What does a positioner do?',
+      ['It brings the stem to the set position', 'It measures the flow through the valve', 'It changes the Kv of the seat', 'It cleans the air'],
+      'It compares the setpoint with the stem position and changes the air pressure.',
+    ],
+    [
+      'The valve sticks, the flow loop is in Auto. What does the trend show?',
+      ['The output like a saw, the flow in steps', 'Both lines are flat', 'Only fast small noise', 'The flow slowly drifts up'],
+      'The integral builds up the output until the stem breaks loose.',
+    ],
+    [
+      'Steam heating, PV is below SP. Where should the output to the steam valve go?',
+      ['Up', 'Down', 'Straight to 0 %', 'It should stay'],
+      'This is reverse action: PV falls, the output rises.',
+    ],
+    [
+      'What does feedforward give?',
+      ['A reaction to a disturbance before PV changes', 'Protection against a sensor break', 'Less measuring noise', 'Operation without a controller'],
+      'The disturbance has to be measured for this. The rest of the error is removed by the ordinary controller.',
+    ],
+    [
+      'What does a bumpless transfer from Manual to Auto mean?',
+      ['The output does not jump', 'PV equals SP at once', 'The valve closes', 'The integral is off'],
+      'Before the transfer the integral is matched to the current output.',
+    ],
+  ],
+  mot: [
+    [
+      'A motor with 4 poles at 50 Hz. What is the synchronous speed?',
+      ['1500 rpm', '3000 rpm', '1000 rpm', '750 rpm'],
+      '60 · 50 / 2 pole pairs = 1500.',
+    ],
+    [
+      'What is the slip of an induction motor?',
+      ['The lag of the rotor behind the stator field', 'The slip of the belt', 'The runout of the shaft', 'The losses in the cable'],
+      'Without slip there is no current in the rotor and no torque.',
+    ],
+    [
+      'Why is the voltage lowered together with the frequency in U/f control?',
+      [
+        'To keep the magnetic flux the same',
+        'To raise the speed',
+        'To raise the cos φ of the mains',
+        'To change the direction of rotation',
+      ],
+      'At full voltage and low frequency the motor saturates and heats up.',
+    ],
+    [
+      'The speed of a centrifugal pump was halved. How many times does the power fall?',
+      ['8 times', '2 times', '4 times', '16 times'],
+      'The power is proportional to the cube of the speed if there is no static head.',
+    ],
+    [
+      'How many times is the starting current from the mains lower in star than in delta?',
+      ['3 times', '1.7 times', '2 times', '6 times'],
+      'The starting torque is lower by the same factor.',
+    ],
+    [
+      'How does a soft starter differ from a frequency converter?',
+      ['It does not control the speed in operation', 'It does not lower the starting current', 'It works only with DC', 'It changes the frequency, not the voltage'],
+      'It lowers the voltage at the start, the frequency stays that of the mains.',
+    ],
+    [
+      'How is the direction of a three-phase motor changed?',
+      ['Swap two phases', 'Shift all three phases round', 'Disconnect one phase', 'Swap PE and N'],
+      'Shifting all three round does not change the phase sequence.',
+    ],
+    [
+      'What do the PTC thermistors in a motor monitor?',
+      ['The temperature of the winding', 'The speed of the rotor', 'The vibration of the bearing', 'The leakage current'],
+      'At the trip temperature their resistance rises sharply.',
+    ],
+    [
+      'What does an absolute encoder know after its supply was off?',
+      ['Its position', 'Only the speed', 'The number of starts', 'Nothing, it needs a reference point'],
+      'An incremental one only counts pulses, so after switch-on it looks for its zero mark.',
+    ],
+    [
+      'Why is the cable from a frequency converter to the motor screened?',
+      [
+        'To reduce the interference of the pulsed voltage',
+        'To raise the power of the motor',
+        'To reduce the slip',
+        'To replace the breaker',
+      ],
+      'The screen is connected to earth with a wide clamp at both ends.',
+    ],
+    [
+      'Where does the braking energy go if there is a braking resistor?',
+      ['Into heat at the resistor', 'Back to the mains', 'Into the battery of the CPU', 'Into the field winding'],
+      'Without the resistor the DC link voltage rises and the drive trips.',
+    ],
+    [
+      'What does the drive function STO do?',
+      [
+        'It removes the torque, the shaft coasts to a stop',
+        'It brakes along a ramp and holds the shaft',
+        'It disconnects the drive from the mains',
+        'It reduces the speed to a safe one',
+      ],
+      'STO does not mean there is no voltage: for work at the motor the drive is disconnected from the mains.',
+    ],
+    [
+      'Which contactor category is for starting a squirrel-cage motor?',
+      ['AC-3', 'AC-1', 'AC-15', 'DC-13'],
+      'AC-1 is for heaters, AC-15 and DC-13 for coils and control circuits.',
+    ],
+    [
+      'What does the thermal overload relay of a motor protect against?',
+      ['Overload', 'Short circuit', 'Overvoltage', 'A wrong phase sequence'],
+      'A breaker or a fuse protects against a short circuit.',
+    ],
+    [
+      'Why do reversing contactors interlock each other?',
+      [
+        'Both on together would short two phases',
+        'To make the motor quieter',
+        'To raise the starting torque',
+        'To wear the contactors evenly',
+      ],
+      'The interlock is made by contacts and mechanically, the program alone is not enough.',
+    ],
+    ['The active power is 10 kW, cos φ = 0.8. What is the apparent power?', ['12.5 kVA', '8 kVA', '10 kVA', '18 kVA'], '10 / 0.8 = 12.5 kVA.'],
+    [
+      'A motor of 1.5 kW at 1500 rpm. What is the shaft torque?',
+      ['About 9.5 N·m', 'About 1 N·m', 'About 95 N·m', 'About 30 N·m'],
+      '9550 · 1.5 / 1500 = 9.55 N·m.',
+    ],
+  ],
+  safe: [
+    [
+      'Why does an emergency stop button have NC contacts?',
+      ['A broken wire also stops the machine', 'NC contacts are cheaper', 'The PLC reacts faster', 'To make the button light up'],
+      'A fault of the circuit leads to the safe state.',
+    ],
+    ['How many SIL levels are in IEC 61508?', ['4', '3', '5', '2'], 'SIL 4 is the strictest.'],
+    [
+      'Which PFDavg belongs to SIL 2 in low demand mode?',
+      ['from 0.001 to 0.01', 'from 0.01 to 0.1', 'from 0.0001 to 0.001', 'from 0.1 to 1'],
+      'SIL 1 is ten times worse, SIL 3 ten times better.',
+    ],
+    [
+      'What does 2oo3 voting mean?',
+      [
+        'The protection trips on two channels out of three',
+        'The protection trips on any one',
+        'All three channels are needed',
+        'Two channels are always spare',
+      ],
+      'The failure of one sensor neither stops the process nor disables the protection.',
+    ],
+    ['Which Performance Level of ISO 13849 is the highest?', ['PL e', 'PL a', 'PL c', 'PL d'], 'The levels go from a to e.'],
+    [
+      'What does the first digit 6 in IP65 mean?',
+      ['No dust gets in at all', 'Protection against water jets', 'Protection against a 6 J impact', 'It can be immersed to 6 m'],
+      'The second digit 5 is water jets.',
+    ],
+    [
+      'What does the second digit 7 in IP67 allow?',
+      ['Temporary immersion in water', 'Permanent operation under water', 'Only drops from above', 'Hot water cleaning under pressure'],
+      'Usually 1 m and 30 minutes. Permanent immersion is 8.',
+    ],
+    [
+      'A gas atmosphere occurs occasionally in normal operation. Which zone is it?',
+      ['Zone 1', 'Zone 0', 'Zone 2', 'Zone 20'],
+      'Zone 0: permanently or for long. Zone 2: rarely and briefly. Zone 20 is for dust.',
+    ],
+    [
+      'What is the highest surface temperature of class T4?',
+      ['135 °C', '200 °C', '100 °C', '85 °C'],
+      'T3 is 200 °C, T5 100 °C, T6 85 °C.',
+    ],
+    ['Which gas needs group IIC?', ['Hydrogen', 'Propane', 'Ethylene', 'Methane'], 'IIC is the strictest group, it has hydrogen and acetylene.'],
+    [
+      'What is an intrinsically safe Ex i circuit based on?',
+      [
+        'Its energy is too low to ignite',
+        'The enclosure withstands an explosion inside',
+        'The enclosure is filled with compound',
+        'Clean air is fed inside',
+      ],
+      'Ex d withstands an explosion inside, compound is Ex m, air is Ex p.',
+    ],
+    [
+      'The circuit is switched off and locked. What is done before the work starts?',
+      ['Check that there is no voltage', 'Take off the warning sign', 'Disconnect PE', 'Bridge the breaker'],
+      'The voltage tester is checked on a live circuit before and after.',
+    ],
+    [
+      'What is a zone in IEC 62443?',
+      ['Assets with common security requirements', 'One IP subnet', 'A room with servers', 'The range of Wi-Fi'],
+      'Zones are connected through conduits.',
+    ],
+    [
+      'What does SL 1 of IEC 62443 protect against?',
+      ['Casual or accidental violations', 'Attacks with large resources', 'Fire', 'Loss of supply'],
+      'SL 2–4 are for intentional violations, more sophisticated with each level.',
+    ],
+    [
+      'What is the safer way to connect to a PLC remotely?',
+      [
+        'Through a VPN with personal accounts',
+        'Through port 102 forwarded to the internet',
+        'Through open Wi-Fi',
+        'Through one password shared by all',
+      ],
+      'This shows who connected and when, and the PLC itself cannot be reached from the internet.',
+    ],
+    [
+      'An F-module found a channel error. What does it do?',
+      ['It passivates the channel: the value becomes safe', 'It keeps the last value', 'It switches on all outputs', 'It erases the program of the F-CPU'],
+      'After the repair the channel returns by an acknowledgement, reintegration.',
+    ],
+    [
+      'What happens in a category 0 stop of IEC 60204-1?',
+      [
+        'The drives lose power at once',
+        'The drive brakes, then the power is removed',
+        'The drive brakes, the power stays',
+        'The machine stops at the end of its cycle',
+      ],
+      'Braking before the power is removed is category 1, braking with the power kept is category 2.',
+    ],
+    [
+      'Why is a proof test of a protection done?',
+      ['Find hidden failures', 'Extend the warranty', 'Tune the PID', 'Update the firmware'],
+      'A protection trips rarely, and its failure does not show itself.',
+    ],
+    [
+      'A gas detector shows 20 % LEL. What does it mean?',
+      ['One fifth of the lower explosive limit', '20 % of gas in the air', '20 % of oxygen in the air', 'The device is 20 % healthy'],
+      'For methane 100 % LEL is 4.4 % in the air by IEC 60079-20-1.',
+    ],
+  ],
+};
+/* Test: general questions and random situations of the training, half and half, and the statistics after the last one.
+   Stands after train.js and quiz_data.js in the same block.
+   There are no hints: one answer, right or wrong, leads to the next question */
+const EKEY = 'pid-exam',
+  PASS = 75; /* % */
+/* list: the situations { id, run } and the questions { topic, k, order, pick, over }: order = the places of the answers, pick = the chosen one.
+   i: the one that is asked, list.length when the test is over */
+let ex = { n: 10, list: [], i: 0 };
 const mixed = (l) =>
   l
     .map((x) => [Math.random(), x])
     .sort((a, b) => a[0] - b[0])
     .map((x) => x[1]);
 
-/* One situation of every topic in turn, so a test covers as many topics as it can */
+const NAMES = { elec: 'Electrics', mot: 'Motors', safe: 'Safety' };
+for (const t in TOPICS) NAMES[t] = TOPICS[t].name;
+const topicOf = (q) => q.topic || CASES[q.id].topic;
+
+/* One of every row in turn, so a test covers as many topics as it can */
+function some(rows, n) {
+  const l = mixed(rows).map(mixed),
+    turns = Math.max(...l.map((r) => r.length));
+  return Array.from({ length: turns }, (_, k) => l.map((r) => r[k]).filter(Boolean))
+    .flat()
+    .slice(0, n);
+}
 function drawn(n) {
-  const rows = mixed(Object.keys(TOPICS)).map((t) => mixed(Object.keys(CASES).filter((id) => CASES[id].topic === t))),
-    turns = Math.max(...rows.map((r) => r.length)),
-    ids = Array.from({ length: turns }, (_, k) => rows.map((r) => r[k]).filter(Boolean)).flat();
-  return mixed(ids.slice(0, n)).map((id) => ({ id, run: fresh(mixed(Object.keys(CASES[id].faults))[0]) }));
+  const half = Math.ceil(n / 2),
+    asked = Object.keys(QUIZ).map((topic) => QUIZ[topic].map((_, k) => ({ topic, k, order: mixed([0, 1, 2, 3]) }))),
+    cases = Object.keys(TOPICS).map((t) =>
+      Object.keys(CASES)
+        .filter((id) => CASES[id].topic === t)
+        .map((id) => ({ id, run: fresh(mixed(Object.keys(CASES[id].faults))[0]) })),
+    );
+  return mixed([...some(asked, half), ...some(cases, n - half)]);
+}
+
+/* A general question. The right answer is the first one of the data */
+const reading = (q, k) => text(QUIZ[q.topic][q.k][1][k].replace(/^(\d+),(\d+)$/, `$1${window.pidApp.dec}$2`));
+const name = (q) => (q.topic ? QUIZ[q.topic][q.k][0] : CASES[q.id].name),
+  right = (q) => (q.topic ? !!q.over && q.pick === 0 : q.run.over && !q.run.missed && proved(q)),
+  mark = (q) => (q.topic ? 100 * right(q) : earned(q));
+function question(q) {
+  const [ask] = QUIZ[q.topic][q.k];
+  return (
+    `<div class="card"><h3 id="exAsk">${text(ask)}</h3><div class="choices" role="group" aria-labelledby="exAsk">` +
+    q.order
+      .map((k) => `<button class="choice" type="button" data-pick="${k}" aria-pressed="${k === q.pick}">${reading(q, k)}</button>`)
+      .join('') +
+    `</div><button class="btn primary" type="button" data-answer>Answer</button></div>`
+  );
+}
+function explained(q) {
+  const [, , why] = QUIZ[q.topic][q.k],
+    [kind, word] = right(q) ? ['good', 'Correct'] : q.over ? ['bad', 'Wrong'] : ['warn', 'No answer'];
+  return (
+    `<div class="code-head"><h3>Your answer</h3><span class="pill ${kind}">${word}</span></div>` +
+    (q.over ? `<p>${reading(q, q.pick)}</p>` : '') +
+    (right(q) ? '' : `<h4>Right answer</h4><p>${reading(q, 0)}</p>`) +
+    `<p>${text(why)}</p>`
+  );
 }
 
 function statistics() {
-  const found = (l) => l.filter((q) => q.run.over && !q.run.missed && proved(q)).length,
+  const found = (l) => l.filter(right).length,
+    cases = ex.list.filter((q) => q.id),
     sum = (l, get) => l.reduce((n, q) => n + get(q), 0),
-    mean = (l) => Math.round(sum(l, earned) / l.length),
+    mean = (l) => Math.round(sum(l, mark) / l.length),
     out = (name, value) => `<div><b>${name}</b><output>${value}</output></div>`;
-  const topics = Object.entries(TOPICS)
-    .map(([t, x]) => [x.name, ex.list.filter((q) => CASES[q.id].topic === t)])
+  const share = (100 * found(ex.list)) / ex.list.length,
+    passed = share >= PASS;
+  const topics = Object.entries(NAMES)
+    .map(([t, name]) => [name, ex.list.filter((q) => topicOf(q) === t)])
     .filter(([, l]) => l.length)
     .map(([name, l]) => `<tr><th scope="row">${text(name)}</th><td>${found(l)}/${l.length}</td><td>${mean(l)}</td></tr>`)
     .join('');
   const questions = ex.list
     .map(
       (q, i) =>
-        `<details class="acc"><summary><span>${i + 1}. ${text(CASES[q.id].name)}</span><small>${earned(q)}</small></summary><div class="acc-body">${review(q)}</div></details>`,
+        `<details class="acc"><summary><span>${i + 1}. ${text(name(q))}</span><small>${mark(q)}</small></summary><div class="acc-body">${q.topic ? explained(q) : review(q)}</div></details>`,
     )
     .join('');
   return (
     `<div class="card key" data-stat tabindex="-1"><h3>Result</h3>` +
-    `<div class="outs">${out('Found', `${found(ex.list)}/${ex.list.length}`)}${out('Mean score', mean(ex.list))}</div>` +
-    `<div class="outs">${out('Time, min', sum(ex.list, spent))}${out(
+    `<p class="grade ${passed ? 'good' : 'bad'}"><b>${passed ? 'Test passed' : 'Test failed'}</b><span>Needed ${PASS} %, correct ${Math.floor(share)} %</span></p>` +
+    `<div class="outs">${out('Correct', `${found(ex.list)}/${ex.list.length}`)}${out('Mean score', mean(ex.list))}</div>` +
+    `<div class="outs">${out('Time, min', sum(cases, spent))}${out(
       'Checks',
-      sum(ex.list, (q) => q.run.did.length),
+      sum(cases, (q) => q.run.did.length),
     )}${out(
       'Mistakes',
-      sum(ex.list, (q) => slips(q) + !!q.run.missed),
+      sum(ex.list, (q) => (q.topic ? !!q.over && !right(q) : slips(q) + !!q.run.missed)),
     )}</div>` +
-    `<table class="stat"><thead><tr><th scope="col">By topic</th><th scope="col">Found</th><th scope="col">Score</th></tr></thead><tbody>${topics}</tbody></table></div>` +
+    `<table class="stat"><thead><tr><th scope="col">By topic</th><th scope="col">Correct</th><th scope="col">Score</th></tr></thead><tbody>${topics}</tbody></table></div>` +
     `<div class="card checks"><h3>Questions</h3>${questions}</div>` +
     '<div class="links"><button class="btn primary" type="button" data-new>New test</button></div>'
   );
@@ -30462,19 +31202,15 @@ function draw() {
     localStorage.setItem(EKEY, JSON.stringify(ex));
   } catch (e) {}
   $('exSet').hidden = !!ex.list.length;
-  for (const b of $('exSet').querySelectorAll('.seg button'))
-    b.setAttribute('aria-pressed', String(b.dataset.n ? +b.dataset.n === ex.n : (b.dataset.hints === '1') === ex.hints));
+  for (const b of $('exSet').querySelectorAll('.seg button')) b.setAttribute('aria-pressed', String(+b.dataset.n === ex.n));
   if (!ex.list.length) return (box.innerHTML = '');
   if (!q) return (box.innerHTML = statistics());
   box.innerHTML =
-    `<div class="card" data-ask tabindex="-1"><div class="code-head"><h3>${text(CASES[q.id].name)}</h3><span class="pill">${ex.i + 1}/${ex.list.length}</span></div></div>` +
-    sheet(
-      q,
-      `<div class="links"><button class="btn primary" type="button" data-next>${ex.i + 1 < ex.list.length ? 'Next question' : 'Test result'}</button></div>`,
-      !ex.hints,
-    ) +
+    `<div class="card" data-ask tabindex="-1"><div class="code-head"><h3>${text(q.topic ? NAMES[q.topic] : CASES[q.id].name)}</h3><span class="pill">${ex.i + 1}/${ex.list.length}</span></div></div>` +
+    (q.topic ? question(q) : sheet(q)) +
     '<div class="links"><button class="btn" type="button" data-stop>Finish the test</button></div>';
-  arm(box, reply);
+  if (q.id) arm(box, reply);
+  else box.querySelector('[data-answer]').disabled = q.pick === undefined;
   window.pidApp.twice(box.querySelector('[data-stop]'), 'Sure? Press again', () => step(ex.list.length));
 }
 function step(i) {
@@ -30484,35 +31220,32 @@ function step(i) {
   window.scrollTo({ top: 0, behavior: 'instant' });
 }
 function reply(id) {
-  const { run } = ex.list[ex.i],
-    right = id === run.f;
-  if (!right && ex.hints) {
-    run.wrong.push(id);
-    run.log.push('!' + id);
-    draw();
-    return focusOn(`[data-not="${id}"]`, $('exWork'));
-  }
+  const { run } = ex.list[ex.i];
   run.over = true;
-  if (!right) run.missed = id;
-  if (!ex.hints) return step(ex.i + 1);
-  draw();
-  focusOn('[data-end]', $('exWork')).scrollIntoView({ block: 'center' });
+  if (id !== run.f) run.missed = id;
+  step(ex.i + 1);
 }
 
 $('exam').addEventListener('click', (e) => {
   const b = e.target.closest('button');
   if (!b) return;
-  const { n, hints, at, check } = b.dataset;
-  if (n || hints) {
-    if (n) ex.n = +n;
-    else ex.hints = hints === '1';
+  const { n, at, check, pick } = b.dataset,
+    q = ex.list[ex.i];
+  if (n) {
+    ex.n = +n;
     draw();
-  } else if (at || check) press(b.dataset, ex.list[ex.i].run, draw, $('exWork'));
-  else if ('start' in b.dataset) {
+  } else if (at || check) press(b.dataset, q.run, draw, $('exWork'));
+  else if (pick) {
+    q.pick = +pick;
+    draw();
+    focusOn(`[data-pick="${pick}"]`, $('exWork'));
+  } else if ('answer' in b.dataset) {
+    q.over = true;
+    step(ex.i + 1);
+  } else if ('start' in b.dataset) {
     ex.list = drawn(ex.n);
     step(0);
-  } else if ('next' in b.dataset) step(ex.i + 1);
-  else if ('new' in b.dataset) {
+  } else if ('new' in b.dataset) {
     ex.list = [];
     step(0);
   }
@@ -30520,10 +31253,15 @@ $('exam').addEventListener('click', (e) => {
 
 try {
   const d = JSON.parse(localStorage.getItem(EKEY)),
-    list = d.list.map(restored);
+    list = d.list.map((q) => {
+      if (!q.topic) return restored(q);
+      const { topic, k, order, pick, over } = q,
+        fits = QUIZ[topic]?.[k] && [...order].sort().join() === '0,1,2,3' && (pick === undefined || order.includes(pick));
+      return fits && { topic, k, order, pick, over: !!over && pick >= 0 };
+    });
   if ([5, 10, 20, 30].includes(d.n)) ex.n = d.n;
-  ex.hints = d.hints === true;
-  if (list.every(Boolean) && d.i >= 0 && d.i <= list.length) Object.assign(ex, { list, i: d.i });
+  /* 1.55 stopped at the review of a question when the hints were on */
+  if (list.every(Boolean) && d.i >= 0 && d.i <= list.length) Object.assign(ex, { list, i: d.i + !!list[d.i]?.run?.over });
 } catch (e) {}
 draw();
 }
@@ -32155,7 +32893,7 @@ window.pidApp.start();
 <script>
 /* The site as an installed app: opens without a network, takes a new version in the background */
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-  const sw = navigator.serviceWorker, bar = document.getElementById('newVer'), build = 'a0b1ebbc28b1';
+  const sw = navigator.serviceWorker, bar = document.getElementById('newVer'), build = 'ab560907610d';
   let checked = Date.now();
   bar.querySelector('button').addEventListener('click', () => location.reload()); /* the inputs are saved, nothing is lost */
   /* The page compares its build with the one that is ready for the next start. The event alone is not enough:

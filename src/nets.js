@@ -200,7 +200,7 @@
       if (good) $(id).removeAttribute('aria-invalid');
       else $(id).setAttribute('aria-invalid', 'true');
     $('ntWd').textContent = okUpd && okMiss ? String(t).replace('.', app.dec) : '—';
-    const need = Math.floor(200 / upd + 1e-9) + 1;
+    const need = okUpd ? Math.floor(200 / upd + 1e-9) + 1 : NaN;
     $('ntMrp').textContent = need < 256 ? String(need) : '—';
     app.pill(
       'ntWd',

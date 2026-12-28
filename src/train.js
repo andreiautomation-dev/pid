@@ -172,7 +172,7 @@ function scheme(c, { id, run }, said) {
 }
 
 /* ---------- the situation ---------- */
-/* q: a situation and its run. missed: the wrong answer of a test without hints */
+/* q: a situation and its run. missed: the wrong answer of a test */
 const proved = ({ id, run }) => run.did.some((k) => CASES[id].faults[run.f].proof.includes(k));
 const spent = ({ id, run }) => minutes(CASES[id], run.did) + WRONG * run.wrong.length;
 const slips = ({ id, run }) => run.did.filter((k) => CASES[id].checks[k].risk).length + run.wrong.length;
@@ -204,9 +204,10 @@ function review(q) {
   );
 }
 /* The situation with its scheme, results and answers, or with the review when it is over; end: the buttons under the review.
-   blind: a test without hints, so no theory and no word about mistakes */
-function sheet(q, end, blind) {
-  const { id, run } = q,
+   Without them it is a question of a test: no theory and no word about mistakes */
+function sheet(q, end) {
+  const blind = !end,
+    { id, run } = q,
     c = CASES[id],
     f = c.faults[run.f],
     said = (k) => f.find[k] ?? c.checks[k].ok,
