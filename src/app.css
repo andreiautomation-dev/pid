@@ -1886,9 +1886,6 @@ select.usel {
 .slim .three {
   grid-column: 1 / -1;
 }
-#bRated input {
-  font-size: 1.1rem;
-}
 /* Columns of equal width, digits of equal width */
 :is(#signal table, .even) {
   table-layout: fixed;

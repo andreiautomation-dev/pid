@@ -207,7 +207,7 @@
       <li><b>Guide for the Use of the International System of Units</b><span>NIST Special Publication 811, 03/2008</span>
         <p>B.9: множители для бар, кгс/см², мм вод. ст., мм рт. ст. и psi, температура.</p></li>
       <li><b>DIN 1343, Referenzzustand, Normzustand, Normvolumen</b><span>DIN, 01/1990</span>
-        <p>Нормальный кубометр: 0 °C и 101,325 кПа. Условие 20 °C и 101,325 кПа взято из ГОСТ 2939-63. Газ считается идеальным, поправки на сжимаемость нет.</p></li>
+        <p>Нормальный кубометр: 0 °C и 101,325 кПа. Условие 20 °C и 101,325 кПа взято из ГОСТ 2939-63. Сжимаемость Z вводят сами, без неё газ считается идеальным.</p></li>
       <li><b>Industrial platinum resistance thermometers</b><span>IEC 60751, издание 2, 07/2008</span>
         <p>Формула Pt100 и Pt1000 от −200 до 850 °C. Сверена с таблицей стандарта на каждом градусе. Допуск класса A и B, пределы проволочных датчиков.</p></li>
       <li><b>ITS-90 Thermocouple Database</b><span>NIST Standard Reference Database 60, таблицы IEC 60584-1:2013, проверено 12/2026</span>
@@ -217,7 +217,7 @@
       <li><b>S7-300 Module data</b><span>Equipment Manual, 05/2022, A5E00105505-AK, <a href="https://support.industry.siemens.com/cs/ww/en/view/8859629" target="_blank" rel="noopener">SIOS 8859629</a></span>
         <p>1.6: допуск питания 24 В, от 20,4 до 28,8 В. Тот же допуск у S7-1200 (V4.2, приложение A). Модули ET 200SP работают от 19,2 В.</p></li>
       <li><b>SITRANS P DS III with HART</b><span>Operating Instructions, 06/2013, A5E00047092-09, <a href="https://support.industry.siemens.com/cs/ww/en/view/81254649" target="_blank" rel="noopener">SIOS 81254649</a></span>
-        <p>4.4.3: давление при нижнем и верхнем уровне, линия сухая и залитая. 6.5.11: корень в датчике и точка его включения.</p></li>
+        <p>4.4.3: давление при нижнем и верхнем уровне, линия сухая и залитая. 6.5.11: корень в датчике и точка его включения. Технические данные: 10,5 В на клеммах, ток до 23 мА, нагрузка для HART от 230 до 1100 Ом.</p></li>
       <li><b>SIMOTICS GP, SD, XP, DP</b><span>Katalog D 81.1, Ausgabe 2018, <a href="https://support.industry.siemens.com/cs/ww/en/view/109749197" target="_blank" rel="noopener">SIOS 109749197</a></span>
         <p>Стр. 1/31: момент по мощности и скорости. Стр. 2/8: формула тока сверена с токами двигателей 1LE1 из таблицы.</p></li>
       <li><b>SINAMICS G120C</b><span>List Manual, 02/2023, A5E33840768, <a href="https://support.industry.siemens.com/cs/ww/en/view/109817922" target="_blank" rel="noopener">SIOS 109817922</a></span>
@@ -238,6 +238,12 @@
         <p>Operational and basic error limits: процент погрешности модуля берут от конца диапазона, для 4–20 мА от 20 мА. То же в S7-300 Module data, 5.4.3.</p></li>
       <li><b>Control Valve Handbook</b><span>Emerson, Sixth Edition, 08/2023, D101881X012, <a href="https://www.emerson.com/documents/automation/control-valve-handbook-en-3661206.pdf" target="_blank" rel="noopener">emerson.com</a></span>
         <p>5.7–5.9: расчёт Cv по IEC 60534-2-1, Kv = 0,865 · Cv, коэффициент расширения Y, критический перепад и xT. 13.3–13.5: молярная масса и показатель адиабаты газов. 5.9.5: расчёт по пару, показатель адиабаты 1,33. Клапан без переходов, течение турбулентное, газ идеальный.</p></li>
+      <li><b>ISO 5167-2, Orifice plates</b><span>формулы издания 1, 2003, проверено 12/2026, <a href="https://fluids.readthedocs.io/fluids.flow_meter.html" target="_blank" rel="noopener">fluids.readthedocs.io</a></span>
+        <p>Диафрагма: коэффициент истечения Reader-Harris/Gallagher, коэффициент расширения, пределы D, d, β и Re. Сам стандарт платный и не проверен, формулы взяты из описания библиотеки fluids, её пример совпал.</p></li>
+      <li><b>Darcy friction factor</b><span>описание библиотеки fluids, проверено 12/2026, <a href="https://fluids.readthedocs.io/fluids.friction.html" target="_blank" rel="noopener">fluids.readthedocs.io</a></span>
+        <p>Потери в трубе: Darcy–Weisbach и Colebrook–White, λ = 64/Re при Re меньше 2300. Пример библиотеки совпал.</p></li>
+      <li><b>Low voltage general purpose motors</b><span>ABB, каталог GB, 12/2004</span>
+        <p>Ряд мощностей двигателей по IEC 60072.</p></li>
     </ul>
   </div>
   <div class="card">

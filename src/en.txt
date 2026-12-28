@@ -8542,9 +8542,6 @@ Conditions
 Газ
 Gas
 
-идеальный, без сжимаемости и влаги
-ideal, no compressibility or moisture
-
 Тип термопары
 Thermocouple type
 
@@ -8760,9 +8757,6 @@ cable no longer than
 
 B.9: множители для бар, кгс/см², мм вод. ст., мм рт. ст. и psi, температура.
 B.9: factors for bar, kgf/cm², mmH₂O, mmHg and psi, temperature.
-
-Нормальный кубометр: 0 °C и 101,325 кПа. Условие 20 °C и 101,325 кПа взято из ГОСТ 2939-63. Газ считается идеальным, поправки на сжимаемость нет.
-Normal cubic metre: 0 °C and 101.325 kPa. The condition 20 °C and 101.325 kPa is from GOST 2939-63. The gas is taken as ideal, without a correction for compressibility.
 
 IEC 60751, издание 2, 07/2008
 IEC 60751, edition 2, 07/2008
@@ -10578,12 +10572,6 @@ CRC wrong
 
 В телеграмме
 In the frame:
-
-Блок питания
-Power supply
-
-4.4.3: давление при нижнем и верхнем уровне, линия сухая и залитая. 6.5.11: корень в датчике и точка его включения.
-4.4.3: pressure at the lower and the upper level, dry and wet leg. 6.5.11: root in the sensor and its application point.
 
 Стр. 1/31: момент по мощности и скорости. Стр. 2/8: формула тока сверена с токами двигателей 1LE1 из таблицы.
 Page 1/31: torque by power and speed. Page 2/8: the formula of the current was compared with the currents of the 1LE1 motors in the table.
@@ -25956,3 +25944,450 @@ edition 2.2, 1989 with the amendments of 1999 and 2013
 
 <b>Взрывозащита, Степени IP.</b> Введите маркировку с таблички, ниже появится расшифровка.
 <b>Ex protection, IP code.</b> Enter the marking from the nameplate, it is explained below.
+
+Электрика
+Electrics
+
+Диафрагма
+Orifice
+
+Ёмкость
+Tank
+
+Труба
+Pipe
+
+Насос
+Pump
+
+Тепловая мощность
+Heat output
+
+Петля мА
+mA loop
+
+<b>Сжимаемость Z</b>
+<b>Compressibility Z</b>
+
+при рабочих условиях к Z при нормальных, для идеального газа 1
+at operating conditions over Z at normal ones, 1 for an ideal gas
+
+Влага
+Moisture
+
+не учтена
+not included
+
+Отбор давления
+Pressure tappings
+
+Угловой
+Corner
+
+Фланцевый
+Flange
+
+D и D/2
+D and D/2
+
+<b>Труба D, мм</b>
+<b>Pipe D, mm</b>
+
+<b>Отверстие d, мм</b>
+<b>Bore d, mm</b>
+
+<b>Вязкость, мПа·с</b>
+<b>Viscosity, mPa·s</b>
+
+Диаметры
+Diameters
+
+внутренние, при рабочей температуре
+internal, at operating temperature
+
+сухой, плотность по давлению и температуре
+dry, density from pressure and temperature
+
+Если плотность другая
+If the density is different
+
+<b>Среда сейчас, кг/м³</b>
+<b>Medium now, kg/m³</b>
+
+<b>Покажет, м</b>
+<b>Reading, m</b>
+
+<b>Ошибка, м</b>
+<b>Error, m</b>
+
+<b>Ошибка, %</b>
+<b>Error, %</b>
+
+настоящий, из поля выше
+the real one, from the field above
+
+Все сечения
+All cross-sections
+
+мм²
+mm²
+
+Нагрузка, В
+Load, V
+
+До 20,4 В, м
+To 20.4 V, m
+
+<b>Запас, %</b>
+<b>Reserve, %</b>
+
+Нужен блок
+Supply needed
+
+Без резистора
+No resistor
+
+Резистор 250 Ом
+250 Ω resistor
+
+<b>Датчик от, В</b>
+<b>Transmitter min., V</b>
+
+<b>Вход модуля, Ом</b>
+<b>Module input, Ω</b>
+
+<b>Барьер, Ом</b>
+<b>Barrier, Ω</b>
+
+<b>Нагрузка, Ом</b>
+<b>Load, Ω</b>
+
+<b>На датчике, В</b>
+<b>Transmitter, V</b>
+
+<b>Запас, Ом</b>
+<b>Reserve, Ω</b>
+
+23 мА, больше датчик при отказе не выдаёт
+23 mA, the most a transmitter gives when it fails
+
+Датчик от
+Minimum
+
+наименьшее напряжение на клеммах из паспорта, у SITRANS P DS III 10,5 В
+lowest terminal voltage from the data sheet, 10.5 V for SITRANS P DS III
+
+Барьер
+Barrier
+
+сопротивление барьера Зенера из паспорта, без него 0
+resistance of the Zener barrier from its data sheet, 0 without one
+
+нагрузка от 230 до 1100 Ом
+load from 230 to 1100 Ω
+
+Положение
+Position
+
+Вертикальная
+Vertical
+
+Горизонтальная
+Horizontal
+
+Днища
+Heads
+
+Плоские
+Flat
+
+Эллиптич.
+Elliptical
+
+Сферич.
+Spherical
+
+<b>Диаметр, м</b>
+<b>Diameter, m</b>
+
+<b>Цилиндр, м</b>
+<b>Cylinder, m</b>
+
+<b>м³</b>
+<b>m³</b>
+
+<b>% объёма</b>
+<b>% of volume</b>
+
+<b>Полный, м³</b>
+<b>Full, m³</b>
+
+<b>Высота, м</b>
+<b>Height, m</b>
+
+Размеры
+Dimensions
+
+внутренние
+internal
+
+Цилиндр
+Cylinder
+
+длина или высота без днищ
+length or height without the heads
+
+от самой низкой точки
+from the lowest point
+
+глубина днища 1/4 диаметра
+head depth is 1/4 of the diameter
+
+Время заполнения и опорожнения
+Filling and emptying time
+
+<b>Приток, м³/ч</b>
+<b>Inflow, m³/h</b>
+
+<b>Отток, м³/ч</b>
+<b>Outflow, m³/h</b>
+
+<b>Объём, м³</b>
+<b>Volume, m³</b>
+
+<b>Итог, м³/ч</b>
+<b>Net, m³/h</b>
+
+<b>Время, ч:мин</b>
+<b>Time, h:min</b>
+
+Объём по уровню
+Volume by level
+
+м³
+m³
+
+Скорость и диаметр
+Velocity and diameter
+
+Потери
+Pressure loss
+
+<b>Диаметр, мм</b>
+<b>Diameter, mm</b>
+
+<b>Скорость, м/с</b>
+<b>Velocity, m/s</b>
+
+<b>Шерохов., мм</b>
+<b>Roughness, mm</b>
+
+<b>Сумма ζ</b>
+<b>Sum of ζ</b>
+
+<b>Потери, бар</b>
+<b>Loss, bar</b>
+
+<b>Потери, м</b>
+<b>Loss, m</b>
+
+Диаметр
+Diameter
+
+внутренний
+internal
+
+при рабочих условиях
+at operating conditions
+
+жидкость, или газ с потерей до 10 % давления
+liquid, or gas losing up to 10% of its pressure
+
+местные сопротивления: отводы, арматура
+local resistances: bends, valves
+
+Скорость при этом расходе
+Velocity at this flow
+
+м/с
+m/s
+
+внутренний диаметр принят равным DN
+the internal diameter is taken as DN
+
+<b>Напор, м</b>
+<b>Head, m</b>
+
+<b>Напор, бар</b>
+<b>Head, bar</b>
+
+<b>КПД насоса, %</b>
+<b>Pump efficiency, %</b>
+
+<b>КПД двигателя, %</b>
+<b>Motor efficiency, %</b>
+
+<b>Поток, кВт</b>
+<b>Fluid, kW</b>
+
+<b>Вал, кВт</b>
+<b>Shaft, kW</b>
+
+<b>Сеть, кВт</b>
+<b>Mains, kW</b>
+
+Напор
+Head
+
+разница полных напоров на выходе и входе насоса
+difference of total heads at the outlet and inlet
+
+Поток
+Flowing
+
+Нагрев объёма
+Heating a volume
+
+<b>От, °C</b>
+<b>From, °C</b>
+
+<b>До, °C</b>
+<b>To, °C</b>
+
+<b>кДж/(кг·°C)</b>
+<b>kJ/(kg·°C)</b>
+
+<b>Гкал/ч</b>
+<b>Gcal/h</b>
+
+<b>Время, ч</b>
+<b>Time, h</b>
+
+<b>Нагреватель, кВт</b>
+<b>Heater, kW</b>
+
+<b>Энергия, кВт·ч</b>
+<b>Energy, kWh</b>
+
+плотность 1000 кг/м³, теплоёмкость 4,19 кДж/(кг·°C)
+density 1000 kg/m³, heat capacity 4.19 kJ/(kg·°C)
+
+Фаза
+Phase
+
+без кипения и конденсации
+no boiling or condensing
+
+от
+from
+
+А с этим запасом
+A with this reserve
+
+Мало запаса
+Low reserve
+
+Нагрузка не больше номинала, но запаса нет.
+The load is within the rating but the reserve is not.
+
+При 23 мА датчику не хватит напряжения.
+At 23 mA the transmitter gets too little voltage.
+
+Для HART нагрузка мала, нужен резистор.
+Too little load for HART, a resistor is needed.
+
+Много для HART
+Too much for HART
+
+Напряжения хватает, но нагрузка больше 1100 Ом.
+The voltage is enough, but the load is over 1100 Ω.
+
+Нагрузка годится и для HART.
+The load suits HART too.
+
+Вне ISO 5167
+Outside ISO 5167
+
+Труба от 50 до 1000 мм.
+Pipe from 50 to 1000 mm.
+
+Отверстие от 12,5 мм.
+Bore from 12.5 mm.
+
+β от 0,1 до 0,75.
+β from 0.1 to 0.75.
+
+Перепад велик
+Too much Δp
+
+Не больше четверти абсолютного давления.
+No more than a quarter of the absolute pressure.
+
+Мало Re, нужно от
+Re too low, at least
+
+В пределах ISO 5167
+Within ISO 5167
+
+Стоит
+Steady
+
+Приток равен оттоку.
+Inflow equals outflow.
+
+Растёт
+Rising
+
+Падает
+Falling
+
+До этого уровня не дойдёт.
+It will not reach this level.
+
+Ламинарный
+Laminar
+
+Переходный
+Transitional
+
+При Re от 2300 до 4000 расчёт ненадёжен.
+At Re from 2300 to 4000 the result is unreliable.
+
+Турбулентный
+Turbulent
+
+ближайший по ряду
+next standard size
+
+кВт, без запаса
+kW, no reserve
+
+больше 355 кВт
+over 355 kW
+
+идеальный, вязкость подставлена при 20 °C
+ideal, viscosity set for 20 °C
+
+Нормальный кубометр: 0 °C и 101,325 кПа. Условие 20 °C и 101,325 кПа взято из ГОСТ 2939-63. Сжимаемость Z вводят сами, без неё газ считается идеальным.
+Normal cubic metre: 0 °C and 101.325 kPa. The condition of 20 °C and 101.325 kPa is from GOST 2939-63. The compressibility Z is typed in, without it the gas is taken as ideal.
+
+4.4.3: давление при нижнем и верхнем уровне, линия сухая и залитая. 6.5.11: корень в датчике и точка его включения. Технические данные: 10,5 В на клеммах, ток до 23 мА, нагрузка для HART от 230 до 1100 Ом.
+4.4.3: pressure at the lower and upper level, dry and filled leg. 6.5.11: square root in the transmitter and its application point. Technical data: 10.5 V at the terminals, current up to 23 mA, load for HART from 230 to 1100 Ω.
+
+формулы издания 1, 2003, проверено 12/2026, <a href="https://fluids.readthedocs.io/fluids.flow_meter.html" target="_blank" rel="noopener">fluids.readthedocs.io</a>
+equations of edition 1, 2003, checked 12/2026, <a href="https://fluids.readthedocs.io/fluids.flow_meter.html" target="_blank" rel="noopener">fluids.readthedocs.io</a>
+
+Диафрагма: коэффициент истечения Reader-Harris/Gallagher, коэффициент расширения, пределы D, d, β и Re. Сам стандарт платный и не проверен, формулы взяты из описания библиотеки fluids, её пример совпал.
+Orifice plate: the Reader-Harris/Gallagher discharge coefficient, the expansibility factor, limits of D, d, β and Re. The standard itself is not free and was not checked, the equations are from the documentation of the fluids library, its example agrees.
+
+описание библиотеки fluids, проверено 12/2026, <a href="https://fluids.readthedocs.io/fluids.friction.html" target="_blank" rel="noopener">fluids.readthedocs.io</a>
+documentation of the fluids library, checked 12/2026, <a href="https://fluids.readthedocs.io/fluids.friction.html" target="_blank" rel="noopener">fluids.readthedocs.io</a>
+
+Потери в трубе: Darcy–Weisbach и Colebrook–White, λ = 64/Re при Re меньше 2300. Пример библиотеки совпал.
+Pressure loss in a pipe: Darcy–Weisbach and Colebrook–White, λ = 64/Re below Re 2300. The example of the library agrees.
+
+ABB, каталог GB, 12/2004
+ABB, catalogue GB, 12/2004
+
+Ряд мощностей двигателей по IEC 60072.
+Series of motor outputs by IEC 60072.

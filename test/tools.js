@@ -29,7 +29,12 @@ const TABLE = {
   p.on('pageerror', (e) => errs.push(e.message));
   await p.goto(page);
   await p.tap('.tile[data-tab=tools]');
-  const pick = (s) => p.tap(`#tools [data-${s}]:visible`);
+  /* A calculation is behind the button of its part */
+  const pick = async (s) => {
+    if (s.startsWith('tool='))
+      await p.tap(`#tools [data-part=${await p.$eval(`#tools [data-${s}]`, (e) => e.closest('[data-for]').dataset.for.split('=')[1])}]`);
+    await p.tap(`#tools [data-${s}]:visible`);
+  };
   const type = (id, x) => p.fill('#' + id, String(x).replace('.', ','));
   const num = async (id) => +(await p.inputValue('#' + id)).replace(',', '.');
   const text = async (id) => (await p.textContent('#' + id)).replace(',', '.').replace('−', '-');
@@ -145,7 +150,7 @@ const TABLE = {
   await type('sT', 100);
 
   /* Voltage: class 5 copper, IEC 60228, Ω/km */
-  await pick('tool=dc');
+  await pick('tool=wire');
   const OHM = { 0.5: 39.0, 0.75: 26.0, 1: 19.5, 1.5: 13.3, 2.5: 7.98, 4: 4.95, 6: 3.3, 10: 1.91 };
   const wrong = [];
   for (const a in OHM) {
@@ -170,7 +175,7 @@ const TABLE = {
     ok(`кабель ${l} м: ${word}`, (await text('cPill')) === word, (await text('cPill')) + ' ' + (await text('cEnd')));
   }
 
-  await pick('dc=psu');
+  await pick('tool=psu');
   const cell = (r, c, x) => p.fill(`#bRows [data-r="${r}"][data-c="${c}"]`, String(x));
   await cell(0, 0, 'ET 200SP');
   await cell(0, 1, 2);
@@ -180,9 +185,12 @@ const TABLE = {
   await type('bA', 2.5);
   ok(
     'блок: сумма, загрузка, запас',
-    [await text('bSum'), await text('bPart'), await text('bRest'), await text('bPill')].join() === '2.10,84,0.40,Хватает',
+    [await text('bSum'), await text('bPart'), await text('bRest'), await text('bPill')].join() === '2.10,84,0.40,Мало запаса',
     [await text('bSum'), await text('bPart'), await text('bRest')],
   );
+  ok('блок с запасом 20 %', (await text('bNeed')).includes(' 2.52 А'), await text('bNeed'));
+  await type('bK', 15);
+  ok('меньший запас проходит', (await text('bPill')) === 'Хватает' && (await text('bNeed')).includes(' 2.42 А'), await text('bNeed'));
   await p.tap('#bAdd');
   await cell(3, 1, 1);
   await cell(3, 2, '1000');
@@ -191,6 +199,272 @@ const TABLE = {
   /* Flow by differential pressure: Q² : Qmax² = Δp : Δpmax. The root is in the sensor or in the PLC */
   const table = (id) =>
     p.$$eval(`#${id} tr`, (l) => l.map((r) => [...r.cells].map((c) => c.textContent.replace(',', '.').replace('−', '-')).join(' ')));
+  /* Voltage of every cross-section in the table of the cable */
+  await pick('tool=wire');
+  await type('cU', 24);
+  await type('cI', 2);
+  await type('cL', 50);
+  {
+    const rows = await table('cRows'),
+      want = Object.entries(OHM)
+        .sort((x, y) => x[0] - y[0])
+        .map(([a, r]) => `${a} ${(24 - 0.2 * r).toFixed(1)} ${Math.floor(3.6 / 2 / 2 / (r / 1000))}`);
+    ok('кабель: таблица всех сечений', rows.join() === want.join(), rows.join(' | '));
+  }
+
+  /* Normal m³ of a real gas: Qn = Q · p/pn · Tn/T / Z */
+  await pick('tool=gas');
+  await pick('gauge="1"');
+  await pick('norm="0"');
+  await type('gP', 5);
+  await type('gT', 20);
+  await type('gQ', 100);
+  await type('gZ', 0.98);
+  ok('газ: сжимаемость', near(await num('gN'), (((100 * 6.01325) / 1.01325) * 273.15) / 293.15 / 0.98), await num('gN'));
+  await type('gZ', 1);
+
+  /* Level by differential pressure at another density: h = Δp / (g · ρ) */
+  await pick('tool=level');
+  await pick('leg=dry');
+  await type('lLo', 0);
+  await type('lHi', 5);
+  await type('lRho', 1000);
+  await type('lX', 4);
+  await type('lNow', 900);
+  ok('уровень: другая плотность', [await text('lShow'), await text('lErr'), await text('lPart')].join() === '3.60,-0.40,-8.0', [
+    await text('lShow'),
+    await text('lErr'),
+    await text('lPart'),
+  ]);
+  await pick('leg=wet');
+  await type('lRho2', 1000);
+  await type('lH', 6);
+  await type('lX', 4);
+  ok('уровень: и с залитой линией', (await text('lShow')) === '3.60', await text('lShow'));
+
+  /* 4–20 mA loop, SITRANS P DS III: 10.5 V at the terminals, 23 mA when it fails */
+  await pick('tool=loop');
+  await pick('hart=no');
+  await pick('area="1.5"');
+  for (const [k, v] of Object.entries({ jU: 24, jT: 10.5, jI: 250, jB: 0, jL: 300 })) await type(k, v);
+  const line = (2 * 300 * 13.3) / 1000,
+    said = async (...ids) => (await Promise.all(ids.map(text))).join();
+  ok(
+    'петля: нагрузка, напряжение, запас',
+    (await said('jSum', 'jEnd', 'jRest', 'jPill')) ===
+      [(250 + line).toFixed(0), (24 - 0.023 * (250 + line)).toFixed(1), (13.5 / 0.023 - 250 - line).toFixed(0), 'Хватает'].join(),
+    await said('jSum', 'jEnd', 'jRest', 'jPill'),
+  );
+  await pick('hart=yes');
+  await type('jB', 150);
+  ok('петля с барьером и резистором: мало', (await text('jPill')) === 'Мало' && (await text('jRest')).startsWith('-'), await text('jRest'));
+  await type('jU', 36);
+  await type('jB', 700);
+  await type('jT', 5);
+  ok('больше 1100 Ом: HART', (await text('jPill')) === 'Много для HART', await said('jSum', 'jPill'));
+
+  /* ISO 5167-2. The library fluids (C. Bell) gives for D = 73.91 mm, d = 22.2 mm, 1.165 kg/m³, 0.0185 mPa·s, 0.12 kg/s, flange: C = 0.5990326 */
+  await pick('tool=orifice');
+  await pick('fluid=liquid');
+  await pick('taps=flange');
+  for (const [k, v] of Object.entries({ oD: 73.91, oB: 22.2, oR: 1.165, oV: 0.0185, oM: 432 })) await type(k, v);
+  ok('диафрагма: C против библиотеки fluids', (await text('oC')) === '0.5990', await text('oC'));
+  {
+    const e = 1 / Math.sqrt(1 - (22.2 / 73.91) ** 4),
+      dp = (0.12 / (0.5990326 * e * (Math.PI / 4) * 0.0222 ** 2)) ** 2 / 2 / 1.165;
+    ok('диафрагма: перепад по расходу', near(await num('oP'), dp / 100, 1e-4), [await num('oP'), dp / 100]);
+  }
+  /* Written anew: water, corner tappings, β = 0.5, D = 100 mm */
+  await pick('taps=corner');
+  for (const [k, v] of Object.entries({ oD: 100, oB: 50, oR: 1000, oV: 1, oP: 250 })) await type(k, v);
+  const plate = (D, d, mu, rho, dp, y, L1, L2) => {
+    const B = d / D,
+      E = (1 - B ** 4) ** -0.5;
+    let q = 1;
+    for (let i = 0; i < 100; i++) {
+      const Re = (4 * q) / (Math.PI * mu * D),
+        A = Math.pow((19000 * B) / Re, 0.8),
+        M2 = (2 * L2) / (1 - B);
+      const C =
+        0.5961 +
+        0.0261 * B * B -
+        0.216 * Math.pow(B, 8) +
+        0.000521 * Math.pow((1e6 * B) / Re, 0.7) +
+        (0.0188 + 0.0063 * A) * Math.pow(B, 3.5) * Math.pow(1e6 / Re, 0.3) +
+        (0.043 + 0.08 * Math.exp(-10 * L1) - 0.123 * Math.exp(-7 * L1)) * (1 - 0.11 * A) * (Math.pow(B, 4) / (1 - Math.pow(B, 4))) -
+        0.031 * (M2 - 0.8 * Math.pow(M2, 1.1)) * Math.pow(B, 1.3);
+      q = C * E * y * (Math.PI / 4) * d * d * Math.sqrt(2 * dp * rho);
+    }
+    return q * 3600;
+  };
+  ok('диафрагма: вода', near(await num('oM'), plate(0.1, 0.05, 1e-3, 1000, 25000, 1, 0, 0), 1e-4), await num('oM'));
+  ok('диафрагма: м³/ч и т/ч', near((await num('oQ')) * 1000, await num('oM'), 1e-4) && (await text('oPill')) === 'В пределах ISO 5167');
+  await pick('taps=d');
+  ok('диафрагма: отбор D и D/2', near(await num('oM'), plate(0.1, 0.05, 1e-3, 1000, 25000, 1, 1, 0.47), 1e-4), await num('oM'));
+  await pick('fluid=gas');
+  await pick('kind=air');
+  for (const [k, v] of Object.entries({ o1: 4, oT: 20, oG: 1.293, oP: 250 })) await type(k, v);
+  {
+    const p1 = 5.01325,
+      rho = ((1.293 * p1) / 1.01325) * (273.15 / 293.15),
+      B4 = 0.0625,
+      y = 1 - (0.351 + 0.256 * B4 + 0.93 * B4 * B4) * (1 - Math.pow((p1 - 0.25) / p1, 1 / 1.4)),
+      kg = plate(0.1, 0.05, 0.0182e-3, rho, 25000, y, 1, 0.47);
+    ok('диафрагма: воздух', near(await num('oM'), kg, 1e-4) && near(await num('oQ'), kg / 1.293, 1e-4), [await num('oM'), kg]);
+  }
+  await type('oP', 1300);
+  ok(
+    'перепад больше четверти давления: ошибка',
+    (await invalid('oP')) === 'true' && (await text('oPill')) === 'Перепад велик',
+    await text('oPill'),
+  );
+  await type('oP', 250);
+  await pick('fluid=steam');
+  ok('диафрагма: пар считается сразу', (await num('oM')) > 0 && (await text('oUnit')) === 'т/ч', await num('oM'));
+  await type('oT', 100);
+  ok('пар холоднее насыщения', (await text('oPill')) === 'Вода' && (await invalid('oT')) === 'true', await text('oPill'));
+  await pick('fluid=liquid');
+  for (const [k, v, word] of [
+    ['oB', 80, 'Вне ISO 5167'],
+    ['oB', 9, 'Вне ISO 5167'],
+    ['oV', 200, 'Вне ISO 5167'],
+  ]) {
+    await type('oB', 50);
+    await type('oV', 1);
+    await type(k, v);
+    ok(`диафрагма: предел ${k} = ${v}`, (await text('oPill')) === word, (await text('oPill')) + (await text('oSay')));
+  }
+  await type('oB', 120);
+  ok('отверстие больше трубы: ошибка', (await invalid('oB')) === 'true' && (await p.inputValue('#oM')) === '');
+  await type('oB', 50);
+  await type('oV', 1);
+
+  /* A tank: the volume is added up from thin slices */
+  await pick('tool=tank');
+  const slices = (lay, a, D, L, h) => {
+    const n = 4000,
+      R = D / 2;
+    let v = 0;
+    if (lay === 'up') {
+      for (let i = 0; i < n; i++) {
+        const y = ((i + 0.5) * h) / n,
+          e = y < a ? (a - y) / a : y > a + L ? (y - a - L) / a : 0;
+        v += (Math.PI * R * R * (1 - e * e) * h) / n;
+      }
+      return v;
+    }
+    for (let i = 0; i < n; i++) {
+      const y = ((i + 0.5) * h) / n - R,
+        half = Math.sqrt(R * R - y * y);
+      v += ((2 * half * L + ((Math.PI * a) / R) * half * half) * h) / n; /* two half ellipses with the axes half and a · half / R */
+    }
+    return v;
+  };
+  const unlike = [];
+  for (const lay of ['up', 'flat'])
+    for (const [ends, k] of [
+      ['plate', 0],
+      ['oval', 0.25],
+      ['ball', 0.5],
+    ]) {
+      await pick('lay=' + lay);
+      await pick('ends=' + ends);
+      await type('zD', 2);
+      await type('zL', 4);
+      const top = lay === 'up' ? 4 + 4 * k : 2;
+      for (const h of [0.2, 0.9, 1.7, top]) {
+        await type('zH', h);
+        const v = slices(lay, 2 * k, 2, 4, h);
+        if (!near(await num('zV'), v, 3e-4)) unlike.push(`${lay} ${ends} ${h}: ${await num('zV')} ${v.toFixed(4)}`);
+      }
+      const full = Math.PI * 4 + (4 / 3) * Math.PI * 2 * k;
+      if (!near(+(await text('zAll')), full, 1e-3) || !near(await num('zS'), 100))
+        unlike.push(`${lay} ${ends} полный ${await text('zAll')} ${full}`);
+      await type('zS', 50);
+      if (!near(await num('zH'), top / 2, 1e-4)) unlike.push(`${lay} ${ends} половина ${await num('zH')}`);
+    }
+  ok('ёмкость: 6 форм, объём и уровень', !unlike.length, unlike.join('; '));
+  await pick('lay=up');
+  await pick('ends=plate');
+  ok('ёмкость: таблица', (await table('zRows'))[5] === '50 2.00 6.28', (await table('zRows'))[5]);
+  for (const [k, v] of Object.entries({ zA: 0.5, zB: 3.5, zI: 10, zO: 2 })) await type(k, v);
+  {
+    const min = Math.round(((3 * Math.PI) / 8) * 60);
+    ok(
+      'время заполнения',
+      (await text('zTime')) === `${Math.floor(min / 60)}:${String(min % 60).padStart(2, '0')}` && (await text('zPill')) === 'Растёт',
+      await text('zTime'),
+    );
+  }
+  await type('zO', 12);
+  ok('при оттоке больше притока не дойдёт', (await text('zTime')) === '—' && (await text('zPill')) === 'Падает');
+  await type('zB', 0);
+  ok('опорожнение', (await text('zTime')) === `0:${Math.round((0.5 * Math.PI * 60) / 2)}`, await text('zTime'));
+  await type('zO', 10);
+  ok('приток равен оттоку', (await text('zPill')) === 'Стоит');
+
+  /* A pipe: v = Q / A; the library fluids gives the Colebrook factor 0.018513866 for Re 1e5 and k/D 1e-4 */
+  await pick('tool=pipe');
+  await pick('pipe=speed');
+  await type('qQ', 50);
+  await type('qD', 100);
+  ok('скорость', near(await num('qS'), 50 / 3600 / (Math.PI * 0.0025), 1e-3), await num('qS'));
+  await type('qS', 2);
+  ok('диаметр по скорости', near(await num('qD'), 2000 * Math.sqrt(50 / 3600 / 2 / Math.PI), 1e-3), await num('qD'));
+  await type('qQ', 100);
+  ok('диаметр идёт за расходом', near(await num('qD'), 2000 * Math.sqrt(100 / 3600 / 2 / Math.PI), 1e-3), await num('qD'));
+  ok('соседние DN', (await table('qRows')).map((x) => x.split(' ')[0]).join() === '100,125,150,200,250', (await table('qRows')).join());
+  await pick('pipe=loss');
+  const q = 1e5 * 1e-6 * 0.1 * (Math.PI / 4) * 3600; /* Re 1e5 in water, D 100 mm */
+  for (const [k, v] of Object.entries({ qD: 100, qQ: q.toFixed(4), qL: 100, qK: 0.01, qR: 1000, qV: 1, qZ: 0 })) await type(k, v);
+  ok('λ против библиотеки fluids', (await text('qF')) === '0.0185' && (await text('qPill')) === 'Турбулентный', await text('qF'));
+  ok('потери давления', near(+(await text('qBar')), (0.018513866 * 1000 * 1000) / 2 / 1e5, 1e-3), await text('qBar'));
+  ok('потери напора', near(+(await text('qM')), (0.018513866 * 1000) / 2 / 9.80665, 1e-3), await text('qM'));
+  await type('qZ', 10);
+  ok('местные сопротивления', near(+(await text('qBar')), ((0.018513866 * 1000 + 10) * 500) / 1e5, 1e-3), await text('qBar'));
+  await type('qV', 100);
+  ok('ламинарный: λ = 64/Re', (await text('qF')) === '0.0640' && (await text('qPill')) === 'Ламинарный', await text('qF'));
+  await type('qV', 33);
+  ok('переходный', (await text('qPill')) === 'Переходный', await text('qRe'));
+
+  /* A pump: P = ρ · g · Q · H */
+  await pick('tool=pump');
+  for (const [k, v] of Object.entries({ pQ: 50, pR: 1000, pH: 30, pE: 70, pM: 90 })) await type(k, v);
+  const useful = (1000 * 9.80665 * 50 * 30) / 3.6e6;
+  ok(
+    'насос',
+    near(+(await text('pHyd')), useful, 2e-3) &&
+      near(+(await text('pShaft')), useful / 0.7, 2e-3) &&
+      near(+(await text('pNet')), useful / 0.63, 2e-3),
+    await said('pHyd', 'pShaft', 'pNet'),
+  );
+  ok('двигатель из ряда', (await text('pNext')).includes(' 7.5 кВт'), await text('pNext'));
+  await type('pB', 2);
+  ok('напор в барах', near(await num('pH'), 2e5 / 9806.65, 1e-4), await num('pH'));
+
+  /* Heat: Q = m · c · Δt; 1 Gcal/h = 1163 kW */
+  await pick('tool=heat');
+  await pick('heat=flow');
+  for (const [k, v] of Object.entries({ hA: 20, hB: 70, hR: 1000, hC: 4.19, hQ: 10 })) await type(k, v);
+  ok(
+    'тепло потока',
+    near(await num('hW'), (10000 * 4.19 * 50) / 3600, 1e-4) && near(await num('hG'), (10000 * 4.19 * 50) / 3600 / 1163, 1e-4),
+  );
+  await type('hG', 1);
+  ok('расход по Гкал/ч', near(await num('hQ'), (1163 * 3600) / (4190 * 50), 1e-4), await num('hQ'));
+  await pick('heat=batch');
+  for (const [k, v] of Object.entries({ hV: 1, hE: 95, hT: 2 })) await type(k, v);
+  const work = (1000 * 4.19 * 50) / 3600 / 0.95;
+  ok('нагреватель', near(await num('hP'), work / 2, 1e-4) && near(+(await text('hWork')), work, 2e-3), await num('hP'));
+  await type('hP', 100);
+  ok('время нагрева', near(await num('hT'), work / 100, 1e-4), await num('hT'));
+
+  /* A part of the section keeps the calculation that was open in it */
+  await p.tap('#tools [data-part=elec]');
+  await pick('tool=motor');
+  await p.tap('#tools [data-part=plant]');
+  ok('вкладка помнит свой расчёт', (await p.getAttribute('#tools [data-tool=heat]', 'aria-pressed')) === 'true');
+
   await pick('tool=flow');
   for (const [root, dp, q] of [
     ['plc', 250, 63],
@@ -740,9 +1014,18 @@ const TABLE = {
       'tool=flow',
       'tool=level',
       'leg=wet',
-      'tool=dc',
-      'dc=wire',
-      'dc=psu',
+      'tool=wire',
+      'tool=psu',
+      'tool=loop',
+      'tool=orifice',
+      'fluid=gas',
+      'fluid=steam',
+      'tool=tank',
+      'tool=pipe',
+      'pipe=loss',
+      'tool=pump',
+      'tool=heat',
+      'heat=batch',
       'tool=motor',
       'tool=ip',
       'tool=crc',
@@ -791,9 +1074,17 @@ const TABLE = {
         'tool=flow',
         'tool=level',
         'tool=temp',
-        'tool=dc',
-        'dc=wire',
-        'dc=psu',
+        'tool=wire',
+        'tool=psu',
+        'tool=loop',
+        'tool=orifice',
+        'fluid=gas',
+        'tool=tank',
+        'tool=pipe',
+        'pipe=loss',
+        'tool=pump',
+        'tool=heat',
+        'heat=batch',
         'tool=motor',
         'tool=ip',
         'tool=crc',

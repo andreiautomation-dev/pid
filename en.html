@@ -1932,9 +1932,6 @@ select.usel {
 .slim .three {
   grid-column: 1 / -1;
 }
-#bRated input {
-  font-size: 1.1rem;
-}
 /* Columns of equal width, digits of equal width */
 :is(#signal table, .even) {
   table-layout: fixed;
@@ -4716,20 +4713,36 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
 <section id="tools" data-view="tools" hidden>
   <h2 class="sr">Calculations</h2>
   <div class="card slim">
-    <div class="choices sig" role="group" aria-label="Calculations">
+    <div class="seg" role="group" aria-label="Section">
+      <button type="button" data-part="meter">Measurement</button>
+      <button type="button" data-part="plant">Process</button>
+      <button type="button" data-part="elec">Electrics</button>
+    </div>
+    <div class="choices sig" role="group" aria-label="Measurement" data-for="part=meter">
       <button type="button" class="choice" data-tool="units">Units</button>
-      <button type="button" class="choice" data-tool="gas">Gas, Nm³</button>
-      <button type="button" class="choice" data-tool="steam">Steam</button>
       <button type="button" class="choice" data-tool="flow">Flow</button>
+      <button type="button" class="choice" data-tool="orifice">Orifice</button>
       <button type="button" class="choice" data-tool="level">Level</button>
       <button type="button" class="choice" data-tool="drum">Drum</button>
       <button type="button" class="choice" data-tool="temp">Pt100, TC</button>
-      <button type="button" class="choice" data-tool="dc">24 V</button>
+      <button type="button" class="choice" data-tool="error">Error of a measuring loop</button>
+    </div>
+    <div class="choices sig" role="group" aria-label="Process" data-for="part=plant">
+      <button type="button" class="choice" data-tool="gas">Gas, Nm³</button>
+      <button type="button" class="choice" data-tool="steam">Steam</button>
+      <button type="button" class="choice" data-tool="kv">Valve Kv</button>
+      <button type="button" class="choice" data-tool="tank">Tank</button>
+      <button type="button" class="choice" data-tool="pipe">Pipe</button>
+      <button type="button" class="choice" data-tool="pump">Pump</button>
+      <button type="button" class="choice" data-tool="heat">Heat output</button>
+    </div>
+    <div class="choices sig" role="group" aria-label="Electrics" data-for="part=elec">
+      <button type="button" class="choice" data-tool="wire">Cable</button>
+      <button type="button" class="choice" data-tool="psu">24 V supply</button>
+      <button type="button" class="choice" data-tool="loop">mA loop</button>
       <button type="button" class="choice" data-tool="motor">Motor</button>
       <button type="button" class="choice" data-tool="ip">IP subnet</button>
       <button type="button" class="choice" data-tool="crc">CRC</button>
-      <button type="button" class="choice" data-tool="kv">Valve Kv</button>
-      <button type="button" class="choice" data-tool="error">Error of a measuring loop</button>
     </div>
   </div>
 
@@ -4795,12 +4808,15 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
       <label class="fl" for="gT"><b>Temperature, °C</b><input type="text" inputmode="decimal" autocomplete="off" id="gT" /></label>
       <label class="fl" for="gQ"><b>Actual, m³/h</b><input type="text" inputmode="decimal" autocomplete="off" id="gQ" /></label>
       <label class="fl" for="gN"><b>Normal, Nm³/h</b><input type="text" inputmode="decimal" autocomplete="off" id="gN" /></label>
+      <label class="fl wide" for="gZ"><b>Compressibility Z</b><input type="text" inputmode="decimal" autocomplete="off" id="gZ" /></label>
     </div>
     <dl class="facts">
       <dt>Conditions</dt>
       <dd>101.325 kPa and the chosen temperature</dd>
-      <dt>Gas</dt>
-      <dd>ideal, no compressibility or moisture</dd>
+      <dt>Z</dt>
+      <dd>at operating conditions over Z at normal ones, 1 for an ideal gas</dd>
+      <dt>Moisture</dt>
+      <dd>not included</dd>
     </dl>
   </div>
 
@@ -4873,6 +4889,63 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
     </div>
   </div>
 
+  <div class="card slim" data-for="tool=orifice">
+    <div class="seg" role="group" aria-label="Medium">
+      <button type="button" data-fluid="liquid">Liquid</button>
+      <button type="button" data-fluid="gas">Gas</button>
+      <button type="button" data-fluid="steam">Steam</button>
+    </div>
+    <div class="seg" role="group" aria-label="Pressure tappings">
+      <button type="button" data-taps="corner">Corner</button>
+      <button type="button" data-taps="flange">Flange</button>
+      <button type="button" data-taps="d">D and D/2</button>
+    </div>
+    <div class="choices sig" role="group" aria-label="Gas" data-for="fluid=gas">
+      <button type="button" class="choice" data-kind="air">Air</button>
+      <button type="button" class="choice" data-kind="ng">Natural</button>
+      <button type="button" class="choice" data-kind="n2">Nitrogen</button>
+      <button type="button" class="choice" data-kind="o2">Oxygen</button>
+      <button type="button" class="choice" data-kind="co2">CO₂</button>
+      <button type="button" class="choice" data-kind="h2">Hydrogen</button>
+    </div>
+    <div class="duo">
+      <label class="fl" for="oD"><b>Pipe D, mm</b><input type="text" inputmode="decimal" autocomplete="off" id="oD" /></label>
+      <label class="fl" for="oB"><b>Bore d, mm</b><input type="text" inputmode="decimal" autocomplete="off" id="oB" /></label>
+      <label class="fl" for="oR" data-for="fluid=liquid"
+        ><b>Density, kg/m³</b><input type="text" inputmode="decimal" autocomplete="off" id="oR"
+      /></label>
+      <label class="fl" for="oG" data-for="fluid=gas"
+        ><b>Density, kg/Nm³</b><input type="text" inputmode="decimal" autocomplete="off" id="oG"
+      /></label>
+      <label class="fl" for="oV"><b>Viscosity, mPa·s</b><input type="text" inputmode="decimal" autocomplete="off" id="oV" /></label>
+      <label class="fl" for="o1" data-for="fluid=gas|steam"
+        ><b>Before, bar (g)</b><input type="text" inputmode="decimal" autocomplete="off" id="o1"
+      /></label>
+      <label class="fl" for="oT" data-for="fluid=gas|steam"
+        ><b>Temperature, °C</b><input type="text" inputmode="decimal" autocomplete="off" id="oT"
+      /></label>
+    </div>
+    <div class="sig3" data-link="orifice">
+      <label class="fl" for="oP"><b>mbar</b><input type="text" inputmode="decimal" autocomplete="off" id="oP" /></label>
+      <label class="fl" for="oM"><b>kg/h</b><input type="text" inputmode="decimal" autocomplete="off" id="oM" /></label>
+      <label class="fl" for="oQ"><b id="oUnit"></b><input type="text" inputmode="decimal" autocomplete="off" id="oQ" /></label>
+    </div>
+    <div class="outs" role="status">
+      <div><b>β = d/D</b><output id="oBeta"></output></div>
+      <div><b>C</b><output id="oC"></output></div>
+      <div><b>Re</b><output id="oRe"></output></div>
+    </div>
+    <p class="sig-say" role="status"><span class="pill" id="oPill"></span><span id="oSay"></span></p>
+    <dl class="facts">
+      <dt>Diameters</dt>
+      <dd>internal, at operating temperature</dd>
+      <dt data-for="fluid=gas">Gas</dt>
+      <dd data-for="fluid=gas">ideal, viscosity set for 20 °C</dd>
+      <dt data-for="fluid=steam">Steam</dt>
+      <dd data-for="fluid=steam">dry, density from pressure and temperature</dd>
+    </dl>
+  </div>
+
   <div class="card slim" data-for="tool=level">
     <div class="seg" role="group" aria-label="Negative pressure line">
       <button type="button" data-leg="dry">Dry leg</button>
@@ -4911,6 +4984,24 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
         <tbody id="lRows"></tbody>
       </table>
     </div>
+  </div>
+
+  <div class="card slim" data-for="tool=level">
+    <h3 class="sub">If the density is different</h3>
+    <div class="duo">
+      <label class="fl wide" for="lNow"
+        ><b>Medium now, kg/m³</b><input type="text" inputmode="decimal" autocomplete="off" id="lNow"
+      /></label>
+    </div>
+    <div class="outs" role="status">
+      <div><b>Reading, m</b><output id="lShow"></output></div>
+      <div><b>Error, m</b><output id="lErr"></output></div>
+      <div><b>Error, %</b><output id="lPart"></output></div>
+    </div>
+    <dl class="facts">
+      <dt>Level</dt>
+      <dd>the real one, from the field above</dd>
+    </dl>
   </div>
 
   <div class="card slim" data-for="tool=drum">
@@ -4994,58 +5085,118 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
     </div>
   </div>
 
-  <div class="card slim" data-for="tool=dc">
-    <div class="seg" role="group" aria-label="24 V supply">
-      <button type="button" data-dc="wire">Cable</button>
-      <button type="button" data-dc="psu">Power supply</button>
+  <div class="card slim" data-for="tool=wire">
+    <div class="sig3">
+      <label class="fl" for="cU"><b>Supply, V</b><input type="text" inputmode="decimal" autocomplete="off" id="cU" /></label>
+      <label class="fl" for="cI"><b>Current, A</b><input type="text" inputmode="decimal" autocomplete="off" id="cI" /></label>
+      <label class="fl" for="cL"><b>Length, m</b><input type="text" inputmode="decimal" autocomplete="off" id="cL" /></label>
     </div>
-    <div class="part" data-for="dc=wire">
-      <div class="sig3">
-        <label class="fl" for="cU"><b>Supply, V</b><input type="text" inputmode="decimal" autocomplete="off" id="cU" /></label>
-        <label class="fl" for="cI"><b>Current, A</b><input type="text" inputmode="decimal" autocomplete="off" id="cI" /></label>
-        <label class="fl" for="cL"><b>Length, m</b><input type="text" inputmode="decimal" autocomplete="off" id="cL" /></label>
+    <div class="wstep">
+      <h3 id="cAreaT">Cross-section, mm²</h3>
+      <div class="choices eight" role="group" aria-labelledby="cAreaT">
+        <button type="button" class="choice" data-area="0.5">0.5</button>
+        <button type="button" class="choice" data-area="0.75">0.75</button>
+        <button type="button" class="choice" data-area="1">1</button>
+        <button type="button" class="choice" data-area="1.5">1.5</button>
+        <button type="button" class="choice" data-area="2.5">2.5</button>
+        <button type="button" class="choice" data-area="4">4</button>
+        <button type="button" class="choice" data-area="6">6</button>
+        <button type="button" class="choice" data-area="10">10</button>
       </div>
-      <div class="wstep">
-        <h3 id="cAreaT">Cross-section, mm²</h3>
-        <div class="choices eight" role="group" aria-labelledby="cAreaT">
-          <button type="button" class="choice" data-area="0.5">0.5</button>
-          <button type="button" class="choice" data-area="0.75">0.75</button>
-          <button type="button" class="choice" data-area="1">1</button>
-          <button type="button" class="choice" data-area="1.5">1.5</button>
-          <button type="button" class="choice" data-area="2.5">2.5</button>
-          <button type="button" class="choice" data-area="4">4</button>
-          <button type="button" class="choice" data-area="6">6</button>
-          <button type="button" class="choice" data-area="10">10</button>
-        </div>
-      </div>
-      <div class="outs" role="status">
-        <div><b>Load, V</b><output id="cEnd"></output></div>
-        <div><b>Drop, V</b><output id="cDrop"></output></div>
-        <div><b>Drop, %</b><output id="cPart"></output></div>
-      </div>
-      <p class="sig-say" role="status"><span class="pill" id="cPill"></span><span id="cSay"></span></p>
-      <dl class="facts">
-        <dt>Length</dt>
-        <dd>one way, the return wire is included</dd>
-        <dt>Conductor</dt>
-        <dd>copper, flexible, 20 °C</dd>
-        <dt>Down to 20.4 V</dt>
-        <dd id="cMax"></dd>
-      </dl>
     </div>
-    <div class="part" data-for="dc=psu">
-      <label class="fl" for="bA" id="bRated"
-        ><b>Rated current, A</b><input type="text" inputmode="decimal" autocomplete="off" id="bA"
-      /></label>
-      <div class="loads" id="bRows"></div>
-      <button class="btn" type="button" id="bAdd">Add a row</button>
-      <div class="outs" role="status">
-        <div><b>Load, A</b><output id="bSum"></output></div>
-        <div><b>Load, %</b><output id="bPart"></output></div>
-        <div><b>Reserve, A</b><output id="bRest"></output></div>
-      </div>
-      <p class="sig-say" role="status"><span class="pill" id="bPill"></span><span id="bSay"></span></p>
+    <div class="outs" role="status">
+      <div><b>Load, V</b><output id="cEnd"></output></div>
+      <div><b>Drop, V</b><output id="cDrop"></output></div>
+      <div><b>Drop, %</b><output id="cPart"></output></div>
     </div>
+    <p class="sig-say" role="status"><span class="pill" id="cPill"></span><span id="cSay"></span></p>
+    <dl class="facts">
+      <dt>Length</dt>
+      <dd>one way, the return wire is included</dd>
+      <dt>Conductor</dt>
+      <dd>copper, flexible, 20 °C</dd>
+      <dt>Down to 20.4 V</dt>
+      <dd id="cMax"></dd>
+    </dl>
+  </div>
+
+  <div class="card slim" data-for="tool=wire">
+    <h3 class="sub">All cross-sections</h3>
+    <div class="tw">
+      <table class="even">
+        <thead>
+          <tr>
+            <th>mm²</th>
+            <th>Load, V</th>
+            <th>To 20.4 V, m</th>
+          </tr>
+        </thead>
+        <tbody id="cRows"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card slim" data-for="tool=psu">
+    <div class="duo">
+      <label class="fl" for="bA"><b>Rated current, A</b><input type="text" inputmode="decimal" autocomplete="off" id="bA" /></label>
+      <label class="fl" for="bK"><b>Reserve, %</b><input type="text" inputmode="decimal" autocomplete="off" id="bK" /></label>
+    </div>
+
+    <div class="loads" id="bRows"></div>
+    <button class="btn" type="button" id="bAdd">Add a row</button>
+    <div class="outs" role="status">
+      <div><b>Load, A</b><output id="bSum"></output></div>
+      <div><b>Load, %</b><output id="bPart"></output></div>
+      <div><b>Reserve, A</b><output id="bRest"></output></div>
+    </div>
+    <p class="sig-say" role="status"><span class="pill" id="bPill"></span><span id="bSay"></span></p>
+    <dl class="facts">
+      <dt>Supply needed</dt>
+      <dd id="bNeed"></dd>
+    </dl>
+  </div>
+
+  <div class="card slim" data-for="tool=loop">
+    <div class="seg" role="group" aria-label="HART">
+      <button type="button" data-hart="no">No resistor</button>
+      <button type="button" data-hart="yes">250 Ω resistor</button>
+    </div>
+    <div class="duo">
+      <label class="fl" for="jU"><b>Supply, V</b><input type="text" inputmode="decimal" autocomplete="off" id="jU" /></label>
+      <label class="fl" for="jT"><b>Transmitter min., V</b><input type="text" inputmode="decimal" autocomplete="off" id="jT" /></label>
+      <label class="fl" for="jI"><b>Module input, Ω</b><input type="text" inputmode="decimal" autocomplete="off" id="jI" /></label>
+      <label class="fl" for="jB"><b>Barrier, Ω</b><input type="text" inputmode="decimal" autocomplete="off" id="jB" /></label>
+      <label class="fl wide" for="jL"><b>Cable length, m</b><input type="text" inputmode="decimal" autocomplete="off" id="jL" /></label>
+    </div>
+    <div class="wstep">
+      <h3 id="jAreaT">Cross-section, mm²</h3>
+      <div class="choices eight" role="group" aria-labelledby="jAreaT">
+        <button type="button" class="choice" data-area="0.5">0.5</button>
+        <button type="button" class="choice" data-area="0.75">0.75</button>
+        <button type="button" class="choice" data-area="1">1</button>
+        <button type="button" class="choice" data-area="1.5">1.5</button>
+        <button type="button" class="choice" data-area="2.5">2.5</button>
+        <button type="button" class="choice" data-area="4">4</button>
+        <button type="button" class="choice" data-area="6">6</button>
+        <button type="button" class="choice" data-area="10">10</button>
+      </div>
+    </div>
+    <div class="outs" role="status">
+      <div><b>Load, Ω</b><output id="jSum"></output></div>
+      <div><b>Transmitter, V</b><output id="jEnd"></output></div>
+      <div><b>Reserve, Ω</b><output id="jRest"></output></div>
+    </div>
+    <p class="sig-say" role="status"><span class="pill" id="jPill"></span><span id="jSay"></span></p>
+    <dl class="facts">
+      <dt>Current</dt>
+      <dd>23 mA, the most a transmitter gives when it fails</dd>
+      <dt>Minimum</dt>
+      <dd>lowest terminal voltage from the data sheet, 10.5 V for SITRANS P DS III</dd>
+      <dt>Barrier</dt>
+      <dd>resistance of the Zener barrier from its data sheet, 0 without one</dd>
+      <dt>HART</dt>
+      <dd>load from 230 to 1100 Ω</dd>
+    </dl>
   </div>
 
   <div class="card slim" data-for="tool=motor">
@@ -5300,6 +5451,195 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
       <dd data-for="loop=ma">leakage through the insulation at 24 V; the resistance of the wires does not change the current</dd>
       <dt data-for="loop=pt">Cable</dt>
       <dd data-for="loop=pt">2 wires: the wires add to the sensor; 3 and 4: no effect, the three wires must be the same</dd>
+    </dl>
+  </div>
+
+  <div class="card slim" data-for="tool=tank">
+    <div class="seg" role="group" aria-label="Position">
+      <button type="button" data-lay="up">Vertical</button>
+      <button type="button" data-lay="flat">Horizontal</button>
+    </div>
+    <div class="seg" role="group" aria-label="Heads">
+      <button type="button" data-ends="plate">Flat</button>
+      <button type="button" data-ends="oval">Elliptical</button>
+      <button type="button" data-ends="ball">Spherical</button>
+    </div>
+    <div class="duo">
+      <label class="fl" for="zD"><b>Diameter, m</b><input type="text" inputmode="decimal" autocomplete="off" id="zD" /></label>
+      <label class="fl" for="zL"><b>Cylinder, m</b><input type="text" inputmode="decimal" autocomplete="off" id="zL" /></label>
+    </div>
+    <div class="sig3" data-link="tank">
+      <label class="fl" for="zH"><b>Level, m</b><input type="text" inputmode="decimal" autocomplete="off" id="zH" /></label>
+      <label class="fl" for="zV"><b>m³</b><input type="text" inputmode="decimal" autocomplete="off" id="zV" /></label>
+      <label class="fl" for="zS"><b>% of volume</b><input type="text" inputmode="decimal" autocomplete="off" id="zS" /></label>
+    </div>
+    <div class="outs" role="status">
+      <div><b>Full, m³</b><output id="zAll"></output></div>
+      <div><b>Height, m</b><output id="zTop"></output></div>
+    </div>
+    <dl class="facts">
+      <dt>Dimensions</dt>
+      <dd>internal</dd>
+      <dt>Cylinder</dt>
+      <dd>length or height without the heads</dd>
+      <dt>Level</dt>
+      <dd>from the lowest point</dd>
+      <dt>Elliptical</dt>
+      <dd>head depth is 1/4 of the diameter</dd>
+    </dl>
+  </div>
+
+  <div class="card slim" data-for="tool=tank">
+    <h3 class="sub">Filling and emptying time</h3>
+    <div class="duo">
+      <label class="fl" for="zA"><b>Level from, m</b><input type="text" inputmode="decimal" autocomplete="off" id="zA" /></label>
+      <label class="fl" for="zB"><b>Level to, m</b><input type="text" inputmode="decimal" autocomplete="off" id="zB" /></label>
+      <label class="fl" for="zI"><b>Inflow, m³/h</b><input type="text" inputmode="decimal" autocomplete="off" id="zI" /></label>
+      <label class="fl" for="zO"><b>Outflow, m³/h</b><input type="text" inputmode="decimal" autocomplete="off" id="zO" /></label>
+    </div>
+    <div class="outs" role="status">
+      <div><b>Volume, m³</b><output id="zPart"></output></div>
+      <div><b>Net, m³/h</b><output id="zNet"></output></div>
+      <div><b>Time, h:min</b><output id="zTime"></output></div>
+    </div>
+    <p class="sig-say" role="status"><span class="pill" id="zPill"></span><span id="zSay"></span></p>
+  </div>
+
+  <div class="card slim" data-for="tool=tank">
+    <h3 class="sub">Volume by level</h3>
+    <div class="tw">
+      <table class="even">
+        <thead>
+          <tr>
+            <th>Level, %</th>
+            <th>m</th>
+            <th>m³</th>
+          </tr>
+        </thead>
+        <tbody id="zRows"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card slim" data-for="tool=pipe">
+    <div class="seg" role="group" aria-label="Pipe">
+      <button type="button" data-pipe="speed">Velocity and diameter</button>
+      <button type="button" data-pipe="loss">Pressure loss</button>
+    </div>
+    <div class="duo">
+      <label class="fl wide" for="qQ"><b>Flow, m³/h</b><input type="text" inputmode="decimal" autocomplete="off" id="qQ" /></label>
+      <label class="fl" for="qD"><b>Diameter, mm</b><input type="text" inputmode="decimal" autocomplete="off" id="qD" /></label>
+      <label class="fl" for="qS"><b>Velocity, m/s</b><input type="text" inputmode="decimal" autocomplete="off" id="qS" /></label>
+    </div>
+    <div class="duo" data-for="pipe=loss">
+      <label class="fl" for="qL"><b>Length, m</b><input type="text" inputmode="decimal" autocomplete="off" id="qL" /></label>
+      <label class="fl" for="qK"><b>Roughness, mm</b><input type="text" inputmode="decimal" autocomplete="off" id="qK" /></label>
+      <label class="fl" for="qR"><b>Density, kg/m³</b><input type="text" inputmode="decimal" autocomplete="off" id="qR" /></label>
+      <label class="fl" for="qV"><b>Viscosity, mPa·s</b><input type="text" inputmode="decimal" autocomplete="off" id="qV" /></label>
+      <label class="fl wide" for="qZ"><b>Sum of ζ</b><input type="text" inputmode="decimal" autocomplete="off" id="qZ" /></label>
+    </div>
+    <div class="part" data-for="pipe=loss">
+      <div class="outs" role="status">
+        <div><b>Loss, bar</b><output id="qBar"></output></div>
+        <div><b>Loss, m</b><output id="qM"></output></div>
+      </div>
+      <p class="sig-say" role="status"><span class="pill" id="qPill"></span><span id="qSay"></span></p>
+    </div>
+    <dl class="facts" data-for="pipe=speed">
+      <dt>Diameter</dt>
+      <dd>internal</dd>
+      <dt>Flow</dt>
+      <dd>at operating conditions</dd>
+    </dl>
+    <dl class="facts" data-for="pipe=loss">
+      <dt>Re</dt>
+      <dd id="qRe"></dd>
+      <dt>λ</dt>
+      <dd id="qF"></dd>
+      <dt>Medium</dt>
+      <dd>liquid, or gas losing up to 10% of its pressure</dd>
+      <dt>ζ</dt>
+      <dd>local resistances: bends, valves</dd>
+    </dl>
+  </div>
+
+  <div class="card slim" data-for="tool=pipe pipe=speed">
+    <h3 class="sub">Velocity at this flow</h3>
+    <div class="tw">
+      <table class="even">
+        <thead>
+          <tr>
+            <th>DN</th>
+            <th>m/s</th>
+          </tr>
+        </thead>
+        <tbody id="qRows"></tbody>
+      </table>
+    </div>
+    <dl class="facts">
+      <dt>DN</dt>
+      <dd>the internal diameter is taken as DN</dd>
+    </dl>
+  </div>
+
+  <div class="card slim" data-for="tool=pump">
+    <div class="duo">
+      <label class="fl" for="pQ"><b>Flow, m³/h</b><input type="text" inputmode="decimal" autocomplete="off" id="pQ" /></label>
+      <label class="fl" for="pR"><b>Density, kg/m³</b><input type="text" inputmode="decimal" autocomplete="off" id="pR" /></label>
+    </div>
+    <div class="duo" data-link="pump">
+      <label class="fl" for="pH"><b>Head, m</b><input type="text" inputmode="decimal" autocomplete="off" id="pH" /></label>
+      <label class="fl" for="pB"><b>Head, bar</b><input type="text" inputmode="decimal" autocomplete="off" id="pB" /></label>
+    </div>
+    <div class="duo">
+      <label class="fl" for="pE"><b>Pump efficiency, %</b><input type="text" inputmode="decimal" autocomplete="off" id="pE" /></label>
+      <label class="fl" for="pM"><b>Motor efficiency, %</b><input type="text" inputmode="decimal" autocomplete="off" id="pM" /></label>
+    </div>
+    <div class="outs" role="status">
+      <div><b>Fluid, kW</b><output id="pHyd"></output></div>
+      <div><b>Shaft, kW</b><output id="pShaft"></output></div>
+      <div><b>Mains, kW</b><output id="pNet"></output></div>
+    </div>
+    <dl class="facts">
+      <dt>Motor</dt>
+      <dd id="pNext"></dd>
+      <dt>Head</dt>
+      <dd>difference of total heads at the outlet and inlet</dd>
+    </dl>
+  </div>
+
+  <div class="card slim" data-for="tool=heat">
+    <div class="seg" role="group" aria-label="Heat output">
+      <button type="button" data-heat="flow">Flowing</button>
+      <button type="button" data-heat="batch">Heating a volume</button>
+    </div>
+    <div class="duo">
+      <label class="fl" for="hA"><b>From, °C</b><input type="text" inputmode="decimal" autocomplete="off" id="hA" /></label>
+      <label class="fl" for="hB"><b>To, °C</b><input type="text" inputmode="decimal" autocomplete="off" id="hB" /></label>
+      <label class="fl" for="hR"><b>Density, kg/m³</b><input type="text" inputmode="decimal" autocomplete="off" id="hR" /></label>
+      <label class="fl" for="hC"><b>kJ/(kg·°C)</b><input type="text" inputmode="decimal" autocomplete="off" id="hC" /></label>
+    </div>
+    <div class="sig3" data-link="heat" data-for="heat=flow">
+      <label class="fl" for="hQ"><b>m³/h</b><input type="text" inputmode="decimal" autocomplete="off" id="hQ" /></label>
+      <label class="fl" for="hW"><b>kW</b><input type="text" inputmode="decimal" autocomplete="off" id="hW" /></label>
+      <label class="fl" for="hG"><b>Gcal/h</b><input type="text" inputmode="decimal" autocomplete="off" id="hG" /></label>
+    </div>
+    <div class="duo" data-for="heat=batch">
+      <label class="fl" for="hV"><b>Volume, m³</b><input type="text" inputmode="decimal" autocomplete="off" id="hV" /></label>
+      <label class="fl" for="hE"><b>Eff., %</b><input type="text" inputmode="decimal" autocomplete="off" id="hE" /></label>
+    </div>
+    <div class="duo" data-for="heat=batch" data-link="batch">
+      <label class="fl" for="hT"><b>Time, h</b><input type="text" inputmode="decimal" autocomplete="off" id="hT" /></label>
+      <label class="fl" for="hP"><b>Heater, kW</b><input type="text" inputmode="decimal" autocomplete="off" id="hP" /></label>
+    </div>
+    <div class="outs" data-for="heat=batch" role="status">
+      <div><b>Energy, kWh</b><output id="hWork"></output></div>
+    </div>
+    <dl class="facts">
+      <dt>Water</dt>
+      <dd>density 1000 kg/m³, heat capacity 4.19 kJ/(kg·°C)</dd>
+      <dt>Phase</dt>
+      <dd>no boiling or condensing</dd>
     </dl>
   </div>
 </section>
@@ -6235,7 +6575,7 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
       <li><b>Guide for the Use of the International System of Units</b><span>NIST Special Publication 811, 03/2008</span>
         <p>B.9: factors for bar, kgf/cm², mmH₂O, mmHg and psi, temperature.</p></li>
       <li><b>DIN 1343, Referenzzustand, Normzustand, Normvolumen</b><span>DIN, 01/1990</span>
-        <p>Normal cubic metre: 0 °C and 101.325 kPa. The condition 20 °C and 101.325 kPa is from GOST 2939-63. The gas is taken as ideal, without a correction for compressibility.</p></li>
+        <p>Normal cubic metre: 0 °C and 101.325 kPa. The condition of 20 °C and 101.325 kPa is from GOST 2939-63. The compressibility Z is typed in, without it the gas is taken as ideal.</p></li>
       <li><b>Industrial platinum resistance thermometers</b><span>IEC 60751, edition 2, 07/2008</span>
         <p>Formula of Pt100 and Pt1000 from −200 to 850 °C. Compared with the table of the standard at every degree. Tolerance of the classes A and B, limits of wire-wound sensors.</p></li>
       <li><b>ITS-90 Thermocouple Database</b><span>NIST Standard Reference Database 60, tables of IEC 60584-1:2013, checked 12/2026</span>
@@ -6245,7 +6585,7 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
       <li><b>S7-300 Module data</b><span>Equipment Manual, 05/2022, A5E00105505-AK, <a href="https://support.industry.siemens.com/cs/ww/en/view/8859629" target="_blank" rel="noopener">SIOS 8859629</a></span>
         <p>1.6: tolerance of the 24 V supply, 20.4 to 28.8 V. The S7-1200 has the same (V4.2, appendix A). ET 200SP modules work from 19.2 V.</p></li>
       <li><b>SITRANS P DS III with HART</b><span>Operating Instructions, 06/2013, A5E00047092-09, <a href="https://support.industry.siemens.com/cs/ww/en/view/81254649" target="_blank" rel="noopener">SIOS 81254649</a></span>
-        <p>4.4.3: pressure at the lower and the upper level, dry and wet leg. 6.5.11: root in the sensor and its application point.</p></li>
+        <p>4.4.3: pressure at the lower and upper level, dry and filled leg. 6.5.11: square root in the transmitter and its application point. Technical data: 10.5 V at the terminals, current up to 23 mA, load for HART from 230 to 1100 Ω.</p></li>
       <li><b>SIMOTICS GP, SD, XP, DP</b><span>Katalog D 81.1, Ausgabe 2018, <a href="https://support.industry.siemens.com/cs/ww/en/view/109749197" target="_blank" rel="noopener">SIOS 109749197</a></span>
         <p>Page 1/31: torque by power and speed. Page 2/8: the formula of the current was compared with the currents of the 1LE1 motors in the table.</p></li>
       <li><b>SINAMICS G120C</b><span>List Manual, 02/2023, A5E33840768, <a href="https://support.industry.siemens.com/cs/ww/en/view/109817922" target="_blank" rel="noopener">SIOS 109817922</a></span>
@@ -6266,6 +6606,12 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
         <p>Operational and basic error limits: the error of a module in percent is taken from the end of the range, for 4–20 mA from 20 mA. The same in S7-300 Module data, 5.4.3.</p></li>
       <li><b>Control Valve Handbook</b><span>Emerson, Sixth Edition, 08/2023, D101881X012, <a href="https://www.emerson.com/documents/automation/control-valve-handbook-en-3661206.pdf" target="_blank" rel="noopener">emerson.com</a></span>
         <p>5.7–5.9: Cv by IEC 60534-2-1, Kv = 0.865 · Cv, expansion factor Y, choked pressure drop and xT. 13.3–13.5: molar mass and ratio of specific heats of the gases. 5.9.5: sizing for steam, ratio of specific heats 1.33. A valve without reducers, turbulent flow, an ideal gas.</p></li>
+      <li><b>ISO 5167-2, Orifice plates</b><span>equations of edition 1, 2003, checked 12/2026, <a href="https://fluids.readthedocs.io/fluids.flow_meter.html" target="_blank" rel="noopener">fluids.readthedocs.io</a></span>
+        <p>Orifice plate: the Reader-Harris/Gallagher discharge coefficient, the expansibility factor, limits of D, d, β and Re. The standard itself is not free and was not checked, the equations are from the documentation of the fluids library, its example agrees.</p></li>
+      <li><b>Darcy friction factor</b><span>documentation of the fluids library, checked 12/2026, <a href="https://fluids.readthedocs.io/fluids.friction.html" target="_blank" rel="noopener">fluids.readthedocs.io</a></span>
+        <p>Pressure loss in a pipe: Darcy–Weisbach and Colebrook–White, λ = 64/Re below Re 2300. The example of the library agrees.</p></li>
+      <li><b>Low voltage general purpose motors</b><span>ABB, catalogue GB, 12/2004</span>
+        <p>Series of motor outputs by IEC 60072.</p></li>
     </ul>
   </div>
   <div class="card">
@@ -7453,7 +7799,7 @@ textarea {
       <button class="switch" id="awake" type="button" role="switch" aria-checked="false" aria-labelledby="awakeT"></button>
     </div>
     <div class="m-item m-line">
-      <span>Commissioning Tool<small>Version 1.51 (28.12.2026)</small><small id="updateMsg" role="status"></small></span>
+      <span>Commissioning Tool<small>Version 1.52 (28.12.2026)</small><small id="updateMsg" role="status"></small></span>
       <button class="btn" id="update" type="button" hidden>Check</button>
     </div>
     <div class="m-item">
@@ -11790,8 +12136,8 @@ const TC = {
     },
   };
 }
-/* Calculations: units, gas under normal conditions, steam, flow and level by pressure, level in a boiler drum, temperature sensors, 24 V supply, motor,
-  IP subnets, CRC, Kv of a valve, error of a measuring loop.
+/* Calculations. Measuring: units, flow and level by pressure, orifice plate, boiler drum, temperature sensors, error of a loop. Plant: gas under
+  normal conditions, steam, Kv of a valve, tank, pipe, pump, heat. Electrics: cable and supply 24 V, 4–20 mA loop, motor, IP subnets, CRC.
   What is typed stays as it is, the rest follows */
 {
   const $ = (id) => document.getElementById(id),
@@ -11803,6 +12149,7 @@ const TC = {
     ATM = 1.01325,
     MOST = 165; /* bar absolute, the limit of the formulas for steam */
   const now = {
+    part: 'meter',
     tool: 'units',
     q: 'p',
     gauge: '1',
@@ -11811,7 +12158,6 @@ const TC = {
     leg: 'dry',
     sensor: 'pt100',
     tc: 'K',
-    dc: 'wire',
     area: '1.5',
     crc: 'make',
     medium: 'liquid',
@@ -11821,6 +12167,13 @@ const TC = {
     loop: 'ma',
     class: 'a',
     wires: '2',
+    fluid: 'liquid',
+    taps: 'corner',
+    lay: 'up',
+    ends: 'plate',
+    pipe: 'speed',
+    heat: 'flow',
+    hart: 'no',
   };
   /* by: the last field typed in of those that follow each other */
   const by = {
@@ -11835,6 +12188,12 @@ const TC = {
     temp: 'sT',
     motor: 'rF',
     ip: 'iM',
+    orifice: 'oP',
+    tank: 'zH',
+    pipe: 'qD',
+    pump: 'pH',
+    heat: 'hQ',
+    batch: 'hT',
   };
   const START = {
     uBar: '1',
@@ -11898,6 +12257,49 @@ const TC = {
     eT: '100',
     eK: '1',
     eL: '20',
+    gZ: '1',
+    lNow: '950',
+    bK: '20',
+    oD: '100',
+    oB: '50',
+    oR: '1000',
+    oG: '1.293',
+    oV: '1',
+    o1: '4',
+    oT: '20',
+    oP: '250',
+    zD: '2',
+    zL: '4',
+    zH: '1',
+    zA: '0.5',
+    zB: '3.5',
+    zI: '10',
+    zO: '0',
+    qQ: '50',
+    qD: '100',
+    qL: '100',
+    qK: '0.05',
+    qR: '1000',
+    qV: '1',
+    qZ: '0',
+    pQ: '50',
+    pR: '1000',
+    pH: '30',
+    pE: '70',
+    pM: '90',
+    hA: '20',
+    hB: '70',
+    hR: '1000',
+    hC: '4.19',
+    hQ: '10',
+    hV: '1',
+    hE: '95',
+    hT: '2',
+    jU: '24',
+    jT: '10.5',
+    jI: '250',
+    jB: '0',
+    jL: '300',
   };
   const loads = [
     ['', '1', '500'],
@@ -11932,8 +12334,10 @@ const TC = {
   function gas() {
     const p = get('gP') + (now.gauge === '1' ? ATM : 0),
       t = get('gT') + 273.15,
-      k = (p / ATM) * ((+now.norm + 273.15) / t),
-      ok = p > 0 && t > 0;
+      z = get('gZ'),
+      k = ((p / ATM) * ((+now.norm + 273.15) / t)) / z,
+      ok = p > 0 && t > 0 && z > 0;
+    bad('gZ', !(z > 0));
     bad('gP', !(p > 0));
     bad('gT', !(t > 0));
     if (by.gas === 'gQ') put('gN', ok ? get('gQ') * k : NaN);
@@ -11958,6 +12362,12 @@ const TC = {
   }
   const positive = (ids) => ids.map((id) => (bad(id, !(get(id) > 0)), get(id) > 0)).every(Boolean);
   const CHECK = [0, 0.25, 0.5, 0.75, 1];
+  const say = (id, x) => ($(id).textContent = isFinite(x) ? (x ? four(x) : '0') : '—');
+  /* Where a rising f gives y */
+  function solve(f, y, lo, hi) {
+    for (let i = 0; i < 60; i++) f((lo + hi) / 2) < y ? (lo = (lo + hi) / 2) : (hi = (lo + hi) / 2);
+    return lo;
+  }
 
   /* x is the share of the largest flow; its square is the share of the differential pressure */
   function flow() {
@@ -11988,7 +12398,7 @@ const TC = {
     const mbar = (h) => 0.0980665 * (h * rho - (wet ? get('lH') * get('lRho2') : 0)),
       zero = mbar(0),
       mA = (h) => 4 + (16 * (h - lo)) / (hi - lo);
-    follow(
+    const h = follow(
       'level',
       {
         lX: [(h) => h, (h) => h],
@@ -11998,6 +12408,13 @@ const TC = {
       ok ? lo - 0.0125 * (hi - lo) : 1,
       ok ? hi + 0.03125 * (hi - lo) : 0,
     ); /* 3.8 to 20.5 mA */
+    /* The transmitter reads by the density it was set for, whatever stands in the leg */
+    const off = h * (get('lNow') / rho - 1);
+    bad('lNow', !(get('lNow') > 0));
+    const shown = get('lNow') > 0 && !isNaN(h);
+    $('lShow').textContent = shown ? fixed(h + off, 2) : '—';
+    $('lErr').textContent = shown ? fixed(off, 2) : '—';
+    $('lPart').textContent = shown ? fixed((100 * off) / (hi - lo), 1) : '—';
     const d = places(Math.max(Math.abs(mbar(lo)), Math.abs(mbar(hi))));
     app.fill(
       $('lRows'),
@@ -12127,9 +12544,7 @@ const TC = {
     } else {
       const half = 0.51 / 10 ** s.d; /* a rounded reading of the last degree is still in the range */
       ok &&= x >= s.f(s.lo) - half && x <= s.f(s.hi) + half;
-      let [a, b] = [s.lo, s.hi];
-      if (ok) for (let i = 0; i < 60; i++) s.f((a + b) / 2) < x ? (a = (a + b) / 2) : (b = (a + b) / 2);
-      $('sT').value = ok ? local(String(+a.toFixed(1))) : '';
+      $('sT').value = ok ? local(String(+solve(s.f, x, s.lo, s.hi).toFixed(1))) : '';
     }
     for (const id of ['sT', 'sR']) bad(id, id === by.temp && !ok);
     $('sSay').textContent = coldOk ? `From ${fixed(s.lo, 0)} to ${fixed(s.hi, 0)} °C` : 'Cold junction: 0 to 100 °C';
@@ -12137,7 +12552,8 @@ const TC = {
   }
 
   /* Ω/km at 20 °C, copper, class 5: IEC 60228 */
-  const OHM = { 0.5: 39, 0.75: 26, 1: 19.5, 1.5: 13.3, 2.5: 7.98, 4: 4.95, 6: 3.3, 10: 1.91 };
+  const OHM = { 0.5: 39, 0.75: 26, 1: 19.5, 1.5: 13.3, 2.5: 7.98, 4: 4.95, 6: 3.3, 10: 1.91 },
+    AREAS = Object.keys(OHM).sort((a, b) => a - b);
   function wire() {
     const [u, i, l] = ['cU', 'cI', 'cL'].map(get),
       drop = (2 * OHM[now.area] * l * i) / 1000,
@@ -12149,8 +12565,20 @@ const TC = {
     $('cEnd').textContent = ok ? fixed(Math.max(0, end), 1) : '';
     $('cDrop').textContent = ok ? fixed(drop, 1) : '';
     $('cPart').textContent = ok ? fixed((100 * drop) / u, 1) : '';
-    const max = ((u - 20.4) * 500) / (OHM[now.area] * i);
-    $('cMax').textContent = ok && i > 0 && max > 0 ? `cable no longer than ${fixed(Math.floor(max), 0)} m` : '—';
+    const longest = (ohm) => (ok && i > 0 && u > 20.4 ? Math.floor(((u - 20.4) * 500) / (ohm * i)) : 0),
+      max = longest(OHM[now.area]);
+    app.fill(
+      $('cRows'),
+      ok
+        ? AREAS.map((a) => [
+            local(a),
+            fixed(Math.max(0, u - (2 * OHM[a] * l * i) / 1000), 1),
+            longest(OHM[a]) ? fixed(longest(OHM[a]), 0) : '—',
+          ])
+        : [],
+      -1,
+    );
+    $('cMax').textContent = max ? `cable no longer than ${fixed(max, 0)} m` : '—';
     pill(
       'c',
       !ok
@@ -12192,13 +12620,22 @@ const TC = {
       sum += (toNum(n) * toNum(ma)) / 1000;
       good.forEach((g, i) => ($('bRows').querySelector(`[data-r="${r}"][data-c="${i + 1}"]`).ariaInvalid = g ? null : 'true'));
     }
-    const rated = get('bA');
+    const rated = get('bA'),
+      need = sum * (1 + get('bK') / 100);
+    bad('bK', !(get('bK') >= 0));
+    $('bNeed').textContent = ok && need >= 0 ? `from ${fixed(need, 2)} A with this reserve` : '—';
     $('bSum').textContent = ok ? fixed(sum, 2) : '';
     $('bPart').textContent = ok ? fixed((100 * sum) / rated, 0) : '';
     $('bRest').textContent = ok ? fixed(rated - sum, 2) : '';
     pill(
       'b',
-      !ok ? undefined : sum > rated ? ['bad', 'Overload', 'A larger supply is needed.'] : ['good', 'Enough', 'The load is within the rating.'],
+      !ok
+        ? undefined
+        : sum > rated
+          ? ['bad', 'Overload', 'A larger supply is needed.']
+          : need > rated
+            ? ['warn', 'Low reserve', 'The load is within the rating but the reserve is not.']
+            : ['good', 'Enough', 'The load is within the rating.'],
     );
   }
 
@@ -12369,8 +12806,15 @@ const TC = {
     );
   }
 
-  /* "Control Valve Handbook", chapters 5 and 13. A gas: molar mass, ratio of specific heats */
-  const GASES = { air: [28.97, 1.4], ng: [17.38, 1.32], n2: [28.02, 1.4], o2: [32, 1.4], co2: [44.01, 1.29], h2: [2.016, 1.4] };
+  /* "Control Valve Handbook", chapters 5 and 13. A gas: molar mass, ratio of specific heats; the viscosity at 20 °C, mPa·s */
+  const GASES = {
+    air: [28.97, 1.4, 0.0182],
+    ng: [17.38, 1.32, 0.011],
+    n2: [28.02, 1.4, 0.0176],
+    o2: [32, 1.4, 0.0203],
+    co2: [44.01, 1.29, 0.0147],
+    h2: [2.016, 1.4, 0.0088],
+  };
   /* IEC 60534-2-1 for a valve without reducers: kg/h = √1000 · Kv · Y · √(Δp · ρ), bar and kg/m³, Y = 1 for a liquid */
   function valve() {
     const isGas = now.medium === 'gas',
@@ -12416,11 +12860,11 @@ const TC = {
     const mass = Math.sqrt(1000 * dp * rho) * y,
       per = isSteam ? 1000 : get(isGas ? 'vG' : 'vR'),
       kv = toKv ? (get(from) * per) / mass : get(from),
-      say = (id, x) => ($(id).textContent = ok ? four(x) : '—');
-    say('vKv', kv);
-    say('vCv', kv / 0.865);
-    say('vKg', kv * mass);
-    for (const id of ['vM3', 'vNm3', 'vTh']) say(id, (kv * mass) / per);
+      tell = (id, x) => say(id, ok ? x : NaN);
+    tell('vKv', kv);
+    tell('vCv', kv / 0.865);
+    tell('vKg', kv * mass);
+    for (const id of ['vM3', 'vNm3', 'vTh']) tell(id, (kv * mass) / per);
     pill(
       'v',
       wet ||
@@ -12432,8 +12876,294 @@ const TC = {
     );
   }
 
-  const CALC = { units, gas, steam, flow, level, drum, temp, dc: () => (wire(), psu()), motor, ip: subnet, crc, kv: valve, error };
+  /* A two-wire transmitter gives up to 23 mA when it fails: SITRANS P DS III, technical data. Its terminals must still have the least voltage */
+  function loop() {
+    const [u, least, input, barrier, l] = ['jU', 'jT', 'jI', 'jB', 'jL'].map(get),
+      right = { jU: u > 0, jT: least > 0, jI: input >= 0, jB: barrier >= 0, jL: l >= 0 },
+      ok = Object.values(right).every(Boolean),
+      sum = input + barrier + (2 * OHM[now.area] * l) / 1000 + (now.hart === 'yes' ? 250 : 0),
+      end = u - 0.023 * sum;
+    for (const id in right) bad(id, !right[id]);
+    $('jSum').textContent = ok ? fixed(sum, 0) : '—';
+    $('jEnd').textContent = ok ? fixed(Math.max(0, end), 1) : '—';
+    $('jRest').textContent = ok ? fixed((u - least) / 0.023 - sum, 0) : '—';
+    pill(
+      'j',
+      !ok
+        ? undefined
+        : end < least
+          ? ['bad', 'Too low', 'At 23 mA the transmitter gets too little voltage.']
+          : sum < 230
+            ? ['good', 'Enough', 'Too little load for HART, a resistor is needed.']
+            : sum > 1100
+              ? ['warn', 'Too much for HART', 'The voltage is enough, but the load is over 1100 Ω.']
+              : ['good', 'Enough', 'The load suits HART too.'],
+    );
+  }
+
+  /* ISO 5167-2: the coefficient of discharge by Reader-Harris/Gallagher and the expansibility of a gas. D and d in mm, pressures in bar */
+  function orifice() {
+    const [D, d, mu] = ['oD', 'oB', 'oV'].map(get),
+      liquid = now.fluid === 'liquid',
+      steam = now.fluid === 'steam',
+      beta = d / D;
+    let ok = positive(['oD', 'oB', 'oV', ...(liquid ? ['oR'] : steam ? [] : ['oG'])]) && beta < 1,
+      rho = get('oR'),
+      p1 = Infinity,
+      wet;
+    bad('oB', !(d > 0 && beta < 1));
+    if (!liquid) {
+      const t = get('oT');
+      p1 = get('o1') + ATM;
+      let warm = t > -273.15;
+      if (steam) {
+        const good = p1 > 0.0061 && p1 <= MOST,
+          boil = boils(p1);
+        warm = !good || (t >= boil && t <= 800);
+        if (good && t < boil) wet = cold(boil);
+        bad('o1', !good);
+        ok &&= good;
+        rho = vapour(p1, t);
+      } else {
+        bad('o1', !(p1 > 0));
+        ok &&= p1 > 0;
+        rho = get('oG') * (p1 / ATM) * (273.15 / (t + 273.15));
+      }
+      bad('oT', !warm);
+      ok &&= warm;
+    }
+    const kappa = steam ? 1.33 : GASES[now.kind][1],
+      [L1, L2] = { corner: [0, 0], flange: [25.4 / D, 25.4 / D], d: [1, 0.47] }[now.taps],
+      M = (2 * L2) / (1 - beta),
+      reynolds = (kg) => (4 * kg) / (3600 * Math.PI * (mu / 1000) * (D / 1000)),
+      steady =
+        0.5961 +
+        0.0261 * beta ** 2 -
+        0.216 * beta ** 8 -
+        0.031 * (M - 0.8 * M ** 1.1) * beta ** 1.3 +
+        (D < 71.12 ? 0.011 * (0.75 - beta) * (2.8 - D / 25.4) : 0);
+    const discharge = (re) => {
+      const A = ((19000 * beta) / re) ** 0.8;
+      return (
+        steady +
+        0.000521 * ((1e6 * beta) / re) ** 0.7 +
+        (0.0188 + 0.0063 * A) * beta ** 3.5 * (1e6 / re) ** 0.3 +
+        ((0.043 + 0.08 * Math.exp(-10 * L1) - 0.123 * Math.exp(-7 * L1)) * (1 - 0.11 * A) * beta ** 4) / (1 - beta ** 4)
+      );
+    };
+    /* kg/h by mbar; the coefficient depends on the flow itself */
+    const mass = (mbar) => {
+      if (!mbar) return 0;
+      const y = liquid ? 1 : 1 - (0.351 + 0.256 * beta ** 4 + 0.93 * beta ** 8) * (1 - (1 - mbar / 1000 / p1) ** (1 / kappa)),
+        ideal = ((3600 * y) / Math.sqrt(1 - beta ** 4)) * (Math.PI / 4) * (d / 1000) ** 2 * Math.sqrt(200 * mbar * rho);
+      let kg = 0.6 * ideal;
+      for (let i = 0; i < 30; i++) kg = discharge(reynolds(kg)) * ideal;
+      return kg;
+    };
+    const most = liquid ? 1e5 : 250 * p1 /* the pressure after is at least 3/4 of that before */,
+      back = (kg) => (kg >= 0 && kg <= mass(most) ? solve(mass, kg, 0, most) : NaN),
+      per = steam ? 1000 : get(liquid ? 'oR' : 'oG');
+    $('oUnit').textContent = steam ? 't/h' : liquid ? 'm³/h' : 'Nm³/h';
+    const x = follow(
+        'orifice',
+        { oP: [(p) => p, (p) => p], oM: [back, mass], oQ: [(q) => back(q * per), (p) => mass(p) / per] },
+        ok ? 0 : 1,
+        ok ? most : 0,
+      ),
+      re = x > 0 ? reynolds(mass(x)) : NaN,
+      least = now.taps === 'flange' ? Math.max(5000, 170 * beta ** 2 * D) : beta <= 0.56 ? 5000 : 16000 * beta ** 2;
+    $('oBeta').textContent = ok ? fixed(beta, 3) : '—';
+    $('oC').textContent = re ? fixed(discharge(re), 4) : '—';
+    $('oRe').textContent = re ? fixed(+re.toPrecision(3), 0) : '—';
+    pill(
+      'o',
+      wet ||
+        (!ok
+          ? undefined
+          : D < 50 || D > 1000
+            ? ['warn', 'Outside ISO 5167', 'Pipe from 50 to 1000 mm.']
+            : d < 12.5
+              ? ['warn', 'Outside ISO 5167', 'Bore from 12.5 mm.']
+              : beta < 0.1 || beta > 0.75
+                ? ['warn', 'Outside ISO 5167', 'β from 0.1 to 0.75.']
+                : !liquid && isNaN(x)
+                  ? ['bad', 'Too much Δp', 'No more than a quarter of the absolute pressure.']
+                  : re < least
+                    ? ['warn', 'Outside ISO 5167', `Re too low, at least ${fixed(least, 0)}.`]
+                    : re
+                      ? ['good', 'Within ISO 5167', '']
+                      : undefined),
+    );
+  }
+
+  /* A cylinder with two heads, each one half of an ellipsoid of the depth a; metres */
+  function tank() {
+    const [D, L] = ['zD', 'zL'].map(get),
+      up = now.lay === 'up',
+      R = D / 2,
+      a = { plate: 0, oval: D / 4, ball: R }[now.ends],
+      ok = D > 0 && L >= 0 && L + a > 0,
+      top = up ? L + 2 * a : D,
+      full = Math.PI * R * R * (L + (4 / 3) * a);
+    bad('zD', !(D > 0));
+    bad('zL', !(L >= 0 && L + a > 0));
+    const head = (h) => (a ? Math.PI * R * R * (h / a) ** 2 * (a - h / 3) : 0),
+      volume = (h) =>
+        !up
+          ? L * (R * R * Math.acos(Math.max(-1, 1 - h / R)) - (R - h) * Math.sqrt(Math.max(0, h * (D - h)))) +
+            Math.PI * a * h * h * (1 - h / (3 * R))
+          : h <= a
+            ? head(h)
+            : h <= a + L
+              ? head(a) + Math.PI * R * R * (h - a)
+              : full - head(top - h),
+      height = (v) => (v >= 0 && v <= full * 1.0001 ? solve(volume, v, 0, top) : NaN);
+    follow(
+      'tank',
+      { zH: [(h) => h, (h) => h], zV: [height, volume], zS: [(s) => height((s / 100) * full), (h) => (100 * volume(h)) / full] },
+      ok ? 0 : 1,
+      ok ? top * 1.0001 : 0,
+    );
+    say('zAll', ok ? full : NaN);
+    say('zTop', ok ? top : NaN);
+    app.fill(
+      $('zRows'),
+      ok ? [...Array(11).keys()].map((i) => [fixed(10 * i, 0), fixed((top * i) / 10, 2), fixed(volume((top * i) / 10), places(full))]) : [],
+      0,
+    );
+
+    const [from, to, into, out] = ['zA', 'zB', 'zI', 'zO'].map(get),
+      right = { zA: from >= 0 && from <= top, zB: to >= 0 && to <= top, zI: into >= 0, zO: out >= 0 },
+      fine = ok && Object.values(right).every(Boolean);
+    for (const id in right) bad(id, ok && !right[id]);
+    const part = fine ? volume(to) - volume(from) : NaN,
+      net = into - out,
+      time = part / net,
+      min = Math.round(60 * time);
+    say('zPart', Math.abs(part));
+    $('zNet').textContent = fine ? fixed(net, 1) : '—';
+    $('zTime').textContent = time >= 0 && isFinite(time) ? `${Math.floor(min / 60)}:${String(min % 60).padStart(2, '0')}` : '—';
+    pill(
+      'z',
+      !fine || !part
+        ? undefined
+        : !net
+          ? ['bad', 'Steady', 'Inflow equals outflow.']
+          : time < 0
+            ? ['bad', net > 0 ? 'Rising' : 'Falling', 'It will not reach this level.']
+            : ['good', net > 0 ? 'Rising' : 'Falling', ''],
+    );
+  }
+
+  const DN = [15, 20, 25, 32, 40, 50, 65, 80, 100, 125, 150, 200, 250, 300, 350, 400, 450, 500, 600, 700, 800, 900, 1000];
+  /* Darcy–Weisbach, the friction by Colebrook–White; between Re 2300 and 4000 nobody knows it */
+  function pipe() {
+    const speed = (mm) => get('qQ') / 3600 / ((Math.PI / 4) * (mm / 1000) ** 2),
+      from = by.pipe,
+      typed = positive(['qQ', from]);
+    bad(from === 'qD' ? 'qS' : 'qD', false);
+    if (from === 'qD') put('qS', typed ? speed(get('qD')) : NaN, 4);
+    else put('qD', typed ? 1000 * Math.sqrt(get('qQ') / 3600 / ((Math.PI / 4) * get('qS'))) : NaN, 4);
+    const D = from === 'qD' ? get('qD') : 1000 * Math.sqrt(get('qQ') / 3600 / ((Math.PI / 4) * get('qS'))),
+      at = Math.max(0, Math.min(DN.length - 5, DN.findIndex((x) => x >= D * 0.999) - 2)),
+      five = D > 1000 ? DN.slice(-5) : DN.slice(at, at + 5);
+    app.fill($('qRows'), typed ? five.map((x) => [fixed(x, 0), fixed(speed(x), 2)]) : [], -1);
+
+    const [l, k, rho, mu, z] = ['qL', 'qK', 'qR', 'qV', 'qZ'].map(get),
+      right = { qL: l >= 0, qK: k >= 0 && k < D / 2, qR: rho > 0, qV: mu > 0, qZ: z >= 0 },
+      ok = typed && Object.values(right).every(Boolean),
+      v = speed(D),
+      re = (rho * v * D) / mu;
+    for (const id in right) bad(id, typed && !right[id]);
+    let root = 7; /* 1/√λ */
+    for (let i = 0; i < 40; i++) root = -2 * Math.log10(k / D / 3.7 + (2.51 * root) / re);
+    const f = re < 2300 ? 64 / re : 1 / root ** 2,
+      dp = ok ? ((f * l * 1000) / D + z) * ((rho * v * v) / 2) : NaN;
+    say('qBar', dp / 1e5);
+    say('qM', dp / rho / 9.80665);
+    $('qRe').textContent = ok ? fixed(+re.toPrecision(3), 0) : '—';
+    $('qF').textContent = ok ? fixed(f, 4) : '—';
+    pill(
+      'q',
+      !ok
+        ? undefined
+        : re < 2300
+          ? ['good', 'Laminar', '']
+          : re < 4000
+            ? ['warn', 'Transitional', 'At Re from 2300 to 4000 the result is unreliable.']
+            : ['good', 'Turbulent', ''],
+    );
+  }
+
+  /* Rated outputs of motors up to the frame 355, kW: IEC 60072-1 */
+  const RATED = [
+    0.09, 0.12, 0.18, 0.25, 0.37, 0.55, 0.75, 1.1, 1.5, 2.2, 3, 4, 5.5, 7.5, 11, 15, 18.5, 22, 30, 37, 45, 55, 75, 90, 110, 132, 160, 200,
+    250, 315, 355,
+  ];
+  function pump() {
+    const percent = ['pE', 'pM'].map((id) => (bad(id, !(get(id) > 0 && get(id) <= 100)), get(id) > 0 && get(id) <= 100)).every(Boolean),
+      flow = positive(['pQ', 'pR']),
+      bar = (get('pR') * 9.80665) / 1e5,
+      h = follow('pump', { pH: [(m) => m, (m) => m], pB: [(b) => b / bar, (m) => m * bar] }, 0, flow ? Infinity : -1),
+      useful = (get('pQ') * h * bar) / 36,
+      shaft = percent ? useful / (get('pE') / 100) : NaN,
+      next = RATED.find((x) => x >= shaft);
+    say('pHyd', useful);
+    say('pShaft', shaft);
+    say('pNet', shaft / (get('pM') / 100));
+    $('pNext').textContent = next ? `next standard size ${local(String(next))} kW, no reserve` : shaft > 355 ? 'over 355 kW' : '—';
+  }
+
+  /* kW = m³/h · kg/m³ · kJ/(kg·°C) · °C / 3600; 1 Gcal/h is 1163 kW */
+  function heat() {
+    const [a, b] = ['hA', 'hB'].map(get),
+      dense = positive(['hR', 'hC']);
+    bad('hA', isNaN(a));
+    bad('hB', isNaN(b) || a === b);
+    const ok = dense && a !== b && !isNaN(a + b),
+      k = (get('hR') * get('hC') * Math.abs(b - a)) / 3600; /* kW·h in one m³ */
+    follow(
+      'heat',
+      { hQ: [(q) => q, (q) => q], hW: [(w) => w / k, (q) => q * k], hG: [(g) => (g * 1163) / k, (q) => (q * k) / 1163] },
+      0,
+      ok ? Infinity : -1,
+    );
+    const volume = positive(['hV']),
+      eta = get('hE') / 100,
+      right = eta > 0 && eta <= 1,
+      work = ok && volume && right ? (get('hV') * k) / eta : NaN;
+    bad('hE', !right);
+    say('hWork', work);
+    follow('batch', { hT: [(t) => t, (t) => t], hP: [(w) => work / w, (t) => work / t] }, isNaN(work) ? 1 : 1e-9, isNaN(work) ? 0 : 1e9);
+  }
+
+  const CALC = {
+    units,
+    flow,
+    orifice,
+    level,
+    drum,
+    temp,
+    error,
+    gas,
+    steam,
+    kv: valve,
+    tank,
+    pipe,
+    pump,
+    heat,
+    wire,
+    psu,
+    loop,
+    motor,
+    ip: subnet,
+    crc,
+  };
+  const partOf = (tool) => document.querySelector(`#tools [data-tool="${tool}"]`).closest('[data-for]').dataset.for.split('=')[1],
+    last = {}; /* the calculation that was open in each part */
   function render() {
+    now.part = partOf(now.tool);
+    last[now.part] = now.tool;
     app.choose('tools', now);
     CALC[now.tool]();
     const v = {};
@@ -12451,6 +13181,7 @@ const TC = {
       ['gas', ['gQ', 'gN']],
       ['temp', ['sT', 'sR']],
       ['ip', ['iM', 'iP']],
+      ['pipe', ['qD', 'qS']],
     ])
       if (ids.includes(e.id)) by[k] = e.id;
     render();
@@ -12466,7 +13197,14 @@ const TC = {
   app.choices('tools', now, (k) => {
     /* The other sensor at the same temperature */
     if (k === 'sensor' || k === 'tc') by.temp = 'sT';
-    if (k === 'kind') put('vG', GASES[now.kind][0] / 22.414, 4);
+    if (k === 'part') now.tool = last[now.part] || document.querySelector(`#tools [data-for="part=${now.part}"] [data-tool]`).dataset.tool;
+    const [molar, , thick] = GASES[now.kind];
+    if (k === 'kind') for (const id of ['vG', 'oG']) put(id, molar / 22.414, 4);
+    if (k === 'kind' || k === 'fluid') put('oV', { liquid: 1, gas: thick, steam: 0.016 }[now.fluid]);
+    if (k === 'fluid') {
+      by.orifice = 'oP';
+      if (now.fluid !== 'liquid') put('oT', now.fluid === 'steam' ? 250 : 20);
+    }
     render();
   });
   for (const [id, x] of Object.entries(START)) $(id).value = local(x);
@@ -12480,9 +13218,32 @@ const TC = {
   } catch (e) {}
   app.minus(
     ...document.querySelectorAll('#tools [data-link=p] input'),
-    ...['uC', 'uF', 'gP', 'gT', 'lLo', 'lHi', 'lX', 'lP', 'sT', 'sR', 'sCold', 'v1', 'v2', 'vT', 'wP', 'dX', 'dE', 'eLo', 'eHi', 'eT'].map(
-      $,
-    ),
+    ...[
+      'uC',
+      'uF',
+      'gP',
+      'gT',
+      'lLo',
+      'lHi',
+      'lX',
+      'lP',
+      'sT',
+      'sR',
+      'sCold',
+      'v1',
+      'v2',
+      'vT',
+      'wP',
+      'dX',
+      'dE',
+      'eLo',
+      'eHi',
+      'eT',
+      'o1',
+      'oT',
+      'hA',
+      'hB',
+    ].map($),
   );
   rows();
   for (const f of Object.values(CALC)) f();
@@ -28889,7 +29650,7 @@ window.pidApp.start();
 <script>
 /* The site as an installed app: opens without a network, takes a new version in the background */
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-  const sw = navigator.serviceWorker, bar = document.getElementById('newVer'), build = 'a6227dd42126';
+  const sw = navigator.serviceWorker, bar = document.getElementById('newVer'), build = 'a011c538a35b';
   let checked = Date.now();
   bar.querySelector('button').addEventListener('click', () => location.reload()); /* the inputs are saved, nothing is lost */
   /* The page compares its build with the one that is ready for the next start. The event alone is not enough:
