@@ -130,6 +130,7 @@
         'pid-nets',
         'pid-dict',
         'pid-cmd',
+        'pid-kip',
         'pid-cores',
         'pid-prox',
         'pid-ex',

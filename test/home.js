@@ -192,6 +192,7 @@ const ok = (n, c, x = '') => {
       'cmd',
       'codes',
       'dict',
+      'kip',
       'cores',
       'prox',
       'ex',

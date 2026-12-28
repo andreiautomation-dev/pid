@@ -95,9 +95,24 @@ const IP = [
   /* ---------- the menu of the reference ---------- */
   await p.tap('.tile[data-tab=book]');
   const tiles = await p.$$eval('#book .tile', (l) => l.map((e) => e.dataset.tab));
-  ok('плитки «Справочника»', tiles.join(' ') === 'tools cmd codes cores prox ex ip dict', tiles.join(' '));
-  const wide = await p.$$eval('#book .tile:not(:last-child)', (l) => [...new Set(l.map((e) => Math.round(e.getBoundingClientRect().width)))]);
+  ok('плитки «Справочника»', tiles.join(' ') === 'tools cmd codes kip cores prox ex ip dict', tiles.join(' '));
+  const wide = await p.$$eval('#book .tile:not(:last-child)', (l) => [
+    ...new Set(l.map((e) => Math.round(e.getBoundingClientRect().width))),
+  ]);
   ok('все одной ширины, нечётная последняя на всю строку', wide.length === 1, wide.join());
+  const off = await p.$eval('#book .tile:last-child', (e) => {
+    const t = e.getBoundingClientRect(),
+      side = (list) => [Math.min(...list.map((r) => r.left)), Math.max(...list.map((r) => r.right))],
+      box = (n) => {
+        const r = document.createRange();
+        r.selectNodeContents(n);
+        return r.getBoundingClientRect();
+      };
+    return [side([e.querySelector('svg').getBoundingClientRect(), box(e.querySelector('b'))]), side([box(e.querySelector('span'))])].map(
+      ([a, b]) => Math.abs((a + b) / 2 - (t.left + t.right) / 2),
+    );
+  });
+  ok('в широкой плитке значок с названием и подпись по центру', Math.max(...off) < 1.5, off.join());
   for (const v of tiles) {
     await p.tap(`#book [data-tab=${v}]`);
     const there = await p.evaluate(() => document.documentElement.dataset.view);
@@ -224,6 +239,51 @@ const IP = [
     types,
   );
 
+  /* ---------- instrument tags: the expected meanings are written from the sources ---------- */
+  await show('kip');
+  const tag = async () =>
+    (await p.$$eval('#kpList li', (l) => l.map((e) => `${e.querySelector('b').textContent}=${e.querySelector('p').textContent}`))).join(
+      '; ',
+    );
+  const TAGS = [
+    ['iec', 'PIRC-1', 'P=Давление; I=Показание; R=Регистрация; C=Регулирование; 1=Номер'],
+    ['iec', 'pirc 304.c', 'P=Давление; I=Показание; R=Регистрация; C=Регулирование; 304.C=Номер'],
+    ['iec', '\u0420IR\u0421-1', 'P=Давление; I=Показание; R=Регистрация; C=Регулирование; 1=Номер'],
+    ['iec', 'TICA002', 'T=Температура; I=Показание; C=Регулирование; A=Сигнализация; 002=Номер'],
+    ['iec', 'FQI-304.C', 'F=Расход; Q=Сумма, интеграл; I=Показание; 304.C=Номер'],
+    ['iec', 'PDI23', 'P=Давление; D=Разность; I=Показание; 23=Номер'],
+    ['iec', 'LZHH-5', 'L=Уровень; Z=Переключение для безопасности; HH=Верхний предел, вторая ступень; 5=Номер'],
+    ['iec', 'PT-101A', 'P=Давление; T=На этом месте её нет в IEC 62424; 101A=Номер'],
+    ['isa', 'PIRC-1', 'P=Давление, вакуум; I=Показание; R=Регистрация; C=Регулирование; 1=Номер'],
+    ['isa', 'PT-101A', 'P=Давление, вакуум; T=Датчик с передачей сигнала; 101A=Номер'],
+    ['isa', '10-PDT-7', '10=Установка или участок; P=Давление, вакуум; D=Разность; T=Датчик с передачей сигнала; 7=Номер'],
+    ['isa', 'PSV-1', 'P=Давление, вакуум; S=Предохранительное устройство; V=Клапан, заслонка; 1=Номер'],
+    ['isa', 'PSLL-1', 'P=Давление, вакуум; S=Контакт, переключение; LL=Нижний предел, вторая ступень; 1=Номер'],
+    ['isa', 'LSL-1', 'L=Уровень; S=Контакт, переключение; L=Нижний предел; 1=Номер'],
+    ['isa', 'YL-1', 'Y=Событие, состояние; L=Лампа; 1=Номер'],
+    ['isa', 'TZT-2', 'T=Температура; Z=Система безопасности SIS; T=Датчик с передачей сигнала; 2=Номер'],
+    ['isa', 'FY', 'F=Расход; Y=Реле, вычисление, преобразование'],
+    ['isa', 'HIK-3', 'H=Ручное воздействие; I=Показание; K=Станция управления; 3=Номер'],
+    ['isa', '10LAB20CP001', ''],
+    ['isa', '<img src=x>', ''],
+    ['isa', '', ''],
+  ];
+  for (const [std, typed, want] of TAGS) {
+    await p.tap(`#kip [data-std=${std}]`);
+    await p.fill('#kpCode', typed);
+    const got = await tag(),
+      say = await p.textContent('#kpSay');
+    ok(`${std}: ${typed || 'пустое поле'}`, got === want && !!say === (!want && !!typed), `${got} / ${say}`);
+  }
+  await p.tap('#kip [data-std=iec]');
+  await p.fill('#kpCode', 'PT-1');
+  ok('буквы другого стандарта подсказаны', (await p.textContent('#kpList')).includes('ISA-5.1: Датчик с передачей сигнала'));
+  ok('уточнения только у ISA', !(await p.isVisible('#kpMod')));
+  await p.fill('#kpCode', 'TIC-7');
+  await p.reload();
+  await show('kip');
+  ok('позиция помнится', (await p.inputValue('#kpCode')) === 'TIC-7' && (await tag()).startsWith('T=Температура; I='));
+
   /* ---------- IP code ---------- */
   await show('ip');
   for (const [typed, codes, text, say] of IP) {
@@ -242,8 +302,8 @@ const IP = [
 
   /* ---------- reset and layout ---------- */
   await p.evaluate(() => document.getElementById('menuBtn')?.click());
-  const keys = await p.evaluate(() => Object.keys(localStorage).filter((k) => /^pid-(cores|prox|ex|ip)$/.test(k)).length);
-  ok('четыре страницы хранят своё', keys === 4, keys);
+  const keys = await p.evaluate(() => Object.keys(localStorage).filter((k) => /^pid-(kip|cores|prox|ex|ip)$/.test(k)).length);
+  ok('пять страниц хранят своё', keys === 5, keys);
   for (const w of [320, 360, 393, 412, 1280]) {
     await p.setViewportSize({ width: w, height: 800 });
     const out = [];
@@ -251,6 +311,7 @@ const IP = [
       ['cores', 'part', ['colour', 'mark', 'code']],
       ['prox', 'kind', ['pnp', 'npn', 'nam']],
       ['ex', 'part', ['read', 'zone', 'type']],
+      ['kip', 'std', ['iec', 'isa']],
       ['ip', '', ['']],
       ['book', '', ['']],
     ])
@@ -279,7 +340,7 @@ const IP = [
   await p.setViewportSize({ width: 360, height: 740 });
   if (axe) {
     await p.evaluate(axe);
-    for (const v of ['book', 'cores', 'prox', 'ex', 'ip'])
+    for (const v of ['book', 'kip', 'cores', 'prox', 'ex', 'ip'])
       for (const ui of ['dark', 'light']) {
         await show(v);
         const found = await p.evaluate(

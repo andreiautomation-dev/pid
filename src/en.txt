@@ -26742,3 +26742,240 @@ Finish the test
 
 Сбросить статистику
 Reset the statistics
+
+<b>Позиции КИП</b>
+<b>Instrument tags</b>
+
+Буквы PIRC, TIC, FT
+Letters PIRC, TIC, FT
+
+Позиции КИП
+Instrument tags
+
+Стандарт
+Standard
+
+<b>Позиция</b>
+<b>Tag</b>
+
+Первая буква
+First letter
+
+Уточнение после первой буквы
+Modifier after the first letter
+
+Следующие буквы
+Following letters
+
+таблица букв для PCE, действующая редакция 2016 года
+the table of letters for PCE, the edition in force is of 2016
+
+Текст стандарта платный и не сверен. Буквы взяты из учебника Prozessleittechnik in Chemieanlagen (Europa-Lehrmittel, 2015, раздел 5.4) и справки WSCAD P+I. Буквы, о которых источники расходятся, не включены.
+The text of the standard is sold and was not checked. The letters are from the textbook Prozessleittechnik in Chemieanlagen (Europa-Lehrmittel, 2015, section 5.4) and the help of WSCAD P+I. Letters on which the sources differ are left out.
+
+буквы по таблице журнала Control Engineering, 08/2000
+the letters by the table of Control Engineering, 08/2000
+
+Уточнение Z для системы безопасности появилось в ISA-5.1-2009. Тексты редакций 2009 года и новее платные и не сверены.
+The modifier Z for a safety system came with ISA-5.1-2009. The texts of 2009 and later are sold and were not checked.
+
+Значение задаёт предприятие
+The meaning is set by the plant
+
+Анализ
+Analysis
+
+Пламя
+Flame
+
+Напряжение
+Voltage
+
+Расстояние, длина, положение
+Distance, length, position
+
+Ручное воздействие
+Manual action
+
+Электрическая мощность
+Electrical power
+
+Время, программа по времени
+Time, time schedule
+
+Влажность
+Moisture
+
+Двигатель, электропривод
+Motor, electric drive
+
+Количество
+Quantity
+
+Излучение
+Radiation
+
+Скорость, обороты, частота
+Speed, rotation, frequency
+
+Управляющая функция по нескольким величинам
+Control function of several variables
+
+Вибрация
+Vibration
+
+Вес, масса, сила
+Weight, mass, force
+
+Сигнализация
+Alarm
+
+Ограничение
+Limitation
+
+Регулирование
+Control
+
+Разность
+Difference
+
+Соотношение
+Ratio
+
+Верхний предел, включено, открыто
+High limit, on, open
+
+Показание
+Indication
+
+Нижний предел, отключено, закрыто
+Low limit, off, closed
+
+Индикация состояния, да или нет
+Status indication, yes or no
+
+Сумма, интеграл
+Total, integral
+
+Регистрация
+Recording
+
+Переключение, не для безопасности
+Switching, not for safety
+
+Вычисление
+Computing
+
+Переключение для безопасности
+Switching for safety
+
+Пламя, горение
+Flame, combustion
+
+Мощность
+Power
+
+Давление, вакуум
+Pressure, vacuum
+
+Скорость, частота
+Speed, frequency
+
+Несколько величин
+Several variables
+
+Вес, сила
+Weight, force
+
+Прочее, поясняют на схеме
+Other, explained on the diagram
+
+Событие, состояние
+Event, state
+
+Положение, размер
+Position, dimension
+
+Обегание точек
+Scanning of points
+
+Скорость изменения
+Rate of change
+
+Мгновенное значение
+Momentary value
+
+Предохранительное устройство: PSV, PSE
+Safety device: PSV, PSE
+
+Система безопасности SIS
+Safety system SIS
+
+Чувствительный элемент
+Sensing element
+
+Смотровое стекло
+Sight glass
+
+Верхний предел
+High limit
+
+Станция управления
+Control station
+
+Нижний предел, сразу после первой буквы лампа
+Low limit, right after the first letter a light
+
+Средний предел
+Middle limit
+
+Диафрагма, дроссель
+Orifice, restriction
+
+Точка для проверки
+Test point
+
+Контакт, переключение
+Contact, switching
+
+Датчик с передачей сигнала
+Transmitter
+
+Несколько функций
+Several functions
+
+Клапан, заслонка
+Valve, damper
+
+Гильза
+Thermowell
+
+Реле, вычисление, преобразование
+Relay, computing, conversion
+
+Верхний предел, вторая ступень
+High limit, second stage
+
+Нижний предел, вторая ступень
+Low limit, second stage
+
+На этом месте её нет в
+Not at this place in
+
+Установка или участок
+Unit or area
+
+по правилам предприятия
+by the rules of the plant
+
+Нижний предел
+Low limit
+
+Лампа
+Light
+
+Номер
+Number
+
+Нужны буквы и номер, например PIRC-1. Коды KKS устроены иначе.
+Letters and a number are needed, for example PIRC-1. KKS codes are built differently.

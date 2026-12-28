@@ -1597,14 +1597,20 @@ select.usel {
   line-height: 1.35;
   color: var(--muted);
 }
-/* The last tile of an odd number takes two places */
+/* The last tile of an odd number takes two places, its text stands in the middle */
 .tile.main ~ .tile:last-child:nth-child(even),
 .tile:not(.main ~ *):last-child:nth-child(odd) {
   grid-column: span 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  justify-content: center;
+  text-align: center;
 }
 .tile.main ~ .tile:last-child:nth-child(even) span,
 .tile:not(.main ~ *):last-child:nth-child(odd) span {
   min-height: 0;
+  flex-basis: 100%;
 }
 @media (min-width: 700px) {
   .tile span {
@@ -6188,6 +6194,10 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4L21 19.500H3zM12 10v4.500M12 17v.01"/></svg>
       <b>Error codes</b><span>Siemens STATUS and RET_VAL</span>
     </a>
+    <a class="tile" href="#kip" data-tab="kip">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500a8.500 8.500 0 1 0 0 17a8.500 8.500 0 0 0 0-17zM3.500 12h17M9.500 9.500V6h2a1.200 1.200 0 0 1 0 2.400h-2M14.500 6v3.500M10.500 15h3M10.500 17.500h3"/></svg>
+      <b>Instrument tags</b><span>Letters PIRC, TIC, FT</span>
+    </a>
     <a class="tile" href="#cores" data-tab="cores">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h6c5 0 5 10 10 10h2M3 12h18M3 17h6c5 0 5-10 10-10h2"/></svg>
       <b>Wires</b><span>Colours and marks of IEC</span>
@@ -6423,6 +6433,32 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
   <div class="card slim" data-for="part=type">
     <ul class="errs long" id="exTypes"></ul>
     <p class="note">The letter a, b or c at the end is the level of protection: a for zone 0 or 20, b for 1 or 21, c for 2 or 22.</p>
+  </div>
+</section>
+<section id="kip" data-view="kip" hidden>
+  <h2 class="sr">Instrument tags</h2>
+  <div class="card slim">
+    <div class="seg" role="group" aria-label="Standard">
+      <button type="button" data-std="iec">IEC 62424</button>
+      <button type="button" data-std="isa">ISA-5.1</button>
+    </div>
+    <div class="duo">
+      <label class="fl wide" for="kpCode"><b>Tag</b><input type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40" id="kpCode"></label>
+    </div>
+    <p class="hint" id="kpSay" role="status"></p>
+    <ul class="errs" id="kpList"></ul>
+  </div>
+  <div class="card slim">
+    <h3>First letter</h3>
+    <ul class="errs" id="kpFirst"></ul>
+  </div>
+  <div class="card slim" data-for="std=isa">
+    <h3>Modifier after the first letter</h3>
+    <ul class="errs" id="kpMod"></ul>
+  </div>
+  <div class="card slim">
+    <h3>Following letters</h3>
+    <ul class="errs" id="kpNext"></ul>
   </div>
 </section>
 <section id="ip" data-view="ip" hidden>
@@ -7011,6 +7047,15 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
         <p>Which group suits which medium, marks for dust, the EEx marking.</p></li>
       <li><b>Explosion Protection</b><span>Endress+Hauser, CP00021Z/11/EN, 2013</span>
         <p>Zones, EPL, categories, temperature classes.</p></li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>Instrument tags</h3>
+    <ul class="docs">
+      <li><b>IEC 62424, Representation of process control engineering</b><span>the table of letters for PCE, the edition in force is of 2016</span>
+        <p>The text of the standard is sold and was not checked. The letters are from the textbook Prozessleittechnik in Chemieanlagen (Europa-Lehrmittel, 2015, section 5.4) and the help of WSCAD P+I. Letters on which the sources differ are left out.</p></li>
+      <li><b>ANSI/ISA-S5.1-1984 (R1992), Instrumentation Symbols and Identification</b><span>the letters by the table of Control Engineering, 08/2000</span>
+        <p>The modifier Z for a safety system came with ISA-5.1-2009. The texts of 2009 and later are sold and were not checked.</p></li>
     </ul>
   </div>
   <div class="card">
@@ -8092,7 +8137,7 @@ textarea {
       <button class="switch" id="awake" type="button" role="switch" aria-checked="false" aria-labelledby="awakeT"></button>
     </div>
     <div class="m-item m-line">
-      <span>Commissioning Tool<small>Version 1.55 (29.12.2026)</small><small id="updateMsg" role="status"></small></span>
+      <span>Commissioning Tool<small>Version 1.56 (29.12.2026)</small><small id="updateMsg" role="status"></small></span>
       <button class="btn" id="update" type="button" hidden>Check</button>
     </div>
     <div class="m-item">
@@ -8837,7 +8882,7 @@ const SCN = [
 /* A menu of tiles and the sections behind it. This block switches them and carries an object and its settings between the calculator and the sandbox */
 window.pidApp = (() => {
   const VIEWS =
-      'home tune box ref signal proto types wiring tools codes nets dict diag train exam scan src book cores prox ex ip cmd'.split(' '),
+      'home tune box ref signal proto types wiring tools codes nets dict diag train exam scan src book kip cores prox ex ip cmd'.split(' '),
     root = document.documentElement;
   const nice = (x) => {
     const m = 10 ** Math.floor(Math.log10(x)),
@@ -19022,6 +19067,176 @@ OB 122	R	An I/O access error, if the block has no GET_ERROR and no GET_ERR_ID`.s
         $('exSay').textContent = unknown.length ? 'Not recognized: ' + unknown.join(', ') : '';
       },
       $('exCode'),
+    );
+  }
+
+  /* ---------- instrument tags, IEC 62424 and ISA-5.1 ---------- */
+  {
+    const OWN = 'The meaning is set by the plant';
+    /* mod: letters that can make the first one more exact, next: functions, end: limits after a function */
+    const STD = {
+      iec: {
+        first: {
+          A: 'Analysis',
+          B: 'Flame',
+          D: 'Density',
+          E: 'Voltage',
+          F: 'Flow',
+          G: 'Distance, length, position',
+          H: 'Manual action',
+          I: 'Current',
+          J: 'Electrical power',
+          K: 'Time, time schedule',
+          L: 'Level',
+          M: 'Moisture',
+          N: 'Motor, electric drive',
+          P: 'Pressure',
+          Q: 'Quantity',
+          R: 'Radiation',
+          S: 'Speed, rotation, frequency',
+          T: 'Temperature',
+          U: 'Control function of several variables',
+          V: 'Vibration',
+          W: 'Weight, mass, force',
+          X: OWN,
+          Y: 'Valve',
+        },
+        next: {
+          A: 'Alarm',
+          B: 'Limitation',
+          C: 'Control',
+          D: 'Difference',
+          F: 'Ratio',
+          H: 'High limit, on, open',
+          I: 'Indication',
+          L: 'Low limit, off, closed',
+          O: 'Status indication, yes or no',
+          Q: 'Total, integral',
+          R: 'Recording',
+          S: 'Switching, not for safety',
+          X: OWN,
+          Y: 'Computing',
+          Z: 'Switching for safety',
+        },
+      },
+      isa: {
+        first: {
+          A: 'Analysis',
+          B: 'Flame, combustion',
+          C: OWN,
+          D: OWN,
+          E: 'Voltage',
+          F: 'Flow',
+          G: OWN,
+          H: 'Manual action',
+          I: 'Current',
+          J: 'Power',
+          K: 'Time, time schedule',
+          L: 'Level',
+          M: OWN,
+          N: OWN,
+          O: OWN,
+          P: 'Pressure, vacuum',
+          Q: 'Quantity',
+          R: 'Radiation',
+          S: 'Speed, frequency',
+          T: 'Temperature',
+          U: 'Several variables',
+          V: 'Vibration',
+          W: 'Weight, force',
+          X: 'Other, explained on the diagram',
+          Y: 'Event, state',
+          Z: 'Position, dimension',
+        },
+        mod: {
+          D: 'Difference',
+          F: 'Ratio',
+          J: 'Scanning of points',
+          K: 'Rate of change',
+          M: 'Momentary value',
+          Q: 'Total, integral',
+          S: 'Safety device: PSV, PSE',
+          Z: 'Safety system SIS',
+        },
+        next: {
+          A: 'Alarm',
+          B: OWN,
+          C: 'Control',
+          E: 'Sensing element',
+          G: 'Sight glass',
+          H: 'High limit',
+          I: 'Indication',
+          K: 'Control station',
+          L: 'Low limit, right after the first letter a light',
+          M: 'Middle limit',
+          N: OWN,
+          O: 'Orifice, restriction',
+          P: 'Test point',
+          R: 'Recording',
+          S: 'Contact, switching',
+          T: 'Transmitter',
+          U: 'Several functions',
+          V: 'Valve, damper',
+          W: 'Thermowell',
+          X: 'Other, explained on the diagram',
+          Y: 'Relay, computing, conversion',
+          Z: 'Actuator',
+        },
+      },
+    };
+    const NAME = { iec: 'IEC 62424', isa: 'ISA-5.1' },
+      LIMIT = { HH: 'High limit, second stage', LL: 'Low limit, second stage' };
+    /* A letter after the first one makes it more exact: some always, some only when a function follows */
+    const exact = (first, c, after) =>
+      'DFQ'.includes(c) ||
+      ('JKM'.includes(c) && after) ||
+      (c === 'S' && /^[VE]$/.test(after)) ||
+      (c === 'Z' && after && !'VZ'.includes(first));
+    const row = (code, text, more = []) => app.entry({ code, text, more });
+    const rows = (list) => Object.entries(list).map(([c, t]) => row(c, t));
+
+    /* 10-PIRC-1, PIRC 304.C, FT101A: what stands before the letters, the letters, the number. A KKS code has two groups of letters and is not taken */
+    function read(typed, std) {
+      const m = latin(typed)
+        .toUpperCase()
+        .trim()
+        .match(/^(\d[\d.]*[-_./ ]*)?([A-Z]{1,9})(?:[-_./ ]*(\d+(?:[-_./ ]?(?:\d+|[A-Z](?![A-Z])))*))?$/);
+      if (!m) return null;
+      const [, before, letters, number] = m,
+        { first, mod, next } = STD[std],
+        other = std === 'iec' ? 'isa' : 'iec',
+        list = [];
+      const put = (c, text, there) =>
+        list.push(row(c, text || `Not at this place in ${NAME[std]}`, text || !there ? [] : [`${NAME[other]}: ${there}`]));
+      if (before) list.push(row(before.replace(/[-_./ ]+$/, ''), 'Unit or area', ['by the rules of the plant']));
+      put(letters[0], first[letters[0]], STD[other].first[letters[0]]);
+      const tail = letters.slice(1).match(/HH|LL|./g) || [];
+      tail.forEach((c, i) => {
+        const after = tail.slice(i + 1).join('');
+        if (LIMIT[c]) put(c, LIMIT[c]);
+        else if (mod && !i && exact(letters[0], c, after)) put(c, mod[c].split(':')[0]);
+        else if (mod && c === 'L') put(c, i ? 'Low limit' : 'Light');
+        else put(c, next[c], STD[other].next[c]);
+      });
+      if (number) list.push(row(number, 'Number', ['by the rules of the plant']));
+      return list;
+    }
+    const now = { std: 'iec' };
+    $('kpCode').value = 'PIRC-1';
+    page(
+      'kip',
+      now,
+      () => {
+        const typed = $('kpCode').value,
+          list = read(typed, now.std),
+          { first, mod, next } = STD[now.std];
+        $('kpList').replaceChildren(...(list || []));
+        $('kpSay').textContent = list || !typed.trim() ? '' : 'Letters and a number are needed, for example PIRC-1. KKS codes are built differently.';
+        $('kpFirst').replaceChildren(...rows(first));
+        $('kpMod').replaceChildren(...rows(mod || {}));
+        $('kpNext').replaceChildren(...rows(next));
+      },
+      $('kpCode'),
     );
   }
 
@@ -31940,7 +32155,7 @@ window.pidApp.start();
 <script>
 /* The site as an installed app: opens without a network, takes a new version in the background */
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-  const sw = navigator.serviceWorker, bar = document.getElementById('newVer'), build = '68a89f0e9271';
+  const sw = navigator.serviceWorker, bar = document.getElementById('newVer'), build = 'a0b1ebbc28b1';
   let checked = Date.now();
   bar.querySelector('button').addEventListener('click', () => location.reload()); /* the inputs are saved, nothing is lost */
   /* The page compares its build with the one that is ready for the next start. The event alone is not enough:
@@ -32114,6 +32329,7 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
         'pid-nets',
         'pid-dict',
         'pid-cmd',
+        'pid-kip',
         'pid-cores',
         'pid-prox',
         'pid-ex',

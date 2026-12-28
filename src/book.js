@@ -341,6 +341,176 @@
     );
   }
 
+  /* ---------- instrument tags, IEC 62424 and ISA-5.1 ---------- */
+  {
+    const OWN = 'Значение задаёт предприятие';
+    /* mod: letters that can make the first one more exact, next: functions, end: limits after a function */
+    const STD = {
+      iec: {
+        first: {
+          A: 'Анализ',
+          B: 'Пламя',
+          D: 'Плотность',
+          E: 'Напряжение',
+          F: 'Расход',
+          G: 'Расстояние, длина, положение',
+          H: 'Ручное воздействие',
+          I: 'Ток',
+          J: 'Электрическая мощность',
+          K: 'Время, программа по времени',
+          L: 'Уровень',
+          M: 'Влажность',
+          N: 'Двигатель, электропривод',
+          P: 'Давление',
+          Q: 'Количество',
+          R: 'Излучение',
+          S: 'Скорость, обороты, частота',
+          T: 'Температура',
+          U: 'Управляющая функция по нескольким величинам',
+          V: 'Вибрация',
+          W: 'Вес, масса, сила',
+          X: OWN,
+          Y: 'Клапан',
+        },
+        next: {
+          A: 'Сигнализация',
+          B: 'Ограничение',
+          C: 'Регулирование',
+          D: 'Разность',
+          F: 'Соотношение',
+          H: 'Верхний предел, включено, открыто',
+          I: 'Показание',
+          L: 'Нижний предел, отключено, закрыто',
+          O: 'Индикация состояния, да или нет',
+          Q: 'Сумма, интеграл',
+          R: 'Регистрация',
+          S: 'Переключение, не для безопасности',
+          X: OWN,
+          Y: 'Вычисление',
+          Z: 'Переключение для безопасности',
+        },
+      },
+      isa: {
+        first: {
+          A: 'Анализ',
+          B: 'Пламя, горение',
+          C: OWN,
+          D: OWN,
+          E: 'Напряжение',
+          F: 'Расход',
+          G: OWN,
+          H: 'Ручное воздействие',
+          I: 'Ток',
+          J: 'Мощность',
+          K: 'Время, программа по времени',
+          L: 'Уровень',
+          M: OWN,
+          N: OWN,
+          O: OWN,
+          P: 'Давление, вакуум',
+          Q: 'Количество',
+          R: 'Излучение',
+          S: 'Скорость, частота',
+          T: 'Температура',
+          U: 'Несколько величин',
+          V: 'Вибрация',
+          W: 'Вес, сила',
+          X: 'Прочее, поясняют на схеме',
+          Y: 'Событие, состояние',
+          Z: 'Положение, размер',
+        },
+        mod: {
+          D: 'Разность',
+          F: 'Соотношение',
+          J: 'Обегание точек',
+          K: 'Скорость изменения',
+          M: 'Мгновенное значение',
+          Q: 'Сумма, интеграл',
+          S: 'Предохранительное устройство: PSV, PSE',
+          Z: 'Система безопасности SIS',
+        },
+        next: {
+          A: 'Сигнализация',
+          B: OWN,
+          C: 'Регулирование',
+          E: 'Чувствительный элемент',
+          G: 'Смотровое стекло',
+          H: 'Верхний предел',
+          I: 'Показание',
+          K: 'Станция управления',
+          L: 'Нижний предел, сразу после первой буквы лампа',
+          M: 'Средний предел',
+          N: OWN,
+          O: 'Диафрагма, дроссель',
+          P: 'Точка для проверки',
+          R: 'Регистрация',
+          S: 'Контакт, переключение',
+          T: 'Датчик с передачей сигнала',
+          U: 'Несколько функций',
+          V: 'Клапан, заслонка',
+          W: 'Гильза',
+          X: 'Прочее, поясняют на схеме',
+          Y: 'Реле, вычисление, преобразование',
+          Z: 'Привод',
+        },
+      },
+    };
+    const NAME = { iec: 'IEC 62424', isa: 'ISA-5.1' },
+      LIMIT = { HH: 'Верхний предел, вторая ступень', LL: 'Нижний предел, вторая ступень' };
+    /* A letter after the first one makes it more exact: some always, some only when a function follows */
+    const exact = (first, c, after) =>
+      'DFQ'.includes(c) ||
+      ('JKM'.includes(c) && after) ||
+      (c === 'S' && /^[VE]$/.test(after)) ||
+      (c === 'Z' && after && !'VZ'.includes(first));
+    const row = (code, text, more = []) => app.entry({ code, text, more });
+    const rows = (list) => Object.entries(list).map(([c, t]) => row(c, t));
+
+    /* 10-PIRC-1, PIRC 304.C, FT101A: what stands before the letters, the letters, the number. A KKS code has two groups of letters and is not taken */
+    function read(typed, std) {
+      const m = latin(typed)
+        .toUpperCase()
+        .trim()
+        .match(/^(\d[\d.]*[-_./ ]*)?([A-Z]{1,9})(?:[-_./ ]*(\d+(?:[-_./ ]?(?:\d+|[A-Z](?![A-Z])))*))?$/);
+      if (!m) return null;
+      const [, before, letters, number] = m,
+        { first, mod, next } = STD[std],
+        other = std === 'iec' ? 'isa' : 'iec',
+        list = [];
+      const put = (c, text, there) =>
+        list.push(row(c, text || `На этом месте её нет в ${NAME[std]}`, text || !there ? [] : [`${NAME[other]}: ${there}`]));
+      if (before) list.push(row(before.replace(/[-_./ ]+$/, ''), 'Установка или участок', ['по правилам предприятия']));
+      put(letters[0], first[letters[0]], STD[other].first[letters[0]]);
+      const tail = letters.slice(1).match(/HH|LL|./g) || [];
+      tail.forEach((c, i) => {
+        const after = tail.slice(i + 1).join('');
+        if (LIMIT[c]) put(c, LIMIT[c]);
+        else if (mod && !i && exact(letters[0], c, after)) put(c, mod[c].split(':')[0]);
+        else if (mod && c === 'L') put(c, i ? 'Нижний предел' : 'Лампа');
+        else put(c, next[c], STD[other].next[c]);
+      });
+      if (number) list.push(row(number, 'Номер', ['по правилам предприятия']));
+      return list;
+    }
+    const now = { std: 'iec' };
+    $('kpCode').value = 'PIRC-1';
+    page(
+      'kip',
+      now,
+      () => {
+        const typed = $('kpCode').value,
+          list = read(typed, now.std),
+          { first, mod, next } = STD[now.std];
+        $('kpList').replaceChildren(...(list || []));
+        $('kpSay').textContent = list || !typed.trim() ? '' : 'Нужны буквы и номер, например PIRC-1. Коды KKS устроены иначе.';
+        $('kpFirst').replaceChildren(...rows(first));
+        $('kpMod').replaceChildren(...rows(mod || {}));
+        $('kpNext').replaceChildren(...rows(next));
+      },
+      $('kpCode'),
+    );
+  }
+
   /* ---------- IP code, IEC 60529 ---------- */
   {
     const SOLID = [

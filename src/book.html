@@ -13,6 +13,10 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4L21 19.500H3zM12 10v4.500M12 17v.01"/></svg>
       <b>Коды ошибок</b><span>STATUS и RET_VAL Siemens</span>
     </a>
+    <a class="tile" href="#kip" data-tab="kip">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500a8.500 8.500 0 1 0 0 17a8.500 8.500 0 0 0 0-17zM3.500 12h17M9.500 9.500V6h2a1.200 1.200 0 0 1 0 2.400h-2M14.500 6v3.500M10.500 15h3M10.500 17.500h3"/></svg>
+      <b>Позиции КИП</b><span>Буквы PIRC, TIC, FT</span>
+    </a>
     <a class="tile" href="#cores" data-tab="cores">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h6c5 0 5 10 10 10h2M3 12h18M3 17h6c5 0 5-10 10-10h2"/></svg>
       <b>Провода</b><span>Цвета и обозначения по IEC</span>
@@ -248,6 +252,32 @@
   <div class="card slim" data-for="part=type">
     <ul class="errs long" id="exTypes"></ul>
     <p class="note">Буква a, b или c в конце это уровень защиты: a для зоны 0 или 20, b для 1 или 21, c для 2 или 22.</p>
+  </div>
+</section>
+<section id="kip" data-view="kip" hidden>
+  <h2 class="sr">Позиции КИП</h2>
+  <div class="card slim">
+    <div class="seg" role="group" aria-label="Стандарт">
+      <button type="button" data-std="iec">IEC 62424</button>
+      <button type="button" data-std="isa">ISA-5.1</button>
+    </div>
+    <div class="duo">
+      <label class="fl wide" for="kpCode"><b>Позиция</b><input type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40" id="kpCode"></label>
+    </div>
+    <p class="hint" id="kpSay" role="status"></p>
+    <ul class="errs" id="kpList"></ul>
+  </div>
+  <div class="card slim">
+    <h3>Первая буква</h3>
+    <ul class="errs" id="kpFirst"></ul>
+  </div>
+  <div class="card slim" data-for="std=isa">
+    <h3>Уточнение после первой буквы</h3>
+    <ul class="errs" id="kpMod"></ul>
+  </div>
+  <div class="card slim">
+    <h3>Следующие буквы</h3>
+    <ul class="errs" id="kpNext"></ul>
   </div>
 </section>
 <section id="ip" data-view="ip" hidden>

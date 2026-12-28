@@ -1597,14 +1597,20 @@ select.usel {
   line-height: 1.35;
   color: var(--muted);
 }
-/* The last tile of an odd number takes two places */
+/* The last tile of an odd number takes two places, its text stands in the middle */
 .tile.main ~ .tile:last-child:nth-child(even),
 .tile:not(.main ~ *):last-child:nth-child(odd) {
   grid-column: span 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  justify-content: center;
+  text-align: center;
 }
 .tile.main ~ .tile:last-child:nth-child(even) span,
 .tile:not(.main ~ *):last-child:nth-child(odd) span {
   min-height: 0;
+  flex-basis: 100%;
 }
 @media (min-width: 700px) {
   .tile span {
@@ -6188,6 +6194,10 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4L21 19.500H3zM12 10v4.500M12 17v.01"/></svg>
       <b>Коды ошибок</b><span>STATUS и RET_VAL Siemens</span>
     </a>
+    <a class="tile" href="#kip" data-tab="kip">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500a8.500 8.500 0 1 0 0 17a8.500 8.500 0 0 0 0-17zM3.500 12h17M9.500 9.500V6h2a1.200 1.200 0 0 1 0 2.400h-2M14.500 6v3.500M10.500 15h3M10.500 17.500h3"/></svg>
+      <b>Позиции КИП</b><span>Буквы PIRC, TIC, FT</span>
+    </a>
     <a class="tile" href="#cores" data-tab="cores">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h6c5 0 5 10 10 10h2M3 12h18M3 17h6c5 0 5-10 10-10h2"/></svg>
       <b>Провода</b><span>Цвета и обозначения по IEC</span>
@@ -6423,6 +6433,32 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
   <div class="card slim" data-for="part=type">
     <ul class="errs long" id="exTypes"></ul>
     <p class="note">Буква a, b или c в конце это уровень защиты: a для зоны 0 или 20, b для 1 или 21, c для 2 или 22.</p>
+  </div>
+</section>
+<section id="kip" data-view="kip" hidden>
+  <h2 class="sr">Позиции КИП</h2>
+  <div class="card slim">
+    <div class="seg" role="group" aria-label="Стандарт">
+      <button type="button" data-std="iec">IEC 62424</button>
+      <button type="button" data-std="isa">ISA-5.1</button>
+    </div>
+    <div class="duo">
+      <label class="fl wide" for="kpCode"><b>Позиция</b><input type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40" id="kpCode"></label>
+    </div>
+    <p class="hint" id="kpSay" role="status"></p>
+    <ul class="errs" id="kpList"></ul>
+  </div>
+  <div class="card slim">
+    <h3>Первая буква</h3>
+    <ul class="errs" id="kpFirst"></ul>
+  </div>
+  <div class="card slim" data-for="std=isa">
+    <h3>Уточнение после первой буквы</h3>
+    <ul class="errs" id="kpMod"></ul>
+  </div>
+  <div class="card slim">
+    <h3>Следующие буквы</h3>
+    <ul class="errs" id="kpNext"></ul>
   </div>
 </section>
 <section id="ip" data-view="ip" hidden>
@@ -7011,6 +7047,15 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
         <p>Какая группа для какой среды подходит, обозначения для пыли, маркировка EEx.</p></li>
       <li><b>Explosion Protection</b><span>Endress+Hauser, CP00021Z/11/EN, 2013</span>
         <p>Зоны, EPL, категории, температурные классы.</p></li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>Позиции КИП</h3>
+    <ul class="docs">
+      <li><b>IEC 62424, Representation of process control engineering</b><span>таблица букв для PCE, действующая редакция 2016 года</span>
+        <p>Текст стандарта платный и не сверен. Буквы взяты из учебника Prozessleittechnik in Chemieanlagen (Europa-Lehrmittel, 2015, раздел 5.4) и справки WSCAD P+I. Буквы, о которых источники расходятся, не включены.</p></li>
+      <li><b>ANSI/ISA-S5.1-1984 (R1992), Instrumentation Symbols and Identification</b><span>буквы по таблице журнала Control Engineering, 08/2000</span>
+        <p>Уточнение Z для системы безопасности появилось в ISA-5.1-2009. Тексты редакций 2009 года и новее платные и не сверены.</p></li>
     </ul>
   </div>
   <div class="card">
@@ -8092,7 +8137,7 @@ textarea {
       <button class="switch" id="awake" type="button" role="switch" aria-checked="false" aria-labelledby="awakeT"></button>
     </div>
     <div class="m-item m-line">
-      <span>Наладчик<small>Версия 1.55 (29.12.2026)</small><small id="updateMsg" role="status"></small></span>
+      <span>Наладчик<small>Версия 1.56 (29.12.2026)</small><small id="updateMsg" role="status"></small></span>
       <button class="btn" id="update" type="button" hidden>Проверить</button>
     </div>
     <div class="m-item">
@@ -8837,7 +8882,7 @@ const SCN = [
 /* A menu of tiles and the sections behind it. This block switches them and carries an object and its settings between the calculator and the sandbox */
 window.pidApp = (() => {
   const VIEWS =
-      'home tune box ref signal proto types wiring tools codes nets dict diag train exam scan src book cores prox ex ip cmd'.split(' '),
+      'home tune box ref signal proto types wiring tools codes nets dict diag train exam scan src book kip cores prox ex ip cmd'.split(' '),
     root = document.documentElement;
   const nice = (x) => {
     const m = 10 ** Math.floor(Math.log10(x)),
@@ -19022,6 +19067,176 @@ OB 122	R	Ошибка доступа к периферии, если в блок
         $('exSay').textContent = unknown.length ? 'Не разобрано: ' + unknown.join(', ') : '';
       },
       $('exCode'),
+    );
+  }
+
+  /* ---------- instrument tags, IEC 62424 and ISA-5.1 ---------- */
+  {
+    const OWN = 'Значение задаёт предприятие';
+    /* mod: letters that can make the first one more exact, next: functions, end: limits after a function */
+    const STD = {
+      iec: {
+        first: {
+          A: 'Анализ',
+          B: 'Пламя',
+          D: 'Плотность',
+          E: 'Напряжение',
+          F: 'Расход',
+          G: 'Расстояние, длина, положение',
+          H: 'Ручное воздействие',
+          I: 'Ток',
+          J: 'Электрическая мощность',
+          K: 'Время, программа по времени',
+          L: 'Уровень',
+          M: 'Влажность',
+          N: 'Двигатель, электропривод',
+          P: 'Давление',
+          Q: 'Количество',
+          R: 'Излучение',
+          S: 'Скорость, обороты, частота',
+          T: 'Температура',
+          U: 'Управляющая функция по нескольким величинам',
+          V: 'Вибрация',
+          W: 'Вес, масса, сила',
+          X: OWN,
+          Y: 'Клапан',
+        },
+        next: {
+          A: 'Сигнализация',
+          B: 'Ограничение',
+          C: 'Регулирование',
+          D: 'Разность',
+          F: 'Соотношение',
+          H: 'Верхний предел, включено, открыто',
+          I: 'Показание',
+          L: 'Нижний предел, отключено, закрыто',
+          O: 'Индикация состояния, да или нет',
+          Q: 'Сумма, интеграл',
+          R: 'Регистрация',
+          S: 'Переключение, не для безопасности',
+          X: OWN,
+          Y: 'Вычисление',
+          Z: 'Переключение для безопасности',
+        },
+      },
+      isa: {
+        first: {
+          A: 'Анализ',
+          B: 'Пламя, горение',
+          C: OWN,
+          D: OWN,
+          E: 'Напряжение',
+          F: 'Расход',
+          G: OWN,
+          H: 'Ручное воздействие',
+          I: 'Ток',
+          J: 'Мощность',
+          K: 'Время, программа по времени',
+          L: 'Уровень',
+          M: OWN,
+          N: OWN,
+          O: OWN,
+          P: 'Давление, вакуум',
+          Q: 'Количество',
+          R: 'Излучение',
+          S: 'Скорость, частота',
+          T: 'Температура',
+          U: 'Несколько величин',
+          V: 'Вибрация',
+          W: 'Вес, сила',
+          X: 'Прочее, поясняют на схеме',
+          Y: 'Событие, состояние',
+          Z: 'Положение, размер',
+        },
+        mod: {
+          D: 'Разность',
+          F: 'Соотношение',
+          J: 'Обегание точек',
+          K: 'Скорость изменения',
+          M: 'Мгновенное значение',
+          Q: 'Сумма, интеграл',
+          S: 'Предохранительное устройство: PSV, PSE',
+          Z: 'Система безопасности SIS',
+        },
+        next: {
+          A: 'Сигнализация',
+          B: OWN,
+          C: 'Регулирование',
+          E: 'Чувствительный элемент',
+          G: 'Смотровое стекло',
+          H: 'Верхний предел',
+          I: 'Показание',
+          K: 'Станция управления',
+          L: 'Нижний предел, сразу после первой буквы лампа',
+          M: 'Средний предел',
+          N: OWN,
+          O: 'Диафрагма, дроссель',
+          P: 'Точка для проверки',
+          R: 'Регистрация',
+          S: 'Контакт, переключение',
+          T: 'Датчик с передачей сигнала',
+          U: 'Несколько функций',
+          V: 'Клапан, заслонка',
+          W: 'Гильза',
+          X: 'Прочее, поясняют на схеме',
+          Y: 'Реле, вычисление, преобразование',
+          Z: 'Привод',
+        },
+      },
+    };
+    const NAME = { iec: 'IEC 62424', isa: 'ISA-5.1' },
+      LIMIT = { HH: 'Верхний предел, вторая ступень', LL: 'Нижний предел, вторая ступень' };
+    /* A letter after the first one makes it more exact: some always, some only when a function follows */
+    const exact = (first, c, after) =>
+      'DFQ'.includes(c) ||
+      ('JKM'.includes(c) && after) ||
+      (c === 'S' && /^[VE]$/.test(after)) ||
+      (c === 'Z' && after && !'VZ'.includes(first));
+    const row = (code, text, more = []) => app.entry({ code, text, more });
+    const rows = (list) => Object.entries(list).map(([c, t]) => row(c, t));
+
+    /* 10-PIRC-1, PIRC 304.C, FT101A: what stands before the letters, the letters, the number. A KKS code has two groups of letters and is not taken */
+    function read(typed, std) {
+      const m = latin(typed)
+        .toUpperCase()
+        .trim()
+        .match(/^(\d[\d.]*[-_./ ]*)?([A-Z]{1,9})(?:[-_./ ]*(\d+(?:[-_./ ]?(?:\d+|[A-Z](?![A-Z])))*))?$/);
+      if (!m) return null;
+      const [, before, letters, number] = m,
+        { first, mod, next } = STD[std],
+        other = std === 'iec' ? 'isa' : 'iec',
+        list = [];
+      const put = (c, text, there) =>
+        list.push(row(c, text || `На этом месте её нет в ${NAME[std]}`, text || !there ? [] : [`${NAME[other]}: ${there}`]));
+      if (before) list.push(row(before.replace(/[-_./ ]+$/, ''), 'Установка или участок', ['по правилам предприятия']));
+      put(letters[0], first[letters[0]], STD[other].first[letters[0]]);
+      const tail = letters.slice(1).match(/HH|LL|./g) || [];
+      tail.forEach((c, i) => {
+        const after = tail.slice(i + 1).join('');
+        if (LIMIT[c]) put(c, LIMIT[c]);
+        else if (mod && !i && exact(letters[0], c, after)) put(c, mod[c].split(':')[0]);
+        else if (mod && c === 'L') put(c, i ? 'Нижний предел' : 'Лампа');
+        else put(c, next[c], STD[other].next[c]);
+      });
+      if (number) list.push(row(number, 'Номер', ['по правилам предприятия']));
+      return list;
+    }
+    const now = { std: 'iec' };
+    $('kpCode').value = 'PIRC-1';
+    page(
+      'kip',
+      now,
+      () => {
+        const typed = $('kpCode').value,
+          list = read(typed, now.std),
+          { first, mod, next } = STD[now.std];
+        $('kpList').replaceChildren(...(list || []));
+        $('kpSay').textContent = list || !typed.trim() ? '' : 'Нужны буквы и номер, например PIRC-1. Коды KKS устроены иначе.';
+        $('kpFirst').replaceChildren(...rows(first));
+        $('kpMod').replaceChildren(...rows(mod || {}));
+        $('kpNext').replaceChildren(...rows(next));
+      },
+      $('kpCode'),
     );
   }
 
@@ -31940,7 +32155,7 @@ window.pidApp.start();
 <script>
 /* The site as an installed app: opens without a network, takes a new version in the background */
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-  const sw = navigator.serviceWorker, bar = document.getElementById('newVer'), build = '68a89f0e9271';
+  const sw = navigator.serviceWorker, bar = document.getElementById('newVer'), build = 'a0b1ebbc28b1';
   let checked = Date.now();
   bar.querySelector('button').addEventListener('click', () => location.reload()); /* the inputs are saved, nothing is lost */
   /* The page compares its build with the one that is ready for the next start. The event alone is not enough:
@@ -32114,6 +32329,7 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
         'pid-nets',
         'pid-dict',
         'pid-cmd',
+        'pid-kip',
         'pid-cores',
         'pid-prox',
         'pid-ex',

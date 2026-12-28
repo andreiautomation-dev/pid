@@ -1551,14 +1551,20 @@ select.usel {
   line-height: 1.35;
   color: var(--muted);
 }
-/* The last tile of an odd number takes two places */
+/* The last tile of an odd number takes two places, its text stands in the middle */
 .tile.main ~ .tile:last-child:nth-child(even),
 .tile:not(.main ~ *):last-child:nth-child(odd) {
   grid-column: span 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  justify-content: center;
+  text-align: center;
 }
 .tile.main ~ .tile:last-child:nth-child(even) span,
 .tile:not(.main ~ *):last-child:nth-child(odd) span {
   min-height: 0;
+  flex-basis: 100%;
 }
 @media (min-width: 700px) {
   .tile span {
