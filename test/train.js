@@ -279,7 +279,7 @@ const total = (c, ids) => ids.reduce((n, k) => n + c.checks[k].min, 0);
         );
         if (!x.path.every((k) => seen.includes(x.find[k] ?? c.checks[k].ok))) wrong.push(`${id} ${f}: ${seen}`);
         await twice(p, f);
-        const end = await p.innerText('#trEnd'),
+        const end = await p.innerText('#trWork [data-end]'),
           s = await stored(p),
           [pts, time, slips] = await outs(p);
         if (!end.includes('Верно') || s.best[id][f] !== total(c, x.path) || time !== total(c, x.path) || slips)
@@ -287,7 +287,7 @@ const total = (c, ids) => ids.reduce((n, k) => n + c.checks[k].min, 0);
         if (s.pts[id][f] !== pts || pts < 100 - 10 * (x.path.length - 1)) wrong.push(`${id} ${f}: ${pts} points`);
         /* The short way of the review: no more steps than the recommended one, and it brings all the points */
         const short = (
-          await p.$$eval('#trEnd .ways > :last-child li', (l) =>
+          await p.$$eval('#trWork [data-end] .ways > :last-child li', (l) =>
             l.map((e) => e.textContent.replace(/[\u2060]/g, '').replace(/\u00a0/g, ' ')),
           )
         ).map((name) => Object.keys(c.checks).find((k) => c.checks[k].name === name));
@@ -322,7 +322,7 @@ const total = (c, ids) => ids.reduce((n, k) => n + c.checks[k].min, 0);
   await twice(p, 'leak');
   ok(
     'догадка не засчитана',
-    (await p.innerText('#trEnd')).includes('Угадано') && !(await stored(p)).best.ma,
+    (await p.innerText('#trWork [data-end]')).includes('Угадано') && !(await stored(p)).best.ma,
     JSON.stringify((await stored(p)).best),
   );
   await put(p, { ...leak, best: { easy: { ma: { leak: 20 } }, hard: { ma: { leak: 25 } } } });
@@ -343,6 +343,17 @@ const total = (c, ids) => ids.reduce((n, k) => n + c.checks[k].min, 0);
     'счёт в списке',
     (await p.innerText('#trItems [data-id=ma]')).includes('Найдено 1 из 4, лучший счёт 80') &&
       (await p.innerText('#trItems [data-topic=sig] small')).startsWith('1 из '),
+  );
+
+  await p.tap('[data-clear]');
+  ok('одно касание статистику не сбрасывает', (await stored(p)).best.ma.leak === 20);
+  await p.tap('[data-clear]');
+  ok(
+    'сброс статистики',
+    !Object.keys((await stored(p)).best).length &&
+      !Object.keys((await stored(p)).pts).length &&
+      (await p.$$eval('#trItems summary small', (l) => l.every((e) => e.textContent.startsWith('0 из ')))) &&
+      !(await p.locator('[data-clear]').count()),
   );
 
   /* ---------- the choice of a cause: first those not found, never the same twice ---------- */
@@ -373,7 +384,7 @@ const total = (c, ids) => ids.reduce((n, k) => n + c.checks[k].min, 0);
   await p.tap('[data-route]');
   ok('маршрут в «Диагностике»', (await p.innerText('#dgPick')) === SCN['ai-420'].name && (await p.isVisible('#dgFlow')));
   await p.goBack();
-  ok('«Назад» возвращает в тренажёр', await p.isVisible('#trEnd'));
+  ok('«Назад» возвращает в тренажёр', await p.isVisible('#trWork [data-end]'));
 
   /* ---------- memory ---------- */
   for (const v of [

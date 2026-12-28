@@ -97,7 +97,7 @@ const ok = (n, c, x = '') => {
   const tiles = await p.$$eval('#home .tile', (l) => l.map((e) => [e.dataset.tab, e.getAttribute('href')]));
   ok(
     'порядок плиток',
-    tiles.map((t) => t[0]).join(' ') === 'tune signal types diag train wiring nets scan cmd book',
+    tiles.map((t) => t[0]).join(' ') === 'tune signal types diag train wiring nets scan book',
     tiles.map((t) => t[0]).join(' '),
   );
   {
@@ -187,7 +187,9 @@ const ok = (n, c, x = '') => {
       'proto',
       'src',
       ...tiles.slice(1).map((t) => t[0]),
+      'exam',
       'tools',
+      'cmd',
       'codes',
       'dict',
       'cores',

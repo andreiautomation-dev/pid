@@ -2524,27 +2524,27 @@ select.usel {
   display: grid;
   gap: 8px;
 }
-#train .card {
+:is(#train, #exam) .card {
   padding: 16px;
 }
-#train .card h3 {
+:is(#train, #exam) .card h3 {
   font-size: 1rem;
 }
 #train .acc-group {
   margin-top: 6px;
 }
-#train .choice {
+:is(#train, #exam) .choice {
   min-height: 54px;
   padding: 6px 12px;
   align-content: center;
   place-content: center stretch;
   text-align: left;
 }
-#train .choice b {
+:is(#train, #exam) .choice b {
   font-size: 0.93rem;
   line-height: 1.3;
 }
-#train .choice span {
+:is(#train, #exam) .choice span {
   display: block;
 }
 .checks .choice {
@@ -2554,6 +2554,10 @@ select.usel {
 }
 #train #trItems .choice {
   min-height: 72px;
+}
+#trItems .btn {
+  width: 100%;
+  min-height: 44px;
 }
 #trItems summary {
   padding: 13px 14px;
@@ -2671,11 +2675,79 @@ select.usel {
   padding: 4px 12px;
   font-size: 1.25rem;
 }
+/* The test: its settings and the statistics by topics */
+#exam {
+  max-width: 720px;
+}
+#exSet h3 {
+  margin: 0 0 8px;
+  text-align: center;
+}
+#exSet .seg {
+  margin-bottom: 16px;
+}
+#exSet .btn {
+  width: 100%;
+  min-height: 44px;
+}
+[data-ask] .code-head {
+  flex-wrap: nowrap;
+}
+#exWork .acc summary {
+  padding: 13px 14px;
+  font-size: 0.95rem;
+  line-height: 1.35;
+}
+#exWork .acc summary span {
+  flex: 1;
+}
+#exWork .acc-body {
+  padding-inline: 14px;
+}
+#exWork .outs + .outs {
+  margin-top: 12px;
+}
+.stat {
+  width: 100%;
+  margin-top: 14px;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 0.93rem;
+}
+.stat :is(th, td) {
+  padding: 8px 0;
+  text-align: center;
+  border-top: 1px solid var(--line);
+}
+.stat tr > :first-child {
+  width: 46%;
+  text-align: left;
+}
+.stat thead th {
+  border-top: 0;
+  font: 600 min(0.8rem, 3.4vw) var(--f-mono);
+}
+.stat tbody th {
+  font-weight: 500;
+  white-space: normal;
+}
+.stat th {
+  background: none;
+}
+.stat tbody tr:last-child > * {
+  border-bottom: 0;
+}
+.stat td {
+  font-family: var(--f-mono);
+}
 /* The own steps beside the short way */
 .ways {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px;
+}
+.ways h4 {
+  font-size: min(1rem, 4.4vw);
 }
 .ways ol {
   margin: 6px 0 0;
@@ -3218,6 +3290,10 @@ h3 + .facts {
       <a href="#signal" data-tab="signal">Conversion</a>
       <a href="#proto" data-tab="proto">Protocol</a>
     </div>
+    <div class="tabs" hidden>
+      <a href="#train" data-tab="train">Training</a>
+      <a href="#exam" data-tab="exam">Test</a>
+    </div>
     <button class="iconbtn" id="menuBtn" type="button" aria-label="Menu" title="Menu" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
 </nav>
@@ -3266,7 +3342,7 @@ window.addEventListener('error', function (e) {
     </a>
     <a class="tile" href="#train" data-tab="train">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5L2.500 9.500L12 14l9.500-4.500zM6.500 11.500V16c3 2.300 8 2.300 11 0v-4.500M21.500 9.500V15"/></svg>
-      <b>Trainer</b><span>Practice in finding faults</span>
+      <b>Trainer</b><span>Faults and a test</span>
     </a>
     <a class="tile" href="#wiring" data-tab="wiring">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v10l-4 4H8l-4-4zM8 4v5M12 4v5M16 4v5M12 18v3"/></svg>
@@ -3280,13 +3356,9 @@ window.addEventListener('error', function (e) {
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12L18.400 5.600A9 9 0 1 0 21 12M15.200 8.800A4.500 4.500 0 1 0 16.500 12"/></svg>
       <b>Scanner</b><span>IP, MAC and PROFINET names</span>
     </a>
-    <a class="tile" href="#cmd" data-tab="cmd">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v16M21 4v16M3 8.500h5M12 8.500h9M8 5.500v6M12 5.500v6M3 16.500h9M18 16.500h3M14 13.500c-2.500 1.500-2.500 4.500 0 6M16 13.500c2.500 1.500 2.500 4.500 0 6"/></svg>
-      <b>Instructions</b><span>LAD, FBD, SCL, STL and OB</span>
-    </a>
     <a class="tile" href="#book" data-tab="book">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.500C10 4.800 7 4.200 3.500 4.500v13.500c3.500-.3 6.500.3 8.500 2c2-1.700 5-2.300 8.500-2V4.500C17 4.200 14 4.800 12 6.500zM12 6.500V20"/></svg>
-      <b>Handbook</b><span>Calculations, error codes and dictionary</span>
+      <b>Handbook</b><span>Instructions, calculations, codes</span>
     </a>
   </div>
 </section>
@@ -6108,13 +6180,13 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM8.500 7h7M9 12h.01M12 12h.01M15 12h.01M9 16.500h.01M12 16.500h.01M15 16.500h.01"/></svg>
       <b>Calculations</b><span>Units, sensors, 24 V, IP</span>
     </a>
+    <a class="tile" href="#cmd" data-tab="cmd">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v16M21 4v16M3 8.500h5M12 8.500h9M8 5.500v6M12 5.500v6M3 16.500h9M18 16.500h3M14 13.500c-2.500 1.500-2.500 4.500 0 6M16 13.500c2.500 1.500 2.500 4.500 0 6"/></svg>
+      <b>Instructions</b><span>LAD, FBD, SCL, STL and OB</span>
+    </a>
     <a class="tile" href="#codes" data-tab="codes">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4L21 19.500H3zM12 10v4.500M12 17v.01"/></svg>
       <b>Error codes</b><span>Siemens STATUS and RET_VAL</span>
-    </a>
-    <a class="tile" href="#dict" data-tab="dict">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h9M8.500 3v2M11 5c-.8 4-3.500 7-7 8.500M6 8c1.300 2.500 3.300 4.300 6 5.500M11.500 20.500L16 9.500l4.500 11M13 17h6"/></svg>
-      <b>Dictionary</b><span>English and Russian</span>
     </a>
     <a class="tile" href="#cores" data-tab="cores">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h6c5 0 5 10 10 10h2M3 12h18M3 17h6c5 0 5-10 10-10h2"/></svg>
@@ -6131,6 +6203,10 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
     <a class="tile" href="#ip" data-tab="ip">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6 6.500 6 11a6 6 0 0 1-12 0c0-4.500 6-11 6-11zM9.500 14a2.500 2.500 0 0 0 2.500 2.500"/></svg>
       <b>IP code</b><span>Protection against dust and water</span>
+    </a>
+    <a class="tile" href="#dict" data-tab="dict">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h9M8.500 3v2M11 5c-.8 4-3.500 7-7 8.500M6 8c1.300 2.500 3.300 4.300 6 5.500M11.500 20.500L16 9.500l4.500 11M13 17h6"/></svg>
+      <b>Dictionary</b><span>English and Russian</span>
     </a>
   </div>
 </section>
@@ -6547,6 +6623,17 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
     </div>
     <div class="result" id="trWork"></div>
   </div>
+</section>
+<section id="exam" data-view="exam" hidden>
+  <h2 class="sr">Test</h2>
+  <div class="card" id="exSet">
+    <h3 id="exN">Questions</h3>
+    <div class="seg" role="group" aria-labelledby="exN"><button type="button" data-n="5">5</button><button type="button" data-n="10">10</button><button type="button" data-n="20">20</button><button type="button" data-n="30">30</button></div>
+    <h3 id="exH">Hints</h3>
+    <div class="seg" role="group" aria-labelledby="exH"><button type="button" data-hints="0">Without hints</button><button type="button" data-hints="1">With hints</button></div>
+    <button class="btn primary" type="button" data-start>Start the test</button>
+  </div>
+  <div class="result" id="exWork"></div>
 </section>
 <section id="scan" data-view="scan" hidden>
   <h2 class="sr">Scanner</h2>
@@ -8005,7 +8092,7 @@ textarea {
       <button class="switch" id="awake" type="button" role="switch" aria-checked="false" aria-labelledby="awakeT"></button>
     </div>
     <div class="m-item m-line">
-      <span>Commissioning Tool<small>Version 1.54 (28.12.2026)</small><small id="updateMsg" role="status"></small></span>
+      <span>Commissioning Tool<small>Version 1.55 (29.12.2026)</small><small id="updateMsg" role="status"></small></span>
       <button class="btn" id="update" type="button" hidden>Check</button>
     </div>
     <div class="m-item">
@@ -8749,9 +8836,8 @@ const SCN = [
 <script>
 /* A menu of tiles and the sections behind it. This block switches them and carries an object and its settings between the calculator and the sandbox */
 window.pidApp = (() => {
-  const VIEWS = 'home tune box ref signal proto types wiring tools codes nets dict diag train scan src book cores prox ex ip cmd'.split(
-      ' ',
-    ),
+  const VIEWS =
+      'home tune box ref signal proto types wiring tools codes nets dict diag train exam scan src book cores prox ex ip cmd'.split(' '),
     root = document.documentElement;
   const nice = (x) => {
     const m = 10 ** Math.floor(Math.log10(x)),
@@ -29774,7 +29860,7 @@ const text = (s) =>
     .replace(/([A-Z]{2}) (?=\d)/g, '$1\u00a0')
     .replace(/([A-Z])-(?=\S)/g, '$1-\u2060');
 const bullets = (rows) => `<ul>${rows.map((r) => `<li>${text(r)}</li>`).join('')}</ul>`;
-const minutes = (ids) => ids.reduce((sum, k) => sum + CASES[tr.id].checks[k].min, 0);
+const minutes = (c, ids) => ids.reduce((sum, k) => sum + c.checks[k].min, 0);
 
 /* What every step costs. A check is useful while it shows something that sets the cause apart from another one, as normal differs from not normal,
    or proves it for the first time */
@@ -29811,7 +29897,7 @@ function shortest(c, id, log) {
     way = useful(path.slice(0, path.findIndex((k) => proof.includes(k)) + 1)),
     own = useful(log),
     safe = own.some((k) => proof.includes(k)) && !own.some((k) => c.checks[k].risk);
-  return safe && minutes(own) < minutes(way) ? own : way;
+  return safe && minutes(c, own) < minutes(c, way) ? own : way;
 }
 
 /* ---------- the list by topics, on a phone it folds into one button ---------- */
@@ -29838,21 +29924,30 @@ function items() {
       );
     })
     .join('');
+  if (!Object.keys(tr.best).length) return;
+  $('trItems').insertAdjacentHTML('beforeend', '<button class="btn" type="button" data-clear>Reset the statistics</button>');
+  window.pidApp.twice($('trItems').lastChild, 'Sure? Press again', () => {
+    tr.best = {};
+    tr.pts = {};
+    keep();
+    items();
+  });
 }
 function unfold(on) {
   $('train').classList.toggle('picking', on);
   $('trPick').setAttribute('aria-expanded', String(on));
 }
 
+const fresh = (f) => ({ f, did: [], wrong: [], log: [], at: 0, over: false });
 /* A cause that was not found yet, and never the same twice in a row */
 function begin(id) {
   const last = tr.id === id && tr.run?.f,
     found = tr.best[id] || {},
     rest = Object.keys(CASES[id].faults).filter((f) => f !== last),
-    fresh = rest.filter((f) => !(f in found)),
-    from = fresh.length ? fresh : rest;
+    left = rest.filter((f) => !(f in found)),
+    from = left.length ? left : rest;
   tr.id = id;
-  tr.run = { f: from[Math.floor(Math.random() * from.length)], did: [], wrong: [], log: [], at: 0, over: false };
+  tr.run = fresh(from[Math.floor(Math.random() * from.length)]);
   show();
   window.scrollTo({ top: 0, behavior: 'instant' });
 }
@@ -29903,7 +29998,7 @@ const ICONS = {
   READ = /^(?:(?:About|Below|More than) )?[\d,.–]+ (?:m?V|m?A|[kM]?Ω)(?=[.,]|$)/;
 /* The display of the multimeter: a value with its unit at the start of what a measurement shows */
 const lcd = (check, said) => (check.grp === 'meas' && said.match(READ)?.[0]) || '';
-function scheme(c, run, said) {
+function scheme(c, { id, run }, said) {
   const place = ([icon, name, ids], i) => {
     const last = run.did.filter((k) => ids.split(' ').includes(k) && lcd(c.checks[k], said(k))).pop(),
       row = Math.floor(i / 3),
@@ -29915,31 +30010,58 @@ function scheme(c, run, said) {
       '</button>'
     );
   };
-  return `<div class="scheme" role="group" aria-label="Scheme">${MAPS[tr.id].map(place).join('')}</div>`;
+  return `<div class="scheme" role="group" aria-label="Scheme">${MAPS[id].map(place).join('')}</div>`;
 }
 
 /* ---------- the situation ---------- */
-function show() {
-  const c = CASES[tr.id],
-    run = tr.run;
-  items();
-  unfold(!tr.id);
-  keep();
-  if (!tr.id) return ($('trWork').innerHTML = '');
-  const f = c.faults[run.f],
+/* q: a situation and its run. missed: the wrong answer of a test without hints */
+const proved = ({ id, run }) => run.did.some((k) => CASES[id].faults[run.f].proof.includes(k));
+const spent = ({ id, run }) => minutes(CASES[id], run.did) + WRONG * run.wrong.length;
+const slips = ({ id, run }) => run.did.filter((k) => CASES[id].checks[k].risk).length + run.wrong.length;
+const earned = (q) => (q.run.over && !q.run.missed && proved(q) ? points(score(CASES[q.id], q.run.f, q.run.log)) : 0);
+function review(q) {
+  const { id, run } = q,
+    c = CASES[id],
+    f = c.faults[run.f],
+    lost = score(c, run.f, run.log),
+    way = shortest(c, run.f, run.log),
+    guess = run.over && !run.missed && !proved(q);
+  const step = (name, cost) => `<li>${text(name)}${cost ? ` <i>−${cost}</i>` : ''}</li>`;
+  const [kind, word] = run.missed
+    ? ['bad', 'Wrong']
+    : guess
+      ? ['warn', 'Guessed']
+      : run.over
+        ? ['good', 'Correct']
+        : ['warn', 'No answer'];
+  return (
+    `<div class="code-head"><h3>${text(f.name)}</h3><span class="pill ${kind}">${word}</span></div>` +
+    (run.missed ? `<p>Your answer: ${text(c.faults[run.missed].name)}.</p>` : '') +
+    (guess
+      ? `<p>The cause is right, but the checks have not proved it and it does not count. It is proved by the check “${text(c.checks[f.proof[0]].name)}”.</p>`
+      : '') +
+    `<p>${text(f.why)}</p><h4>What to do</h4><p>${text(f.fix)}</p>` +
+    `<div class="ways"><div><h4>Your steps,<br />${spent(q)} min</h4><ol>${run.log.map((x, i) => (x[0] === '!' ? step(c.faults[x.slice(1)].name, lost[i]) : step(c.checks[x].name, lost[i]))).join('')}</ol></div>` +
+    `<div><h4>Short way,<br />${minutes(c, way)} min</h4><ol>${way.map((k) => step(c.checks[k].name)).join('')}</ol></div></div>`
+  );
+}
+/* The situation with its scheme, results and answers, or with the review when it is over; end: the buttons under the review.
+   blind: a test without hints, so no theory and no word about mistakes */
+function sheet(q, end, blind) {
+  const { id, run } = q,
+    c = CASES[id],
+    f = c.faults[run.f],
     said = (k) => f.find[k] ?? c.checks[k].ok,
-    time = minutes(run.did) + WRONG * run.wrong.length,
-    slips = run.did.filter((k) => c.checks[k].risk).length + run.wrong.length;
-
-  const value = (k) => lcd(c.checks[k], said(k));
+    value = (k) => lcd(c.checks[k], said(k)),
+    risk = (k) => !blind && c.checks[k].risk;
   const done = (k) =>
-    `<div class="did${c.checks[k].risk ? ' bad' : ''}" data-did="${k}" tabindex="-1"><b>${text(c.checks[k].name)}</b>` +
+    `<div class="did${risk(k) ? ' bad' : ''}" data-did="${k}" tabindex="-1"><b>${text(c.checks[k].name)}</b>` +
     (value(k) ? `<span class="lcd">${text(value(k))}</span>` : '') +
     (said(k) === `${value(k)}.` ? '' : `<p>${text(said(k))}</p>`) +
     (c.checks[k].draw ? trend(f.trend) : '') +
-    (c.checks[k].risk ? `<p class="risk">${text(c.checks[k].risk)}</p>` : '') +
+    (risk(k) ? `<p class="risk">${text(risk(k))}</p>` : '') +
     '</div>';
-  const checks = MAPS[tr.id][run.at][2]
+  const checks = MAPS[id][run.at][2]
     .split(' ')
     .filter((k) => !run.did.includes(k))
     .map(
@@ -29958,39 +30080,49 @@ function show() {
     )
     .join('');
 
-  const proved = run.did.some((k) => f.proof.includes(k)),
-    lost = score(c, run.f, run.log),
-    way = shortest(c, run.f, run.log);
-  const step = (name, cost) => `<li>${text(name)}${cost ? ` <i>−${cost}</i>` : ''}</li>`;
-  const review = () =>
-    `<div class="card key" id="trEnd" tabindex="-1"><div class="code-head"><h3>${text(f.name)}</h3><span class="pill ${proved ? 'good' : 'warn'}">${proved ? 'Correct' : 'Guessed'}</span></div>` +
-    (proved
-      ? ''
-      : `<p>The cause is right, but the checks have not proved it and it does not count. It is proved by the check “${text(c.checks[f.proof[0]].name)}”.</p>`) +
-    `<p>${text(f.why)}</p><h4>What to do</h4><p>${text(f.fix)}</p>` +
-    `<div class="ways"><div><h4>Your steps,<br />${time} min</h4><ol>${run.log.map((x, i) => (x[0] === '!' ? step(c.faults[x.slice(1)].name, lost[i]) : step(c.checks[x].name, lost[i]))).join('')}</ol></div>` +
-    `<div><h4>Short way,<br />${minutes(way)} min</h4><ol>${way.map((k) => step(c.checks[k].name)).join('')}</ol></div></div>` +
-    `<p class="note">A check that did not narrow the causes: −${IDLE}. A wrong diagnosis: −${WRONG}.</p>` +
-    '<div class="links two"><button class="btn" type="button" data-again>Again</button><button class="btn" type="button" data-list>To the list</button>' +
-    (c.route ? '<button class="btn" type="button" data-route>Route in Diagnostics</button>' : '') +
-    '</div></div>';
-
-  $('trWork').innerHTML =
+  return (
     `<div class="card"><h3>Situation</h3>${bullets([...c.sees, ...(f.sees || []), ...c.noise])}</div>` +
-    `<details class="acc"><summary>Theory</summary><div class="acc-body">${bullets(TOPICS[c.topic].know)}</div></details>` +
-    `<div class="card"><div class="outs">${run.over ? `<div><b>Points</b><output>${proved ? points(lost) : 0}</output></div>` : ''}<div><b>Time, min</b><output>${time}</output></div>` +
-    `${run.over ? '' : `<div><b>Checks</b><output>${run.did.length}</output></div>`}<div><b>Mistakes</b><output>${slips}</output></div></div></div>` +
+    (blind ? '' : `<details class="acc"><summary>Theory</summary><div class="acc-body">${bullets(TOPICS[c.topic].know)}</div></details>`) +
+    `<div class="card"><div class="outs">${run.over ? `<div><b>Points</b><output>${earned(q)}</output></div>` : ''}<div><b>Time, min</b><output>${spent(q)}</output></div>` +
+    `${run.over ? '' : `<div><b>Checks</b><output>${run.did.length}</output></div>`}${blind ? '' : `<div><b>Mistakes</b><output>${slips(q)}</output></div>`}</div></div>` +
     (run.over
-      ? review()
-      : `<div class="card checks"><h3>Scheme</h3>${scheme(c, run, said)}${checks || '<p class="note">Everything here is checked.</p>'}</div>`) +
+      ? `<div class="card key" data-end tabindex="-1">${review(q)}<p class="note">A check that did not narrow the causes: −${IDLE}. A wrong diagnosis: −${WRONG}.</p>${end}</div>`
+      : `<div class="card checks"><h3>Scheme</h3>${scheme(c, q, said)}${checks || '<p class="note">Everything here is checked.</p>'}</div>`) +
     (shown ? `<div class="card checks"><h3>Results</h3>${shown}</div>` : '') +
-    (run.over ? '' : `<div class="card checks"><h3>Cause</h3>${answers}</div>`);
-  for (const b of document.querySelectorAll('#trWork [data-fault]'))
-    window.pidApp.twice(b, 'Sure? Press again', () => answer(b.dataset.fault));
+    (run.over ? '' : `<div class="card checks"><h3>Cause</h3>${answers}</div>`)
+  );
+}
+/* An answer takes two presses */
+function arm(box, act) {
+  for (const b of box.querySelectorAll('[data-fault]')) window.pidApp.twice(b, 'Sure? Press again', () => act(b.dataset.fault));
+}
+/* A press on the scheme or on a check */
+function press({ at, check }, run, redraw, box) {
+  if (at) run.at = +at;
+  else {
+    run.did.push(check);
+    run.log.push(check);
+  }
+  redraw();
+  focusOn(at ? `[data-at="${at}"]` : `[data-did="${check}"]`, box);
+}
+
+function show() {
+  items();
+  unfold(!tr.id);
+  keep();
+  $('trWork').innerHTML = tr.id
+    ? sheet(
+        tr,
+        '<div class="links two"><button class="btn" type="button" data-again>Again</button><button class="btn" type="button" data-list>To the list</button>' +
+          (CASES[tr.id].route ? '<button class="btn" type="button" data-route>Route in Diagnostics</button>' : '') +
+          '</div>',
+      )
+    : '';
+  arm($('trWork'), answer);
 }
 function answer(id) {
-  const run = tr.run,
-    c = CASES[tr.id];
+  const run = tr.run;
   if (id !== run.f) {
     run.wrong.push(id);
     run.log.push('!' + id);
@@ -29998,17 +30130,17 @@ function answer(id) {
     return focusOn(`[data-not="${id}"]`);
   }
   run.over = true;
-  if (run.did.some((k) => c.faults[id].proof.includes(k))) {
+  if (proved(tr)) {
     const mine = (tr.best[tr.id] ??= {});
-    mine[id] = Math.min(mine[id] ?? Infinity, minutes(run.did) + WRONG * run.wrong.length);
+    mine[id] = Math.min(mine[id] ?? Infinity, spent(tr));
     const best = (tr.pts[tr.id] ??= {});
-    best[id] = Math.max(best[id] ?? 0, points(score(c, id, run.log)));
+    best[id] = Math.max(best[id] ?? 0, earned(tr));
   }
   show();
-  focusOn('#trEnd').scrollIntoView({ block: 'center' });
+  focusOn('[data-end]').scrollIntoView({ block: 'center' });
 }
-function focusOn(what) {
-  const e = document.querySelector('#trWork ' + what);
+function focusOn(what, box = $('trWork')) {
+  const e = box.querySelector(what);
   e.focus({ preventScroll: true });
   return e;
 }
@@ -30021,16 +30153,8 @@ $('train').addEventListener('click', (e) => {
   else if (id) {
     if (id === tr.id && !tr.run.over) unfold(false);
     else begin(id);
-  } else if (at) {
-    tr.run.at = +at;
-    show();
-    focusOn(`[data-at="${at}"]`);
-  } else if (check) {
-    tr.run.did.push(check);
-    tr.run.log.push(check);
-    show();
-    focusOn(`[data-did="${check}"]`);
-  } else if ('again' in b.dataset) begin(tr.id);
+  } else if (at || check) press(b.dataset, tr.run, show, $('trWork'));
+  else if ('again' in b.dataset) begin(tr.id);
   else if ('list' in b.dataset) {
     tr.id = tr.run = null;
     show();
@@ -30041,9 +30165,19 @@ $('train').addEventListener('click', (e) => {
   }
 });
 
+/* A search from the memory, null if its situation or a step is not known */
+const known = (id, f) => !!CASES[id]?.faults[f];
+function restored({ id, run }) {
+  const { f, did, wrong, over, at, missed } = run || {};
+  if (!known(id, f) || !did.every((k) => CASES[id].checks[k]) || !wrong.every((x) => known(id, x))) return null;
+  /* Up to 1.53 the order of checks and answers was not kept */
+  const steps = [...did, ...wrong.map((x) => '!' + x)],
+    log = run.log?.length === steps.length && run.log.every((x) => steps.includes(x)) ? run.log : steps;
+  return { id, run: { f, did, wrong, log, at: MAPS[id][at] ? at : 0, over: !!over, ...(known(id, missed) && { missed }) } };
+}
+
 try {
-  const d = JSON.parse(localStorage.getItem(TKEY)),
-    known = (id, f) => !!CASES[id]?.faults[f];
+  const d = JSON.parse(localStorage.getItem(TKEY));
   /* 1.39 kept the score by levels */
   for (const best of [d.best, d.best?.easy, d.best?.hard])
     for (const [id, found] of Object.entries(best || {}))
@@ -30051,15 +30185,132 @@ try {
         if (known(id, f) && min >= 0) (tr.best[id] ??= {})[f] = Math.min(tr.best[id][f] ?? min, min);
   for (const [id, found] of Object.entries(d.pts || {}))
     for (const [f, n] of Object.entries(found)) if (known(id, f) && n >= 0) (tr.pts[id] ??= {})[f] = n;
-  const { did, wrong, over, at } = d.run || {};
-  if (known(d.id, d.run?.f) && did.every((k) => CASES[d.id].checks[k]) && wrong.every((f) => known(d.id, f))) {
-    /* Up to 1.53 the order of checks and answers was not kept */
-    const steps = [...did, ...wrong.map((f) => '!' + f)],
-      log = d.run.log?.length === steps.length && d.run.log.every((x) => steps.includes(x)) ? d.run.log : steps;
-    Object.assign(tr, { id: d.id, run: { f: d.run.f, did, wrong, log, at: MAPS[d.id][at] ? at : 0, over: !!over } });
-  }
+  const q = restored(d);
+  if (q) Object.assign(tr, q);
 } catch (e) {}
 show();
+/* Test: a number of random situations in a row and the statistics after the last one. Stands after train.js in the same block.
+   With hints a question goes as in the training; without them one answer, right or wrong, leads to the next question */
+const EKEY = 'pid-exam';
+/* list: the questions { id, run }, i: the one that is asked, list.length when the test is over */
+let ex = { n: 10, hints: false, list: [], i: 0 };
+const mixed = (l) =>
+  l
+    .map((x) => [Math.random(), x])
+    .sort((a, b) => a[0] - b[0])
+    .map((x) => x[1]);
+
+/* One situation of every topic in turn, so a test covers as many topics as it can */
+function drawn(n) {
+  const rows = mixed(Object.keys(TOPICS)).map((t) => mixed(Object.keys(CASES).filter((id) => CASES[id].topic === t))),
+    turns = Math.max(...rows.map((r) => r.length)),
+    ids = Array.from({ length: turns }, (_, k) => rows.map((r) => r[k]).filter(Boolean)).flat();
+  return mixed(ids.slice(0, n)).map((id) => ({ id, run: fresh(mixed(Object.keys(CASES[id].faults))[0]) }));
+}
+
+function statistics() {
+  const found = (l) => l.filter((q) => q.run.over && !q.run.missed && proved(q)).length,
+    sum = (l, get) => l.reduce((n, q) => n + get(q), 0),
+    mean = (l) => Math.round(sum(l, earned) / l.length),
+    out = (name, value) => `<div><b>${name}</b><output>${value}</output></div>`;
+  const topics = Object.entries(TOPICS)
+    .map(([t, x]) => [x.name, ex.list.filter((q) => CASES[q.id].topic === t)])
+    .filter(([, l]) => l.length)
+    .map(([name, l]) => `<tr><th scope="row">${text(name)}</th><td>${found(l)}/${l.length}</td><td>${mean(l)}</td></tr>`)
+    .join('');
+  const questions = ex.list
+    .map(
+      (q, i) =>
+        `<details class="acc"><summary><span>${i + 1}. ${text(CASES[q.id].name)}</span><small>${earned(q)}</small></summary><div class="acc-body">${review(q)}</div></details>`,
+    )
+    .join('');
+  return (
+    `<div class="card key" data-stat tabindex="-1"><h3>Result</h3>` +
+    `<div class="outs">${out('Found', `${found(ex.list)}/${ex.list.length}`)}${out('Mean score', mean(ex.list))}</div>` +
+    `<div class="outs">${out('Time, min', sum(ex.list, spent))}${out(
+      'Checks',
+      sum(ex.list, (q) => q.run.did.length),
+    )}${out(
+      'Mistakes',
+      sum(ex.list, (q) => slips(q) + !!q.run.missed),
+    )}</div>` +
+    `<table class="stat"><thead><tr><th scope="col">By topic</th><th scope="col">Found</th><th scope="col">Score</th></tr></thead><tbody>${topics}</tbody></table></div>` +
+    `<div class="card checks"><h3>Questions</h3>${questions}</div>` +
+    '<div class="links"><button class="btn primary" type="button" data-new>New test</button></div>'
+  );
+}
+
+function draw() {
+  const q = ex.list[ex.i],
+    box = $('exWork');
+  try {
+    localStorage.setItem(EKEY, JSON.stringify(ex));
+  } catch (e) {}
+  $('exSet').hidden = !!ex.list.length;
+  for (const b of $('exSet').querySelectorAll('.seg button'))
+    b.setAttribute('aria-pressed', String(b.dataset.n ? +b.dataset.n === ex.n : (b.dataset.hints === '1') === ex.hints));
+  if (!ex.list.length) return (box.innerHTML = '');
+  if (!q) return (box.innerHTML = statistics());
+  box.innerHTML =
+    `<div class="card" data-ask tabindex="-1"><div class="code-head"><h3>${text(CASES[q.id].name)}</h3><span class="pill">${ex.i + 1}/${ex.list.length}</span></div></div>` +
+    sheet(
+      q,
+      `<div class="links"><button class="btn primary" type="button" data-next>${ex.i + 1 < ex.list.length ? 'Next question' : 'Test result'}</button></div>`,
+      !ex.hints,
+    ) +
+    '<div class="links"><button class="btn" type="button" data-stop>Finish the test</button></div>';
+  arm(box, reply);
+  window.pidApp.twice(box.querySelector('[data-stop]'), 'Sure? Press again', () => step(ex.list.length));
+}
+function step(i) {
+  ex.i = i;
+  draw();
+  if (ex.list.length) focusOn(ex.list[i] ? '[data-ask]' : '[data-stat]', $('exWork'));
+  window.scrollTo({ top: 0, behavior: 'instant' });
+}
+function reply(id) {
+  const { run } = ex.list[ex.i],
+    right = id === run.f;
+  if (!right && ex.hints) {
+    run.wrong.push(id);
+    run.log.push('!' + id);
+    draw();
+    return focusOn(`[data-not="${id}"]`, $('exWork'));
+  }
+  run.over = true;
+  if (!right) run.missed = id;
+  if (!ex.hints) return step(ex.i + 1);
+  draw();
+  focusOn('[data-end]', $('exWork')).scrollIntoView({ block: 'center' });
+}
+
+$('exam').addEventListener('click', (e) => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  const { n, hints, at, check } = b.dataset;
+  if (n || hints) {
+    if (n) ex.n = +n;
+    else ex.hints = hints === '1';
+    draw();
+  } else if (at || check) press(b.dataset, ex.list[ex.i].run, draw, $('exWork'));
+  else if ('start' in b.dataset) {
+    ex.list = drawn(ex.n);
+    step(0);
+  } else if ('next' in b.dataset) step(ex.i + 1);
+  else if ('new' in b.dataset) {
+    ex.list = [];
+    step(0);
+  }
+});
+
+try {
+  const d = JSON.parse(localStorage.getItem(EKEY)),
+    list = d.list.map(restored);
+  if ([5, 10, 20, 30].includes(d.n)) ex.n = d.n;
+  ex.hints = d.hints === true;
+  if (list.every(Boolean) && d.i >= 0 && d.i <= list.length) Object.assign(ex, { list, i: d.i });
+} catch (e) {}
+draw();
 }
 }
 </script>
@@ -31689,7 +31940,7 @@ window.pidApp.start();
 <script>
 /* The site as an installed app: opens without a network, takes a new version in the background */
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-  const sw = navigator.serviceWorker, bar = document.getElementById('newVer'), build = 'd352ab65211c';
+  const sw = navigator.serviceWorker, bar = document.getElementById('newVer'), build = '68a89f0e9271';
   let checked = Date.now();
   bar.querySelector('button').addEventListener('click', () => location.reload()); /* the inputs are saved, nothing is lost */
   /* The page compares its build with the one that is ready for the next start. The event alone is not enough:
@@ -31869,6 +32120,7 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
         'pid-ip',
         'pid-diag',
         'pid-train',
+        'pid-exam',
       ])
         localStorage.removeItem(k);
     } catch (e) {}

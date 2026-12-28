@@ -73,6 +73,7 @@ const OBS = {
   ok('строки данных полные', !wrong.length, wrong.join(' / '));
 
   await p.goto(page);
+  await p.tap('.tile[data-tab=book]');
   await p.tap('.tile[data-tab=cmd]');
   const lang = (x) => p.tap(`#cmd [data-lang=${x}]`),
     blk = (x) => p.tap(`#cmd [data-blk=${x}]`),

@@ -13840,9 +13840,6 @@ Operational and basic error limits: the error of a module in percent is taken fr
 <b>Тренажёр</b>
 <b>Trainer</b>
 
-Учебный поиск неисправностей
-Practice in finding faults
-
 Тренажёр
 Trainer
 
@@ -25141,9 +25138,6 @@ Messages of SM 326 and SM 336: causes and remedies.
 онлайн-справка, 11/2026
 online help, 11/2026
 
-Расчёты, коды ошибок и словарь
-Calculations, error codes and dictionary
-
 Провода
 Wires
 
@@ -26676,3 +26670,75 @@ Everything here is checked.
 
 Результаты
 Results
+
+<a href="#train" data-tab="train">Тренировка</a>
+<a href="#train" data-tab="train">Training</a>
+
+<a href="#exam" data-tab="exam">Тест</a>
+<a href="#exam" data-tab="exam">Test</a>
+
+Неисправности и тест
+Faults and a test
+
+Команды, расчёты, коды и словарь
+Instructions, calculations, codes
+
+Тест
+Test
+
+Вопросов
+Questions
+
+Подсказки
+Hints
+
+Без подсказок
+Without hints
+
+С подсказками
+With hints
+
+Начать тест
+Start the test
+
+Неверно
+Wrong
+
+Нет ответа
+No answer
+
+Ваш ответ:
+Your answer:
+
+Средний счёт
+Mean score
+
+Проверок
+Checks
+
+Ошибок
+Mistakes
+
+По темам
+By topic
+
+Счёт
+Score
+
+Вопросы
+Questions
+
+Новый тест
+New test
+
+Следующий вопрос
+Next question
+
+Результат теста
+Test result
+
+Завершить тест
+Finish the test
+
+Сбросить статистику
+Reset the statistics

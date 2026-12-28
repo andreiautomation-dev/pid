@@ -95,7 +95,7 @@ const IP = [
   /* ---------- the menu of the reference ---------- */
   await p.tap('.tile[data-tab=book]');
   const tiles = await p.$$eval('#book .tile', (l) => l.map((e) => e.dataset.tab));
-  ok('плитки «Справочника»', tiles.join(' ') === 'tools codes dict cores prox ex ip', tiles.join(' '));
+  ok('плитки «Справочника»', tiles.join(' ') === 'tools cmd codes cores prox ex ip dict', tiles.join(' '));
   const wide = await p.$$eval('#book .tile:not(:last-child)', (l) => [...new Set(l.map((e) => Math.round(e.getBoundingClientRect().width)))]);
   ok('все одной ширины, нечётная последняя на всю строку', wide.length === 1, wide.join());
   for (const v of tiles) {

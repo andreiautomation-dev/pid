@@ -136,6 +136,7 @@
         'pid-ip',
         'pid-diag',
         'pid-train',
+        'pid-exam',
       ])
         localStorage.removeItem(k);
     } catch (e) {}

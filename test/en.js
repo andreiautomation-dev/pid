@@ -243,6 +243,30 @@ const ok = (n, c, x = '') => {
       await both(`train ${id} wrong`, press(all[0]), train);
       await both(`train ${id} right`, press(all[1]), train);
     }
+    /* Test: the choice, a question without hints and with them, the statistics with every kind of an answer */
+    const asked = Object.entries(CASES).map(([id, c], i) => {
+      const [f, other] = Object.keys(c.faults);
+      return { id, run: { f, did: i % 3 ? [] : Object.keys(c.checks), wrong: [], over: i % 4 > 0, ...(i % 4 === 1 && { missed: other }) } };
+    });
+    for (const [name, v] of Object.entries({
+      set: {},
+      blind: { list: asked, i: 0 },
+      hints: { list: asked, i: 2, hints: true },
+      end: { list: asked, i: asked.length },
+    })) {
+      await Promise.all(
+        [ru, en].map(async (p) => {
+          await p.evaluate((v) => localStorage.setItem('pid-exam', v), JSON.stringify(v));
+          await p.reload();
+          await p.waitForFunction(() => window.pidBox && document.documentElement.dataset.view);
+        }),
+      );
+      await both(
+        `exam ${name}`,
+        "window.pidApp.show('exam'); document.querySelectorAll('#exWork details').forEach((e) => (e.open = true))",
+        "[document.getElementById('exam').innerText]",
+      );
+    }
     await both('menu', "document.getElementById('menuBtn').click(); document.getElementById('reset').click()");
     ok(`на английской странице нет русского текста (${states} состояний)`, !left.size, [...left].slice(0, 12).join(' | '));
     ok('дробные числа с точкой', !comma.size, [...comma].slice(0, 8).join(' | '));
