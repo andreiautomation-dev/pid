@@ -97,7 +97,7 @@ const ok = (n, c, x = '') => {
   const tiles = await p.$$eval('#home .tile', (l) => l.map((e) => [e.dataset.tab, e.getAttribute('href')]));
   ok(
     'порядок плиток',
-    tiles.map((t) => t[0]).join(' ') === 'tune signal types diag train wiring nets scan book',
+    tiles.map((t) => t[0]).join(' ') === 'tune signal types diag train wiring nets scan cmd book',
     tiles.map((t) => t[0]).join(' '),
   );
   {
@@ -202,7 +202,11 @@ const ok = (n, c, x = '') => {
         await new Promise((r) => setTimeout(r, 60));
         const nav = document.querySelector('nav.toc'),
           end = nav.getBoundingClientRect().bottom,
-          pin = { box: document.getElementById('box').shadowRoot.querySelector('.chart'), dict: document.getElementById('dcBar') }[v],
+          pin = {
+            box: document.getElementById('box').shadowRoot.querySelector('.chart'),
+            dict: document.getElementById('dcBar'),
+            cmd: document.getElementById('cmBar'),
+          }[v],
           up = pin && getComputedStyle(pin).position === 'sticky' ? pin.getBoundingClientRect().top : end;
         return [
           document.querySelector('#homeBtn').getBoundingClientRect().top,

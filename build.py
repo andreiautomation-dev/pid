@@ -4,7 +4,7 @@ claude/index.html: one file for a Claude artifact, which can also read a trend f
 import base64, hashlib, json, re, shutil
 from pathlib import Path
 from translate import Dictionary
-VERSION = '1.52.1 (28.12.2026)'  # shown in the menu, change with every release
+VERSION = '1.53 (28.12.2026)'  # shown in the menu, change with every release
 root = Path(__file__).parent
 src, pwa = root / 'src', root / 'pwa'
 read = lambda p: p.read_text(encoding='utf-8').rstrip('\n')
@@ -16,14 +16,27 @@ def fill(page, parts):
         page = page.replace(mark, text)
     return page
 
-def pages(text):
+def commands(lang):
+    """src/cmd.txt in one language: a pair of columns, Russian and English, becomes one"""
+    out, part = [], ''
+    for line in read(src / 'cmd.txt').split('\n'):
+        c = line.split('\t')
+        if c[0][0] == '@':
+            part = c[0]
+        else:
+            fixed = 1 if c[0][0] == '#' else 2 if part == '@ob' else 3
+            c = c[:fixed] + c[fixed + lang :: 2]
+        out.append('\t'.join(c))
+    return '\n'.join(out)
+
+def pages(text, lang):
     """The page of the site and the page for Claude; text(path) reads a source in the language of the page"""
     page = text(src / 'app.html') + '\n'
     styles = {'/*APP_CSS*/': read(src / 'app.css'), '/*SANDBOX_CSS*/': read(src / 'sandbox.css')}
     # <!--TOOLS_HTML--> is the place of src/tools.html, /*TOOLS_JS*/ of src/tools.js
     parts = {m[0]: text(src / f'{(m[1] or m[2]).lower()}.{"html" if m[1] else "js"}') for m in re.finditer(r'<!--(\w+)_HTML-->|/\*(\w+)_JS\*/', page)}
     page = fill(page, styles | parts)
-    page = fill(page, {'<!--VERSION-->': VERSION, '/*WORDS*/': read(src / 'dict.txt')})
+    page = fill(page, {'<!--VERSION-->': VERSION, '/*WORDS*/': read(src / 'dict.txt'), '/*CMDS*/': commands(lang)})
     return (fill(page, {'<!--HEAD-->': fill(text(pwa / 'head.html'), {'/*FONTS*/': read(pwa / 'fonts.css')}), '<!--TAIL-->': text(pwa / 'tail.html')}),
             fill(page, {'<!--HEAD-->': text(src / 'head_claude.html'), '<!--TAIL-->\n': ''}))
 
@@ -31,8 +44,8 @@ def text(translate):
     """A number and its % sign stay in one line"""
     return lambda p: re.sub(r'(?<=\d) (?=%)', '\u00a0', translate(p)) if p.suffix == '.html' else translate(p)
 
-site, claude = pages(text(read))
-site_en, claude_en = pages(text(lambda p: (en.js if p.suffix == '.js' else en.html)(read(p) + '\n').rstrip('\n')))
+site, claude = pages(text(read), 0)
+site_en, claude_en = pages(text(lambda p: (en.js if p.suffix == '.js' else en.html)(read(p) + '\n').rstrip('\n')), 1)
 en.check()
 
 (root / 'claude').mkdir(exist_ok=True)

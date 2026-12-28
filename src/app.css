@@ -2834,7 +2834,8 @@ h3 + .facts {
 }
 
 /* Dictionary: the search stays in sight above the long list */
-#dcBar {
+#dcBar,
+#cmBar {
   position: sticky;
   top: calc(var(--nav) + env(safe-area-inset-top, 0px));
   z-index: 4;
@@ -2884,6 +2885,49 @@ h3 + .facts {
 }
 .cmds td {
   vertical-align: baseline;
+}
+#cmGroups .choice {
+  padding-inline: 2px;
+  font-size: min(0.95rem, 3.8vw);
+  white-space: nowrap;
+}
+/* Instructions: a name with its CPUs, under them what it does */
+.card .cmdl {
+  list-style: none;
+  padding: 0;
+}
+.cmdl li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 10px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.93rem;
+}
+.cmdl li:first-child {
+  padding-top: 0;
+}
+.cmdl li:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+.cmdl b {
+  font: 600 0.95rem var(--f-mono);
+  overflow-wrap: anywhere;
+}
+.cmdl small:not(.pill) {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+.cmdl p {
+  flex: 0 0 100%;
+  text-wrap: pretty;
+}
+.cmdl .more {
+  color: var(--muted);
+  font-size: 0.88rem;
 }
 
 /* Menu: a panel in the corner of its button */

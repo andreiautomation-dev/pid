@@ -2880,7 +2880,8 @@ h3 + .facts {
 }
 
 /* Dictionary: the search stays in sight above the long list */
-#dcBar {
+#dcBar,
+#cmBar {
   position: sticky;
   top: calc(var(--nav) + env(safe-area-inset-top, 0px));
   z-index: 4;
@@ -2930,6 +2931,49 @@ h3 + .facts {
 }
 .cmds td {
   vertical-align: baseline;
+}
+#cmGroups .choice {
+  padding-inline: 2px;
+  font-size: min(0.95rem, 3.8vw);
+  white-space: nowrap;
+}
+/* Instructions: a name with its CPUs, under them what it does */
+.card .cmdl {
+  list-style: none;
+  padding: 0;
+}
+.cmdl li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 10px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.93rem;
+}
+.cmdl li:first-child {
+  padding-top: 0;
+}
+.cmdl li:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+.cmdl b {
+  font: 600 0.95rem var(--f-mono);
+  overflow-wrap: anywhere;
+}
+.cmdl small:not(.pill) {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+.cmdl p {
+  flex: 0 0 100%;
+  text-wrap: pretty;
+}
+.cmdl .more {
+  color: var(--muted);
+  font-size: 0.88rem;
 }
 
 /* Menu: a panel in the corner of its button */
@@ -3139,6 +3183,10 @@ window.addEventListener('error', function (e) {
     <a class="tile" href="#scan" data-tab="scan">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12L18.400 5.600A9 9 0 1 0 21 12M15.200 8.800A4.500 4.500 0 1 0 16.500 12"/></svg>
       <b>Scanner</b><span>IP, MAC and PROFINET names</span>
+    </a>
+    <a class="tile" href="#cmd" data-tab="cmd">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v16M21 4v16M3 8.500h5M12 8.500h9M8 5.500v6M12 5.500v6M3 16.500h9M18 16.500h3M14 13.500c-2.500 1.500-2.500 4.500 0 6M16 13.500c2.500 1.500 2.500 4.500 0 6"/></svg>
+      <b>Instructions</b><span>LAD, FBD, SCL, STL and OB</span>
     </a>
     <a class="tile" href="#book" data-tab="book">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.500C10 4.800 7 4.200 3.500 4.500v13.500c3.500-.3 6.500.3 8.500 2c2-1.700 5-2.300 8.500-2V4.500C17 4.200 14 4.800 12 6.500zM12 6.500V20"/></svg>
@@ -5912,6 +5960,51 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
     </table>
   </div>
 </section>
+<section id="cmd" data-view="cmd" hidden>
+  <h2 class="sr">Instructions</h2>
+
+  <div class="card slim" id="cmBar">
+    <div class="find">
+      <input
+        type="search"
+        id="cmFind"
+        placeholder="Search"
+        aria-label="Search"
+        autocomplete="off"
+        autocapitalize="off"
+        spellcheck="false"
+        enterkeyhint="search"
+        maxlength="60"
+      />
+      <p class="hint" id="cmSay" role="status"></p>
+    </div>
+  </div>
+
+  <div class="card slim" id="cmPick">
+    <div class="choices sig" role="group" aria-label="Language">
+      <button class="choice" type="button" data-lang="L">LAD</button>
+      <button class="choice" type="button" data-lang="F">FBD</button>
+      <button class="choice" type="button" data-lang="S">SCL</button>
+      <button class="choice" type="button" data-lang="A">STL</button>
+      <button class="choice" type="button" data-lang="B">Blocks</button>
+      <button class="choice" type="button" data-lang="O">OB</button>
+    </div>
+    <div class="seg" role="group" aria-label="Blocks" data-for="lang=B">
+      <button type="button" data-blk="ext">Extended</button>
+      <button type="button" data-blk="tech">Technology</button>
+      <button type="button" data-blk="com">Communication</button>
+    </div>
+    <div class="choices pair" id="cmGroups" role="group" aria-label="Group"></div>
+  </div>
+
+  <div class="card slim" id="cmCard">
+    <ul class="cmdl" id="cmList"></ul>
+    <p class="note" id="cmStl">S7-1200 does not support STL.</p>
+    <p class="note" id="cmG2">“1200, except G2”: the Siemens help does not name this instruction for the S7-1200 G2.</p>
+    <p class="note" id="cmOb85">If the OB of an interrupt is missing, the CPU calls OB 85. If OB 85 is missing too: STOP.</p>
+    <p class="note" id="cmOb12">The S7-1200 has no OB 121 and OB 122: after a programming error or an I/O access error the CPU stays in RUN. For the S7-1200 G2 the help has no separate description of the OBs.</p>
+  </div>
+</section>
 <section id="book" data-view="book" hidden>
   <h2 class="sr">Handbook</h2>
   <div class="tiles">
@@ -6661,6 +6754,21 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
         <p>Table 6-3: ports of the CPUs S7-1500, ET 200 and S7-1200 G2 from V4.2.</p></li>
       <li><b>MODBUS Application Protocol Specification V1.1b3</b><span>Modbus Organization, 26.04.2012, <a href="https://www.modbus.org/file/secure/modbusprotocolspecification.pdf" target="_blank" rel="noopener">modbus.org</a></span>
         <p>4.4: the number starts at 1, the address in the request at 0. Section 6: functions and their limits. Section 7: exception codes.</p></li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>Instructions</h3>
+    <ul class="docs">
+      <li><b>TIA Portal Information System</b><span>STEP 7 online help, version V21.1, 11/2026, in English</span>
+        <p>Basic instructions, Extended instructions, Technology, Communication: the list of instructions and the CPUs that have them. Events and OBs, Organization blocks: when an OB is called and what the CPU does without it.</p></li>
+      <li><b>System Software for S7-300/400, System and Standard Functions</b><span>Reference Manual, 05/2010, A5E02789976-01, <a href="https://support.industry.siemens.com/cs/ww/en/view/44240604" target="_blank" rel="noopener">SIOS 44240604</a></span>
+        <p>OB 65, OB 70 and OB 72.</p></li>
+      <li><b>S7-400H</b><span>System Manual, 11/2025, A5E00267695-AP, <a href="https://support.industry.siemens.com/cs/ww/en/view/109997299" target="_blank" rel="noopener">SIOS 109997299</a></span>
+        <p>Which OBs to load to the CPU always.</p></li>
+      <li><b>S7-1200 Programmable controller</b><span>TIA Portal online help, 12/2026</span>
+        <p>OB 80 at the first and the second excess of the cycle time.</p></li>
+      <li><b>Function blocks to control the SINAMICS with SIMATIC S7 in TIA Portal</b><span>07/2019, <a href="https://support.industry.siemens.com/cs/ww/en/view/109475044" target="_blank" rel="noopener">SIOS 109475044</a></span>
+        <p>SINA_POS, SINA_SPEED, SINA_PARA, SINA_PARA_S, SINA_INFEED.</p></li>
     </ul>
   </div>
   <div class="card">
@@ -7801,7 +7909,7 @@ textarea {
       <button class="switch" id="awake" type="button" role="switch" aria-checked="false" aria-labelledby="awakeT"></button>
     </div>
     <div class="m-item m-line">
-      <span>Commissioning Tool<small>Version 1.52.1 (28.12.2026)</small><small id="updateMsg" role="status"></small></span>
+      <span>Commissioning Tool<small>Version 1.53 (28.12.2026)</small><small id="updateMsg" role="status"></small></span>
       <button class="btn" id="update" type="button" hidden>Check</button>
     </div>
     <div class="m-item">
@@ -8545,7 +8653,9 @@ const SCN = [
 <script>
 /* A menu of tiles and the sections behind it. This block switches them and carries an object and its settings between the calculator and the sandbox */
 window.pidApp = (() => {
-  const VIEWS = 'home tune box ref signal proto types wiring tools codes nets dict diag train scan src book cores prox ex ip'.split(' '),
+  const VIEWS = 'home tune box ref signal proto types wiring tools codes nets dict diag train scan src book cores prox ex ip cmd'.split(
+      ' ',
+    ),
     root = document.documentElement;
   const nice = (x) => {
     const m = 10 ** Math.floor(Math.log10(x)),
@@ -17120,6 +17230,1273 @@ ZV|CU|счёт вверх|count up`.split('\n\n').map((part) => part.split('\n')
     const d = JSON.parse(localStorage.getItem(KEY));
     app.chosen('dict', now, d);
     $('dcFind').value = String(d.find ?? '');
+  } catch (e) {}
+  render();
+}
+/* Instructions of TIA Portal by language and group, and the organization blocks.
+   src/cmd.txt in the language of the page: "@part", "#key, name of a group", then rows: name, languages (L LAD, F FBD, S SCL, A STL), CPUs, text;
+   a row of an OB: number, what the CPU does without it, text, more */
+{
+  const $ = (id) => document.getElementById(id),
+    KEY = 'pid-cmd',
+    app = window.pidApp,
+    now = { lang: 'L', blk: 'ext' },
+    last = {}; /* the group that was open in each list */
+  const LANG = { L: 'LAD', F: 'FBD', S: 'SCL', A: 'STL' },
+    BLOCKS = { ext: 'Extended instructions', tech: 'Technology', com: 'Communication' },
+    WITHOUT = {
+      S: ['bad', 'Without OB: STOP'],
+      R: ['good', 'Without OB: RUN'],
+      85: ['warn', 'Without OB: OB 85'],
+      h: ['warn', 'Without OB: STOP is possible'],
+      m: ['warn', 'Without OB: S7-300 STOP, S7-400 RUN'],
+      v: ['bad', 'Without OB: STOP as of V4.0'],
+    };
+
+  const GROUPS = [];
+  let part = '';
+  for (const line of `@lang
+#op	Operators
+:=	S	342g5	Assignment: the tag on the left, the expression on the right
++=, −=, *=, /=	S	2g5	Combined assignment: a += b is a := a + b
+?=	S	5	Assignment attempt for a reference: NULL when the type differs
+( )	S	342g5	Brackets, evaluated first
+**	S	342g5	Exponentiation
++, −, *, /	S	342g5	Addition, subtraction, multiplication, division
+MOD	S	342g5	Remainder of an integer division
+=, <>	S	342g5	Equal, not equal
+<, >, <=, >=	S	342g5	Less, greater, not greater, not less
+NOT	S	342g5	Inverts a bit or every bit of a word
+AND, &	S	342g5	Logical AND
+XOR	S	342g5	Exclusive OR
+OR	S	342g5	Logical OR, evaluated last
+^	S	5	Dereference: the tag behind a reference
+#bit	Bits
+-| |-	L	342g5	Normally open contact: passes at 1
+-|/|-	L	342g5	Normally closed contact: passes at 0
+-|NOT|-	L	342g5	Inverts the RLO
+-( )-	L	342g5	Coil: writes the RLO to the operand
+-(/)-	L	2g5	Negated coil: writes the inverted RLO
+-(R)-	L	342g5	Resets the operand to 0 at RLO = 1
+-(S)-	L	342g5	Sets the operand to 1 at RLO = 1
+-|P|-	L	342g5	Contact on a rising edge of the operand
+-|N|-	L	342g5	Contact on a falling edge of the operand
+-(P)-	L	2g5	The operand is 1 for one cycle on a rising edge
+-(N)-	L	2g5	The operand is 1 for one cycle on a falling edge
+&	F	342g5	Logical AND
+>=1	F	342g5	Logical OR
+X	F	342g5	Exclusive OR
+-o|	F	342g5	Inverts the RLO
+=	F	342g5	Writes the RLO to the operand
+/=	F	2g5	Writes the inverted RLO
+R	F	342g5	Resets the operand to 0 at RLO = 1
+S	F	342g5	Sets the operand to 1 at RLO = 1
+P	F	342g5	Scans the operand for a rising edge
+N	F	342g5	Scans the operand for a falling edge
+P=	F	2g5	The operand is 1 for one cycle on a rising edge
+N=	F	2g5	The operand is 1 for one cycle on a falling edge
+SET_BF	LF	2g5	Set bit field
+RESET_BF	LF	2g5	Reset bit field
+SR	LF	342g5	Set/reset flip-flop
+RS	LF	342g5	Reset/set flip-flop
+P_TRIG	LF	342g5	Scan RLO for positive signal edge
+N_TRIG	LF	342g5	Scan RLO for negative signal edge
+R_TRIG	LFSA	2g5	Detect positive signal edge
+F_TRIG	LFSA	2g5	Detect negative signal edge
+A	A	345	AND
+AN	A	345	AND with the operand inverted
+O	A	345	OR. Without an operand: OR between groups of AND
+ON	A	345	OR with the operand inverted
+X	A	345	Exclusive OR
+XN	A	345	Exclusive OR with the operand inverted
+A(	A	345	AND with a bracket
+AN(	A	345	AND inverted, with a bracket
+O(	A	345	OR with a bracket
+ON(	A	345	OR inverted, with a bracket
+X(	A	345	Exclusive OR with a bracket
+XN(	A	345	Exclusive OR inverted, with a bracket
+)	A	345	Closes the bracket
+=	A	345	Writes the RLO to the operand
+R	A	345	Resets the operand to 0 at RLO = 1
+S	A	345	Sets the operand to 1 at RLO = 1
+NOT	A	345	Inverts the RLO
+SET	A	345	RLO = 1
+CLR	A	345	RLO = 0
+SAVE	A	345	Saves the RLO in the BR bit
+FN	A	345	Falling edge of the RLO
+FP	A	345	Rising edge of the RLO
+#tim	Timers
+TP	LFSA	342g5	Generate pulse
+TON	LFSA	342g5	Generate on-delay
+TOF	LFSA	342g5	Generate off-delay
+TONR	LFSA	2g5	Time accumulator
+-(TP)-	L	2g5	Coil: starts a pulse
+-(TON)-	L	2g5	Coil: starts an on-delay
+-(TOF)-	L	2g5	Coil: starts an off-delay
+-(TONR)-	L	2g5	Coil: accumulates the time
+-(RT)-	L	2g5	Coil: resets an IEC timer
+-(PT)-	L	2g5	Coil: loads the time setpoint
+TP	F	2g5	Starts a pulse, without the outputs Q and ET
+TON	F	2g5	Starts an on-delay, without Q and ET
+TOF	F	2g5	Starts an off-delay, without Q and ET
+TONR	F	2g5	Accumulates the time, without Q and ET
+RT	F	2g5	Resets an IEC timer
+PT	F	2g5	Loads the time setpoint
+RESET_TIMER	SA	2g5	Reset timer
+PRESET_TIMER	SA	2g5	Load time duration
+S_PULSE	LFS	345	Assign pulse timer parameters and start
+S_PEXT	LFS	345	Assign extended pulse timer parameters and start
+S_ODT	LFS	345	Assign on-delay timer parameters and start
+S_ODTS	LFS	345	Assign retentive on-delay timer parameters and start
+S_OFFDT	LFS	345	Assign off-delay timer parameters and start
+-(SP)	L	345	SIMATIC timer coil: pulse
+-(SE)	L	345	SIMATIC timer coil: extended pulse
+-(SD)	L	345	SIMATIC timer coil: on-delay
+-(SS)	L	345	SIMATIC timer coil: retentive on-delay
+-(SF)	L	345	SIMATIC timer coil: off-delay
+SP	FA	345	Starts a SIMATIC timer: pulse
+SE	FA	345	Starts a SIMATIC timer: extended pulse
+SD	FA	345	Starts a SIMATIC timer: on-delay
+SS	FA	345	Starts a SIMATIC timer: retentive on-delay
+SF	FA	345	Starts a SIMATIC timer: off-delay
+FR T	A	345	Enables the timer to be started again
+L T	A	345	Loads the remaining time as an integer
+LC T	A	345	Loads the remaining time in BCD
+R T	A	345	Resets the timer
+#cnt	Counters
+CTU	LFSA	342g5	Count up
+CTD	LFSA	342g5	Count down
+CTUD	LFSA	342g5	Count up and down
+S_CU	LFS	345	Assign parameters and count up
+S_CD	LFS	345	Assign parameters and count down
+S_CUD	LFS	345	Assign parameters and count up / down
+-(SC)	L	345	Coil: sets the value of a SIMATIC counter
+-(CU)	L	345	Coil: counts up
+-(CD)	L	345	Coil: counts down
+SC	F	345	Sets the value of a SIMATIC counter
+CU	FA	345	Counts up
+CD	FA	345	Counts down
+FR C	A	345	Enables the counter to count again
+L C	A	345	Loads the counter as an integer
+LC C	A	345	Loads the counter in BCD
+R C	A	345	Resets the counter
+S C	A	345	Sets the counter
+#cmp	Comparison
+CMP ==	LF	342g5	Equal
+CMP <>	LF	342g5	Not equal
+CMP >=	LF	342g5	Greater or equal
+CMP <=	LF	342g5	Less or equal
+CMP >	LF	342g5	Greater than
+CMP <	LF	342g5	Less than
+IN_RANGE	LF	2g5	Value within range
+OUT_RANGE	LF	2g5	Value outside range
+-|OK|-	L	2g5	The floating-point number is valid
+-|NOT_OK|-	L	2g5	The floating-point number is not valid (NaN)
+OK	F	2g5	The floating-point number is valid
+NOT_OK	F	2g5	The floating-point number is not valid (NaN)
+CompType	A	5	Compare tag structured data types
+EQ_Type	LFA	2g5	Compare data type for EQUAL with the data type of a tag
+NE_Type	LFA	2g5	Compare data type for UNEQUAL with the data type of a tag
+EQ_ElemType	LFA	2g5	Compare data type of an ARRAY element for EQUAL with the data type of a tag
+NE_ElemType	LFA	2g5	Compare data type of an ARRAY element for UNEQUAL with the data type of a tag
+IS_NULL	LFA	2g5	Check for EQUALS NULL pointer
+NOT_NULL	LFA	2g5	Check for UNEQUALS NULL pointer
+IS_ARRAY	LFSA	2g5	Check for ARRAY
+EQ_TypeOfDB	LFA	2g5	Compare data type of an indirectly addressed DB for EQUAL with a data type
+NE_TypeOfDB	LFA	2g5	Compare data type of an indirectly addressed DB for UNEQUAL with a data type
+TypeOf	S	2g5	Check data type of a VARIANT or ResolvedSymbol tag
+TypeOfElements	S	2g5	Check data type of an ARRAY element of a tag
+TypeOfDB	S	5	Query data type of a DB
+==I <>I >I <I >=I <=I	A	345	Compares integers, 16 bits
+==D <>D >D <D >=D <=D	A	345	Compares integers, 32 bits
+==R <>R >R <R >=R <=R	A	345	Compares floating-point numbers
+#math	Math
+CALCULATE	LF	2g5	Calculate
+ADD	LF	342g5	Add
+SUB	LF	342g5	Subtract
+MUL	LF	342g5	Multiply
+DIV	LF	342g5	Divide
+MOD	LF	342g5	Remainder of an integer division
+NEG	LF	342g5	Create twos complement
+INC	LF	2g5	Adds 1
+DEC	LF	2g5	Subtracts 1
+ABS	LFSA	342g5	Absolute value
+MIN	LFSA	342g5	Get minimum
+MAX	LFSA	342g5	Get maximum
+LIMIT	LFSA	342g5	Set limit value
+SQR	LFSA	342g5	Square
+SQRT	LFSA	342g5	Square root
+LN	LFSA	342g5	Natural logarithm
+EXP	LFSA	342g5	e to the power of the value
+SIN	LFSA	342g5	Sine, the angle in radians
+COS	LFSA	342g5	Cosine, the angle in radians
+TAN	LFSA	342g5	Tangent, the angle in radians
+ASIN	LFSA	342g5	Arcsine, the result in radians
+ACOS	LFSA	342g5	Arccosine, the result in radians
+ATAN	LFSA	342g5	Arctangent, the result in radians
+FRAC	LFS	2g5	Return fraction
+EXPT	LF	2g5	Exponentiate
++I	A	345	Addition, INT
+−I	A	345	Subtraction, INT
+*I	A	345	Multiplication, INT, the result is DINT
+/I	A	345	Division, INT, the remainder is in the high word
++D	A	345	Addition, DINT
+−D	A	345	Subtraction, DINT
+*D	A	345	Multiplication, DINT
+/D	A	345	Division, DINT
++	A	345	Adds a constant
+INC	A	345	Increments the low byte of accumulator 1
+DEC	A	345	Decrements the low byte of accumulator 1
+MOD	A	345	Remainder of a division, DINT
++R	A	345	Addition, REAL
+−R	A	345	Subtraction, REAL
+*R	A	345	Multiplication, REAL
+/R	A	345	Division, REAL
+#move	Move
+MOVE	LF	342g5	Move value
+MOVE	A	5	Move value
+Deserialize	LFSA	2g5	Deserialize
+Serialize	LFSA	2g5	Serialize
+MOVE_BLK	LFSA	2g5	Move block
+MOVE_BLK_VARIANT	LFSA	2g5	Move block
+UMOVE_BLK	LFSA	2g5	Move block uninterruptible
+FILL_BLK	LFSA	2g5	Fill block
+UFILL_BLK	LFSA	2g5	Fill block uninterruptible
+SCATTER	LFSA	2g5	Parse the bit sequence into individual bits
+SCATTER_BLK	LFSA	2g5	Parse elements of an ARRAY of bit sequence into individual bits
+GATHER	LFSA	2g5	Merge individual bits into a bit sequence
+GATHER_BLK	LFSA	2g5	Merge individual bits into multiple elements of an ARRAY of bit sequence
+AssignmentAttempt	LFSA	5	Attempt assignment to a reference
+SWAP	LFS	2g5	Swap
+ReadFromArrayDB	LFSA	5	Read from ARRAYdata block
+WriteToArrayDB	LFSA	5	Write to ARRAY data block
+ReadFromArrayDBL	LFSA	5	Read from ARRAY data block in load memory
+WriteToArrayDBL	LFSA	5	Write to ARRAY data block in load memory
+PEEK	SA	2g5	Read memory address
+PEEK_BOOL	SA	2g5	Read memory bit
+POKE	SA	2g5	Write memory address
+POKE_BOOL	SA	2g5	Write memory bit
+POKE_BLK	SA	2g5	Write memory area
+READ_LITTLE	SA	2g5	Read data in little endian format
+WRITE_LITTLE	SA	2g5	Write data in little endian format
+READ_BIG	SA	2g5	Read data in big endian format
+WRITE_BIG	SA	2g5	Write data in big endian format
+VariantGet	LFSA	2g5	Read out VARIANT tag value
+VariantPut	LFSA	2g5	Write VARIANT tag value
+CountOfElements	LFSA	2g5	Get number of ARRAY elements
+ResolveSymbols	LFSA	5	Resolve several symbols
+MoveToResolvedSymbol	S	5	Write value into resolved symbol
+MoveFromResolvedSymbol	S	5	Read value from resolved symbol
+MoveResolvedSymbolsToBuffer	LFSA	5	Read values from resolved symbols and write them into buffer
+MoveResolvedSymbolsFromBuffer	LFSA	5	Read values from buffer and write them into resolved symbols
+LOWER_BOUND	LFSA	2g5	Read out low ARRAY limit
+UPPER_BOUND	LFSA	2g5	Read out high ARRAY limit
+FieldRead	LF	5	Read field
+FieldWrite	LF	5	Write field
+BLKMOV	LFSA	345	Move block
+UBLKMOV	LFSA	345	Move block uninterruptible
+FILL	LFSA	345	Fill block
+#load	Load, transfer
+L	A	345	Loads into accumulator 1
+T	A	345	Transfers from accumulator 1
+L STW	A	345	Loads the status word
+T STW	A	345	Transfers accumulator 1 to the status word
+LAR1	A	345	AR1 from accumulator 1
+LAR1 <D>	A	345	AR1 from a double word or a pointer
+LAR1 AR2	A	345	AR1 from AR2
+LAR2	A	345	AR2 from accumulator 1
+LAR2 <D>	A	345	AR2 from a double word or a pointer
+CAR	A	345	Swaps AR1 and AR2
+TAR1	A	345	AR1 to accumulator 1
+TAR1 <D>	A	345	AR1 to a double word
+TAR1 AR2	A	345	AR1 to AR2
+TAR2	A	345	AR2 to accumulator 1
+TAR2 <D>	A	345	AR2 to a double word
+#conv	Conversion
+CONVERT	LFS	342g5	Convert value
+ROUND	LFS	342g5	Round numerical value
+CEIL	LFS	342g5	Generate next higher integer from floating-point number
+FLOOR	LFS	342g5	Generate next lower integer from floating-point number
+TRUNC	LFSA	342g5	Cuts off the fraction
+SCALE_X	LFSA	2g5	Scale
+NORM_X	LFSA	2g5	Normalize
+REF	S	5	Create a reference to a tag
+VARIANT_TO_DB_ANY	SA	2g5	Convert VARIANT to DB_ANY
+DB_ANY_TO_VARIANT	SA	2g5	Convert DB_ANY to VARIANT
+SCALE	LFSA	345	Scale
+UNSCALE	LFSA	345	Unscale
+ML_ScanXML	LFSA	2g5	Scan XML document and generate tokens
+ML_get	LFSA	2g5	Access tokens that have already been recognized
+ML_getText	LFSA	2g5	Read out token text
+ML_getKey	LFSA	2g5	Read out token key
+ML_getString	LFSA	2g5	Read out string contents from tokens
+ML_getValue	LFSA	2g5	Read out normalized string value of a token
+ML_getNextLine	LFSA	2g5	Read out complex strings line-by-line
+BTI	A	345	BCD to INT
+ITB	A	345	INT to BCD
+BTD	A	345	BCD to DINT
+ITD	A	345	INT to DINT
+DTB	A	345	DINT to BCD
+DTR	A	345	DINT to REAL
+INVI	A	345	Inverts every bit, 16 bits
+INVD	A	345	Inverts every bit, 32 bits
+NEGI	A	345	Changes the sign, INT
+NEGD	A	345	Changes the sign, DINT
+NEGR	A	345	Changes the sign, REAL
+CAW	A	345	Swaps the bytes of the low word of accumulator 1
+CAD	A	345	Reverses the bytes of accumulator 1
+RND	A	345	REAL to DINT with rounding
+RND+	A	345	REAL to DINT, rounded up
+RND-	A	345	REAL to DINT, rounded down
+#prog	Control
+-(JMP)	L	342g5	Jumps to a label at RLO = 1
+-(JMPN)	L	342g5	Jumps to a label at RLO = 0
+JMP	F	342g5	Jumps to a label at RLO = 1
+JMPN	F	342g5	Jumps to a label at RLO = 0
+LABEL	LF	342g5	Jump label
+JMP_LIST	LF	2g5	Define jump list
+SWITCH	LF	2g5	Jump distributor
+-(RET)	L	342g5	Leaves the block
+RET	F	342g5	Leaves the block
+IF	S	342g5	Run conditionally
+CASE	S	342g5	Create multiway branch
+FOR	S	342g5	Run in counting loop
+WHILE	S	342g5	Run if condition is met
+REPEAT	S	342g5	Run if condition is not met
+CONTINUE	S	342g5	Recheck loop condition
+EXIT	S	342g5	Exit loop immediately
+GOTO	S	342g5	Jump
+RETURN	S	342g5	Exit block
+(* *)	S	342g5	A comment over several lines
+(/* */)	S	342g5	A comment that can be translated
+REGION	S	342g5	Structure program code
+ENDIS_PW	LFSA	2g5	Locking and unlocking passwords of the CPU access levels
+RE_TRIGR	LFSA	342g5	Restart cycle monitoring time
+STP	LFSA	342g5	Exit program
+GET_ERROR	LFSA	2g5	Get error locally
+GET_ERR_ID	LFSA	2g5	Get error ID locally
+INIT_RD	LFSA	5	Initialize all retain data
+WAIT	LFSA	345	Configure time delay
+RUNTIME	LFSA	2g5	Measure program runtime
+COMPRESS	LFSA	4	Compress CPU memory
+PROTECT	LFSA	34	Change protection level
+CiR	LFSA	4	Control CiR process
+-(OPN)	L	34	Opens a global DB
+-(OPNI)	L	34	Opens an instance DB
+OPN	FA	345	Opens a global DB
+OPNI	F	34	Opens an instance DB
+OPNDI	A	345	Opens an instance DB
+JU	A	345	Jumps always
+JC	A	345	Jumps at RLO = 1
+JCN	A	345	Jumps at RLO = 0
+JCB	A	345	Jumps at RLO = 1 and saves the RLO in BR
+JNB	A	345	Jumps at RLO = 0 and saves the RLO in BR
+JBI	A	345	Jumps at BR = 1
+JNBI	A	345	Jumps at BR = 0
+JO	A	345	Jumps on an overflow (OV = 1)
+JOS	A	345	Jumps after a stored overflow (OS = 1)
+JZ	A	345	Jumps when the result is 0
+JN	A	345	Jumps when the result is not 0
+JP	A	345	Jumps when the result is above 0
+JM	A	345	Jumps when the result is below 0
+JPZ	A	345	Jumps when the result is 0 or above
+JMZ	A	345	Jumps when the result is 0 or below
+JUO	A	345	Jumps when the result is not valid
+JL	A	345	Jumps to one of the labels by its number
+LOOP	A	345	Loop: subtracts 1 and jumps until 0
+CDB	A	345	Swaps the registers DB and DI
+L DBLG	A	345	Loads the length of the open global DB
+L DBNO	A	345	Loads the number of the open global DB
+L DILG	A	345	Loads the length of the open instance DB
+L DINO	A	345	Loads the number of the open instance DB
+CALL	A	345	Calls a block with parameters
+CC	A	345	Calls a block at RLO = 1, without parameters
+UC	A	345	Calls a block always, without parameters
+BE	A	345	End of the block
+BEC	A	345	Leaves the block at RLO = 1
+BEU	A	345	Leaves the block always
+#word	Words
+AND	LF	342g5	AND logic operation
+OR	LF	342g5	OR logic operation
+XOR	LF	342g5	EXCLUSIVE OR logic operation
+INVERT	LF	342g5	Create ones complement
+DECO	LFSA	342g5	Decode
+ENCO	LFSA	342g5	Encode
+SEL	LFSA	342g5	Select
+MUX	LF	2g5	Selects one of several values by its number
+MUX	S	342g5	Selects one of several values by its number
+DEMUX	LFS	2g5	Demultiplex
+AW	A	345	AND bit by bit, word
+OW	A	345	OR bit by bit, word
+XOW	A	345	Exclusive OR bit by bit, word
+AD	A	345	AND bit by bit, double word
+OD	A	345	OR bit by bit, double word
+XOD	A	345	Exclusive OR bit by bit, double word
+#shift	Shift
+SHR	LFS	342g5	Shift right
+SHL	LFS	342g5	Shift left
+ROR	LFS	342g5	Rotate right
+ROL	LFS	342g5	Rotate left
+SSI	A	345	Shifts right with the sign, INT
+SSD	A	345	Shifts right with the sign, DINT
+SLW	A	345	Shifts left, word
+SRW	A	345	Shifts right, word
+SLD	A	345	Shifts left, double word
+SRD	A	345	Shifts right, double word
+RLD	A	345	Rotates left, double word
+RRD	A	345	Rotates right, double word
+RLDA	A	345	Rotates left by one bit through CC 1
+RRDA	A	345	Rotates right by one bit through CC 1
+#accu	Accumulators
+TAK	A	345	Swaps accumulators 1 and 2
+PUSH	A	345	Shifts the accumulators up
+POP	A	345	Shifts the accumulators down
+ENT	A	34	Shifts accumulators 2 and 3 to 3 and 4
+LEAVE	A	34	Shifts accumulators 3 and 4 to 2 and 3
++AR1	A	345	Adds to AR1
++AR2	A	345	Adds to AR2
+BLD	A	345	A display line, does nothing
+NOP 0	A	345	Null instruction
+NOP 1	A	345	Null instruction
+#add	Legacy
+DRUM	LFSA	345	Implement sequencer
+DCAT	LFSA	345	Discrete control-timer alarm
+MCAT	LFSA	345	Motor control-timer alarm
+IMC	LFSA	345	Compare input bits with the bits of a mask
+SMC	LFSA	345	Compare scan matrix
+LEAD_LAG	LFSA	345	Lead and lag algorithm
+SEG	LFSA	345	Create bit pattern for seven-segment display
+BCDCPL	LFSA	345	Create tens complement
+BITSUM	LFSA	345	Count number of set bits
+SET	LFSA	34	Sets an area of bits to 1
+SETP	LFSA	4	Sets an area of bits to 1 in the I/O and in the output image
+SETI	LFSA	34	Sets whole bytes of the I/O to 1
+RESET	LFSA	34	Resets an area of bits to 0
+RESETP	LFSA	4	Resets an area of bits to 0 in the I/O and in the output image
+RESETI	LFSA	34	Resets whole bytes of the I/O to 0
+REPL_VAL	LFSA	34	Enter substitute value
+DRUM_X	LFSA	34	Implement sequencer
+TONR_X	LFSA	34	Time accumulator
+WSR	LFSA	34	Save data to shift register
+SHRB	LFSA	34	Shift bit to shift register
+-| |- (BR, OV…)	L	34	Contact of a status bit
+-|/|- (BR, OV…)	L	34	Negated contact of a status bit
+BR, OV, OS, UO, ==0…	F	34	Scans a status bit
+-(CALL)	L	34	Calls an FC without parameters
+CALL	F	34	Calls an FC without parameters
+-(SAVE)	L	34	Saves the RLO in the BR bit
+SAVE	F	34	Saves the RLO in the BR bit
+-(MCR<)	L	34	Opens an MCR area
+-(MCR>)	L	34	Closes an MCR area
+-(MCRA)	L	34	Enables the MCR
+-(MCRD)	L	34	Disables the MCR
+MCR<	F	34	Opens an MCR area
+MCR>	F	34	Closes an MCR area
+MCRA	FA	34	Enables the MCR
+MCRD	FA	34	Disables the MCR
+MCR(	A	34	Opens an MCR area
+)MCR	A	34	Closes an MCR area
+@ext
+#time	Time
+T_COMP		34g5	Compare time tags
+T_CONV		3425	Convert times and extract
+T_ADD		342g5	Add times
+T_SUB		342g5	Subtract times
+T_DIFF		342g5	Time difference
+T_COMBINE		34g5	Combine times
+WR_SYS_T		342g5	Set time-of-day
+RD_SYS_T		342g5	Read time-of-day
+RD_LOC_T		2g5	Read local time
+WR_LOC_T		2g5	Write local time
+SET_TIMEZONE		2g5	Set time zone
+SNC_RTCB		345	Synchronize slave clocks
+TIME_TCK		34g5	Read time counter
+RTM		342g5	Runtime meters
+SET_CLKS		4	Set time-of-day and time-of-day status
+SET_RTM		34	Set runtime meters
+CTRL_RTM		34	Start and stop runtime meters
+READ_RTM		34	Read runtime meters
+LOC_TIME		4	Query time-of-day status and local time
+BT_LT		34	Calculate local time from base time
+LT_BT		34	Calculate base time from local time
+S_LTINT		34	Set time-of-day interrupt using local time
+SET_SW		34	Set daylight saving time/standard time without time-of-day status
+SET_SW_S		34	Set daylight saving time/standard time with time-of-day status
+TIMESTMP		34	Transfer time-stamped alarms
+WS_RULES		34	Rule DB for converting the base time to local time
+#str	Strings
+S_MOVE		2g5	Move character string
+S_COMP		34g5	Compare character strings
+S_CONV		342g5	Convert character string
+STRG_VAL		2g5	Convert character string to numerical value
+VAL_STRG		2g5	Convert numerical value to character string
+Strg_TO_Chars		2g5	Convert character string to Array of CHAR
+Chars_TO_Strg		2g5	Convert Array of CHAR to character string
+MAX_LEN		2g5	Determine the length of a character string
+JOIN		2g5	Joining multiple character strings
+SPLIT		2g5	Splitting a character array into multiple character strings
+ATH		342g5	Convert ASCII string to hexadecimal number
+HTA		342g5	Convert hexadecimal number to ASCII string
+LEN		342g5	Determine the length of a character string
+CONCAT		342g5	Combine character strings
+LEFT		342g5	Read the left character of a character string
+RIGHT		342g5	Read the right characters of a character string
+MID		342g5	Read middle characters of a character string
+DELETE		342g5	Delete characters in a character string
+INSERT		342g5	Insert characters in a character string
+REPLACE		342g5	Replace characters in a character string
+FIND		342g5	Find characters in a character string
+GetSymbolName		2g5	Read out a tag on the input parameter
+GetInstanceName		2g5	Read out name of the read instance
+GetInstancePath		2g5	Query composite global name of the block instance
+GetBlockName		2g5	Read out name of the block
+GetSymbolForReference		g5	Determine name of an indirectly addressed object
+#io	I/O
+UPDAT_PI		34g5	Update the process image inputs
+UPDAT_PO		34g5	Update the process image outputs
+SYNC_PI		34g5	Synchronize the process image inputs
+SYNC_PO		34g5	Synchronize the process image outputs
+RDREC		342g5	Read data record
+WRREC		342g5	Write data record
+GETIO		342g5	Read all inputs of a submodule
+SETIO		342g5	Write all outputs of a submodule
+GETIO_PART		342g5	Read inputs of a submodule
+SETIO_PART		342g5	Write outputs of a submodule
+RALRM		342g5	Receive interrupt
+D_ACT_DP		342g5	Activate/deactivate DP slaves
+ReconfigIOSystem		2g5	Reconfigure IO system
+InitIOSystemSync		5	Define type of synchronization between PROFINET IRT interfaces
+StartIOSystemSync		5	Start manual synchronization of PROFINET IRT interfaces
+GetIOSystemSync		5	Determine status information for synchronization between PROFINET interfaces
+GetPNWorkingClock		5	Determine synchronization cycle of an isochronous PROFINET interface
+RD_REC		345	Read data record from I/O
+WR_REC		345	Write data record to I/O
+DPRD_DAT		342g5	Read consistent data of a DP standard slave
+DPWR_DAT		342g5	Write consistent data of a DP standard slave
+RCVREC		342g5	Receive data record
+PRVREC		342g5	Make data record available
+DPSYC_FR		345	Synchronize DP slaves / Freeze inputs
+DPNRM_DG		3425	Read diagnostics data from a DP slave
+DP_TOPOL		345	Determine topology for DP master system
+ASI_CTRL		345	Control AS-i master behavior
+ASi_3422		34	Control AS-i master behavior
+SALRM		34	Send interrupt
+DP_PRAL		34	Trigger hardware interrupt from DP standard slave
+SET_ADDR		3	Setting network address as own iSlave
+RD_DPAR		34g5	Read module data record
+RD_DPARA		3g5	Read module data record asynchronously
+RD_DPARM		4g5	Read data record from configured system data
+WR_DPARM		34g5	Transfer data record
+PARM_MOD		34	Transfer module data records
+WR_PARM		34	Write module data record
+#pe	PROFIenergy
+PE_START_END		34g5	Start and exit energy-saving mode
+PE_CMD		34g5	Start and exit energy-saving mode / Read out status information
+PE_DS3_Write_ET200S		34g5	Set power module switching behavior
+PE_WOL		342g5	Starting and stopping energy-saving mode via WakeOnLan
+PE_I_DEV		32g5	Control PROFIenergy commands in the I-Device
+PE_Error_RSP		32g5	Generate negative answer to command
+PE_Start_RSP		32g5	Generate answer to command at start of pause
+PE_End_RSP		32g5	Generate answer to command at end of pause
+PE_List_Modes_RSP		32g5	Generate queried energy savings modes as answer
+PE_Get_Mode_RSP		32g5	Generate queried energy data as answer
+PE_PEM_Status_RSP		32g5	Generate PEM status as answer
+PE_Identify_RSP		32g5	Generate supported PROFIenergy commands as answer
+PE_Measurement_List_RSP		32g5	Generate list of supported measured values as answer
+PE_Measurement_Value_RSP		32g5	Generate queried measured values as answer
+#irq	Interrupts
+ATTACH		2g5	Attach an OB to an interrupt event
+DETACH		2g5	Detach an OB from an interrupt event
+SET_CINT		2g5	Set cyclic interrupt parameters
+QRY_CINT		2g5	Query cyclic interrupt parameters
+SET_TINT		34g5	Set time-of-day interrupt
+SET_TINTL		2g5	Set time-of-day interrupt
+CAN_TINT		342g5	Cancel time-of-day interrupt
+ACT_TINT		342g5	Enable time-of-day interrupt
+QRY_TINT		342g5	Query status of time-of-day interrupt
+SRT_DINT		342g5	Start time-delay interrupt
+CAN_DINT		342g5	Cancel time-delay interrupt
+QRY_DINT		342g5	Query time-delay interrupt status
+MSK_FLT		34g5	Mask synchronous error events
+DMSK_FLT		34g5	Unmask synchronous error events
+READ_ERR		34g5	Read out event status register
+DIS_IRT		34g5	Disable interrupt event
+EN_IRT		34g5	Enable interrupt event
+DIS_AIRT		342g5	Delay execution of higher priority interrupts and asynchronous error events
+EN_AIRT		342g5	Enable execution of higher priority interrupts and asynchronous error events
+MP_ALM		4	Multicomputing interrupt
+#alm	Alarms
+Program_Alarm		g5	Generate program alarm with associated values
+Get_AlarmState		g5	Output alarm status
+Gen_UsrMsg		2g5	Generate user diagnostic alarms
+Get_Alarm		g5	Read pending alarm
+Ack_Alarms		g5	Acknowledge alarms
+Get_AlarmResources		g5	Determine the number of available alarm instances
+Program_Alarm_Eventstate		g5	Generate program alarm with associated values (EventState, AlarmClass and AlarmState)
+GetTextlistEntry		2g5	Providing text lists
+GetGraphElementText		2g5	Accessing texts of GRAPH elements
+NOTIFY_8P		4	Report up to eight signal changes
+ALARM_8		4	Create PLC alarms without associated values for eight signals
+ALARM_8P		4	Create PLC alarms with associated values for eight signals
+NOTIFY		4	Report a signal change
+ALARM		4	Create PLC alarms with acknowledgement display
+ALARM_S		34	Generate alarm message
+ALARM_SQ		34	Generate alarm message with acknowledgement
+ALARM_D		34	Create permanently acknowledged PLC alarms
+ALARM_DQ		34	Create acknowledgeable PLC alarms
+ALARM_SC		34	Determine acknowledgement status of the last ALARM_SQ incoming alarm
+WR_USMSG		34	Write a user diagnostics event to the diagnostic buffer
+AR_SEND		4	Send archive data
+EN_MSG		4	Enable PLC alarms
+DIS_MSG		4	Disable PLC alarms
+READ_SI		34	Read out dynamically assigned system resources
+DEL_SI		34	Delete dynamically assigned system resources
+#diag	Diagnostics
+RD_SINFO		34g5	Read current OB start information
+RT_INFO		g5	Read out runtime statistics
+LED		2g5	Read LED status
+Get_IM_Data		2g5	Reading identification and maintenance data
+GET_NAME		2g5	Read out name of an IO device or a DP slave
+GetStationInfo		2g5	Read information of an IO device
+GetChecksum		2g5	Read out checksum
+GetSMCinfo		2g5	Reading out information about the SIMATIC memory card
+GetClockStatus		g5	Read out status of the CPU clock
+DeviceStates		2g5	Read module status information in an IO system
+ModuleStates		2g5	Read module status information of a module
+GEN_DIAG		g5	Generate diagnostics information
+GET_DIAG		2g5	Read diagnostic information
+Profiling		g5	Starting or stopping profiling with selected configuration
+RDSYSST		34	Read system status list
+OB_RT		4	Determine OB program runtime
+C_DIAG		4	Determine current connection status
+#rec	Recipes, logs
+CTRL_PWM		2	Pulse-width modulation
+CTRL_PTO		2	Output a pulse sequence with a preset frequency
+RecipeExport		2g5	Exporting recipes
+RecipeImport		2g5	Importing recipes
+DataLogCreate		2g5	Create data log
+DataLogOpen		2g5	Open data log
+DataLogClear		2g5	Empty data log
+DataLogWrite		2g5	Write data log
+DataLogClose		2g5	Close data log
+DataLogDelete		2g5	Delete data log
+DataLogNewFile		2g5	Data log in new file
+FileReadC		2g5	Read file from Memory Card
+FileWriteC		2g5	Write file on the memory card
+FileDelete		g5	Delete file on the memory card
+#db	DB, addresses
+CREATE_DB		2g5	Create data block
+READ_DBL		342g5	Read from data block in the load memory
+WRIT_DBL		342g5	Write to data block in the load memory
+ATTR_DB		2g5	Read data block attribute
+DELETE_DB		2g5	Delete data block
+DEL_DB		34	Delete data block
+CREAT_DB		34	Create data block
+CREA_DB		34	Create data block / retentive
+CREA_DBL		34	Create data block in the load memory
+TEST_DB		34	Test data block
+GEO2LOG		2g5	Determine hardware identifier from slot
+LOG2GEO		2g5	Determine slot from hardware identifier
+LOG2MOD		g5	Determine the hardware identifier from addressing of STEP 7 V5.5 SPx
+IO2MOD		2g5	Determine hardware identifier from an IO address
+RD_ADDR		2g5	Determine IO addresses from the hardware identifier
+GEO_LOG		345	Determine hardware identifier from slot
+LOG_GEO		345	Determine slot from hardware identifier
+RD_LGADR		345	Determine IO addresses from the hardware identifier
+GADR_LGC		345	Determine hardware identifier from slot and offset in the user data address area
+LGC_GADR		345	Determine slot from hardware identifier
+#tab	Tables
+ATT		34	Add value to table
+FIFO		34	Output first value of the table
+TBL_FIND		34	Find value in table
+LIFO		34	Output last value in the table
+TBL		34	Execute table instruction
+TBL_WRD		34	Copy value from table
+WRD_TBL		34	Link value logically with table element and save
+DEV		34	Calculate standard deviation
+CDT		34	Correlated data tables
+TBL_TBL		34	Link tables
+PACK		34	Collect/distribute table data
+#etc	Other
+TryLockMutex		2g5	Lock mutex for the current thread, if possible
+LockMutex		2g5	Lock mutex for the current thread, as soon as this is possible
+UnlockMutex		2g5	Remove lock from a mutex
+GetMutexInfo		2g5	Read mutex information
+ListLockedMutexes		2g5	List locked mutexes
+Random		5	Generate random number
+SHA2		5	Form hash value using SHA2
+Encrypt		5	Encrypt user data
+Decrypt		5	Decrypt user data
+RH_CTRL		5	Influencing sequences in R/H systems
+RH_GetPrimaryID		5	Determining the redundancy ID of the primary CPU
+ACK_FCT_WARN		2g5	Acknowledge warning message for exceeding the F-cycle time
+RIB_INIT		5	Initialize symbols for the provided and used DBs
+RIB_CONNECT		5	Connect to RIB
+RIB_READ		5	Read data from Linux applications
+RIB_WRITE		5	Transfer data to Linux applications
+RIB_DISCONNECT		5	Disconnect from RIB
+@com
+#s7	S7
+GET		342g5	Read data from a remote CPU
+PUT		342g5	Write data to a remote CPU
+USEND		34g5	Send data uncoordinated
+URCV		34g5	Receive data uncoordinated
+BSEND		34g5	Send data in segments
+BRCV		34g5	Receive data in segments
+C_CNTRL		3	Query connection status
+CONTROL		4	Determine connection status for the instance of an instruction
+GET_S		3	Read data from a remote CPU
+PUT_S		3	Write data to a remote CPU
+USEND_S		3	Send data uncoordinated
+URCV_S		3	Receive data uncoordinated
+PRINT		4	Send data to printer
+START		4	Execute a warm restart or cold restart on a remote device
+STOP		4	Change a remote device to STOP mode
+RESUME		4	Initiate a hot restart on a remote device
+STATUS		4	Query the status of a remote partner
+USTATUS		4	Uncoordinated receiving of remote device status
+X_SEND		34	Send data to a communication partner outside the local S7 station
+X_RCV		34	Receive data from a communication partner outside the local S7 station
+X_GET		34	Read data from a communication partner outside the local S7 station
+X_PUT		34	Write data to a communication partner outside the local S7 station
+X_ABORT		34	Abort an existing connection to a communication partner outside the local S7 station
+I_GET		34	Read data from a communication partner within the local S7 station
+I_PUT		34	Write data to a communication partner within the local S7 station
+I_ABORT		34	Abort an existing connection to a communication partner within the local S7 station
+#tcp	TCP, UDP
+TSEND_C		2g5	Establishing a connection and sending data
+TRCV_C		2g5	Establishing a connection and receiving data
+TMAIL_C		2g5	Transfer email
+CommConfig		g5	Reading and changing communication parameters
+TCON		342g5	Establishing a communication connection
+TDISCON		342g5	Terminate communication connection
+TSEND		342g5	Send data via communication connection
+TRCV		342g5	Receive data via communication connection
+TUSEND		342g5	Sending data
+TURCV		342g5	Receiving data
+T_RESET		2g5	Resetting the connection
+T_DIAG		2g5	Checking the connection
+T_CONFIG		2g5	Configure interface
+TCONSettings		2g5	Preparing and installing the communication connection
+IP_CONF		34	Change IP configuration parameters
+FW_TCP		34	Swap data using FETCH and WRITE via TCP
+FW_IOT		34	Swap data using FETCH and WRITE via ISO-on-TCP
+WWW		342g5	Synchronizing user pages
+#opc	OPC UA
+OPC_UA_ReadList_C		g5	Set up session and read tags
+OPC_UA_WriteList_C		g5	Set up session and write tags
+OPC_UA_MethodCall_C		g5	Set up session and call method
+OPC_UA_Connect		g5	Create connection
+OPC_UA_NamespaceGetIndexList		g5	Read namespace indexes
+OPC_UA_NodeGetHandleList		g5	Get handles for read and write access
+OPC_UA_TranslatePathList		g5	Determine current NodeIds
+OPC_UA_ReadList		g5	Reading tags
+OPC_UA_WriteList		g5	Write tags
+OPC_UA_NodeReleaseHandleList		g5	Release handles for read and write access
+OPC_UA_Disconnect		g5	Close the connection
+OPC_UA_ConnectionGetStatus		g5	Read connection status
+OPC_UA_MethodGetHandleList		g5	Get handles for method calls
+OPC_UA_MethodCall		g5	Call method
+OPC_UA_MethodReleaseHandleList		g5	Release handles for method calls
+OPC_UA_ServerMethodPre		2g5	Preparing the server method call
+OPC_UA_ServerMethodPost		2g5	Post preparation of the server method call
+#mb	Modbus
+MB_CLIENT		2g5	Communicating via PROFINET as a Modbus TCP client
+MB_SERVER		2g5	Communicating via PROFINET as a Modbus TCP server
+MB_RED_CLIENT		25	Redundant communication over PROFINET as MODBUS-TCP client
+MB_RED_SERVER		25	Communicating via PROFINET as a MODBUS TCP server
+Modbus_Comm_Load		342g5	Configure communication module for Modbus
+Modbus_Master		342g5	Communicate as Modbus master
+Modbus_Slave		342g5	Communicate as Modbus slave
+MB_COMM_LOAD		2	Configure port on the PtP module for Modbus RTU
+MB_MASTER		2	Communicate via the PtP port as Modbus master
+MB_SLAVE		2	Communicate via the PtP port as Modbus slave
+MODBUSPN		34	Communicating as Modbus/TCP client or Modbus/TCP server
+MODBUSCP		34	Communicate as Modbus/TCP client or Modbus/TCP server
+MODB_341		34	Modbus slave instruction for CP 341
+MODB_441		34	Modbus slave instruction for CP 441
+S_MODB		34	Modbus slave instruction for ET 200S 1SI
+#ptp	RS-485, RS-232
+Port_Config		2g5	Configure PtP communication port
+Send_Config		2g5	Configure PtP sender
+Receive_Config		2g5	Configure PtP recipient
+P3964_Config		2g5	Configuring the 3964(R) protocol
+Send_P2P		2g5	Sending data
+Receive_P2P		2g5	Receiving data
+Receive_Reset		2g5	Clear receive buffer
+Signal_Get		2g5	Read status
+Signal_Set		2g5	Set accompanying signals
+Get_Features		2g5	Get extended functions
+Set_Features		2g5	Set extended functions
+PORT_CFG		2	Configure communication parameters dynamically
+SEND_CFG		2	Configure serial transmission parameters dynamically
+RCV_CFG		2	Configure serial receive parameters dynamically
+SEND_PTP		342	Transmit send buffer data
+RCV_PTP		342	Enable receive messages
+RCV_RST		2	Delete receive buffer
+SGN_GET		2	Query RS-232 signals
+SGN_SET		2	Set RS-232 signals
+USS_Port_Scan / USS_Port_Scan_31		342g5	Communication by means of a USS network
+USS_Drive_Control / USS_Drive_Control_31		342g5	Preparing and displaying data for the drive
+USS_Read_Param / USS_Read_Param_31		342g5	Read data from drive
+USS_Write_Param / USS_Write_Param_31		342g5	Change data in drive
+USS_PORT		2	Edit communication via USS network
+USS_DRIVE		2	Swap data with drive
+USS_RPM		2	Readout parameters from the drive
+USS_WPM		2	Change parameters in the drive
+RES_RCVB		34	Reset receive buffer (ASCII, 3964(R))
+SEND_RK		34	Send data (RK 512)
+FETCH_RK		34	Fetch data (RK 512)
+SERVE_RK		34	Receive and provide data (RK 512)
+V24_STAT_441		34	Reading accompanying signals from the RS232C interface
+V24_SET_441		34	Writing accompanying signals to the RS232C interface
+SEND_440		34	Sending Data
+RECV_440		34	Receiving data
+RES_RECV		34	Delete receive buffer
+P_SND_RK		34	Fetching or sending data
+P_RCV_RK		34	Receive data or Provide data
+P_PRT341		34	Print message text with up to 4 variables
+V24_STAT_340 / V24_STAT		34	Reading accompanying signals from the RS232C interface
+V24_SET_340 / V24_SET		34	Writing accompanying signals to the RS232C interface
+P_SEND		34	Sending Data
+P_RCV		34	Receiving data
+P_PRINT		34	Print message text with up to 4 variables
+P_RESET		34	Delete receive buffer
+S_VSTAT		34	Read accompanying signals at the RS 232C interface
+S_VSET		34	Write accompanying signals at the RS 232C interface
+S_XON		34	Assign parameters for XON/XOFF data flow control
+S_RTS		34	Assign parameters for RTS/CTS data flow control
+S_V24		34	Assign parameters for data flow control using automatic operation of the RS 232C accompanying signals
+S_RCV		34	Receiving data
+S_SEND		34	Sending Data
+S_USST		34	Send data to a USS slave
+S_USSR		34	Receive data from a USS slave
+S_USSI		34	Initialize USS
+#cp	CP, TeleService
+AG_SEND		34	Sends data through a CP
+AG_RECV		34	Receives data through a CP
+AG_LSEND		34	S7-400: sends a long block through a CP
+AG_LRECV		34	S7-400: receives a long block through a CP
+AG_SSEND		4	S7-400: fast sending through a CP
+AG_SRECV		4	S7-400: fast receiving through a CP
+AG_LOCK		34	Locks the partner's FETCH and WRITE
+AG_UNLOCK		34	Unlocks the partner's FETCH and WRITE
+AG_CNTEX		34	Checks a connection, ping
+AG_CNTRL		34	Diagnoses and resets the connections of a CP
+PNIO_SEND		3	A CP as a PROFINET controller or device: sends data
+PNIO_RECV		3	A CP as a PROFINET controller or device: receives data
+PNIO_RW_REC		3	Reads or writes a data record through a CP
+PNIO_Alarm		3	Receives a PROFINET interrupt through a CP
+IP_CONFIG		34	Configures the IP and the connections of a CP from the program
+FTP_CMD		345	FTP commands
+LOGICAL_TRIGGER		3	Logical trigger for the CP ERPC
+DP_SEND		3	CP 342-5: sends DP data
+DP_RECV		3	CP 342-5: receives DP data
+DP_DIAG		3	CP 342-5: DP diagnostics
+DP_CTRL		3	CP 342-5: DP commands, SYNC and FREEZE
+PG_DIAL		34	Establish remote connection to programming device/PC
+AS_DIAL		34	Establish remote connection to AS
+SMS_SEND		34	Send text (SMS) message
+AS_MAIL		34	Transfer email
+TM_MAIL		2	Transfer email
+PN_IN		34	Update the inputs of the user program interface
+PN_OUT		34	Update the outputs of the user program interface
+PN_DP		34	Update DP interconnections
+PE_START_END_CP		3	PROFIenergy through a CP: starts or ends a pause
+PE_CMD_CP		3	PROFIenergy through a CP: sends a command
+PE_I_DEV_CP		3	PROFIenergy through a CP: answers the commands in the IO device
+PE_DS3_WRITE_ET200S_CP		3	PROFIenergy through a CP: sets the slots of the ET 200S
+@tech
+#pid	PID
+PID_Compact		2g5	PID controller with tuning, analog or pulsed output
+PID_3Step		2g5	PID controller for a valve with open and close signals
+PID_Temp		2g5	PID controller for temperature, heating and cooling
+CONT_C		345	PID controller with a continuous output
+CONT_S		345	PI controller for a valve with open and close signals
+PULSEGEN		345	Pulses from the continuous output of a controller
+TCONT_CP		345	Temperature controller with a pulsed output and tuning
+TCONT_S		345	Temperature controller for a valve with open and close signals
+Polyline		2g5	Characteristic curve through points
+SplitRange		2g5	Splits the output of a controller between two valves
+RampFunction		2g5	Limits the rate of change of a signal
+RampSoak		2g5	Setpoint profile over time
+Filter_PT1		2g5	First-order filter
+Filter_PT2		2g5	Second-order filter
+Filter_DT1		2g5	Derivative element with a filter
+Filter_Universal		g5	Filter with a choice of the type
+CONT_C_SF		34	CONT_C inside a CPU 300C
+CONT_S_SF		34	CONT_S inside a CPU 300C
+PULSEGEN_SF		34	PULSEGEN inside a CPU 300C
+PID_CP		34	Standard PID Control: continuous and pulsed controller
+PID_ES		34	Standard PID Control: controller for a valve with open and close signals
+LP_SCHED		34	Standard PID Control: calls many controllers in turn
+TUN_EC		34	PID Self Tuner: tunes a continuous controller
+TUN_ES		34	PID Self Tuner: tunes a step controller
+#mpid	Modular PID
+A_DEAD_B		34	Adaptive dead band
+CRP_IN		34	Analog input code to REAL
+CPR_OUT		34	REAL to the analog output code
+DEAD_T		34	Dead time
+DEADBAND		34	Dead band
+DIF		34	Derivative element
+ERR_MON		34	Monitors the control deviation
+INTEG		34	Integrator
+LAG1ST		34	First-order lag
+LAG2ND		34	Second-order lag
+LIMALARM		34	Four limits of a signal
+LIMITER		34	Limits a signal
+LMNGEN_C		34	Output of a continuous controller
+LMNGEN_S		34	Output of a step controller
+NONLIN		34	Characteristic curve through points
+NORM		34	Linear scaling of a signal
+OVERRIDE		34	Selects the greater or the lesser of two outputs
+PARA_CTL		34	Switches the set of parameters
+PID		34	PID algorithm
+PULSEGEN_M		34	Pulses from a continuous output
+RMP_SOAK		34	Setpoint profile over time
+ROC_LIM		34	Limits the rate of change of a signal
+SCALE_M		34	Scaling
+SP_GEN		34	Setpoint by the buttons up and down
+SPLT_RAN		34	Splits the output into ranges
+SWITCH		34	Selects one of the analog signals
+LP_SCHED_M		34	Calls many controllers in turn
+PID_FM		34	FM 355: controls the controller
+FUZ_355		34	FM 355: tunes the fuzzy temperature controller
+FORCE355		34	FM 355: forces the inputs
+READ_355		34	FM 355: reads the inputs
+CH_DIAG		34	FM 355: diagnostics of a channel
+PID_PAR		34	FM 355: changes the parameters
+CJ_T_PAR		34	FM 355: temperature of the cold junction
+PID_FM_455		34	FM 455: controls the controller
+FUZ_455		34	FM 455: tunes the fuzzy temperature controller
+FORCE455		34	FM 455: forces the inputs
+READ_455		34	FM 455: reads the inputs
+CH_DIAG_455		34	FM 455: diagnostics of a channel
+PID_PAR_455		34	FM 455: changes the parameters
+CJ_T_PAR_455		34	FM 455: temperature of the cold junction
+FMT_PID		34	FM 355-2: controls the controller
+FMT_PAR		34	FM 355-2: changes the parameters
+FMT_CJ_T		34	FM 355-2: temperature of the cold junction
+FMT_DS1		34	FM 355-2: diagnostics
+FMT_TUN		34	FM 355-2: tuning
+FMT_PV		34	FM 355-2: process values
+LP_ZONE		34	FM 455: calls the zones in turn
+ADM_ZONE		34	FM 455: controls a group of zones
+ZONE		34	FM 455: controller of a heating and cooling zone
+#ax	Axes
+MC_Power		2g5	Enables or disables an axis
+MC_Reset		2g5	Acknowledges an error of an axis
+MC_Home		2g5	Finds or sets the home position
+MC_Halt		2g5	Stops an axis
+MC_MoveAbsolute		2g5	Moves to a position
+MC_MoveRelative		2g5	Moves by a distance
+MC_MoveVelocity		2g5	Moves at a velocity
+MC_MoveJog		2g5	Moves while a button is held
+MC_Stop		g5	Stops an axis and takes no new jobs
+MC_CommandTable		2	Runs a table of motions
+MC_ChangeDynamic		2	Changes the acceleration, the deceleration and the jerk
+MC_WriteParam		2	Writes a parameter of an axis
+MC_ReadParam		2	Reads a parameter of an axis
+MC_Power_PTO		g	PTO axis: enables or disables an axis
+MC_Reset_PTO		g	PTO axis: acknowledges an error of an axis
+MC_Home_PTO		g	PTO axis: finds or sets the home position
+MC_Halt_PTO		g	PTO axis: stops an axis
+MC_MoveAbsolute_PTO		g	PTO axis: moves to a position
+MC_MoveRelative_PTO		g	PTO axis: moves by a distance
+MC_MoveVelocity_PTO		g	PTO axis: moves at a velocity
+MC_MoveJog_PTO		g	PTO axis: moves while a button is held
+MC_ChangeDynamic_PTO		g	PTO axis: changes the dynamic settings
+MC_ReadParam_PTO		g	PTO axis: reads a parameter of an axis
+MC_WriteParam_PTO		g	PTO axis: writes a parameter of an axis
+MC_WriteParameter		5	Writes a parameter of an axis
+MC_PositionProfile		5	Moves along a position profile
+MC_MoveSuperimposed		5	Adds a motion to the current one
+MC_HaltSuperimposed		5	Stops the added motion
+MC_SetSensor		5	Switches the encoder
+MC_SetAxisSTW		5	Controls the bits of control words 1 and 2
+MC_SaveAbsoluteEncoderData		5	Saves the encoder adjustment for a device replacement
+MC_MotionInVelocity		5	Sets the velocity setpoint in every cycle
+MC_MotionInPosition		5	Sets the position setpoint in every cycle
+MC_MotionInSuperimposed		5	Sets the setpoint of the added motion
+MC_MotionInSuperimposedAxes		5	Takes the added motion from another axis
+MC_TorqueAdditive		5	Sets an additive torque
+MC_TorqueRange		5	Sets the high and the low torque limit
+MC_TorqueLimiting		5	Limits the torque, detects a fixed stop
+MC_MeasuringInput		5	Measures the position by a signal once
+MC_MeasuringInputCyclic		5	Measures the position by a signal cyclically
+MC_AbortMeasuringInput		5	Cancels the measuring
+MC_OutputCam		5	Output cam: enables or disables
+MC_CamTrack		5	Cam track: enables or disables
+#sync	Synchronous axes
+MC_GearIn		5	Gearing: starts
+MC_GearInPos		5	Gearing from given positions
+MC_GearInVelocity		5	Gearing by velocity
+MC_GearOut		5	Gearing: ends
+MC_PhasingRelative		5	Shifts the leading value by a distance
+MC_PhasingAbsolute		5	Shifts the leading value to a value
+MC_OffsetRelative		5	Shifts the following axis by a distance
+MC_OffsetAbsolute		5	Shifts the following axis to a value
+MC_CamIn		5	Camming: starts
+MC_CamOut		5	Camming: ends
+MC_SynchronizedMotionSimulation		5	Simulates the synchronous operation
+MC_LeadingValueAdditive		5	Adds to the leading value
+MC_InterpolateCam		5	Interpolates a cam
+MC_GetCamLeadingValue		5	Leading value of a cam
+MC_GetCamFollowingValue		5	Following value of a cam
+MC_GetCamFollowingValueCyclic		5	Following value of a cam, cyclically
+MC_CopyCamData		5	Copies the points of a cam
+MC_SetCamRangeScaling		5	Scales a range of a cam
+#kin	Kinematics
+MC_GroupInterrupt		5	Interrupts the motion
+MC_GroupContinue		5	Continues the motion
+MC_GroupStop		5	Stops the motion
+MC_MoveLinearAbsolute		5	Along a line to a point
+MC_MoveLinearRelative		5	Along a line by a distance
+MC_MoveCircularAbsolute		5	Along a circle to a point
+MC_MoveCircularRelative		5	Along a circle by a distance
+MC_MoveDirectAbsolute		5	Point to point, to a point
+MC_MoveDirectRelative		5	Point to point, by a distance
+MC_TrackConveyorBelt		5	Tracks a conveyor
+MC_KinematicsMotionSimulation		5	Simulates the motion
+MC_DefineWorkspaceZone		5	Defines a workspace zone
+MC_DefineKinematicsZone		5	Defines a kinematics zone
+MC_SetWorkspaceZoneActive		5	Activates a workspace zone
+MC_SetWorkspaceZoneInactive		5	Deactivates a workspace zone
+MC_SetKinematicsZoneActive		5	Activates a kinematics zone
+MC_SetKinematicsZoneInactive		5	Deactivates a kinematics zone
+MC_DefineTool		5	Redefines a tool
+MC_SetTool		5	Changes the active tool
+MC_SetOcsFrame		5	Redefines the object coordinate system
+MC_KinematicsTransformation		5	Axis positions to coordinates
+MC_InverseKinematicsTransformation		5	Coordinates to axis positions
+MC_LoadProgram		5	Interpreter: loads a program
+MC_RunProgram		5	Interpreter: starts a program
+MC_StopProgram		5	Interpreter: stops a program
+#hsc	Counting, encoders
+CTRL_HSC		2	S7-1200: controls a high-speed counter
+CTRL_HSC_EXT		2	S7-1200: controls a high-speed counter, extended
+High_Speed_Counter		5	Counting and measuring with a TM module or a Compact CPU
+SSI_Absolute_Encoder		5	Position from an SSI encoder
+DQ4_CAM		5	Four cam outputs by the position
+DQ8_CAM		5	Eight cam outputs by the position
+TIO_SYNC		5	Synchronizes the Time-based IO modules
+TIO_DI		5	Reads the edges of an input with their time stamps
+TIO_DI_ONCE		5	Reads the edges of an input with their time stamps once
+TIO_DQ		5	Switches an output at a given time
+COUNT		3	CPU 300C: counting
+FREQUENC		3	CPU 300C: measures the frequency
+PULSE		3	CPU 300C: pulse width modulation
+ANALOG		3	CPU 300C: positioning with an analog output
+DIGITAL		3	CPU 300C: positioning with digital outputs
+CNT_CTRL		34	FM 350-1, FM 450-1: controls the counter
+CNT_CTL1		34	FM 350-1, FM 450-1: controls the counting
+CNT_CTL2		34	FM 350-1, FM 450-1: controls the counting in isochronous mode
+DIAG_INF		34	FM 350-1, FM 450-1: diagnostics
+CNT2_CTR		34	FM 350-2: controls the counter
+CNT2WRPN		34	FM 350-2: writes the values
+CNT2RDPN		34	FM 350-2: reads the values
+DIAG_RD		34	FM 350-2: diagnostics
+#pos	FM, drives
+SINA_POS		3425	Positions a SINAMICS drive, telegram 111
+SINA_SPEED		3425	Speed of a SINAMICS drive, telegram 1
+SINA_PARA		3425	Reads or writes up to 16 parameters of a drive
+SINA_PARA_S		3425	Reads or writes one parameter of a drive
+SINA_INFEED		25	Controls a SINAMICS infeed, telegram 370
+ABS_INIT		34	FM 351: prepares a channel
+ABS_CTRL		34	FM 351: controls the positioning
+ABS_DIAG		34	FM 351: diagnostics
+ABS_CTRL_451		34	FM 451: controls the positioning
+ABS_DIAG_451		34	FM 451: diagnostics
+CAM_INIT		34	FM 352: prepares a channel
+CAM_CTRL		34	FM 352: controls the cams
+CAM_DIAG		34	FM 352: diagnostics
+CAM_CTRL_452		34	FM 452: controls the cams
+CAM_DIAG_452		34	FM 452: diagnostics
+CAM_MSRM_452		34	FM 452: measured values
+MC_Init		34	Easy Motion Control: prepares an axis
+MC_MoveAbsolute		34	Easy Motion Control: moves to a position
+MC_MoveRelative		34	Easy Motion Control: moves by a distance
+MC_MoveJog		34	Easy Motion Control: moves while a button is held
+MC_Home		34	Easy Motion Control: home position
+MC_StopMotion		34	Easy Motion Control: stops
+MC_Control		34	Easy Motion Control: position controller
+MC_Simulation		34	Easy Motion Control: simulates an axis
+MC_GearIn		34	Easy Motion Control: gearing
+EncoderIM178		34	Easy Motion Control: encoder through IM 178-4
+EncoderFM450		34	Easy Motion Control: encoder through FM 450-1
+EncoderET200S1SSI		34	Easy Motion Control: encoder through ET 200S 1SSI
+EncoderAbsSensorDP		34	Easy Motion Control: encoder SIMODRIVE sensor through PROFIBUS DP
+EncoderSM338		34	Easy Motion Control: encoder through SM 338
+EncoderET200S1Count		34	Easy Motion Control: encoder through ET 200S 1Count
+EncoderFM350		34	Easy Motion Control: encoder through FM 350-1
+EncoderCPU314C		34	Easy Motion Control: encoder through CPU 314C
+EncoderIM174		34	Easy Motion Control: encoder through IM 174
+EncoderSINAMICS		34	Easy Motion Control: encoder through SINAMICS
+EncoderUniversal		34	Easy Motion Control: encoder of any module
+OutputIM178		34	Easy Motion Control: output through IM 178-4
+OutputSM432		34	Easy Motion Control: output through SM 432
+OutputET200S2AO		34	Easy Motion Control: output through ET 200S 2AO
+OutputCPU314C		34	Easy Motion Control: output through CPU 314C
+OutputSM332		34	Easy Motion Control: output through SM 332
+OutputMM4_DP		34	Easy Motion Control: output through MICROMASTER 4 (DP)
+OutputIM174		34	Easy Motion Control: output through IM 174
+OutputSINAMICS		34	Easy Motion Control: output through SINAMICS
+OutputUniversal		34	Easy Motion Control: output of any module
+@ob
+#s34	S7-300/400
+OB 1		The main cycle: repeats while the CPU is in RUN
+OB 10–17	85	By the date and the time
+OB 20–23	85	After a delay that SRT_DINT starts
+OB 30–38	85	At equal intervals of time
+OB 40–47	85	A hardware interrupt from a channel of a module
+OB 55	85	A DPV1 slave or an IO device has changed its mode, for example from RUN to STOP
+OB 56	85	The parameters of a slot of a DPV1 slave or an IO device have changed
+OB 57	85	An interrupt defined by the manufacturer of the DPV1 slave or the IO device
+OB 60	85	S7-400: MP_ALM starts it at once on all CPUs of the rack
+OB 61–64	85	In the cycle of DP or PROFINET, isochronous mode
+OB 65	85	Technology CPUs only: in the cycle that updates the technology DBs
+OB 70	h	S7-400H: the I/O has lost its redundancy or got it back	The system functions manual says that the CPU stays in RUN. The S7-400H manual says to load OB 70 always, otherwise STOP.
+OB 72	S	S7-400H: the CPUs have lost redundancy, the master has changed, a synchronization error	The S7-400H manual says to load OB 72 always.
+OB 80	S	The cycle is longer than the set maximum, or an OB is called again before it has ended	Twice in one cycle because of its length: STOP even with OB 80.
+OB 81	R	The battery, on an S7-400 the power supply too: a fault comes or goes
+OB 82	S	A module with the diagnostic interrupt enabled: a fault comes or goes
+OB 83	S	A configured module has been pulled or plugged	S7-300: only CPUs 31x PN/DP and only for PROFINET IO.
+OB 84	R	The CPU has found and corrected a memory error
+OB 85	S	A needed OB is missing, or an access error while the process image is updated
+OB 86	S	A device, a whole DP or PROFINET system or, on an S7-400, an expansion rack has failed or returned
+OB 87	m	A communication error
+OB 88	S	A block is aborted: the calls are nested too deep or the local data has run out
+OB 90		While the set minimum cycle time has not passed
+OB 100		Startup: warm restart
+OB 101		Startup of an S7-400: hot restart
+OB 102		Startup: cold restart
+OB 121	S	A programming error, for example a call of a block that is not in the CPU
+OB 122	S	An error while accessing the data of a module
+#s12	S7-1200
+OB 1, OB ≥ 123		The main cycle: repeats while the CPU is in RUN
+OB 100, OB ≥ 123		Startup: from STOP to RUN
+OB ≥ 10		By the date and the time, two OBs at most
+OB ≥ 20		After a delay that SRT_DINT starts, four OBs at most
+OB ≥ 30		At equal intervals of time
+OB ≥ 40		An edge at an input or an event of a high-speed counter HSC, 50 OBs at most
+OB 55		A status interrupt of a device
+OB 56		An update interrupt of a device
+OB 57		An interrupt defined by the manufacturer or by a profile
+OB 80	v	The cycle is longer than the set maximum, an OB is called again before it has ended, an interrupt is lost	Only a long cycle causes STOP, with other time errors the CPU stays in RUN. A second excess without RE_TRIGR: STOP even with OB 80. The S7-1200 manual adds: if OB 80 has never been loaded, STOP comes only at the second excess.
+OB 82	R	A module has found an error, for example a wire break
+OB 83	R	A module of the distributed I/O has been pulled or plugged	A module next to the CPU has been pulled or plugged: always STOP.
+OB 86	R	A PROFINET or PROFIBUS device has failed or returned
+OB 91, OB 92		MC-Servo and MC-Interpolator: closed-loop control of axes, created by TIA Portal
+#s15	S7-1500
+OB 1, OB ≥ 123		The main cycle: repeats while the CPU is in RUN
+OB 100, OB ≥ 123		Startup: from STOP to RUN
+OB 10–17		By the date and the time
+OB 20–23		After a delay that SRT_DINT starts
+OB 30–38		At equal intervals of time
+OB 40–47	R	A hardware interrupt from a channel of a module
+OB 55	R	A status interrupt of a device
+OB 56	R	An update interrupt of a device
+OB 57	R	An interrupt defined by the manufacturer or by a profile
+OB 61–64	R	In the cycle of the bus, isochronous mode
+OB 67, OB 68, OB 91, OB 92, OB 95, OB 97, OB 98		Motion Control: closed-loop control of axes
+OB 70	R	S7-1500R/H: the I/O has lost its redundancy
+OB 72	R	S7-1500R/H: the CPUs have lost their redundancy
+OB 80	S	The cycle is longer than the set maximum, or another time error	Only a long cycle causes STOP, with other time errors the CPU stays in RUN. A second excess in the same cycle without RE_TRIGR: STOP even with OB 80.
+OB 82	R	A module has found an error, for example a wire break
+OB 83	R	A module has been pulled or plugged	A module next to the CPU has been pulled or plugged: always STOP. Exceptions: CPU 1510SP-1 PN, 1512SP-1 PN and 1514SP-2 PN.
+OB 86	R	A PROFINET or PROFIBUS device has failed or returned
+OB 121	S	A programming error, if the block has no GET_ERROR and no GET_ERR_ID
+OB 122	R	An I/O access error, if the block has no GET_ERROR and no GET_ERR_ID`.split('\n')) {
+    const [name, a, b, ...text] = line.split('\t');
+    if (name[0] === '@') part = name.slice(1);
+    else if (name[0] === '#') GROUPS.push({ key: name.slice(1), name: a, part, rows: [] });
+    else GROUPS.at(-1).rows.push(part === 'ob' ? { name, without: a, text: b, more: text[0] } : { name, langs: a, cpus: b, text: text[0] });
+  }
+
+  const has = (cpus, all) => [...all].every((c) => cpus.includes(c));
+  /* 3 S7-300, 4 S7-400, 2 S7-1200, g S7-1200 G2, 5 S7-1500; the CPUs without STL do not count where only STL is shown */
+  function cpusOf(cpus, stl) {
+    return [
+      has(cpus, '34') ? '300/400' : has(cpus, '3') ? '300' : has(cpus, '4') && '400',
+      !stl && (has(cpus, '2g') ? '1200' : has(cpus, '2') ? '1200, except G2' : has(cpus, 'g') && '1200 G2'),
+      has(cpus, '5') && '1500',
+    ]
+      .filter(Boolean)
+      .join(', ');
+  }
+  const el = (name, text, kind = '') => Object.assign(document.createElement(name), { textContent: text, className: kind });
+  /* A name and its CPUs in one line, the text under them; what is found also says where it belongs */
+  function item(r, g, found) {
+    const li = document.createElement('li');
+    li.append(el('b', r.name));
+    if (g.part !== 'ob') li.append(el('small', cpusOf(r.cpus, r.langs === 'A' || (!found && now.lang === 'A'))));
+    else if (r.without) li.append(el('small', WITHOUT[r.without][1], 'pill ' + WITHOUT[r.without][0]));
+    li.append(el('p', r.text));
+    if (r.more) li.append(el('p', r.more, 'more'));
+    if (found) {
+      const where = g.part === 'ob' ? g.name : BLOCKS[g.part] || [...r.langs].map((l) => LANG[l]).join(', ');
+      li.append(el('p', where, 'more'));
+    }
+    return li;
+  }
+
+  const plain = (s) => s.toLowerCase().replaceAll('ё', 'е').replaceAll('−', '-').replace(/\s+/g, ' ').trim(),
+    ALL = GROUPS.flatMap((g) => g.rows.map((r) => ({ r, g, name: plain(r.name), text: plain([r.text, r.more].join(' ')) })));
+  /* Every word of the request stands in the row. First what is called so, then what begins with it, then where the name has it */
+  function find(q) {
+    const place = (x) => (x.name === q ? 0 : x.name.startsWith(q) ? 1 : x.name.includes(q) ? 2 : 3);
+    return ALL.filter((x) => q.split(' ').every((w) => x.name.includes(w) || x.text.includes(w))).sort((a, b) => place(a) - place(b));
+  }
+
+  const listOf = () => (now.lang === 'B' ? now.blk : now.lang),
+    groupsOf = (list) =>
+      GROUPS.map((g) => (list in LANG && g.part === 'lang' ? { ...g, rows: g.rows.filter((r) => r.langs.includes(list)) } : g)).filter(
+        (g) => (list in LANG ? g.part === 'lang' && g.rows.length : g.part === (list === 'O' ? 'ob' : list)),
+      );
+  function render() {
+    const typed = $('cmFind').value,
+      q = plain(typed),
+      list = listOf(),
+      groups = groupsOf(list),
+      group = groups.find((g) => g.key === last[list]) || groups[0],
+      rows = q ? find(q) : group.rows.map((r) => ({ r, g: group })),
+      any = (test) => rows.some(test);
+    app.choose('cmd', now);
+    $('cmPick').hidden = !!q;
+    $('cmGroups').replaceChildren(
+      ...groups.map((g) => {
+        const b = Object.assign(el('button', g.name, 'choice'), { type: 'button' });
+        b.setAttribute('aria-pressed', String(g === group));
+        b.addEventListener('click', () => {
+          last[list] = g.key;
+          render();
+          document.querySelector('#cmGroups [aria-pressed="true"]').focus({ preventScroll: true });
+        });
+        return b;
+      }),
+    );
+    $('cmSay').textContent = rows.length ? '' : 'Nothing found.';
+    $('cmCard').hidden = !rows.length;
+    $('cmList').replaceChildren(...rows.map((x) => item(x.r, x.g, !!q)));
+    $('cmStl').hidden = q ? !any((x) => x.r.langs?.length > 1 && x.r.langs.includes('A') && /[2g]/.test(x.r.cpus)) : now.lang !== 'A';
+    $('cmG2').hidden = !any((x) => x.g.part !== 'ob' && /2(?!g)/.test(x.r.cpus) && (q || now.lang !== 'A'));
+    $('cmOb85').hidden = !any((x) => x.r.without === '85');
+    $('cmOb12').hidden = q || group.key !== 's12';
+    try {
+      localStorage.setItem(KEY, JSON.stringify({ ...now, last, find: typed }));
+    } catch (e) {}
+  }
+
+  $('cmFind').addEventListener('input', () => {
+    render();
+    scrollTo({ top: 0, behavior: 'instant' });
+  });
+  app.choices('cmd', now, render);
+  try {
+    const d = JSON.parse(localStorage.getItem(KEY));
+    app.chosen('cmd', now, d);
+    Object.assign(last, d.last);
+    $('cmFind').value = String(d.find ?? '');
   } catch (e) {}
   render();
 }
@@ -29652,7 +31029,7 @@ window.pidApp.start();
 <script>
 /* The site as an installed app: opens without a network, takes a new version in the background */
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-  const sw = navigator.serviceWorker, bar = document.getElementById('newVer'), build = '853a2b98725d';
+  const sw = navigator.serviceWorker, bar = document.getElementById('newVer'), build = 'dcbbcf0e71af';
   let checked = Date.now();
   bar.querySelector('button').addEventListener('click', () => location.reload()); /* the inputs are saved, nothing is lost */
   /* The page compares its build with the one that is ready for the next start. The event alone is not enough:
@@ -29825,6 +31202,7 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
         'pid-codes',
         'pid-nets',
         'pid-dict',
+        'pid-cmd',
         'pid-cores',
         'pid-prox',
         'pid-ex',

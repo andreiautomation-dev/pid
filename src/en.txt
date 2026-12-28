@@ -26391,3 +26391,66 @@ ABB, catalogue GB, 12/2004
 
 Ряд мощностей двигателей по IEC 60072.
 Series of motor outputs by IEC 60072.
+
+Основные команды
+Instructions
+
+LAD, FBD, SCL, STL и OB
+LAD, FBD, SCL, STL and OB
+
+Блоки
+Blocks
+
+S7-1200 язык STL не поддерживает.
+S7-1200 does not support STL.
+
+«1200, кроме G2»: для S7-1200 G2 справка Siemens эту команду не называет.
+“1200, except G2”: the Siemens help does not name this instruction for the S7-1200 G2.
+
+Если OB прерывания нет, CPU вызывает OB 85. Нет и OB 85: STOP.
+If the OB of an interrupt is missing, the CPU calls OB 85. If OB 85 is missing too: STOP.
+
+OB 121 и OB 122 у S7-1200 нет: при ошибке программы или доступа к периферии CPU остаётся в RUN. Для S7-1200 G2 отдельного описания OB в справке нет.
+The S7-1200 has no OB 121 and OB 122: after a programming error or an I/O access error the CPU stays in RUN. For the S7-1200 G2 the help has no separate description of the OBs.
+
+Без OB: STOP
+Without OB: STOP
+
+Без OB: RUN
+Without OB: RUN
+
+Без OB: OB 85
+Without OB: OB 85
+
+Без OB: возможен STOP
+Without OB: STOP is possible
+
+Без OB: S7-300 STOP, S7-400 RUN
+Without OB: S7-300 STOP, S7-400 RUN
+
+Без OB: STOP с версии V4.0
+Without OB: STOP as of V4.0
+
+1200, кроме G2
+1200, except G2
+
+<b>Основные команды</b>
+<b>Instructions</b>
+
+Язык
+Language
+
+онлайн-справка STEP 7, версия V21.1, 11/2026, на английском
+STEP 7 online help, version V21.1, 11/2026, in English
+
+Basic instructions, Extended instructions, Technology, Communication: список команд и CPU, у которых они есть. Events and OBs, Organization blocks: когда вызывается OB и что делает CPU без него.
+Basic instructions, Extended instructions, Technology, Communication: the list of instructions and the CPUs that have them. Events and OBs, Organization blocks: when an OB is called and what the CPU does without it.
+
+OB 65, OB 70 и OB 72.
+OB 65, OB 70 and OB 72.
+
+Какие OB загружать в CPU всегда.
+Which OBs to load to the CPU always.
+
+OB 80 при первом и втором превышении времени цикла.
+OB 80 at the first and the second excess of the cycle time.

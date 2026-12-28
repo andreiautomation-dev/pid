@@ -129,6 +129,7 @@
         'pid-codes',
         'pid-nets',
         'pid-dict',
+        'pid-cmd',
         'pid-cores',
         'pid-prox',
         'pid-ex',

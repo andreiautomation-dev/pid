@@ -1,0 +1,1152 @@
+@lang
+#op	Операторы	Operators
+:=	S	342g5	Присваивание: слева тег, справа выражение	Assignment: the tag on the left, the expression on the right
++=, −=, *=, /=	S	2g5	Присваивание с действием: a += b это a := a + b	Combined assignment: a += b is a := a + b
+?=	S	5	Попытка присвоить ссылку: при другом типе в ссылке будет NULL	Assignment attempt for a reference: NULL when the type differs
+( )	S	342g5	Скобки, считаются первыми	Brackets, evaluated first
+**	S	342g5	Возведение в степень	Exponentiation
++, −, *, /	S	342g5	Сложение, вычитание, умножение, деление	Addition, subtraction, multiplication, division
+MOD	S	342g5	Остаток от деления целых чисел	Remainder of an integer division
+=, <>	S	342g5	Равно, не равно	Equal, not equal
+<, >, <=, >=	S	342g5	Меньше, больше, не больше, не меньше	Less, greater, not greater, not less
+NOT	S	342g5	Инверсия бита или всех битов слова	Inverts a bit or every bit of a word
+AND, &	S	342g5	Логическое И	Logical AND
+XOR	S	342g5	Исключающее ИЛИ	Exclusive OR
+OR	S	342g5	Логическое ИЛИ, считается последним	Logical OR, evaluated last
+^	S	5	Обращение к тегу по ссылке	Dereference: the tag behind a reference
+#bit	Биты	Bits
+-| |-	L	342g5	Нормально открытый контакт: пропускает при 1	Normally open contact: passes at 1
+-|/|-	L	342g5	Нормально закрытый контакт: пропускает при 0	Normally closed contact: passes at 0
+-|NOT|-	L	342g5	Инверсия RLO	Inverts the RLO
+-( )-	L	342g5	Катушка: записывает RLO в операнд	Coil: writes the RLO to the operand
+-(/)-	L	2g5	Инверсная катушка: записывает обратное значение RLO	Negated coil: writes the inverted RLO
+-(R)-	L	342g5	Сбросить операнд в 0 при RLO = 1	Resets the operand to 0 at RLO = 1
+-(S)-	L	342g5	Установить операнд в 1 при RLO = 1	Sets the operand to 1 at RLO = 1
+-|P|-	L	342g5	Контакт по переднему фронту операнда	Contact on a rising edge of the operand
+-|N|-	L	342g5	Контакт по заднему фронту операнда	Contact on a falling edge of the operand
+-(P)-	L	2g5	Операнд равен 1 на один цикл при переднем фронте	The operand is 1 for one cycle on a rising edge
+-(N)-	L	2g5	Операнд равен 1 на один цикл при заднем фронте	The operand is 1 for one cycle on a falling edge
+&	F	342g5	Логическое И	Logical AND
+>=1	F	342g5	Логическое ИЛИ	Logical OR
+X	F	342g5	Исключающее ИЛИ	Exclusive OR
+-o|	F	342g5	Инверсия RLO	Inverts the RLO
+=	F	342g5	Записать RLO в операнд	Writes the RLO to the operand
+/=	F	2g5	Записать обратное значение RLO	Writes the inverted RLO
+R	F	342g5	Сбросить операнд в 0 при RLO = 1	Resets the operand to 0 at RLO = 1
+S	F	342g5	Установить операнд в 1 при RLO = 1	Sets the operand to 1 at RLO = 1
+P	F	342g5	Опрос операнда на передний фронт	Scans the operand for a rising edge
+N	F	342g5	Опрос операнда на задний фронт	Scans the operand for a falling edge
+P=	F	2g5	Операнд равен 1 на один цикл при переднем фронте	The operand is 1 for one cycle on a rising edge
+N=	F	2g5	Операнд равен 1 на один цикл при заднем фронте	The operand is 1 for one cycle on a falling edge
+SET_BF	LF	2g5	Установить в 1 несколько битов подряд	Set bit field
+RESET_BF	LF	2g5	Сбросить в 0 несколько битов подряд	Reset bit field
+SR	LF	342g5	Триггер, главный вход R1	Set/reset flip-flop
+RS	LF	342g5	Триггер, главный вход S1	Reset/set flip-flop
+P_TRIG	LF	342g5	Передний фронт RLO, прошлое значение в бите	Scan RLO for positive signal edge
+N_TRIG	LF	342g5	Задний фронт RLO, прошлое значение в бите	Scan RLO for negative signal edge
+R_TRIG	LFSA	2g5	Передний фронт, FB со своим экземпляром	Detect positive signal edge
+F_TRIG	LFSA	2g5	Задний фронт, FB со своим экземпляром	Detect negative signal edge
+A	A	345	И	AND
+AN	A	345	И с инверсией операнда	AND with the operand inverted
+O	A	345	ИЛИ. Без операнда: ИЛИ между группами И	OR. Without an operand: OR between groups of AND
+ON	A	345	ИЛИ с инверсией операнда	OR with the operand inverted
+X	A	345	Исключающее ИЛИ	Exclusive OR
+XN	A	345	Исключающее ИЛИ с инверсией операнда	Exclusive OR with the operand inverted
+A(	A	345	И со скобкой	AND with a bracket
+AN(	A	345	И с инверсией, со скобкой	AND inverted, with a bracket
+O(	A	345	ИЛИ со скобкой	OR with a bracket
+ON(	A	345	ИЛИ с инверсией, со скобкой	OR inverted, with a bracket
+X(	A	345	Исключающее ИЛИ со скобкой	Exclusive OR with a bracket
+XN(	A	345	Исключающее ИЛИ с инверсией, со скобкой	Exclusive OR inverted, with a bracket
+)	A	345	Закрыть скобку	Closes the bracket
+=	A	345	Записать RLO в операнд	Writes the RLO to the operand
+R	A	345	Сбросить операнд в 0 при RLO = 1	Resets the operand to 0 at RLO = 1
+S	A	345	Установить операнд в 1 при RLO = 1	Sets the operand to 1 at RLO = 1
+NOT	A	345	Инверсия RLO	Inverts the RLO
+SET	A	345	RLO = 1	RLO = 1
+CLR	A	345	RLO = 0	RLO = 0
+SAVE	A	345	Сохранить RLO в бит BR	Saves the RLO in the BR bit
+FN	A	345	Задний фронт RLO	Falling edge of the RLO
+FP	A	345	Передний фронт RLO	Rising edge of the RLO
+#tim	Таймеры	Timers
+TP	LFSA	342g5	Импульс заданной длины	Generate pulse
+TON	LFSA	342g5	Задержка включения	Generate on-delay
+TOF	LFSA	342g5	Задержка выключения	Generate off-delay
+TONR	LFSA	2g5	Накапливает время включения, сброс входом R	Time accumulator
+-(TP)-	L	2g5	Катушка: запустить импульс	Coil: starts a pulse
+-(TON)-	L	2g5	Катушка: запустить задержку включения	Coil: starts an on-delay
+-(TOF)-	L	2g5	Катушка: запустить задержку выключения	Coil: starts an off-delay
+-(TONR)-	L	2g5	Катушка: накапливать время	Coil: accumulates the time
+-(RT)-	L	2g5	Катушка: сбросить таймер IEC	Coil: resets an IEC timer
+-(PT)-	L	2g5	Катушка: записать уставку времени	Coil: loads the time setpoint
+TP	F	2g5	Запустить импульс, без выходов Q и ET	Starts a pulse, without the outputs Q and ET
+TON	F	2g5	Запустить задержку включения, без Q и ET	Starts an on-delay, without Q and ET
+TOF	F	2g5	Запустить задержку выключения, без Q и ET	Starts an off-delay, without Q and ET
+TONR	F	2g5	Накапливать время, без Q и ET	Accumulates the time, without Q and ET
+RT	F	2g5	Сбросить таймер IEC	Resets an IEC timer
+PT	F	2g5	Записать уставку времени	Loads the time setpoint
+RESET_TIMER	SA	2g5	Сбросить таймер IEC	Reset timer
+PRESET_TIMER	SA	2g5	Записать уставку времени в таймер IEC	Load time duration
+S_PULSE	LFS	345	Таймер SIMATIC: импульс	Assign pulse timer parameters and start
+S_PEXT	LFS	345	Таймер SIMATIC: импульс, который не обрывается со входом	Assign extended pulse timer parameters and start
+S_ODT	LFS	345	Таймер SIMATIC: задержка включения	Assign on-delay timer parameters and start
+S_ODTS	LFS	345	Таймер SIMATIC: задержка включения с запоминанием	Assign retentive on-delay timer parameters and start
+S_OFFDT	LFS	345	Таймер SIMATIC: задержка выключения	Assign off-delay timer parameters and start
+-(SP)	L	345	Катушка таймера SIMATIC: импульс	SIMATIC timer coil: pulse
+-(SE)	L	345	Катушка таймера SIMATIC: импульс, который не обрывается	SIMATIC timer coil: extended pulse
+-(SD)	L	345	Катушка таймера SIMATIC: задержка включения	SIMATIC timer coil: on-delay
+-(SS)	L	345	Катушка таймера SIMATIC: задержка включения с запоминанием	SIMATIC timer coil: retentive on-delay
+-(SF)	L	345	Катушка таймера SIMATIC: задержка выключения	SIMATIC timer coil: off-delay
+SP	FA	345	Запустить таймер SIMATIC: импульс	Starts a SIMATIC timer: pulse
+SE	FA	345	Запустить таймер SIMATIC: импульс, который не обрывается	Starts a SIMATIC timer: extended pulse
+SD	FA	345	Запустить таймер SIMATIC: задержка включения	Starts a SIMATIC timer: on-delay
+SS	FA	345	Запустить таймер SIMATIC: задержка включения с запоминанием	Starts a SIMATIC timer: retentive on-delay
+SF	FA	345	Запустить таймер SIMATIC: задержка выключения	Starts a SIMATIC timer: off-delay
+FR T	A	345	Разрешить повторный запуск таймера	Enables the timer to be started again
+L T	A	345	Загрузить остаток времени как целое число	Loads the remaining time as an integer
+LC T	A	345	Загрузить остаток времени в BCD	Loads the remaining time in BCD
+R T	A	345	Сбросить таймер	Resets the timer
+#cnt	Счётчики	Counters
+CTU	LFSA	342g5	Счётчик вверх	Count up
+CTD	LFSA	342g5	Счётчик вниз	Count down
+CTUD	LFSA	342g5	Счётчик вверх и вниз	Count up and down
+S_CU	LFS	345	Счётчик SIMATIC: вверх	Assign parameters and count up
+S_CD	LFS	345	Счётчик SIMATIC: вниз	Assign parameters and count down
+S_CUD	LFS	345	Счётчик SIMATIC: вверх и вниз	Assign parameters and count up / down
+-(SC)	L	345	Катушка: записать значение в счётчик SIMATIC	Coil: sets the value of a SIMATIC counter
+-(CU)	L	345	Катушка: счёт вверх	Coil: counts up
+-(CD)	L	345	Катушка: счёт вниз	Coil: counts down
+SC	F	345	Записать значение в счётчик SIMATIC	Sets the value of a SIMATIC counter
+CU	FA	345	Счёт вверх	Counts up
+CD	FA	345	Счёт вниз	Counts down
+FR C	A	345	Разрешить повторный счёт	Enables the counter to count again
+L C	A	345	Загрузить счётчик как целое число	Loads the counter as an integer
+LC C	A	345	Загрузить счётчик в BCD	Loads the counter in BCD
+R C	A	345	Сбросить счётчик	Resets the counter
+S C	A	345	Записать значение в счётчик	Sets the counter
+#cmp	Сравнение	Comparison
+CMP ==	LF	342g5	Равно	Equal
+CMP <>	LF	342g5	Не равно	Not equal
+CMP >=	LF	342g5	Больше или равно	Greater or equal
+CMP <=	LF	342g5	Меньше или равно	Less or equal
+CMP >	LF	342g5	Больше	Greater than
+CMP <	LF	342g5	Меньше	Less than
+IN_RANGE	LF	2g5	Значение внутри диапазона, границы входят	Value within range
+OUT_RANGE	LF	2g5	Значение вне диапазона	Value outside range
+-|OK|-	L	2g5	Число с плавающей точкой верное	The floating-point number is valid
+-|NOT_OK|-	L	2g5	Число с плавающей точкой неверное (NaN)	The floating-point number is not valid (NaN)
+OK	F	2g5	Число с плавающей точкой верное	The floating-point number is valid
+NOT_OK	F	2g5	Число с плавающей точкой неверное (NaN)	The floating-point number is not valid (NaN)
+CompType	A	5	Сравнить два структурированных тега	Compare tag structured data types
+EQ_Type	LFA	2g5	Тип данных за VARIANT такой же, как у тега	Compare data type for EQUAL with the data type of a tag
+NE_Type	LFA	2g5	Тип данных за VARIANT не такой, как у тега	Compare data type for UNEQUAL with the data type of a tag
+EQ_ElemType	LFA	2g5	Тип элемента ARRAY такой же, как у тега	Compare data type of an ARRAY element for EQUAL with the data type of a tag
+NE_ElemType	LFA	2g5	Тип элемента ARRAY не такой, как у тега	Compare data type of an ARRAY element for UNEQUAL with the data type of a tag
+IS_NULL	LFA	2g5	VARIANT или ссылка ни на что не указывает	Check for EQUALS NULL pointer
+NOT_NULL	LFA	2g5	VARIANT или ссылка на что-то указывает	Check for UNEQUALS NULL pointer
+IS_ARRAY	LFSA	2g5	За VARIANT стоит ARRAY	Check for ARRAY
+EQ_TypeOfDB	LFA	2g5	Тип DB из DB_ANY такой, как задан	Compare data type of an indirectly addressed DB for EQUAL with a data type
+NE_TypeOfDB	LFA	2g5	Тип DB из DB_ANY не такой, как задан	Compare data type of an indirectly addressed DB for UNEQUAL with a data type
+TypeOf	S	2g5	Узнать тип данных за VARIANT или ResolvedSymbol	Check data type of a VARIANT or ResolvedSymbol tag
+TypeOfElements	S	2g5	Узнать тип элементов ARRAY за VARIANT	Check data type of an ARRAY element of a tag
+TypeOfDB	S	5	Узнать тип DB из DB_ANY	Query data type of a DB
+==I <>I >I <I >=I <=I	A	345	Сравнить целые числа, 16 бит	Compares integers, 16 bits
+==D <>D >D <D >=D <=D	A	345	Сравнить целые числа, 32 бита	Compares integers, 32 bits
+==R <>R >R <R >=R <=R	A	345	Сравнить числа с плавающей точкой	Compares floating-point numbers
+#math	Математика	Math
+CALCULATE	LF	2g5	Посчитать по своей формуле в одном блоке	Calculate
+ADD	LF	342g5	Сложение	Add
+SUB	LF	342g5	Вычитание	Subtract
+MUL	LF	342g5	Умножение	Multiply
+DIV	LF	342g5	Деление	Divide
+MOD	LF	342g5	Остаток от деления целых чисел	Remainder of an integer division
+NEG	LF	342g5	Сменить знак	Create twos complement
+INC	LF	2g5	Увеличить на 1	Adds 1
+DEC	LF	2g5	Уменьшить на 1	Subtracts 1
+ABS	LFSA	342g5	Модуль числа	Absolute value
+MIN	LFSA	342g5	Меньшее из значений	Get minimum
+MAX	LFSA	342g5	Большее из значений	Get maximum
+LIMIT	LFSA	342g5	Ограничить значение между MN и MX	Set limit value
+SQR	LFSA	342g5	Квадрат числа	Square
+SQRT	LFSA	342g5	Квадратный корень	Square root
+LN	LFSA	342g5	Натуральный логарифм	Natural logarithm
+EXP	LFSA	342g5	Число e в степени	e to the power of the value
+SIN	LFSA	342g5	Синус, угол в радианах	Sine, the angle in radians
+COS	LFSA	342g5	Косинус, угол в радианах	Cosine, the angle in radians
+TAN	LFSA	342g5	Тангенс, угол в радианах	Tangent, the angle in radians
+ASIN	LFSA	342g5	Арксинус, ответ в радианах	Arcsine, the result in radians
+ACOS	LFSA	342g5	Арккосинус, ответ в радианах	Arccosine, the result in radians
+ATAN	LFSA	342g5	Арктангенс, ответ в радианах	Arctangent, the result in radians
+FRAC	LFS	2g5	Дробная часть числа	Return fraction
+EXPT	LF	2g5	Возведение в степень	Exponentiate
++I	A	345	Сложение, INT	Addition, INT
+−I	A	345	Вычитание, INT	Subtraction, INT
+*I	A	345	Умножение, INT, ответ DINT	Multiplication, INT, the result is DINT
+/I	A	345	Деление, INT, остаток в старшем слове	Division, INT, the remainder is in the high word
++D	A	345	Сложение, DINT	Addition, DINT
+−D	A	345	Вычитание, DINT	Subtraction, DINT
+*D	A	345	Умножение, DINT	Multiplication, DINT
+/D	A	345	Деление, DINT	Division, DINT
++	A	345	Прибавить константу	Adds a constant
+INC	A	345	Увеличить младший байт аккумулятора 1	Increments the low byte of accumulator 1
+DEC	A	345	Уменьшить младший байт аккумулятора 1	Decrements the low byte of accumulator 1
+MOD	A	345	Остаток от деления, DINT	Remainder of a division, DINT
++R	A	345	Сложение, REAL	Addition, REAL
+−R	A	345	Вычитание, REAL	Subtraction, REAL
+*R	A	345	Умножение, REAL	Multiplication, REAL
+/R	A	345	Деление, REAL	Division, REAL
+#move	Пересылка	Move
+MOVE	LF	342g5	Скопировать значение	Move value
+MOVE	A	5	Скопировать значение	Move value
+Deserialize	LFSA	2g5	Разобрать массив байтов обратно в структуру	Deserialize
+Serialize	LFSA	2g5	Собрать структуру в массив байтов	Serialize
+MOVE_BLK	LFSA	2g5	Скопировать часть ARRAY	Move block
+MOVE_BLK_VARIANT	LFSA	2g5	Скопировать часть ARRAY, тип задан через VARIANT	Move block
+UMOVE_BLK	LFSA	2g5	Скопировать часть ARRAY без прерывания другими OB	Move block uninterruptible
+FILL_BLK	LFSA	2g5	Заполнить часть ARRAY одним значением	Fill block
+UFILL_BLK	LFSA	2g5	Заполнить часть ARRAY без прерывания другими OB	Fill block uninterruptible
+SCATTER	LFSA	2g5	Разложить слово на отдельные биты	Parse the bit sequence into individual bits
+SCATTER_BLK	LFSA	2g5	Разложить ARRAY слов на отдельные биты	Parse elements of an ARRAY of bit sequence into individual bits
+GATHER	LFSA	2g5	Собрать отдельные биты в слово	Merge individual bits into a bit sequence
+GATHER_BLK	LFSA	2g5	Собрать отдельные биты в ARRAY слов	Merge individual bits into multiple elements of an ARRAY of bit sequence
+AssignmentAttempt	LFSA	5	Попытка присвоить ссылку, при другом типе NULL	Attempt assignment to a reference
+SWAP	LFS	2g5	Переставить байты в слове	Swap
+ReadFromArrayDB	LFSA	5	Прочитать элемент ARRAY DB	Read from ARRAYdata block
+WriteToArrayDB	LFSA	5	Записать элемент ARRAY DB	Write to ARRAY data block
+ReadFromArrayDBL	LFSA	5	Прочитать элемент ARRAY DB из загрузочной памяти	Read from ARRAY data block in load memory
+WriteToArrayDBL	LFSA	5	Записать элемент ARRAY DB в загрузочную память	Write to ARRAY data block in load memory
+PEEK	SA	2g5	Прочитать память по адресу	Read memory address
+PEEK_BOOL	SA	2g5	Прочитать бит по адресу	Read memory bit
+POKE	SA	2g5	Записать в память по адресу	Write memory address
+POKE_BOOL	SA	2g5	Записать бит по адресу	Write memory bit
+POKE_BLK	SA	2g5	Скопировать область памяти по адресам	Write memory area
+READ_LITTLE	SA	2g5	Прочитать данные, где младший байт первый	Read data in little endian format
+WRITE_LITTLE	SA	2g5	Записать данные младшим байтом вперёд	Write data in little endian format
+READ_BIG	SA	2g5	Прочитать данные, где старший байт первый	Read data in big endian format
+WRITE_BIG	SA	2g5	Записать данные старшим байтом вперёд	Write data in big endian format
+VariantGet	LFSA	2g5	Прочитать тег, на который указывает VARIANT	Read out VARIANT tag value
+VariantPut	LFSA	2g5	Записать тег, на который указывает VARIANT	Write VARIANT tag value
+CountOfElements	LFSA	2g5	Число элементов ARRAY за VARIANT	Get number of ARRAY elements
+ResolveSymbols	LFSA	5	Найти теги по именам, заданным во время работы	Resolve several symbols
+MoveToResolvedSymbol	S	5	Записать значение в найденный тег	Write value into resolved symbol
+MoveFromResolvedSymbol	S	5	Прочитать значение найденного тега	Read value from resolved symbol
+MoveResolvedSymbolsToBuffer	LFSA	5	Прочитать найденные теги в буфер	Read values from resolved symbols and write them into buffer
+MoveResolvedSymbolsFromBuffer	LFSA	5	Записать найденные теги из буфера	Read values from buffer and write them into resolved symbols
+LOWER_BOUND	LFSA	2g5	Нижняя граница ARRAY[*]	Read out low ARRAY limit
+UPPER_BOUND	LFSA	2g5	Верхняя граница ARRAY[*]	Read out high ARRAY limit
+FieldRead	LF	5	Прочитать элемент ARRAY по индексу, старая команда	Read field
+FieldWrite	LF	5	Записать элемент ARRAY по индексу, старая команда	Write field
+BLKMOV	LFSA	345	Скопировать область памяти, старая команда	Move block
+UBLKMOV	LFSA	345	Скопировать область без прерывания, старая команда	Move block uninterruptible
+FILL	LFSA	345	Заполнить область образцом, старая команда	Fill block
+#load	Загрузка	Load, transfer
+L	A	345	Загрузить в аккумулятор 1	Loads into accumulator 1
+T	A	345	Записать из аккумулятора 1	Transfers from accumulator 1
+L STW	A	345	Загрузить слово состояния	Loads the status word
+T STW	A	345	Записать аккумулятор 1 в слово состояния	Transfers accumulator 1 to the status word
+LAR1	A	345	AR1 из аккумулятора 1	AR1 from accumulator 1
+LAR1 <D>	A	345	AR1 из двойного слова или указателя	AR1 from a double word or a pointer
+LAR1 AR2	A	345	AR1 из AR2	AR1 from AR2
+LAR2	A	345	AR2 из аккумулятора 1	AR2 from accumulator 1
+LAR2 <D>	A	345	AR2 из двойного слова или указателя	AR2 from a double word or a pointer
+CAR	A	345	Поменять местами AR1 и AR2	Swaps AR1 and AR2
+TAR1	A	345	AR1 в аккумулятор 1	AR1 to accumulator 1
+TAR1 <D>	A	345	AR1 в двойное слово	AR1 to a double word
+TAR1 AR2	A	345	AR1 в AR2	AR1 to AR2
+TAR2	A	345	AR2 в аккумулятор 1	AR2 to accumulator 1
+TAR2 <D>	A	345	AR2 в двойное слово	AR2 to a double word
+#conv	Преобразование	Conversion
+CONVERT	LFS	342g5	Перевести в другой тип данных	Convert value
+ROUND	LFS	342g5	Округлить до ближайшего целого	Round numerical value
+CEIL	LFS	342g5	Округлить вверх до целого	Generate next higher integer from floating-point number
+FLOOR	LFS	342g5	Округлить вниз до целого	Generate next lower integer from floating-point number
+TRUNC	LFSA	342g5	Отбросить дробную часть	Cuts off the fraction
+SCALE_X	LFSA	2g5	Масштабировать: число 0,0…1,0 в диапазон MIN…MAX	Scale
+NORM_X	LFSA	2g5	Нормировать: диапазон MIN…MAX в число 0,0…1,0	Normalize
+REF	S	5	Создать ссылку на тег	Create a reference to a tag
+VARIANT_TO_DB_ANY	SA	2g5	Перевести VARIANT в DB_ANY	Convert VARIANT to DB_ANY
+DB_ANY_TO_VARIANT	SA	2g5	Перевести DB_ANY в VARIANT	Convert DB_ANY to VARIANT
+SCALE	LFSA	345	Код аналогового входа в инженерные единицы, старая команда	Scale
+UNSCALE	LFSA	345	Инженерные единицы в код аналогового выхода, старая команда	Unscale
+ML_ScanXML	LFSA	2g5	Разобрать документ XML на элементы (token)	Scan XML document and generate tokens
+ML_get	LFSA	2g5	Прочитать найденные элементы	Access tokens that have already been recognized
+ML_getText	LFSA	2g5	Прочитать текст элемента	Read out token text
+ML_getKey	LFSA	2g5	Прочитать ключ элемента	Read out token key
+ML_getString	LFSA	2g5	Прочитать строку из элементов	Read out string contents from tokens
+ML_getValue	LFSA	2g5	Прочитать значение элемента без лишних знаков	Read out normalized string value of a token
+ML_getNextLine	LFSA	2g5	Читать длинную строку по частям	Read out complex strings line-by-line
+BTI	A	345	BCD в INT	BCD to INT
+ITB	A	345	INT в BCD	INT to BCD
+BTD	A	345	BCD в DINT	BCD to DINT
+ITD	A	345	INT в DINT	INT to DINT
+DTB	A	345	DINT в BCD	DINT to BCD
+DTR	A	345	DINT в REAL	DINT to REAL
+INVI	A	345	Инвертировать все биты, 16 бит	Inverts every bit, 16 bits
+INVD	A	345	Инвертировать все биты, 32 бита	Inverts every bit, 32 bits
+NEGI	A	345	Сменить знак, INT	Changes the sign, INT
+NEGD	A	345	Сменить знак, DINT	Changes the sign, DINT
+NEGR	A	345	Сменить знак, REAL	Changes the sign, REAL
+CAW	A	345	Переставить байты в младшем слове аккумулятора 1	Swaps the bytes of the low word of accumulator 1
+CAD	A	345	Переставить все байты аккумулятора 1 в обратном порядке	Reverses the bytes of accumulator 1
+RND	A	345	REAL в DINT с округлением	REAL to DINT with rounding
+RND+	A	345	REAL в DINT, округление вверх	REAL to DINT, rounded up
+RND-	A	345	REAL в DINT, округление вниз	REAL to DINT, rounded down
+#prog	Управление	Control
+-(JMP)	L	342g5	Перейти на метку при RLO = 1	Jumps to a label at RLO = 1
+-(JMPN)	L	342g5	Перейти на метку при RLO = 0	Jumps to a label at RLO = 0
+JMP	F	342g5	Перейти на метку при RLO = 1	Jumps to a label at RLO = 1
+JMPN	F	342g5	Перейти на метку при RLO = 0	Jumps to a label at RLO = 0
+LABEL	LF	342g5	Метка для перехода	Jump label
+JMP_LIST	LF	2g5	Перейти на одну из меток по номеру	Define jump list
+SWITCH	LF	2g5	Перейти на метку по результату сравнений	Jump distributor
+-(RET)	L	342g5	Выйти из блока	Leaves the block
+RET	F	342g5	Выйти из блока	Leaves the block
+IF	S	342g5	Выполнить при условии: IF, ELSIF, ELSE, END_IF	Run conditionally
+CASE	S	342g5	Выбрать ветку по целому числу	Create multiway branch
+FOR	S	342g5	Цикл с известным числом проходов	Run in counting loop
+WHILE	S	342g5	Цикл, пока условие верно, проверка до прохода	Run if condition is met
+REPEAT	S	342g5	Цикл до выполнения UNTIL, проверка после прохода	Run if condition is not met
+CONTINUE	S	342g5	Перейти к следующему проходу цикла	Recheck loop condition
+EXIT	S	342g5	Сразу выйти из цикла	Exit loop immediately
+GOTO	S	342g5	Перейти на метку	Jump
+RETURN	S	342g5	Выйти из блока	Exit block
+(* *)	S	342g5	Комментарий на несколько строк	A comment over several lines
+(/* */)	S	342g5	Комментарий, который переводится на другие языки	A comment that can be translated
+REGION	S	342g5	Свернуть часть кода под одним именем	Structure program code
+ENDIS_PW	LFSA	2g5	Разрешить или запретить пароли уровней доступа	Locking and unlocking passwords of the CPU access levels
+RE_TRIGR	LFSA	342g5	Перезапустить контроль времени цикла	Restart cycle monitoring time
+STP	LFSA	342g5	Перевести CPU в STOP	Exit program
+GET_ERROR	LFSA	2g5	Узнать ошибку в этом блоке, подробно	Get error locally
+GET_ERR_ID	LFSA	2g5	Узнать номер ошибки в этом блоке	Get error ID locally
+INIT_RD	LFSA	5	Вернуть начальные значения сохраняемых данных	Initialize all retain data
+WAIT	LFSA	345	Подождать заданное время, программа стоит	Configure time delay
+RUNTIME	LFSA	2g5	Измерить время выполнения программы	Measure program runtime
+COMPRESS	LFSA	4	Сжать память CPU	Compress CPU memory
+PROTECT	LFSA	34	Сменить уровень защиты CPU	Change protection level
+CiR	LFSA	4	Управлять изменением конфигурации в RUN (CiR)	Control CiR process
+-(OPN)	L	34	Открыть глобальный DB	Opens a global DB
+-(OPNI)	L	34	Открыть экземплярный DB	Opens an instance DB
+OPN	FA	345	Открыть глобальный DB	Opens a global DB
+OPNI	F	34	Открыть экземплярный DB	Opens an instance DB
+OPNDI	A	345	Открыть экземплярный DB	Opens an instance DB
+JU	A	345	Перейти всегда	Jumps always
+JC	A	345	Перейти при RLO = 1	Jumps at RLO = 1
+JCN	A	345	Перейти при RLO = 0	Jumps at RLO = 0
+JCB	A	345	Перейти при RLO = 1 и сохранить RLO в BR	Jumps at RLO = 1 and saves the RLO in BR
+JNB	A	345	Перейти при RLO = 0 и сохранить RLO в BR	Jumps at RLO = 0 and saves the RLO in BR
+JBI	A	345	Перейти при BR = 1	Jumps at BR = 1
+JNBI	A	345	Перейти при BR = 0	Jumps at BR = 0
+JO	A	345	Перейти при переполнении (OV = 1)	Jumps on an overflow (OV = 1)
+JOS	A	345	Перейти, если было переполнение (OS = 1)	Jumps after a stored overflow (OS = 1)
+JZ	A	345	Перейти, если результат 0	Jumps when the result is 0
+JN	A	345	Перейти, если результат не 0	Jumps when the result is not 0
+JP	A	345	Перейти, если результат больше 0	Jumps when the result is above 0
+JM	A	345	Перейти, если результат меньше 0	Jumps when the result is below 0
+JPZ	A	345	Перейти, если результат 0 или больше	Jumps when the result is 0 or above
+JMZ	A	345	Перейти, если результат 0 или меньше	Jumps when the result is 0 or below
+JUO	A	345	Перейти, если результат неверный	Jumps when the result is not valid
+JL	A	345	Перейти на одну из меток по номеру	Jumps to one of the labels by its number
+LOOP	A	345	Цикл: вычитает 1 и переходит, пока не 0	Loop: subtracts 1 and jumps until 0
+CDB	A	345	Поменять местами регистры DB и DI	Swaps the registers DB and DI
+L DBLG	A	345	Загрузить длину открытого глобального DB	Loads the length of the open global DB
+L DBNO	A	345	Загрузить номер открытого глобального DB	Loads the number of the open global DB
+L DILG	A	345	Загрузить длину открытого экземплярного DB	Loads the length of the open instance DB
+L DINO	A	345	Загрузить номер открытого экземплярного DB	Loads the number of the open instance DB
+CALL	A	345	Вызвать блок с параметрами	Calls a block with parameters
+CC	A	345	Вызвать блок при RLO = 1, без параметров	Calls a block at RLO = 1, without parameters
+UC	A	345	Вызвать блок всегда, без параметров	Calls a block always, without parameters
+BE	A	345	Конец блока	End of the block
+BEC	A	345	Выйти из блока при RLO = 1	Leaves the block at RLO = 1
+BEU	A	345	Выйти из блока всегда	Leaves the block always
+#word	Логика слов	Words
+AND	LF	342g5	И по битам слова	AND logic operation
+OR	LF	342g5	ИЛИ по битам слова	OR logic operation
+XOR	LF	342g5	Исключающее ИЛИ по битам слова	EXCLUSIVE OR logic operation
+INVERT	LF	342g5	Инвертировать все биты	Create ones complement
+DECO	LFSA	342g5	Включить бит с заданным номером	Decode
+ENCO	LFSA	342g5	Узнать номер младшего включённого бита	Encode
+SEL	LFSA	342g5	Выбрать одно из двух значений по биту	Select
+MUX	LF	2g5	Выбрать одно из нескольких значений по номеру	Selects one of several values by its number
+MUX	S	342g5	Выбрать одно из нескольких значений по номеру	Selects one of several values by its number
+DEMUX	LFS	2g5	Записать значение в один из выходов по номеру	Demultiplex
+AW	A	345	И по битам, слово	AND bit by bit, word
+OW	A	345	ИЛИ по битам, слово	OR bit by bit, word
+XOW	A	345	Исключающее ИЛИ по битам, слово	Exclusive OR bit by bit, word
+AD	A	345	И по битам, двойное слово	AND bit by bit, double word
+OD	A	345	ИЛИ по битам, двойное слово	OR bit by bit, double word
+XOD	A	345	Исключающее ИЛИ по битам, двойное слово	Exclusive OR bit by bit, double word
+#shift	Сдвиг	Shift
+SHR	LFS	342g5	Сдвиг вправо	Shift right
+SHL	LFS	342g5	Сдвиг влево	Shift left
+ROR	LFS	342g5	Циклический сдвиг вправо	Rotate right
+ROL	LFS	342g5	Циклический сдвиг влево	Rotate left
+SSI	A	345	Сдвиг вправо со знаком, INT	Shifts right with the sign, INT
+SSD	A	345	Сдвиг вправо со знаком, DINT	Shifts right with the sign, DINT
+SLW	A	345	Сдвиг влево, слово	Shifts left, word
+SRW	A	345	Сдвиг вправо, слово	Shifts right, word
+SLD	A	345	Сдвиг влево, двойное слово	Shifts left, double word
+SRD	A	345	Сдвиг вправо, двойное слово	Shifts right, double word
+RLD	A	345	Циклический сдвиг влево, двойное слово	Rotates left, double word
+RRD	A	345	Циклический сдвиг вправо, двойное слово	Rotates right, double word
+RLDA	A	345	Циклический сдвиг влево на бит через CC 1	Rotates left by one bit through CC 1
+RRDA	A	345	Циклический сдвиг вправо на бит через CC 1	Rotates right by one bit through CC 1
+#accu	Аккумуляторы	Accumulators
+TAK	A	345	Поменять местами аккумуляторы 1 и 2	Swaps accumulators 1 and 2
+PUSH	A	345	Сдвинуть аккумуляторы вверх	Shifts the accumulators up
+POP	A	345	Сдвинуть аккумуляторы вниз	Shifts the accumulators down
+ENT	A	34	Аккумуляторы 2 и 3 сдвинуть в 3 и 4	Shifts accumulators 2 and 3 to 3 and 4
+LEAVE	A	34	Аккумуляторы 3 и 4 сдвинуть в 2 и 3	Shifts accumulators 3 and 4 to 2 and 3
++AR1	A	345	Прибавить к AR1	Adds to AR1
++AR2	A	345	Прибавить к AR2	Adds to AR2
+BLD	A	345	Служебная строка для показа, ничего не делает	A display line, does nothing
+NOP 0	A	345	Пустая команда	Null instruction
+NOP 1	A	345	Пустая команда	Null instruction
+#add	Старые	Legacy
+DRUM	LFSA	345	Командоаппарат: 16 выходов по шагам	Implement sequencer
+DCAT	LFSA	345	Контроль времени открытия или закрытия	Discrete control-timer alarm
+MCAT	LFSA	345	Контроль времени хода: открыть и закрыть отдельными командами	Motor control-timer alarm
+IMC	LFSA	345	Сравнить входы с маской	Compare input bits with the bits of a mask
+SMC	LFSA	345	Найти шаг, маска которого совпадает со входами	Compare scan matrix
+LEAD_LAG	LFSA	345	Динамическое звено: опережение и запаздывание	Lead and lag algorithm
+SEG	LFSA	345	Код для семисегментного индикатора	Create bit pattern for seven-segment display
+BCDCPL	LFSA	345	Дополнение до десяти для числа BCD	Create tens complement
+BITSUM	LFSA	345	Посчитать включённые биты	Count number of set bits
+SET	LFSA	34	Установить область битов в 1	Sets an area of bits to 1
+SETP	LFSA	4	Установить в 1 область битов периферии и образа выходов	Sets an area of bits to 1 in the I/O and in the output image
+SETI	LFSA	34	Установить в 1 целые байты периферии	Sets whole bytes of the I/O to 1
+RESET	LFSA	34	Сбросить область битов в 0	Resets an area of bits to 0
+RESETP	LFSA	4	Сбросить в 0 область битов периферии и образа выходов	Resets an area of bits to 0 in the I/O and in the output image
+RESETI	LFSA	34	Сбросить в 0 целые байты периферии	Resets whole bytes of the I/O to 0
+REPL_VAL	LFSA	34	Подставить значение вместо непрочитанного входа	Enter substitute value
+DRUM_X	LFSA	34	Командоаппарат: 16 выходов по шагам	Implement sequencer
+TONR_X	LFSA	34	Накапливает время включения	Time accumulator
+WSR	LFSA	34	Записать данные в регистр сдвига	Save data to shift register
+SHRB	LFSA	34	Сдвинуть бит в регистр сдвига	Shift bit to shift register
+-| |- (BR, OV…)	L	34	Контакт бита состояния	Contact of a status bit
+-|/|- (BR, OV…)	L	34	Контакт бита состояния с инверсией	Negated contact of a status bit
+BR, OV, OS, UO, ==0…	F	34	Опрос бита состояния	Scans a status bit
+-(CALL)	L	34	Вызвать FC без параметров	Calls an FC without parameters
+CALL	F	34	Вызвать FC без параметров	Calls an FC without parameters
+-(SAVE)	L	34	Сохранить RLO в бит BR	Saves the RLO in the BR bit
+SAVE	F	34	Сохранить RLO в бит BR	Saves the RLO in the BR bit
+-(MCR<)	L	34	Открыть зону MCR	Opens an MCR area
+-(MCR>)	L	34	Закрыть зону MCR	Closes an MCR area
+-(MCRA)	L	34	Включить MCR	Enables the MCR
+-(MCRD)	L	34	Выключить MCR	Disables the MCR
+MCR<	F	34	Открыть зону MCR	Opens an MCR area
+MCR>	F	34	Закрыть зону MCR	Closes an MCR area
+MCRA	FA	34	Включить MCR	Enables the MCR
+MCRD	FA	34	Выключить MCR	Disables the MCR
+MCR(	A	34	Открыть зону MCR	Opens an MCR area
+)MCR	A	34	Закрыть зону MCR	Closes an MCR area
+@ext
+#time	Время	Time
+T_COMP		34g5	Сравнить два значения времени	Compare time tags
+T_CONV		3425	Перевести тип времени или вынуть из него часть	Convert times and extract
+T_ADD		342g5	Прибавить интервал времени	Add times
+T_SUB		342g5	Вычесть интервал времени	Subtract times
+T_DIFF		342g5	Разница между двумя моментами	Time difference
+T_COMBINE		34g5	Собрать дату и время в одно значение	Combine times
+WR_SYS_T		342g5	Установить часы CPU	Set time-of-day
+RD_SYS_T		342g5	Прочитать часы CPU (системное время)	Read time-of-day
+RD_LOC_T		2g5	Прочитать местное время	Read local time
+WR_LOC_T		2g5	Установить часы по местному времени	Write local time
+SET_TIMEZONE		2g5	Задать часовой пояс и переход на летнее время	Set time zone
+SNC_RTCB		345	Синхронизировать часы ведомых устройств	Synchronize slave clocks
+TIME_TCK		34g5	Счётчик миллисекунд CPU для измерения интервалов	Read time counter
+RTM		342g5	Счётчик моточасов CPU	Runtime meters
+SET_CLKS		4	Установить часы и их состояние	Set time-of-day and time-of-day status
+SET_RTM		34	Задать значение счётчика моточасов	Set runtime meters
+CTRL_RTM		34	Запустить или остановить счётчик моточасов	Start and stop runtime meters
+READ_RTM		34	Прочитать счётчик моточасов	Read runtime meters
+LOC_TIME		4	Посчитать местное время	Query time-of-day status and local time
+BT_LT		34	Базовое время в местное	Calculate local time from base time
+LT_BT		34	Местное время в базовое	Calculate base time from local time
+S_LTINT		34	Задать прерывание по местному времени	Set time-of-day interrupt using local time
+SET_SW		34	Переход на летнее и зимнее время, без состояния часов	Set daylight saving time/standard time without time-of-day status
+SET_SW_S		34	Переход на летнее и зимнее время, с состоянием часов	Set daylight saving time/standard time with time-of-day status
+TIMESTMP		34	Передать сообщения с меткой времени от IM 153	Transfer time-stamped alarms
+WS_RULES		34	DB с правилами перехода на летнее время	Rule DB for converting the base time to local time
+#str	Строки	Strings
+S_MOVE		2g5	Скопировать строку	Move character string
+S_COMP		34g5	Сравнить строки	Compare character strings
+S_CONV		342g5	Перевести строку в число и обратно	Convert character string
+STRG_VAL		2g5	Строку в число, с заданным форматом	Convert character string to numerical value
+VAL_STRG		2g5	Число в строку, с заданным форматом	Convert numerical value to character string
+Strg_TO_Chars		2g5	Строку в массив символов	Convert character string to Array of CHAR
+Chars_TO_Strg		2g5	Массив символов в строку	Convert Array of CHAR to character string
+MAX_LEN		2g5	Наибольшая длина строки	Determine the length of a character string
+JOIN		2g5	Соединить несколько строк в массив символов	Joining multiple character strings
+SPLIT		2g5	Разделить массив символов на строки	Splitting a character array into multiple character strings
+ATH		342g5	Текст ASCII в шестнадцатеричное число	Convert ASCII string to hexadecimal number
+HTA		342g5	Шестнадцатеричное число в текст ASCII	Convert hexadecimal number to ASCII string
+LEN		342g5	Текущая длина строки	Determine the length of a character string
+CONCAT		342g5	Соединить строки	Combine character strings
+LEFT		342g5	Взять первые символы	Read the left character of a character string
+RIGHT		342g5	Взять последние символы	Read the right characters of a character string
+MID		342g5	Взять символы из середины	Read middle characters of a character string
+DELETE		342g5	Удалить символы	Delete characters in a character string
+INSERT		342g5	Вставить символы	Insert characters in a character string
+REPLACE		342g5	Заменить символы	Replace characters in a character string
+FIND		342g5	Найти текст в строке	Find characters in a character string
+GetSymbolName		2g5	Имя тега, подключённого к входу блока	Read out a tag on the input parameter
+GetInstanceName		2g5	Имя экземпляра блока	Read out name of the read instance
+GetInstancePath		2g5	Полный путь экземпляра блока	Query composite global name of the block instance
+GetBlockName		2g5	Имя блока	Read out name of the block
+GetSymbolForReference		g5	Имя тега, на который указывает ссылка	Determine name of an indirectly addressed object
+#io	Периферия	I/O
+UPDAT_PI		34g5	Обновить образ входов	Update the process image inputs
+UPDAT_PO		34g5	Обновить образ выходов	Update the process image outputs
+SYNC_PI		34g5	Обновить образ входов в такте шины	Synchronize the process image inputs
+SYNC_PO		34g5	Обновить образ выходов в такте шины	Synchronize the process image outputs
+RDREC		342g5	Прочитать запись данных модуля	Read data record
+WRREC		342g5	Записать запись данных в модуль	Write data record
+GETIO		342g5	Прочитать все входы субмодуля	Read all inputs of a submodule
+SETIO		342g5	Записать все выходы субмодуля	Write all outputs of a submodule
+GETIO_PART		342g5	Прочитать часть входов субмодуля	Read inputs of a submodule
+SETIO_PART		342g5	Записать часть выходов субмодуля	Write outputs of a submodule
+RALRM		342g5	Прочитать причину прерывания от устройства	Receive interrupt
+D_ACT_DP		342g5	Включить или выключить устройство DP или PROFINET	Activate/deactivate DP slaves
+ReconfigIOSystem		2g5	Перестроить состав IO system под опции машины	Reconfigure IO system
+InitIOSystemSync		5	Выбрать, какие интерфейсы IRT синхронизировать	Define type of synchronization between PROFINET IRT interfaces
+StartIOSystemSync		5	Запустить синхронизацию интерфейсов IRT	Start manual synchronization of PROFINET IRT interfaces
+GetIOSystemSync		5	Состояние синхронизации интерфейсов IRT	Determine status information for synchronization between PROFINET interfaces
+GetPNWorkingClock		5	Номер такта изохронного интерфейса PROFINET	Determine synchronization cycle of an isochronous PROFINET interface
+RD_REC		345	Прочитать запись данных модуля, старая команда	Read data record from I/O
+WR_REC		345	Записать запись данных в модуль, старая команда	Write data record to I/O
+DPRD_DAT		342g5	Прочитать входы устройства целиком, без разрыва данных	Read consistent data of a DP standard slave
+DPWR_DAT		342g5	Записать выходы устройства целиком, без разрыва данных	Write consistent data of a DP standard slave
+RCVREC		342g5	I-Device: принять запись данных от контроллера	Receive data record
+PRVREC		342g5	I-Device: отдать запись данных контроллеру	Make data record available
+DPSYC_FR		345	SYNC и FREEZE для группы DP slave	Synchronize DP slaves / Freeze inputs
+DPNRM_DG		3425	Прочитать диагностику DP slave	Read diagnostics data from a DP slave
+DP_TOPOL		345	Узнать топологию DP через диагностические повторители	Determine topology for DP master system
+ASI_CTRL		345	Управлять ведущим AS-i	Control AS-i master behavior
+ASi_3422		34	Управлять ведущим AS-i, старая команда	Control AS-i master behavior
+SALRM		34	I-slave: послать прерывание ведущему	Send interrupt
+DP_PRAL		34	I-slave: вызвать аппаратное прерывание у ведущего	Trigger hardware interrupt from DP standard slave
+SET_ADDR		3	Задать свой адрес PROFIBUS	Setting network address as own iSlave
+RD_DPAR		34g5	Прочитать параметры модуля	Read module data record
+RD_DPARA		3g5	Прочитать параметры модуля, асинхронно	Read module data record asynchronously
+RD_DPARM		4g5	Прочитать параметры модуля из конфигурации	Read data record from configured system data
+WR_DPARM		34g5	Передать модулю параметры из конфигурации	Transfer data record
+PARM_MOD		34	Передать модулю все его параметры	Transfer module data records
+WR_PARM		34	Записать динамические параметры модуля	Write module data record
+#pe	PROFIenergy	PROFIenergy
+PE_START_END		34g5	Включить и закончить режим экономии	Start and exit energy-saving mode
+PE_CMD		34g5	Любая команда PROFIenergy: пауза, чтение состояния	Start and exit energy-saving mode / Read out status information
+PE_DS3_Write_ET200S		34g5	ET 200S: какие PM-E отключать в паузе	Set power module switching behavior
+PE_WOL		342g5	Пауза и запуск через WakeOnLan	Starting and stopping energy-saving mode via WakeOnLan
+PE_I_DEV		32g5	I-Device: принять команду PROFIenergy	Control PROFIenergy commands in the I-Device
+PE_Error_RSP		32g5	Ответ: ошибка	Generate negative answer to command
+PE_Start_RSP		32g5	Ответ на начало паузы	Generate answer to command at start of pause
+PE_End_RSP		32g5	Ответ на конец паузы	Generate answer to command at end of pause
+PE_List_Modes_RSP		32g5	Ответ: список режимов экономии	Generate queried energy savings modes as answer
+PE_Get_Mode_RSP		32g5	Ответ: данные режима экономии	Generate queried energy data as answer
+PE_PEM_Status_RSP		32g5	Ответ: текущий режим	Generate PEM status as answer
+PE_Identify_RSP		32g5	Ответ: какие команды поддерживаются	Generate supported PROFIenergy commands as answer
+PE_Measurement_List_RSP		32g5	Ответ: список измеряемых величин	Generate list of supported measured values as answer
+PE_Measurement_Value_RSP		32g5	Ответ: измеренные значения	Generate queried measured values as answer
+#irq	Прерывания	Interrupts
+ATTACH		2g5	Связать OB с событием прерывания	Attach an OB to an interrupt event
+DETACH		2g5	Отвязать OB от события прерывания	Detach an OB from an interrupt event
+SET_CINT		2g5	Задать период циклического OB	Set cyclic interrupt parameters
+QRY_CINT		2g5	Узнать период и состояние циклического OB	Query cyclic interrupt parameters
+SET_TINT		34g5	Задать время вызова OB по часам	Set time-of-day interrupt
+SET_TINTL		2g5	Задать время вызова OB по часам, местное или системное	Set time-of-day interrupt
+CAN_TINT		342g5	Отменить вызов OB по часам	Cancel time-of-day interrupt
+ACT_TINT		342g5	Включить вызов OB по часам	Enable time-of-day interrupt
+QRY_TINT		342g5	Состояние OB по часам	Query status of time-of-day interrupt
+SRT_DINT		342g5	Вызвать OB один раз через заданное время	Start time-delay interrupt
+CAN_DINT		342g5	Отменить отложенный вызов OB	Cancel time-delay interrupt
+QRY_DINT		342g5	Состояние отложенного вызова OB	Query time-delay interrupt status
+MSK_FLT		34g5	Не вызывать OB 121 и OB 122 для выбранных ошибок	Mask synchronous error events
+DMSK_FLT		34g5	Снова вызывать OB 121 и OB 122	Unmask synchronous error events
+READ_ERR		34g5	Какие замаскированные ошибки случились	Read out event status register
+DIS_IRT		34g5	Запретить прерывания, события теряются	Disable interrupt event
+EN_IRT		34g5	Разрешить прерывания	Enable interrupt event
+DIS_AIRT		342g5	Отложить прерывания с высоким приоритетом	Delay execution of higher priority interrupts and asynchronous error events
+EN_AIRT		342g5	Выполнить отложенные прерывания	Enable execution of higher priority interrupts and asynchronous error events
+MP_ALM		4	S7-400: прерывание для всех CPU в мультипроцессорной стойке	Multicomputing interrupt
+#alm	Сообщения	Alarms
+Program_Alarm		g5	Сообщение из программы с сопутствующими значениями	Generate program alarm with associated values
+Get_AlarmState		g5	Состояние сообщения Program_Alarm	Output alarm status
+Gen_UsrMsg		2g5	Записать своё сообщение в буфер диагностики	Generate user diagnostic alarms
+Get_Alarm		g5	Прочитать активное сообщение	Read pending alarm
+Ack_Alarms		g5	Квитировать сообщения	Acknowledge alarms
+Get_AlarmResources		g5	Сколько сообщений ещё можно создать	Determine the number of available alarm instances
+Program_Alarm_Eventstate		g5	Сообщение из программы и его состояние в одном блоке	Generate program alarm with associated values (EventState, AlarmClass and AlarmState)
+GetTextlistEntry		2g5	Прочитать текст из списка текстов	Providing text lists
+GetGraphElementText		2g5	Прочитать текст элемента GRAPH	Accessing texts of GRAPH elements
+NOTIFY_8P		4	До восьми сигналов, без квитирования	Report up to eight signal changes
+ALARM_8		4	Восемь сигналов, без сопутствующих значений	Create PLC alarms without associated values for eight signals
+ALARM_8P		4	Восемь сигналов, с сопутствующими значениями	Create PLC alarms with associated values for eight signals
+NOTIFY		4	Один сигнал, без квитирования	Report a signal change
+ALARM		4	Один сигнал, с показом квитирования	Create PLC alarms with acknowledgement display
+ALARM_S		34	Сообщение, которое квитировать не нужно	Generate alarm message
+ALARM_SQ		34	Сообщение с квитированием	Generate alarm message with acknowledgement
+ALARM_D		34	Сообщение, которое всегда квитировано	Create permanently acknowledged PLC alarms
+ALARM_DQ		34	Сообщение, которое можно квитировать	Create acknowledgeable PLC alarms
+ALARM_SC		34	Квитировано ли последнее сообщение ALARM_SQ	Determine acknowledgement status of the last ALARM_SQ incoming alarm
+WR_USMSG		34	Записать своё событие в буфер диагностики	Write a user diagnostics event to the diagnostic buffer
+AR_SEND		4	Послать данные в архив	Send archive data
+EN_MSG		4	Разрешить сообщения	Enable PLC alarms
+DIS_MSG		4	Запретить сообщения	Disable PLC alarms
+READ_SI		34	Узнать занятые системные ресурсы сообщений	Read out dynamically assigned system resources
+DEL_SI		34	Освободить системные ресурсы сообщений	Delete dynamically assigned system resources
+#diag	Диагностика	Diagnostics
+RD_SINFO		34g5	Почему вызван этот OB: стартовая информация	Read current OB start information
+RT_INFO		g5	Время выполнения OB, связи и цикла	Read out runtime statistics
+LED		2g5	Состояние светодиода CPU	Read LED status
+Get_IM_Data		2g5	Данные I&M: артикул, серийный номер, версия	Reading identification and maintenance data
+GET_NAME		2g5	Имя устройства PROFINET или DP	Read out name of an IO device or a DP slave
+GetStationInfo		2g5	IP- и MAC-адрес устройства PROFINET	Read information of an IO device
+GetChecksum		2g5	Контрольная сумма программы	Read out checksum
+GetSMCinfo		2g5	Сведения о карте памяти	Reading out information about the SIMATIC memory card
+GetClockStatus		g5	Состояние часов CPU	Read out status of the CPU clock
+DeviceStates		2g5	Какие устройства сети неисправны или отключены	Read module status information in an IO system
+ModuleStates		2g5	Какие модули устройства неисправны	Read module status information of a module
+GEN_DIAG		g5	Сообщить о неисправности модуля из программы	Generate diagnostics information
+GET_DIAG		2g5	Прочитать диагностику модуля	Read diagnostic information
+Profiling		g5	Запустить или остановить профилирование программы	Starting or stopping profiling with selected configuration
+RDSYSST		34	Прочитать список состояний системы (SZL)	Read system status list
+OB_RT		4	Время выполнения OB	Determine OB program runtime
+C_DIAG		4	Состояние соединений	Determine current connection status
+#rec	Рецепты, архивы	Recipes, logs
+CTRL_PWM		2	Широтно-импульсный выход	Pulse-width modulation
+CTRL_PTO		2	Последовательность импульсов с заданной частотой	Output a pulse sequence with a preset frequency
+RecipeExport		2g5	Записать рецепты из DB в файл CSV	Exporting recipes
+RecipeImport		2g5	Прочитать рецепты из файла CSV в DB	Importing recipes
+DataLogCreate		2g5	Создать файл архива	Create data log
+DataLogOpen		2g5	Открыть файл архива	Open data log
+DataLogClear		2g5	Очистить архив	Empty data log
+DataLogWrite		2g5	Записать строку в архив	Write data log
+DataLogClose		2g5	Закрыть файл архива	Close data log
+DataLogDelete		2g5	Удалить файл архива	Delete data log
+DataLogNewFile		2g5	Продолжить архив в новом файле	Data log in new file
+FileReadC		2g5	Прочитать файл с карты памяти	Read file from Memory Card
+FileWriteC		2g5	Записать файл на карту памяти	Write file on the memory card
+FileDelete		g5	Удалить файл с карты памяти	Delete file on the memory card
+#db	DB и адреса	DB, addresses
+CREATE_DB		2g5	Создать DB	Create data block
+READ_DBL		342g5	Прочитать DB из загрузочной памяти	Read from data block in the load memory
+WRIT_DBL		342g5	Записать DB в загрузочную память	Write to data block in the load memory
+ATTR_DB		2g5	Свойства DB: длина, защита записи	Read data block attribute
+DELETE_DB		2g5	Удалить DB	Delete data block
+DEL_DB		34	Удалить DB	Delete data block
+CREAT_DB		34	Создать DB	Create data block
+CREA_DB		34	Создать DB, сохраняемый или нет	Create data block / retentive
+CREA_DBL		34	Создать DB в загрузочной памяти	Create data block in the load memory
+TEST_DB		34	Проверить DB: есть ли он, длина, защита записи	Test data block
+GEO2LOG		2g5	Слот модуля в аппаратный идентификатор	Determine hardware identifier from slot
+LOG2GEO		2g5	Аппаратный идентификатор в слот модуля	Determine slot from hardware identifier
+LOG2MOD		g5	Адрес из STEP 7 V5.5 в аппаратный идентификатор	Determine the hardware identifier from addressing of STEP 7 V5.5 SPx
+IO2MOD		2g5	Адрес входа или выхода в аппаратный идентификатор	Determine hardware identifier from an IO address
+RD_ADDR		2g5	Адреса входов и выходов модуля по его идентификатору	Determine IO addresses from the hardware identifier
+GEO_LOG		345	Слот модуля в начальный адрес	Determine hardware identifier from slot
+LOG_GEO		345	Начальный адрес в слот модуля	Determine slot from hardware identifier
+RD_LGADR		345	Все адреса модуля	Determine IO addresses from the hardware identifier
+GADR_LGC		345	Слот и номер байта в адрес	Determine hardware identifier from slot and offset in the user data address area
+LGC_GADR		345	Адрес в слот модуля	Determine slot from hardware identifier
+#tab	Таблицы	Tables
+ATT		34	Добавить значение в таблицу	Add value to table
+FIFO		34	Забрать первое значение таблицы	Output first value of the table
+TBL_FIND		34	Найти значение в таблице	Find value in table
+LIFO		34	Забрать последнее значение таблицы	Output last value in the table
+TBL		34	Копирование или логика между таблицами	Execute table instruction
+TBL_WRD		34	Скопировать значение из таблицы	Copy value from table
+WRD_TBL		34	Логика значения с элементом таблицы и запись	Link value logically with table element and save
+DEV		34	Стандартное отклонение значений таблицы	Calculate standard deviation
+CDT		34	Найти значение в одной таблице, взять из другой	Correlated data tables
+TBL_TBL		34	Логика двух таблиц	Link tables
+PACK		34	Собрать данные в таблицу или разложить из неё	Collect/distribute table data
+#etc	Прочее	Other
+TryLockMutex		2g5	Занять mutex, если он свободен	Lock mutex for the current thread, if possible
+LockMutex		2g5	Занять mutex, при занятом ждать	Lock mutex for the current thread, as soon as this is possible
+UnlockMutex		2g5	Освободить mutex	Remove lock from a mutex
+GetMutexInfo		2g5	Состояние mutex	Read mutex information
+ListLockedMutexes		2g5	Список занятых mutex	List locked mutexes
+Random		5	Случайное число	Generate random number
+SHA2		5	Хеш SHA2	Form hash value using SHA2
+Encrypt		5	Зашифровать данные	Encrypt user data
+Decrypt		5	Расшифровать данные	Decrypt user data
+RH_CTRL		5	S7-1500R/H: запретить или разрешить синхронизацию (SYNCUP)	Influencing sequences in R/H systems
+RH_GetPrimaryID		5	S7-1500R/H: какая CPU ведущая	Determining the redundancy ID of the primary CPU
+ACK_FCT_WARN		2g5	F-CPU: квитировать предупреждение о времени F-цикла	Acknowledge warning message for exceeding the F-cycle time
+RIB_INIT		5	Обмен с Linux: подготовить теги DB	Initialize symbols for the provided and used DBs
+RIB_CONNECT		5	Обмен с Linux: подключиться	Connect to RIB
+RIB_READ		5	Обмен с Linux: прочитать данные	Read data from Linux applications
+RIB_WRITE		5	Обмен с Linux: передать данные	Transfer data to Linux applications
+RIB_DISCONNECT		5	Обмен с Linux: отключиться	Disconnect from RIB
+@com
+#s7	S7	S7
+GET		342g5	Прочитать данные из другой CPU	Read data from a remote CPU
+PUT		342g5	Записать данные в другую CPU	Write data to a remote CPU
+USEND		34g5	Послать данные без подтверждения приёма программой	Send data uncoordinated
+URCV		34g5	Принять данные от USEND	Receive data uncoordinated
+BSEND		34g5	Послать большой блок данных частями	Send data in segments
+BRCV		34g5	Принять данные от BSEND	Receive data in segments
+C_CNTRL		3	Состояние соединения, S7-300	Query connection status
+CONTROL		4	Состояние соединения, S7-400	Determine connection status for the instance of an instruction
+GET_S		3	S7-300: прочитать данные из другой CPU	Read data from a remote CPU
+PUT_S		3	S7-300: записать данные в другую CPU	Write data to a remote CPU
+USEND_S		3	S7-300: послать данные без подтверждения	Send data uncoordinated
+URCV_S		3	S7-300: принять данные от USEND	Receive data uncoordinated
+PRINT		4	Послать данные на принтер	Send data to printer
+START		4	Запустить другую CPU (warm или cold restart)	Execute a warm restart or cold restart on a remote device
+STOP		4	Перевести другую CPU в STOP	Change a remote device to STOP mode
+RESUME		4	Запустить другую CPU (hot restart)	Initiate a hot restart on a remote device
+STATUS		4	Запросить состояние другой CPU	Query the status of a remote partner
+USTATUS		4	Принять состояние, которое другая CPU шлёт сама	Uncoordinated receiving of remote device status
+X_SEND		34	MPI: послать данные за пределы станции	Send data to a communication partner outside the local S7 station
+X_RCV		34	MPI: принять данные от X_SEND	Receive data from a communication partner outside the local S7 station
+X_GET		34	MPI: прочитать данные за пределами станции	Read data from a communication partner outside the local S7 station
+X_PUT		34	MPI: записать данные за пределами станции	Write data to a communication partner outside the local S7 station
+X_ABORT		34	MPI: разорвать соединение за пределами станции	Abort an existing connection to a communication partner outside the local S7 station
+I_GET		34	Прочитать данные партнёра внутри станции	Read data from a communication partner within the local S7 station
+I_PUT		34	Записать данные партнёра внутри станции	Write data to a communication partner within the local S7 station
+I_ABORT		34	Разорвать соединение внутри станции	Abort an existing connection to a communication partner within the local S7 station
+#tcp	TCP, UDP	TCP, UDP
+TSEND_C		2g5	Установить соединение и послать данные	Establishing a connection and sending data
+TRCV_C		2g5	Установить соединение и принять данные	Establishing a connection and receiving data
+TMAIL_C		2g5	Послать письмо	Transfer email
+CommConfig		g5	Прочитать или сменить настройки связи: IP, DNS, NTP	Reading and changing communication parameters
+TCON		342g5	Установить соединение	Establishing a communication connection
+TDISCON		342g5	Разорвать соединение	Terminate communication connection
+TSEND		342g5	Послать данные по соединению	Send data via communication connection
+TRCV		342g5	Принять данные по соединению	Receive data via communication connection
+TUSEND		342g5	Послать данные по UDP	Sending data
+TURCV		342g5	Принять данные по UDP	Receiving data
+T_RESET		2g5	Перезапустить соединение	Resetting the connection
+T_DIAG		2g5	Состояние соединения	Checking the connection
+T_CONFIG		2g5	Сменить IP-адрес или имя PROFINET	Configure interface
+TCONSettings		2g5	Прочитать или задать свойства соединения	Preparing and installing the communication connection
+IP_CONF		34	Сменить настройки IP	Change IP configuration parameters
+FW_TCP		34	FETCH и WRITE по TCP	Swap data using FETCH and WRITE via TCP
+FW_IOT		34	FETCH и WRITE по ISO-on-TCP	Swap data using FETCH and WRITE via ISO-on-TCP
+WWW		342g5	Связать программу со своими страницами web-сервера	Synchronizing user pages
+#opc	OPC UA	OPC UA
+OPC_UA_ReadList_C		g5	Соединиться и прочитать теги, один блок	Set up session and read tags
+OPC_UA_WriteList_C		g5	Соединиться и записать теги, один блок	Set up session and write tags
+OPC_UA_MethodCall_C		g5	Соединиться и вызвать метод, один блок	Set up session and call method
+OPC_UA_Connect		g5	Соединиться с сервером	Create connection
+OPC_UA_NamespaceGetIndexList		g5	Узнать номера пространств имён	Read namespace indexes
+OPC_UA_NodeGetHandleList		g5	Получить handle тегов	Get handles for read and write access
+OPC_UA_TranslatePathList		g5	Найти NodeId по пути	Determine current NodeIds
+OPC_UA_ReadList		g5	Прочитать теги	Reading tags
+OPC_UA_WriteList		g5	Записать теги	Write tags
+OPC_UA_NodeReleaseHandleList		g5	Освободить handle тегов	Release handles for read and write access
+OPC_UA_Disconnect		g5	Разорвать соединение	Close the connection
+OPC_UA_ConnectionGetStatus		g5	Состояние соединения	Read connection status
+OPC_UA_MethodGetHandleList		g5	Получить handle методов	Get handles for method calls
+OPC_UA_MethodCall		g5	Вызвать метод	Call method
+OPC_UA_MethodReleaseHandleList		g5	Освободить handle методов	Release handles for method calls
+OPC_UA_ServerMethodPre		2g5	Сервер: принять вызов метода	Preparing the server method call
+OPC_UA_ServerMethodPost		2g5	Сервер: ответить на вызов метода	Post preparation of the server method call
+#mb	Modbus	Modbus
+MB_CLIENT		2g5	Modbus TCP, клиент	Communicating via PROFINET as a Modbus TCP client
+MB_SERVER		2g5	Modbus TCP, сервер	Communicating via PROFINET as a Modbus TCP server
+MB_RED_CLIENT		25	Modbus TCP, клиент с резервированием	Redundant communication over PROFINET as MODBUS-TCP client
+MB_RED_SERVER		25	Modbus TCP, сервер с резервированием	Communicating via PROFINET as a MODBUS TCP server
+Modbus_Comm_Load		342g5	Modbus RTU: настроить порт	Configure communication module for Modbus
+Modbus_Master		342g5	Modbus RTU, ведущий	Communicate as Modbus master
+Modbus_Slave		342g5	Modbus RTU, ведомый	Communicate as Modbus slave
+MB_COMM_LOAD		2	Modbus RTU: настроить порт, старая команда	Configure port on the PtP module for Modbus RTU
+MB_MASTER		2	Modbus RTU, ведущий, старая команда	Communicate via the PtP port as Modbus master
+MB_SLAVE		2	Modbus RTU, ведомый, старая команда	Communicate via the PtP port as Modbus slave
+MODBUSPN		34	Modbus TCP через порт PN, клиент или сервер	Communicating as Modbus/TCP client or Modbus/TCP server
+MODBUSCP		34	Modbus TCP через CP, клиент или сервер	Communicate as Modbus/TCP client or Modbus/TCP server
+MODB_341		34	Modbus RTU, ведомый на CP 341	Modbus slave instruction for CP 341
+MODB_441		34	Modbus RTU, ведомый на CP 441	Modbus slave instruction for CP 441
+S_MODB		34	Modbus RTU, ведомый на ET 200S 1SI	Modbus slave instruction for ET 200S 1SI
+#ptp	RS-485, RS-232	RS-485, RS-232
+Port_Config		2g5	Настроить порт	Configure PtP communication port
+Send_Config		2g5	Настроить передачу	Configure PtP sender
+Receive_Config		2g5	Настроить приём	Configure PtP recipient
+P3964_Config		2g5	Настроить протокол 3964(R)	Configuring the 3964(R) protocol
+Send_P2P		2g5	Послать данные	Sending data
+Receive_P2P		2g5	Принять данные	Receiving data
+Receive_Reset		2g5	Очистить буфер приёма	Clear receive buffer
+Signal_Get		2g5	Прочитать сигналы RS-232	Read status
+Signal_Set		2g5	Задать сигналы RS-232	Set accompanying signals
+Get_Features		2g5	Узнать дополнительные функции модуля	Get extended functions
+Set_Features		2g5	Включить дополнительные функции модуля	Set extended functions
+PORT_CFG		2	Настроить порт, старая команда	Configure communication parameters dynamically
+SEND_CFG		2	Настроить передачу, старая команда	Configure serial transmission parameters dynamically
+RCV_CFG		2	Настроить приём, старая команда	Configure serial receive parameters dynamically
+SEND_PTP		342	Послать данные	Transmit send buffer data
+RCV_PTP		342	Принять данные	Enable receive messages
+RCV_RST		2	Очистить буфер приёма	Delete receive buffer
+SGN_GET		2	Прочитать сигналы RS-232	Query RS-232 signals
+SGN_SET		2	Задать сигналы RS-232	Set RS-232 signals
+USS_Port_Scan / USS_Port_Scan_31		342g5	USS: обмен с приводами по порту	Communication by means of a USS network
+USS_Drive_Control / USS_Drive_Control_31		342g5	USS: пуск, стоп и уставка привода	Preparing and displaying data for the drive
+USS_Read_Param / USS_Read_Param_31		342g5	USS: прочитать параметр привода	Read data from drive
+USS_Write_Param / USS_Write_Param_31		342g5	USS: записать параметр привода	Change data in drive
+USS_PORT		2	USS: обмен по порту, старая команда	Edit communication via USS network
+USS_DRIVE		2	USS: управление приводом, старая команда	Swap data with drive
+USS_RPM		2	USS: прочитать параметр, старая команда	Readout parameters from the drive
+USS_WPM		2	USS: записать параметр, старая команда	Change parameters in the drive
+RES_RCVB		34	CPU 300C: очистить буфер приёма	Reset receive buffer (ASCII, 3964(R))
+SEND_RK		34	CPU 300C: послать данные по RK 512	Send data (RK 512)
+FETCH_RK		34	CPU 300C: запросить данные по RK 512	Fetch data (RK 512)
+SERVE_RK		34	CPU 300C: принять и отдать данные по RK 512	Receive and provide data (RK 512)
+V24_STAT_441		34	CP 441: прочитать сигналы RS-232	Reading accompanying signals from the RS232C interface
+V24_SET_441		34	CP 441: задать сигналы RS-232	Writing accompanying signals to the RS232C interface
+SEND_440		34	CP 440: послать данные	Sending Data
+RECV_440		34	CP 440: принять данные	Receiving data
+RES_RECV		34	CP 440: очистить буфер приёма	Delete receive buffer
+P_SND_RK		34	CP 341: послать или запросить данные	Fetching or sending data
+P_RCV_RK		34	CP 341: принять или отдать данные	Receive data or Provide data
+P_PRT341		34	CP 341: напечатать текст	Print message text with up to 4 variables
+V24_STAT_340 / V24_STAT		34	CP 340, CP 341: прочитать сигналы RS-232	Reading accompanying signals from the RS232C interface
+V24_SET_340 / V24_SET		34	CP 340, CP 341: задать сигналы RS-232	Writing accompanying signals to the RS232C interface
+P_SEND		34	CP 340: послать данные	Sending Data
+P_RCV		34	CP 340: принять данные	Receiving data
+P_PRINT		34	CP 340: напечатать текст	Print message text with up to 4 variables
+P_RESET		34	CP 340: очистить буфер приёма	Delete receive buffer
+S_VSTAT		34	ET 200S 1SI: прочитать сигналы RS-232	Read accompanying signals at the RS 232C interface
+S_VSET		34	ET 200S 1SI: задать сигналы RS-232	Write accompanying signals at the RS 232C interface
+S_XON		34	ET 200S 1SI: настроить управление потоком XON/XOFF	Assign parameters for XON/XOFF data flow control
+S_RTS		34	ET 200S 1SI: настроить управление потоком RTS/CTS	Assign parameters for RTS/CTS data flow control
+S_V24		34	ET 200S 1SI: настроить автоматические сигналы RS-232	Assign parameters for data flow control using automatic operation of the RS 232C accompanying signals
+S_RCV		34	ET 200S 1SI: принять данные	Receiving data
+S_SEND		34	ET 200S 1SI: послать данные	Sending Data
+S_USST		34	ET 200S 1SI: послать данные по USS	Send data to a USS slave
+S_USSR		34	ET 200S 1SI: принять данные по USS	Receive data from a USS slave
+S_USSI		34	ET 200S 1SI: подготовить USS	Initialize USS
+#cp	CP, TeleService	CP, TeleService
+AG_SEND		34	Послать данные через CP	Sends data through a CP
+AG_RECV		34	Принять данные через CP	Receives data through a CP
+AG_LSEND		34	S7-400: послать большой блок через CP	S7-400: sends a long block through a CP
+AG_LRECV		34	S7-400: принять большой блок через CP	S7-400: receives a long block through a CP
+AG_SSEND		4	S7-400: быстрая передача через CP	S7-400: fast sending through a CP
+AG_SRECV		4	S7-400: быстрый приём через CP	S7-400: fast receiving through a CP
+AG_LOCK		34	Запретить партнёру FETCH и WRITE	Locks the partner's FETCH and WRITE
+AG_UNLOCK		34	Разрешить партнёру FETCH и WRITE	Unlocks the partner's FETCH and WRITE
+AG_CNTEX		34	Проверить соединение, ping	Checks a connection, ping
+AG_CNTRL		34	Диагностика и сброс соединений CP	Diagnoses and resets the connections of a CP
+PNIO_SEND		3	CP как контроллер или устройство PROFINET: передать данные	A CP as a PROFINET controller or device: sends data
+PNIO_RECV		3	CP как контроллер или устройство PROFINET: принять данные	A CP as a PROFINET controller or device: receives data
+PNIO_RW_REC		3	Прочитать или записать запись данных через CP	Reads or writes a data record through a CP
+PNIO_Alarm		3	Принять прерывание PROFINET через CP	Receives a PROFINET interrupt through a CP
+IP_CONFIG		34	Настроить IP и соединения CP из программы	Configures the IP and the connections of a CP from the program
+FTP_CMD		345	Команды FTP	FTP commands
+LOGICAL_TRIGGER		3	Логический запуск для CP ERPC	Logical trigger for the CP ERPC
+DP_SEND		3	CP 342-5: передать данные DP	CP 342-5: sends DP data
+DP_RECV		3	CP 342-5: принять данные DP	CP 342-5: receives DP data
+DP_DIAG		3	CP 342-5: диагностика DP	CP 342-5: DP diagnostics
+DP_CTRL		3	CP 342-5: команды DP, SYNC и FREEZE	CP 342-5: DP commands, SYNC and FREEZE
+PG_DIAL		34	Позвонить на программатор	Establish remote connection to programming device/PC
+AS_DIAL		34	Позвонить на другую станцию	Establish remote connection to AS
+SMS_SEND		34	Послать SMS	Send text (SMS) message
+AS_MAIL		34	Послать письмо	Transfer email
+TM_MAIL		2	Послать письмо	Transfer email
+PN_IN		34	PROFINET CBA: обновить входы	Update the inputs of the user program interface
+PN_OUT		34	PROFINET CBA: обновить выходы	Update the outputs of the user program interface
+PN_DP		34	PROFINET CBA: обновить связи DP	Update DP interconnections
+PE_START_END_CP		3	PROFIenergy через CP: начать или закончить паузу	PROFIenergy through a CP: starts or ends a pause
+PE_CMD_CP		3	PROFIenergy через CP: послать команду	PROFIenergy through a CP: sends a command
+PE_I_DEV_CP		3	PROFIenergy через CP: ответить на команды в IO device	PROFIenergy through a CP: answers the commands in the IO device
+PE_DS3_WRITE_ET200S_CP		3	PROFIenergy через CP: настроить слоты ET 200S	PROFIenergy through a CP: sets the slots of the ET 200S
+@tech
+#pid	PID	PID
+PID_Compact		2g5	ПИД-регулятор с самонастройкой, аналоговый или импульсный выход	PID controller with tuning, analog or pulsed output
+PID_3Step		2g5	ПИД-регулятор для клапана с сигналами «открыть» и «закрыть»	PID controller for a valve with open and close signals
+PID_Temp		2g5	ПИД-регулятор температуры, нагрев и охлаждение	PID controller for temperature, heating and cooling
+CONT_C		345	ПИД-регулятор с непрерывным выходом	PID controller with a continuous output
+CONT_S		345	ПИ-регулятор для клапана с сигналами «открыть» и «закрыть»	PI controller for a valve with open and close signals
+PULSEGEN		345	Импульсы из непрерывного выхода регулятора	Pulses from the continuous output of a controller
+TCONT_CP		345	Регулятор температуры с импульсным выходом и настройкой	Temperature controller with a pulsed output and tuning
+TCONT_S		345	Регулятор температуры для клапана с сигналами «открыть» и «закрыть»	Temperature controller for a valve with open and close signals
+Polyline		2g5	Кривая по точкам	Characteristic curve through points
+SplitRange		2g5	Разделить выход регулятора на два клапана	Splits the output of a controller between two valves
+RampFunction		2g5	Ограничить скорость изменения сигнала	Limits the rate of change of a signal
+RampSoak		2g5	Программа уставки по времени	Setpoint profile over time
+Filter_PT1		2g5	Фильтр первого порядка	First-order filter
+Filter_PT2		2g5	Фильтр второго порядка	Second-order filter
+Filter_DT1		2g5	Дифференцирующее звено с фильтром	Derivative element with a filter
+Filter_Universal		g5	Фильтр с выбором типа	Filter with a choice of the type
+CONT_C_SF		34	CONT_C внутри CPU 300C	CONT_C inside a CPU 300C
+CONT_S_SF		34	CONT_S внутри CPU 300C	CONT_S inside a CPU 300C
+PULSEGEN_SF		34	PULSEGEN внутри CPU 300C	PULSEGEN inside a CPU 300C
+PID_CP		34	Standard PID Control: непрерывный и импульсный регулятор	Standard PID Control: continuous and pulsed controller
+PID_ES		34	Standard PID Control: регулятор для клапана с сигналами «открыть» и «закрыть»	Standard PID Control: controller for a valve with open and close signals
+LP_SCHED		34	Standard PID Control: вызов многих регуляторов по очереди	Standard PID Control: calls many controllers in turn
+TUN_EC		34	PID Self Tuner: настройка непрерывного регулятора	PID Self Tuner: tunes a continuous controller
+TUN_ES		34	PID Self Tuner: настройка шагового регулятора	PID Self Tuner: tunes a step controller
+#mpid	Modular PID	Modular PID
+A_DEAD_B		34	Зона нечувствительности, подстраивается сама	Adaptive dead band
+CRP_IN		34	Код аналогового входа в REAL	Analog input code to REAL
+CPR_OUT		34	REAL в код аналогового выхода	REAL to the analog output code
+DEAD_T		34	Задержка сигнала на заданное время	Dead time
+DEADBAND		34	Зона нечувствительности	Dead band
+DIF		34	Дифференцирующее звено	Derivative element
+ERR_MON		34	Контроль рассогласования	Monitors the control deviation
+INTEG		34	Интегратор	Integrator
+LAG1ST		34	Фильтр первого порядка	First-order lag
+LAG2ND		34	Фильтр второго порядка	Second-order lag
+LIMALARM		34	Четыре границы сигнала	Four limits of a signal
+LIMITER		34	Ограничить сигнал	Limits a signal
+LMNGEN_C		34	Выход непрерывного регулятора	Output of a continuous controller
+LMNGEN_S		34	Выход шагового регулятора	Output of a step controller
+NONLIN		34	Кривая по точкам	Characteristic curve through points
+NORM		34	Линейный пересчёт сигнала	Linear scaling of a signal
+OVERRIDE		34	Выбрать больший или меньший из двух выходов	Selects the greater or the lesser of two outputs
+PARA_CTL		34	Переключение набора параметров	Switches the set of parameters
+PID		34	Алгоритм ПИД	PID algorithm
+PULSEGEN_M		34	Импульсы из непрерывного выхода	Pulses from a continuous output
+RMP_SOAK		34	Программа уставки по времени	Setpoint profile over time
+ROC_LIM		34	Ограничить скорость изменения сигнала	Limits the rate of change of a signal
+SCALE_M		34	Масштабирование	Scaling
+SP_GEN		34	Уставка кнопками «больше» и «меньше»	Setpoint by the buttons up and down
+SPLT_RAN		34	Разделить выход на диапазоны	Splits the output into ranges
+SWITCH		34	Выбрать один из аналоговых сигналов	Selects one of the analog signals
+LP_SCHED_M		34	Вызов многих регуляторов по очереди	Calls many controllers in turn
+PID_FM		34	FM 355: управление регулятором	FM 355: controls the controller
+FUZ_355		34	FM 355: настройка регулятора температуры Fuzzy	FM 355: tunes the fuzzy temperature controller
+FORCE355		34	FM 355: подставить значения входов	FM 355: forces the inputs
+READ_355		34	FM 355: прочитать входы	FM 355: reads the inputs
+CH_DIAG		34	FM 355: диагностика канала	FM 355: diagnostics of a channel
+PID_PAR		34	FM 355: сменить параметры	FM 355: changes the parameters
+CJ_T_PAR		34	FM 355: температура холодного спая	FM 355: temperature of the cold junction
+PID_FM_455		34	FM 455: управление регулятором	FM 455: controls the controller
+FUZ_455		34	FM 455: настройка регулятора температуры Fuzzy	FM 455: tunes the fuzzy temperature controller
+FORCE455		34	FM 455: подставить значения входов	FM 455: forces the inputs
+READ_455		34	FM 455: прочитать входы	FM 455: reads the inputs
+CH_DIAG_455		34	FM 455: диагностика канала	FM 455: diagnostics of a channel
+PID_PAR_455		34	FM 455: сменить параметры	FM 455: changes the parameters
+CJ_T_PAR_455		34	FM 455: температура холодного спая	FM 455: temperature of the cold junction
+FMT_PID		34	FM 355-2: управление регулятором	FM 355-2: controls the controller
+FMT_PAR		34	FM 355-2: сменить параметры	FM 355-2: changes the parameters
+FMT_CJ_T		34	FM 355-2: температура холодного спая	FM 355-2: temperature of the cold junction
+FMT_DS1		34	FM 355-2: диагностика	FM 355-2: diagnostics
+FMT_TUN		34	FM 355-2: настройка	FM 355-2: tuning
+FMT_PV		34	FM 355-2: измеренные значения	FM 355-2: process values
+LP_ZONE		34	FM 455: вызывать зоны по очереди	FM 455: calls the zones in turn
+ADM_ZONE		34	FM 455: управлять группой зон	FM 455: controls a group of zones
+ZONE		34	FM 455: регулятор зоны нагрева и охлаждения	FM 455: controller of a heating and cooling zone
+#ax	Оси	Axes
+MC_Power		2g5	Включить или выключить ось	Enables or disables an axis
+MC_Reset		2g5	Квитировать ошибку оси	Acknowledges an error of an axis
+MC_Home		2g5	Найти или задать нулевую точку	Finds or sets the home position
+MC_Halt		2g5	Остановить ось	Stops an axis
+MC_MoveAbsolute		2g5	Ехать в заданную позицию	Moves to a position
+MC_MoveRelative		2g5	Проехать заданное расстояние	Moves by a distance
+MC_MoveVelocity		2g5	Ехать с заданной скоростью	Moves at a velocity
+MC_MoveJog		2g5	Ехать, пока нажата кнопка	Moves while a button is held
+MC_Stop		g5	Остановить ось и не принимать новые команды	Stops an axis and takes no new jobs
+MC_CommandTable		2	Выполнить таблицу движений	Runs a table of motions
+MC_ChangeDynamic		2	Сменить ускорение, замедление и рывок	Changes the acceleration, the deceleration and the jerk
+MC_WriteParam		2	Записать параметр оси	Writes a parameter of an axis
+MC_ReadParam		2	Прочитать параметр оси	Reads a parameter of an axis
+MC_Power_PTO		g	Ось PTO: включить или выключить ось	PTO axis: enables or disables an axis
+MC_Reset_PTO		g	Ось PTO: квитировать ошибку оси	PTO axis: acknowledges an error of an axis
+MC_Home_PTO		g	Ось PTO: найти или задать нулевую точку	PTO axis: finds or sets the home position
+MC_Halt_PTO		g	Ось PTO: остановить ось	PTO axis: stops an axis
+MC_MoveAbsolute_PTO		g	Ось PTO: ехать в заданную позицию	PTO axis: moves to a position
+MC_MoveRelative_PTO		g	Ось PTO: проехать заданное расстояние	PTO axis: moves by a distance
+MC_MoveVelocity_PTO		g	Ось PTO: ехать с заданной скоростью	PTO axis: moves at a velocity
+MC_MoveJog_PTO		g	Ось PTO: ехать, пока нажата кнопка	PTO axis: moves while a button is held
+MC_ChangeDynamic_PTO		g	Ось PTO: сменить настройки динамики	PTO axis: changes the dynamic settings
+MC_ReadParam_PTO		g	Ось PTO: прочитать параметр оси	PTO axis: reads a parameter of an axis
+MC_WriteParam_PTO		g	Ось PTO: записать параметр оси	PTO axis: writes a parameter of an axis
+MC_WriteParameter		5	Записать параметр оси	Writes a parameter of an axis
+MC_PositionProfile		5	Движение по профилю позиции	Moves along a position profile
+MC_MoveSuperimposed		5	Добавить движение поверх текущего	Adds a motion to the current one
+MC_HaltSuperimposed		5	Остановить добавленное движение	Stops the added motion
+MC_SetSensor		5	Переключить датчик положения	Switches the encoder
+MC_SetAxisSTW		5	Управлять битами слов управления 1 и 2	Controls the bits of control words 1 and 2
+MC_SaveAbsoluteEncoderData		5	Сохранить юстировку датчика для замены устройства	Saves the encoder adjustment for a device replacement
+MC_MotionInVelocity		5	Задать уставку скорости каждый такт	Sets the velocity setpoint in every cycle
+MC_MotionInPosition		5	Задать уставку позиции каждый такт	Sets the position setpoint in every cycle
+MC_MotionInSuperimposed		5	Задать уставку добавленного движения	Sets the setpoint of the added motion
+MC_MotionInSuperimposedAxes		5	Взять добавленное движение от другой оси	Takes the added motion from another axis
+MC_TorqueAdditive		5	Задать добавочный момент	Sets an additive torque
+MC_TorqueRange		5	Задать верхний и нижний предел момента	Sets the high and the low torque limit
+MC_TorqueLimiting		5	Ограничить момент, найти жёсткий упор	Limits the torque, detects a fixed stop
+MC_MeasuringInput		5	Измерить положение по сигналу один раз	Measures the position by a signal once
+MC_MeasuringInputCyclic		5	Измерять положение по сигналу циклически	Measures the position by a signal cyclically
+MC_AbortMeasuringInput		5	Отменить измерение	Cancels the measuring
+MC_OutputCam		5	Кулачок: включить или выключить	Output cam: enables or disables
+MC_CamTrack		5	Дорожка кулачков: включить или выключить	Cam track: enables or disables
+#sync	Синхронные оси	Synchronous axes
+MC_GearIn		5	Электронный редуктор: включить	Gearing: starts
+MC_GearInPos		5	Электронный редуктор с заданных позиций	Gearing from given positions
+MC_GearInVelocity		5	Электронный редуктор по скорости	Gearing by velocity
+MC_GearOut		5	Электронный редуктор: выключить	Gearing: ends
+MC_PhasingRelative		5	Сдвинуть ведущее значение на величину	Shifts the leading value by a distance
+MC_PhasingAbsolute		5	Сдвинуть ведущее значение до величины	Shifts the leading value to a value
+MC_OffsetRelative		5	Сдвинуть ведомую ось на величину	Shifts the following axis by a distance
+MC_OffsetAbsolute		5	Сдвинуть ведомую ось до величины	Shifts the following axis to a value
+MC_CamIn		5	Электронный кулачок: включить	Camming: starts
+MC_CamOut		5	Электронный кулачок: выключить	Camming: ends
+MC_SynchronizedMotionSimulation		5	Имитация синхронной работы	Simulates the synchronous operation
+MC_LeadingValueAdditive		5	Добавка к ведущему значению	Adds to the leading value
+MC_InterpolateCam		5	Рассчитать кривую кулачка	Interpolates a cam
+MC_GetCamLeadingValue		5	Ведущее значение по кривой	Leading value of a cam
+MC_GetCamFollowingValue		5	Ведомое значение по кривой	Following value of a cam
+MC_GetCamFollowingValueCyclic		5	Ведомое значение по кривой, циклически	Following value of a cam, cyclically
+MC_CopyCamData		5	Скопировать точки кривой	Copies the points of a cam
+MC_SetCamRangeScaling		5	Масштаб части кривой	Scales a range of a cam
+#kin	Кинематика	Kinematics
+MC_GroupInterrupt		5	Приостановить движение	Interrupts the motion
+MC_GroupContinue		5	Продолжить движение	Continues the motion
+MC_GroupStop		5	Остановить движение	Stops the motion
+MC_MoveLinearAbsolute		5	По прямой в точку	Along a line to a point
+MC_MoveLinearRelative		5	По прямой на расстояние	Along a line by a distance
+MC_MoveCircularAbsolute		5	По дуге в точку	Along a circle to a point
+MC_MoveCircularRelative		5	По дуге на расстояние	Along a circle by a distance
+MC_MoveDirectAbsolute		5	Кратчайшим ходом осей в точку	Point to point, to a point
+MC_MoveDirectRelative		5	Кратчайшим ходом осей на расстояние	Point to point, by a distance
+MC_TrackConveyorBelt		5	Следовать за конвейером	Tracks a conveyor
+MC_KinematicsMotionSimulation		5	Имитация движения	Simulates the motion
+MC_DefineWorkspaceZone		5	Задать зону рабочего пространства	Defines a workspace zone
+MC_DefineKinematicsZone		5	Задать зону кинематики	Defines a kinematics zone
+MC_SetWorkspaceZoneActive		5	Включить зону рабочего пространства	Activates a workspace zone
+MC_SetWorkspaceZoneInactive		5	Выключить зону рабочего пространства	Deactivates a workspace zone
+MC_SetKinematicsZoneActive		5	Включить зону кинематики	Activates a kinematics zone
+MC_SetKinematicsZoneInactive		5	Выключить зону кинематики	Deactivates a kinematics zone
+MC_DefineTool		5	Изменить инструмент	Redefines a tool
+MC_SetTool		5	Сменить активный инструмент	Changes the active tool
+MC_SetOcsFrame		5	Изменить систему координат объекта	Redefines the object coordinate system
+MC_KinematicsTransformation		5	Положения осей в координаты	Axis positions to coordinates
+MC_InverseKinematicsTransformation		5	Координаты в положения осей	Coordinates to axis positions
+MC_LoadProgram		5	Interpreter: загрузить программу	Interpreter: loads a program
+MC_RunProgram		5	Interpreter: запустить программу	Interpreter: starts a program
+MC_StopProgram		5	Interpreter: остановить программу	Interpreter: stops a program
+#hsc	Счёт, датчики	Counting, encoders
+CTRL_HSC		2	S7-1200: управлять скоростным счётчиком	S7-1200: controls a high-speed counter
+CTRL_HSC_EXT		2	S7-1200: управлять скоростным счётчиком, расширенный	S7-1200: controls a high-speed counter, extended
+High_Speed_Counter		5	Счёт и измерение модулем TM или Compact CPU	Counting and measuring with a TM module or a Compact CPU
+SSI_Absolute_Encoder		5	Положение от датчика SSI	Position from an SSI encoder
+DQ4_CAM		5	Четыре кулачковых выхода по положению	Four cam outputs by the position
+DQ8_CAM		5	Восемь кулачковых выходов по положению	Eight cam outputs by the position
+TIO_SYNC		5	Синхронизировать модули Time-based IO	Synchronizes the Time-based IO modules
+TIO_DI		5	Прочитать фронты входа с метками времени	Reads the edges of an input with their time stamps
+TIO_DI_ONCE		5	Прочитать фронты входа с метками времени, один раз	Reads the edges of an input with their time stamps once
+TIO_DQ		5	Включить и выключить выход в заданный момент	Switches an output at a given time
+COUNT		3	CPU 300C: счёт	CPU 300C: counting
+FREQUENC		3	CPU 300C: измерение частоты	CPU 300C: measures the frequency
+PULSE		3	CPU 300C: широтно-импульсный выход	CPU 300C: pulse width modulation
+ANALOG		3	CPU 300C: позиционирование с аналоговым выходом	CPU 300C: positioning with an analog output
+DIGITAL		3	CPU 300C: позиционирование с дискретными выходами	CPU 300C: positioning with digital outputs
+CNT_CTRL		34	FM 350-1, FM 450-1: управление счётчиком	FM 350-1, FM 450-1: controls the counter
+CNT_CTL1		34	FM 350-1, FM 450-1: управление счётом	FM 350-1, FM 450-1: controls the counting
+CNT_CTL2		34	FM 350-1, FM 450-1: управление счётом в такте шины	FM 350-1, FM 450-1: controls the counting in isochronous mode
+DIAG_INF		34	FM 350-1, FM 450-1: диагностика	FM 350-1, FM 450-1: diagnostics
+CNT2_CTR		34	FM 350-2: управление счётчиком	FM 350-2: controls the counter
+CNT2WRPN		34	FM 350-2: записать значения	FM 350-2: writes the values
+CNT2RDPN		34	FM 350-2: прочитать значения	FM 350-2: reads the values
+DIAG_RD		34	FM 350-2: диагностика	FM 350-2: diagnostics
+#pos	FM, приводы	FM, drives
+SINA_POS		3425	Позиционирование привода SINAMICS, telegram 111	Positions a SINAMICS drive, telegram 111
+SINA_SPEED		3425	Скорость привода SINAMICS, telegram 1	Speed of a SINAMICS drive, telegram 1
+SINA_PARA		3425	Прочитать или записать до 16 параметров привода	Reads or writes up to 16 parameters of a drive
+SINA_PARA_S		3425	Прочитать или записать один параметр привода	Reads or writes one parameter of a drive
+SINA_INFEED		25	Управление модулем питания SINAMICS, telegram 370	Controls a SINAMICS infeed, telegram 370
+ABS_INIT		34	FM 351: подготовить канал	FM 351: prepares a channel
+ABS_CTRL		34	FM 351: управление позиционированием	FM 351: controls the positioning
+ABS_DIAG		34	FM 351: диагностика	FM 351: diagnostics
+ABS_CTRL_451		34	FM 451: управление позиционированием	FM 451: controls the positioning
+ABS_DIAG_451		34	FM 451: диагностика	FM 451: diagnostics
+CAM_INIT		34	FM 352: подготовить канал	FM 352: prepares a channel
+CAM_CTRL		34	FM 352: управление кулачками	FM 352: controls the cams
+CAM_DIAG		34	FM 352: диагностика	FM 352: diagnostics
+CAM_CTRL_452		34	FM 452: управление кулачками	FM 452: controls the cams
+CAM_DIAG_452		34	FM 452: диагностика	FM 452: diagnostics
+CAM_MSRM_452		34	FM 452: измеренные значения	FM 452: measured values
+MC_Init		34	Easy Motion Control: подготовить ось	Easy Motion Control: prepares an axis
+MC_MoveAbsolute		34	Easy Motion Control: ехать в позицию	Easy Motion Control: moves to a position
+MC_MoveRelative		34	Easy Motion Control: проехать расстояние	Easy Motion Control: moves by a distance
+MC_MoveJog		34	Easy Motion Control: ехать, пока нажата кнопка	Easy Motion Control: moves while a button is held
+MC_Home		34	Easy Motion Control: нулевая точка	Easy Motion Control: home position
+MC_StopMotion		34	Easy Motion Control: остановить	Easy Motion Control: stops
+MC_Control		34	Easy Motion Control: регулятор положения	Easy Motion Control: position controller
+MC_Simulation		34	Easy Motion Control: имитация оси	Easy Motion Control: simulates an axis
+MC_GearIn		34	Easy Motion Control: электронный редуктор	Easy Motion Control: gearing
+EncoderIM178		34	Easy Motion Control: датчик через IM 178-4	Easy Motion Control: encoder through IM 178-4
+EncoderFM450		34	Easy Motion Control: датчик через FM 450-1	Easy Motion Control: encoder through FM 450-1
+EncoderET200S1SSI		34	Easy Motion Control: датчик через ET 200S 1SSI	Easy Motion Control: encoder through ET 200S 1SSI
+EncoderAbsSensorDP		34	Easy Motion Control: датчик SIMODRIVE sensor по PROFIBUS DP	Easy Motion Control: encoder SIMODRIVE sensor through PROFIBUS DP
+EncoderSM338		34	Easy Motion Control: датчик через SM 338	Easy Motion Control: encoder through SM 338
+EncoderET200S1Count		34	Easy Motion Control: датчик через ET 200S 1Count	Easy Motion Control: encoder through ET 200S 1Count
+EncoderFM350		34	Easy Motion Control: датчик через FM 350-1	Easy Motion Control: encoder through FM 350-1
+EncoderCPU314C		34	Easy Motion Control: датчик через CPU 314C	Easy Motion Control: encoder through CPU 314C
+EncoderIM174		34	Easy Motion Control: датчик через IM 174	Easy Motion Control: encoder through IM 174
+EncoderSINAMICS		34	Easy Motion Control: датчик через SINAMICS	Easy Motion Control: encoder through SINAMICS
+EncoderUniversal		34	Easy Motion Control: датчик любого модуля	Easy Motion Control: encoder of any module
+OutputIM178		34	Easy Motion Control: выход через IM 178-4	Easy Motion Control: output through IM 178-4
+OutputSM432		34	Easy Motion Control: выход через SM 432	Easy Motion Control: output through SM 432
+OutputET200S2AO		34	Easy Motion Control: выход через ET 200S 2AO	Easy Motion Control: output through ET 200S 2AO
+OutputCPU314C		34	Easy Motion Control: выход через CPU 314C	Easy Motion Control: output through CPU 314C
+OutputSM332		34	Easy Motion Control: выход через SM 332	Easy Motion Control: output through SM 332
+OutputMM4_DP		34	Easy Motion Control: выход через MICROMASTER 4 (DP)	Easy Motion Control: output through MICROMASTER 4 (DP)
+OutputIM174		34	Easy Motion Control: выход через IM 174	Easy Motion Control: output through IM 174
+OutputSINAMICS		34	Easy Motion Control: выход через SINAMICS	Easy Motion Control: output through SINAMICS
+OutputUniversal		34	Easy Motion Control: выход любого модуля	Easy Motion Control: output of any module
+@ob
+#s34	S7-300/400	S7-300/400
+OB 1		Основной цикл: повторяется, пока CPU в RUN	The main cycle: repeats while the CPU is in RUN
+OB 10–17	85	По дате и времени	By the date and the time
+OB 20–23	85	Через заданную задержку после команды SRT_DINT	After a delay that SRT_DINT starts
+OB 30–38	85	Через равные промежутки времени	At equal intervals of time
+OB 40–47	85	Аппаратное прерывание от канала модуля	A hardware interrupt from a channel of a module
+OB 55	85	Slave DPV1 или IO device сменил режим, например RUN на STOP	A DPV1 slave or an IO device has changed its mode, for example from RUN to STOP
+OB 56	85	У слота slave DPV1 или IO device изменили параметры	The parameters of a slot of a DPV1 slave or an IO device have changed
+OB 57	85	Прерывание, которое задал изготовитель slave DPV1 или IO device	An interrupt defined by the manufacturer of the DPV1 slave or the IO device
+OB 60	85	S7-400: команда MP_ALM запускает его сразу на всех CPU стойки	S7-400: MP_ALM starts it at once on all CPUs of the rack
+OB 61–64	85	В такте DP или PROFINET, isochronous mode	In the cycle of DP or PROFINET, isochronous mode
+OB 65	85	Только Technology CPU: в такте обновления технологических DB	Technology CPUs only: in the cycle that updates the technology DBs
+OB 70	h	S7-400H: периферия потеряла избыточность или вернула её	S7-400H: the I/O has lost its redundancy or got it back	По справочнику системных функций CPU останется в RUN. Руководство S7-400H требует загружать OB 70 всегда, иначе STOP.	The system functions manual says that the CPU stays in RUN. The S7-400H manual says to load OB 70 always, otherwise STOP.
+OB 72	S	S7-400H: CPU потеряли избыточность, сменился master, ошибка синхронизации	S7-400H: the CPUs have lost redundancy, the master has changed, a synchronization error	Руководство S7-400H требует загружать OB 72 всегда.	The S7-400H manual says to load OB 72 always.
+OB 80	S	Цикл длиннее заданного максимума или OB вызван снова до своего конца	The cycle is longer than the set maximum, or an OB is called again before it has ended	Второй раз за один цикл из-за его длины: STOP и с OB 80.	Twice in one cycle because of its length: STOP even with OB 80.
+OB 81	R	Батарея, а на S7-400 и блок питания: неисправность или её уход	The battery, on an S7-400 the power supply too: a fault comes or goes
+OB 82	S	Модуль с включённым диагностическим прерыванием: неисправность или её уход	A module with the diagnostic interrupt enabled: a fault comes or goes
+OB 83	S	Вынули или вставили модуль из конфигурации	A configured module has been pulled or plugged	S7-300: только CPU 31x PN/DP и только для PROFINET IO.	S7-300: only CPUs 31x PN/DP and only for PROFINET IO.
+OB 84	R	CPU нашёл и исправил ошибку памяти	The CPU has found and corrected a memory error
+OB 85	S	Нет нужного OB или ошибка доступа при обновлении образа процесса	A needed OB is missing, or an access error while the process image is updated
+OB 86	S	Отказ или возврат устройства, всей сети DP или PROFINET, на S7-400 и стойки расширения	A device, a whole DP or PROFINET system or, on an S7-400, an expansion rack has failed or returned
+OB 87	m	Ошибка связи	A communication error
+OB 88	S	Блок прерван: слишком большая вложенность вызовов или не хватило локальных данных	A block is aborted: the calls are nested too deep or the local data has run out
+OB 90		Пока не прошло заданное минимальное время цикла	While the set minimum cycle time has not passed
+OB 100		Пуск: warm restart	Startup: warm restart
+OB 101		Пуск S7-400: hot restart	Startup of an S7-400: hot restart
+OB 102		Пуск: cold restart	Startup: cold restart
+OB 121	S	Ошибка программы, например вызван блок, которого нет в CPU	A programming error, for example a call of a block that is not in the CPU
+OB 122	S	Ошибка доступа к данным модуля	An error while accessing the data of a module
+#s12	S7-1200	S7-1200
+OB 1, OB ≥ 123		Основной цикл: повторяется, пока CPU в RUN	The main cycle: repeats while the CPU is in RUN
+OB 100, OB ≥ 123		Пуск: переход из STOP в RUN	Startup: from STOP to RUN
+OB ≥ 10		По дате и времени, не больше двух OB	By the date and the time, two OBs at most
+OB ≥ 20		Через заданную задержку после команды SRT_DINT, не больше четырёх OB	After a delay that SRT_DINT starts, four OBs at most
+OB ≥ 30		Через равные промежутки времени	At equal intervals of time
+OB ≥ 40		Фронт на входе или событие скоростного счётчика HSC, не больше 50 OB	An edge at an input or an event of a high-speed counter HSC, 50 OBs at most
+OB 55		Status interrupt от устройства	A status interrupt of a device
+OB 56		Update interrupt от устройства	An update interrupt of a device
+OB 57		Прерывание, которое задал изготовитель устройства или профиль	An interrupt defined by the manufacturer or by a profile
+OB 80	v	Цикл длиннее заданного максимума, OB вызван снова до своего конца, прерывание потеряно	The cycle is longer than the set maximum, an OB is called again before it has ended, an interrupt is lost	STOP вызывает только длинный цикл, при других ошибках времени CPU остаётся в RUN. Второе превышение без RE_TRIGR: STOP и с OB 80. Руководство S7-1200 уточняет: если OB 80 никогда не загружали, STOP только при втором превышении.	Only a long cycle causes STOP, with other time errors the CPU stays in RUN. A second excess without RE_TRIGR: STOP even with OB 80. The S7-1200 manual adds: if OB 80 has never been loaded, STOP comes only at the second excess.
+OB 82	R	Модуль нашёл ошибку, например обрыв провода	A module has found an error, for example a wire break
+OB 83	R	Вынули или вставили модуль распределённой периферии	A module of the distributed I/O has been pulled or plugged	Модуль рядом с CPU вынут или вставлен: STOP всегда.	A module next to the CPU has been pulled or plugged: always STOP.
+OB 86	R	Отказ или возврат устройства PROFINET или PROFIBUS	A PROFINET or PROFIBUS device has failed or returned
+OB 91, OB 92		MC-Servo и MC-Interpolator: регулирование осей, создаёт TIA Portal	MC-Servo and MC-Interpolator: closed-loop control of axes, created by TIA Portal
+#s15	S7-1500	S7-1500
+OB 1, OB ≥ 123		Основной цикл: повторяется, пока CPU в RUN	The main cycle: repeats while the CPU is in RUN
+OB 100, OB ≥ 123		Пуск: переход из STOP в RUN	Startup: from STOP to RUN
+OB 10–17		По дате и времени	By the date and the time
+OB 20–23		Через заданную задержку после команды SRT_DINT	After a delay that SRT_DINT starts
+OB 30–38		Через равные промежутки времени	At equal intervals of time
+OB 40–47	R	Аппаратное прерывание от канала модуля	A hardware interrupt from a channel of a module
+OB 55	R	Status interrupt от устройства	A status interrupt of a device
+OB 56	R	Update interrupt от устройства	An update interrupt of a device
+OB 57	R	Прерывание, которое задал изготовитель устройства или профиль	An interrupt defined by the manufacturer or by a profile
+OB 61–64	R	В такте шины, isochronous mode	In the cycle of the bus, isochronous mode
+OB 67, OB 68, OB 91, OB 92, OB 95, OB 97, OB 98		Motion Control: регулирование осей	Motion Control: closed-loop control of axes
+OB 70	R	S7-1500R/H: периферия потеряла избыточность	S7-1500R/H: the I/O has lost its redundancy
+OB 72	R	S7-1500R/H: CPU потеряли избыточность	S7-1500R/H: the CPUs have lost their redundancy
+OB 80	S	Цикл длиннее заданного максимума или другая ошибка времени	The cycle is longer than the set maximum, or another time error	STOP вызывает только длинный цикл, при других ошибках времени CPU остаётся в RUN. Второе превышение в том же цикле без RE_TRIGR: STOP и с OB 80.	Only a long cycle causes STOP, with other time errors the CPU stays in RUN. A second excess in the same cycle without RE_TRIGR: STOP even with OB 80.
+OB 82	R	Модуль нашёл ошибку, например обрыв провода	A module has found an error, for example a wire break
+OB 83	R	Вынули или вставили модуль	A module has been pulled or plugged	Модуль рядом с CPU вынут или вставлен: STOP всегда. Исключения: CPU 1510SP-1 PN, 1512SP-1 PN и 1514SP-2 PN.	A module next to the CPU has been pulled or plugged: always STOP. Exceptions: CPU 1510SP-1 PN, 1512SP-1 PN and 1514SP-2 PN.
+OB 86	R	Отказ или возврат устройства PROFINET или PROFIBUS	A PROFINET or PROFIBUS device has failed or returned
+OB 121	S	Ошибка программы, если в блоке нет GET_ERROR и GET_ERR_ID	A programming error, if the block has no GET_ERROR and no GET_ERR_ID
+OB 122	R	Ошибка доступа к периферии, если в блоке нет GET_ERROR и GET_ERR_ID	An I/O access error, if the block has no GET_ERROR and no GET_ERR_ID

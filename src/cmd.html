@@ -1,0 +1,45 @@
+<section id="cmd" data-view="cmd" hidden>
+  <h2 class="sr">Основные команды</h2>
+
+  <div class="card slim" id="cmBar">
+    <div class="find">
+      <input
+        type="search"
+        id="cmFind"
+        placeholder="Поиск"
+        aria-label="Поиск"
+        autocomplete="off"
+        autocapitalize="off"
+        spellcheck="false"
+        enterkeyhint="search"
+        maxlength="60"
+      />
+      <p class="hint" id="cmSay" role="status"></p>
+    </div>
+  </div>
+
+  <div class="card slim" id="cmPick">
+    <div class="choices sig" role="group" aria-label="Язык">
+      <button class="choice" type="button" data-lang="L">LAD</button>
+      <button class="choice" type="button" data-lang="F">FBD</button>
+      <button class="choice" type="button" data-lang="S">SCL</button>
+      <button class="choice" type="button" data-lang="A">STL</button>
+      <button class="choice" type="button" data-lang="B">Блоки</button>
+      <button class="choice" type="button" data-lang="O">OB</button>
+    </div>
+    <div class="seg" role="group" aria-label="Блоки" data-for="lang=B">
+      <button type="button" data-blk="ext">Extended</button>
+      <button type="button" data-blk="tech">Technology</button>
+      <button type="button" data-blk="com">Communication</button>
+    </div>
+    <div class="choices pair" id="cmGroups" role="group" aria-label="Группа"></div>
+  </div>
+
+  <div class="card slim" id="cmCard">
+    <ul class="cmdl" id="cmList"></ul>
+    <p class="note" id="cmStl">S7-1200 язык STL не поддерживает.</p>
+    <p class="note" id="cmG2">«1200, кроме G2»: для S7-1200 G2 справка Siemens эту команду не называет.</p>
+    <p class="note" id="cmOb85">Если OB прерывания нет, CPU вызывает OB 85. Нет и OB 85: STOP.</p>
+    <p class="note" id="cmOb12">OB 121 и OB 122 у S7-1200 нет: при ошибке программы или доступа к периферии CPU остаётся в RUN. Для S7-1200 G2 отдельного описания OB в справке нет.</p>
+  </div>
+</section>
