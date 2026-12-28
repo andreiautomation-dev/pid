@@ -14749,23 +14749,11 @@ The CPU does not see the Y-Link itself: address 21 is set on the IMs, while HW C
 Выставить 12 на обоих IM, снять и снова подать 24 В: новый адрес IM принимает только после этого.
 Set 12 on both IMs, switch 24 V off and on again: only then the IM accepts a new address.
 
-Посмотреть
-Look
-
-Измерить и осмотреть
-Measure and inspect
-
-Вмешаться
-Intervene
-
 Найдено
 Found
 
 из
 of
-
-, лучшее
-, best
 
 Тренд PV и выхода регулятора
 Trend of the PV and the controller output
@@ -14788,9 +14776,6 @@ The cause is right, but the checks have not proved it and it does not count. It 
 ».
 ”.
 
-Рекомендуемый путь,
-Recommended path,
-
 Ещё раз
 Again
 
@@ -14811,9 +14796,6 @@ Theory
 
 <b>Ошибок</b>
 <b>Mistakes</b>
-
-Проверки
-Checks
 
 Точно? Нажмите ещё раз
 Sure? Press again
@@ -26454,3 +26436,243 @@ Which OBs to load to the CPU always.
 
 OB 80 при первом и втором превышении времени цикла.
 OB 80 at the first and the second excess of the cycle time.
+
+Коробка
+Junction box
+
+Модуль AI
+AI module
+
+Программа
+Program
+
+Тренд
+Trend
+
+Головка
+Head
+
+Модуль DI
+DI module
+
+Модуль DQ
+DQ module
+
+Реле
+Relay
+
+Вентили
+Valves
+
+Модуль AQ
+AQ module
+
+Счётчик
+Meter
+
+Бак
+Tank
+
+Земля
+Ground
+
+Сеть 230 В
+230 V mains
+
+Автоматы
+Breakers
+
+Клапаны
+Valves
+
+Панель
+Panel
+
+Батарея
+Battery
+
+Станция 5
+Station 5
+
+Карта памяти
+Memory card
+
+Проект
+Project
+
+DB уставок
+Setpoint DB
+
+Ноутбук
+Laptop
+
+Таймер
+Timer
+
+Сервер NTP
+NTP server
+
+Журнал
+Log
+
+Сумматор
+Totalizer
+
+Блок PS
+PS module
+
+Коммутатор
+Switch
+
+Станция 6
+Station 6
+
+Станция 8
+Station 8
+
+Штекеры
+Plugs
+
+Штекер
+Plug
+
+Разъём
+Connector
+
+Кольцо
+Ring
+
+Модуль CM
+CM module
+
+Весы
+Scale
+
+Проекты
+Projects
+
+Фильтр
+Filter
+
+Шаг пуска
+Startup step
+
+Привод
+Actuator
+
+Шток
+Stem
+
+Регуляторы
+Controllers
+
+SP и PV
+SP and PV
+
+Трубы
+Pipes
+
+Клапан воды
+Water valve
+
+Телеграмма
+Telegram
+
+Входы STO
+STO inputs
+
+Цепь PTC
+PTC circuit
+
+Торможение
+Braking
+
+Задвижки
+Gate valves
+
+Вентилятор
+Fan
+
+Шкаф
+Cabinet
+
+IM линии A
+IMs of line A
+
+Шина DP
+DP bus
+
+Слейв
+Slave
+
+F-канал
+F channel
+
+Дверь
+Door
+
+Оба CPU
+Both CPUs
+
+Оптика
+Fibre
+
+Резервный
+Standby
+
+Станция 9
+Station 9
+
+Сервер 1
+Server 1
+
+Сервер 2
+Server 2
+
+OS-клиент
+OS client
+
+Сообщения
+Messages
+
+Теги
+Tags
+
+Архив
+Archive
+
+Лицензии
+Licenses
+
+Экран OS
+OS screen
+
+Ввод
+Mains
+
+, лучший счёт
+, best score
+
+/^(?:(?:Около|Меньше|Больше) )?[\d,.–]+ (?:м?В|м?А|[кМ]?Ом)(?=[.,]|$)/
+/^(?:(?:About|Below|More than) )?[\d,.–]+ (?:m?V|m?A|[kM]?Ω)(?=[.,]|$)/
+
+Ваши шаги,<br />
+Your steps,<br />
+
+Короткий путь,<br />
+Short way,<br />
+
+Проверка, которая не сузила круг причин: −
+A check that did not narrow the causes: −
+
+. Неверный диагноз: −
+. A wrong diagnosis: −
+
+<b>Очки</b>
+<b>Points</b>
+
+Здесь всё проверено.
+Everything here is checked.
+
+Результаты
+Results

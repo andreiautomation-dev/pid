@@ -11,8 +11,8 @@ const ok = (name, good, got = '') => {
   console.log((good ? 'OK   ' : 'FAIL ') + name, good ? '' : ` [${got}]`);
 };
 const src = (f) => fs.readFileSync(path.join(__dirname, '../src', f), 'utf8');
-const topics = ['data', 'sig', 'pwr', 'cpu', 'net', 'loop', 'drv', 'red', 'pcs'].map((t) => src(`train_${t}.js`)).join('\n');
-const { TOPICS, CASES } = new Function(topics + 'return { TOPICS, CASES }')(),
+const topics = ['data', 'sig', 'pwr', 'cpu', 'net', 'loop', 'drv', 'red', 'pcs', 'map'].map((t) => src(`train_${t}.js`)).join('\n');
+const { TOPICS, CASES, MAPS } = new Function(topics + 'return { TOPICS, CASES, MAPS }')(),
   { SCN } = new Function(src('diag_data.js') + src('diag_routes.js') + 'return { SCN }')();
 const total = (c, ids) => ids.reduce((n, k) => n + c.checks[k].min, 0);
 
@@ -40,6 +40,8 @@ const total = (c, ids) => ids.reduce((n, k) => n + c.checks[k].min, 0);
       for (const k of x.proof) for (const g of all) if (g !== f && said(g, k) === said(f, k)) E(`${k} does not tell ${f} from ${g}`);
     }
     if (new Set(all.map((f) => c.faults[f].name)).size < all.length) E('names');
+    const placed = (MAPS[id] || []).flatMap((x) => x[2].split(' '));
+    if (String([...placed].sort()) !== String(Object.keys(c.checks).sort()) || MAPS[id].length > 6) E('scheme');
   }
   for (const [id, t] of Object.entries(TOPICS))
     if (!t.name || t.know.length < 3 || !Object.values(CASES).some((c) => c.topic === id)) errs.push('topic ' + id);
@@ -237,6 +239,11 @@ const total = (c, ids) => ids.reduce((n, k) => n + c.checks[k].min, 0);
     await p.tap(`#trWork [data-fault="${f}"]`);
     await p.tap(`#trWork [data-fault="${f}"]`);
   };
+  /* A check is found at its place of the scheme */
+  const make = async (p, id, k) => {
+    await p.tap(`#trWork [data-at="${MAPS[id].findIndex((x) => x[2].split(' ').includes(k))}"]`);
+    await p.tap(`#trWork [data-check="${k}"]`);
+  };
   const p = await open();
 
   /* ---------- every cause by its recommended path ---------- */
@@ -257,39 +264,53 @@ const total = (c, ids) => ids.reduce((n, k) => n + c.checks[k].min, 0);
       (await p.locator('#trItems [data-id]:visible').count()) === Object.values(CASES).filter((c) => c.topic === 'cpu').length,
   );
   {
-    const wrong = [];
-    for (const [id, c] of Object.entries(CASES))
-      for (const [f, x] of Object.entries(c.faults)) {
+    const wrong = [],
+      all = Object.entries(CASES).flatMap(([id, c]) => Object.entries(c.faults).map(([f, x]) => [id, c, f, x]));
+    const walk = async (part) => {
+      const p = await open();
+      for (const [id, c, f, x] of all.filter((_, i) => i % 4 === part)) {
         await put(p, { level: 'easy', id, run: { f, did: [], wrong: [] } });
-        for (const k of x.path) await p.tap(`#trWork [data-check="${k}"]`);
+        for (const k of x.path) await make(p, id, k);
         const seen = await p.$$eval('#trWork .did', (l) =>
-          l.map((e) =>
-            e
-              .querySelector('p')
-              .textContent.replace(/[\u2060]/g, '')
-              .replace(/\u00a0/g, ' '),
-          ),
+          l.map((e) => {
+            const p = e.querySelector('p:not(.risk)');
+            return (p ? p.textContent : e.querySelector('.lcd').textContent + '.').replace(/\u2060/g, '').replace(/\u00a0/g, ' ');
+          }),
         );
         if (!x.path.every((k) => seen.includes(x.find[k] ?? c.checks[k].ok))) wrong.push(`${id} ${f}: ${seen}`);
         await twice(p, f);
         const end = await p.innerText('#trEnd'),
-          s = await stored(p);
-        if (
-          !end.includes('Верно') ||
-          s.best[id][f] !== total(c, x.path) ||
-          String(await outs(p)) !== `${total(c, x.path)},${x.path.length},0`
-        )
+          s = await stored(p),
+          [pts, time, slips] = await outs(p);
+        if (!end.includes('Верно') || s.best[id][f] !== total(c, x.path) || time !== total(c, x.path) || slips)
           wrong.push(`${id} ${f}: ${await outs(p)}`);
+        if (s.pts[id][f] !== pts || pts < 100 - 10 * (x.path.length - 1)) wrong.push(`${id} ${f}: ${pts} points`);
+        /* The short way of the review: no more steps than the recommended one, and it brings all the points */
+        const short = (
+          await p.$$eval('#trEnd .ways > :last-child li', (l) =>
+            l.map((e) => e.textContent.replace(/[\u2060]/g, '').replace(/\u00a0/g, ' ')),
+          )
+        ).map((name) => Object.keys(c.checks).find((k) => c.checks[k].name === name));
+        if (!short.length || short.length > x.path.length || !x.proof.includes(short.at(-1))) wrong.push(`${id} ${f}: short ${short}`);
+        else if (short.length < x.path.length) {
+          await put(p, { id, run: { f, did: [], wrong: [] } });
+          for (const k of short) await make(p, id, k);
+          await twice(p, f);
+          if ((await outs(p))[0] !== 100) wrong.push(`${id} ${f}: ${await outs(p)} by the short way ${short}`);
+        } else if (pts !== 100) wrong.push(`${id} ${f}: ${pts} by the short way`);
       }
-    ok('каждая причина находится по рекомендуемому пути', !wrong.length, wrong.slice(0, 4).join('; '));
+      await p.context().close();
+    };
+    await Promise.all([0, 1, 2, 3].map(walk));
+    ok('каждая причина находится по рекомендуемому пути, короткий путь даёт 100 очков', !wrong.length, wrong.slice(0, 4).join('; '));
   }
 
   /* ---------- the score ---------- */
   const leak = { id: 'ma', run: { f: 'leak', did: [], wrong: [] } };
   await p.evaluate(() => localStorage.clear());
   await put(p, leak);
-  await p.tap('[data-check=disp]');
-  await p.tap('[data-check=ai]');
+  await make(p, 'ma', 'disp');
+  await make(p, 'ma', 'ai');
   ok('опасное действие: время и ошибка', String(await outs(p)) === '45,2,1', await outs(p));
   await p.tap('#trWork [data-fault=scale]');
   ok('одно касание причину не выбирает', String(await outs(p)) === '45,2,1');
@@ -305,14 +326,22 @@ const total = (c, ids) => ids.reduce((n, k) => n + c.checks[k].min, 0);
     JSON.stringify((await stored(p)).best),
   );
   await put(p, { ...leak, best: { easy: { ma: { leak: 20 } }, hard: { ma: { leak: 25 } } } });
-  for (const k of ['cab', 'loop', 'volt']) await p.tap(`[data-check=${k}]`);
+  await make(p, 'ma', 'cab');
+  ok(
+    'показание мультиметра стоит на схеме и в результате',
+    (await p.innerText('#trWork [data-at="2"] .lcd')).replace(/\s/g, ' ') === '17,60 мА' && (await p.locator('.did .lcd').count()) === 1,
+  );
+  for (const k of ['loop', 'volt']) await make(p, 'ma', k);
   await twice(p, 'leak');
+  /* cab proves the leak, loop and volt after it are not needed */
+  ok('очки: две лишние проверки', String(await outs(p)) === '80,25,0' && (await stored(p)).pts.ma.leak === 80, await outs(p));
+  ok('свои шаги рядом с коротким путём', (await p.$$eval('.ways ol', (l) => l.map((e) => e.children.length))).join() === '3,1');
   ok('счёт прежней версии переносится, лучшее время не ухудшается', (await stored(p)).best.ma.leak === 20);
   await p.tap('[data-list]');
   ok('к списку, открыта тема ситуации', (await p.isVisible('#trItems [data-id=ma]')) && !(await p.innerText('#trWork')));
   ok(
     'счёт в списке',
-    (await p.innerText('#trItems [data-id=ma]')).includes('Найдено 1 из 4, лучшее 20 мин') &&
+    (await p.innerText('#trItems [data-id=ma]')).includes('Найдено 1 из 4, лучший счёт 80') &&
       (await p.innerText('#trItems [data-topic=sig] small')).startsWith('1 из '),
   );
 
@@ -325,7 +354,7 @@ const total = (c, ids) => ids.reduce((n, k) => n + c.checks[k].min, 0);
     for (let i = 0; i < 12; i++) {
       const { f } = (await stored(p)).run;
       order.push(f);
-      for (const k of CASES.osc.faults[f].path) await p.tap(`[data-check="${k}"]`);
+      for (const k of CASES.osc.faults[f].path) await make(p, 'osc', k);
       await twice(p, f);
       await p.tap('[data-again]');
     }
@@ -355,9 +384,21 @@ const total = (c, ids) => ids.reduce((n, k) => n + c.checks[k].min, 0);
     await put(p, v);
     ok(
       'испорченная запись не мешает',
-      (await folded(p)) === Object.keys(TOPICS).length && !(await p.textContent('#trItems')).includes('лучшее'),
+      (await folded(p)) === Object.keys(TOPICS).length && !(await p.textContent('#trItems')).includes('лучший'),
     );
   }
+  /* A wrong answer costs 30, a check that shows the same for every cause that is left costs 10 */
+  await put(p, { id: 'ma', run: { f: 'off', did: [], wrong: [], log: [], at: 9 } });
+  await twice(p, 'res');
+  await make(p, 'ma', 'scale');
+  await make(p, 'ma', 'box');
+  await make(p, 'ma', 'zero');
+  await twice(p, 'off');
+  ok(
+    'очки: неверный диагноз и ход поиска',
+    (await outs(p))[0] === 70 && (await p.innerText('.ways > :first-child')).includes('−30'),
+    (await outs(p)) + (await p.innerText('.ways')),
+  );
   await put(p, leak);
   await p.tap('#menuBtn');
   await p.tap('#reset');
@@ -371,7 +412,7 @@ const total = (c, ids) => ids.reduce((n, k) => n + c.checks[k].min, 0);
     for (const [id, c] of Object.entries(CASES))
       for (const all of [false, true]) {
         const [f, other] = Object.keys(c.faults);
-        await put(w, { id, run: { f, did: all ? Object.keys(c.checks) : [], wrong: all ? [other] : [] } });
+        await put(w, { id, run: { f, did: all ? Object.keys(c.checks) : [], wrong: all ? [other] : [], at: all ? 1 : 0 } });
         out.push(
           ...(await w.evaluate((id) => {
             const out = [],
@@ -380,7 +421,7 @@ const total = (c, ids) => ids.reduce((n, k) => n + c.checks[k].min, 0);
             document.getElementById('train').classList.add('picking');
             for (const e of document.querySelectorAll('#trItems details')) ((e.name = ''), (e.open = true));
             if (document.documentElement.scrollWidth > innerWidth) out.push(id + ' wide');
-            for (const g of ['#trItems .choice', '.checks .choice', '.checks [data-fault]']) {
+            for (const g of ['#trItems .choice', '.checks .choice', '.checks [data-fault]', '.place']) {
               const r = [...document.querySelectorAll('#train ' + g)].map((e) => e.getBoundingClientRect());
               if (!r.every((x) => near(x.width, r[0].width) && near(x.height, r[0].height)))
                 out.push(`${id} uneven ${g} ${[...new Set(r.map((x) => Math.round(x.height)))]}`);

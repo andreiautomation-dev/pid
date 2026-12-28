@@ -2594,6 +2594,102 @@ select.usel {
 .did .risk {
   color: var(--bad);
 }
+/* The scheme: three places in a row, the line between them runs there and back */
+.scheme {
+  --wire: 14px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: var(--wire);
+  margin-bottom: 4px;
+}
+.place {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 4px;
+  min-height: 86px;
+  padding: 8px 4px;
+  color: var(--ink);
+  background: var(--soft);
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+  font: 600 min(0.8rem, 3.3vw) / 1.2 var(--f-body);
+  text-align: center;
+  cursor: pointer;
+}
+.place svg {
+  width: 26px;
+  height: 26px;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.place b {
+  font-weight: 600;
+}
+.place[aria-pressed='true'] {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+.place:is(.left, .right, .top)::before {
+  content: '';
+  position: absolute;
+  background: var(--accent);
+}
+.place:is(.left, .right)::before {
+  top: calc(50% - 1px);
+  width: calc(var(--wire) + 1px);
+  height: 2px;
+}
+.place.left::before {
+  right: 100%;
+}
+.place.right::before {
+  left: 100%;
+}
+.place.top::before {
+  bottom: 100%;
+  width: 2px;
+  height: calc(var(--wire) + 1px);
+}
+/* The display of a multimeter */
+.lcd {
+  justify-self: center;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font: 600 min(0.8rem, 3.3vw) var(--f-mono);
+  white-space: nowrap;
+  color: #1c2a1f;
+  background: #b9cfae;
+}
+.did .lcd {
+  justify-self: start;
+  padding: 4px 12px;
+  font-size: 1.25rem;
+}
+/* The own steps beside the short way */
+.ways {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.ways ol {
+  margin: 6px 0 0;
+  padding-left: 1.3em;
+  font-size: 0.88rem;
+}
+.ways li {
+  overflow-wrap: anywhere;
+}
+.ways i {
+  font: 600 0.85rem var(--f-mono);
+  color: var(--bad);
+  white-space: nowrap;
+}
 .trend {
   width: 100%;
   height: auto;
@@ -7909,7 +8005,7 @@ textarea {
       <button class="switch" id="awake" type="button" role="switch" aria-checked="false" aria-labelledby="awakeT"></button>
     </div>
     <div class="m-item m-line">
-      <span>Commissioning Tool<small>Version 1.53 (28.12.2026)</small><small id="updateMsg" role="status"></small></span>
+      <span>Commissioning Tool<small>Version 1.54 (28.12.2026)</small><small id="updateMsg" role="status"></small></span>
       <button class="btn" id="update" type="button" hidden>Check</button>
     </div>
     <div class="m-item">
@@ -29189,13 +29285,483 @@ Object.assign(CASES, {
     },
   },
 });
+/* Trainer: the scheme of a situation along the way of the signal: a picture from ICONS of train.js, a name, the checks made at this place.
+   Every check of a situation stands at one place, not more than six places */
+const MAPS = {
+  ma: [
+    ['sensor', 'Sensor', 'disp loop volt zero'],
+    ['box', 'Junction box', 'box'],
+    ['mod', 'AI module', 'raw cab cut ai'],
+    ['prog', 'Program', 'scale'],
+    ['hmi', 'Trend', 'arch'],
+  ],
+  sat: [
+    ['sensor', 'Sensor', 'disp cal jump'],
+    ['box', 'Junction box', 'box'],
+    ['mod', 'AI module', 'loop um off raw'],
+    ['cpu', 'CPU', 'buf'],
+    ['prog', 'Program', 'sub'],
+  ],
+  shake: [
+    ['sensor', 'Sensor', 'disp'],
+    ['cable', 'Cable', 'scr way cut'],
+    ['mod', 'AI module', 'cfg cal soft'],
+    ['hmi', 'Trend', 'zoom arch'],
+  ],
+  rtd: [
+    ['sensor', 'Pt100', 'tag head std'],
+    ['box', 'Head', 'box dec'],
+    ['cable', 'Cable', 'core'],
+    ['mod', 'AI module', 'cfg ai'],
+    ['prog', 'Program', 'sub'],
+    ['hmi', 'Trend', 'arch'],
+  ],
+  tc: [
+    ['sensor', 'Thermocouple', 'new'],
+    ['box', 'Junction box', 'head'],
+    ['cable', 'Cable', 'core pol'],
+    ['mod', 'AI module', 'cfg ref mod jump'],
+    ['prog', 'Program', 'add'],
+    ['hmi', 'Trend', 'arch'],
+  ],
+  di: [
+    ['sensor', 'Sensor', 'lamp tag u24 uo'],
+    ['box', 'Terminals', 'ui'],
+    ['mod', 'DI module', 'led adr mod'],
+    ['cpu', 'CPU', 'watch force'],
+    ['prog', 'Program', 'inv'],
+  ],
+  dq: [
+    ['prog', 'Program', 'xref'],
+    ['cpu', 'CPU', 'watch buf force'],
+    ['mod', 'DQ module', 'led mod'],
+    ['box', 'Relay', 'coil res'],
+    ['valve', 'Valve', 'sol hand'],
+  ],
+  dp: [
+    ['valve', 'Valves', 'man'],
+    ['sensor', 'Sensor', 'disp set zero new'],
+    ['mod', 'AI module', 'raw'],
+    ['prog', 'Program', 'prog mul'],
+    ['hmi', 'Trend', 'arch'],
+  ],
+  lvl: [
+    ['tank', 'Tank', 'den'],
+    ['valve', 'Valves', 'cock dry'],
+    ['sensor', 'Sensor', 'disp set zero fit new'],
+    ['hmi', 'Trend', 'arch gas'],
+  ],
+  ao: [
+    ['prog', 'Program', 'par'],
+    ['mod', 'AQ module', 'raw cfg vol'],
+    ['cable', 'Cable', 'cur ohm'],
+    ['valve', 'Positioner', 'pos'],
+  ],
+  cnt: [
+    ['sensor', 'Meter', 'wgt'],
+    ['cable', 'Cable', 'osc'],
+    ['mod', 'DI module', 'wid all'],
+    ['prog', 'Program', 'how fit'],
+  ],
+  jump: [
+    ['tank', 'Tank', 'gls'],
+    ['sensor', 'Sensor', 'v24 cut'],
+    ['box', 'Ground', 'gnd pe'],
+    ['prog', 'Program', 'flt'],
+  ],
+  psu: [
+    ['power', '230 V mains', 'ac'],
+    ['power', '24 V supply', 'amp up'],
+    ['box', 'Breakers', 'big'],
+    ['valve', 'Valves', 'ohm'],
+    ['hmi', 'Panel', 'peak'],
+    ['cpu', 'CPU', 'log'],
+  ],
+  coil: [
+    ['power', '24 V supply', 'up'],
+    ['box', 'Relay', 'cab'],
+    ['cable', 'Cable', 'sec'],
+    ['box', 'Junction box', 'box'],
+    ['valve', 'Valve', 'end plt two'],
+  ],
+  ups: [
+    ['power', '230 V mains', 'try'],
+    ['power', 'UPS', 'led sw jmp'],
+    ['power', 'Battery', 'sht'],
+    ['cpu', 'CPU', 'whn wir'],
+  ],
+  stop: [
+    ['power', '24 V supply', 'p24'],
+    ['cpu', 'CPU', 'buf led cyc run mres'],
+    ['prog', 'Program', 'cmp obs'],
+    ['prog', 'HW Config', 'hw'],
+    ['mod', 'Station 5', 'st'],
+  ],
+  stop15: [
+    ['cpu', 'CPU', 'buf led sw cyc run'],
+    ['mod', 'Memory card', 'card'],
+    ['prog', 'Program', 'code ob'],
+  ],
+  start: [
+    ['power', '24 V supply', 'p24'],
+    ['cpu', 'CPU', 'buf sw art mres'],
+    ['mod', 'Memory card', 'card'],
+    ['mod', 'Modules', 'slot'],
+    ['prog', 'Project', 'par any'],
+  ],
+  lost: [
+    ['cpu', 'CPU', 'buf off'],
+    ['prog', 'Setpoint DB', 'ret ob hand'],
+    ['hmi', 'Trend', 'arch'],
+    ['hmi', 'Laptop', 'log'],
+  ],
+  conn: [
+    ['prog', 'TIA Portal', 'acc msg ping'],
+    ['hmi', 'Laptop', 'link ip if'],
+    ['cpu', 'CPU', 'cpu new'],
+  ],
+  pg: [
+    ['cpu', 'S7-300', 'st fast'],
+    ['net', 'Connection', 'net ping'],
+    ['cpu', 'S7-1500', 'perm full'],
+    ['prog', 'DB 5', 'db len'],
+  ],
+  cyc: [
+    ['cpu', 'CPU', 'min com'],
+    ['prog', 'Program', 'ob cmp'],
+    ['prog', 'Project', 'par lim'],
+    ['server', 'MES', 'mes'],
+  ],
+  tmr: [
+    ['sensor', 'Input', 'in'],
+    ['prog', 'Timer', 'et pt inst pt2'],
+    ['prog', 'FB', 'call'],
+    ['motor', 'Pump', 'frc'],
+  ],
+  clk: [
+    ['server', 'NTP server', 'ntp'],
+    ['cpu', 'CPU', 'diff mod set'],
+    ['prog', 'Project', 'par'],
+    ['prog', 'Program', 'rd add'],
+    ['hmi', 'Log', 'win'],
+  ],
+  sum: [
+    ['sensor', 'Flow', 'flow'],
+    ['prog', 'Totalizer', 'rst call type man'],
+    ['prog', 'DB', 'ini'],
+  ],
+  cmd: [
+    ['hmi', 'Panel', 'bit'],
+    ['prog', 'Program', 'edg ob set'],
+    ['motor', 'Pump', 'ref frc'],
+  ],
+  red4: [
+    ['power', 'PS module', 'ps bat'],
+    ['cpu', 'CPU', 'led buf mres'],
+    ['mod', 'Modules', 'mod'],
+  ],
+  pn: [
+    ['prog', 'TIA Portal', 'acc'],
+    ['cpu', 'CPU', 'dia cpu'],
+    ['net', 'Switch', 'port'],
+    ['mod', 'Station', 'art p24 ping fac spare'],
+  ],
+  half: [
+    ['cpu', 'CPU', 'buf dl'],
+    ['mod', 'Station 5', 'sw'],
+    ['cable', 'Cable', 'bt'],
+    ['net', 'Repeater', 'rep'],
+    ['mod', 'Station 6', 'led p24 im'],
+    ['mod', 'Station 8', 'end'],
+  ],
+  rnd: [
+    ['cpu', 'CPU', 'buf rty'],
+    ['cable', 'Line', 'len scr'],
+    ['box', 'Plugs', 'term spur'],
+    ['mod', 'Stations', 'im'],
+  ],
+  dev: [
+    ['cpu', 'CPU', 'line'],
+    ['prog', 'HW Config', 'mod hw'],
+    ['box', 'Plug', 'wire'],
+    ['mod', 'Station', 'led dil pow im2'],
+  ],
+  pnf: [
+    ['cpu', 'CPU', 'buf wd big'],
+    ['net', 'Switch', 'cnt port'],
+    ['box', 'Connector', 'plug'],
+    ['mod', 'Station', 'rec name'],
+  ],
+  ring: [
+    ['net', 'Manager', 'old port'],
+    ['cable', 'Ring', 'topo try two'],
+    ['mod', 'Stations', 'buf wd'],
+  ],
+  rtu: [
+    ['cpu', 'CPU', 'st to'],
+    ['cable', 'Line', 'ab'],
+    ['sensor', 'Device', 'set adr map wr'],
+  ],
+  mbv: [
+    ['sensor', 'Device', 'doc hour wr'],
+    ['cpu', 'CPU', 'raw'],
+    ['prog', 'Program', 'prog k'],
+  ],
+  iol: [
+    ['sensor', 'Sensor', 'disp'],
+    ['cable', 'Cable', 'cq'],
+    ['mod', 'CM module', 'led port tag any cm'],
+    ['cpu', 'CPU', 'buf'],
+    ['prog', 'Program', 'io'],
+  ],
+  pan: [
+    ['hmi', 'Panel', 'all msg ver rst'],
+    ['net', 'Network', 'link ip'],
+    ['cpu', 'CPU', 'lvl full'],
+  ],
+  tcp: [
+    ['sensor', 'Scale', 'ping'],
+    ['net', 'Connection', 'con prm fw'],
+    ['cpu', 'CPU', 'ip'],
+    ['prog', 'Program', 'len en'],
+  ],
+  dpc: [
+    ['cpu', 'CPU', 'dat'],
+    ['net', 'Coupler', 'led dil swp adr'],
+    ['prog', 'Projects', 'cfg'],
+  ],
+  osc: [
+    ['prog', 'Controller', 'set man d'],
+    ['valve', 'Valve', 'pos step by'],
+    ['hmi', 'Trend', 'zoom arch near'],
+  ],
+  offs: [
+    ['tank', 'Steam', 'pres'],
+    ['box', 'Filter', 'dp'],
+    ['valve', 'Valve', 'by'],
+    ['prog', 'Controller', 'out lim set kp'],
+    ['hmi', 'Trend', 'arch'],
+  ],
+  rev: [
+    ['sensor', 'Sensor', 'lt'],
+    ['prog', 'Controller', 'dir st inv kp'],
+    ['valve', 'Valve', 'fb'],
+    ['hmi', 'Trend', 'tr'],
+  ],
+  wind: [
+    ['prog', 'Startup step', 'seq'],
+    ['prog', 'Controller', 'mode sp kp man'],
+    ['valve', 'Valve', 'lim'],
+    ['hmi', 'Trend', 'tr'],
+  ],
+  nois: [
+    ['tank', 'Pipe', 'loc'],
+    ['sensor', 'Sensor', 'cur'],
+    ['prog', 'Controller', 'set flt db big'],
+    ['hmi', 'Trend', 'zoom'],
+  ],
+  pos: [
+    ['box', 'Terminals', 'cur'],
+    ['mod', 'Positioner', 'disp init'],
+    ['tank', 'Air', 'air'],
+    ['valve', 'Actuator', 'act'],
+    ['valve', 'Stem', 'stem hit'],
+  ],
+  casc: [
+    ['prog', 'Temperature', 'set'],
+    ['prog', 'Flow', 'scl sep'],
+    ['prog', 'Cascade', 'two one'],
+    ['hmi', 'Trend', 'inn'],
+  ],
+  dead: [
+    ['valve', 'Valve', 'st'],
+    ['tank', 'Water', 'flow'],
+    ['sensor', 'Sensor', 'place well'],
+    ['prog', 'Controller', 'flt d kp'],
+  ],
+  pair: [
+    ['tank', 'Pipe', 'src gate'],
+    ['prog', 'Flow', 'mf'],
+    ['prog', 'Pressure', 'mp'],
+    ['prog', 'Controllers', 'set kp'],
+  ],
+  bump: [
+    ['prog', 'SP and PV', 'sp'],
+    ['prog', 'Controller', 'feat kp man'],
+    ['prog', 'Output', 'lim'],
+    ['valve', 'Valve', 'pos'],
+  ],
+  pidc: [
+    ['sensor', 'PV', 'lim off'],
+    ['prog', 'PID_Compact', 'st err man gain'],
+    ['mod', 'Output', 'out'],
+  ],
+  splt: [
+    ['prog', 'Controller', 'ti'],
+    ['valve', 'Valves', 'zero half'],
+    ['tank', 'Pipes', 'pipe hand'],
+    ['hmi', 'Trend', 'tr'],
+  ],
+  drum: [
+    ['valve', 'Water valve', 'vlv fill'],
+    ['tank', 'Drum', 'gls'],
+    ['prog', 'Controller', 'mode trip'],
+    ['hmi', 'Trend', 'tr bal'],
+  ],
+  drun: [
+    ['cpu', 'CPU', 'plc on'],
+    ['net', 'Telegram', 'rcv'],
+    ['drive', 'G120', 'en src fac'],
+    ['box', 'STO inputs', 'sto jmp'],
+  ],
+  dspd: [
+    ['cpu', 'CPU', 'prog k'],
+    ['net', 'Telegram', 'pzd'],
+    ['drive', 'G120', 'ref lim amp'],
+    ['motor', 'Motor', 'cur'],
+  ],
+  docr: [
+    ['drive', 'G120', 'when ramp rep'],
+    ['cable', 'Cable', 'iso meg'],
+    ['box', 'Junction box', 'box'],
+    ['motor', 'Motor', 'hand'],
+  ],
+  dtmp: [
+    ['drive', 'G120', 'spd cur off rep'],
+    ['box', 'PTC circuit', 'ptc'],
+    ['motor', 'Motor', 'fan tmp'],
+  ],
+  dvdc: [
+    ['power', 'Mains', 'cut'],
+    ['drive', 'G120', 'when ctl vdc'],
+    ['prog', 'Braking', 'down fast'],
+  ],
+  drev: [
+    ['power', 'Mains', 'net'],
+    ['cpu', 'CPU', 'b11'],
+    ['drive', 'G120', 'spd max'],
+    ['motor', 'Motor', 'rot'],
+    ['box', 'Coupling', 'coup'],
+    ['valve', 'Gate valves', 'gate'],
+  ],
+  dhot: [
+    ['drive', 'G120', 'cur frq load'],
+    ['motor', 'Fan', 'fan'],
+    ['box', 'Cabinet', 'gap amb door'],
+  ],
+  dcom: [
+    ['cpu', 'CPU', 'cpu'],
+    ['prog', 'HW Config', 'mon'],
+    ['box', 'Plug', 'plg'],
+    ['drive', 'G120', 'who dpv off aut'],
+  ],
+  bus1f: [
+    ['cpu', 'CPU', 'buf hw cpu'],
+    ['net', 'OLM', 'olm'],
+    ['mod', 'IMs of line A', 'im'],
+    ['box', 'Plug', 'plug'],
+    ['power', 'Terminator', 't24 rec'],
+    ['mod', 'IMs of line B', 'imb pull'],
+  ],
+  ylink: [
+    ['prog', 'HW Config', 'hw'],
+    ['mod', 'IM 153-2', 'ims dil im2 stock hot'],
+    ['mod', 'Y-Coupler', 'yc num yc2'],
+    ['cable', 'DP bus', 'plug'],
+    ['sensor', 'Slave', 'one'],
+  ],
+  fpas: [
+    ['box', 'Terminals', 'cir'],
+    ['mod', 'F module', 'diag'],
+    ['prog', 'F channel', 'q on sim auto'],
+  ],
+  fmod: [
+    ['box', 'Plug', 'v24'],
+    ['mod', 'F module', 'led art dip'],
+    ['prog', 'HW Config', 'hw'],
+    ['prog', 'F channel', 'ack sim'],
+  ],
+  fdis: [
+    ['sensor', 'Door', 'low ohm one'],
+    ['mod', 'F module', 't big'],
+    ['hmi', 'Trend', 'tr'],
+  ],
+  stby: [
+    ['cpu', 'Both CPUs', 'ver mem all'],
+    ['cable', 'Fibre', 'led'],
+    ['cpu', 'Standby', 'buf'],
+    ['prog', 'HW Config', 'par hw'],
+  ],
+  side: [
+    ['mod', 'Station 9', 'im'],
+    ['cpu', 'CPU', 'buf two'],
+    ['prog', 'HW Config', 'hw mon'],
+    ['server', 'OS', 'who net'],
+  ],
+  olm: [
+    ['net', 'OLM 3', 'ch off'],
+    ['cable', 'Fibre', 'plug lvl'],
+    ['net', 'OLM 4', 'nb'],
+    ['box', 'DIL', 'dil sw'],
+  ],
+  osv: [
+    ['server', 'OS', 'con ping boot'],
+    ['net', 'NetPro', 'net'],
+    ['cpu', 'AS', 'cpu res dl'],
+  ],
+  mot: [
+    ['hmi', 'Faceplate', 'mode lock txt'],
+    ['prog', 'CFC', 'chart by'],
+    ['power', 'MCC', 'mcc push'],
+  ],
+  clk7: [
+    ['cpu', 'CPU', 'hwr'],
+    ['prog', 'HW Config', 'hw'],
+    ['net', 'Network', 'src'],
+    ['server', 'OS', 'dif st set'],
+  ],
+  alm: [
+    ['prog', 'CFC', 'lim msg dl'],
+    ['server', 'OS', 'os'],
+    ['hmi', 'OS screen', 'icon lock all'],
+  ],
+  gap: [
+    ['cpu', 'AS', 'as'],
+    ['server', 'Server 1', 'log rst del'],
+    ['server', 'Server 2', 'srv'],
+    ['prog', 'Tag Logging', 'cfg'],
+    ['hmi', 'Trend', 'many'],
+  ],
+  hang: [
+    ['server', 'OS server', 'log kill'],
+    ['hmi', 'OS client', 'oth task av'],
+    ['hmi', 'Messages', 'list'],
+  ],
+  chg: [
+    ['prog', 'CFC', 'cfc full'],
+    ['server', 'OS', 'dl oth'],
+    ['hmi', 'OS screen', 'pic hand'],
+  ],
+  grey: [
+    ['prog', 'CFC', 'mode perm cfc'],
+    ['hmi', 'OS client', 'oth sta'],
+    ['hmi', 'Faceplate', 'usr adm'],
+  ],
+  lic: [
+    ['server', 'WinCC', 'run'],
+    ['prog', 'Tags', 'cnt'],
+    ['prog', 'Archive', 'arc'],
+    ['box', 'Licenses', 'alm cpy fmt'],
+  ],
+};
 /* Trainer: a situation has one hidden cause, every check takes time and shows what it would show with that cause.
    The data: train_data.js. Stands inside the block of diag.js and takes $, esc, whole and choose from it */
 const TKEY = 'pid-train',
-  WRONG = 30 /* minutes for a wrong answer */,
-  GRP = { look: 'Look', meas: 'Measure and inspect', act: 'Intervene' };
-/* best: situation → cause → minutes. run: the hidden cause, the checks done, the wrong answers */
-let tr = { id: null, run: null, best: {} };
+  WRONG = 30 /* minutes and points for a wrong answer */,
+  IDLE = 10; /* points for a check that rules nothing out */
+/* best: situation → cause → minutes, pts: the same in points. run: the hidden cause, the checks done, the wrong answers,
+   log: both in their order, a wrong answer with "!", at: the place of the scheme that is open */
+let tr = { id: null, run: null, best: {}, pts: {} };
 const keep = () => {
   try {
     localStorage.setItem(TKEY, JSON.stringify(tr));
@@ -29210,15 +29776,54 @@ const text = (s) =>
 const bullets = (rows) => `<ul>${rows.map((r) => `<li>${text(r)}</li>`).join('')}</ul>`;
 const minutes = (ids) => ids.reduce((sum, k) => sum + CASES[tr.id].checks[k].min, 0);
 
+/* What every step costs. A check is useful while it shows something that sets the cause apart from another one, as normal differs from not normal,
+   or proves it for the first time */
+function score(c, id, log) {
+  const f = c.faults[id],
+    odd = (x, k) => k in c.faults[x].find;
+  let left = Object.keys(c.faults),
+    proved = false;
+  return log.map((step) => {
+    if (step[0] === '!') {
+      left = left.filter((x) => x !== step.slice(1));
+      return WRONG;
+    }
+    const rest = left.filter((x) => odd(x, step) === odd(id, step)),
+      proof = f.proof.includes(step),
+      useful = !proved && (proof || rest.length < left.length);
+    left = rest;
+    proved ||= proof;
+    return useful ? 0 : IDLE;
+  });
+}
+const points = (lost) =>
+  Math.max(
+    0,
+    lost.reduce((sum, x) => sum - x, 100),
+  );
+/* The recommended order without the steps that cost points, or the own useful steps if they proved the cause sooner */
+function shortest(c, id, log) {
+  const { path, proof } = c.faults[id],
+    useful = (way) => {
+      const lost = score(c, id, way);
+      return way.filter((k, i) => !lost[i]);
+    },
+    way = useful(path.slice(0, path.findIndex((k) => proof.includes(k)) + 1)),
+    own = useful(log),
+    safe = own.some((k) => proof.includes(k)) && !own.some((k) => c.checks[k].risk);
+  return safe && minutes(own) < minutes(way) ? own : way;
+}
+
 /* ---------- the list by topics, on a phone it folds into one button ---------- */
 function items() {
   $('trPick').firstChild.textContent = tr.id ? CASES[tr.id].name : '';
   $('trPick').hidden = !tr.id;
   const entry = ([id, c]) => {
-    const done = Object.values(tr.best[id] || {});
+    const done = Object.keys(tr.best[id] || {}),
+      top = Object.values(tr.pts[id] || {});
     return (
       `<button class="choice" type="button" data-id="${id}" aria-pressed="${id === tr.id}"><b>${text(c.name)}</b>` +
-      `<span>Found ${done.length} of ${Object.keys(c.faults).length}${done.length ? `, best ${Math.min(...done)} min` : ''}</span></button>`
+      `<span>Found ${done.length} of ${Object.keys(c.faults).length}${top.length ? `, best score ${Math.max(...top)}` : ''}</span></button>`
     );
   };
   const open = $('trItems').querySelector('[open]')?.dataset.topic ?? CASES[tr.id]?.topic;
@@ -29247,7 +29852,7 @@ function begin(id) {
     fresh = rest.filter((f) => !(f in found)),
     from = fresh.length ? fresh : rest;
   tr.id = id;
-  tr.run = { f: from[Math.floor(Math.random() * from.length)], did: [], wrong: [], over: false };
+  tr.run = { f: from[Math.floor(Math.random() * from.length)], did: [], wrong: [], log: [], at: 0, over: false };
   show();
   window.scrollTo({ top: 0, behavior: 'instant' });
 }
@@ -29278,6 +29883,41 @@ function trend(kind) {
   );
 }
 
+/* ---------- the scheme: places joined by a line, three in a row, every second row runs back ---------- */
+const ICONS = {
+    sensor: 'M12 3v5M7 8h10v7H7zM12 15v6M9.500 11.500h5',
+    box: 'M4 7h16v10H4zM9.300 7v10M14.700 7v10M6.700 12h.01M12 12h.01M17.300 12h.01',
+    cable: 'M3 9c6 0 6 6 12 6h6M3 15c6 0 6-6 12-6h6',
+    mod: 'M7 3h10v18H7zM10 6.500h.01M10 9.500h.01M10 12.500h.01M13 6.500h1.500M13 9.500h1.500M13 12.500h1.500M7 16.500h10',
+    cpu: 'M7 7h10v10H7zM10 7V4M14 7V4M10 20v-3M14 20v-3M7 10H4M7 14H4M20 10h-3M20 14h-3',
+    prog: 'M9 7l-5 5l5 5M15 7l5 5l-5 5',
+    hmi: 'M3 5h18v11H3zM9 20h6M12 16v4M6 12.500l3-3l3 2l4-3.500',
+    net: 'M9 4h6v5H9zM3 15h6v5H3zM15 15h6v5h-6zM12 9v3M6 15v-3h12v3',
+    server: 'M5 4h14v6H5zM5 14h14v6H5zM8 7h.01M8 17h.01M12 7h4M12 17h4',
+    power: 'M13 3L6 13.500h5L10 21l7-10.500h-5z',
+    valve: 'M4 10v9l16-9v9zM12 14.500V8M8.500 8a3.500 3.500 0 0 1 7 0z',
+    tank: 'M6 6c0-3 12-3 12 0v12c0 3-12 3-12 0zM6 12.500h12',
+    motor: 'M12 4a8 8 0 1 0 0 16a8 8 0 0 0 0-16zM8.500 15.500v-7l3.500 4.500l3.500-4.500v7',
+    drive: 'M5 3h14v18H5zM8 6.500h8v4H8zM8 14.500c1.300-2.500 2.700-2.500 4 0s2.700 2.500 4 0',
+  },
+  READ = /^(?:(?:About|Below|More than) )?[\d,.–]+ (?:m?V|m?A|[kM]?Ω)(?=[.,]|$)/;
+/* The display of the multimeter: a value with its unit at the start of what a measurement shows */
+const lcd = (check, said) => (check.grp === 'meas' && said.match(READ)?.[0]) || '';
+function scheme(c, run, said) {
+  const place = ([icon, name, ids], i) => {
+    const last = run.did.filter((k) => ids.split(' ').includes(k) && lcd(c.checks[k], said(k))).pop(),
+      row = Math.floor(i / 3),
+      from = !i ? '' : i % 3 ? (row % 2 ? ' right' : ' left') : ' top';
+    return (
+      `<button class="place${from}" type="button" data-at="${i}" aria-pressed="${i === run.at}" style="grid-column:${row % 2 ? 3 - (i % 3) : 1 + (i % 3)};grid-row:${row + 1}">` +
+      `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[icon]}"/></svg><b>${text(name)}</b>` +
+      (last ? `<span class="lcd">${text(lcd(c.checks[last], said(last)))}</span>` : '') +
+      '</button>'
+    );
+  };
+  return `<div class="scheme" role="group" aria-label="Scheme">${MAPS[tr.id].map(place).join('')}</div>`;
+}
+
 /* ---------- the situation ---------- */
 function show() {
   const c = CASES[tr.id],
@@ -29291,26 +29931,24 @@ function show() {
     time = minutes(run.did) + WRONG * run.wrong.length,
     slips = run.did.filter((k) => c.checks[k].risk).length + run.wrong.length;
 
+  const value = (k) => lcd(c.checks[k], said(k));
   const done = (k) =>
-    `<div class="did${c.checks[k].risk ? ' bad' : ''}" data-did="${k}" tabindex="-1"><b>${text(c.checks[k].name)}</b><p>${text(said(k))}</p>` +
+    `<div class="did${c.checks[k].risk ? ' bad' : ''}" data-did="${k}" tabindex="-1"><b>${text(c.checks[k].name)}</b>` +
+    (value(k) ? `<span class="lcd">${text(value(k))}</span>` : '') +
+    (said(k) === `${value(k)}.` ? '' : `<p>${text(said(k))}</p>`) +
     (c.checks[k].draw ? trend(f.trend) : '') +
     (c.checks[k].risk ? `<p class="risk">${text(c.checks[k].risk)}</p>` : '') +
     '</div>';
-  const check = (k) =>
-    run.did.includes(k)
-      ? done(k)
-      : run.over
-        ? ''
-        : `<button class="choice" type="button" data-check="${k}"><b>${text(c.checks[k].name)}</b><span>${c.checks[k].min} min</span></button>`;
-  const checks = Object.entries(GRP)
-    .map(([g, name]) => {
-      const rows = Object.keys(c.checks)
-        .filter((k) => c.checks[k].grp === g)
-        .map(check)
-        .join('');
-      return rows && `<h4 class="acc-group">${name}</h4>${rows}`;
-    })
+  const checks = MAPS[tr.id][run.at][2]
+    .split(' ')
+    .filter((k) => !run.did.includes(k))
+    .map(
+      (k) =>
+        `<button class="choice" type="button" data-check="${k}"><b>${text(c.checks[k].name)}</b><span>${c.checks[k].min} min</span></button>`,
+    )
     .join('');
+  /* The last one first: it stands right under the scheme */
+  const shown = run.did.map(done).reverse().join('');
 
   const answers = Object.entries(c.faults)
     .map(([id, x]) =>
@@ -29320,14 +29958,19 @@ function show() {
     )
     .join('');
 
-  const proved = run.did.some((k) => f.proof.includes(k));
+  const proved = run.did.some((k) => f.proof.includes(k)),
+    lost = score(c, run.f, run.log),
+    way = shortest(c, run.f, run.log);
+  const step = (name, cost) => `<li>${text(name)}${cost ? ` <i>−${cost}</i>` : ''}</li>`;
   const review = () =>
     `<div class="card key" id="trEnd" tabindex="-1"><div class="code-head"><h3>${text(f.name)}</h3><span class="pill ${proved ? 'good' : 'warn'}">${proved ? 'Correct' : 'Guessed'}</span></div>` +
     (proved
       ? ''
       : `<p>The cause is right, but the checks have not proved it and it does not count. It is proved by the check “${text(c.checks[f.proof[0]].name)}”.</p>`) +
     `<p>${text(f.why)}</p><h4>What to do</h4><p>${text(f.fix)}</p>` +
-    `<h4>Recommended path, ${minutes(f.path)} min</h4><ol>${f.path.map((k) => `<li>${text(c.checks[k].name)}</li>`).join('')}</ol>` +
+    `<div class="ways"><div><h4>Your steps,<br />${time} min</h4><ol>${run.log.map((x, i) => (x[0] === '!' ? step(c.faults[x.slice(1)].name, lost[i]) : step(c.checks[x].name, lost[i]))).join('')}</ol></div>` +
+    `<div><h4>Short way,<br />${minutes(way)} min</h4><ol>${way.map((k) => step(c.checks[k].name)).join('')}</ol></div></div>` +
+    `<p class="note">A check that did not narrow the causes: −${IDLE}. A wrong diagnosis: −${WRONG}.</p>` +
     '<div class="links two"><button class="btn" type="button" data-again>Again</button><button class="btn" type="button" data-list>To the list</button>' +
     (c.route ? '<button class="btn" type="button" data-route>Route in Diagnostics</button>' : '') +
     '</div></div>';
@@ -29335,9 +29978,12 @@ function show() {
   $('trWork').innerHTML =
     `<div class="card"><h3>Situation</h3>${bullets([...c.sees, ...(f.sees || []), ...c.noise])}</div>` +
     `<details class="acc"><summary>Theory</summary><div class="acc-body">${bullets(TOPICS[c.topic].know)}</div></details>` +
-    `<div class="card"><div class="outs"><div><b>Time, min</b><output>${time}</output></div><div><b>Checks</b><output>${run.did.length}</output></div><div><b>Mistakes</b><output>${slips}</output></div></div></div>` +
-    (run.over ? review() : '') +
-    (checks ? `<div class="card checks"><h3>Checks</h3>${checks}</div>` : '') +
+    `<div class="card"><div class="outs">${run.over ? `<div><b>Points</b><output>${proved ? points(lost) : 0}</output></div>` : ''}<div><b>Time, min</b><output>${time}</output></div>` +
+    `${run.over ? '' : `<div><b>Checks</b><output>${run.did.length}</output></div>`}<div><b>Mistakes</b><output>${slips}</output></div></div></div>` +
+    (run.over
+      ? review()
+      : `<div class="card checks"><h3>Scheme</h3>${scheme(c, run, said)}${checks || '<p class="note">Everything here is checked.</p>'}</div>`) +
+    (shown ? `<div class="card checks"><h3>Results</h3>${shown}</div>` : '') +
     (run.over ? '' : `<div class="card checks"><h3>Cause</h3>${answers}</div>`);
   for (const b of document.querySelectorAll('#trWork [data-fault]'))
     window.pidApp.twice(b, 'Sure? Press again', () => answer(b.dataset.fault));
@@ -29347,6 +29993,7 @@ function answer(id) {
     c = CASES[tr.id];
   if (id !== run.f) {
     run.wrong.push(id);
+    run.log.push('!' + id);
     show();
     return focusOn(`[data-not="${id}"]`);
   }
@@ -29354,6 +30001,8 @@ function answer(id) {
   if (run.did.some((k) => c.faults[id].proof.includes(k))) {
     const mine = (tr.best[tr.id] ??= {});
     mine[id] = Math.min(mine[id] ?? Infinity, minutes(run.did) + WRONG * run.wrong.length);
+    const best = (tr.pts[tr.id] ??= {});
+    best[id] = Math.max(best[id] ?? 0, points(score(c, id, run.log)));
   }
   show();
   focusOn('#trEnd').scrollIntoView({ block: 'center' });
@@ -29367,13 +30016,18 @@ function focusOn(what) {
 $('train').addEventListener('click', (e) => {
   const b = e.target.closest('button');
   if (!b) return;
-  const { id, check } = b.dataset;
+  const { id, check, at } = b.dataset;
   if (b.id === 'trPick') unfold(b.getAttribute('aria-expanded') === 'false');
   else if (id) {
     if (id === tr.id && !tr.run.over) unfold(false);
     else begin(id);
+  } else if (at) {
+    tr.run.at = +at;
+    show();
+    focusOn(`[data-at="${at}"]`);
   } else if (check) {
     tr.run.did.push(check);
+    tr.run.log.push(check);
     show();
     focusOn(`[data-did="${check}"]`);
   } else if ('again' in b.dataset) begin(tr.id);
@@ -29395,9 +30049,15 @@ try {
     for (const [id, found] of Object.entries(best || {}))
       for (const [f, min] of Object.entries(found))
         if (known(id, f) && min >= 0) (tr.best[id] ??= {})[f] = Math.min(tr.best[id][f] ?? min, min);
-  const { did, wrong, over } = d.run || {};
-  if (known(d.id, d.run?.f) && did.every((k) => CASES[d.id].checks[k]) && wrong.every((f) => known(d.id, f)))
-    Object.assign(tr, { id: d.id, run: { f: d.run.f, did, wrong, over: !!over } });
+  for (const [id, found] of Object.entries(d.pts || {}))
+    for (const [f, n] of Object.entries(found)) if (known(id, f) && n >= 0) (tr.pts[id] ??= {})[f] = n;
+  const { did, wrong, over, at } = d.run || {};
+  if (known(d.id, d.run?.f) && did.every((k) => CASES[d.id].checks[k]) && wrong.every((f) => known(d.id, f))) {
+    /* Up to 1.53 the order of checks and answers was not kept */
+    const steps = [...did, ...wrong.map((f) => '!' + f)],
+      log = d.run.log?.length === steps.length && d.run.log.every((x) => steps.includes(x)) ? d.run.log : steps;
+    Object.assign(tr, { id: d.id, run: { f: d.run.f, did, wrong, log, at: MAPS[d.id][at] ? at : 0, over: !!over } });
+  }
 } catch (e) {}
 show();
 }
@@ -31029,7 +31689,7 @@ window.pidApp.start();
 <script>
 /* The site as an installed app: opens without a network, takes a new version in the background */
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-  const sw = navigator.serviceWorker, bar = document.getElementById('newVer'), build = 'dcbbcf0e71af';
+  const sw = navigator.serviceWorker, bar = document.getElementById('newVer'), build = 'd352ab65211c';
   let checked = Date.now();
   bar.querySelector('button').addEventListener('click', () => location.reload()); /* the inputs are saved, nothing is lost */
   /* The page compares its build with the one that is ready for the next start. The event alone is not enough:

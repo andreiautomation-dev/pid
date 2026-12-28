@@ -1,10 +1,11 @@
 /* Trainer: a situation has one hidden cause, every check takes time and shows what it would show with that cause.
    The data: train_data.js. Stands inside the block of diag.js and takes $, esc, whole and choose from it */
 const TKEY = 'pid-train',
-  WRONG = 30 /* minutes for a wrong answer */,
-  GRP = { look: 'Посмотреть', meas: 'Измерить и осмотреть', act: 'Вмешаться' };
-/* best: situation → cause → minutes. run: the hidden cause, the checks done, the wrong answers */
-let tr = { id: null, run: null, best: {} };
+  WRONG = 30 /* minutes and points for a wrong answer */,
+  IDLE = 10; /* points for a check that rules nothing out */
+/* best: situation → cause → minutes, pts: the same in points. run: the hidden cause, the checks done, the wrong answers,
+   log: both in their order, a wrong answer with "!", at: the place of the scheme that is open */
+let tr = { id: null, run: null, best: {}, pts: {} };
 const keep = () => {
   try {
     localStorage.setItem(TKEY, JSON.stringify(tr));
@@ -19,15 +20,54 @@ const text = (s) =>
 const bullets = (rows) => `<ul>${rows.map((r) => `<li>${text(r)}</li>`).join('')}</ul>`;
 const minutes = (ids) => ids.reduce((sum, k) => sum + CASES[tr.id].checks[k].min, 0);
 
+/* What every step costs. A check is useful while it shows something that sets the cause apart from another one, as normal differs from not normal,
+   or proves it for the first time */
+function score(c, id, log) {
+  const f = c.faults[id],
+    odd = (x, k) => k in c.faults[x].find;
+  let left = Object.keys(c.faults),
+    proved = false;
+  return log.map((step) => {
+    if (step[0] === '!') {
+      left = left.filter((x) => x !== step.slice(1));
+      return WRONG;
+    }
+    const rest = left.filter((x) => odd(x, step) === odd(id, step)),
+      proof = f.proof.includes(step),
+      useful = !proved && (proof || rest.length < left.length);
+    left = rest;
+    proved ||= proof;
+    return useful ? 0 : IDLE;
+  });
+}
+const points = (lost) =>
+  Math.max(
+    0,
+    lost.reduce((sum, x) => sum - x, 100),
+  );
+/* The recommended order without the steps that cost points, or the own useful steps if they proved the cause sooner */
+function shortest(c, id, log) {
+  const { path, proof } = c.faults[id],
+    useful = (way) => {
+      const lost = score(c, id, way);
+      return way.filter((k, i) => !lost[i]);
+    },
+    way = useful(path.slice(0, path.findIndex((k) => proof.includes(k)) + 1)),
+    own = useful(log),
+    safe = own.some((k) => proof.includes(k)) && !own.some((k) => c.checks[k].risk);
+  return safe && minutes(own) < minutes(way) ? own : way;
+}
+
 /* ---------- the list by topics, on a phone it folds into one button ---------- */
 function items() {
   $('trPick').firstChild.textContent = tr.id ? CASES[tr.id].name : '';
   $('trPick').hidden = !tr.id;
   const entry = ([id, c]) => {
-    const done = Object.values(tr.best[id] || {});
+    const done = Object.keys(tr.best[id] || {}),
+      top = Object.values(tr.pts[id] || {});
     return (
       `<button class="choice" type="button" data-id="${id}" aria-pressed="${id === tr.id}"><b>${text(c.name)}</b>` +
-      `<span>Найдено ${done.length} из ${Object.keys(c.faults).length}${done.length ? `, лучшее ${Math.min(...done)} мин` : ''}</span></button>`
+      `<span>Найдено ${done.length} из ${Object.keys(c.faults).length}${top.length ? `, лучший счёт ${Math.max(...top)}` : ''}</span></button>`
     );
   };
   const open = $('trItems').querySelector('[open]')?.dataset.topic ?? CASES[tr.id]?.topic;
@@ -56,7 +96,7 @@ function begin(id) {
     fresh = rest.filter((f) => !(f in found)),
     from = fresh.length ? fresh : rest;
   tr.id = id;
-  tr.run = { f: from[Math.floor(Math.random() * from.length)], did: [], wrong: [], over: false };
+  tr.run = { f: from[Math.floor(Math.random() * from.length)], did: [], wrong: [], log: [], at: 0, over: false };
   show();
   window.scrollTo({ top: 0, behavior: 'instant' });
 }
@@ -87,6 +127,41 @@ function trend(kind) {
   );
 }
 
+/* ---------- the scheme: places joined by a line, three in a row, every second row runs back ---------- */
+const ICONS = {
+    sensor: 'M12 3v5M7 8h10v7H7zM12 15v6M9.500 11.500h5',
+    box: 'M4 7h16v10H4zM9.300 7v10M14.700 7v10M6.700 12h.01M12 12h.01M17.300 12h.01',
+    cable: 'M3 9c6 0 6 6 12 6h6M3 15c6 0 6-6 12-6h6',
+    mod: 'M7 3h10v18H7zM10 6.500h.01M10 9.500h.01M10 12.500h.01M13 6.500h1.500M13 9.500h1.500M13 12.500h1.500M7 16.500h10',
+    cpu: 'M7 7h10v10H7zM10 7V4M14 7V4M10 20v-3M14 20v-3M7 10H4M7 14H4M20 10h-3M20 14h-3',
+    prog: 'M9 7l-5 5l5 5M15 7l5 5l-5 5',
+    hmi: 'M3 5h18v11H3zM9 20h6M12 16v4M6 12.500l3-3l3 2l4-3.500',
+    net: 'M9 4h6v5H9zM3 15h6v5H3zM15 15h6v5h-6zM12 9v3M6 15v-3h12v3',
+    server: 'M5 4h14v6H5zM5 14h14v6H5zM8 7h.01M8 17h.01M12 7h4M12 17h4',
+    power: 'M13 3L6 13.500h5L10 21l7-10.500h-5z',
+    valve: 'M4 10v9l16-9v9zM12 14.500V8M8.500 8a3.500 3.500 0 0 1 7 0z',
+    tank: 'M6 6c0-3 12-3 12 0v12c0 3-12 3-12 0zM6 12.500h12',
+    motor: 'M12 4a8 8 0 1 0 0 16a8 8 0 0 0 0-16zM8.500 15.500v-7l3.500 4.500l3.500-4.500v7',
+    drive: 'M5 3h14v18H5zM8 6.500h8v4H8zM8 14.500c1.300-2.500 2.700-2.500 4 0s2.700 2.500 4 0',
+  },
+  READ = /^(?:(?:Около|Меньше|Больше) )?[\d,.–]+ (?:м?В|м?А|[кМ]?Ом)(?=[.,]|$)/;
+/* The display of the multimeter: a value with its unit at the start of what a measurement shows */
+const lcd = (check, said) => (check.grp === 'meas' && said.match(READ)?.[0]) || '';
+function scheme(c, run, said) {
+  const place = ([icon, name, ids], i) => {
+    const last = run.did.filter((k) => ids.split(' ').includes(k) && lcd(c.checks[k], said(k))).pop(),
+      row = Math.floor(i / 3),
+      from = !i ? '' : i % 3 ? (row % 2 ? ' right' : ' left') : ' top';
+    return (
+      `<button class="place${from}" type="button" data-at="${i}" aria-pressed="${i === run.at}" style="grid-column:${row % 2 ? 3 - (i % 3) : 1 + (i % 3)};grid-row:${row + 1}">` +
+      `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[icon]}"/></svg><b>${text(name)}</b>` +
+      (last ? `<span class="lcd">${text(lcd(c.checks[last], said(last)))}</span>` : '') +
+      '</button>'
+    );
+  };
+  return `<div class="scheme" role="group" aria-label="Схема">${MAPS[tr.id].map(place).join('')}</div>`;
+}
+
 /* ---------- the situation ---------- */
 function show() {
   const c = CASES[tr.id],
@@ -100,26 +175,24 @@ function show() {
     time = minutes(run.did) + WRONG * run.wrong.length,
     slips = run.did.filter((k) => c.checks[k].risk).length + run.wrong.length;
 
+  const value = (k) => lcd(c.checks[k], said(k));
   const done = (k) =>
-    `<div class="did${c.checks[k].risk ? ' bad' : ''}" data-did="${k}" tabindex="-1"><b>${text(c.checks[k].name)}</b><p>${text(said(k))}</p>` +
+    `<div class="did${c.checks[k].risk ? ' bad' : ''}" data-did="${k}" tabindex="-1"><b>${text(c.checks[k].name)}</b>` +
+    (value(k) ? `<span class="lcd">${text(value(k))}</span>` : '') +
+    (said(k) === `${value(k)}.` ? '' : `<p>${text(said(k))}</p>`) +
     (c.checks[k].draw ? trend(f.trend) : '') +
     (c.checks[k].risk ? `<p class="risk">${text(c.checks[k].risk)}</p>` : '') +
     '</div>';
-  const check = (k) =>
-    run.did.includes(k)
-      ? done(k)
-      : run.over
-        ? ''
-        : `<button class="choice" type="button" data-check="${k}"><b>${text(c.checks[k].name)}</b><span>${c.checks[k].min} мин</span></button>`;
-  const checks = Object.entries(GRP)
-    .map(([g, name]) => {
-      const rows = Object.keys(c.checks)
-        .filter((k) => c.checks[k].grp === g)
-        .map(check)
-        .join('');
-      return rows && `<h4 class="acc-group">${name}</h4>${rows}`;
-    })
+  const checks = MAPS[tr.id][run.at][2]
+    .split(' ')
+    .filter((k) => !run.did.includes(k))
+    .map(
+      (k) =>
+        `<button class="choice" type="button" data-check="${k}"><b>${text(c.checks[k].name)}</b><span>${c.checks[k].min} мин</span></button>`,
+    )
     .join('');
+  /* The last one first: it stands right under the scheme */
+  const shown = run.did.map(done).reverse().join('');
 
   const answers = Object.entries(c.faults)
     .map(([id, x]) =>
@@ -129,14 +202,19 @@ function show() {
     )
     .join('');
 
-  const proved = run.did.some((k) => f.proof.includes(k));
+  const proved = run.did.some((k) => f.proof.includes(k)),
+    lost = score(c, run.f, run.log),
+    way = shortest(c, run.f, run.log);
+  const step = (name, cost) => `<li>${text(name)}${cost ? ` <i>−${cost}</i>` : ''}</li>`;
   const review = () =>
     `<div class="card key" id="trEnd" tabindex="-1"><div class="code-head"><h3>${text(f.name)}</h3><span class="pill ${proved ? 'good' : 'warn'}">${proved ? 'Верно' : 'Угадано'}</span></div>` +
     (proved
       ? ''
       : `<p>Причина названа верно, но проверками не доказана и не засчитана. Доказывает её проверка «${text(c.checks[f.proof[0]].name)}».</p>`) +
     `<p>${text(f.why)}</p><h4>Что сделать</h4><p>${text(f.fix)}</p>` +
-    `<h4>Рекомендуемый путь, ${minutes(f.path)} мин</h4><ol>${f.path.map((k) => `<li>${text(c.checks[k].name)}</li>`).join('')}</ol>` +
+    `<div class="ways"><div><h4>Ваши шаги,<br />${time} мин</h4><ol>${run.log.map((x, i) => (x[0] === '!' ? step(c.faults[x.slice(1)].name, lost[i]) : step(c.checks[x].name, lost[i]))).join('')}</ol></div>` +
+    `<div><h4>Короткий путь,<br />${minutes(way)} мин</h4><ol>${way.map((k) => step(c.checks[k].name)).join('')}</ol></div></div>` +
+    `<p class="note">Проверка, которая не сузила круг причин: −${IDLE}. Неверный диагноз: −${WRONG}.</p>` +
     '<div class="links two"><button class="btn" type="button" data-again>Ещё раз</button><button class="btn" type="button" data-list>К списку</button>' +
     (c.route ? '<button class="btn" type="button" data-route>Маршрут в «Диагностике»</button>' : '') +
     '</div></div>';
@@ -144,9 +222,12 @@ function show() {
   $('trWork').innerHTML =
     `<div class="card"><h3>Ситуация</h3>${bullets([...c.sees, ...(f.sees || []), ...c.noise])}</div>` +
     `<details class="acc"><summary>Теория</summary><div class="acc-body">${bullets(TOPICS[c.topic].know)}</div></details>` +
-    `<div class="card"><div class="outs"><div><b>Время, мин</b><output>${time}</output></div><div><b>Проверок</b><output>${run.did.length}</output></div><div><b>Ошибок</b><output>${slips}</output></div></div></div>` +
-    (run.over ? review() : '') +
-    (checks ? `<div class="card checks"><h3>Проверки</h3>${checks}</div>` : '') +
+    `<div class="card"><div class="outs">${run.over ? `<div><b>Очки</b><output>${proved ? points(lost) : 0}</output></div>` : ''}<div><b>Время, мин</b><output>${time}</output></div>` +
+    `${run.over ? '' : `<div><b>Проверок</b><output>${run.did.length}</output></div>`}<div><b>Ошибок</b><output>${slips}</output></div></div></div>` +
+    (run.over
+      ? review()
+      : `<div class="card checks"><h3>Схема</h3>${scheme(c, run, said)}${checks || '<p class="note">Здесь всё проверено.</p>'}</div>`) +
+    (shown ? `<div class="card checks"><h3>Результаты</h3>${shown}</div>` : '') +
     (run.over ? '' : `<div class="card checks"><h3>Причина</h3>${answers}</div>`);
   for (const b of document.querySelectorAll('#trWork [data-fault]'))
     window.pidApp.twice(b, 'Точно? Нажмите ещё раз', () => answer(b.dataset.fault));
@@ -156,6 +237,7 @@ function answer(id) {
     c = CASES[tr.id];
   if (id !== run.f) {
     run.wrong.push(id);
+    run.log.push('!' + id);
     show();
     return focusOn(`[data-not="${id}"]`);
   }
@@ -163,6 +245,8 @@ function answer(id) {
   if (run.did.some((k) => c.faults[id].proof.includes(k))) {
     const mine = (tr.best[tr.id] ??= {});
     mine[id] = Math.min(mine[id] ?? Infinity, minutes(run.did) + WRONG * run.wrong.length);
+    const best = (tr.pts[tr.id] ??= {});
+    best[id] = Math.max(best[id] ?? 0, points(score(c, id, run.log)));
   }
   show();
   focusOn('#trEnd').scrollIntoView({ block: 'center' });
@@ -176,13 +260,18 @@ function focusOn(what) {
 $('train').addEventListener('click', (e) => {
   const b = e.target.closest('button');
   if (!b) return;
-  const { id, check } = b.dataset;
+  const { id, check, at } = b.dataset;
   if (b.id === 'trPick') unfold(b.getAttribute('aria-expanded') === 'false');
   else if (id) {
     if (id === tr.id && !tr.run.over) unfold(false);
     else begin(id);
+  } else if (at) {
+    tr.run.at = +at;
+    show();
+    focusOn(`[data-at="${at}"]`);
   } else if (check) {
     tr.run.did.push(check);
+    tr.run.log.push(check);
     show();
     focusOn(`[data-did="${check}"]`);
   } else if ('again' in b.dataset) begin(tr.id);
@@ -204,8 +293,14 @@ try {
     for (const [id, found] of Object.entries(best || {}))
       for (const [f, min] of Object.entries(found))
         if (known(id, f) && min >= 0) (tr.best[id] ??= {})[f] = Math.min(tr.best[id][f] ?? min, min);
-  const { did, wrong, over } = d.run || {};
-  if (known(d.id, d.run?.f) && did.every((k) => CASES[d.id].checks[k]) && wrong.every((f) => known(d.id, f)))
-    Object.assign(tr, { id: d.id, run: { f: d.run.f, did, wrong, over: !!over } });
+  for (const [id, found] of Object.entries(d.pts || {}))
+    for (const [f, n] of Object.entries(found)) if (known(id, f) && n >= 0) (tr.pts[id] ??= {})[f] = n;
+  const { did, wrong, over, at } = d.run || {};
+  if (known(d.id, d.run?.f) && did.every((k) => CASES[d.id].checks[k]) && wrong.every((f) => known(d.id, f))) {
+    /* Up to 1.53 the order of checks and answers was not kept */
+    const steps = [...did, ...wrong.map((f) => '!' + f)],
+      log = d.run.log?.length === steps.length && d.run.log.every((x) => steps.includes(x)) ? d.run.log : steps;
+    Object.assign(tr, { id: d.id, run: { f: d.run.f, did, wrong, log, at: MAPS[d.id][at] ? at : 0, over: !!over } });
+  }
 } catch (e) {}
 show();
