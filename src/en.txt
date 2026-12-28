@@ -25170,3 +25170,789 @@ Messages of SM 326 and SM 336: causes and remedies.
 
 онлайн-справка, 11/2026
 online help, 11/2026
+
+Коды ошибок, словарь, провода, датчики, Ex, IP
+Error codes, dictionary, wires, sensors, Ex, IP
+
+Провода
+Wires
+
+Цвета и обозначения по IEC
+Colours and marks of IEC
+
+Датчики
+Sensors
+
+PNP, NPN и NAMUR
+PNP, NPN and NAMUR
+
+Взрывозащита
+Ex protection
+
+Маркировка Ex, зоны и группы
+Ex marking, zones and groups
+
+Степени IP
+IP code
+
+Защита от пыли и воды
+Protection against dust and water
+
+Цвета
+Colours
+
+Коды
+Codes
+
+Переменный ток
+Alternating current
+
+Постоянный ток
+Direct current
+
+чёрный, BK
+black, BK
+
+коричневый, BN
+brown, BN
+
+серый, GY
+grey, GY
+
+синий, BU
+blue, BU
+
+красный, RD
+red, RD
+
+белый, WH
+white, WH
+
+Защита и заземление
+Protection and earthing
+
+зелёно-жёлтый, GNYE
+green-and-yellow, GNYE
+
+зелёно-жёлтый, на концах синие метки
+green-and-yellow, blue marks at the ends
+
+зелёно-жёлтый, на концах метки цвета фазы или полюса
+green-and-yellow, marks in the colour of the line conductor at the ends
+
+розовый, PK
+pink, PK
+
+Фазы
+Phases
+
+порядок цветов не показывает чередование фаз
+the order of the colours does not show the phase sequence
+
+Синий
+Blue
+
+если есть N или M, другие жилы синими не делают
+with N or M in the system no other conductor is blue
+
+только защитный проводник
+only a protective conductor
+
+в части стран наоборот: синий с зелёно-жёлтыми метками
+in some countries the other way round: blue with green-and-yellow marks
+
+если искробезопасный кабель отмечают цветом, он голубой
+if an intrinsically safe cable is identified by a colour, it is light blue
+
+Щит управления машиной
+Control panel of a machine
+
+силовые цепи AC и DC
+AC and DC power circuits
+
+управление AC
+AC control circuits
+
+управление DC
+DC control circuits
+
+под напряжением и при выключенном вводе
+live even with the main switch off
+
+Рекомендация IEC 60204-1. Если в проекте или в стране принято иначе, действует проект.
+A recommendation of IEC 60204-1. Where the project or the country has other colours, the project decides.
+
+Проводники
+Conductors
+
+фазы
+line conductors
+
+нейтраль
+neutral
+
+полюсы постоянного тока
+DC poles
+
+средний проводник
+mid-point conductor
+
+защитное заземление
+protective earthing
+
+PE и N вместе
+PE and N in one
+
+PE и M вместе
+PE and M in one
+
+PE и фаза или полюс вместе
+PE and a line conductor in one
+
+защитное уравнивание потенциалов: PBE заземлённое, PBU незаземлённое
+protective bonding: PBE earthed, PBU unearthed
+
+функциональное заземление
+functional earthing
+
+функциональное уравнивание потенциалов
+functional bonding
+
+Клеммы аппаратов
+Terminals of devices
+
+концы одного элемента
+the ends of one element
+
+отводы между концами
+tappings between the ends
+
+первый элемент из нескольких
+the first of several elements
+
+три фазы аппарата
+the three phases of a device
+
+начало и конец обмотки U
+the beginning and the end of winding U
+
+одинаковые группы обмоток
+similar groups of windings
+
+этих букв нет, они похожи на 1 и 0
+these letters are not used, they look like 1 and 0
+
+Коды цветов
+Colour codes
+
+золотой
+gold
+
+бирюзовый
+turquoise
+
+серебряный
+silver
+
+зелёно-жёлтая жила
+a green-and-yellow core
+
+одна жила двух цветов, красная с синим
+one core of two colours, red with blue
+
+цвет меняется: светодиод синий или белый
+the colour alternates: an LED that is blue or white
+
+разные жилы одного кабеля
+different cores of one cable
+
+Ток датчика NAMUR
+Current of a NAMUR sensor
+
+Состояние
+State
+
+до 0,35 мА
+below 0.35 mA
+
+обрыв
+wire break
+
+0,35–1,2 мА
+0.35–1.2 mA
+
+сигнал 0
+signal 0
+
+от 2,1 мА
+from 2.1 mA
+
+сигнал 1
+signal 1
+
+больше 7 мА
+above 7 mA
+
+Пороги модуля 6ES7131-6TF00. Между 1,2 и 2,1 мА состояние не определено. Простой контакт для контроля обрыва шунтируют резистором 10 кОм.
+Limits of the module 6ES7131-6TF00. Between 1.2 and 2.1 mA the state is not defined. A mechanical contact gets a resistor of 10 kΩ in parallel, then a wire break is seen.
+
+Маркировка
+Marking
+
+Виды защиты
+Types
+
+<b>Маркировка</b>
+<b>Marking</b>
+
+Решают сертификат и инструкция изготовителя: в них условия монтажа, температура среды и параметры цепей.
+The certificate and the manufacturer's instructions decide: they give the conditions of installation, the ambient temperature and the parameters of the circuits.
+
+Зоны
+Zones
+
+По порядку: зона, EPL, категория ATEX. Оборудование для зоны 0 подходит и для зон 1 и 2, для зоны 20 и для 21 и 22. В шахтах EPL Ma и Mb, категории M1 и M2.
+In this order: zone, EPL, ATEX category. Equipment for zone 0 also suits zones 1 and 2, for zone 20 also 21 and 22. Mines have EPL Ma and Mb, categories M1 and M2.
+
+Группы
+Groups
+
+Группа
+Group
+
+Подходит для
+Suits
+
+рудничный газ, метан
+firedamp, methane
+
+пропан
+propane
+
+этилен
+ethylene
+
+водород, ацетилен
+hydrogen, acetylene
+
+горючие волокна
+combustible flyings
+
+пыль, не проводит ток
+dust, non-conductive
+
+пыль, проводит ток
+dust, conductive
+
+Температурные классы
+Temperature classes
+
+Класс
+Class
+
+Поверхность не горячее
+Surface not hotter than
+
+Температура воспламенения газа должна быть выше. Для пыли пишут саму температуру, например T90 °C.
+The ignition temperature of the gas has to be higher. For dust the temperature itself is given, for example T90 °C.
+
+Буква a, b или c в конце это уровень защиты: a для зоны 0 или 20, b для 1 или 21, c для 2 или 22.
+The letter a, b or c at the end is the level of protection: a for zone 0 or 20, b for 1 or 21, c for 2 or 22.
+
+<b>Степень защиты</b>
+<b>Degree of protection</b>
+
+Первая цифра: предметы и пыль
+First numeral: objects and dust
+
+Вторая цифра: вода
+Second numeral: water
+
+Буквы после цифр
+Letters after the numerals
+
+, плюс 24 В
+, plus 24 V
+
+, выход
+, output
+
+, минус
+, minus
+
+, второй выход, обычно NC
+, second output, usually NC
+
+Датчик PNP подаёт на вход плюс
+A PNP sensor puts plus on the input
+
+P-reading, sinking: ток течёт из датчика во вход
+P-reading, sinking: the current flows from the sensor into the input
+
+обычные модули DI 24 V DC, у S7-1200 клемма 1M на минус
+the usual DI 24 V DC modules, on the S7-1200 terminal 1M to minus
+
+Сигнал 1
+Signal 1
+
+S7-1200: от 15 В, сигнал 0 до 5 В относительно M
+S7-1200: from 15 V, signal 0 up to 5 V, both against M
+
+Проверка
+Check
+
+сработал: между Q и минусом около 24 В
+switched: about 24 V between Q and minus
+
+Датчик NPN соединяет вход с минусом
+An NPN sensor connects the input to minus
+
+M-reading, sourcing: ток течёт из входа в датчик
+M-reading, sourcing: the current flows from the input into the sensor
+
+SRC: 6ES7521-1BH50, 6ES7131-6BF61. У S7-1200 клемма 1M на плюс
+SRC: 6ES7521-1BH50, 6ES7131-6BF61. On the S7-1200 terminal 1M to plus
+
+6ES7131-6BF61: от −11 до −30 В относительно L+
+6ES7131-6BF61: from −11 to −30 V against L+
+
+сработал: между Q и минусом около 0 В
+switched: about 0 V between Q and minus
+
+На обычном DI
+On a usual DI
+
+не работает: оба ждут плюс от другого
+does not work: each waits for plus from the other
+
+Датчик NAMUR и вход 8,2 В
+A NAMUR sensor and an 8.2 V input
+
+даёт вход: 8,2 В через 1 кОм
+from the input: 8.2 V through 1 kΩ
+
+ток, а не напряжение, IEC 60947-5-6
+a current, not a voltage, IEC 60947-5-6
+
+Индуктивный
+Inductive
+
+обычно металл рядом: ток падает ниже 1,2 мА
+usually with metal near it the current falls below 1.2 mA
+
+NAMUR: 6ES7521-7TH00, 6ES7131-6TF00, или разделительный усилитель
+NAMUR: 6ES7521-7TH00, 6ES7131-6TF00, or an isolated switch amplifier
+
+через искробезопасный барьер или усилитель, их параметры в сертификатах
+through an intrinsically safe barrier or amplifier, their parameters are in the certificates
+
+Взрывонепроницаемая оболочка
+Flameproof enclosure
+
+Повышенная безопасность
+Increased safety
+
+Искробезопасная цепь
+Intrinsic safety
+
+Герметизация компаундом
+Encapsulation
+
+Продувка под избыточным давлением
+Pressurized enclosure
+
+Заполнение маслом
+Liquid immersion
+
+Заполнение песком
+Powder filling
+
+Искрящие контакты закрыты
+Enclosed sparking contacts
+
+Ограниченный пропуск газа
+Restricted breathing
+
+Защита от пыли оболочкой
+Dust protection by enclosure
+
+Безопасное оптическое излучение
+Inherently safe optical radiation
+
+Оптическое излучение под защитой
+Protected optical radiation
+
+Оптическое излучение с блокировкой
+Optical radiation with interlock
+
+Специальный вид защиты
+Special protection
+
+Неэлектрическое оборудование
+Non-electrical equipment
+
+Неискрящее оборудование, теперь ec
+Non-sparking equipment, now ec
+
+Ограничение энергии, теперь ic
+Energy limitation, now ic
+
+Искробезопасная цепь для пыли
+Intrinsic safety for dust
+
+Герметизация компаундом для пыли
+Encapsulation for dust
+
+Продувка для пыли
+Pressurized enclosure for dust
+
+зоны 0, 1 и 2
+zones 0, 1 and 2
+
+зоны 1 и 2
+zones 1 and 2
+
+зона 2
+zone 2
+
+зоны 20, 21 и 22
+zones 20, 21 and 22
+
+зоны 21 и 22
+zones 21 and 22
+
+зона 22
+zone 22
+
+шахты, работает и при появлении газа
+mines, stays on when gas appears
+
+шахты, при появлении газа отключают
+mines, switched off when gas appears
+
+Шахты, рудничный газ
+Mines, firedamp
+
+рудничный газ
+firedamp
+
+Газ, подгруппа не указана
+Gas, no subgroup given
+
+IIA, IIB и IIC
+IIA, IIB and IIC
+
+Газ, типичный пропан
+Gas, typically propane
+
+Газ, типичный этилен
+Gas, typically ethylene
+
+IIB и IIA
+IIB and IIA
+
+Газ, типичные водород и ацетилен
+Gas, typically hydrogen and acetylene
+
+IIC, IIB и IIA
+IIC, IIB and IIA
+
+Пыль, подгруппа не указана
+Dust, no subgroup given
+
+пыль
+dust
+
+Горючие волокна
+Combustible flyings
+
+Непроводящая пыль
+Non-conductive dust
+
+IIIB и IIIA
+IIIB and IIIA
+
+Проводящая пыль
+Conductive dust
+
+IIIC, IIIB и IIIA
+IIIC, IIIB and IIIA
+
+Категория
+Category
+
+цепи в скобках:
+circuits in brackets:
+
+Взрывозащита по IEC 60079 или ISO 80079
+Explosion protection to IEC 60079 or ISO 80079
+
+Старый европейский знак, до перехода на IEC
+The old European mark, before the change to IEC
+
+Взрывозащита США по зонам, NEC
+Explosion protection of the USA by zones, NEC
+
+и водород
+and hydrogen
+
+°C, зависит от условий в сертификате
+°C, depends on the conditions in the certificate
+
+Температурный класс
+Temperature class
+
+поверхность не горячее
+surface not hotter than
+
+и
+and
+
+Слой пыли
+Dust layer of
+
+Поверхность под этим слоем не горячее
+Surface under this layer not hotter than
+
+Уровень защиты оборудования, EPL
+Equipment protection level, EPL
+
+Особые условия применения, они в сертификате
+Specific conditions of use, they are in the certificate
+
+Компонент: отдельно не применяется, только в составе оборудования
+Component: not to be used alone, only as a part of equipment
+
+, испытание по методу
+, tested by method
+
+Степень защиты оболочки
+Degree of protection of the enclosure
+
+, старое обозначение
+, an old mark
+
+Температура среды от
+Ambient temperature from
+
+Где ставить
+Where to install
+
+на границе зон:
+in the wall between zones:
+
+вне взрывоопасной зоны
+outside the hazardous area
+
+Цепи в скобках
+Circuits in brackets
+
+Поверхность
+Surface
+
+Не разобрано:
+Not recognized:
+
+Защиты нет
+No protection
+
+Предметы от 50 мм
+Objects from 50 mm
+
+от касания тыльной стороной руки
+against touching with the back of a hand
+
+Предметы от 12,5 мм
+Objects from 12.5 mm
+
+от касания пальцем
+against touching with a finger
+
+Предметы от 2,5 мм
+Objects from 2.5 mm
+
+от касания инструментом
+against touching with a tool
+
+Предметы от 1 мм
+Objects from 1 mm
+
+от касания проволокой
+against touching with a wire
+
+Пыль проникает, но работе не мешает
+Dust gets in but does not disturb the operation
+
+Пыль не проникает
+Dust does not get in
+
+Капли, падающие вертикально
+Drops falling vertically
+
+Капли при наклоне корпуса до 15°
+Drops with the enclosure tilted up to 15°
+
+Дождь под углом до 60° от вертикали
+Spray at up to 60° from the vertical
+
+Брызги со всех сторон
+Splashes from all sides
+
+Струи со всех сторон
+Jets from all sides
+
+Сильные струи со всех сторон
+Powerful jets from all sides
+
+Временное погружение
+Temporary immersion
+
+Длительное погружение
+Continuous immersion
+
+условия называет изготовитель, они тяжелее, чем для цифры 7
+the manufacturer gives the conditions, they are harder than for numeral 7
+
+Горячая струя под высоким давлением
+Hot jet under high pressure
+
+Не коснуться тыльной стороной руки
+Not to be touched with the back of a hand
+
+Не коснуться пальцем
+Not to be touched with a finger
+
+Не коснуться инструментом
+Not to be touched with a tool
+
+Не коснуться проволокой
+Not to be touched with a wire
+
+Высоковольтный аппарат
+High-voltage apparatus
+
+Испытан на воду в движении
+Tested with water while moving
+
+Испытан на воду неподвижным
+Tested with water while standing still
+
+Для указанных погодных условий
+For the stated weather conditions
+
+Первая цифра
+First numeral
+
+Не указана
+Not given
+
+Вторая цифра
+Second numeral
+
+Буква
+Letter
+
+Буквы K в IEC 60529 нет, стойкость к горячей струе обозначают IP69.
+IEC 60529 has no letter K, the resistance to a hot jet is marked IP69.
+
+Такого кода в IEC 60529 нет.
+There is no such code in IEC 60529.
+
+Защиту от струй 5 и 6 эта цифра не означает, её указывают отдельно: IP66/IP67.
+This numeral does not mean protection against jets 5 and 6, that is given separately: IP66/IP67.
+
+<b>Справочник</b>
+<b>Handbook</b>
+
+<b>Провода</b>
+<b>Wires</b>
+
+<b>Датчики</b>
+<b>Sensors</b>
+
+<b>Взрывозащита</b>
+<b>Ex protection</b>
+
+<b>Степени IP</b>
+<b>IP code</b>
+
+Среда есть
+Present
+
+Пыль
+Dust
+
+постоянно или долго
+always or for long
+
+иногда
+occasionally
+
+редко и недолго
+rarely and briefly
+
+Зона Ex
+Ex zone
+
+Модули
+Modules
+
+Зона
+Zone
+
+издание 7, 2021, с изменением 1, 2026
+edition 7, 2021, with amendment 1, 2026
+
+Раздел 6: цвета проводников. 7.2 и 7.3: обозначения клемм и проводников. Сверено по открытой части стандарта, разделы 7.2 и 7.3 по тексту на сайте iTeh.
+Clause 6: colours of conductors. 7.2 and 7.3: designations of terminals and conductors. Checked against the open part of the standard, clauses 7.2 and 7.3 against the text on the iTeh site.
+
+издание 2, 2021
+edition 2, 2021
+
+Таблица 1: коды цветов. Раздел 5: несколько цветов на одной жиле, в одном кабеле и по очереди.
+Table 1: colour codes. Clause 5: several colours on one core, in one cable and alternating.
+
+Искробезопасный кабель, если его отмечают цветом, голубой: требование IEC 60079-14.
+An intrinsically safe cable that is identified by a colour is light blue: a requirement of IEC 60079-14.
+
+GT Engineering, изложение раздела 13.2.4, проверено 12/2026
+GT Engineering, a summary of clause 13.2.4, checked 12/2026
+
+Цвета цепей машины, рекомендация. Сам текст стандарта не проверен, он платный.
+Colours of the circuits of a machine, a recommendation. The text of the standard itself was not checked, it has to be bought.
+
+<b>Manual Collection: ET 200SP и S7-1500/ET 200MP</b>
+<b>Manual Collection: ET 200SP and S7-1500/ET 200MP</b>
+
+DI 8x24VDC BA: вход для PNP. DI 8x24VDC SRC BA и DI 16x24VDC SRC BA: M-reading, пороги относительно L+. DI 8xNAMUR HF и DI 16xNAMUR HF: 8,2 В, токи 0,35, 1,2 и 2,1 мА, контакт с 10 кОм.
+DI 8x24VDC BA: input for PNP. DI 8x24VDC SRC BA and DI 16x24VDC SRC BA: M-reading, limits against L+. DI 8xNAMUR HF and DI 16xNAMUR HF: 8.2 V, currents 0.35, 1.2 and 2.1 mA, contact with 10 kΩ.
+
+SM 1221: клемма 1M на минус или на плюс, сигналы 15 и 5 В.
+SM 1221: terminal 1M to minus or to plus, signals 15 and 5 V.
+
+NAMUR по IEC 60947-5-6: 8,2 В через 1 кОм, ток с металлом и без него, цвета жил.
+NAMUR to IEC 60947-5-6: 8.2 V through 1 kΩ, the current with metal and without it, colours of the wires.
+
+текст издания 5 (2007), изменения издания 7 (2017)
+text of edition 5 (2007), changes of edition 7 (2017)
+
+Разделы 4 и 5: группы и температурные классы. Раздел 29: порядок маркировки, квадратные скобки, X и U, слой пыли.
+Clauses 4 and 5: groups and temperature classes. Clause 29: order of the marking, square brackets, X and U, dust layer.
+
+Виды защиты с буквами уровня, старые обозначения, зоны, EPL и категории ATEX, группы.
+Types of protection with the letters of the level, old marks, zones, EPL and ATEX categories, groups.
+
+Какая группа для какой среды подходит, обозначения для пыли, маркировка EEx.
+Which group suits which medium, marks for dust, the EEx marking.
+
+Зоны, EPL, категории, температурные классы.
+Zones, EPL, categories, temperature classes.
+
+издание 2.2, 1989 с изменениями 1999 и 2013
+edition 2.2, 1989 with the amendments of 1999 and 2013
+
+4.2: цифры и буквы. Таблицы 1, 2 и 3: доступ, предметы и пыль, вода. Раздел 6: цифры 7, 8 и 9 не заменяют 5 и 6. Сверено по тексту на сайте iTeh.
+4.2: numerals and letters. Tables 1, 2 and 3: access, objects and dust, water. Clause 6: the numerals 7, 8 and 9 do not replace 5 and 6. Checked against the text on the iTeh site.
+
+<b>Взрывозащита, Степени IP.</b> Введите маркировку с таблички, ниже появится расшифровка.
+<b>Ex protection, IP code.</b> Enter the marking from the nameplate, it is explained below.

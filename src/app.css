@@ -1551,10 +1551,11 @@ select.usel {
   line-height: 1.35;
   color: var(--muted);
 }
-.tile:last-child:nth-child(even) {
-  grid-column: 1 / -1;
+/* The last tile of an odd number takes two places */
+.tile.main ~ .tile:last-child:nth-child(even) {
+  grid-column: span 2;
 }
-.tile:last-child:nth-child(even) span {
+.tile.main ~ .tile:last-child:nth-child(even) span {
   min-height: 0;
 }
 @media (min-width: 700px) {
@@ -1663,7 +1664,7 @@ select.usel {
   stroke-dasharray: 4 14;
   opacity: 0.7;
 }
-:root[data-view='home'] .pages {
+:root:is([data-view='home'], [data-view='book']) .pages {
   padding-block: 16px;
 }
 /* The unit: a list, and in its place a field for a unit of one's own with the arrow of the list */
@@ -1976,7 +1977,7 @@ select.usel {
   font-size: min(1rem, 4.1vw);
   white-space: nowrap;
 }
-#ecSay:empty {
+:is(#ecSay, #exSay, #ipSay):empty {
   display: none;
 }
 .choices.five {
@@ -2636,99 +2637,99 @@ select.usel {
   fill: var(--ink);
   text-anchor: middle;
 }
-#wrPlug {
+.plug {
   display: block;
   width: 100%;
   max-width: 304px;
   margin: 6px auto 0;
 }
-#wrPlug path {
+.plug path {
   fill: none;
   stroke-width: 9;
 }
-#wrPlug .w-edge {
+.plug .w-edge {
   stroke: #46545f;
   stroke-width: 11;
 }
-#wrPlug [data-wire='k'] .w-edge {
+.plug [data-wire='k'] .w-edge {
   stroke: #8b98a3;
 }
 .wires [data-wire='k'] i {
   border-color: #8b98a3;
 }
-#wrPlug .body {
+.plug .body {
   fill: var(--soft);
   stroke: var(--edge, #8b98a3);
   stroke-width: 1.5;
 }
-#wrPlug .jacket {
+.plug .jacket {
   fill: var(--c1);
 }
-#wrPlug .shield {
+.plug .shield {
   fill: #b9c3cb;
 }
-#wrPlug.thin path {
+.plug.thin path {
   stroke-width: 5;
 }
-#wrPlug.thin .w-edge {
+.plug.thin .w-edge {
   stroke-width: 7;
 }
-#wrPlug.thin .lead {
+.plug.thin .lead {
   stroke: var(--muted);
   stroke-width: 2;
 }
-#wrPlug .rod {
+.plug .rod {
   fill: var(--card);
   stroke: var(--muted);
   stroke-width: 2;
 }
-#wrPlug .node {
+.plug .node {
   fill: #8b98a3;
 }
-#wrPlug text.light {
+.plug text.light {
   fill: #fff;
 }
-#wrPlug text.dark {
+.plug text.dark {
   fill: #142029;
 }
-#wrPlug .notch {
+.plug .notch {
   fill: var(--edge, #8b98a3);
 }
-#wrPlug.thin text {
+.plug.thin text {
   font-size: 13px;
 }
-#wrPlug .way {
+.plug .way {
   stroke: #fff;
   stroke-width: 2.5;
 }
-#wrPlug .pins {
+.plug .pins {
   stroke: var(--muted);
   stroke-width: 2.5;
 }
-#wrPlug .pin {
+.plug .pin {
   fill: #d9a92c;
   stroke: #8a6a12;
 }
-#wrPlug [data-face] .pin {
+.plug [data-face] .pin {
   stroke: #8b98a3;
 }
-#wrPlug .pin.free {
+.plug .pin.free {
   fill: none;
   stroke: var(--muted);
 }
-#wrPlug .sw {
+.plug .sw {
   fill: var(--card);
   stroke: var(--muted);
 }
-#wrPlug .on {
+.plug .on {
   fill: var(--ink);
 }
-#wrPlug text {
+.plug text {
   font: 600 14px var(--f-mono);
   fill: var(--ink);
   text-anchor: middle;
 }
-#wrPlug text.hot {
+.plug text.hot {
   fill: var(--paper);
 }
 .card ol.wires {
@@ -2744,6 +2745,26 @@ select.usel {
   align-items: center;
   gap: 8px;
   font-size: 0.9rem;
+}
+/* Names of conductors and codes of colours are longer than a number of a contact */
+.wires.named li {
+  grid-template-columns: 3ch 26px 1fr;
+}
+.wires.named b:empty {
+  display: none;
+}
+.wires.named li:has(b:empty) {
+  grid-template-columns: 26px 1fr;
+}
+@media (min-width: 380px) {
+  .card .wires.cols {
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 14px;
+  }
+  .wires.cols li {
+    gap: 6px;
+    grid-template-columns: 3ch 20px 1fr;
+  }
 }
 .wires b {
   font-family: var(--f-mono);

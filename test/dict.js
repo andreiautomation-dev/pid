@@ -70,6 +70,7 @@ const CASES = [
 
   /* ---------- search ---------- */
   await p.goto(page);
+  await p.tap('.tile[data-tab=book]');
   await p.tap('.tile[data-tab=dict]');
   const part = (x) => p.tap(`#dict [data-part=${x}]`);
   const names = () => p.$$eval('#dcTerms dt', (l) => l.map((e) => e.textContent));

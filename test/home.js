@@ -55,12 +55,14 @@ const ok = (n, c, x = '') => {
     const p = await open(f, w, h);
     const r = await p.evaluate(() => ({
       over: document.documentElement.scrollHeight > innerHeight || document.documentElement.scrollWidth > innerWidth,
-      cut: [...document.querySelectorAll('.tile, .tile b, .tile span, #where')]
+      cut: [...document.querySelectorAll('#home :is(.tile, .tile b, .tile span), #where')]
         .filter((e) => e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== 'inline')
         .map((e) => e.textContent.trim()),
-      low: [...document.querySelectorAll('.tile')].filter((e) => e.scrollHeight > e.clientHeight + 1).map((e) => e.textContent.trim()),
+      low: [...document.querySelectorAll('#home .tile')]
+        .filter((e) => e.scrollHeight > e.clientHeight + 1)
+        .map((e) => e.textContent.trim()),
       /* the words stay inside their tile, a grid can press it lower than they are */
-      out: [...document.querySelectorAll('.tile')]
+      out: [...document.querySelectorAll('#home .tile')]
         .filter((t) => {
           const a = t.getBoundingClientRect();
           return [...t.querySelectorAll('b, span')].some((e) => {
@@ -70,10 +72,10 @@ const ok = (n, c, x = '') => {
         })
         .map((t) => t.textContent.trim()),
       curve:
-        !document.querySelector('.tile.main svg').getClientRects().length ||
-        document.querySelector('.tile.main svg').getBoundingClientRect().left >
-          Math.max(...[...document.querySelectorAll('.tile.main :is(b, span)')].map((e) => e.getBoundingClientRect().right)),
-      last: document.querySelector('.tile:last-child').getBoundingClientRect().bottom <= innerHeight,
+        !document.querySelector('#home .tile.main svg').getClientRects().length ||
+        document.querySelector('#home .tile.main svg').getBoundingClientRect().left >
+          Math.max(...[...document.querySelectorAll('#home .tile.main :is(b, span)')].map((e) => e.getBoundingClientRect().right)),
+      last: document.querySelector('#home .tile:last-child').getBoundingClientRect().bottom <= innerHeight,
     }));
     ok(
       `${f || 'ru'} ${w}×${h}: всё меню на одном экране`,
@@ -92,10 +94,10 @@ const ok = (n, c, x = '') => {
   }
 
   const p = await open('');
-  const tiles = await p.$$eval('.tile', (l) => l.map((e) => [e.dataset.tab, e.getAttribute('href')]));
+  const tiles = await p.$$eval('#home .tile', (l) => l.map((e) => [e.dataset.tab, e.getAttribute('href')]));
   ok(
     'порядок плиток',
-    tiles.map((t) => t[0]).join(' ') === 'tune signal types diag train wiring nets scan tools codes dict',
+    tiles.map((t) => t[0]).join(' ') === 'tune signal types diag train wiring nets scan tools book',
     tiles.map((t) => t[0]).join(' '),
   );
   {
@@ -103,7 +105,7 @@ const ok = (n, c, x = '') => {
     const c = await b.newContext({ viewport: { width: 393, height: 800 }, deviceScaleFactor: 2.75 }),
       q = await c.newPage();
     await q.goto(at);
-    const dots = await q.$$eval('.tile:not(.main)', (l) => [
+    const dots = await q.$$eval('#home .tile:not(.main):not(:last-child)', (l) => [
       ...new Set(l.map((e) => (e.getBoundingClientRect().width * devicePixelRatio).toFixed(1))),
     ]);
     ok('обе колонки плиток в целых точках экрана и равны', dots.length === 1 && /\.0$|\.1$/.test(dots[0]), dots.join());
@@ -178,7 +180,20 @@ const ok = (n, c, x = '') => {
   ]) {
     const q = await open('', w, h),
       away = [];
-    for (const v of ['tune', 'box', 'ref', 'proto', 'src', ...tiles.slice(1).map((t) => t[0])]) {
+    for (const v of [
+      'tune',
+      'box',
+      'ref',
+      'proto',
+      'src',
+      ...tiles.slice(1).map((t) => t[0]),
+      'codes',
+      'dict',
+      'cores',
+      'prox',
+      'ex',
+      'ip',
+    ]) {
       const at = await q.evaluate(async (v) => {
         window.pidApp.show(v);
         await new Promise((r) => setTimeout(r, 60));

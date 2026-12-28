@@ -1597,10 +1597,11 @@ select.usel {
   line-height: 1.35;
   color: var(--muted);
 }
-.tile:last-child:nth-child(even) {
-  grid-column: 1 / -1;
+/* The last tile of an odd number takes two places */
+.tile.main ~ .tile:last-child:nth-child(even) {
+  grid-column: span 2;
 }
-.tile:last-child:nth-child(even) span {
+.tile.main ~ .tile:last-child:nth-child(even) span {
   min-height: 0;
 }
 @media (min-width: 700px) {
@@ -1709,7 +1710,7 @@ select.usel {
   stroke-dasharray: 4 14;
   opacity: 0.7;
 }
-:root[data-view='home'] .pages {
+:root:is([data-view='home'], [data-view='book']) .pages {
   padding-block: 16px;
 }
 /* The unit: a list, and in its place a field for a unit of one's own with the arrow of the list */
@@ -2022,7 +2023,7 @@ select.usel {
   font-size: min(1rem, 4.1vw);
   white-space: nowrap;
 }
-#ecSay:empty {
+:is(#ecSay, #exSay, #ipSay):empty {
   display: none;
 }
 .choices.five {
@@ -2682,99 +2683,99 @@ select.usel {
   fill: var(--ink);
   text-anchor: middle;
 }
-#wrPlug {
+.plug {
   display: block;
   width: 100%;
   max-width: 304px;
   margin: 6px auto 0;
 }
-#wrPlug path {
+.plug path {
   fill: none;
   stroke-width: 9;
 }
-#wrPlug .w-edge {
+.plug .w-edge {
   stroke: #46545f;
   stroke-width: 11;
 }
-#wrPlug [data-wire='k'] .w-edge {
+.plug [data-wire='k'] .w-edge {
   stroke: #8b98a3;
 }
 .wires [data-wire='k'] i {
   border-color: #8b98a3;
 }
-#wrPlug .body {
+.plug .body {
   fill: var(--soft);
   stroke: var(--edge, #8b98a3);
   stroke-width: 1.5;
 }
-#wrPlug .jacket {
+.plug .jacket {
   fill: var(--c1);
 }
-#wrPlug .shield {
+.plug .shield {
   fill: #b9c3cb;
 }
-#wrPlug.thin path {
+.plug.thin path {
   stroke-width: 5;
 }
-#wrPlug.thin .w-edge {
+.plug.thin .w-edge {
   stroke-width: 7;
 }
-#wrPlug.thin .lead {
+.plug.thin .lead {
   stroke: var(--muted);
   stroke-width: 2;
 }
-#wrPlug .rod {
+.plug .rod {
   fill: var(--card);
   stroke: var(--muted);
   stroke-width: 2;
 }
-#wrPlug .node {
+.plug .node {
   fill: #8b98a3;
 }
-#wrPlug text.light {
+.plug text.light {
   fill: #fff;
 }
-#wrPlug text.dark {
+.plug text.dark {
   fill: #142029;
 }
-#wrPlug .notch {
+.plug .notch {
   fill: var(--edge, #8b98a3);
 }
-#wrPlug.thin text {
+.plug.thin text {
   font-size: 13px;
 }
-#wrPlug .way {
+.plug .way {
   stroke: #fff;
   stroke-width: 2.5;
 }
-#wrPlug .pins {
+.plug .pins {
   stroke: var(--muted);
   stroke-width: 2.5;
 }
-#wrPlug .pin {
+.plug .pin {
   fill: #d9a92c;
   stroke: #8a6a12;
 }
-#wrPlug [data-face] .pin {
+.plug [data-face] .pin {
   stroke: #8b98a3;
 }
-#wrPlug .pin.free {
+.plug .pin.free {
   fill: none;
   stroke: var(--muted);
 }
-#wrPlug .sw {
+.plug .sw {
   fill: var(--card);
   stroke: var(--muted);
 }
-#wrPlug .on {
+.plug .on {
   fill: var(--ink);
 }
-#wrPlug text {
+.plug text {
   font: 600 14px var(--f-mono);
   fill: var(--ink);
   text-anchor: middle;
 }
-#wrPlug text.hot {
+.plug text.hot {
   fill: var(--paper);
 }
 .card ol.wires {
@@ -2790,6 +2791,26 @@ select.usel {
   align-items: center;
   gap: 8px;
   font-size: 0.9rem;
+}
+/* Names of conductors and codes of colours are longer than a number of a contact */
+.wires.named li {
+  grid-template-columns: 3ch 26px 1fr;
+}
+.wires.named b:empty {
+  display: none;
+}
+.wires.named li:has(b:empty) {
+  grid-template-columns: 26px 1fr;
+}
+@media (min-width: 380px) {
+  .card .wires.cols {
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 14px;
+  }
+  .wires.cols li {
+    gap: 6px;
+    grid-template-columns: 3ch 20px 1fr;
+  }
 }
 .wires b {
   font-family: var(--f-mono);
@@ -3124,13 +3145,9 @@ window.addEventListener('error', function (e) {
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM8.500 7h7M9 12h.01M12 12h.01M15 12h.01M9 16.500h.01M12 16.500h.01M15 16.500h.01"/></svg>
       <b>Расчёты</b><span>Единицы, датчики, 24 В, IP</span>
     </a>
-    <a class="tile" href="#codes" data-tab="codes">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4L21 19.500H3zM12 10v4.500M12 17v.01"/></svg>
-      <b>Коды ошибок</b><span>STATUS и RET_VAL Siemens</span>
-    </a>
-    <a class="tile" href="#dict" data-tab="dict">
+    <a class="tile" href="#book" data-tab="book">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.500C10 4.800 7 4.200 3.500 4.500v13.500c3.500-.3 6.500.3 8.500 2c2-1.700 5-2.300 8.500-2V4.500C17 4.200 14 4.800 12 6.500zM12 6.500V20"/></svg>
-      <b>Словарь</b><span>Русский и английский</span>
+      <b>Справочник</b><span>Коды ошибок, словарь, провода, датчики, Ex, IP</span>
     </a>
   </div>
 </section>
@@ -4142,7 +4159,7 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
     </div>
     <figure>
       <figcaption id="wrSide"></figcaption>
-      <svg id="wrPlug" viewBox="0 0 300 236" role="img" aria-labelledby="wrSide"></svg>
+      <svg class="plug" id="wrPlug" viewBox="0 0 300 236" role="img" aria-labelledby="wrSide"></svg>
     </figure>
     <ol class="wires" id="wrList"></ol>
     <dl class="facts" id="wrFacts"></dl>
@@ -5557,6 +5574,272 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
     </table>
   </div>
 </section>
+<section id="book" data-view="book" hidden>
+  <h2 class="sr">Справочник</h2>
+  <div class="tiles">
+    <a class="tile" href="#codes" data-tab="codes">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4L21 19.500H3zM12 10v4.500M12 17v.01"/></svg>
+      <b>Коды ошибок</b><span>STATUS и RET_VAL Siemens</span>
+    </a>
+    <a class="tile" href="#dict" data-tab="dict">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h9M8.500 3v2M11 5c-.8 4-3.500 7-7 8.500M6 8c1.300 2.500 3.300 4.300 6 5.500M11.500 20.500L16 9.500l4.500 11M13 17h6"/></svg>
+      <b>Словарь</b><span>Русский и английский</span>
+    </a>
+    <a class="tile" href="#cores" data-tab="cores">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h6c5 0 5 10 10 10h2M3 12h18M3 17h6c5 0 5-10 10-10h2"/></svg>
+      <b>Провода</b><span>Цвета и обозначения по IEC</span>
+    </a>
+    <a class="tile" href="#prox" data-tab="prox">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h11v8H3zM14 10h3v4h-3M20 7a7 7 0 0 1 0 10M6 12h3"/></svg>
+      <b>Датчики</b><span>PNP, NPN и NAMUR</span>
+    </a>
+    <a class="tile" href="#ex" data-tab="ex">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 9l-9 9l-9-9zM10.500 9.500h-3v5h3M7.500 12H10M12.500 9.500l4 5M16.500 9.500l-4 5"/></svg>
+      <b>Взрывозащита</b><span>Маркировка Ex, зоны и группы</span>
+    </a>
+    <a class="tile" href="#ip" data-tab="ip">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6 6.500 6 11a6 6 0 0 1-12 0c0-4.500 6-11 6-11zM9.500 14a2.500 2.500 0 0 0 2.500 2.500"/></svg>
+      <b>Степени IP</b><span>Защита от пыли и воды</span>
+    </a>
+  </div>
+</section>
+<section id="cores" data-view="cores" hidden>
+  <h2 class="sr">Провода</h2>
+  <div class="card slim">
+    <div class="seg" role="group" aria-label="Раздел">
+      <button type="button" data-part="colour">Цвета</button>
+      <button type="button" data-part="mark">Обозначения</button>
+      <button type="button" data-part="code">Коды</button>
+    </div>
+  </div>
+  <div class="card slim" data-for="part=colour">
+    <h3>Переменный ток</h3>
+    <ol class="wires named">
+      <li data-wire="k"><b>L</b><i style="--c1:#20272d;--c2:#20272d"></i><span>чёрный, BK</span></li>
+      <li data-wire="n"><b>L</b><i style="--c1:#8a5a34;--c2:#8a5a34"></i><span>коричневый, BN</span></li>
+      <li data-wire="e"><b>L</b><i style="--c1:#98a3ab;--c2:#98a3ab"></i><span>серый, GY</span></li>
+      <li data-wire="b"><b>N</b><i style="--c1:#2f6fdb;--c2:#2f6fdb"></i><span>синий, BU</span></li>
+    </ol>
+    <h3>Постоянный ток</h3>
+    <ol class="wires named">
+      <li data-wire="r"><b>L+</b><i style="--c1:#d93a32;--c2:#d93a32"></i><span>красный, RD</span></li>
+      <li data-wire="w"><b>L−</b><i style="--c1:#fff;--c2:#fff"></i><span>белый, WH</span></li>
+      <li data-wire="b"><b>M</b><i style="--c1:#2f6fdb;--c2:#2f6fdb"></i><span>синий, BU</span></li>
+    </ol>
+    <h3>Защита и заземление</h3>
+    <ol class="wires named">
+      <li data-wire="gy"><b>PE</b><i style="--c1:#2a9d50;--c2:#f5d327"></i><span>зелёно-жёлтый, GNYE</span></li>
+      <li data-wire="gy"><b>PEN</b><i style="--c1:#2a9d50;--c2:#f5d327"></i><span>зелёно-жёлтый, на концах синие метки</span></li>
+      <li data-wire="gy"><b>PEM</b><i style="--c1:#2a9d50;--c2:#f5d327"></i><span>зелёно-жёлтый, на концах синие метки</span></li>
+      <li data-wire="gy"><b>PEL</b><i style="--c1:#2a9d50;--c2:#f5d327"></i><span>зелёно-жёлтый, на концах метки цвета фазы или полюса</span></li>
+      <li data-wire="p"><b>FE</b><i style="--c1:#f29ab8;--c2:#f29ab8"></i><span>розовый, PK</span></li>
+    </ol>
+    <dl class="facts">
+      <dt>Фазы</dt><dd>порядок цветов не показывает чередование фаз</dd>
+      <dt>Синий</dt><dd>если есть N или M, другие жилы синими не делают</dd>
+      <dt>GNYE</dt><dd>только защитный проводник</dd>
+      <dt>PEN</dt><dd>в части стран наоборот: синий с зелёно-жёлтыми метками</dd>
+      <dt>Ex i</dt><dd>если искробезопасный кабель отмечают цветом, он голубой</dd>
+    </dl>
+  </div>
+  <div class="card slim" data-for="part=colour">
+    <h3>Щит управления машиной</h3>
+    <ol class="wires named">
+      <li data-wire="k"><b></b><i style="--c1:#20272d;--c2:#20272d"></i><span>силовые цепи AC и DC</span></li>
+      <li data-wire="r"><b></b><i style="--c1:#d93a32;--c2:#d93a32"></i><span>управление AC</span></li>
+      <li data-wire="b"><b></b><i style="--c1:#2f6fdb;--c2:#2f6fdb"></i><span>управление DC</span></li>
+      <li data-wire="o"><b></b><i style="--c1:#f08a24;--c2:#f08a24"></i><span>под напряжением и при выключенном вводе</span></li>
+    </ol>
+    <p class="note">Рекомендация IEC 60204-1. Если в проекте или в стране принято иначе, действует проект.</p>
+  </div>
+  <div class="card slim" data-for="part=mark">
+    <h3>Проводники</h3>
+    <dl class="facts">
+      <dt>L1, L2, L3</dt><dd>фазы</dd>
+      <dt>N</dt><dd>нейтраль</dd>
+      <dt>L+, L−</dt><dd>полюсы постоянного тока</dd>
+      <dt>M</dt><dd>средний проводник</dd>
+      <dt>PE</dt><dd>защитное заземление</dd>
+      <dt>PEN</dt><dd>PE и N вместе</dd>
+      <dt>PEM</dt><dd>PE и M вместе</dd>
+      <dt>PEL</dt><dd>PE и фаза или полюс вместе</dd>
+      <dt>PB</dt><dd>защитное уравнивание потенциалов: PBE заземлённое, PBU незаземлённое</dd>
+      <dt>FE</dt><dd>функциональное заземление</dd>
+      <dt>FB</dt><dd>функциональное уравнивание потенциалов</dd>
+    </dl>
+  </div>
+  <div class="card slim" data-for="part=mark">
+    <h3>Клеммы аппаратов</h3>
+    <dl class="facts">
+      <dt>1, 2</dt><dd>концы одного элемента</dd>
+      <dt>3, 4, 5</dt><dd>отводы между концами</dd>
+      <dt>1.1, 1.2</dt><dd>первый элемент из нескольких</dd>
+      <dt>U, V, W</dt><dd>три фазы аппарата</dd>
+      <dt>U1, U2</dt><dd>начало и конец обмотки U</dd>
+      <dt>1U1, 2U1</dt><dd>одинаковые группы обмоток</dd>
+      <dt>I, O</dt><dd>этих букв нет, они похожи на 1 и 0</dd>
+    </dl>
+  </div>
+  <div class="card slim" data-for="part=code">
+    <h3>Коды цветов</h3>
+    <ol class="wires named cols">
+      <li data-wire="k"><b>BK</b><i style="--c1:#20272d;--c2:#20272d"></i><span>чёрный</span></li>
+      <li data-wire="n"><b>BN</b><i style="--c1:#8a5a34;--c2:#8a5a34"></i><span>коричневый</span></li>
+      <li data-wire="r"><b>RD</b><i style="--c1:#d93a32;--c2:#d93a32"></i><span>красный</span></li>
+      <li data-wire="o"><b>OG</b><i style="--c1:#f08a24;--c2:#f08a24"></i><span>оранжевый</span></li>
+      <li data-wire="g"><b>GN</b><i style="--c1:#2a9d50;--c2:#2a9d50"></i><span>зелёный</span></li>
+      <li data-wire="y"><b>YE</b><i style="--c1:#f5d327;--c2:#f5d327"></i><span>жёлтый</span></li>
+      <li data-wire="b"><b>BU</b><i style="--c1:#2f6fdb;--c2:#2f6fdb"></i><span>синий</span></li>
+      <li data-wire="v"><b>VT</b><i style="--c1:#8646b8;--c2:#8646b8"></i><span>фиолетовый</span></li>
+      <li data-wire="e"><b>GY</b><i style="--c1:#98a3ab;--c2:#98a3ab"></i><span>серый</span></li>
+      <li data-wire="w"><b>WH</b><i style="--c1:#fff;--c2:#fff"></i><span>белый</span></li>
+      <li data-wire="p"><b>PK</b><i style="--c1:#f29ab8;--c2:#f29ab8"></i><span>розовый</span></li>
+      <li data-wire="d"><b>GD</b><i style="--c1:#d4af37;--c2:#d4af37"></i><span>золотой</span></li>
+      <li data-wire="t"><b>TQ</b><i style="--c1:#30bfb3;--c2:#30bfb3"></i><span>бирюзовый</span></li>
+      <li data-wire="s"><b>SR</b><i style="--c1:#c3cad0;--c2:#c3cad0"></i><span>серебряный</span></li>
+    </ol>
+    <dl class="facts">
+      <dt>GNYE</dt><dd>зелёно-жёлтая жила</dd>
+      <dt>RDBU</dt><dd>одна жила двух цветов, красная с синим</dd>
+      <dt>BU/WH</dt><dd>цвет меняется: светодиод синий или белый</dd>
+      <dt>BK+BN</dt><dd>разные жилы одного кабеля</dd>
+    </dl>
+  </div>
+</section>
+<section id="prox" data-view="prox" hidden>
+  <h2 class="sr">Датчики</h2>
+  <div class="card slim">
+    <div class="seg" role="group" aria-label="Датчик">
+      <button type="button" data-kind="pnp">PNP</button>
+      <button type="button" data-kind="npn">NPN</button>
+      <button type="button" data-kind="nam">NAMUR</button>
+    </div>
+    <figure>
+      <figcaption id="pxSide"></figcaption>
+      <svg class="plug thin" id="pxPlug" viewBox="0 0 300 122" role="img" aria-labelledby="pxSide"></svg>
+    </figure>
+    <ol class="wires" id="pxList"></ol>
+    <dl class="facts" id="pxFacts"></dl>
+  </div>
+  <div class="card slim" data-for="kind=nam">
+    <h3>Ток датчика NAMUR</h3>
+    <div class="tw">
+      <table class="even">
+        <thead>
+          <tr><th>Ток</th><th>Состояние</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>до 0,35 мА</td><td>обрыв</td></tr>
+          <tr><td>0,35–1,2 мА</td><td>сигнал 0</td></tr>
+          <tr><td>от 2,1 мА</td><td>сигнал 1</td></tr>
+          <tr><td>больше 7 мА</td><td>короткое замыкание</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Пороги модуля 6ES7131-6TF00. Между 1,2 и 2,1 мА состояние не определено. Простой контакт для контроля обрыва шунтируют резистором 10 кОм.</p>
+  </div>
+</section>
+<section id="ex" data-view="ex" hidden>
+  <h2 class="sr">Взрывозащита</h2>
+  <div class="card slim">
+    <div class="seg" role="group" aria-label="Раздел">
+      <button type="button" data-part="read">Маркировка</button>
+      <button type="button" data-part="zone">Зоны</button>
+      <button type="button" data-part="type">Виды защиты</button>
+    </div>
+    <div data-for="part=read">
+      <div class="duo">
+        <label class="fl wide" for="exCode"><b>Маркировка</b><input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="90" id="exCode"></label>
+      </div>
+    </div>
+    <p class="hint" id="exSay" role="status" data-for="part=read"></p>
+    <dl class="facts" id="exFacts" data-for="part=read"></dl>
+  </div>
+  <div class="card slim" data-for="part=read">
+    <ul class="errs" id="exList"></ul>
+    <p class="note">Решают сертификат и инструкция изготовителя: в них условия монтажа, температура среды и параметры цепей.</p>
+  </div>
+  <div class="card slim" data-for="part=zone">
+    <h3>Зоны</h3>
+    <div class="tw">
+      <table class="even">
+        <thead>
+          <tr><th>Среда есть</th><th>Газ</th><th>Пыль</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>постоянно или долго</td><td>0, Ga, 1G</td><td>20, Da, 1D</td></tr>
+          <tr><td>иногда</td><td>1, Gb, 2G</td><td>21, Db, 2D</td></tr>
+          <tr><td>редко и недолго</td><td>2, Gc, 3G</td><td>22, Dc, 3D</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">По порядку: зона, EPL, категория ATEX. Оборудование для зоны 0 подходит и для зон 1 и 2, для зоны 20 и для 21 и 22. В шахтах EPL Ma и Mb, категории M1 и M2.</p>
+  </div>
+  <div class="card slim" data-for="part=zone">
+    <h3>Группы</h3>
+    <div class="tw">
+      <table class="even">
+        <thead>
+          <tr><th>Группа</th><th>Среда</th><th>Подходит для</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>I</td><td>рудничный газ, метан</td><td>I</td></tr>
+          <tr><td>IIA</td><td>пропан</td><td>IIA</td></tr>
+          <tr><td>IIB</td><td>этилен</td><td>IIB, IIA</td></tr>
+          <tr><td>IIC</td><td>водород, ацетилен</td><td>IIC, IIB, IIA</td></tr>
+          <tr><td>IIIA</td><td>горючие волокна</td><td>IIIA</td></tr>
+          <tr><td>IIIB</td><td>пыль, не проводит ток</td><td>IIIB, IIIA</td></tr>
+          <tr><td>IIIC</td><td>пыль, проводит ток</td><td>IIIC, IIIB, IIIA</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="card slim" data-for="part=zone">
+    <h3>Температурные классы</h3>
+    <div class="tw">
+      <table class="even">
+        <thead>
+          <tr><th>Класс</th><th>Поверхность не горячее</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>T1</td><td>450 °C</td></tr>
+          <tr><td>T2</td><td>300 °C</td></tr>
+          <tr><td>T3</td><td>200 °C</td></tr>
+          <tr><td>T4</td><td>135 °C</td></tr>
+          <tr><td>T5</td><td>100 °C</td></tr>
+          <tr><td>T6</td><td>85 °C</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Температура воспламенения газа должна быть выше. Для пыли пишут саму температуру, например T90 °C.</p>
+  </div>
+  <div class="card slim" data-for="part=type">
+    <ul class="errs long" id="exTypes"></ul>
+    <p class="note">Буква a, b или c в конце это уровень защиты: a для зоны 0 или 20, b для 1 или 21, c для 2 или 22.</p>
+  </div>
+</section>
+<section id="ip" data-view="ip" hidden>
+  <h2 class="sr">Степени IP</h2>
+  <div class="card slim">
+    <div class="duo">
+      <label class="fl wide" for="ipCode"><b>Степень защиты</b><input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="90" id="ipCode"></label>
+    </div>
+    <p class="hint" id="ipSay" role="status"></p>
+    <ul class="errs" id="ipList"></ul>
+  </div>
+  <div class="card slim">
+    <h3>Первая цифра: предметы и пыль</h3>
+    <ul class="errs" id="ipSolid"></ul>
+  </div>
+  <div class="card slim">
+    <h3>Вторая цифра: вода</h3>
+    <ul class="errs" id="ipWater"></ul>
+  </div>
+  <div class="card slim">
+    <h3>Буквы после цифр</h3>
+    <ul class="errs" id="ipMore"></ul>
+  </div>
+</section>
 <section id="diag" data-view="diag" hidden>
   <h2 class="sr">Диагностика</h2>
   <div class="diag">
@@ -6052,6 +6335,50 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
     <ul class="docs">
       <li><b>Optimal PI and PID control of first-order plus delay processes</b><span>Grimholt, Skogestad, Journal of Process Control 70, 06/2018, doi:10.1016/j.jprocont.2018.06.011</span>
         <p>Уравнения 15 и 16: правила SIMC для PI и PID.</p></li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>Провода</h3>
+    <ul class="docs">
+      <li><b>IEC 60445, Identification of equipment terminals, conductor terminations and conductors</b><span>издание 7, 2021, с изменением 1, 2026</span>
+        <p>Раздел 6: цвета проводников. 7.2 и 7.3: обозначения клемм и проводников. Сверено по открытой части стандарта, разделы 7.2 и 7.3 по тексту на сайте iTeh.</p></li>
+      <li><b>IEC 60757, Code for designation of colours</b><span>издание 2, 2021</span>
+        <p>Таблица 1: коды цветов. Раздел 5: несколько цветов на одной жиле, в одном кабеле и по очереди.</p></li>
+      <li><b>Electrical installations design, selection and installation of equipment</b><span>IECEx International Conference, thuba Ltd., 2024, <a href="https://www.iecex.com/dmsdocument/4423/" target="_blank" rel="noopener">iecex.com</a></span>
+        <p>Искробезопасный кабель, если его отмечают цветом, голубой: требование IEC 60079-14.</p></li>
+      <li><b>IEC 60204-1, Wiring practices</b><span>GT Engineering, изложение раздела 13.2.4, проверено 12/2026</span>
+        <p>Цвета цепей машины, рекомендация. Сам текст стандарта не проверен, он платный.</p></li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>Датчики</h3>
+    <ul class="docs">
+      <li><b>Manual Collection: ET 200SP и S7-1500/ET 200MP</b><span>онлайн-справка TIA Portal, 12/2026</span>
+        <p>DI 8x24VDC BA: вход для PNP. DI 8x24VDC SRC BA и DI 16x24VDC SRC BA: M-reading, пороги относительно L+. DI 8xNAMUR HF и DI 16xNAMUR HF: 8,2 В, токи 0,35, 1,2 и 2,1 мА, контакт с 10 кОм.</p></li>
+      <li><b>S7-1200 Programmable controller</b><span>онлайн-справка TIA Portal, 12/2026</span>
+        <p>SM 1221: клемма 1M на минус или на плюс, сигналы 15 и 5 В.</p></li>
+      <li><b>Inductive sensor NJ1,5-6,5-15-N</b><span>Pepperl+Fuchs, 02/2026</span>
+        <p>NAMUR по IEC 60947-5-6: 8,2 В через 1 кОм, ток с металлом и без него, цвета жил.</p></li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>Взрывозащита</h3>
+    <ul class="docs">
+      <li><b>IEC 60079-0, Explosive atmospheres, General requirements</b><span>текст издания 5 (2007), изменения издания 7 (2017)</span>
+        <p>Разделы 4 и 5: группы и температурные классы. Раздел 29: порядок маркировки, квадратные скобки, X и U, слой пыли.</p></li>
+      <li><b>Explosion protection</b><span>R. STAHL, ID 103061, 06/2026</span>
+        <p>Виды защиты с буквами уровня, старые обозначения, зоны, EPL и категории ATEX, группы.</p></li>
+      <li><b>IEC/EN 60079-14: Explosion Protection for Technical Plants</b><span>Pepperl+Fuchs, TDOCT-7087, 04/2021</span>
+        <p>Какая группа для какой среды подходит, обозначения для пыли, маркировка EEx.</p></li>
+      <li><b>Explosion Protection</b><span>Endress+Hauser, CP00021Z/11/EN, 2013</span>
+        <p>Зоны, EPL, категории, температурные классы.</p></li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>Степени IP</h3>
+    <ul class="docs">
+      <li><b>IEC 60529, Degrees of protection provided by enclosures (IP Code)</b><span>издание 2.2, 1989 с изменениями 1999 и 2013</span>
+        <p>4.2: цифры и буквы. Таблицы 1, 2 и 3: доступ, предметы и пыль, вода. Раздел 6: цифры 7, 8 и 9 не заменяют 5 и 6. Сверено по тексту на сайте iTeh.</p></li>
     </ul>
   </div>
   <div class="card">
@@ -7126,7 +7453,7 @@ textarea {
       <button class="switch" id="awake" type="button" role="switch" aria-checked="false" aria-labelledby="awakeT"></button>
     </div>
     <div class="m-item m-line">
-      <span>Наладчик<small>Версия 1.50 (26.12.2026)</small><small id="updateMsg" role="status"></small></span>
+      <span>Наладчик<small>Версия 1.51 (28.12.2026)</small><small id="updateMsg" role="status"></small></span>
       <button class="btn" id="update" type="button" hidden>Проверить</button>
     </div>
     <div class="m-item">
@@ -7137,6 +7464,7 @@ textarea {
           <p><b>Проверить в песочнице.</b> Кнопка под результатом показывает этот контур в движении: ход клапана и PV.</p>
           <p><b>Справочник.</b> Методы, структуры и признаки плохой настройки, поиск сверху.</p>
           <p><b>Масштабирование.</b> Вход или выход: мА или В, код ПЛК и ваши единицы, обрыв, пороги NAMUR, код SCL. Вкладка «Протокол»: впишите измеренное, ошибка посчитается сама. Сохранённые протоколы лежат внизу.</p>
+          <p><b>Взрывозащита, Степени IP.</b> Введите маркировку с таблички, ниже появится расшифровка.</p>
           <p><b>Типы данных, Расчёты.</b> Введите число в любое поле, остальные пересчитаются.</p>
         </div>
       </details>
@@ -7869,7 +8197,7 @@ const SCN = [
 <script>
 /* A menu of tiles and the sections behind it. This block switches them and carries an object and its settings between the calculator and the sandbox */
 window.pidApp = (() => {
-  const VIEWS = 'home tune box ref signal proto types wiring tools codes nets dict diag train scan src'.split(' '),
+  const VIEWS = 'home tune box ref signal proto types wiring tools codes nets dict diag train scan src book cores prox ex ip'.split(' '),
     root = document.documentElement;
   const nice = (x) => {
     const m = 10 ** Math.floor(Math.log10(x)),
@@ -11299,6 +11627,7 @@ END_IF;
     } catch (e) {}
   }
 
+  window.pidApp.draw = { item, wire, across, label, supply, LEFT, RIGHT, Y };
   window.pidApp.choices('wiring', now, render);
   try {
     window.pidApp.chosen('wiring', now, JSON.parse(localStorage.getItem(KEY)));
@@ -16030,6 +16359,423 @@ ZV|CU|счёт вверх|count up`.split('\n\n').map((part) => part.split('\n')
     $('dcFind').value = String(d.find ?? '');
   } catch (e) {}
   render();
+}
+/* The reference section: wires, sensors, Ex marking and the IP code */
+{
+  const $ = (id) => document.getElementById(id),
+    app = window.pidApp;
+  /* An order number is not broken at its hyphen */
+  const facts = (rows) => rows.map(([a, b]) => `<dt>${a}</dt><dd>${b.replace(/-(?=\d)/g, '-\u2060')}</dd>`).join('');
+  const store = (key, value) => {
+    try {
+      localStorage.setItem(key, JSON.stringify(value));
+    } catch (e) {}
+  };
+  /* A page of buttons and at most one field: what was chosen and typed is kept */
+  function page(id, now, draw, field) {
+    const render = () => {
+      if (Object.keys(now).length) app.choose(id, now);
+      draw?.();
+      store('pid-' + id, { ...now, ...(field && { code: field.value }) });
+    };
+    app.choices(id, now, render);
+    field?.addEventListener('input', render);
+    try {
+      const d = JSON.parse(localStorage.getItem('pid-' + id));
+      app.chosen(id, now, d);
+      if (field && typeof d.code === 'string') field.value = d.code;
+    } catch (e) {}
+    render();
+  }
+
+  page('cores', { part: 'colour' });
+
+  /* ---------- sensors ---------- */
+  {
+    const { item, wire, across, label, supply, LEFT, RIGHT, Y } = app.draw,
+      now = { kind: 'pnp' };
+    const box = (x, title, names, at) =>
+      `<rect class="body" x="${x === LEFT ? 4 : RIGHT}" y="22" width="80" height="${names.length * 30 + 6}" rx="6"/>${label(x === LEFT ? 44 : 256, 9, title)}` +
+      names.map((t, i) => (t ? `<circle class="pin" cx="${x}" cy="${Y(i)}" r="6"/>${label(at, Y(i), t)}` : '')).join('');
+    /* The switch of the sensor stands between its output and the wire that it connects, the load of the input opposite to it */
+    const three = (up) => {
+      const [a, b] = up ? [Y(0), Y(1)] : [Y(1), Y(2)],
+        [c, d] = up ? [Y(1), Y(2)] : [Y(0), Y(1)];
+      return (
+        across('n', 0) +
+        across('k', 1) +
+        across('b', 2) +
+        box(LEFT, 'Датчик', ['+', 'Q', '−'], 66) +
+        `<path class="lead" d="M56 ${a}H28V${a + 7}M28 ${b - 7}V${b}H56M28 ${b - 7}L38 ${a + 6}"/>` +
+        box(RIGHT, 'Вход', ['L+', 'DI', 'M'], 238) +
+        `<path class="lead" d="M252 ${c}H272V${d}H252"/><rect class="rod" x="266" y="${c + 6}" width="12" height="18" rx="2"/>`
+      );
+    };
+    const wires =
+      item(1, 'n', ', плюс 24 В') + item(4, 'k', ', выход') + item(3, 'b', ', минус') + item(2, 'w', ', второй выход, обычно NC');
+    const VIEW = {
+      pnp: () => [
+        'Датчик PNP подаёт на вход плюс',
+        three(true),
+        wires,
+        [
+          ['Вход', 'P-reading, sinking: ток течёт из датчика во вход'],
+          ['Модули', 'обычные модули DI 24 V DC, у S7-1200 клемма 1M на минус'],
+          ['Сигнал 1', 'S7-1200: от 15 В, сигнал 0 до 5 В относительно M'],
+          ['Проверка', 'сработал: между Q и минусом около 24 В'],
+        ],
+      ],
+      npn: () => [
+        'Датчик NPN соединяет вход с минусом',
+        three(false),
+        wires,
+        [
+          ['Вход', 'M-reading, sourcing: ток течёт из входа в датчик'],
+          ['Модули', 'SRC: 6ES7521-1BH50, 6ES7131-6BF61. У S7-1200 клемма 1M на плюс'],
+          ['Сигнал 1', '6ES7131-6BF61: от −11 до −30 В относительно L+'],
+          ['Проверка', 'сработал: между Q и минусом около 0 В'],
+          ['На обычном DI', 'не работает: оба ждут плюс от другого'],
+        ],
+      ],
+      nam: () => [
+        'Датчик NAMUR и вход 8,2 В',
+        across('n', 0) +
+          across('b', 1) +
+          box(LEFT, 'Датчик', ['+', '−'], 66) +
+          box(RIGHT, 'Вход', ['+', '−'], 234) +
+          `<path class="lead" d="M242 ${Y(0)}H262V${Y(1)}H242"/><rect class="rod" x="256" y="${Y(0) + 6}" width="12" height="18" rx="2"/>`,
+        item('+', 'n') + item('−', 'b'),
+        [
+          ['Питание', 'даёт вход: 8,2 В через 1 кОм'],
+          ['Сигнал', 'ток, а не напряжение, IEC 60947-5-6'],
+          ['Индуктивный', 'обычно металл рядом: ток падает ниже 1,2 мА'],
+          ['Модули', 'NAMUR: 6ES7521-7TH00, 6ES7131-6TF00, или разделительный усилитель'],
+          ['Зона Ex', 'через искробезопасный барьер или усилитель, их параметры в сертификатах'],
+        ],
+      ],
+    };
+    page('prox', now, () => {
+      const [side, drawing, list, about] = VIEW[now.kind]();
+      $('pxSide').textContent = side;
+      $('pxPlug').innerHTML = drawing;
+      $('pxPlug').setAttribute('viewBox', `0 0 300 ${now.kind === 'nam' ? 92 : 122}`);
+      $('pxList').innerHTML = list;
+      $('pxFacts').innerHTML = facts(about);
+    });
+  }
+
+  /* The letters of the Russian keyboard that look like Latin ones */
+  const TWINS = Object.fromEntries(
+    [...'\u0410\u0412\u0415\u041a\u041c\u041d\u041e\u0420\u0421\u0422\u0425'].flatMap((c, i) => [
+      [c, 'ABEKMHOPCTX'[i]],
+      [c.toLowerCase(), 'abekmhopctx'[i]],
+    ]),
+  );
+  const latin = (s) => [...s].map((c) => TWINS[c] ?? c).join('');
+
+  /* ---------- Ex marking, IEC 60079-0 ---------- */
+  {
+    /* mark: [name, standard, level of protection, true for a mark of older equipment] */
+    const TYPE = {
+      da: ['Взрывонепроницаемая оболочка', '60079-1', 'a'],
+      db: ['Взрывонепроницаемая оболочка', '60079-1', 'b'],
+      dc: ['Взрывонепроницаемая оболочка', '60079-1', 'c'],
+      eb: ['Повышенная безопасность', '60079-7', 'b'],
+      ec: ['Повышенная безопасность', '60079-7', 'c'],
+      ia: ['Искробезопасная цепь', '60079-11', 'a'],
+      ib: ['Искробезопасная цепь', '60079-11', 'b'],
+      ic: ['Искробезопасная цепь', '60079-11', 'c'],
+      ma: ['Герметизация компаундом', '60079-18', 'a'],
+      mb: ['Герметизация компаундом', '60079-18', 'b'],
+      mc: ['Герметизация компаундом', '60079-18', 'c'],
+      pxb: ['Продувка под избыточным давлением', '60079-2', 'b'],
+      pyb: ['Продувка под избыточным давлением', '60079-2', 'b'],
+      pzc: ['Продувка под избыточным давлением', '60079-2', 'c'],
+      ob: ['Заполнение маслом', '60079-6', 'b'],
+      oc: ['Заполнение маслом', '60079-6', 'c'],
+      q: ['Заполнение песком', '60079-5', 'b'],
+      nC: ['Искрящие контакты закрыты', '60079-15', 'c'],
+      nR: ['Ограниченный пропуск газа', '60079-15', 'c'],
+      ta: ['Защита от пыли оболочкой', '60079-31', 'a'],
+      tb: ['Защита от пыли оболочкой', '60079-31', 'b'],
+      tc: ['Защита от пыли оболочкой', '60079-31', 'c'],
+      'op is': ['Безопасное оптическое излучение', '60079-28'],
+      'op pr': ['Оптическое излучение под защитой', '60079-28'],
+      'op sh': ['Оптическое излучение с блокировкой', '60079-28'],
+      sa: ['Специальный вид защиты', '60079-33', 'a'],
+      sb: ['Специальный вид защиты', '60079-33', 'b'],
+      sc: ['Специальный вид защиты', '60079-33', 'c'],
+      h: ['Неэлектрическое оборудование', '80079-37'],
+      d: ['Взрывонепроницаемая оболочка', '60079-1', 'b', true],
+      e: ['Повышенная безопасность', '60079-7', 'b', true],
+      m: ['Герметизация компаундом', '60079-18', 'b', true],
+      o: ['Заполнение маслом', '60079-6', 'b', true],
+      px: ['Продувка под избыточным давлением', '60079-2', 'b', true],
+      py: ['Продувка под избыточным давлением', '60079-2', 'b', true],
+      pz: ['Продувка под избыточным давлением', '60079-2', 'c', true],
+      nA: ['Неискрящее оборудование, теперь ec', '60079-15', 'c', true],
+      nL: ['Ограничение энергии, теперь ic', '60079-15', 'c', true],
+      iaD: ['Искробезопасная цепь для пыли', '61241-11', 'a', true],
+      ibD: ['Искробезопасная цепь для пыли', '61241-11', 'b', true],
+      maD: ['Герметизация компаундом для пыли', '61241-18', 'a', true],
+      mbD: ['Герметизация компаундом для пыли', '61241-18', 'b', true],
+      pD: ['Продувка для пыли', '61241-4', null, true],
+      tD: ['Защита от пыли оболочкой', '61241-1', null, true],
+    };
+    const FIRST = 'abc',
+      NAMES = Object.fromEntries(Object.keys(TYPE).map((t) => [t.toLowerCase(), t]));
+    const ZONES = {
+      G: ['зоны 0, 1 и 2', 'зоны 1 и 2', 'зона 2'],
+      D: ['зоны 20, 21 и 22', 'зоны 21 и 22', 'зона 22'],
+      M: ['шахты, работает и при появлении газа', 'шахты, при появлении газа отключают'],
+    };
+    const GROUP = {
+      I: ['Шахты, рудничный газ', 'рудничный газ'],
+      II: ['Газ, подгруппа не указана', 'IIA, IIB и IIC'],
+      IIA: ['Газ, типичный пропан', 'IIA'],
+      IIB: ['Газ, типичный этилен', 'IIB и IIA'],
+      IIC: ['Газ, типичные водород и ацетилен', 'IIC, IIB и IIA'],
+      III: ['Пыль, подгруппа не указана', 'пыль'],
+      IIIA: ['Горючие волокна', 'IIIA'],
+      IIIB: ['Непроводящая пыль', 'IIIB и IIIA'],
+      IIIC: ['Проводящая пыль', 'IIIC, IIIB и IIIA'],
+    };
+    const LIMIT = [450, 300, 200, 135, 100, 85];
+
+    /* Combined marks of older equipment: "de" is d and e, "emib" is e, m and ib */
+    function split(word) {
+      const list = word.toLowerCase().match(/ia|ib|ic|[demoq]/g) || [];
+      return list.length > 1 && list.join('') === word.toLowerCase() ? list : null;
+    }
+    /* The parts of a marking in their order, what the whole of it allows, and the words that are not known.
+       The place decides what a word is: before the group "db" is a type of protection, after it the level Db */
+    function read(typed) {
+      const parts = [],
+        unknown = [],
+        levels = [],
+        inner = [] /* the level of what stands in brackets: circuits that lead into the zone */,
+        types = [],
+        groups = [],
+        heat = [];
+      let ambient = null,
+        text = latin(typed)
+          .replace(/[−–]/g, '-')
+          .replace(/([-+]?\d+)\s*°?\s*C?\s*(?:≤|<=|<)\s*T\s*a(?:mb)?\s*(?:≤|<=|<)\s*([-+]?\d+)\s*°?\s*C?/i, (_, a, b) => {
+            ambient = [a, b].map((x) => app.fixed(+x, 0));
+            return ' ';
+          });
+      const start = text.search(/(^|[^a-z])(a?ex|eex)(?![a-z]*:)/i),
+        atex = (start < 0 ? /^\s*I{1,2}\s*(M?\d|\()/i.test(text) : start > 0) ? text.slice(0, start < 0 ? undefined : start + 1) : '';
+      const m = atex.match(/(?:^|[^A-Z])(I{1,2})\s*((?:M\s*[12]|[123()/\s])+)\s*(GD|G|D)?(?![A-Z])/i);
+      if (m) {
+        const kinds = (m[3] || (m[1].length < 2 ? 'M' : '')).toUpperCase(),
+          own = m[2].replace(/\(.*?\)/g, '').match(/[123]/g) || [],
+          far = m[2].match(/\(\s*M?\s*([123])\s*\)/i)?.[1];
+        const where = (n) =>
+          [...kinds]
+            .map((k) => ZONES[k][n - 1])
+            .filter(Boolean)
+            .join(', ');
+        parts.push([
+          `${m[1].toUpperCase()} ${m[2].replace(/\s+/g, '').toUpperCase()}${m[3] ? ' ' + kinds : ''}`,
+          'ATEX',
+          `Категория ${[...own, far].filter(Boolean).join(', ')}`,
+          [own.length && where(own[0]), far && `цепи в скобках: ${where(far)}`].filter(Boolean).join('; '),
+        ]);
+      }
+      if (atex) text = text.slice(start < 0 ? text.length : start);
+      const words = text
+        .replace(/([[\]()])/g, ' $1 ')
+        .replace(/°\s*C/gi, '°C')
+        .replace(/(\d)\s+°C/g, '$1°C')
+        .replace(/\bT\s+(?=\d)/gi, 'T')
+        .replace(/\bop\s+(is|pr|sh)\b/gi, 'op_$1')
+        .split(/[\s,;]+/)
+        .filter(Boolean);
+      let far = false,
+        group = false;
+      words.forEach((w, i) => {
+        const up = w.toUpperCase(),
+          put = (name, text, more) => parts.push([far ? `[${name}]` : name, , text, more]);
+        let q;
+        if (/^[[\]()]$/.test(w)) far = /[[(]/.test(w);
+        else if (/^(EX|AEX|EEX)$/.test(up)) {
+          group = false;
+          if (!parts.some((p) => p[0] === w && !p[1]))
+            put(
+              up === 'EX' ? 'Ex' : up === 'EEX' ? 'EEx' : 'AEx',
+              {
+                EX: 'Взрывозащита по IEC 60079 или ISO 80079',
+                EEX: 'Старый европейский знак, до перехода на IEC',
+                AEX: 'Взрывозащита США по зонам, NEC',
+              }[up],
+            );
+        } else if ((q = up.match(/^(III[ABC]?|II[ABC]?|I)(\+H2)?$/))) {
+          group = true;
+          groups.push([q[1], !!q[2], far]);
+          put(up, GROUP[q[1]][0] + (q[2] ? ' и водород' : ''));
+        } else if ((q = up.match(/^T([1-6])(?:(?:\.+|…|-|\/)T([1-6]))?$/))) {
+          const [a, b] = [q[1], q[2]].filter(Boolean).map((n) => LIMIT[n - 1]);
+          heat.push(b ? `${Math.min(a, b)}–${Math.max(a, b)} °C, зависит от условий в сертификате` : `до ${a} °C`);
+          put(up, 'Температурный класс', b ? `поверхность не горячее ${a} и ${b} °C` : `поверхность не горячее ${a} °C`);
+        } else if ((q = up.match(/^T(\d{2,3})(°?C)?$/)) && !(!q[2] && /^\d+°?C$/i.test(words[i + 1]))) {
+          heat.push(`до ${+q[1]} °C`);
+          put(`T${q[1]}`, `Поверхность не горячее ${+q[1]} °C`);
+        } else if (q) put(`T${q[1]}`, `Слой пыли ${+q[1]} мм`);
+        else if ((q = up.match(/^(\d{2,3})°?C$/)) && /^T\d{2,3}$/i.test(words[i - 1])) {
+          heat.push(`до ${+q[1]} °C`);
+          put(`${q[1]}`, `Поверхность под этим слоем не горячее ${+q[1]} °C`);
+        } else if (
+          (q = up.match(/^([GDM])([ABC])(?:\/([GD])([ABC]))?$/)) &&
+          !(q[1] === 'M' && q[2] === 'C') &&
+          (group || q[1] === 'G' || (/^[DM][abc]$/.test(w) && types.length))
+        ) {
+          const list = [q[1] + q[2].toLowerCase(), q[3] && q[3] + q[4].toLowerCase()].filter(Boolean);
+          for (const l of list) (far ? inner : levels).push(l);
+          put(list.join('/'), 'Уровень защиты оборудования, EPL', list.map((l) => ZONES[l[0]][FIRST.indexOf(l[1])]).join('; '));
+        } else if (up === 'X') put('X', 'Особые условия применения, они в сертификате');
+        else if (up === 'U') put('U', 'Компонент: отдельно не применяется, только в составе оборудования');
+        else if ((q = up.match(/^([AB])(2[0-2])$/)) && types.some((t) => t[0] === 'tD'))
+          put(up, `Зона ${q[2]}, испытание по методу ${q[1]}`);
+        else if (/^IP\d/.test(up)) put(up, 'Степень защиты оболочки');
+        else {
+          const names = w.split('/').map((t) => NAMES[t.toLowerCase().replace('_', ' ')]),
+            list = names.every(Boolean) ? names : split(w);
+          if (!list) return unknown.push(w);
+          for (const t of list) {
+            const [name, iec, level, old] = TYPE[t];
+            types.push([t, level, far]);
+            put(t, name, `IEC ${iec}${old ? ', старое обозначение' : ''}`);
+          }
+        }
+      });
+      if (ambient) parts.push(['Ta', , `Температура среды от ${ambient[0]} до ${ambient[1]} °C`]);
+
+      /* Where it may stand. Without EPL and category the lowest level of protection decides */
+      const about = [],
+        dust = groups.some(([g]) => g.startsWith('III')),
+        ownTypes = types.filter((t) => !t[2]),
+        gas = groups.some(([g]) => g === 'I') ? 'M' : dust ? 'D' : 'G';
+      const zone = (l) => ZONES[l[0]][FIRST.indexOf(l[1])],
+        lowest = (list) => {
+          const known = list.map((t) => t[1]).filter(Boolean);
+          return known.length ? gas + known.sort().at(-1) : null;
+        };
+      const wall = levels.length === 2 && words.some((w) => /^[GD][abc]\/[GD][abc]$/i.test(w));
+      const own = levels.length ? levels : ownTypes.length ? [lowest(ownTypes)].filter(Boolean) : [];
+      if (wall) about.push(['Где ставить', 'на границе зон: ' + levels.map(zone).join(' и ')]);
+      else if (own.length) about.push(['Где ставить', [...new Set(own.map(zone).filter(Boolean))].join('; ')]);
+      else if (types.length && !ownTypes.length) about.push(['Где ставить', 'вне взрывоопасной зоны']);
+      const outside = inner.length ? inner : types.length > ownTypes.length ? [lowest(types.filter((t) => t[2]))].filter(Boolean) : [];
+      if (outside.length) about.push(['Цепи в скобках', [...new Set(outside.map(zone).filter(Boolean))].join('; ')]);
+      if (groups.length)
+        about.push([
+          'Среда',
+          [
+            ...new Set(
+              (groups.some((g) => !g[2]) ? groups.filter((g) => !g[2]) : groups).map(([g, h]) => GROUP[g][1] + (h ? ' и водород' : '')),
+            ),
+          ].join('; '),
+        ]);
+      if (heat.length) about.push(['Поверхность', heat.join('; ')]);
+      return { parts, about, unknown };
+    }
+    const row = ([code, tag, text, more]) => app.entry({ code, tag, text, more: more || [] });
+    app.readEx = read;
+    /* The levels of one type stand in one row */
+    const now = {};
+    for (const [code, [name, iec, , old]] of Object.entries(TYPE)) if (!old) (now[name] ??= [iec]).push(code);
+    $('exTypes').replaceChildren(
+      ...Object.entries(now).map(([name, [iec, ...codes]]) => app.entry({ code: codes.join(' '), text: name, more: 'IEC ' + iec })),
+    );
+    $('exCode').value = 'Ex db eb IIC T4 Gb';
+    page(
+      'ex',
+      { part: 'read' },
+      () => {
+        const { parts, about, unknown } = read($('exCode').value);
+        $('exFacts').innerHTML = facts(about);
+        $('exList').replaceChildren(...parts.map(row));
+        $('exList').parentNode.classList.toggle('empty', !parts.length);
+        $('exSay').textContent = unknown.length ? 'Не разобрано: ' + unknown.join(', ') : '';
+      },
+      $('exCode'),
+    );
+  }
+
+  /* ---------- IP code, IEC 60529 ---------- */
+  {
+    const SOLID = [
+      ['Защиты нет'],
+      ['Предметы от 50 мм', 'от касания тыльной стороной руки'],
+      ['Предметы от 12,5 мм', 'от касания пальцем'],
+      ['Предметы от 2,5 мм', 'от касания инструментом'],
+      ['Предметы от 1 мм', 'от касания проволокой'],
+      ['Пыль проникает, но работе не мешает', 'от касания проволокой'],
+      ['Пыль не проникает', 'от касания проволокой'],
+    ];
+    const WATER = [
+      ['Защиты нет'],
+      ['Капли, падающие вертикально'],
+      ['Капли при наклоне корпуса до 15°'],
+      ['Дождь под углом до 60° от вертикали'],
+      ['Брызги со всех сторон'],
+      ['Струи со всех сторон'],
+      ['Сильные струи со всех сторон'],
+      ['Временное погружение'],
+      ['Длительное погружение', 'условия называет изготовитель, они тяжелее, чем для цифры 7'],
+      ['Горячая струя под высоким давлением'],
+    ];
+    const MORE = {
+      A: ['Не коснуться тыльной стороной руки'],
+      B: ['Не коснуться пальцем'],
+      C: ['Не коснуться инструментом'],
+      D: ['Не коснуться проволокой'],
+      H: ['Высоковольтный аппарат'],
+      M: ['Испытан на воду в движении'],
+      S: ['Испытан на воду неподвижным'],
+      W: ['Для указанных погодных условий'],
+    };
+    const row = (tag, code, [text, more]) => app.entry({ code: String(code), tag, text, more: more || [] });
+    $('ipSolid').replaceChildren(...SOLID.map((r, i) => row('', i, r)));
+    $('ipWater').replaceChildren(...WATER.map((r, i) => row('', i, r)));
+    $('ipMore').replaceChildren(...Object.entries(MORE).map(([c, r]) => row('', c, r)));
+
+    /* IP65, 65, IPX7, IP2X, IP23CS, IP65/67. null: not a code of the standard */
+    function read(typed) {
+      const list = latin(typed).toUpperCase().replace(/\s/g, '').split('/').filter(Boolean);
+      return list.map((t) => t.match(/^(?:IP)?([0-6X])([0-9X])([ABCD]?)(H?M?S?W?)$/)?.slice(1));
+    }
+    $('ipCode').value = 'IP65';
+    page(
+      'ip',
+      {},
+      () => {
+        const typed = $('ipCode').value,
+          codes = read(typed),
+          good = codes.filter(Boolean),
+          seen = new Set();
+        const rows = good.flatMap(([a, b, c, d]) => [
+          ['Первая цифра', a, a === 'X' ? ['Не указана'] : SOLID[a]],
+          ['Вторая цифра', b, b === 'X' ? ['Не указана'] : WATER[b]],
+          ...[...(c + d)].map((x) => ['Буква', x, MORE[x]]),
+        ]);
+        $('ipList').replaceChildren(
+          ...rows.filter(([t, c]) => !(good.length > 1 && c === 'X') && !seen.has(t + c) && seen.add(t + c)).map((r) => row(...r)),
+        );
+        const water = good.map((c) => c[1]),
+          dive = water.some((w) => w > 6);
+        $('ipSay').textContent = /k\s*$/i.test(latin(typed))
+          ? 'Буквы K в IEC 60529 нет, стойкость к горячей струе обозначают IP69.'
+          : good.length < codes.length
+            ? 'Такого кода в IEC 60529 нет.'
+            : dive && !water.some((w) => w === '5' || w === '6')
+              ? 'Защиту от струй 5 и 6 эта цифра не означает, её указывают отдельно: IP66/IP67.'
+              : '';
+      },
+      $('ipCode'),
+    );
+  }
 }
 </script>
 <script>
@@ -28143,7 +28889,7 @@ window.pidApp.start();
 <script>
 /* The site as an installed app: opens without a network, takes a new version in the background */
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-  const sw = navigator.serviceWorker, bar = document.getElementById('newVer'), build = '2686d9d7b8c5';
+  const sw = navigator.serviceWorker, bar = document.getElementById('newVer'), build = 'a6227dd42126';
   let checked = Date.now();
   bar.querySelector('button').addEventListener('click', () => location.reload()); /* the inputs are saved, nothing is lost */
   /* The page compares its build with the one that is ready for the next start. The event alone is not enough:
@@ -28316,6 +29062,10 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
         'pid-codes',
         'pid-nets',
         'pid-dict',
+        'pid-cores',
+        'pid-prox',
+        'pid-ex',
+        'pid-ip',
         'pid-diag',
         'pid-train',
       ])

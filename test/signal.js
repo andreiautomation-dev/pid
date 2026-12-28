@@ -438,7 +438,9 @@ const LIMIT = {
     'источники: у каждого документа издание',
     await p.evaluate(() =>
       [...document.querySelectorAll('.docs li')].every((e) =>
-        /(\d\d[./]|PN\w+, |Technology, |Ausgabe |с\. [\d–]+, )(19|20)\d\d|FAQ, SIOS|Не документация/.test(e.textContent),
+        /(\d\d[./]|PN\w+, |Technology, |Ltd., |\/EN, |Ausgabe |издани[ея] [\d.]+, |издания \d+ \(|с\. [\d–]+, )(19|20)\d\d|FAQ, SIOS|Не документация/.test(
+          e.textContent,
+        ),
       ),
     ),
   );

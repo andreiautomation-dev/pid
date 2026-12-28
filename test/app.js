@@ -108,6 +108,7 @@ const n = (s) =>
       if (!r) bad.push(h);
     }
     ok('внутренние ссылки ведут на место: ' + new Set(links).size, !bad.length, bad.join());
+    await p.evaluate(() => window.pidApp.show('tune')); /* the last link may lie in another section */
     await p.click('[data-tab=box]');
     const col = () => p.evaluate(() => getComputedStyle(R.querySelector('.card')).backgroundColor),
       px = () =>

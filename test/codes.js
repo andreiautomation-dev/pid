@@ -188,6 +188,7 @@ const CASES = [
   p.setDefaultTimeout(6000);
   p.on('pageerror', (e) => errs.push(e.message));
   await p.goto(page);
+  await p.tap('.tile[data-tab=book]');
   await p.tap('.tile[data-tab=codes]');
   const pick = async (set) => {
     const b = `#codes .choices:not(#ecElse) [data-set=${set}]`;

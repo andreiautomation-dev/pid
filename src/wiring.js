@@ -472,6 +472,7 @@
     } catch (e) {}
   }
 
+  window.pidApp.draw = { item, wire, across, label, supply, LEFT, RIGHT, Y };
   window.pidApp.choices('wiring', now, render);
   try {
     window.pidApp.chosen('wiring', now, JSON.parse(localStorage.getItem(KEY)));
