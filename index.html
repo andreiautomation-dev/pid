@@ -2025,6 +2025,11 @@ output {
 #tools .choices.sig > :last-child:nth-child(3n + 1) {
   grid-column: 1 / -1 !important;
 }
+/* «Thermocouple» is the longest name */
+#meas .choices .choice {
+  padding-inline: 2px;
+  font-size: min(0.9rem, 3.5vw);
+}
 .choices.pair {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
@@ -2950,6 +2955,24 @@ output {
 .plug.thin text {
   font-size: 13px;
 }
+.meter .tip {
+  fill: #d93a32;
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+.meter .tip.k {
+  fill: #20272d;
+}
+.meter .jaw {
+  stroke: #f5a623;
+}
+.meter .lcdbox {
+  fill: #b7c7b0;
+}
+.plug .lcdtext {
+  fill: #142029;
+  font-size: 15px;
+}
 .plug .way {
   stroke: #fff;
   stroke-width: 2.5;
@@ -3332,6 +3355,7 @@ h3 + .facts {
     <div class="tabs" hidden>
       <a href="#train" data-tab="train">Тренировка</a>
       <a href="#exam" data-tab="exam">Тест</a>
+      <a href="#meas" data-tab="meas">Измерения</a>
     </div>
     <button class="iconbtn" id="menuBtn" type="button" aria-label="Меню" title="Меню" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
@@ -6703,6 +6727,62 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
   </div>
   <div class="result" id="exWork"></div>
 </section>
+<section id="meas" data-view="meas" hidden>
+  <h2 class="sr">Измерения</h2>
+  <div class="card slim">
+    <div class="choices sig" role="group" aria-label="Что измеряем">
+      <button type="button" class="choice" data-what="vdc">24 В DC</button>
+      <button type="button" class="choice" data-what="vac">230/400 В</button>
+      <button type="button" class="choice" data-what="ma">4–20 мА</button>
+      <button type="button" class="choice" data-what="ohm">Обмотка</button>
+      <button type="button" class="choice" data-what="cont">Прозвонка</button>
+      <button type="button" class="choice" data-what="drop">Падение</button>
+      <button type="button" class="choice" data-what="rtd">Pt100</button>
+      <button type="button" class="choice" data-what="tc">Термопара</button>
+      <button type="button" class="choice" data-what="dp">PROFIBUS</button>
+    </div>
+    <div class="seg" role="group" aria-label="Точки" data-for="what=vac">
+      <button type="button" data-vac="ln">L и N</button>
+      <button type="button" data-vac="ll">L и L</button>
+      <button type="button" data-vac="pe">N и PE</button>
+    </div>
+    <div class="seg" role="group" aria-label="Способ" data-for="what=ma">
+      <button type="button" data-ma="cut">В разрыв</button>
+      <button type="button" data-ma="clamp">Клещи</button>
+      <button type="button" data-ma="res">Резистор</button>
+    </div>
+    <div class="seg" role="group" aria-label="Жилы" data-for="what=rtd">
+      <button type="button" data-rtd="el">Красная и белая</button>
+      <button type="button" data-rtd="line">Две красные</button>
+    </div>
+    <figure>
+      <figcaption id="msSide"></figcaption>
+      <svg class="plug thin meter" id="msPlug" viewBox="0 0 300 236" role="img" aria-labelledby="msSide"></svg>
+    </figure>
+    <dl class="facts" id="msHow"></dl>
+  </div>
+  <div class="card slim">
+    <h3>Показания</h3>
+    <dl class="facts" id="msRead"></dl>
+  </div>
+  <div class="card slim">
+    <h3>Перед измерением</h3>
+    <dl class="facts">
+      <dt>Прибор</dt>
+      <dd>в щите и на стационарном оборудовании не ниже CAT III. Щупы целые</dd>
+      <dt>Проверка</dt>
+      <dd>измерить известное напряжение до работы и после неё</dd>
+      <dt>HOLD</dt>
+      <dd>с ним отсутствие напряжения не проверяют: на экране старое число</dd>
+      <dt>Щупы</dt>
+      <dd>чёрный подключают первым, снимают последним</dd>
+      <dt>После тока</dt>
+      <dd>красный щуп сразу вернуть в гнездо V. В гнезде mA прибор почти замыкает цепь</dd>
+      <dt>Зона Ex</dt>
+      <dd>обычным мультиметром не измеряют</dd>
+    </dl>
+  </div>
+</section>
 <section id="scan" data-view="scan" hidden>
   <h2 class="sr">Сканер</h2>
   <div class="card">
@@ -6873,6 +6953,18 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
         <p>1.1.4 и 6: demo mode, внешние теги и теги архива, Automation License Manager.</p></li>
     </ul>
     <p class="note">Светодиоды, коды и события буфера взяты из документов разделов «Диагностика» и «Коды ошибок». Сами ситуации учебные, минуты на проверки условные.</p>
+  </div>
+  <div class="card">
+    <h3>Измерения</h3>
+    <ul class="docs">
+      <li><b>Fluke 175, 177, 179</b><span>Users Manual, Rev. 1, 10/2008, <a href="https://assets.fluke.com/manuals/175_____umeng0100.pdf" target="_blank" rel="noopener">assets.fluke.com</a></span>
+        <p>Безопасность, гнёзда, ток в разрыв, предохранители, прозвонка, сопротивление щупов.</p></li>
+      <li><b>Fluke 80 Series V</b><span>Users Manual, Rev. 2, 11/2008, <a href="https://assets.fluke.com/manuals/80v_____umeng0200.pdf" target="_blank" rel="noopener">assets.fluke.com</a></span>
+        <p>Проверка на известном напряжении, входное сопротивление, HOLD, порядок подключения щупов.</p></li>
+      <li><b>PROFIBUS cabling</b><span>Beckhoff Information System, 12/2026, <a href="https://infosys.beckhoff.com/content/1033/tcsystemmanager/1092780171.html" target="_blank" rel="noopener">infosys.beckhoff.com</a></span>
+        <p>Около 110 Ом между A и B, около 0 Ом по экрану.</p></li>
+    </ul>
+    <p class="note">Подсказки «что значит показание» и примеры чисел инженерные: закон Ома и таблицы датчиков из этого приложения.</p>
   </div>
   <div class="card">
     <h3>Расключение</h3>
@@ -8171,7 +8263,7 @@ textarea {
       <button class="switch" id="awake" type="button" role="switch" aria-checked="false" aria-labelledby="awakeT"></button>
     </div>
     <div class="m-item m-line">
-      <span>Наладчик<small>Версия 1.58 (29.12.2026)</small><small id="updateMsg" role="status"></small></span>
+      <span>Наладчик<small>Версия 1.59 (29.12.2026)</small><small id="updateMsg" role="status"></small></span>
       <button class="btn" id="update" type="button" hidden>Проверить</button>
     </div>
     <div class="m-item">
@@ -8916,7 +9008,7 @@ const SCN = [
 /* A menu of tiles and the sections behind it. This block switches them and carries an object and its settings between the calculator and the sandbox */
 window.pidApp = (() => {
   const VIEWS =
-      'home tune box ref signal proto types wiring tools codes nets dict diag train exam scan src book kip cores prox ex ip cmd'.split(' '),
+      'home tune box ref signal proto types wiring tools codes nets dict diag train exam meas scan src book kip cores prox ex ip cmd'.split(' '),
     root = document.documentElement;
   const nice = (x) => {
     const m = 10 ** Math.floor(Math.log10(x)),
@@ -30545,6 +30637,26 @@ const QUIZ = {
       ['Около 4 бар', 'Около 3 бар', 'Около 2 бар', 'Около 30 бар'],
       'Прибавляют давление атмосферы, 1,013 бар.',
     ],
+    [
+      'Как мультиметром измерить ток 4–20 мА в петле?',
+      ['Последовательно, в разрыв провода', 'Параллельно датчику', 'Параллельно блоку питания', 'Между плюсом и землёй'],
+      'Прибор в режиме тока почти замыкает цепь: параллельно он сделает короткое замыкание.',
+    ],
+    [
+      'Мультиметр в разрыве петли показывает −12 мА. Что это значит?',
+      ['Щупы стоят наоборот', 'Датчик неисправен', 'Обрыв петли', 'Сгорел предохранитель прибора'],
+      'Меняется только знак, величина тока верная.',
+    ],
+    [
+      'Мультиметр в разрыве петли показывает 0 мА, а без него вход видит нормальный ток. Что проверить первым?',
+      ['Предохранитель в мультиметре', 'Шкалу в контроллере', 'Терминатор линии', 'Экран кабеля'],
+      'Со сгоревшим предохранителем прибор сам разрывает петлю.',
+    ],
+    [
+      'Клещи для постоянного тока охватили сразу обе жилы петли 4–20 мА. Что они покажут?',
+      ['Около 0 мА', 'Двойной ток', 'Половину тока', 'Верный ток'],
+      'Токи в жилах встречные, их поля вычитаются.',
+    ],
   ],
   elec: [
     ['Нагрузка 120 Вт при 24 В DC. Какой ток?', ['5 А', '2,5 А', '10 А', '0,2 А'], '120 / 24 = 5 А.'],
@@ -30629,6 +30741,26 @@ const QUIZ = {
       'Чем цепь PELV отличается от SELV?',
       ['PELV можно заземлять', 'PELV не отделена от сети', 'PELV бывает только AC', 'У PELV напряжение 230 В'],
       'Обе питаются малым напряжением и надёжно отделены от сети.',
+    ],
+    [
+      'Реле включено, на его замкнутом контакте мультиметр показывает 6 В DC. Что это значит?',
+      ['У контакта большое сопротивление', 'Контакт исправен', 'Нагрузка отключена', 'Блок питания перегружен'],
+      'На исправном замкнутом контакте падение близко к нулю.',
+    ],
+    [
+      'Что сделать перед измерением сопротивления в цепи?',
+      ['Снять питание и разрядить конденсаторы', 'Включить нагрузку', 'Перенести красный щуп в гнездо A', 'Нажать HOLD'],
+      'Прибор измеряет собственным током, чужое напряжение исказит показание и опасно для прибора.',
+    ],
+    [
+      'Как убедиться мультиметром, что напряжения нет?',
+      ['Проверить прибор на известном напряжении до и после', 'Включить HOLD и коснуться клемм', 'Прозвонить клеммы', 'Измерить один раз'],
+      'Иначе неисправный прибор или щуп тоже покажет ноль.',
+    ],
+    [
+      'На отключённой жиле рядом с силовым кабелем мультиметр показывает 60 В AC. Вероятная причина?',
+      ['Наводка, у прибора большое входное сопротивление', 'Обрыв нейтрали', 'Перегрузка блока питания', 'Разряжена батарея прибора'],
+      'Нагрузка двухполюсного указателя такое напряжение убирает, а настоящее остаётся.',
     ],
   ],
   cpu: [
@@ -31264,6 +31396,311 @@ try {
   if (list.every(Boolean) && d.i >= 0 && d.i <= list.length) Object.assign(ex, { list, i: d.i + !!list[d.i]?.run?.over });
 } catch (e) {}
 draw();
+/* Measuring: where the leads of a multimeter go. The sockets of the meter look up, so a lead runs straight to its point */
+{
+  const $ = (id) => document.getElementById(id),
+    KEY = 'pid-meas',
+    { wire, label } = window.pidApp.draw;
+  const now = { what: 'vdc', vac: 'ln', ma: 'cut', rtd: 'el' };
+
+  const SOCKET = { A: 84, mA: 128, COM: 172, V: 216 };
+  const lead = (id, socket, [x, y], turn) =>
+    wire(id, `M${SOCKET[socket]} 150V${turn}H${x}V${y}`) + `<circle class="tip ${id}" cx="${x}" cy="${y}" r="6"/>`;
+  /* mode: the position of the switch, red: the socket of the red lead */
+  const meter = (value, mode, red) =>
+    '<rect class="body" x="56" y="138" width="188" height="92" rx="10"/>' +
+    Object.entries(SOCKET)
+      .map(
+        ([name, x]) =>
+          `<g data-socket="${name}"><circle class="pin${name === red || (red && name === 'COM') ? '' : ' free'}" cx="${x}" cy="152" r="7"/><text x="${x}" y="176">${name === 'V' ? 'V Ω' : name}</text></g>`,
+      )
+      .join('') +
+    `<rect class="lcdbox" x="68" y="186" width="98" height="34" rx="4"/><text class="lcdtext" x="117" y="209">${value}</text>` +
+    `<rect class="sw" x="176" y="186" width="56" height="34" rx="4"/>${label(204, 203, mode)}`;
+  /* The black lead turns lower than the red one, so they never cross */
+  const test = (value, mode, red, minus, plus) => meter(value, mode, red) + lead('k', 'COM', minus, 126) + lead('r', red, plus, 114);
+
+  const box = (x, y, w, h, name, ty = y + h / 2) =>
+    `<rect class="body" x="${x}" y="${y}" width="${w}" height="${h}" rx="6"/>${label(x + w / 2, ty, name)}`;
+  const spots = (names, y) => names.map(([t, x]) => `<circle class="pin" cx="${x}" cy="${y}" r="6"/>${label(x, y - 19, t)}`).join('');
+  const line = (d) => `<path class="lead" d="${d}"/>`;
+
+  /* The loop: the return wire above, the wire under test below */
+  const loop = (left, right) => wire('b', 'M80 34H220') + box(6, 14, 76, 74, left) + box(218, 14, 76, 74, right);
+
+  const DRAW = {
+    vdc: () =>
+      box(56, 10, 188, 74, 'Модуль', 26) +
+      spots(
+        [
+          ['M', 172],
+          ['L+', 216],
+        ],
+        72,
+      ) +
+      test('24,1 В', 'V DC', 'V', [172, 72], [216, 72]),
+    vac: () => {
+      const X = { PE: 76, N: 113, L1: 150, L2: 187, L3: 224 },
+        [value, minus, plus] = { ln: ['231 В', 'N', 'L1'], ll: ['402 В', 'L1', 'L2'], pe: ['0,6 В', 'PE', 'N'] }[now.vac];
+      return (
+        box(56, 10, 188, 74, 'Клеммы ввода', 26) + spots(Object.entries(X), 72) + test(value, 'V AC', 'V', [X[minus], 72], [X[plus], 72])
+      );
+    },
+    ma: () =>
+      ({
+        cut: () =>
+          wire('n', 'M80 70H122') +
+          wire('n', 'M178 70H220') +
+          loop('Вход', 'Датчик') +
+          test('12,00 мА', 'mA DC', 'mA', [172, 70], [128, 70]),
+        clamp: () =>
+          wire('n', 'M80 70H220') +
+          loop('Вход', 'Датчик') +
+          '<path class="jaw" d="M150 138V92M150 92A22 22 0 1 1 151 92"/>' +
+          meter('12,0 мА', 'mA DC', ''),
+        res: () =>
+          wire('n', 'M80 70H220') +
+          loop('Датчик', 'Вход') +
+          '<rect class="rod" x="134" y="60" width="44" height="20" rx="3"/>' +
+          label(156, 98, '250 Ом') +
+          test('3,00 В', 'V DC', 'V', [112, 70], [198, 70]),
+      })[now.ma](),
+    ohm: () =>
+      line('M172 14V26M216 14V26') +
+      line('M165 18l14-8M209 18l14-8') +
+      box(56, 30, 188, 60, 'Катушка', 46) +
+      spots(
+        [
+          ['', 172],
+          ['', 216],
+        ],
+        76,
+      ) +
+      label(150, 76, 'A2') +
+      label(194, 76, 'A1') +
+      test('480 Ом', 'Ω', 'V', [172, 76], [216, 76]),
+    cont: () =>
+      wire('n', 'M40 30H216') +
+      wire('b', 'M40 62H172') +
+      wire('k', 'M40 30H24V62H40') +
+      '<rect class="jacket" x="66" y="18" width="78" height="56" rx="8" style="--c1:#8b98a3"/>' +
+      label(105, 46, 'Кабель') +
+      label(52, 92, 'Перемычка') +
+      test('0,8 Ом', 'Ω ·))', 'V', [172, 62], [216, 30]),
+    drop: () =>
+      wire('n', 'M80 60H172') +
+      wire('n', 'M216 60H222') +
+      box(6, 34, 76, 52, 'Нагрузка') +
+      box(220, 34, 74, 52, '+24 В') +
+      line('M172 60L212 44') +
+      line('M192 52V28') +
+      label(192, 16, 'Контакт') +
+      test('0,02 В', 'V DC', 'V', [172, 60], [216, 60]),
+    rtd: () => {
+      const [value, minus, plus] = now.rtd === 'el' ? ['108,2 Ом', 172, 216] : ['0,4 Ом', 128, 172];
+      return (
+        wire('r', 'M128 76V44') +
+        wire('r', 'M172 76V44') +
+        wire('w', 'M216 76V44') +
+        box(56, 8, 188, 38, 'Pt100') +
+        test(value, 'Ω', 'V', [minus, 80], [plus, 80])
+      );
+    },
+    tc: () =>
+      wire('w', 'M172 76V44') +
+      wire('g', 'M216 76V44') +
+      box(56, 8, 188, 38, 'Тип K') +
+      label(152, 66, '−') +
+      label(236, 66, '+') +
+      test('3,3 мВ', 'mV DC', 'V', [172, 80], [216, 80]),
+    dp: () =>
+      wire('r', 'M30 30H216') +
+      wire('g', 'M30 62H172') +
+      [30, 150].map((x) => `<rect class="rod" x="${x - 8}" y="26" width="16" height="40" rx="2"/>`).join('') +
+      '<rect class="jacket" x="50" y="18" width="80" height="56" rx="8" style="--c1:#7b3fa0"/>' +
+      '<text class="light" x="90" y="51">Кабель</text>' +
+      label(236, 30, 'B') +
+      label(192, 62, 'A') +
+      label(90, 94, 'Терминаторы ON') +
+      test('110 Ом', 'Ω', 'V', [172, 62], [216, 30]),
+  };
+
+  const OFF = ['Цепь', 'обесточена'],
+    ON = ['Цепь', 'под напряжением, нагрузка включена'],
+    OHM = ['Режим', 'Ω. Чёрный в COM, красный в VΩ'],
+    MINUS = ['Минус', 'щупы стоят наоборот, прибору это не вредит'],
+    OPEN = 'обрыв';
+  const CURRENT = [
+    ['4 мА', '0 % шкалы'],
+    ['12 мА', '50 % шкалы'],
+    ['20 мА', '100 % шкалы'],
+    ['3,6 или 21 мА', 'датчик сам сообщает об отказе'],
+  ];
+  /* [the caption, how to connect, what the readings mean] */
+  const TEXT = {
+    vdc: [
+      'Напряжение: прибор параллельно',
+      [['Режим', 'V DC. Чёрный в COM, красный в VΩ'], ON, ['Щупы', 'чёрный на M, красный на L+, прямо на клеммах потребителя']],
+      [
+        ['20,4–28,8 В', 'допуск питания большинства модулей Siemens'],
+        ['Меньше', 'сравнить с выходом блока питания: там тоже мало, значит перегрузка, там норма, значит потеря в кабеле'],
+        ['0 В', 'идти от потребителя к блоку питания, пока напряжение не появится'],
+        ['Вход DI', 'от 15 В это 1, до 5 В это 0'],
+        MINUS,
+      ],
+    ],
+    vac: [
+      'Напряжение сети: прибор параллельно',
+      [
+        ['Режим', 'V AC. Чёрный в COM, красный в VΩ'],
+        ['Цепь', 'под напряжением: работает электрик с допуском'],
+        ['Щупы', 'держать за упорами, металла касаться только концом щупа'],
+      ],
+      [
+        ['L и N', '207–253 В, номинал 230 В'],
+        ['L и L', '360–440 В, номинал 400 В. Измерить все три пары'],
+        ['N и PE', 'близко к нулю. Больше нескольких вольт: перегружена или оборвана нейтраль'],
+        ['Десятки вольт', 'на отключённой жиле это обычно наводка: у входа прибора 10 МОм. Проверить двухполюсным указателем'],
+      ],
+    ],
+    cut: [
+      'Ток: прибор последовательно',
+      [
+        ['До работы', 'предупредить оператора, контур в Manual: при разрыве вход увидит обрыв. Блокировки учесть'],
+        ['Режим', 'mA DC. Чёрный в COM, красный в mA'],
+        ['Порядок', 'снять питание петли, отсоединить плюс, вставить прибор в разрыв, подать питание'],
+        ['Щупы', 'красный к плюсу питания, чёрный к датчику'],
+        ['Нельзя', 'ставить щупы в гнезде mA на плюс и минус: это короткое замыкание через прибор'],
+      ],
+      [...CURRENT, ['0 мА', 'нет питания, обрыв или сгорел предохранитель в самом мультиметре'], MINUS],
+    ],
+    clamp: [
+      'Ток: петля не разрывается',
+      [
+        ['Прибор', 'клещи для 4–20 мА. Обычные клещи для AC постоянный ток не видят'],
+        ['Порядок', 'обнулить клещи рядом с проводом, потом охватить одну жилу'],
+        ['Нельзя', 'охватывать обе жилы: токи вычитаются, будет 0'],
+      ],
+      [...CURRENT, ['Минус', 'клещи повёрнуты наоборот']],
+    ],
+    res: [
+      'Ток по напряжению на резисторе',
+      [
+        ['Когда', 'в петле уже стоит резистор, например 250 Ом для HART'],
+        ['Режим', 'V DC. Чёрный в COM, красный в VΩ'],
+        ['Щупы', 'на концы резистора, петлю не разрывают'],
+        ['Расчёт', 'ток = напряжение / сопротивление'],
+      ],
+      [
+        ['1 В', '4 мА, 0 % шкалы'],
+        ['3 В', '12 мА, 50 % шкалы'],
+        ['5 В', '20 мА, 100 % шкалы'],
+        ['0 В', 'тока в петле нет'],
+      ],
+    ],
+    ohm: [
+      'Сопротивление: деталь отключена',
+      [OHM, OFF, ['Щупы', 'на выводы обмотки. Хотя бы один провод снять, иначе прибор измерит и соседние цепи']],
+      [
+        ['Катушка', 'как в паспорте. Без паспорта: напряжение делят на ток. Это только для DC'],
+        ['Двигатель', 'три обмотки одинаковы'],
+        ['OL', OPEN],
+        ['Около 0 Ом', 'замыкание. Сначала замкнуть щупы: сами они дают 0,1–0,2 Ом'],
+        ['Изоляция', 'мультиметром не проверяют, нужен мегаомметр'],
+      ],
+    ],
+    cont: [
+      'Прозвонка: есть ли соединение',
+      [
+        ['Режим', 'Ω со звуком. Чёрный в COM, красный в VΩ'],
+        ['Цепь', 'обесточена, жилы сняты с клемм с обеих сторон'],
+        ['Порядок', 'измерить без перемычки, потом замкнуть две жилы на дальнем конце и измерить снова'],
+      ],
+      [
+        ['Без перемычки', 'OL. Есть звук: жилы замкнуты между собой'],
+        ['С перемычкой', 'звук. OL: одна из жил оборвана'],
+        ['Сколько Ом', '100 м кабеля 1,5 мм² туда и обратно это около 2,5 Ом'],
+        ['Звук', 'у Fluke 175 ниже 25 Ом, поэтому плохой контакт так не найти, нужно падение напряжения'],
+      ],
+    ],
+    drop: [
+      'Падение: прибор параллельно контакту',
+      [
+        ['Режим', 'V DC. Чёрный в COM, красный в VΩ'],
+        ON,
+        ['Щупы', 'по обе стороны контакта, клеммы, предохранителя или жилы'],
+        ['Порядок', 'пройти цепь по частям: сумма всех падений равна напряжению питания'],
+      ],
+      [
+        ['Около 0 В', 'контакт замкнут и исправен'],
+        ['Вольты', 'плохой контакт: он греется, нагрузке не хватает'],
+        ['Все 24 В', 'обрыв именно здесь, остальная цепь цела'],
+        ['Везде 0 В', 'тока нет: питание пропало раньше'],
+      ],
+    ],
+    rtd: [
+      'Pt100: жилы сняты с модуля',
+      [OHM, ['Цепь', 'датчик отсоединён от модуля'], ['Щупы', 'красная и белая: датчик вместе с кабелем. Две красные: только кабель']],
+      [
+        ['Расчёт', 'из первого числа вычесть второе, получится сам Pt100'],
+        ['100 Ом', '0 °C'],
+        ['107,8 Ом', '20 °C'],
+        ['138,5 Ом', '100 °C'],
+        ['OL', OPEN],
+        ['Около 0 Ом', 'красная и белая замкнуты'],
+      ],
+    ],
+    tc: [
+      'Термопара: жилы сняты с модуля',
+      [
+        ['Режим', 'mV DC. Чёрный в COM, красный в VΩ'],
+        ['Щупы', 'чёрный на белую жилу, это минус. У типа K плюс зелёный'],
+        ['Расчёт', 'к показанию прибавить напряжение для температуры клемм'],
+      ],
+      [
+        ['Пример, тип K', '3,3 мВ, клеммы 20 °C это ещё 0,8 мВ. Вместе 4,1 мВ, то есть 100 °C'],
+        ['Около 0 мВ', 'спай и клеммы одной температуры или жилы замкнуты'],
+        ['Минус', 'полярность наоборот или спай холоднее клемм'],
+        ['Обрыв', 'виден в режиме Ω: OL'],
+      ],
+    ],
+    dp: [
+      'PROFIBUS: сопротивление линии',
+      [
+        OHM,
+        ['Цепь', 'сегмент обесточен, штекеры сняты со всех станций'],
+        ['Щупы', 'контакт 8 это A, контакт 3 это B'],
+        ['Терминаторы', 'ON в двух крайних штекерах, в остальных OFF'],
+      ],
+      [
+        ['Около 110 Ом', 'оба терминатора видны, линия цела'],
+        ['Около 220 Ом', 'виден один: второй в OFF или линия оборвана'],
+        ['Меньше 110 Ом', 'включён лишний терминатор'],
+        ['Около 0 Ом', 'A и B замкнуты'],
+        ['OL', 'не виден ни один терминатор'],
+        ['Экран', 'от начала до конца линии около 0 Ом'],
+      ],
+    ],
+  };
+
+  function render() {
+    window.pidApp.choose('meas', now);
+    const [side, how, read] = TEXT[now.what === 'ma' ? now.ma : now.what],
+      rows = (l) => l.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('');
+    $('msSide').textContent = side;
+    $('msPlug').innerHTML = DRAW[now.what]();
+    $('msHow').innerHTML = rows(how);
+    $('msRead').innerHTML = rows(read);
+    try {
+      localStorage.setItem(KEY, JSON.stringify(now));
+    } catch (e) {}
+  }
+  window.pidApp.choices('meas', now, render);
+  try {
+    window.pidApp.chosen('meas', now, JSON.parse(localStorage.getItem(KEY)));
+  } catch (e) {}
+  render();
+}
 }
 }
 </script>
@@ -32893,7 +33330,7 @@ window.pidApp.start();
 <script>
 /* The site as an installed app: opens without a network, takes a new version in the background */
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-  const sw = navigator.serviceWorker, bar = document.getElementById('newVer'), build = '12d6c88490d8';
+  const sw = navigator.serviceWorker, bar = document.getElementById('newVer'), build = 'c4e023e9372d';
   let checked = Date.now();
   bar.querySelector('button').addEventListener('click', () => location.reload()); /* the inputs are saved, nothing is lost */
   /* The page compares its build with the one that is ready for the next start. The event alone is not enough:
@@ -33075,6 +33512,7 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
         'pid-diag',
         'pid-train',
         'pid-exam',
+        'pid-meas',
       ])
         localStorage.removeItem(k);
     } catch (e) {}

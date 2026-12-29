@@ -28971,3 +28971,639 @@ Not a document: the basics of electrics and automation, 12/2026
 
 Числа сигналов, сетей, Ex, IP и клапанов те же, что в разделах приложения. Уровни SIL и SL, STO, характеристики B и C сверены по открытым обзорам изготовителей, с текстами стандартов не сверены. Категории останова сверены по тексту IEC 60204-1 издания 2005 года.
 The numbers of signals, networks, Ex, IP and valves are the same as in the sections of the app. The levels SIL and SL, STO and the characteristics B and C were checked against open overviews of manufacturers, not against the texts of the standards. The stop categories were checked against the text of IEC 60204-1 of 2005.
+
+N и PE
+N and PE
+
+Способ
+Method
+
+В разрыв
+In series
+
+Клещи
+Clamp
+
+Резистор
+Resistor
+
+Красная и белая
+Red and white
+
+Две красные
+Two red
+
+Показания
+Readings
+
+Перед измерением
+Before measuring
+
+в щите и на стационарном оборудовании не ниже CAT III. Щупы целые
+CAT III or higher in panels and on fixed equipment. Leads undamaged
+
+измерить известное напряжение до работы и после неё
+measure a known voltage before the work and after it
+
+с ним отсутствие напряжения не проверяют: на экране старое число
+never check for a dead circuit with it: the display shows an old value
+
+Щупы
+Leads
+
+чёрный подключают первым, снимают последним
+connect the black one first, remove it last
+
+После тока
+After current
+
+красный щуп сразу вернуть в гнездо V. В гнезде mA прибор почти замыкает цепь
+put the red lead back into the V socket at once. In the mA socket the meter is almost a short circuit
+
+обычным мультиметром не измеряют
+do not use an ordinary multimeter
+
+24,1 В
+24.1 V
+
+231 В
+231 V
+
+402 В
+402 V
+
+0,6 В
+0.6 V
+
+Клеммы ввода
+Supply terminals
+
+12,00 мА
+12.00 mA
+
+3,00 В
+3.00 V
+
+Катушка
+Coil
+
+480 Ом
+480 Ω
+
+0,8 Ом
+0.8 Ω
+
++24 В
++24 V
+
+0,02 В
+0.02 V
+
+108,2 Ом
+108.2 Ω
+
+0,4 Ом
+0.4 Ω
+
+Тип K
+Type K
+
+3,3 мВ
+3.3 mV
+
+Терминаторы ON
+Terminators ON
+
+110 Ом
+110 Ω
+
+Цепь
+Circuit
+
+обесточена
+de-energized
+
+под напряжением, нагрузка включена
+live, load switched on
+
+Режим
+Mode
+
+Ω. Чёрный в COM, красный в VΩ
+Ω. Black in COM, red in VΩ
+
+щупы стоят наоборот, прибору это не вредит
+the leads are swapped, this does not harm the meter
+
+0 % шкалы
+0 % of span
+
+12 мА
+12 mA
+
+50 % шкалы
+50 % of span
+
+100 % шкалы
+100 % of span
+
+3,6 или 21 мА
+3.6 or 21 mA
+
+датчик сам сообщает об отказе
+the transmitter itself signals a failure
+
+Напряжение: прибор параллельно
+Voltage: meter in parallel
+
+V DC. Чёрный в COM, красный в VΩ
+V DC. Black in COM, red in VΩ
+
+чёрный на M, красный на L+, прямо на клеммах потребителя
+black to M, red to L+, right at the terminals of the load
+
+20,4–28,8 В
+20.4–28.8 V
+
+допуск питания большинства модулей Siemens
+supply tolerance of most Siemens modules
+
+сравнить с выходом блока питания: там тоже мало, значит перегрузка, там норма, значит потеря в кабеле
+compare with the output of the power supply: low there too means overload, normal there means a loss in the cable
+
+идти от потребителя к блоку питания, пока напряжение не появится
+move from the load towards the power supply until the voltage appears
+
+Вход DI
+DI input
+
+от 15 В это 1, до 5 В это 0
+from 15 V it is 1, up to 5 V it is 0
+
+Напряжение сети: прибор параллельно
+Mains voltage: meter in parallel
+
+V AC. Чёрный в COM, красный в VΩ
+V AC. Black in COM, red in VΩ
+
+под напряжением: работает электрик с допуском
+live: only for an authorized electrician
+
+держать за упорами, металла касаться только концом щупа
+keep fingers behind the guards, touch metal only with the tip
+
+207–253 В, номинал 230 В
+207–253 V, nominal 230 V
+
+360–440 В, номинал 400 В. Измерить все три пары
+360–440 V, nominal 400 V. Measure all three pairs
+
+близко к нулю. Больше нескольких вольт: перегружена или оборвана нейтраль
+close to zero. More than a few volts: the neutral is overloaded or broken
+
+Десятки вольт
+Tens of volts
+
+на отключённой жиле это обычно наводка: у входа прибора 10 МОм. Проверить двухполюсным указателем
+on a disconnected core this is usually induced: the meter input is 10 MΩ. Check with a two-pole tester
+
+Ток: прибор последовательно
+Current: meter in series
+
+До работы
+Before work
+
+предупредить оператора, контур в Manual: при разрыве вход увидит обрыв. Блокировки учесть
+warn the operator, loop to Manual: the input will see a wire break. Consider the interlocks
+
+mA DC. Чёрный в COM, красный в mA
+mA DC. Black in COM, red in mA
+
+снять питание петли, отсоединить плюс, вставить прибор в разрыв, подать питание
+switch the loop off, disconnect the plus, insert the meter into the break, switch on
+
+красный к плюсу питания, чёрный к датчику
+red to the plus of the supply, black to the transmitter
+
+ставить щупы в гнезде mA на плюс и минус: это короткое замыкание через прибор
+touch plus and minus with a lead in the mA socket: this is a short circuit through the meter
+
+0 мА
+0 mA
+
+нет питания, обрыв или сгорел предохранитель в самом мультиметре
+no supply, a break, or the fuse inside the multimeter has blown
+
+Ток: петля не разрывается
+Current: the loop stays closed
+
+клещи для 4–20 мА. Обычные клещи для AC постоянный ток не видят
+a clamp meter for 4–20 mA. Ordinary AC clamps do not see direct current
+
+обнулить клещи рядом с проводом, потом охватить одну жилу
+zero the clamp next to the wire, then clamp one core
+
+охватывать обе жилы: токи вычитаются, будет 0
+clamp both cores: the currents cancel out and it reads 0
+
+клещи повёрнуты наоборот
+the clamp is turned the other way
+
+Ток по напряжению на резисторе
+Current from the voltage across a resistor
+
+в петле уже стоит резистор, например 250 Ом для HART
+the loop already has a resistor, for example 250 Ω for HART
+
+на концы резистора, петлю не разрывают
+to the ends of the resistor, the loop stays closed
+
+ток = напряжение / сопротивление
+current = voltage / resistance
+
+1 В
+1 V
+
+4 мА, 0 % шкалы
+4 mA, 0 % of span
+
+3 В
+3 V
+
+12 мА, 50 % шкалы
+12 mA, 50 % of span
+
+5 В
+5 V
+
+20 мА, 100 % шкалы
+20 mA, 100 % of span
+
+тока в петле нет
+no current in the loop
+
+Сопротивление: деталь отключена
+Resistance: the part is disconnected
+
+на выводы обмотки. Хотя бы один провод снять, иначе прибор измерит и соседние цепи
+to the ends of the winding. Remove at least one wire, or the meter also measures the circuits next to it
+
+как в паспорте. Без паспорта: напряжение делят на ток. Это только для DC
+as in the data sheet. Without it: divide voltage by current. Only for DC
+
+три обмотки одинаковы
+the three windings are equal
+
+Около 0 Ом
+About 0 Ω
+
+замыкание. Сначала замкнуть щупы: сами они дают 0,1–0,2 Ом
+short circuit. Touch the leads together first: they alone give 0.1–0.2 Ω
+
+Изоляция
+Insulation
+
+мультиметром не проверяют, нужен мегаомметр
+not a job for a multimeter, use an insulation tester
+
+Прозвонка: есть ли соединение
+Continuity: is there a connection
+
+Ω со звуком. Чёрный в COM, красный в VΩ
+Ω with beeper. Black in COM, red in VΩ
+
+обесточена, жилы сняты с клемм с обеих сторон
+de-energized, cores removed from the terminals at both ends
+
+измерить без перемычки, потом замкнуть две жилы на дальнем конце и измерить снова
+measure without the jumper, then join the two cores at the far end and measure again
+
+Без перемычки
+Without jumper
+
+OL. Есть звук: жилы замкнуты между собой
+OL. A beep: the cores are shorted
+
+С перемычкой
+With jumper
+
+звук. OL: одна из жил оборвана
+a beep. OL: one of the cores is broken
+
+Сколько Ом
+How many Ω
+
+100 м кабеля 1,5 мм² туда и обратно это около 2,5 Ом
+100 m of 1.5 mm² cable there and back is about 2.5 Ω
+
+Звук
+Beep
+
+у Fluke 175 ниже 25 Ом, поэтому плохой контакт так не найти, нужно падение напряжения
+on the Fluke 175 below 25 Ω, so a bad contact is not found this way, use the voltage drop
+
+Падение: прибор параллельно контакту
+Drop: meter in parallel with the contact
+
+по обе стороны контакта, клеммы, предохранителя или жилы
+on both sides of a contact, terminal, fuse or core
+
+пройти цепь по частям: сумма всех падений равна напряжению питания
+go through the circuit part by part: all drops add up to the supply voltage
+
+Около 0 В
+About 0 V
+
+контакт замкнут и исправен
+the contact is closed and good
+
+Вольты
+Volts
+
+плохой контакт: он греется, нагрузке не хватает
+bad contact: it heats up and the load gets too little
+
+Все 24 В
+Full 24 V
+
+обрыв именно здесь, остальная цепь цела
+the break is right here, the rest of the circuit is intact
+
+Везде 0 В
+0 V everywhere
+
+тока нет: питание пропало раньше
+no current: the supply is lost earlier
+
+Pt100: жилы сняты с модуля
+Pt100: cores removed from the module
+
+датчик отсоединён от модуля
+sensor disconnected from the module
+
+красная и белая: датчик вместе с кабелем. Две красные: только кабель
+red and white: sensor with cable. Two red: cable only
+
+из первого числа вычесть второе, получится сам Pt100
+subtract the second value from the first to get the Pt100 itself
+
+107,8 Ом
+107.8 Ω
+
+красная и белая замкнуты
+red and white are shorted
+
+Термопара: жилы сняты с модуля
+Thermocouple: cores removed from the module
+
+mV DC. Чёрный в COM, красный в VΩ
+mV DC. Black in COM, red in VΩ
+
+чёрный на белую жилу, это минус. У типа K плюс зелёный
+black to the white core, this is the minus. The plus of type K is green
+
+к показанию прибавить напряжение для температуры клемм
+add the voltage for the terminal temperature to the reading
+
+Пример, тип K
+Example, type K
+
+3,3 мВ, клеммы 20 °C это ещё 0,8 мВ. Вместе 4,1 мВ, то есть 100 °C
+3.3 mV, terminals at 20 °C are another 0.8 mV. Together 4.1 mV, that is 100 °C
+
+Около 0 мВ
+About 0 mV
+
+спай и клеммы одной температуры или жилы замкнуты
+junction and terminals have the same temperature, or the cores are shorted
+
+полярность наоборот или спай холоднее клемм
+reversed polarity, or the junction is colder than the terminals
+
+виден в режиме Ω: OL
+seen in Ω mode: OL
+
+PROFIBUS: сопротивление линии
+PROFIBUS: line resistance
+
+сегмент обесточен, штекеры сняты со всех станций
+segment de-energized, connectors removed from all stations
+
+контакт 8 это A, контакт 3 это B
+contact 8 is A, contact 3 is B
+
+ON в двух крайних штекерах, в остальных OFF
+ON in the two end connectors, OFF in the others
+
+Около 110 Ом
+About 110 Ω
+
+оба терминатора видны, линия цела
+both terminators are seen, the line is intact
+
+Около 220 Ом
+About 220 Ω
+
+виден один: второй в OFF или линия оборвана
+only one is seen: the other is OFF or the line is broken
+
+Меньше 110 Ом
+Below 110 Ω
+
+включён лишний терминатор
+an extra terminator is on
+
+A и B замкнуты
+A and B are shorted
+
+не виден ни один терминатор
+no terminator is seen
+
+от начала до конца линии около 0 Ом
+about 0 Ω from the start to the end of the line
+
+Измерения
+Measuring
+
+Что измеряем
+What to measure
+
+24 В DC
+24 V DC
+
+230/400 В
+230/400 V
+
+Обмотка
+Winding
+
+Прозвонка
+Continuity
+
+Падение
+Voltage drop
+
+Точки
+Points
+
+L и N
+L and N
+
+L и L
+L and L
+
+Безопасность, гнёзда, ток в разрыв, предохранители, прозвонка, сопротивление щупов.
+Safety, sockets, current in series, fuses, continuity, resistance of the leads.
+
+Проверка на известном напряжении, входное сопротивление, HOLD, порядок подключения щупов.
+Check on a known voltage, input resistance, HOLD, order of connecting the leads.
+
+Как мультиметром измерить ток 4–20 мА в петле?
+How is a 4–20 mA loop current measured with a multimeter?
+
+Последовательно, в разрыв провода
+In series, in a break of the wire
+
+Параллельно датчику
+In parallel with the transmitter
+
+Параллельно блоку питания
+In parallel with the power supply
+
+Между плюсом и землёй
+Between plus and earth
+
+Прибор в режиме тока почти замыкает цепь: параллельно он сделает короткое замыкание.
+In current mode the meter is almost a short circuit: in parallel it shorts the supply.
+
+Мультиметр в разрыве петли показывает −12 мА. Что это значит?
+A multimeter in series with the loop shows −12 mA. What does it mean?
+
+Щупы стоят наоборот
+The leads are swapped
+
+Датчик неисправен
+The transmitter is faulty
+
+Обрыв петли
+The loop is broken
+
+Сгорел предохранитель прибора
+The fuse of the meter has blown
+
+Меняется только знак, величина тока верная.
+Only the sign changes, the value of the current is right.
+
+Мультиметр в разрыве петли показывает 0 мА, а без него вход видит нормальный ток. Что проверить первым?
+A multimeter in series with the loop shows 0 mA, but without it the input sees a normal current. What is checked first?
+
+Предохранитель в мультиметре
+The fuse in the multimeter
+
+Шкалу в контроллере
+The range in the controller
+
+Терминатор линии
+The terminator of the line
+
+Со сгоревшим предохранителем прибор сам разрывает петлю.
+With a blown fuse the meter itself breaks the loop.
+
+Клещи для постоянного тока охватили сразу обе жилы петли 4–20 мА. Что они покажут?
+A DC clamp is closed around both cores of a 4–20 mA loop. What does it show?
+
+Около 0 мА
+About 0 mA
+
+Двойной ток
+Twice the current
+
+Половину тока
+Half the current
+
+Верный ток
+The right current
+
+Токи в жилах встречные, их поля вычитаются.
+The currents in the cores are opposite, their fields cancel out.
+
+Реле включено, на его замкнутом контакте мультиметр показывает 6 В DC. Что это значит?
+A relay is on and the multimeter shows 6 V DC across its closed contact. What does it mean?
+
+У контакта большое сопротивление
+The contact has a high resistance
+
+Контакт исправен
+The contact is good
+
+Нагрузка отключена
+The load is disconnected
+
+Блок питания перегружен
+The power supply is overloaded
+
+На исправном замкнутом контакте падение близко к нулю.
+The drop across a good closed contact is close to zero.
+
+Что сделать перед измерением сопротивления в цепи?
+What is done before the resistance of a circuit is measured?
+
+Снять питание и разрядить конденсаторы
+Switch the supply off and discharge the capacitors
+
+Включить нагрузку
+Switch the load on
+
+Перенести красный щуп в гнездо A
+Move the red lead to the A socket
+
+Нажать HOLD
+Press HOLD
+
+Прибор измеряет собственным током, чужое напряжение исказит показание и опасно для прибора.
+The meter uses its own current, a foreign voltage falsifies the reading and is dangerous for the meter.
+
+Как убедиться мультиметром, что напряжения нет?
+How do you make sure with a multimeter that there is no voltage?
+
+Проверить прибор на известном напряжении до и после
+Check the meter on a known voltage before and after
+
+Включить HOLD и коснуться клемм
+Switch HOLD on and touch the terminals
+
+Прозвонить клеммы
+Test the terminals for continuity
+
+Измерить один раз
+Measure once
+
+Иначе неисправный прибор или щуп тоже покажет ноль.
+Otherwise a faulty meter or lead shows zero as well.
+
+На отключённой жиле рядом с силовым кабелем мультиметр показывает 60 В AC. Вероятная причина?
+On a disconnected core next to a power cable the multimeter shows 60 V AC. What is the likely cause?
+
+Наводка, у прибора большое входное сопротивление
+Induced voltage, the meter has a high input resistance
+
+Обрыв нейтрали
+A broken neutral
+
+Перегрузка блока питания
+An overloaded power supply
+
+Разряжена батарея прибора
+The battery of the meter is flat
+
+Нагрузка двухполюсного указателя такое напряжение убирает, а настоящее остаётся.
+The load of a two-pole tester removes such a voltage, a real one stays.
+
+<a href="#meas" data-tab="meas">Измерения</a>
+<a href="#meas" data-tab="meas">Measuring</a>
+
+Около 110 Ом между A и B, около 0 Ом по экрану.
+About 110 Ω between A and B, about 0 Ω along the shield.
+
+Подсказки «что значит показание» и примеры чисел инженерные: закон Ома и таблицы датчиков из этого приложения.
+What the readings mean and the example values are engineering practice: Ohm's law and the sensor tables of this app.

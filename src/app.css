@@ -1979,6 +1979,11 @@ output {
 #tools .choices.sig > :last-child:nth-child(3n + 1) {
   grid-column: 1 / -1 !important;
 }
+/* «Thermocouple» is the longest name */
+#meas .choices .choice {
+  padding-inline: 2px;
+  font-size: min(0.9rem, 3.5vw);
+}
 .choices.pair {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
@@ -2903,6 +2908,24 @@ output {
 }
 .plug.thin text {
   font-size: 13px;
+}
+.meter .tip {
+  fill: #d93a32;
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+.meter .tip.k {
+  fill: #20272d;
+}
+.meter .jaw {
+  stroke: #f5a623;
+}
+.meter .lcdbox {
+  fill: #b7c7b0;
+}
+.plug .lcdtext {
+  fill: #142029;
+  font-size: 15px;
 }
 .plug .way {
   stroke: #fff;

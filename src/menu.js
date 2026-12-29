@@ -138,6 +138,7 @@
         'pid-diag',
         'pid-train',
         'pid-exam',
+        'pid-meas',
       ])
         localStorage.removeItem(k);
     } catch (e) {}

@@ -1,0 +1,56 @@
+<section id="meas" data-view="meas" hidden>
+  <h2 class="sr">Измерения</h2>
+  <div class="card slim">
+    <div class="choices sig" role="group" aria-label="Что измеряем">
+      <button type="button" class="choice" data-what="vdc">24 В DC</button>
+      <button type="button" class="choice" data-what="vac">230/400 В</button>
+      <button type="button" class="choice" data-what="ma">4–20 мА</button>
+      <button type="button" class="choice" data-what="ohm">Обмотка</button>
+      <button type="button" class="choice" data-what="cont">Прозвонка</button>
+      <button type="button" class="choice" data-what="drop">Падение</button>
+      <button type="button" class="choice" data-what="rtd">Pt100</button>
+      <button type="button" class="choice" data-what="tc">Термопара</button>
+      <button type="button" class="choice" data-what="dp">PROFIBUS</button>
+    </div>
+    <div class="seg" role="group" aria-label="Точки" data-for="what=vac">
+      <button type="button" data-vac="ln">L и N</button>
+      <button type="button" data-vac="ll">L и L</button>
+      <button type="button" data-vac="pe">N и PE</button>
+    </div>
+    <div class="seg" role="group" aria-label="Способ" data-for="what=ma">
+      <button type="button" data-ma="cut">В разрыв</button>
+      <button type="button" data-ma="clamp">Клещи</button>
+      <button type="button" data-ma="res">Резистор</button>
+    </div>
+    <div class="seg" role="group" aria-label="Жилы" data-for="what=rtd">
+      <button type="button" data-rtd="el">Красная и белая</button>
+      <button type="button" data-rtd="line">Две красные</button>
+    </div>
+    <figure>
+      <figcaption id="msSide"></figcaption>
+      <svg class="plug thin meter" id="msPlug" viewBox="0 0 300 236" role="img" aria-labelledby="msSide"></svg>
+    </figure>
+    <dl class="facts" id="msHow"></dl>
+  </div>
+  <div class="card slim">
+    <h3>Показания</h3>
+    <dl class="facts" id="msRead"></dl>
+  </div>
+  <div class="card slim">
+    <h3>Перед измерением</h3>
+    <dl class="facts">
+      <dt>Прибор</dt>
+      <dd>в щите и на стационарном оборудовании не ниже CAT III. Щупы целые</dd>
+      <dt>Проверка</dt>
+      <dd>измерить известное напряжение до работы и после неё</dd>
+      <dt>HOLD</dt>
+      <dd>с ним отсутствие напряжения не проверяют: на экране старое число</dd>
+      <dt>Щупы</dt>
+      <dd>чёрный подключают первым, снимают последним</dd>
+      <dt>После тока</dt>
+      <dd>красный щуп сразу вернуть в гнездо V. В гнезде mA прибор почти замыкает цепь</dd>
+      <dt>Зона Ex</dt>
+      <dd>обычным мультиметром не измеряют</dd>
+    </dl>
+  </div>
+</section>

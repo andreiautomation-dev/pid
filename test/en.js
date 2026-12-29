@@ -394,6 +394,7 @@ const ok = (n, c, x = '') => {
         'ip',
         'diag',
         'train',
+        'meas',
         'src',
       ]) {
         await p.evaluate((v) => {
@@ -443,6 +444,7 @@ const ok = (n, c, x = '') => {
           'ip',
           'diag',
           'train',
+          'meas',
           'src',
         ]) {
           if (v === 'home') await p.evaluate(() => document.getElementById('menu').close());

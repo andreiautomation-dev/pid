@@ -44,7 +44,7 @@ const { TOPICS, CASES, MAPS } = new Function(topics + 'return { TOPICS, CASES, M
   const p = await open();
 
   /* ---------- the choice ---------- */
-  ok('две вкладки', (await p.$$eval('.tabs:not([hidden]) a', (l) => l.map((e) => e.textContent))).join() === 'Тренировка,Тест');
+  ok('три вкладки', (await p.$$eval('.tabs:not([hidden]) a', (l) => l.map((e) => e.textContent))).join() === 'Тренировка,Тест,Измерения');
   ok('название раздела общее', (await p.textContent('#where')) === 'Тренажёр');
   ok(
     'сначала 10 вопросов, выбора подсказок нет',

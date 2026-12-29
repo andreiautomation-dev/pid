@@ -2025,6 +2025,11 @@ output {
 #tools .choices.sig > :last-child:nth-child(3n + 1) {
   grid-column: 1 / -1 !important;
 }
+/* «Thermocouple» is the longest name */
+#meas .choices .choice {
+  padding-inline: 2px;
+  font-size: min(0.9rem, 3.5vw);
+}
 .choices.pair {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
@@ -2950,6 +2955,24 @@ output {
 .plug.thin text {
   font-size: 13px;
 }
+.meter .tip {
+  fill: #d93a32;
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+.meter .tip.k {
+  fill: #20272d;
+}
+.meter .jaw {
+  stroke: #f5a623;
+}
+.meter .lcdbox {
+  fill: #b7c7b0;
+}
+.plug .lcdtext {
+  fill: #142029;
+  font-size: 15px;
+}
 .plug .way {
   stroke: #fff;
   stroke-width: 2.5;
@@ -3332,6 +3355,7 @@ h3 + .facts {
     <div class="tabs" hidden>
       <a href="#train" data-tab="train">Training</a>
       <a href="#exam" data-tab="exam">Test</a>
+      <a href="#meas" data-tab="meas">Measuring</a>
     </div>
     <button class="iconbtn" id="menuBtn" type="button" aria-label="Menu" title="Menu" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
@@ -6703,6 +6727,62 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
   </div>
   <div class="result" id="exWork"></div>
 </section>
+<section id="meas" data-view="meas" hidden>
+  <h2 class="sr">Measuring</h2>
+  <div class="card slim">
+    <div class="choices sig" role="group" aria-label="What to measure">
+      <button type="button" class="choice" data-what="vdc">24 V DC</button>
+      <button type="button" class="choice" data-what="vac">230/400 V</button>
+      <button type="button" class="choice" data-what="ma">4–20 mA</button>
+      <button type="button" class="choice" data-what="ohm">Winding</button>
+      <button type="button" class="choice" data-what="cont">Continuity</button>
+      <button type="button" class="choice" data-what="drop">Voltage drop</button>
+      <button type="button" class="choice" data-what="rtd">Pt100</button>
+      <button type="button" class="choice" data-what="tc">Thermocouple</button>
+      <button type="button" class="choice" data-what="dp">PROFIBUS</button>
+    </div>
+    <div class="seg" role="group" aria-label="Points" data-for="what=vac">
+      <button type="button" data-vac="ln">L and N</button>
+      <button type="button" data-vac="ll">L and L</button>
+      <button type="button" data-vac="pe">N and PE</button>
+    </div>
+    <div class="seg" role="group" aria-label="Method" data-for="what=ma">
+      <button type="button" data-ma="cut">In series</button>
+      <button type="button" data-ma="clamp">Clamp</button>
+      <button type="button" data-ma="res">Resistor</button>
+    </div>
+    <div class="seg" role="group" aria-label="Wires" data-for="what=rtd">
+      <button type="button" data-rtd="el">Red and white</button>
+      <button type="button" data-rtd="line">Two red</button>
+    </div>
+    <figure>
+      <figcaption id="msSide"></figcaption>
+      <svg class="plug thin meter" id="msPlug" viewBox="0 0 300 236" role="img" aria-labelledby="msSide"></svg>
+    </figure>
+    <dl class="facts" id="msHow"></dl>
+  </div>
+  <div class="card slim">
+    <h3>Readings</h3>
+    <dl class="facts" id="msRead"></dl>
+  </div>
+  <div class="card slim">
+    <h3>Before measuring</h3>
+    <dl class="facts">
+      <dt>Device</dt>
+      <dd>CAT III or higher in panels and on fixed equipment. Leads undamaged</dd>
+      <dt>Check</dt>
+      <dd>measure a known voltage before the work and after it</dd>
+      <dt>HOLD</dt>
+      <dd>never check for a dead circuit with it: the display shows an old value</dd>
+      <dt>Leads</dt>
+      <dd>connect the black one first, remove it last</dd>
+      <dt>After current</dt>
+      <dd>put the red lead back into the V socket at once. In the mA socket the meter is almost a short circuit</dd>
+      <dt>Ex zone</dt>
+      <dd>do not use an ordinary multimeter</dd>
+    </dl>
+  </div>
+</section>
 <section id="scan" data-view="scan" hidden>
   <h2 class="sr">Scanner</h2>
   <div class="card">
@@ -6873,6 +6953,18 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
         <p>1.1.4 and 6: demo mode, external tags and archive tags, Automation License Manager.</p></li>
     </ul>
     <p class="note">LEDs, codes and buffer events are taken from the documents of “Diagnostics” and “Error codes”. The situations themselves are for training, the minutes of the checks are nominal.</p>
+  </div>
+  <div class="card">
+    <h3>Measuring</h3>
+    <ul class="docs">
+      <li><b>Fluke 175, 177, 179</b><span>Users Manual, Rev. 1, 10/2008, <a href="https://assets.fluke.com/manuals/175_____umeng0100.pdf" target="_blank" rel="noopener">assets.fluke.com</a></span>
+        <p>Safety, sockets, current in series, fuses, continuity, resistance of the leads.</p></li>
+      <li><b>Fluke 80 Series V</b><span>Users Manual, Rev. 2, 11/2008, <a href="https://assets.fluke.com/manuals/80v_____umeng0200.pdf" target="_blank" rel="noopener">assets.fluke.com</a></span>
+        <p>Check on a known voltage, input resistance, HOLD, order of connecting the leads.</p></li>
+      <li><b>PROFIBUS cabling</b><span>Beckhoff Information System, 12/2026, <a href="https://infosys.beckhoff.com/content/1033/tcsystemmanager/1092780171.html" target="_blank" rel="noopener">infosys.beckhoff.com</a></span>
+        <p>About 110 Ω between A and B, about 0 Ω along the shield.</p></li>
+    </ul>
+    <p class="note">What the readings mean and the example values are engineering practice: Ohm's law and the sensor tables of this app.</p>
   </div>
   <div class="card">
     <h3>Wiring</h3>
@@ -8171,7 +8263,7 @@ textarea {
       <button class="switch" id="awake" type="button" role="switch" aria-checked="false" aria-labelledby="awakeT"></button>
     </div>
     <div class="m-item m-line">
-      <span>Commissioning Tool<small>Version 1.58 (29.12.2026)</small><small id="updateMsg" role="status"></small></span>
+      <span>Commissioning Tool<small>Version 1.59 (29.12.2026)</small><small id="updateMsg" role="status"></small></span>
       <button class="btn" id="update" type="button" hidden>Check</button>
     </div>
     <div class="m-item">
@@ -8916,7 +9008,7 @@ const SCN = [
 /* A menu of tiles and the sections behind it. This block switches them and carries an object and its settings between the calculator and the sandbox */
 window.pidApp = (() => {
   const VIEWS =
-      'home tune box ref signal proto types wiring tools codes nets dict diag train exam scan src book kip cores prox ex ip cmd'.split(' '),
+      'home tune box ref signal proto types wiring tools codes nets dict diag train exam meas scan src book kip cores prox ex ip cmd'.split(' '),
     root = document.documentElement;
   const nice = (x) => {
     const m = 10 ** Math.floor(Math.log10(x)),
@@ -30545,6 +30637,26 @@ const QUIZ = {
       ['About 4 bar', 'About 3 bar', 'About 2 bar', 'About 30 bar'],
       'The pressure of the atmosphere is added, 1.013 bar.',
     ],
+    [
+      'How is a 4–20 mA loop current measured with a multimeter?',
+      ['In series, in a break of the wire', 'In parallel with the transmitter', 'In parallel with the power supply', 'Between plus and earth'],
+      'In current mode the meter is almost a short circuit: in parallel it shorts the supply.',
+    ],
+    [
+      'A multimeter in series with the loop shows −12 mA. What does it mean?',
+      ['The leads are swapped', 'The transmitter is faulty', 'The loop is broken', 'The fuse of the meter has blown'],
+      'Only the sign changes, the value of the current is right.',
+    ],
+    [
+      'A multimeter in series with the loop shows 0 mA, but without it the input sees a normal current. What is checked first?',
+      ['The fuse in the multimeter', 'The range in the controller', 'The terminator of the line', 'Cable shield'],
+      'With a blown fuse the meter itself breaks the loop.',
+    ],
+    [
+      'A DC clamp is closed around both cores of a 4–20 mA loop. What does it show?',
+      ['About 0 mA', 'Twice the current', 'Half the current', 'The right current'],
+      'The currents in the cores are opposite, their fields cancel out.',
+    ],
   ],
   elec: [
     ['A load of 120 W at 24 V DC. What is the current?', ['5 A', '2.5 A', '10 A', '0.2 A'], '120 / 24 = 5 A.'],
@@ -30629,6 +30741,26 @@ const QUIZ = {
       'How does a PELV circuit differ from SELV?',
       ['PELV may be earthed', 'PELV is not separated from the mains', 'PELV is only AC', 'PELV has 230 V'],
       'Both have extra-low voltage and are safely separated from the mains.',
+    ],
+    [
+      'A relay is on and the multimeter shows 6 V DC across its closed contact. What does it mean?',
+      ['The contact has a high resistance', 'The contact is good', 'The load is disconnected', 'The power supply is overloaded'],
+      'The drop across a good closed contact is close to zero.',
+    ],
+    [
+      'What is done before the resistance of a circuit is measured?',
+      ['Switch the supply off and discharge the capacitors', 'Switch the load on', 'Move the red lead to the A socket', 'Press HOLD'],
+      'The meter uses its own current, a foreign voltage falsifies the reading and is dangerous for the meter.',
+    ],
+    [
+      'How do you make sure with a multimeter that there is no voltage?',
+      ['Check the meter on a known voltage before and after', 'Switch HOLD on and touch the terminals', 'Test the terminals for continuity', 'Measure once'],
+      'Otherwise a faulty meter or lead shows zero as well.',
+    ],
+    [
+      'On a disconnected core next to a power cable the multimeter shows 60 V AC. What is the likely cause?',
+      ['Induced voltage, the meter has a high input resistance', 'A broken neutral', 'An overloaded power supply', 'The battery of the meter is flat'],
+      'The load of a two-pole tester removes such a voltage, a real one stays.',
     ],
   ],
   cpu: [
@@ -31264,6 +31396,311 @@ try {
   if (list.every(Boolean) && d.i >= 0 && d.i <= list.length) Object.assign(ex, { list, i: d.i + !!list[d.i]?.run?.over });
 } catch (e) {}
 draw();
+/* Measuring: where the leads of a multimeter go. The sockets of the meter look up, so a lead runs straight to its point */
+{
+  const $ = (id) => document.getElementById(id),
+    KEY = 'pid-meas',
+    { wire, label } = window.pidApp.draw;
+  const now = { what: 'vdc', vac: 'ln', ma: 'cut', rtd: 'el' };
+
+  const SOCKET = { A: 84, mA: 128, COM: 172, V: 216 };
+  const lead = (id, socket, [x, y], turn) =>
+    wire(id, `M${SOCKET[socket]} 150V${turn}H${x}V${y}`) + `<circle class="tip ${id}" cx="${x}" cy="${y}" r="6"/>`;
+  /* mode: the position of the switch, red: the socket of the red lead */
+  const meter = (value, mode, red) =>
+    '<rect class="body" x="56" y="138" width="188" height="92" rx="10"/>' +
+    Object.entries(SOCKET)
+      .map(
+        ([name, x]) =>
+          `<g data-socket="${name}"><circle class="pin${name === red || (red && name === 'COM') ? '' : ' free'}" cx="${x}" cy="152" r="7"/><text x="${x}" y="176">${name === 'V' ? 'V Ω' : name}</text></g>`,
+      )
+      .join('') +
+    `<rect class="lcdbox" x="68" y="186" width="98" height="34" rx="4"/><text class="lcdtext" x="117" y="209">${value}</text>` +
+    `<rect class="sw" x="176" y="186" width="56" height="34" rx="4"/>${label(204, 203, mode)}`;
+  /* The black lead turns lower than the red one, so they never cross */
+  const test = (value, mode, red, minus, plus) => meter(value, mode, red) + lead('k', 'COM', minus, 126) + lead('r', red, plus, 114);
+
+  const box = (x, y, w, h, name, ty = y + h / 2) =>
+    `<rect class="body" x="${x}" y="${y}" width="${w}" height="${h}" rx="6"/>${label(x + w / 2, ty, name)}`;
+  const spots = (names, y) => names.map(([t, x]) => `<circle class="pin" cx="${x}" cy="${y}" r="6"/>${label(x, y - 19, t)}`).join('');
+  const line = (d) => `<path class="lead" d="${d}"/>`;
+
+  /* The loop: the return wire above, the wire under test below */
+  const loop = (left, right) => wire('b', 'M80 34H220') + box(6, 14, 76, 74, left) + box(218, 14, 76, 74, right);
+
+  const DRAW = {
+    vdc: () =>
+      box(56, 10, 188, 74, 'Module', 26) +
+      spots(
+        [
+          ['M', 172],
+          ['L+', 216],
+        ],
+        72,
+      ) +
+      test('24.1 V', 'V DC', 'V', [172, 72], [216, 72]),
+    vac: () => {
+      const X = { PE: 76, N: 113, L1: 150, L2: 187, L3: 224 },
+        [value, minus, plus] = { ln: ['231 V', 'N', 'L1'], ll: ['402 V', 'L1', 'L2'], pe: ['0.6 V', 'PE', 'N'] }[now.vac];
+      return (
+        box(56, 10, 188, 74, 'Supply terminals', 26) + spots(Object.entries(X), 72) + test(value, 'V AC', 'V', [X[minus], 72], [X[plus], 72])
+      );
+    },
+    ma: () =>
+      ({
+        cut: () =>
+          wire('n', 'M80 70H122') +
+          wire('n', 'M178 70H220') +
+          loop('Input', 'Sensor') +
+          test('12.00 mA', 'mA DC', 'mA', [172, 70], [128, 70]),
+        clamp: () =>
+          wire('n', 'M80 70H220') +
+          loop('Input', 'Sensor') +
+          '<path class="jaw" d="M150 138V92M150 92A22 22 0 1 1 151 92"/>' +
+          meter('12.0 mA', 'mA DC', ''),
+        res: () =>
+          wire('n', 'M80 70H220') +
+          loop('Sensor', 'Input') +
+          '<rect class="rod" x="134" y="60" width="44" height="20" rx="3"/>' +
+          label(156, 98, '250 ohm') +
+          test('3.00 V', 'V DC', 'V', [112, 70], [198, 70]),
+      })[now.ma](),
+    ohm: () =>
+      line('M172 14V26M216 14V26') +
+      line('M165 18l14-8M209 18l14-8') +
+      box(56, 30, 188, 60, 'Coil', 46) +
+      spots(
+        [
+          ['', 172],
+          ['', 216],
+        ],
+        76,
+      ) +
+      label(150, 76, 'A2') +
+      label(194, 76, 'A1') +
+      test('480 Ω', 'Ω', 'V', [172, 76], [216, 76]),
+    cont: () =>
+      wire('n', 'M40 30H216') +
+      wire('b', 'M40 62H172') +
+      wire('k', 'M40 30H24V62H40') +
+      '<rect class="jacket" x="66" y="18" width="78" height="56" rx="8" style="--c1:#8b98a3"/>' +
+      label(105, 46, 'Cable') +
+      label(52, 92, 'Bridge') +
+      test('0.8 Ω', 'Ω ·))', 'V', [172, 62], [216, 30]),
+    drop: () =>
+      wire('n', 'M80 60H172') +
+      wire('n', 'M216 60H222') +
+      box(6, 34, 76, 52, 'Load') +
+      box(220, 34, 74, 52, '+24 V') +
+      line('M172 60L212 44') +
+      line('M192 52V28') +
+      label(192, 16, 'Contact') +
+      test('0.02 V', 'V DC', 'V', [172, 60], [216, 60]),
+    rtd: () => {
+      const [value, minus, plus] = now.rtd === 'el' ? ['108.2 Ω', 172, 216] : ['0.4 Ω', 128, 172];
+      return (
+        wire('r', 'M128 76V44') +
+        wire('r', 'M172 76V44') +
+        wire('w', 'M216 76V44') +
+        box(56, 8, 188, 38, 'Pt100') +
+        test(value, 'Ω', 'V', [minus, 80], [plus, 80])
+      );
+    },
+    tc: () =>
+      wire('w', 'M172 76V44') +
+      wire('g', 'M216 76V44') +
+      box(56, 8, 188, 38, 'Type K') +
+      label(152, 66, '−') +
+      label(236, 66, '+') +
+      test('3.3 mV', 'mV DC', 'V', [172, 80], [216, 80]),
+    dp: () =>
+      wire('r', 'M30 30H216') +
+      wire('g', 'M30 62H172') +
+      [30, 150].map((x) => `<rect class="rod" x="${x - 8}" y="26" width="16" height="40" rx="2"/>`).join('') +
+      '<rect class="jacket" x="50" y="18" width="80" height="56" rx="8" style="--c1:#7b3fa0"/>' +
+      '<text class="light" x="90" y="51">Cable</text>' +
+      label(236, 30, 'B') +
+      label(192, 62, 'A') +
+      label(90, 94, 'Terminators ON') +
+      test('110 Ω', 'Ω', 'V', [172, 62], [216, 30]),
+  };
+
+  const OFF = ['Circuit', 'de-energized'],
+    ON = ['Circuit', 'live, load switched on'],
+    OHM = ['Mode', 'Ω. Black in COM, red in VΩ'],
+    MINUS = ['Minus', 'the leads are swapped, this does not harm the meter'],
+    OPEN = 'wire break';
+  const CURRENT = [
+    ['4 mA', '0 % of span'],
+    ['12 mA', '50 % of span'],
+    ['20 mA', '100 % of span'],
+    ['3.6 or 21 mA', 'the transmitter itself signals a failure'],
+  ];
+  /* [the caption, how to connect, what the readings mean] */
+  const TEXT = {
+    vdc: [
+      'Voltage: meter in parallel',
+      [['Mode', 'V DC. Black in COM, red in VΩ'], ON, ['Leads', 'black to M, red to L+, right at the terminals of the load']],
+      [
+        ['20.4–28.8 V', 'supply tolerance of most Siemens modules'],
+        ['Below', 'compare with the output of the power supply: low there too means overload, normal there means a loss in the cable'],
+        ['0 V', 'move from the load towards the power supply until the voltage appears'],
+        ['DI input', 'from 15 V it is 1, up to 5 V it is 0'],
+        MINUS,
+      ],
+    ],
+    vac: [
+      'Mains voltage: meter in parallel',
+      [
+        ['Mode', 'V AC. Black in COM, red in VΩ'],
+        ['Circuit', 'live: only for an authorized electrician'],
+        ['Leads', 'keep fingers behind the guards, touch metal only with the tip'],
+      ],
+      [
+        ['L and N', '207–253 V, nominal 230 V'],
+        ['L and L', '360–440 V, nominal 400 V. Measure all three pairs'],
+        ['N and PE', 'close to zero. More than a few volts: the neutral is overloaded or broken'],
+        ['Tens of volts', 'on a disconnected core this is usually induced: the meter input is 10 MΩ. Check with a two-pole tester'],
+      ],
+    ],
+    cut: [
+      'Current: meter in series',
+      [
+        ['Before work', 'warn the operator, loop to Manual: the input will see a wire break. Consider the interlocks'],
+        ['Mode', 'mA DC. Black in COM, red in mA'],
+        ['Order', 'switch the loop off, disconnect the plus, insert the meter into the break, switch on'],
+        ['Leads', 'red to the plus of the supply, black to the transmitter'],
+        ['Not allowed', 'touch plus and minus with a lead in the mA socket: this is a short circuit through the meter'],
+      ],
+      [...CURRENT, ['0 mA', 'no supply, a break, or the fuse inside the multimeter has blown'], MINUS],
+    ],
+    clamp: [
+      'Current: the loop stays closed',
+      [
+        ['Device', 'a clamp meter for 4–20 mA. Ordinary AC clamps do not see direct current'],
+        ['Order', 'zero the clamp next to the wire, then clamp one core'],
+        ['Not allowed', 'clamp both cores: the currents cancel out and it reads 0'],
+      ],
+      [...CURRENT, ['Minus', 'the clamp is turned the other way']],
+    ],
+    res: [
+      'Current from the voltage across a resistor',
+      [
+        ['When', 'the loop already has a resistor, for example 250 Ω for HART'],
+        ['Mode', 'V DC. Black in COM, red in VΩ'],
+        ['Leads', 'to the ends of the resistor, the loop stays closed'],
+        ['Expected', 'current = voltage / resistance'],
+      ],
+      [
+        ['1 V', '4 mA, 0 % of span'],
+        ['3 V', '12 mA, 50 % of span'],
+        ['5 V', '20 mA, 100 % of span'],
+        ['0 V', 'no current in the loop'],
+      ],
+    ],
+    ohm: [
+      'Resistance: the part is disconnected',
+      [OHM, OFF, ['Leads', 'to the ends of the winding. Remove at least one wire, or the meter also measures the circuits next to it']],
+      [
+        ['Coil', 'as in the data sheet. Without it: divide voltage by current. Only for DC'],
+        ['Motor', 'the three windings are equal'],
+        ['OL', OPEN],
+        ['About 0 Ω', 'short circuit. Touch the leads together first: they alone give 0.1–0.2 Ω'],
+        ['Insulation', 'not a job for a multimeter, use an insulation tester'],
+      ],
+    ],
+    cont: [
+      'Continuity: is there a connection',
+      [
+        ['Mode', 'Ω with beeper. Black in COM, red in VΩ'],
+        ['Circuit', 'de-energized, cores removed from the terminals at both ends'],
+        ['Order', 'measure without the jumper, then join the two cores at the far end and measure again'],
+      ],
+      [
+        ['Without jumper', 'OL. A beep: the cores are shorted'],
+        ['With jumper', 'a beep. OL: one of the cores is broken'],
+        ['How many Ω', '100 m of 1.5 mm² cable there and back is about 2.5 Ω'],
+        ['Beep', 'on the Fluke 175 below 25 Ω, so a bad contact is not found this way, use the voltage drop'],
+      ],
+    ],
+    drop: [
+      'Drop: meter in parallel with the contact',
+      [
+        ['Mode', 'V DC. Black in COM, red in VΩ'],
+        ON,
+        ['Leads', 'on both sides of a contact, terminal, fuse or core'],
+        ['Order', 'go through the circuit part by part: all drops add up to the supply voltage'],
+      ],
+      [
+        ['About 0 V', 'the contact is closed and good'],
+        ['Volts', 'bad contact: it heats up and the load gets too little'],
+        ['Full 24 V', 'the break is right here, the rest of the circuit is intact'],
+        ['0 V everywhere', 'no current: the supply is lost earlier'],
+      ],
+    ],
+    rtd: [
+      'Pt100: cores removed from the module',
+      [OHM, ['Circuit', 'sensor disconnected from the module'], ['Leads', 'red and white: sensor with cable. Two red: cable only']],
+      [
+        ['Expected', 'subtract the second value from the first to get the Pt100 itself'],
+        ['100 ohm', '0 °C'],
+        ['107.8 Ω', '20 °C'],
+        ['138.5 ohm', '100 °C'],
+        ['OL', OPEN],
+        ['About 0 Ω', 'red and white are shorted'],
+      ],
+    ],
+    tc: [
+      'Thermocouple: cores removed from the module',
+      [
+        ['Mode', 'mV DC. Black in COM, red in VΩ'],
+        ['Leads', 'black to the white core, this is the minus. The plus of type K is green'],
+        ['Expected', 'add the voltage for the terminal temperature to the reading'],
+      ],
+      [
+        ['Example, type K', '3.3 mV, terminals at 20 °C are another 0.8 mV. Together 4.1 mV, that is 100 °C'],
+        ['About 0 mV', 'junction and terminals have the same temperature, or the cores are shorted'],
+        ['Minus', 'reversed polarity, or the junction is colder than the terminals'],
+        ['Break', 'seen in Ω mode: OL'],
+      ],
+    ],
+    dp: [
+      'PROFIBUS: line resistance',
+      [
+        OHM,
+        ['Circuit', 'segment de-energized, connectors removed from all stations'],
+        ['Leads', 'contact 8 is A, contact 3 is B'],
+        ['Terminators', 'ON in the two end connectors, OFF in the others'],
+      ],
+      [
+        ['About 110 Ω', 'both terminators are seen, the line is intact'],
+        ['About 220 Ω', 'only one is seen: the other is OFF or the line is broken'],
+        ['Below 110 Ω', 'an extra terminator is on'],
+        ['About 0 Ω', 'A and B are shorted'],
+        ['OL', 'no terminator is seen'],
+        ['Shield', 'about 0 Ω from the start to the end of the line'],
+      ],
+    ],
+  };
+
+  function render() {
+    window.pidApp.choose('meas', now);
+    const [side, how, read] = TEXT[now.what === 'ma' ? now.ma : now.what],
+      rows = (l) => l.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('');
+    $('msSide').textContent = side;
+    $('msPlug').innerHTML = DRAW[now.what]();
+    $('msHow').innerHTML = rows(how);
+    $('msRead').innerHTML = rows(read);
+    try {
+      localStorage.setItem(KEY, JSON.stringify(now));
+    } catch (e) {}
+  }
+  window.pidApp.choices('meas', now, render);
+  try {
+    window.pidApp.chosen('meas', now, JSON.parse(localStorage.getItem(KEY)));
+  } catch (e) {}
+  render();
+}
 }
 }
 </script>
@@ -32893,7 +33330,7 @@ window.pidApp.start();
 <script>
 /* The site as an installed app: opens without a network, takes a new version in the background */
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-  const sw = navigator.serviceWorker, bar = document.getElementById('newVer'), build = '12d6c88490d8';
+  const sw = navigator.serviceWorker, bar = document.getElementById('newVer'), build = 'c4e023e9372d';
   let checked = Date.now();
   bar.querySelector('button').addEventListener('click', () => location.reload()); /* the inputs are saved, nothing is lost */
   /* The page compares its build with the one that is ready for the next start. The event alone is not enough:
@@ -33075,6 +33512,7 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
         'pid-diag',
         'pid-train',
         'pid-exam',
+        'pid-meas',
       ])
         localStorage.removeItem(k);
     } catch (e) {}

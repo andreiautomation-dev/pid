@@ -22,7 +22,7 @@ run node test/en.js . "$axe" text
 for name in train tools codes; do run node "test/$name.js" index.html "$axe"; done
 run node test/memory.js index.html
 run node test/en.js . "$axe" switch,layout
-for name in exam accept signal wiring diag nets proto cmd book dict types live; do run node "test/$name.js" index.html "$axe"; done
+for name in exam meas accept signal wiring diag nets proto cmd book dict types live; do run node "test/$name.js" index.html "$axe"; done
 for name in home menu pwa; do run node "test/$name.js" . "$axe"; done
 run node test/app.js index.html $old "$axe"
 run node test/app.js claude/index.html $old "$axe" photo,lazy

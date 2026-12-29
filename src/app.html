@@ -34,6 +34,7 @@ document.documentElement.dataset.view = location.hash.slice(1) || 'home'; /* a s
     <div class="tabs" hidden>
       <a href="#train" data-tab="train">Тренировка</a>
       <a href="#exam" data-tab="exam">Тест</a>
+      <a href="#meas" data-tab="meas">Измерения</a>
     </div>
     <button class="iconbtn" id="menuBtn" type="button" aria-label="Меню" title="Меню" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
@@ -913,6 +914,7 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
 <!--DIAG_HTML-->
 <!--TRAIN_HTML-->
 <!--EXAM_HTML-->
+<!--MEAS_HTML-->
 <!--SCAN_HTML-->
 
 <!--SOURCES_HTML-->
@@ -981,6 +983,7 @@ void pid_bumpless(pid_ctrl_t *c, float u_manual, float r, float y)
 /*TRAIN_JS*/
 /*QUIZ_DATA_JS*/
 /*EXAM_JS*/
+/*MEAS_JS*/
 }
 }
 </script>

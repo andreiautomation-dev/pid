@@ -188,6 +188,7 @@ const ok = (n, c, x = '') => {
       'src',
       ...tiles.slice(1).map((t) => t[0]),
       'exam',
+      'meas',
       'tools',
       'cmd',
       'codes',

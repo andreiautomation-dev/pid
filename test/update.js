@@ -77,7 +77,12 @@ const ok = (title, good, got = '') => {
   await Promise.all([p.waitForNavigation(), p.click('#newVer button')]);
   await p.waitForFunction(() => window.pidBox);
   const after = await state(),
-    lost = Object.keys(before).filter((k) => k in after && after[k] !== before[k]);
+    group = (k) => k.split(',')[0],
+    /* A chosen button that the new version does not have any more: its group takes another one */
+    gone = Object.keys(before)
+      .filter((k) => before[k] === 'true' && !(k in after))
+      .map(group),
+    lost = Object.keys(before).filter((k) => k in after && after[k] !== before[k] && !gone.includes(group(k)));
   ok(
     `введённое и выбранное на месте: ${Object.keys(before).length}`,
     !lost.length,

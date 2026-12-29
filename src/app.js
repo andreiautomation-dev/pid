@@ -1,7 +1,7 @@
 /* A menu of tiles and the sections behind it. This block switches them and carries an object and its settings between the calculator and the sandbox */
 window.pidApp = (() => {
   const VIEWS =
-      'home tune box ref signal proto types wiring tools codes nets dict diag train exam scan src book kip cores prox ex ip cmd'.split(' '),
+      'home tune box ref signal proto types wiring tools codes nets dict diag train exam meas scan src book kip cores prox ex ip cmd'.split(' '),
     root = document.documentElement;
   const nice = (x) => {
     const m = 10 ** Math.floor(Math.log10(x)),
