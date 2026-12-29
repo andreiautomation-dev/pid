@@ -2,7 +2,7 @@
    Stands after train.js and quiz_data.js in the same block.
    There are no hints: one answer, right or wrong, leads to the next question */
 const EKEY = 'pid-exam',
-  PASS = 75; /* % */
+  PASS = 80; /* % */
 /* list: the situations { id, run } and the questions { topic, k, order, pick, over }: order = the places of the answers, pick = the chosen one.
    i: the one that is asked, list.length when the test is over */
 let ex = { n: 10, list: [], i: 0 };
@@ -161,7 +161,7 @@ try {
         fits = QUIZ[topic]?.[k] && [...order].sort().join() === '0,1,2,3' && (pick === undefined || order.includes(pick));
       return fits && { topic, k, order, pick, over: !!over && pick >= 0 };
     });
-  if ([5, 10, 20, 30].includes(d.n)) ex.n = d.n;
+  if ([5, 10, 25, 50].includes(d.n)) ex.n = d.n;
   /* 1.55 stopped at the review of a question when the hints were on */
   if (list.every(Boolean) && d.i >= 0 && d.i <= list.length) Object.assign(ex, { list, i: d.i + !!list[d.i]?.run?.over });
 } catch (e) {}

@@ -51,7 +51,7 @@ const { TOPICS, CASES, MAPS } = new Function(topics + 'return { TOPICS, CASES, M
     (await p.$$eval('#exSet [aria-pressed=true]', (l) => l.map((e) => e.textContent))).join() === '10' &&
       !/подсказ/i.test(await p.textContent('#exam')),
   );
-  for (const n of [5, 10, 20, 30]) {
+  for (const n of [5, 10, 25, 50]) {
     const drawn = [];
     for (let i = 0; i < 5; i++) {
       await put(p, {});
@@ -108,7 +108,7 @@ const { TOPICS, CASES, MAPS } = new Function(topics + 'return { TOPICS, CASES, M
     all.join(),
   );
   const grade = () => p.$eval('.grade', (e) => e.className + ' ' + e.innerText.replace(/\s+/g, ' '));
-  ok('не сдан: выделено', (await grade()) === 'grade bad Тест не сдан Нужно 75 %, верно 40 %', await grade());
+  ok('не сдан: выделено', (await grade()) === 'grade bad Тест не сдан Нужно 80 %, верно 40 %', await grade());
   const rows = await p.$$eval('.stat tbody tr', (l) => l.map((r) => [...r.children].map((c) => c.textContent)));
   ok(
     'по темам: сумма сходится',
@@ -130,16 +130,16 @@ const { TOPICS, CASES, MAPS } = new Function(topics + 'return { TOPICS, CASES, M
     (await p.isVisible('#exSet')) && !(await text()) && (await p.getAttribute('[data-n="5"]', 'aria-pressed')) === 'true',
   );
 
-  /* ---------- passed from 75 % on; a guess is not found ---------- */
+  /* ---------- passed from 80 % on; a guess is not found ---------- */
   for (const [n, of, word] of [
+    [4, 5, 'сдан'],
+    [3, 5, 'не сдан'],
     [8, 10, 'сдан'],
     [7, 10, 'не сдан'],
-    [3, 5, 'не сдан'],
-    [4, 5, 'сдан'],
-    [14, 20, 'не сдан'],
-    [15, 20, 'сдан'],
-    [22, 30, 'не сдан'],
-    [23, 30, 'сдан'],
+    [20, 25, 'сдан'],
+    [19, 25, 'не сдан'],
+    [40, 50, 'сдан'],
+    [39, 50, 'не сдан'],
   ]) {
     const done = (i) => run('leak', { over: true, ...(i < n && { did: ['cab'], log: ['cab'] }) });
     await put(p, { n: 5, list: Array.from({ length: of }, (_, i) => ({ id: 'ma', run: done(i) })), i: of });
